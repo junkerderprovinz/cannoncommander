@@ -4,6 +4,19 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.3 (2026-11-29)
+
+Copying to the clipboard works over plain http, and disk usage counts the folders kept out of the index.
+
+## 🎨 Design
+
+- **The installer follows PommelPorter 1.2.8.** Its window takes GlimStone 4.9.2 and looks just as before.
+
+## 🐛 Fixed
+
+- **Copying works over plain http.** Browsers hand out their clipboard only to pages opened over https, and CannonCommander is mostly opened by its address on the local network. There the terminal's Ctrl+C copied nothing, and Copy internal link said the link was copied when it wasn't. Both copy the way the other copy buttons do, and the message about the link only shows when the copy worked.
+- **Disk usage counts folders kept out of the index.** A folder that a source's rules keep out of the index but leave open to view, such as appdata, was missing from the disk usage of the folder above it, so a share like that came out empty. Disk usage reads such folders from the disk. Search still looks only at the index.
+
 ## v1.4.2 (2026-11-25)
 
 CannonCommander finds the office servers running next to it, needs much less memory for its file index, starts on Proxmox VE and lets you drag the name column wider.
