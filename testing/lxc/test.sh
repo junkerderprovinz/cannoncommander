@@ -98,5 +98,33 @@ else
   fail port80 "the server did not answer on port 80 as PUID 1000"
 fi
 
+# Some hosts, QNAP among them, keep /dev/fuse for root, and fusermount3 opens
+# it as the user, so a remote mounts only if the entrypoint lets PGID in.
+fuse=cc-fuse-root-only
+dir="$work/fuse"
+mkdir -p "$dir/config"
+# shellcheck disable=SC2086
+docker run -d --name "$fuse" --device /dev/fuse --cap-add SYS_ADMIN \
+  --security-opt apparmor=unconfined -e PUID=1026 -e PGID=100 $entry \
+  -v "$dir/config:/config" --entrypoint /bin/sh \
+  "$img" -c 'chmod 600 /dev/fuse && exec /sbin/tini -- ./entrypoint.sh' > /dev/null
+mounted=""
+for _ in $(seq 1 60); do
+  if docker exec "$fuse" curl -fsS -o /dev/null http://localhost:80/health 2> /dev/null; then
+    mounted="$(docker exec "$fuse" curl -sS -X POST -H 'Content-Type: application/json' \
+      -d '{"name":"probe","type":"memory","path":"","params":{}}' \
+      http://localhost:80/api/v1/remotes)"
+    break
+  fi
+  [ -n "$(docker ps -q --filter "name=^$fuse\$")" ] || break
+  sleep 1
+done
+docker logs "$fuse" > "$work/fuse.log" 2>&1
+docker rm -f "$fuse" > /dev/null
+docker run --rm -v "$work:/work" --entrypoint /bin/sh "$img" -c 'rm -rf /work/fuse'
+mkdir -p "$dir"
+mv "$work/fuse.log" "$dir/log"
+echo "$mounted" | grep -q '"mounted":true' || fail fuse "a remote did not mount as PUID 1026 with /dev/fuse kept for root: $mounted"
+
 [ "$failed" = 0 ] && echo "ok: the entrypoint starts like an unprivileged LXC"
 exit "$failed"

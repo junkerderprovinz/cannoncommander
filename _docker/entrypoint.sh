@@ -44,6 +44,12 @@ if [ "$PUID" != 0 ]; then
   if ! cut -d: -f3 /etc/group | grep -qx "$PGID"; then
     echo "cannoncommander:x:$PGID:" >> /etc/group
   fi
+  # fusermount3 opens /dev/fuse as the user, and some hosts, QNAP among them,
+  # keep it for root. Docker gives the container a node of its own. In an
+  # unprivileged LXC the node is the host's and stays, which costs the remotes.
+  if [ -c /dev/fuse ]; then
+    chgrp "$PGID" /dev/fuse 2>/dev/null && chmod g+rw /dev/fuse 2>/dev/null || true
+  fi
   # Unraid keeps the Docker socket for root and the docker group. The user
   # joins the socket's group, so the storeroom can ask the engine.
   if [ -S /var/run/docker.sock ]; then
