@@ -4,6 +4,19 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.6 (2026-12-01)
+
+CannonCommander moves to GlimStone 5.0.4, which keeps disabled buttons grey and shows the busy ring in a Windows contrast theme.
+
+## 🎨 Design
+
+- **A list row's action and More button stand off the row under the pointer.** With a few accents, Sunflower among them, their fill was hardly lighter or darker than the row they rest on. The fill now moves just far enough to read as a step of its own, and the accent looks as before everywhere else.
+
+## 🐛 Fixed
+
+- **A disabled button stays grey under the pointer.** A disabled accent button took the accent's hover and looked as if it could be pressed.
+- **In a Windows contrast theme a disabled accent button stays grey, and the busy ring shows.** The ring that turns while CannonCommander looks for an Office server was drawn with gradients, which a contrast theme drops, so it vanished.
+
 ## v1.4.5 (2026-12-01)
 
 The settings stand in four groups on GlimStone's settings navigation, every settings list row shows one action and a More button, and the open place in the sidebar takes your accent colour.
