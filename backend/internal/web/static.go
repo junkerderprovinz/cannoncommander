@@ -41,7 +41,7 @@ func appPolicy() string {
 		office += " " + origin
 	}
 	return "default-src 'self'; script-src 'self'" + office +
-		"; style-src 'self' 'unsafe-inline' blob: https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data: blob:" +
+		"; style-src 'self' 'unsafe-inline' blob:; font-src 'self' data: blob:" +
 		"; img-src 'self' blob: data:" + office + "; media-src 'self' blob:; connect-src 'self' blob: data:" + office +
 		"; worker-src 'self' blob:; frame-src 'self' blob: http: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
 }

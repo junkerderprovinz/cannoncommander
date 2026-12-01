@@ -1,4 +1,5 @@
 import '@glimstone/core/tokens.css';
+import './styles/fonts';
 import './styles/app.css';
 import './styles/shell.css';
 import './styles/files.css';

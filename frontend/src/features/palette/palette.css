@@ -11,5 +11,5 @@
 .pal-row .t + :is(.glim-kbd, .glim-rowmark) { margin-inline-start: auto; }
 .pal-row .glim-rowmark { flex: none; }
 .pal-row.cur { background: var(--hover); }
-.pal-row.off { opacity: .45; cursor: default; }
+.pal-row.off, .pal-row.off > svg { color: color-mix(in oklab, var(--stone-text) 38%, transparent); cursor: default; }
 .pal-none { padding: .8rem .6rem; color: var(--stone-text-muted); font-size: 13px; }

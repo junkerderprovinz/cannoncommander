@@ -7,8 +7,8 @@ import (
 
 // sharePagePolicy keeps the page for visitors to its own scripts. Styles may
 // be inline because Vue sets them on elements.
-const sharePagePolicy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-	"font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self'; " +
+const sharePagePolicy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; " +
+	"font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self'; " +
 	"object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 
 // sharePageHandler serves the page a share link opens. It is an entry of

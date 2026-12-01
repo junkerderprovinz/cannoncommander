@@ -17,7 +17,7 @@ const tip = (v: Volume) => v.remote || (v.path ? nativePath(v.path, windowsPaths
 </script>
 
 <template>
-  <Card v-if="host.desktop && places.volumes.length" class="side-card side-drives" :title="t('places.drives')">
+  <Card v-if="host.desktop && places.volumes.length" class="side-card glim-sidebar side-drives" :title="t('places.drives')">
     <div id="drives">
       <SidebarRow v-for="v in places.volumes" :key="v.id" :label="driveName(v)" :glyph="glyphComponent(driveGlyph(v.kind))" :active="!!v.path && F.T().path === v.path"
         :class="{ unmounted: !v.path }" :data-drive="v.id" :data-tip="tip(v)" @click="openVolume(v)" @contextmenu.prevent.stop="menu($event.clientX, $event.clientY, driveMenu(v))">

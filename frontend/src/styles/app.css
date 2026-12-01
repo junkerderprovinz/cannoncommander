@@ -69,7 +69,7 @@ svg { display: block; }
 
 .main { min-height: 0; display: flex; gap: var(--gut); }
 .side { width: var(--side-w); flex: none; margin-top: .9rem; display: flex; flex-direction: column; gap: calc(var(--gut) + .8rem); min-height: 0; }
-.side-card { flex: none; gap: 0; background: var(--stone-sidebar); border-radius: var(--radius-card); box-shadow: var(--elevation), var(--hairline); padding: 1.35rem .75rem .6rem; }
+.side-card { flex: none; gap: 0; padding: 1.35rem .75rem .6rem; }
 .side-card .side-add { position: absolute; top: 0; right: 1rem; transform: translateY(-50%); z-index: 1; }
 /* The tree scrolls inside its card, so the card itself never clips its badge. */
 .side-card.side-tree { flex: 1; min-height: 0; }
@@ -200,7 +200,7 @@ svg { display: block; }
 .citem > .glim-rowmark { position: absolute; top: .65rem; inset-inline-start: .85rem; }
 .gcard .tag { display: none; }
 .glyph .glim-rowmark { width: 1.05rem; height: 1.05rem; }
-.qfilter { position: relative; flex: 0 1 17rem; min-width: 11rem; height: 1.9rem; width: auto; background: var(--stone-surface2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.qfilter { position: relative; flex: 0 1 17rem; min-width: 11rem; height: 1.9rem; width: auto; }
 .quickview { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: .8rem; padding: .25rem; }
 
 .fkeys { display: flex; align-items: center; gap: .45rem; padding: .55rem; overflow-x: auto; }

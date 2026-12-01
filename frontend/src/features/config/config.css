@@ -31,7 +31,7 @@
 .a-reset { width: 2rem; height: 2rem; border-radius: var(--radius-control); display: grid; place-items: center; flex: none; background: var(--stone-surface2); border: 2px solid var(--stone-border, color-mix(in srgb, var(--stone-text) 16%, transparent)); color: var(--stone-text); }
 .a-reset svg { width: 1rem; height: 1rem; }
 .a-reset:hover:not(:disabled) { background: var(--hover); }
-.a-reset:disabled { opacity: .45; cursor: default; }
+.a-reset:disabled { color: color-mix(in oklab, var(--stone-text) 38%, transparent); cursor: default; }
 .glim-pill.run { background: var(--accent); color: var(--accent-contrast); }
 .a-pickhead { display: flex; justify-content: flex-end; }
 .a-hostkey { overflow-wrap: anywhere; }

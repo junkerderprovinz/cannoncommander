@@ -57,7 +57,7 @@ function rowMenu(e: MouseEvent, r: Remote) {
 </script>
 
 <template>
-  <Card v-if="shown" class="side-card side-remotes" :title="t('remotes.title')">
+  <Card v-if="shown" class="side-card glim-sidebar side-remotes" :title="t('remotes.title')">
     <div id="remotes">
       <SidebarRow v-for="r in remotes.list" :key="r.name" :label="r.name" :glyph="glyphComponent('IconCloud')" :active="r.mounted && F.T().path === r.mount"
         :class="{ unmounted: !r.mounted }" :data-remote="r.name" :data-tip="tip(r)" @click="open(r)" @contextmenu.prevent.stop="rowMenu($event, r)">

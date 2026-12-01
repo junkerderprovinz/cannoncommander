@@ -6,7 +6,7 @@
 .touchbar button { flex: 1; min-width: 0; min-height: 3rem; border-radius: var(--radius-control); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--stone-text-sub); }
 .touchbar button svg { width: 1.15rem; height: 1.15rem; color: var(--accent-glyph); }
 .touchbar button:hover:not(:disabled) { background: var(--hover); color: var(--stone-text); }
-.touchbar button:disabled { opacity: .4; }
+.touchbar button:disabled, .touchbar button:disabled svg { color: color-mix(in oklab, var(--stone-text) 38%, transparent); }
 .touchbar .tb-done { background: var(--accent); color: var(--accent-contrast); }
 .touchbar .tb-done svg { color: var(--accent-contrast); }
 @media (max-width: 760px) {

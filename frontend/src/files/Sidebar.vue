@@ -82,7 +82,7 @@ function bookmarkMenu(e: MouseEvent, b: Bookmark) {
 
 <template>
   <aside id="side" class="side">
-    <Card class="side-card" :title="host.desktop ? t('side.places') : t('side.bookmarks')">
+    <Card class="side-card glim-sidebar" :title="host.desktop ? t('side.places') : t('side.bookmarks')">
       <button class="ptab add side-add" data-run="addBookmark" :data-tip="t('side.addBookmark')" @click="run('addBookmark')"><G n="IconAdd" /></button>
       <div id="shortcuts">
         <Render v-for="(row, k) in extend.sideTop" :key="'top' + k" :node="row()" />
@@ -94,7 +94,7 @@ function bookmarkMenu(e: MouseEvent, b: Bookmark) {
       </div>
     </Card>
     <Render v-for="(card, k) in extend.sideCards" :key="'card' + k" :node="card()" />
-    <Card class="side-card side-tree" :title="t('side.tree')">
+    <Card class="side-card glim-sidebar side-tree" :title="t('side.tree')">
       <div id="tree">
         <SidebarRow v-for="{ k, depth, open } in rows" :key="k.path" :depth="depth" :label="k.label || k.name" :glyph="glyphComponent(glyphOf(k, open))" :active="cur === k.path"
           :data-go="k.path" :data-tip="k.remote" @click="F.go(k.path)" @contextmenu.prevent.stop="menu($event.clientX, $event.clientY, folderItems(k.path))">

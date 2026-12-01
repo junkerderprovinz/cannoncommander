@@ -1,6 +1,7 @@
 // The page a share link opens. It is its own entry, so a visitor loads the look of CannonCommander and nothing of
 // the file manager behind it.
 import '@glimstone/core/tokens.css';
+import '../styles/fonts';
 import '../styles/app.css';
 import './share.css';
 import { createApp } from 'vue';
