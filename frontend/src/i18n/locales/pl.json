@@ -4450,7 +4450,13 @@
   },
   "settings": {
     "title": "Ustawienia",
-    "none": "Jeszcze nie ma ustawień."
+    "none": "Jeszcze nie ma ustawień.",
+    "groups": {
+      "personal": "Osobiste",
+      "files": "Pliki",
+      "access": "Dostęp",
+      "system": "System"
+    }
   },
   "groups": {
     "folder": "Folder",

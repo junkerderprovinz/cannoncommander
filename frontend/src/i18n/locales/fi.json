@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Asetukset",
-    "none": "Asetuksia ei ole vielä rakennettu."
+    "none": "Asetuksia ei ole vielä rakennettu.",
+    "groups": {
+      "personal": "Omat",
+      "files": "Tiedostot",
+      "access": "Käyttöoikeudet",
+      "system": "Järjestelmä"
+    }
   },
   "groups": {
     "folder": "Kansio",

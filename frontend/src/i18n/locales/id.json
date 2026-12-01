@@ -4015,7 +4015,13 @@
   },
   "settings": {
     "title": "Pengaturan",
-    "none": "Belum ada pengaturan."
+    "none": "Belum ada pengaturan.",
+    "groups": {
+      "personal": "Pribadi",
+      "files": "Berkas",
+      "access": "Akses",
+      "system": "Sistem"
+    }
   },
   "groups": {
     "folder": "Folder",

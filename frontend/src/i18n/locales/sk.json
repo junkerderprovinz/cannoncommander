@@ -4450,7 +4450,13 @@
   },
   "settings": {
     "title": "Nastavenia",
-    "none": "Zatiaľ žiadne nastavenia."
+    "none": "Zatiaľ žiadne nastavenia.",
+    "groups": {
+      "personal": "Osobné",
+      "files": "Súbory",
+      "access": "Prístup",
+      "system": "Systém"
+    }
   },
   "groups": {
     "folder": "Priečinok",

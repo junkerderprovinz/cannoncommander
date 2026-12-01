@@ -1,36 +1,20 @@
-/* Settings tiles, the shortcut grid and the screen reader's live region. */
-.page-app .page:has(.settings) { overflow: hidden; }
-/* On a wide screen the tiles reach down to the margin, as the panels do. A phone keeps its room for the bottom bar. */
+/* GlimStone's SettingsNav, the shortcut grid and the screen reader's live region. The page scrolls as one, and the
+   nav keeps to its top while it does. */
+/* On a wide screen the page reaches down to the margin, as the panels do. A phone keeps its room for the bottom bar. */
 @media (min-width: 761px) { .page-app:has(.settings) { padding-bottom: var(--gut); } }
-.settings { display: grid; grid-template-columns: 12.75rem minmax(0, 1fr); gap: .5rem; height: 100%; }
-.tiles { position: relative; display: flex; flex-direction: column; gap: 4px; overflow: auto; padding: 0 .5rem 0 .25rem; scrollbar-width: none; }
-/* A tile rests and lights up as GlimStone's column of tiles does, and only the chosen one carries the colour. */
-.stile { flex: 1 0 0; min-height: 2.5rem; display: flex; align-items: center; gap: .65rem; padding: 0 .9rem; border-radius: var(--radius-control); background: var(--tile-rest); box-shadow: var(--elevation-tile); color: var(--stone-text); font-size: 15px; line-height: 20px; text-align: start; }
-.stile svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--stone-text-muted); }
-.stile span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-wrap: balance; }
-.stile:hover { background: var(--hover); }
-.stile:is(:hover, :focus-visible) svg { color: var(--accent-glyph); }
-.stile.cur { background-color: var(--accent); background-image: var(--light-sheen); box-shadow: var(--elevation-accent), var(--light-halo); color: var(--accent-contrast); font-weight: 600; }
-.stile.cur:hover { background-color: var(--accent-hover); }
-.stile.cur svg { color: var(--accent-contrast); }
-.stile { user-select: none; -webkit-touch-callout: none; }
-.settings-body { overflow: auto; min-height: 0; padding: 0 2rem 2rem; }
-.settings-col { max-width: 52rem; display: flex; flex-direction: column; gap: 2.5rem; padding-top: .8rem; }
-/* A wide window has room for the names. Tiles that show their glyphs alone keep to the narrow column all the same,
-   and tiles that show their words alone drop the glyph, which stays wherever the column is too narrow for words. */
-@media (min-width: 1025px) {
-  :root[data-labels-tabs="glyph"] .settings { grid-template-columns: 3.25rem minmax(0, 1fr); }
-  :root[data-labels-tabs="glyph"] .stile { justify-content: center; padding: 0; }
-  :root[data-labels-tabs="text"] .stile > svg { display: none; }
-}
-@media (max-width: 1024px) { .settings { grid-template-columns: 3.25rem minmax(0, 1fr); } .stile { justify-content: center; padding: 0; } .stile span { display: none !important; } }
-@media (max-width: 600px) {
-  .settings { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .tiles { flex-direction: row; padding: 0 0 .25rem; }
-  .stile { flex: none; width: 2.75rem; }
-  .stile.cur { width: auto; padding: 0 .9rem; gap: .5rem; }
-  .stile.cur span { display: inline !important; white-space: nowrap; }
-  .settings-body { padding: 0 .25rem 2rem; }
+.settings { padding: 1.5rem 1.5rem 2rem; }
+.settings-col { max-width: 52rem; display: flex; flex-direction: column; gap: 2.5rem; }
+/* Beside the page the settings follow the labels' tabs axis: glyphs alone narrow the column to them, reactive shows the
+   words of the open page and the one under the pointer, and words alone drop the glyph. A phone's list keeps both. */
+@container glim-settings (width >= 36rem) {
+  :root:is([data-labels-tabs="glyph"], [data-labels-tabs="reactive"]) .glim-settings-nav :is(a, button):not(:hover, [aria-current="page"]) > :is(.glim-sel-tile-label, .glim-nav-label),
+  :root[data-labels-tabs="glyph"] .glim-settings-nav :is(a, button) > :is(.glim-sel-tile-label, .glim-nav-label) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  :root[data-labels-tabs="glyph"] .glim-settings-nav { width: max-content; }
+  :root[data-labels-tabs="glyph"] .glim-settings-nav :is(a, button) { justify-content: center; padding-inline: var(--space-5); }
+  :root[data-labels-tabs="glyph"] .glim-settings-group-title { display: none; }
+  :root[data-labels-tabs="text"] .glim-settings-nav :is(a, button) > svg:first-child { display: none; }
 }
 .kbd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .2rem 1.5rem; font-size: 13px; }
 .kbd-grid div { display: flex; justify-content: space-between; gap: 1rem; align-items: center; height: 1.9rem; }

@@ -4015,7 +4015,13 @@
   },
   "settings": {
     "title": "设置",
-    "none": "还没有任何设置。"
+    "none": "还没有任何设置。",
+    "groups": {
+      "personal": "个人",
+      "files": "文件",
+      "access": "访问",
+      "system": "系统"
+    }
   },
   "groups": {
     "folder": "文件夹",

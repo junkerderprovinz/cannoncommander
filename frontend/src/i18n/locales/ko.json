@@ -4015,7 +4015,13 @@
   },
   "settings": {
     "title": "설정",
-    "none": "아직 설정이 없습니다."
+    "none": "아직 설정이 없습니다.",
+    "groups": {
+      "personal": "개인",
+      "files": "파일",
+      "access": "액세스",
+      "system": "시스템"
+    }
   },
   "groups": {
     "folder": "폴더",

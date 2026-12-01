@@ -4305,7 +4305,13 @@
   },
   "settings": {
     "title": "Réglages",
-    "none": "Pas encore de réglages."
+    "none": "Pas encore de réglages.",
+    "groups": {
+      "personal": "Personnel",
+      "files": "Fichiers",
+      "access": "Accès",
+      "system": "Système"
+    }
   },
   "groups": {
     "folder": "Dossier",

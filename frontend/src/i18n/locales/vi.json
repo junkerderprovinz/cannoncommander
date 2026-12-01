@@ -4015,7 +4015,13 @@
   },
   "settings": {
     "title": "Cài đặt",
-    "none": "Chưa có cài đặt nào."
+    "none": "Chưa có cài đặt nào.",
+    "groups": {
+      "personal": "Cá nhân",
+      "files": "Tệp",
+      "access": "Truy cập",
+      "system": "Hệ thống"
+    }
   },
   "groups": {
     "folder": "Thư mục",

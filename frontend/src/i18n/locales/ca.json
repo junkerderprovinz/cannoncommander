@@ -4305,7 +4305,13 @@
   },
   "settings": {
     "title": "Configuració",
-    "none": "Encara no hi ha configuració."
+    "none": "Encara no hi ha configuració.",
+    "groups": {
+      "personal": "Personal",
+      "files": "Fitxers",
+      "access": "Accés",
+      "system": "Sistema"
+    }
   },
   "groups": {
     "folder": "Carpeta",

@@ -56,7 +56,7 @@ for (const theme of ['dark', 'light']) {
   await mine.click('.head [data-run="settings"]');
   for (const tab of TABS) {
     await proto.evaluate((id) => (window as never as { CC: { go(v: string, id: string): void } }).CC.go('settings', id), tab);
-    await mine.click(`[data-stab="${tab}"]`);
+    await mine.evaluate((id) => (window as never as { CC: { go(v: string, id: string): void } }).CC.go('settings', id), tab);
     await Promise.all([proto.waitForTimeout(500), mine.waitForTimeout(700)]);
     const a = join(shots, `w1j1-${tab}-${theme}-prototype.png`), b = join(shots, `w1j1-${tab}-${theme}-app.png`);
     await shoot(proto, a);
@@ -65,7 +65,7 @@ for (const theme of ['dark', 'light']) {
   }
   for (const [tab, name, open] of WINDOWS) {
     await proto.evaluate((id) => (window as never as { CC: { go(v: string, id: string): void } }).CC.go('settings', id), tab);
-    await mine.click(`[data-stab="${tab}"]`);
+    await mine.evaluate((id) => (window as never as { CC: { go(v: string, id: string): void } }).CC.go('settings', id), tab);
     await Promise.all([proto.waitForTimeout(400), mine.waitForTimeout(600)]);
     await open(proto);
     await open(mine);

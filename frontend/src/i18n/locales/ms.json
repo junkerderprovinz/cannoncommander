@@ -4015,7 +4015,13 @@
   },
   "settings": {
     "title": "Tetapan",
-    "none": "Belum ada tetapan."
+    "none": "Belum ada tetapan.",
+    "groups": {
+      "personal": "Peribadi",
+      "files": "Fail",
+      "access": "Akses",
+      "system": "Sistem"
+    }
   },
   "groups": {
     "folder": "Folder",

@@ -4305,7 +4305,13 @@
   },
   "settings": {
     "title": "Iestatījumi",
-    "none": "Iestatījumi vēl nav izveidoti."
+    "none": "Iestatījumi vēl nav izveidoti.",
+    "groups": {
+      "personal": "Personiski",
+      "files": "Faili",
+      "access": "Piekļuve",
+      "system": "Sistēma"
+    }
   },
   "groups": {
     "folder": "Mape",

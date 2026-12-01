@@ -16,5 +16,5 @@ export default function setup() {
     const list = system ? system(kind, items, at) : items;
     return list && shape(kind, list);
   });
-  settingsTab({ id: 'ctxmenu', label: tl('shellmenu.tile'), g: 'IconMenu', order: 45, component: MenuTab });
+  settingsTab({ id: 'ctxmenu', label: tl('shellmenu.tile'), g: 'IconMenu', group: 'files', order: 45, component: MenuTab });
 }

@@ -387,7 +387,13 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "none": "Noch keine Einstellungen gebaut."
+    "none": "Noch keine Einstellungen gebaut.",
+    "groups": {
+      "personal": "Persönlich",
+      "files": "Dateien",
+      "access": "Zugriff",
+      "system": "System"
+    }
   },
   "groups": {
     "folder": "Ordner",

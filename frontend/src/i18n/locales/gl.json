@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Axustes",
-    "none": "Aínda non hai axustes feitos."
+    "none": "Aínda non hai axustes feitos.",
+    "groups": {
+      "personal": "Persoal",
+      "files": "Ficheiros",
+      "access": "Acceso",
+      "system": "Sistema"
+    }
   },
   "groups": {
     "folder": "Cartafol",

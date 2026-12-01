@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Indstillinger",
-    "none": "Ingen indstillinger bygget endnu."
+    "none": "Ingen indstillinger bygget endnu.",
+    "groups": {
+      "personal": "Personligt",
+      "files": "Filer",
+      "access": "Adgang",
+      "system": "System"
+    }
   },
   "groups": {
     "folder": "Mappe",

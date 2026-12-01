@@ -12,7 +12,7 @@ import { provideOps } from './ops';
 import { devOf, provideUnraid } from './unraid';
 import { provideTools } from './tools';
 import { menuName } from '@/core/menus';
-import { orderedTabs, settingsTabs } from '@/core/views';
+import { orderedTabs, settingsShown, settingsTabs } from '@/core/views';
 import { hashPath } from '@/core/nav';
 import { type Action, action, labelOf } from '@/core/actions';
 import { glyph, kindOf } from '@/core/glyphs';
@@ -202,7 +202,7 @@ export async function installShim() {
     go: goView,
     get view() { return view.id; },
     orderedTabs: () => orderedTabs(settingsTabs),
-    get settingsTab_() { return view.id === 'settings' ? document.querySelector<HTMLElement>('[data-stab][aria-selected="true"]')?.dataset.stab : undefined; },
+    get settingsTab_() { return view.id === 'settings' ? settingsShown.id || undefined : undefined; },
     topFolders: (n?: number, skip?: string) => topFolders(n, skip),
     admin: { ddVal: (el: HTMLElement | null) => el?.dataset.val },
     live: { demo: (run: boolean) => fetch(BASE + '/fixture/download', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ run }) }) },

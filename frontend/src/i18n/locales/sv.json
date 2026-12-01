@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Inställningar",
-    "none": "Inga inställningar byggda än."
+    "none": "Inga inställningar byggda än.",
+    "groups": {
+      "personal": "Personligt",
+      "files": "Filer",
+      "access": "Åtkomst",
+      "system": "System"
+    }
   },
   "groups": {
     "folder": "Mapp",

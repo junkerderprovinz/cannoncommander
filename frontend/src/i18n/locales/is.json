@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Stillingar",
-    "none": "Engar stillingar smíðaðar enn."
+    "none": "Engar stillingar smíðaðar enn.",
+    "groups": {
+      "personal": "Persónulegt",
+      "files": "Skrár",
+      "access": "Aðgangur",
+      "system": "Kerfi"
+    }
   },
   "groups": {
     "folder": "Mappa",

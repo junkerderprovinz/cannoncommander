@@ -4015,7 +4015,13 @@
   },
   "settings": {
     "title": "設定",
-    "none": "設定はまだありません。"
+    "none": "設定はまだありません。",
+    "groups": {
+      "personal": "個人",
+      "files": "ファイル",
+      "access": "アクセス",
+      "system": "システム"
+    }
   },
   "groups": {
     "folder": "フォルダー",

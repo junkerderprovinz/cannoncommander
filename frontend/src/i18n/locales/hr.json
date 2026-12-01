@@ -4305,7 +4305,13 @@
   },
   "settings": {
     "title": "Postavke",
-    "none": "Još nema postavki."
+    "none": "Još nema postavki.",
+    "groups": {
+      "personal": "Osobno",
+      "files": "Datoteke",
+      "access": "Pristup",
+      "system": "Sustav"
+    }
   },
   "groups": {
     "folder": "Mapa",

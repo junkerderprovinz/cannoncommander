@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Seaded",
-    "none": "Seadeid pole veel ehitatud."
+    "none": "Seadeid pole veel ehitatud.",
+    "groups": {
+      "personal": "Isiklik",
+      "files": "Failid",
+      "access": "Juurdepääs",
+      "system": "Süsteem"
+    }
   },
   "groups": {
     "folder": "Kaust",

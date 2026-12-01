@@ -4450,7 +4450,13 @@
   },
   "settings": {
     "title": "Nastavení",
-    "none": "Zatím žádná nastavení."
+    "none": "Zatím žádná nastavení.",
+    "groups": {
+      "personal": "Osobní",
+      "files": "Soubory",
+      "access": "Přístup",
+      "system": "Systém"
+    }
   },
   "groups": {
     "folder": "Složka",

@@ -4305,7 +4305,13 @@
   },
   "settings": {
     "title": "Impostazioni",
-    "none": "Ancora nessuna impostazione."
+    "none": "Ancora nessuna impostazione.",
+    "groups": {
+      "personal": "Personale",
+      "files": "File",
+      "access": "Accesso",
+      "system": "Sistema"
+    }
   },
   "groups": {
     "folder": "Cartella",

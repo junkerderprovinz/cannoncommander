@@ -4151,7 +4151,13 @@
   },
   "settings": {
     "title": "Ezarpenak",
-    "none": "Oraindik ez dago ezarpenik eginda."
+    "none": "Oraindik ez dago ezarpenik eginda.",
+    "groups": {
+      "personal": "Pertsonala",
+      "files": "Fitxategiak",
+      "access": "Sarbidea",
+      "system": "Sistema"
+    }
   },
   "groups": {
     "folder": "Karpeta",

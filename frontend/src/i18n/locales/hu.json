@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Beállítások",
-    "none": "Még nincsenek beállítások."
+    "none": "Még nincsenek beállítások.",
+    "groups": {
+      "personal": "Személyes",
+      "files": "Fájlok",
+      "access": "Hozzáférés",
+      "system": "Rendszer"
+    }
   },
   "groups": {
     "folder": "Mappa",

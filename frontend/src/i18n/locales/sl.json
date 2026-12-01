@@ -4450,7 +4450,13 @@
   },
   "settings": {
     "title": "Nastavitve",
-    "none": "Še ni nastavitev."
+    "none": "Še ni nastavitev.",
+    "groups": {
+      "personal": "Osebno",
+      "files": "Datoteke",
+      "access": "Dostop",
+      "system": "Sistem"
+    }
   },
   "groups": {
     "folder": "Mapa",

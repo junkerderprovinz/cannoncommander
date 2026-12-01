@@ -2,7 +2,7 @@
 import './config.css';
 import { action } from '@/core/actions';
 import { host } from '@/core/host';
-import { registerView, settingsTab, go } from '@/core/views';
+import { registerView, type SettingsGroup, settingsTab, go } from '@/core/views';
 import { win } from '@/core/windows';
 import { admin } from '@/api/admin';
 import { tl } from '@/i18n';
@@ -26,24 +26,25 @@ import DocsWin from './wins/DocsWin.vue';
 import NewsWin from './wins/NewsWin.vue';
 
 export default function setup() {
-  const tab = (id: string, g: string, order: number, component: typeof General, hidden?: () => boolean) => settingsTab({ id, label: tl(`config.tabs.${id}`), g, order, component, hidden });
+  const tab = (id: string, g: string, group: SettingsGroup, order: number, component: typeof General, hidden?: () => boolean) =>
+    settingsTab({ id, label: tl(`config.tabs.${id}`), g, group, order, component, hidden });
   // The desktop app has one person at its own computer and nobody to sign in, a share link would lead to 127.0.0.1, and
   // it brings nothing to mount a remote with.
   const serverOnly = () => host.desktop;
   // Allgemein and Aussehen open the settings, as in the other apps, and the account follows as the part that is everybody's own.
-  tab('general', 'IconTabGeneral', 10, General);
-  tab('look', 'IconTabLook', 20, Look);
-  tab('security', 'IconTabSecurity', 30, Security, serverOnly);
-  tab('files', 'IconFiles', 40, FileList);
-  tab('sources', 'IconTabStorage', 50, Sources);
-  tab('remotes', 'IconCloud', 60, Remotes, serverOnly);
-  tab('users', 'IconAccounts', 70, Users, serverOnly);
-  tab('rules', 'IconShieldOn', 80, Rules, serverOnly);
-  tab('shares', 'IconLink', 90, Shares, serverOnly);
-  tab('integrations', 'IconModules', 100, Integrations);
-  tab('app', 'IconTabApp', 110, Apps);
-  tab('system', 'IconTabSystem', 120, System);
-  tab('info', 'IconInfo', 130, Info);
+  tab('general', 'IconTabGeneral', 'personal', 10, General);
+  tab('look', 'IconTabLook', 'personal', 20, Look);
+  tab('security', 'IconTabSecurity', 'personal', 30, Security, serverOnly);
+  tab('files', 'IconFiles', 'files', 40, FileList);
+  tab('sources', 'IconTabStorage', 'files', 50, Sources);
+  tab('remotes', 'IconCloud', 'files', 60, Remotes, serverOnly);
+  tab('users', 'IconAccounts', 'access', 70, Users, serverOnly);
+  tab('rules', 'IconShieldOn', 'access', 80, Rules, serverOnly);
+  tab('shares', 'IconLink', 'access', 90, Shares, serverOnly);
+  tab('integrations', 'IconModules', 'system', 100, Integrations);
+  tab('app', 'IconTabApp', 'system', 110, Apps);
+  tab('system', 'IconTabSystem', 'system', 120, System);
+  tab('info', 'IconInfo', 'system', 130, Info);
 
   registerView('activity', { page: true, component: ActivityPage });
   if (takeArrivedFromUrl()) go('settings', 'security');

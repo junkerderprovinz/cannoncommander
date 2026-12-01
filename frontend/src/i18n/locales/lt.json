@@ -4450,7 +4450,13 @@
   },
   "settings": {
     "title": "Nustatymai",
-    "none": "Nustatymų dar nesukurta."
+    "none": "Nustatymų dar nesukurta.",
+    "groups": {
+      "personal": "Asmeniniai",
+      "files": "Failai",
+      "access": "Prieiga",
+      "system": "Sistema"
+    }
   },
   "groups": {
     "folder": "Aplankas",

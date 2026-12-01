@@ -220,18 +220,16 @@ svg { display: block; }
 
 
 /* Colours: rainbow gives every place in a list its own hue, reactive keeps glyphs grey until they are pointed at. */
-:root[data-rainbow] :is(#shortcuts, #tree, .tiles, .list) > :nth-child(8n+2) { --accent-glyph: #1D99F3; }
-:root[data-rainbow] :is(#shortcuts, #tree, .tiles, .list) > :nth-child(8n+3) { --accent-glyph: #6FDC8C; }
-:root[data-rainbow] :is(#shortcuts, #tree, .tiles, .list) > :nth-child(8n+4) { --accent-glyph: #FF8389; }
-:root[data-rainbow] :is(#shortcuts, #tree, .tiles, .list) > :nth-child(8n+5) { --accent-glyph: #BE95FF; }
-:root[data-rainbow] :is(#shortcuts, #tree, .tiles, .list) > :nth-child(8n+6) { --accent-glyph: #FF832B; }
-:root[data-rainbow] :is(#shortcuts, #tree, .tiles, .list) > :nth-child(8n+7) { --accent-glyph: #3DDBD9; }
-:root[data-rainbow] :is(#shortcuts, #tree, .tiles, .list) > :nth-child(8n+8) { --accent-glyph: #FF7EB6; }
+:root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+2) { --accent-glyph: #1D99F3; }
+:root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+3) { --accent-glyph: #6FDC8C; }
+:root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+4) { --accent-glyph: #FF8389; }
+:root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+5) { --accent-glyph: #BE95FF; }
+:root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+6) { --accent-glyph: #FF832B; }
+:root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+7) { --accent-glyph: #3DDBD9; }
+:root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+8) { --accent-glyph: #FF7EB6; }
 @keyframes cc-hue { to { filter: hue-rotate(360deg); } }
 
-/* Labels, one axis each: buttons, sidebar, tabs and the phone's bottom bar. */
-:root:is([data-labels-tabs="glyph"], [data-labels-tabs="reactive"]) .stile > span { display: none; }
-:root[data-labels-tabs="reactive"] .stile:is(:hover, .cur) > span { display: inline; }
+/* The phone's bottom bar shows its words, its glyphs or both, as its own label axis says. */
 :root[data-labels-bottombar="text"] .bottombar button > svg { display: none; }
 :root:is([data-labels-bottombar="glyph"], [data-labels-bottombar="reactive"]) .bottombar button > span { display: none; }
 :root[data-labels-bottombar="reactive"] .bottombar button[aria-current="page"] > span { display: inline; }
@@ -394,7 +392,7 @@ button.psep:hover { background: var(--hover); color: var(--stone-text); }
    picture says the same. */
 @media (prefers-reduced-motion: no-preference) {
   .tree-tog svg { transition: transform var(--motion-control-dur, .12s); }
-  :root[data-rotate]:not([data-motion="off"]) :is(#shortcuts, #tree, .tiles, .list) svg { animation: cc-hue var(--motion-hue-dur, 14s) linear infinite; }
+  :root[data-rotate]:not([data-motion="off"]) :is(#shortcuts, #tree, .list) svg { animation: cc-hue var(--motion-hue-dur, 14s) linear infinite; }
   .forever :is(.xbin, .xsheet-tile) svg { animation: xshake var(--motion-shake-dur, .4s); }
   .list.zoomed { transition: --zoom-tile var(--motion-zoom-dur, 0s) ease-out; }
 }

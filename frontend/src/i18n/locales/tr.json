@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Ayarlar",
-    "none": "Henüz ayar yapılmadı."
+    "none": "Henüz ayar yapılmadı.",
+    "groups": {
+      "personal": "Kişisel",
+      "files": "Dosyalar",
+      "access": "Erişim",
+      "system": "Sistem"
+    }
   },
   "groups": {
     "folder": "Klasör",

@@ -16,9 +16,15 @@ export function go(id: string, arg?: unknown) {
 }
 export const currentView = () => views[view.id] ?? views.files;
 
-// hidden leaves a tile out where it means nothing, such as the sign in in the desktop app.
-export interface SettingsTab { id: string; label: string | (() => string); g: string; order: number; component: Component; hidden?: () => boolean }
+// The groups the settings pages stand in, in this order. Without cards their titles head the list.
+export const SETTINGS_GROUPS = ['personal', 'files', 'access', 'system'] as const;
+export type SettingsGroup = (typeof SETTINGS_GROUPS)[number];
+
+// hidden leaves a page out where it means nothing, such as the sign in in the desktop app.
+export interface SettingsTab { id: string; label: string | (() => string); g: string; group: SettingsGroup; order: number; component: Component; hidden?: () => boolean }
 export const settingsTabs = shallowReactive<SettingsTab[]>([]);
+// The page the settings show, for whatever follows them from outside.
+export const settingsShown = reactive({ id: '' });
 export function settingsTab(def: SettingsTab) {
   settingsTabs.push({ ...def, component: markRaw(def.component) });
   settingsTabs.sort((a, b) => a.order - b.order);

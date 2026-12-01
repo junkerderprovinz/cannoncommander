@@ -4160,7 +4160,13 @@
   },
   "settings": {
     "title": "Instellingen",
-    "none": "Nog geen instellingen gebouwd."
+    "none": "Nog geen instellingen gebouwd.",
+    "groups": {
+      "personal": "Persoonlijk",
+      "files": "Bestanden",
+      "access": "Toegang",
+      "system": "Systeem"
+    }
   },
   "groups": {
     "folder": "Map",

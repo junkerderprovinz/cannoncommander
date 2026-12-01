@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, Card, ColorPicker, FieldRow, Selector, Toggle } from '@glimstone/vue';
-import { ACCENTS, applyAccent, applyOled, COLOR_NAMES_DE, DEFAULT_ACCENT, oledRefusal, RAINBOW, storedOled } from '@glimstone/core';
+import { ACCENTS, applyAccent, applyOled, COLOR_NAMES_DE, DEFAULT_ACCENT, oledRefusal, RAINBOW, settingsNavReordered, storedOled } from '@glimstone/core';
 import { computed, ref } from 'vue';
 import { lazyComponent } from '@/core/lazy';
 import { G } from '@/core/glyphs';
@@ -13,6 +13,7 @@ import { c, P } from '@/features/config/shared';
 import { pickerWords, segItems } from '@/ui/kit';
 import LanguagePicker from '../LanguagePicker.vue';
 import ListCard from './ListCard.vue';
+import { settingsGroups } from '@/pages/settingsGroups';
 
 const SandboxRow = import.meta.env.DESKTOP ? lazyComponent(() => import('@/features/shellmenu/SandboxRow.vue')) : null;
 
@@ -43,7 +44,7 @@ const setOled = (on: boolean) => { oled.value = on; applyOled(on); };
 const oledRefused = computed(() => oledRefusal(prefs.theme, { sentence: c('look.oledLight'), dark: c('look.dark'), system: c('look.system'), light: c('look.light') }));
 
 const accentDefault = computed(() => prefs.accent.toLowerCase() === DEFAULT_ACCENT.toLowerCase() && same(presets.value, PRESETS));
-const ordered = computed(() => (prefs.tabOrder || []).length > 0);
+const ordered = computed(() => settingsNavReordered(settingsGroups(), prefs.tabOrder));
 
 // The picker floats beside the swatch it belongs to and paints the page live while it is dragged. What it shows when
 // it closes is saved, however it was closed.
