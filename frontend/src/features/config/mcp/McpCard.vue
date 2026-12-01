@@ -2,7 +2,7 @@
 // Where an MCP key comes from, and the only place it is ever shown: the server keeps a fingerprint, so a key nobody
 // copied has to be replaced. Every account manages its own keys here. Admins also see everybody else's, may take
 // writing away or revoke them, and switch the sign-in through OAuth.
-import { Button, Card, CopyField, EmptyState, FieldRow, IconButton, ListRow, Pill, SubCard, Toggle } from '@glimstone/vue';
+import { Button, Card, CopyField, EmptyState, FieldRow, ListRow, Pill, SubCard, Toggle } from '@glimstone/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { mcp, type McpKey, type McpKeys, type McpOAuth } from '@/api/mcp';
 import { on } from '@/api/sse';
@@ -12,7 +12,7 @@ import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { ago, attempt, c, cn, confirmWin } from '@/features/config/shared';
 import { useUser } from '@/stores/user';
-import { copyWords } from '@/ui/kit';
+import { copyWords, rowAction, rowMenu } from '@/ui/kit';
 import ClientMark from './ClientMark.vue';
 import ClientWin from './ClientWin.vue';
 import { clientById, type McpClient } from './clients';
@@ -94,6 +94,13 @@ const rename = (k: McpKey) => win({
   props: { name: k.label, save: async (label: string) => { await mcp.update(k.id, { label }); toast(c('mcp.renamed')); await load(); } },
 });
 const log = (k: McpKey) => win({ title: k.label, body: LogWin, props: { k } });
+const logAction = (k: McpKey) => rowAction([c('mcp.log'), 'IconLog', () => log(k)]);
+// A key that came through OAuth keeps its name and cannot be replaced, only revoked.
+const keyMenu = (k: McpKey) => rowMenu(
+  !k.viaOAuth && [c('mcp.rename'), 'IconPencil', () => rename(k)],
+  !k.viaOAuth && [c('mcp.replace'), 'IconRetry', () => replace(k)],
+  [c('security.revoke'), 'IconKeyRevoke', () => revoke(k)],
+);
 function revoke(k: McpKey) {
   confirmWin({ title: c('mcp.revokeTitle'), verb: c('security.revoke'), glyph: 'IconKeyRevoke', text: [c('mcp.revokeText', { name: k.label })],
     run: async () => { if (!(await attempt(mcp.revoke(k.id)))) return; toast(c('mcp.revoked', { name: k.label })); await load(); } });
@@ -124,7 +131,7 @@ watch(admin, (yes) => { if (yes) void load(); });
     </template>
     <SubCard :title="c('mcp.keys')">
       <div v-if="keys.length" class="a-list" data-mcp="keys">
-        <ListRow v-for="k in keys" :key="k.id" :name="k.label" :tip="facts(k)" :data-key="k.id">
+        <ListRow v-for="k in keys" :key="k.id" :name="k.label" :tip="facts(k)" :data-key="k.id" :action="logAction(k)" :menu="keyMenu(k)">
           <template #tile><span class="mcp-row-mark"><ClientMark :client="clientById(k.client)" for-key /></span></template>
           <template #badges>
             <Pill v-if="k.unusable" tone="warn">{{ c('mcp.unusable') }}</Pill>
@@ -134,10 +141,6 @@ watch(admin, (yes) => { if (yes) void load(); });
           </template>
           <template #actions>
             <Toggle :model-value="k.canWrite" :label="c('mcp.write')" data-mcp="write" @update:model-value="setWrite(k, $event)" />
-            <IconButton :absent="k.viaOAuth" :glyph="glyphComponent('IconPencil')" :tip="c('mcp.rename')" data-mcp="rename" @click="rename(k)" />
-            <IconButton :absent="k.viaOAuth" :glyph="glyphComponent('IconRetry')" :tip="c('mcp.replace')" data-mcp="replace" @click="replace(k)" />
-            <IconButton :glyph="glyphComponent('IconLog')" :tip="c('mcp.log')" data-mcp="log" @click="log(k)" />
-            <IconButton :glyph="glyphComponent('IconKeyRevoke')" :tip="c('security.revoke')" data-mcp="revoke" @click="revoke(k)" />
           </template>
         </ListRow>
       </div>
@@ -145,12 +148,8 @@ watch(admin, (yes) => { if (yes) void load(); });
       <template v-if="revoked.length">
         <div class="a-foot"><Button :label="cn(revoked.length, 'mcp.revokedList')" :label-key="showRevoked ? 'IconCollapse' : 'IconExpand'" data-mcp="revoked" @click="showRevoked = !showRevoked" /></div>
         <div v-if="showRevoked" class="a-list">
-          <ListRow v-for="k in revoked" :key="k.id" :name="k.label" :tip="c('mcp.revokedAt', { date: fmtDate(k.revokedAt) })">
+          <ListRow v-for="k in revoked" :key="k.id" :name="k.label" :tip="c('mcp.revokedAt', { date: fmtDate(k.revokedAt) })" :action="logAction(k)" :menu="rowMenu([c('remove'), 'IconTrash', () => purge(k)])">
             <template #tile><span class="mcp-row-mark mcp-muted"><ClientMark :client="clientById(k.client)" for-key /></span></template>
-            <template #actions>
-              <IconButton :glyph="glyphComponent('IconLog')" :tip="c('mcp.log')" @click="log(k)" />
-              <IconButton :glyph="glyphComponent('IconTrash')" :tip="c('remove')" data-mcp="purge" @click="purge(k)" />
-            </template>
           </ListRow>
         </div>
       </template>
@@ -159,7 +158,7 @@ watch(admin, (yes) => { if (yes) void load(); });
   <Card v-if="admin && every && data" :title="c('mcp.all')" :hint="c('mcp.allTip')" data-mcp="admin">
     <OAuthRows v-if="!data.desktop" :oauth="data.oauth" :connector="connector" :changed="oauthChanged" />
     <div v-if="others.length" class="a-list" data-mcp="others">
-      <ListRow v-for="k in others" :key="k.id" :name="k.label" :tip="facts(k)" :data-key="k.id">
+      <ListRow v-for="k in others" :key="k.id" :name="k.label" :tip="facts(k)" :data-key="k.id" :action="logAction(k)" :menu="rowMenu([c('security.revoke'), 'IconKeyRevoke', () => revoke(k)])">
         <template #tile><span class="mcp-row-mark"><ClientMark :client="clientById(k.client)" for-key /></span></template>
         <template #badges>
           <Pill tone="state">{{ k.owner }}</Pill>
@@ -168,8 +167,6 @@ watch(admin, (yes) => { if (yes) void load(); });
         </template>
         <template #actions>
           <Toggle :model-value="k.canWrite" :label="c('mcp.write')" :refused="k.canWrite ? undefined : c('mcp.onlyOwner', { owner: k.owner })" data-mcp="write" @update:model-value="setWrite(k, $event)" />
-          <IconButton :glyph="glyphComponent('IconLog')" :tip="c('mcp.log')" @click="log(k)" />
-          <IconButton :glyph="glyphComponent('IconKeyRevoke')" :tip="c('security.revoke')" data-mcp="revoke" @click="revoke(k)" />
         </template>
       </ListRow>
     </div>

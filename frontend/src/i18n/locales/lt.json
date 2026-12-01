@@ -5053,6 +5053,7 @@
     "noFolder": "Tokio aplanko nėra",
     "copy": "Kopijuoti",
     "copied": "Nukopijuota",
+    "more": "Daugiau veiksmų",
     "objects": {
       "one": "{n} elementas",
       "few": "{n} elementai",

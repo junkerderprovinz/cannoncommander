@@ -7,6 +7,7 @@ import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { useUser } from '@/stores/user';
 import { ago, attempt, c, cn, confirmWin, fail } from '@/features/config/shared';
+import { rowAction, rowMenu } from '@/ui/kit';
 import { roleName } from '../roles';
 import GroupWin from '../wins/GroupWin.vue';
 import UserWin from '../wins/UserWin.vue';
@@ -52,16 +53,13 @@ function removeGroup(g: Group) {
 <template>
   <Card :title="c('users.users')">
     <div v-if="users.length" class="a-rows">
-      <ListRow v-for="(u, i) in users" :key="u.name" steady :name="u.full" :meta="userFacts(u)" :tip="userTip(u)" :data-uopen="i" @click="editUser(u)">
+      <ListRow v-for="(u, i) in users" :key="u.name" steady :name="u.full" :meta="userFacts(u)" :tip="userTip(u)" :data-uopen="i"
+        :action="rowAction([c('edit'), 'IconPencil', () => editUser(u)])" :menu="rowMenu(u.name !== myName() && !u.owner && [c('remove'), 'IconTrash', () => removeUser(u)])" @click="editUser(u)">
         <template #tile><i class="a-initials">{{ initials(u) }}</i></template>
         <template v-if="u.name === myName() || u.owner || u.blocked" #badges>
           <Badge v-if="u.name === myName()" size="small" tone="active">{{ c('users.you') }}</Badge>
           <Badge v-if="u.owner" size="small">{{ c('users.owner') }}</Badge>
           <Badge v-if="u.blocked" size="small" tone="warn">{{ c('users.blocked') }}</Badge>
-        </template>
-        <template #actions>
-          <Button compact tone="subtle" :label="c('edit')" label-key="IconPencil" :data-uopen="i" @click.stop="editUser(u)" />
-          <Button v-if="u.name !== myName() && !u.owner" compact tone="subtle" :label="c('remove')" label-key="IconTrash" @click.stop="removeUser(u)" />
         </template>
       </ListRow>
     </div>
@@ -70,12 +68,9 @@ function removeGroup(g: Group) {
   </Card>
   <Card :title="c('users.groups')">
     <div v-if="groups.length" class="a-rows">
-      <ListRow v-for="g in groups" :key="g.name" steady :name="g.name" :meta="cn(g.members.length, 'users.members')" :tip="g.note || null" data-gopen @click="editGroup(g)">
+      <ListRow v-for="g in groups" :key="g.name" steady :name="g.name" :meta="cn(g.members.length, 'users.members')" :tip="g.note || null" data-gopen
+        :action="rowAction([c('edit'), 'IconPencil', () => editGroup(g)])" :menu="rowMenu([c('remove'), 'IconTrash', () => removeGroup(g)])" @click="editGroup(g)">
         <template #tile><G n="IconAccounts" /></template>
-        <template #actions>
-          <Button compact tone="subtle" :label="c('edit')" label-key="IconPencil" @click.stop="editGroup(g)" />
-          <Button compact tone="subtle" :label="c('remove')" label-key="IconTrash" @click.stop="removeGroup(g)" />
-        </template>
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconAccounts')" :title="c('users.noGroups')" />

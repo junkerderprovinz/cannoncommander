@@ -4749,6 +4749,7 @@
     "noFolder": "Tätä kansiota ei ole olemassa",
     "copy": "Kopioi",
     "copied": "Kopioitu",
+    "more": "Lisää toimintoja",
     "objects": {
       "one": "{n} kohde",
       "other": "{n} kohdetta"

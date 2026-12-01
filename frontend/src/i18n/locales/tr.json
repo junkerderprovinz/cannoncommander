@@ -4749,6 +4749,7 @@
     "noFolder": "Bu klasör yok",
     "copy": "Kopyala",
     "copied": "Kopyalandı",
+    "more": "Diğer işlemler",
     "objects": {
       "one": "{n} öğe",
       "other": "{n} öğe"

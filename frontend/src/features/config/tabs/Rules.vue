@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { pathField } from '@/ui/picker';
-import { selectOptions } from '@/ui/kit';
+import { rowAction, rowMenu, selectOptions } from '@/ui/kit';
 import { Select } from '@glimstone/vue/Select';
-import { Button, Card, EmptyState, FieldRow, FieldRowGroup, IconButton, InfoBubble, ListRow, PathField, Pill, type PillTone } from '@glimstone/vue';
+import { Button, Card, EmptyState, FieldRow, FieldRowGroup, InfoBubble, ListRow, PathField, Pill, type PillTone } from '@glimstone/vue';
 import { onMounted, reactive, ref, watch } from 'vue';
 import { admin, type Rule, type User, type Verdict } from '@/api/admin';
 import { G, glyphComponent } from '@/core/glyphs';
@@ -67,6 +67,12 @@ function remove(i: number) {
   quietly(rules.value.filter((_, k) => k !== i));
   toast(c('rules.removed'), 'ok', { label: c('undo'), run: () => { quietly(before); } });
 }
+// The first rule cannot move up and the last cannot move down.
+const ruleMenu = (i: number) => rowMenu(
+  i > 0 && [c('rules.up'), 'IconMoveUp', () => move(i, -1)],
+  i < rules.value.length - 1 && [c('rules.down'), 'IconMoveDown', () => move(i, 1)],
+  [c('remove'), 'IconTrash', () => remove(i)],
+);
 const edit = (i: number | null) => win({ title: i == null ? c('rules.add') : c('rules.edit'), body: RuleWin, props: { index: i, rules: rules.value, users: users.value, save } });
 </script>
 
@@ -77,15 +83,9 @@ const probeState = { who: 'anna', path: '/mnt/user/backups' };
 <template>
   <Card :title="c('rules.title')">
     <div v-if="rules.length" class="a-list">
-      <ListRow v-for="(r, i) in rules" :key="i" :name="r.path" mono :data-open="i" @click="edit(i)">
+      <ListRow v-for="(r, i) in rules" :key="i" :name="r.path" mono :data-open="i" :action="rowAction([c('edit'), 'IconPencil', () => edit(i)])" :menu="ruleMenu(i)" @click="edit(i)">
         <template #tile><G :n="ruleGlyph(r.rule)" /></template>
         <template #badges><Pill>{{ whoName(r.who, users) }}</Pill><Pill tone="state">{{ ruleName(r.rule) }}</Pill></template>
-        <template #actions>
-          <IconButton :absent="i === 0" :glyph="glyphComponent('IconMoveUp')" :tip="c('rules.up')" @click="move(i, -1)" />
-          <IconButton :absent="i === rules.length - 1" :glyph="glyphComponent('IconMoveDown')" :tip="c('rules.down')" @click="move(i, 1)" />
-          <IconButton :glyph="glyphComponent('IconPencil')" :tip="c('edit')" @click="edit(i)" />
-          <IconButton :glyph="glyphComponent('IconTrash')" :tip="c('remove')" @click="remove(i)" />
-        </template>
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconShieldOn')" :title="c('rules.none')" />

@@ -5,6 +5,7 @@
   "noFolder": "Diesen Ordner gibt es nicht",
   "copy": "Kopieren",
   "copied": "Kopiert",
+  "more": "Weitere Aktionen",
   "objects": {
     "one": "{n} Objekt",
     "other": "{n} Objekte"

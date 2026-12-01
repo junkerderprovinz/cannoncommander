@@ -4749,6 +4749,7 @@
     "noFolder": "Deze map bestaat niet",
     "copy": "Kopiëren",
     "copied": "Gekopieerd",
+    "more": "Meer acties",
     "objects": {
       "one": "{n} item",
       "other": "{n} items"

@@ -4749,6 +4749,7 @@
     "noFolder": "Este cartafol non existe",
     "copy": "Copiar",
     "copied": "Copiado",
+    "more": "Máis accións",
     "objects": {
       "one": "{n} elemento",
       "other": "{n} elementos"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Card, EmptyState, FieldRow, IconButton, ListRow, Pill } from '@glimstone/vue';
+import { Button, Card, EmptyState, FieldRow, ListRow, Pill } from '@glimstone/vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { admin, type Device, type IndexState, type Source } from '@/api/admin';
 import { run } from '@/core/actions';
@@ -9,6 +9,7 @@ import { toast } from '@/core/toast';
 import { go } from '@/core/views';
 import { win } from '@/core/windows';
 import { ago, attempt, c, cn, confirmWin, fail, soon } from '@/features/config/shared';
+import { rowAction, rowMenu } from '@/ui/kit';
 import SourceWin from '../wins/SourceWin.vue';
 
 const sources = ref<Source[]>([]);
@@ -59,6 +60,11 @@ async function reindex(s?: Source) {
   await load();
 }
 
+// A source is read again only once it has an index and nothing reads it at the moment.
+const sourceMenu = (s: Source) => rowMenu(
+  hasIndex(s) && !busy(stateOf(s)) && [c('sources.reindex'), 'IconRefresh', () => reindex(s)],
+  [c('remove'), 'IconTrash', () => remove(s)],
+);
 function edit(s: Source | null) {
   win({ title: s ? c('sources.edit') : c('sources.add'), body: SourceWin, props: { source: s, all: sources.value, saved: load } });
 }
@@ -79,7 +85,7 @@ function remove(s: Source) {
 <template>
   <Card :title="c('sources.title')">
     <div v-if="sources.length" class="a-list">
-      <ListRow v-for="(s, i) in sources" :key="s.path" :name="s.name" :tip="rowTip(s)" :data-open="i" @click="edit(s)">
+      <ListRow v-for="(s, i) in sources" :key="s.path" :name="s.name" :tip="rowTip(s)" :data-open="i" :action="rowAction([c('edit'), 'IconPencil', () => edit(s)])" :menu="sourceMenu(s)" @click="edit(s)">
         <template #tile><G :n="glyph(s)" /></template>
         <template #badges>
           <Pill class="mono">{{ s.path }}</Pill>
@@ -87,11 +93,6 @@ function remove(s: Source) {
           <template v-else-if="hasIndex(s)"><Pill>{{ fmtSize(stateOf(s)!.size) }}</Pill><Pill class="glim-num">{{ cn(stateOf(s)!.files, 'sources.files') }}</Pill></template>
           <Pill v-else tone="state">{{ c('sources.noIndex') }}</Pill>
           <Pill v-if="s.readOnly" tone="state">{{ c('sources.readOnly') }}</Pill>
-        </template>
-        <template #actions>
-          <IconButton :absent="!hasIndex(s) || busy(stateOf(s))" :glyph="glyphComponent('IconRefresh')" :tip="c('sources.reindex')" @click="reindex(s)" />
-          <IconButton :glyph="glyphComponent('IconPencil')" :tip="c('edit')" :data-open="i" @click="edit(s)" />
-          <IconButton :glyph="glyphComponent('IconTrash')" :tip="c('remove')" @click="remove(s)" />
         </template>
       </ListRow>
     </div>

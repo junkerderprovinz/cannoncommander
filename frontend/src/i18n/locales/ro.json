@@ -4901,6 +4901,7 @@
     "noFolder": "Acest dosar nu există",
     "copy": "Copiază",
     "copied": "Copiat",
+    "more": "Mai multe acțiuni",
     "objects": {
       "one": "{n} element",
       "few": "{n} elemente",

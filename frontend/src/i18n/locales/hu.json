@@ -4749,6 +4749,7 @@
     "noFolder": "Ez a mappa nem létezik",
     "copy": "Másolás",
     "copied": "Másolva",
+    "more": "További műveletek",
     "objects": {
       "one": "{n} elem",
       "other": "{n} elem"

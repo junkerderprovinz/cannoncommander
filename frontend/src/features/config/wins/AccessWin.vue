@@ -8,6 +8,7 @@ import { fmtDate } from '@/core/format';
 import { G, glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { attempt, ago, c, confirmWin } from '@/features/config/shared';
+import { rowAction } from '@/ui/kit';
 import { device } from '../sessions';
 
 const props = defineProps<{ user: User; changed: () => void }>();
@@ -52,28 +53,28 @@ const tokenTip = (t: Token) => c('security.tokenCreated', { date: fmtDate(t.crea
 <template>
   <SubCard :title="c('security.sessions')">
     <div v-if="sessions.length" class="a-rows">
-      <ListRow v-for="s in sessions" :key="s.id" steady :name="device(s.userAgent).name" :meta="[s.ip, ago(s.seen)].join(' · ')" :tip="c('access.since', { date: fmtDate(s.created) })">
+      <ListRow v-for="s in sessions" :key="s.id" steady :name="device(s.userAgent).name" :meta="[s.ip, ago(s.seen)].join(' · ')" :tip="c('access.since', { date: fmtDate(s.created) })"
+        :action="rowAction([c('security.signOut'), 'IconSignOut', () => signOut(s)])">
         <template #tile><G :n="device(s.userAgent).g" /></template>
-        <template #actions><Button compact tone="subtle" :label="c('security.signOut')" label-key="IconSignOut" data-acc-session @click="signOut(s)" /></template>
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconBrowser')" :title="c('access.noSessions')" />
   </SubCard>
   <SubCard :title="c('security.tokens')">
     <div v-if="tokens.length" class="a-rows">
-      <ListRow v-for="t in tokens" :key="t.id" steady :name="t.name" :meta="t.last ? c('security.used', { ago: ago(t.last) }) : c('security.neverUsed')" :tip="tokenTip(t)">
+      <ListRow v-for="t in tokens" :key="t.id" steady :name="t.name" :meta="t.last ? c('security.used', { ago: ago(t.last) }) : c('security.neverUsed')" :tip="tokenTip(t)"
+        :action="rowAction([c('security.revoke'), 'IconKeyRevoke', () => revoke(t)])">
         <template #tile><G n="IconKey" /></template>
         <template #badges><Badge size="small">{{ t.rights === 'rw' ? c('security.readWrite') : c('security.read') }}</Badge></template>
-        <template #actions><Button compact tone="subtle" :label="c('security.revoke')" label-key="IconKeyRevoke" data-acc-token @click="revoke(t)" /></template>
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconKey')" :title="c('access.noTokens')" />
   </SubCard>
   <SubCard :title="c('security.passkeys')">
     <div v-if="passkeys.length" class="a-rows">
-      <ListRow v-for="p in passkeys" :key="p.id" steady :name="p.name" :meta="[p.origin, p.last ? c('security.used', { ago: ago(p.last) }) : c('security.neverUsed')].join(' · ')" :tip="c('security.passkeyTip', { origin: p.origin })">
+      <ListRow v-for="p in passkeys" :key="p.id" steady :name="p.name" :meta="[p.origin, p.last ? c('security.used', { ago: ago(p.last) }) : c('security.neverUsed')].join(' · ')" :tip="c('security.passkeyTip', { origin: p.origin })"
+        :action="rowAction([c('remove'), 'IconTrash', () => removePasskey(p)])">
         <template #tile><G n="IconKey" /></template>
-        <template #actions><Button compact tone="subtle" :label="c('remove')" label-key="IconTrash" data-acc-passkey @click="removePasskey(p)" /></template>
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconKey')" :title="c('access.noPasskeys')" />

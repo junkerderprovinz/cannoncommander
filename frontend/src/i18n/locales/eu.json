@@ -4740,6 +4740,7 @@
     "noFolder": "Karpeta hau ez dago",
     "copy": "Kopiatu",
     "copied": "Kopiatuta",
+    "more": "Ekintza gehiago",
     "objects": {
       "one": "{n} elementu",
       "other": "{n} elementu"

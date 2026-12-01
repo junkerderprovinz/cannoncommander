@@ -5,6 +5,7 @@
   "noFolder": "This folder does not exist",
   "copy": "Copy",
   "copied": "Copied",
+  "more": "More actions",
   "objects": {
     "one": "{n} item",
     "other": "{n} items"

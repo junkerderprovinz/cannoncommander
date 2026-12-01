@@ -4749,6 +4749,7 @@
     "noFolder": "Þessi mappa er ekki til",
     "copy": "Afrita",
     "copied": "Afritað",
+    "more": "Fleiri aðgerðir",
     "objects": {
       "one": "{n} atriði",
       "other": "{n} atriði"

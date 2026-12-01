@@ -1,7 +1,7 @@
 // What the tool windows share, as the prototype's b-00-kit.js holds it for them: counted words, copying, back and
 // forward for a window that walks through folders, and the foot row that follows the window's state.
 import { copyText as writeClipboard } from '@glimstone/core';
-import type { SelectorItem, SelectOption } from '@glimstone/vue';
+import type { ListRowAction, ListRowMenu, MenuItem, SelectorItem, SelectOption } from '@glimstone/vue';
 import { glyphComponent } from '@/core/glyphs';
 import { winNav } from '@/core/nav';
 import { toast } from '@/core/toast';
@@ -16,6 +16,15 @@ export const segItems = <V extends string | number>(choices: readonly Choice<V>[
 export const selectOptions = <V extends string>(choices: readonly Choice<V>[]): SelectOption<V>[] => choices.map(([value, label, g]) => ({ value, label, glyph: g ? glyphComponent(g) : undefined }));
 
 export { num, plural } from '@/i18n';
+
+// A list row's one action in view and the rest behind its More button, written as [label, glyph name, run]. A row whose
+// menu would be empty gets no More button.
+type RowStep = readonly [label: string, glyph: string, run: () => void];
+export const rowAction = ([label, g, run]: RowStep): ListRowAction => ({ label, labelKey: g, glyph: glyphComponent(g), onClick: run });
+export function rowMenu(...steps: (RowStep | false | undefined)[]): ListRowMenu | undefined {
+  const items: MenuItem[] = steps.filter((x): x is RowStep => !!x).map(([label, g, run]) => ({ label, glyph: glyphComponent(g), onSelect: run }));
+  return items.length ? { label: t('ui.more'), items } : undefined;
+}
 
 // The warning shake of a field or button, started over when it is still running.
 export function shake(el: Element | null | undefined) {

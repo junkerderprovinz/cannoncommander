@@ -4749,6 +4749,7 @@
     "noFolder": "Seda kausta pole olemas",
     "copy": "Kopeeri",
     "copied": "Kopeeritud",
+    "more": "Rohkem toiminguid",
     "objects": {
       "one": "{n} üksus",
       "other": "{n} üksust"

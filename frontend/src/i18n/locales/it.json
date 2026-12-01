@@ -4901,6 +4901,7 @@
     "noFolder": "Questa cartella non esiste",
     "copy": "Copia",
     "copied": "Copiato",
+    "more": "Altre azioni",
     "objects": {
       "one": "{n} elemento",
       "many": "{n} elementi",

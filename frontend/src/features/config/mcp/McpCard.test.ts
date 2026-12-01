@@ -177,7 +177,9 @@ describe('the MCP server card', () => {
     await click(others.querySelector('[data-mcp="write"]'));
     expect(winStack).toHaveLength(0);
     expect(sent).toEqual([]);
-    await click(others.querySelector('[data-mcp="revoke"]'));
+    // Revoking stands behind the row's More button.
+    await click(others.querySelector('.glim-list-row-more'));
+    await click([...document.querySelectorAll('.glim-menu [role="menuitem"]')].find((m) => m.textContent?.includes('Widerrufen')) ?? null);
     await click(primary());
     expect(sent).toEqual([{ method: 'POST', path: '/mcp/keys/b0000000000000000000000000000000/revoke', body: {} }]);
   });

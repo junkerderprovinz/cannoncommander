@@ -4901,6 +4901,7 @@
     "noFolder": "Ce dossier n'existe pas",
     "copy": "Copier",
     "copied": "Copié",
+    "more": "Plus d'actions",
     "objects": {
       "one": "{n} élément",
       "many": "{n} éléments",

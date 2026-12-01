@@ -4749,6 +4749,7 @@
     "noFolder": "Den här mappen finns inte",
     "copy": "Kopiera",
     "copied": "Kopierat",
+    "more": "Fler åtgärder",
     "objects": {
       "one": "{n} objekt",
       "other": "{n} objekt"

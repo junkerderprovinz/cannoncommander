@@ -5053,6 +5053,7 @@
     "noFolder": "Tato složka neexistuje",
     "copy": "Kopírovat",
     "copied": "Zkopírováno",
+    "more": "Další akce",
     "objects": {
       "one": "{n} položka",
       "few": "{n} položky",

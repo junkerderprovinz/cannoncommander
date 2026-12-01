@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card, EmptyState, IconButton, ListRow, Pill } from '@glimstone/vue';
+import { Card, EmptyState, ListRow, Pill } from '@glimstone/vue';
 import { onMounted, ref } from 'vue';
 import { admin, type Share } from '@/api/admin';
 import { DAY, now } from '@/core/format';
@@ -8,7 +8,7 @@ import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { useUser } from '@/stores/user';
 import { ago, c, cn } from '@/features/config/shared';
-import { copyText } from '@/ui/kit';
+import { copyText, rowAction, rowMenu } from '@/ui/kit';
 import ShareWin from '../wins/ShareWin.vue';
 
 const shares = ref<Share[]>([]);
@@ -32,7 +32,8 @@ const edit = (s: Share) => win({ title: c('shares.share'), body: ShareWin, props
 <template>
   <Card :title="c('shares.title')">
     <div v-if="shares.length" class="a-list">
-      <ListRow v-for="(s, i) in shares" :key="s.id" :name="name(s)" :tip="s.paths.join(', ')" :data-open="i" @click="edit(s)">
+      <ListRow v-for="(s, i) in shares" :key="s.id" :name="name(s)" :tip="s.paths.join(', ')" :data-open="i"
+        :action="rowAction([c('shares.copyLink'), 'IconCopy', () => copyText(s.url)])" :menu="rowMenu([c('edit'), 'IconPencil', () => edit(s)], [c('shares.revoke'), 'IconUnlink', () => revoke(s)])" @click="edit(s)">
         <template #tile><G :n="glyph(s)" /></template>
         <template #badges>
           <Pill v-if="s.state === 'exhausted'" tone="state">{{ c('shares.exhausted') }}</Pill>
@@ -42,11 +43,6 @@ const edit = (s: Share) => win({ title: c('shares.share'), body: ShareWin, props
           <Pill v-if="s.password">{{ c('shares.password') }}</Pill>
           <Pill v-if="s.limit" class="glim-num">{{ cn(s.limit, 'shares.limit') }}</Pill>
           <Pill class="glim-num">{{ cn(s.views, 'shares.views') }}</Pill>
-        </template>
-        <template #actions>
-          <IconButton :glyph="glyphComponent('IconCopy')" :tip="c('shares.copyLink')" @click="copyText(s.url)" />
-          <IconButton :glyph="glyphComponent('IconPencil')" :tip="c('edit')" :data-open="i" @click="edit(s)" />
-          <IconButton :glyph="glyphComponent('IconUnlink')" :tip="c('shares.revoke')" :data-revoke="i" @click="revoke(s)" />
         </template>
       </ListRow>
     </div>
