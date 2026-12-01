@@ -395,7 +395,11 @@ func (e *env) tool(s *mcp.ClientSession, name string, args map[string]any) (map[
 	if err != nil {
 		e.t.Fatalf("%s: %v", name, err)
 	}
-	out, _ := res.StructuredContent.(map[string]any)
+	// The SDK keeps numbers as json.Number; a JSON client sees float64.
+	var out map[string]any
+	if b, err := json.Marshal(res.StructuredContent); err == nil {
+		json.Unmarshal(b, &out)
+	}
 	if res.IsError {
 		body, _ := out["error"].(map[string]any)
 		code, _ := body["code"].(string)
