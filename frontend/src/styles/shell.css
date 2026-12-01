@@ -1,9 +1,16 @@
-/* GlimStone's SettingsNav, the shortcut grid and the screen reader's live region. The page scrolls as one, and the
-   nav keeps to its top while it does. */
-/* On a wide screen the page reaches down to the margin, as the panels do. A phone keeps its room for the bottom bar. */
+/* GlimStone's SettingsNav, the shortcut grid and the screen reader's live region. The column of pages and the page
+   beside it scroll on their own, so a long page never carries the column out of sight. */
+.page-app .page:has(.settings) { overflow: hidden; }
+/* On a wide screen the settings reach down to the margin, as the panels do. A phone keeps its room for the bottom bar. */
 @media (min-width: 761px) { .page-app:has(.settings) { padding-bottom: var(--gut); } }
-.settings { padding: 1.5rem 1.5rem 2rem; }
-.settings-col { max-width: 52rem; display: flex; flex-direction: column; gap: 2.5rem; }
+.settings { height: 100%; padding: .75rem 1.5rem 0; }
+.settings > .glim-settings-nav { max-height: 100%; }
+.settings > .glim-settings-page { align-self: stretch; min-height: 0; overflow: auto; padding: 0 .75rem 2rem; }
+.settings-col { max-width: 52rem; display: flex; flex-direction: column; gap: 2.5rem; padding-top: .8rem; }
+@media (max-width: 760px) { .settings { padding: .5rem 0 0; } .settings > .glim-settings-page { padding-inline: .25rem; } }
+/* A page without an href is a button, and a button centres its words. GlimStone's next patch starts them at the glyph
+   as well. */
+.glim-settings-tile > .glim-sel-tile-label { text-align: start; }
 /* Beside the page the settings follow the labels' tabs axis: glyphs alone narrow the column to them, reactive shows the
    words of the open page and the one under the pointer, and words alone drop the glyph. A phone's list keeps both. */
 @container glim-settings (width >= 36rem) {

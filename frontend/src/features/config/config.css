@@ -1,8 +1,5 @@
 /* The settings tabs, their windows and the activity page, as the prototype draws them. */
 .a-list { display: flex; flex-direction: column; gap: 2px; margin: 0 -.5rem; }
-/* A row's values stay at the right edge whether or not it has the pointer, and its buttons come in to their left. */
-.a-list > .glim-list-row > .glim-list-row-actions { order: 1; }
-.a-list > .glim-list-row > .glim-list-row-badges { order: 2; }
 /* Lists of the sign-in tile's kind, people and their ways in, with the buttons always in view. */
 .a-rows { display: flex; flex-direction: column; gap: var(--space-2); }
 .a-conns { display: flex; flex-direction: column; gap: .5rem; }

@@ -19,17 +19,20 @@ const laidOut = (row: Element) => [...row.children]
   .map(({ el }) => el.className.replace(/^glim-list-row-(\w+).*$/, '$1'));
 
 describe('a settings row', () => {
-  it('keeps its values at the right edge and brings its buttons in to their left', () => {
+  it('keeps its values beside its name and its action and More button at its end', () => {
     sheet(join(SRC, '..', 'node_modules', '@glimstone', 'core', 'tokens.css'));
     sheet(join(SRC, 'features', 'config', 'config.css'));
     const host = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'a-list' }));
     createApp({
-      render: () => h(ListRow, { name: 'Shares' }, {
+      render: () => h(ListRow, {
+        name: 'Shares',
+        action: { label: 'Bearbeiten', labelKey: null, onClick: () => {} },
+        menu: { label: 'Weitere Aktionen', items: [{ label: 'Entfernen' }] },
+      }, {
         tile: () => h('span'),
         badges: () => h(Pill, null, () => '/mnt/user'),
-        actions: () => h('button', { type: 'button' }, 'edit'),
       }),
     }).mount(host);
-    expect(laidOut(host.querySelector('.glim-list-row')!)).toEqual(['tile', 'name', 'actions', 'badges']);
+    expect(laidOut(host.querySelector('.glim-list-row')!)).toEqual(['tile', 'name', 'badges', 'end']);
   });
 });
