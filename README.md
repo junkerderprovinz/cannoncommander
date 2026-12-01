@@ -27,7 +27,7 @@ Two panels, F5 to copy, and an interface so polished you will catch yourself tid
 
 <!-- docs-button: written by scripts/gen_download_buttons.py -->
 <p align="center">
-  <a href="https://junkerderprovinz.github.io/cannoncommander/"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(-23.082,-20.153,1056.444,285.606))" alt="Read the documentation" width="200.773" height="54.278"></a>
+  <a href="https://junkerderprovinz.github.io/cannoncommander/"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(-23.082,-20.153,1056.444,285.606))" alt="Read the documentation" width="200.773" height="54.278"></a>
 </p>
 <!-- /docs-button -->
 
@@ -55,27 +55,31 @@ Two panels, F5 to copy, and an interface so polished you will catch yourself tid
   <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/group-server-dark.svg"><img src=".github/assets/sections/group-server.svg" alt="Server" width="100%"></picture>
 </p>
 <p align="center">
-  <a href="https://ca.unraid.net/apps?q=cannoncommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(1059.918,-20.153,888.064,285.606))" alt="Install from Unraid&#x27;s Community Applications" width="168.773" height="54.278"></a>
-  <a href="https://mos-official.net/apps.html?search=CannonCommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(1973.918,-20.153,888.064,285.606))" alt="Install from the MOS Hub" width="168.773" height="54.278"></a>
-  <a href="https://github.com/junkerderprovinz/zimaos-apps#cannoncommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(2887.918,-20.153,888.064,285.606))" alt="Install from the ZimaOS and CasaOS store" width="168.773" height="54.278"></a>
-  <a href="https://github.com/junkerderprovinz/umbrel-apps#install"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(3801.918,-20.153,888.064,285.606))" alt="Install from the umbrelOS community app store" width="168.773" height="54.278"></a>
+  <a href="https://ca.unraid.net/apps?q=cannoncommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(1059.918,-20.153,888.064,285.606))" alt="Install from Unraid&#x27;s Community Applications" width="168.773" height="54.278"></a>
+  <a href="https://mos-official.net/apps.html?search=CannonCommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(1973.918,-20.153,888.064,285.606))" alt="Install from the MOS Hub" width="168.773" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/zimaos-apps#cannoncommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(2887.918,-20.153,888.064,285.606))" alt="Install from the ZimaOS and CasaOS store" width="168.773" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/umbrel-apps#install"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(3801.918,-20.153,888.064,285.606))" alt="Install from the umbrelOS community app store" width="168.773" height="54.278"></a>
   <br>
-  <a href="https://github.com/junkerderprovinz/truenas-apps#cannoncommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(4715.918,-20.153,888.064,285.606))" alt="Install on TrueNAS with a ready-made YAML file" width="168.773" height="54.278"></a>
-  <a href="#proxmox-ve"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(5629.918,-20.153,888.064,285.606))" alt="Run it on Proxmox VE" width="168.773" height="54.278"></a>
-  <a href="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/compose.yaml"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(6543.918,-20.153,888.064,285.606))" alt="Download the docker-compose file" width="168.773" height="54.278"></a>
-  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(7457.918,-20.153,888.064,285.606))" alt="Download the source archive" width="168.773" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/truenas-apps#cannoncommander"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(4715.918,-20.153,888.064,285.606))" alt="Install on TrueNAS with a ready-made YAML file" width="168.773" height="54.278"></a>
+  <a href="#proxmox-ve"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(5629.918,-20.153,888.064,285.606))" alt="Run it on Proxmox VE" width="168.773" height="54.278"></a>
+  <a href="#synology"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(6543.918,-20.153,888.064,285.606))" alt="Run it on a Synology NAS" width="168.773" height="54.278"></a>
+  <a href="#qnap"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(7457.918,-20.153,888.064,285.606))" alt="Run it on a QNAP NAS" width="168.773" height="54.278"></a>
+  <br>
+  <a href="#ugreen"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(8371.918,-20.153,888.064,285.606))" alt="Run it on a UGREEN NAS" width="168.773" height="54.278"></a>
+  <a href="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/compose.yaml"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(9285.918,-20.153,888.064,285.606))" alt="Download the docker-compose file" width="168.773" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(10199.918,-20.153,888.064,285.606))" alt="Download the source archive" width="168.773" height="54.278"></a>
 </p>
 <br>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/group-desktop-dark.svg"><img src=".github/assets/sections/group-desktop.svg" alt="Desktop" width="100%"></picture>
 </p>
 <p align="center">
-  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-windows-amd64-installer.exe"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(8371.918,-20.153,864.982,285.606))" alt="Download for Windows" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-windows-arm64-installer.exe"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(9309,-20.153,480.865,285.606))" alt="Download for Windows on ARM" width="91.387" height="54.278"></a>
-  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-macos-universal.zip"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(9815.918,-20.153,888.064,285.606))" alt="Download for macOS on Apple silicon or Intel" width="168.773" height="54.278"></a>
-  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64-installer"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(10729.918,-20.153,864.982,285.606))" alt="Download for Linux" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64-installer"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(11667,-20.153,480.865,285.606))" alt="Download for Linux on ARM" width="91.387" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-windows-amd64-installer.exe"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(11113.918,-20.153,864.982,285.606))" alt="Download for Windows" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-windows-arm64-installer.exe"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(12051,-20.153,480.865,285.606))" alt="Download for Windows on ARM" width="91.387" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-macos-universal.zip"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(12557.918,-20.153,888.064,285.606))" alt="Download for macOS on Apple silicon or Intel" width="168.773" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64-installer"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(13471.918,-20.153,864.982,285.606))" alt="Download for Linux" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64-installer"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(14409,-20.153,480.865,285.606))" alt="Download for Linux on ARM" width="91.387" height="54.278"></a>
   <br>
-  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64.AppImage"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(12173.918,-20.153,864.982,285.606))" alt="Download the AppImage" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64.AppImage"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(13111,-20.153,480.865,285.606))" alt="Download the AppImage for ARM" width="91.387" height="54.278"></a>
-  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64.flatpak"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(13617.918,-20.153,864.982,285.606))" alt="Download the Flatpak" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64.flatpak"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(14555,-20.153,480.865,285.606))" alt="Download the Flatpak for ARM" width="91.387" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64.AppImage"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(14915.918,-20.153,864.982,285.606))" alt="Download the AppImage" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64.AppImage"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(15853,-20.153,480.865,285.606))" alt="Download the AppImage for ARM" width="91.387" height="54.278"></a>
+  <a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64.flatpak"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(16359.918,-20.153,864.982,285.606))" alt="Download the Flatpak" width="164.387" height="54.278"></a><a href="https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64.flatpak"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(17297,-20.153,480.865,285.606))" alt="Download the Flatpak for ARM" width="91.387" height="54.278"></a>
 </p>
 <!-- /download-buttons -->
 
@@ -93,9 +97,9 @@ If it has earned a place on your server, toss a coin to your knight: it helps co
 
 <!-- give-buttons: written by scripts/gen_download_buttons.py -->
 <p align="center">
-  <a href="https://buymeacoffee.com/junkerderprovinz"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(15061.918,-20.153,888.064,285.606))" alt="Buy me a coffee" width="168.773" height="54.278"></a>
-  <a href="https://www.paypal.com/donate/?hosted_button_id=76FVV52TKXTUS"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(15975.918,-20.153,888.064,285.606))" alt="PayPal" width="168.773" height="54.278"></a>
-  <a href="https://junkerderprovinz.github.io/junkerderprovinz/"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=4d8cda6323fe#svgView(viewBox(16889.918,-20.153,888.064,285.606))" alt="Donate with crypto" width="168.773" height="54.278"></a>
+  <a href="https://buymeacoffee.com/junkerderprovinz"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(17803.918,-20.153,888.064,285.606))" alt="Buy me a coffee" width="168.773" height="54.278"></a>
+  <a href="https://www.paypal.com/donate/?hosted_button_id=76FVV52TKXTUS"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(18717.918,-20.153,888.064,285.606))" alt="PayPal" width="168.773" height="54.278"></a>
+  <a href="https://junkerderprovinz.github.io/junkerderprovinz/"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/download-buttons/buttons.svg?v=b87eca061e7d#svgView(viewBox(19631.918,-20.153,888.064,285.606))" alt="Donate with crypto" width="168.773" height="54.278"></a>
 </p>
 <!-- /give-buttons -->
 
@@ -265,6 +269,9 @@ CannonCommander started from the code of [FileBrowser Quantum](https://github.co
 - **MOS, ZimaOS, CasaOS and umbrelOS:** install it from their app stores. [Guide](https://junkerderprovinz.github.io/cannoncommander/getting-started/app-stores/)
 - **Any Docker host:** use [compose.yaml](compose.yaml) or `docker run`. [Guide](https://junkerderprovinz.github.io/cannoncommander/getting-started/docker/)
 - **Windows, macOS and Linux:** take the desktop app from the buttons above. [Guide](https://junkerderprovinz.github.io/cannoncommander/desktop-app/)
+- **Synology:** see [Synology](#synology) below.
+- **QNAP:** see [QNAP](#qnap) below.
+- **UGREEN:** see [UGREEN](#ugreen) below.
 - **Proxmox:** see [Proxmox VE](#proxmox-ve) below.
 
 ### Proxmox VE
@@ -292,6 +299,26 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/Proxmo
 ```
 
 For a virtual machine instead, take `vm/docker-vm.sh` from the same place.
+
+### Synology
+
+In Container Manager (DSM 7.2 or newer), open **Project** and click **Create**. Pick a folder for CannonCommander and upload [compose.yaml](compose.yaml). Container Manager does not create missing folders, so create `appdata` in that folder in File Station first.
+
+### QNAP
+
+In Container Station, open **Applications** and click **Create**. Paste [compose.yaml](compose.yaml) and point `./appdata` at a share, for example `/share/Container/cannoncommander`.
+
+### UGREEN
+
+In the Docker app of UGOS Pro, open **Project** and click **Create**. Pick a folder for CannonCommander and paste [compose.yaml](compose.yaml).
+
+The file shows the folders below `/mnt/user`, the way Unraid lays out its shares, so swap `"/mnt:/mnt"` for the folder that holds yours: `"/volume1:/mnt/user"` on a Synology or UGREEN, `"/share/CACHEDEV1_DATA:/mnt/user"` on a QNAP. One line per share works too, such as `"/volume1/media:/mnt/user/media"`.
+
+Set `PUID` and `PGID` to your own user's IDs: `id` over SSH shows them, and the first user on a Synology is usually 1026 in group 100. With the 1000 from the file, whatever CannonCommander creates belongs to another user, and you cannot change it over SMB.
+
+`/dev/fuse`, `SYS_ADMIN` and `apparmor:unconfined` are there for remote storage through rclone. If your NAS refuses them, delete those lines, and everything apart from remote storage keeps working.
+
+<sub>The Synology logo is a trademark of Synology Inc. and the QNAP logo a trademark of QNAP Systems, Inc., both registered in Taiwan and other regions.</sub>
 
 Then open port 8480. CannonCommander opens without a sign-in until you set a password under **Settings > Account & security**. [First start](https://junkerderprovinz.github.io/cannoncommander/getting-started/first-start/)
 

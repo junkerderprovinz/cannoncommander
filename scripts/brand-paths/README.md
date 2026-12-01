@@ -16,12 +16,14 @@ icons are **CC BY 4.0**, which asks for attribution and nothing else. Copyright
 **CC0 1.0**, and Flatpak's mark itself is **CC BY 3.0**
 (<https://flatpak.org/press>).
 
-**Simple Icons** (<https://simpleicons.org>): `proxmox.txt` and `truenas.txt`,
-its `proxmox.svg` and `truenas.svg`. The paths are **CC0 1.0**.
+**Simple Icons** (<https://simpleicons.org>): `proxmox.txt`, `truenas.txt`,
+`synology.txt` and `qnap.txt`, its `proxmox.svg`, `truenas.svg`, `synology.svg`
+and `qnap.svg`. The paths are **CC0 1.0**. Synology's and QNAP's wordmarks stand
+alone on their buttons, as their logo guides ask.
 
 **Dashboard Icons** (`homarr-labs/dashboard-icons`,
 <https://dashboardicons.com>): `unraid.txt`, its `unraid.svg` with the gradient
-left out, since the button draws it in one ink, and `umbrel.txt`. **Apache-2.0**, whose text is
+left out, since the button draws it in one ink, `umbrel.txt` and `ugreen.txt`. **Apache-2.0**, whose text is
 beside this file as `LICENSE-dashboard-icons.txt`. Copyright the Homarr Labs
 team and contributors.
 
@@ -55,10 +57,10 @@ company's product is left out, and that provider shows a glyph instead.
 
 ## Trademarks
 
-Docker, Unraid, MOS, ZimaOS, Umbrel, Proxmox, TrueNAS, Windows, Apple, Linux,
-Flatpak and every provider mark are trademarks of their owners. Each mark sits
+Docker, Unraid, MOS, ZimaOS, Umbrel, Proxmox, Synology, QNAP, UGREEN, TrueNAS,
+Windows, Apple, Linux, Flatpak and every provider mark are trademarks of their owners. Each mark sits
 on the button for that platform or the tile that connects to that service,
 unmodified apart from its colour, to name it, and nothing here claims
 endorsement by or affiliation with Docker, Lime Technology, MOS, IceWhale,
-Umbrel, Proxmox, iXsystems, Microsoft, Apple, Linus Torvalds, the Flatpak
+Umbrel, Proxmox, Synology, QNAP, UGREEN, iXsystems, Microsoft, Apple, Linus Torvalds, the Flatpak
 project or any of the providers.

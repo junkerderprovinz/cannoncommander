@@ -27,6 +27,9 @@ BUTTONS = {
     "truenas-yaml": "https://github.com/junkerderprovinz/truenas-apps#cannoncommander",
     "compose": "https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/compose.yaml",
     "proxmox": "#proxmox-ve",
+    "synology": "#synology",
+    "qnap": "#qnap",
+    "ugreen": "#ugreen",
     # A release's "Source code (zip)" is the whole repository at that tag, and
     # GitHub gives the newest one no fixed address, so this leads to the release
     # that lists it.
