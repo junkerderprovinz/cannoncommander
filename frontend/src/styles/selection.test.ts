@@ -34,15 +34,19 @@ describe('a selected row in the file list', () => {
   });
 });
 
-describe('a selected row anywhere in the file manager', () => {
-  it('takes the same wash in the column view, the bookmarks and the folder tree', () => {
+describe('a selected row in the column view', () => {
+  it('takes the same wash as the file list', () => {
     expect(on('.mitem.on').map((r) => r.body).join()).toMatch(/background: var\(--accent-soft\)/);
-    expect(on('#side .glim-nav-row.glim-active').map((r) => r.body).join()).toMatch(/background-color: var\(--accent-soft\)/);
+  });
+});
+
+describe('the open place in the sidebar and the folder tree', () => {
+  it("wears GlimStone's accent fill rather than a wash of the app's own", () => {
+    expect(rules.filter((r) => /#side .*\.glim-active/.test(r.selector) && /background/.test(r.body)).map((r) => `${r.file}: ${r.selector}`)).toEqual([]);
   });
 
-  it('keeps the text and glyphs of a selected side row as on any row', () => {
-    const side = rules.filter((r) => /\.glim-active.*(\.meta|\.tree-tog|\.vmeter|\.u-moon|svg)|#side .*\.glim-active/.test(r.selector) && /accent-contrast/.test(r.body));
-    expect(side.map((r) => `${r.file}: ${r.selector}`)).toEqual([]);
+  it("sets the free space and the folder arrow beside its name in the fill's ink", () => {
+    expect(rules.filter((r) => r.selector === '#side .glim-active :is(.meta, .tree-tog)').map((r) => r.body).join()).toMatch(/color: inherit/);
   });
 });
 

@@ -19,7 +19,7 @@ describe('the arrows that open a folder in a tree', () => {
     expect(hovers.filter((r) => /background/.test(r.body)).map((r) => `${r.file}: ${r.selector}`)).toEqual([]);
   });
 
-  it('keep their own colour on the open row, which takes the wash of a selected row', () => {
-    expect(rules.filter((r) => /\.glim-active \.tree-tog/.test(r.selector)).map((r) => `${r.file}: ${r.selector}`)).toEqual([]);
+  it("take the ink of the open row, which wears the accent fill", () => {
+    expect(rules.filter((r) => /\.glim-active .*\.tree-tog/.test(r.selector)).map((r) => r.body).join()).toMatch(/color: inherit/);
   });
 });

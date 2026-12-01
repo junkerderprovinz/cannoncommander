@@ -85,12 +85,10 @@ svg { display: block; }
 .unpin svg { width: .8rem; height: .8rem; color: currentColor; }
 .glim-nav-row:hover .unpin { opacity: 1; }
 .unpin:hover { background: var(--hover); color: var(--accent-glyph); }
-/* The open place takes the same wash as a selected row in the list, with its text and glyph as on any row. */
-#side .glim-nav-row.glim-active { background-color: var(--accent-soft); color: var(--stone-text); }
-#side .glim-nav-row.glim-active svg { color: var(--accent-glyph); }
+/* The open place wears GlimStone's accent fill, and what stands beside its name takes the fill's ink. */
 .glim-active .unpin:hover { background: var(--hover); color: inherit; }
 #side .meta { font-size: 12px; font-weight: 400; color: var(--stone-text-muted); flex: none; }
-#side .glim-active .meta { color: var(--stone-text-sub); }
+#side .glim-active :is(.meta, .tree-tog) { color: inherit; }
 .glim-nav-row:has(> .drop) { background-color: var(--row-cursor); }
 #side { --nav-row-h: 2.1rem; }
 .tree-tog { width: 1.1rem; height: 1.1rem; display: grid; place-items: center; flex: none; border-radius: var(--radius-control); color: var(--stone-text-muted); }
