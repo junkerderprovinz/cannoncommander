@@ -8,9 +8,6 @@
 .settings > .glim-settings-page { align-self: stretch; min-height: 0; overflow: auto; padding: 0 .75rem 2rem; }
 .settings-col { max-width: 52rem; display: flex; flex-direction: column; gap: 2.5rem; padding-top: .8rem; }
 @media (max-width: 760px) { .settings { padding: .5rem 0 0; } .settings > .glim-settings-page { padding-inline: .25rem; } }
-/* A page without an href is a button, and a button centres its words. GlimStone's next patch starts them at the glyph
-   as well. */
-.glim-settings-tile > .glim-sel-tile-label { text-align: start; }
 /* Beside the page the settings follow the labels' tabs axis: glyphs alone narrow the column to them, reactive shows the
    words of the open page and the one under the pointer, and words alone drop the glyph. A phone's list keeps both. */
 @container glim-settings (width >= 36rem) {
