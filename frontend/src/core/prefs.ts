@@ -1,12 +1,16 @@
 // Settings per user. The copy in localStorage paints the first frame right; the server's copy follows and wins.
-import { ACCENTS, applyAccent, applyDisco, applyMotion, applyRainbow, applyShape, BOTTOM_BAR_AXIS, DEFAULT_ACCENT, DEFAULT_LABEL_MODE, labelModeChanged, RAINBOW, setLabelMode } from '@glimstone/core';
+import {
+  ACCENTS, applyAccent, applyDisco, applyGlyphs, applyLayout, applyLight, applyMotion, applyRainbow, applyShape, BOTTOM_BAR_AXIS, DEFAULT_ACCENT, DEFAULT_GLYPHS,
+  DEFAULT_LABEL_MODE, DEFAULT_LAYOUT, DEFAULT_LIGHT, labelModeChanged, RAINBOW, setLabelMode,
+} from '@glimstone/core';
 import { reactive } from 'vue';
 
 export const PREFS_KEY = 'cannoncommander-prefs';
 // An empty language has not been picked yet, and the browser's language stands for it until someone picks one.
 
 export const DEFAULT_PREFS = {
-  theme: 'system', accent: DEFAULT_ACCENT, shape: 'round', motion: 'subtle', quietToasts: false,
+  theme: 'system', accent: DEFAULT_ACCENT, shape: 'round', motion: 'subtle', light: DEFAULT_LIGHT as string, glyphs: DEFAULT_GLYPHS as string, layout: DEFAULT_LAYOUT as string,
+  quietToasts: false,
   labelsButtons: DEFAULT_LABEL_MODE, labelsSidebar: DEFAULT_LABEL_MODE, labelsTabs: DEFAULT_LABEL_MODE, labelsBottombar: DEFAULT_LABEL_MODE,
   rainbow: false, reactive: false, rotate: false, rotateSeed: 0, disco: false, tabOrder: [] as string[],
   accentPresets: ACCENTS.map((a) => a.hex), palette: [...RAINBOW], jobMode: 'serial', newsSeen: [] as string[],
@@ -66,6 +70,9 @@ export function applyPrefs(r: HTMLElement = document.documentElement) {
   applyAccent(prefs.accent);
   applyShape(prefs.shape);
   applyMotion(prefs.motion);
+  applyLight(prefs.light);
+  applyGlyphs(prefs.glyphs);
+  applyLayout(prefs.layout);
   r.dataset.density = prefs.density;
   setLabelMode('buttons', prefs.labelsButtons);
   setLabelMode('sidebar', prefs.labelsSidebar);

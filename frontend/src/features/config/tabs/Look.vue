@@ -8,7 +8,7 @@ import { prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { host } from '@/core/host';
 import { language as current, t } from '@/i18n';
-import { found, motionPressed, rainbowSwitched, shapePressed } from '../eggs';
+import { found, lightPressed, motionPressed, rainbowSwitched, shapePressed } from '../eggs';
 import { c, P } from '@/features/config/shared';
 import { pickerWords, segItems } from '@/ui/kit';
 import LanguagePicker from '../LanguagePicker.vue';
@@ -27,6 +27,10 @@ const shapes = computed(() => [['round', c('look.round'), 'IconCornerRound'], ['
   ...(prefs.shape === 'leaf' || found.leaf ? [['leaf', c('look.leaf'), 'IconCornerLeaf']] : [])] as [string, string, string][]);
 const motions = computed(() => [['off', c('look.off'), 'IconMotionOff'], ['subtle', c('look.subtle'), 'IconMotionSubtle'], ['wild', c('look.wild'), 'IconMotionWild'],
   ...(prefs.motion === 'storm' || found.storm ? [['storm', c('look.storm'), 'IconMotionStorm']] : [])] as [string, string, string][]);
+const lights = computed(() => [['off', c('look.lightOff'), 'IconLightOff'], ['edge', c('look.edge'), 'IconLightEdge'], ['glow', c('look.glow'), 'IconLightGlow'],
+  ...(prefs.light === 'stone' || found.stone ? [['stone', c('look.stone'), 'IconLightStone']] : [])] as [string, string, string][]);
+const glyphStyles = computed(() => [['filled', c('look.filled'), 'IconGlyphsFilled'], ['line', c('look.line'), 'IconGlyphsLine']] as [string, string, string][]);
+const layouts = computed(() => [['cards', c('look.cards'), 'IconLayoutCards'], ['flat', c('look.flat'), 'IconLayoutFlat']] as [string, string, string][]);
 const labelModes = computed(() => [['text', c('look.text'), 'IconLabelText'], ['textGlyph', c('look.textGlyph'), 'IconLabelTextGlyph'], ['glyph', c('look.glyph'), 'IconLabelGlyph'], ['reactive', c('look.reactive'), 'IconLabelReactive']] as [string, string, string][]);
 
 const rainbow = computed({ get: () => prefs.rainbow, set: (on: boolean) => { rainbowSwitched(on); setPref('rainbow', on); } });
@@ -89,6 +93,9 @@ function resetOrder() {
     <FieldRow :label="c('look.oled')" :hint="c('look.oledTip')"><Toggle id="a-oled" :model-value="oled" :refused="oledRefused" @update:model-value="setOled" /></FieldRow>
     <FieldRow :label="c('look.corners')" :hint="c('look.cornersTip')"><Selector id="a-shape" :model-value="prefs.shape" :items="segItems(shapes)" size="sm" activation="manual" inline button-height @press="(v) => setPref('shape', shapePressed(v, prefs.shape))" /></FieldRow>
     <FieldRow :label="c('look.motion')" :hint="c('look.motionTip')"><Selector id="a-motion" :model-value="prefs.motion" :items="segItems(motions)" size="sm" activation="manual" inline button-height @press="(v) => setPref('motion', motionPressed(v, prefs.motion))" /></FieldRow>
+    <FieldRow :label="c('look.lighting')" :hint="c('look.lightingTip')"><Selector id="a-light" :model-value="prefs.light" :items="segItems(lights)" size="sm" activation="manual" inline button-height @press="(v) => setPref('light', lightPressed(v, prefs.light))" /></FieldRow>
+    <FieldRow :label="c('look.icons')" :hint="c('look.iconsTip')"><Selector id="a-glyphs" v-model="P.glyphs" :items="segItems(glyphStyles)" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="c('look.layout')" :hint="c('look.layoutTip')"><Selector id="a-layout" v-model="P.layout" :items="segItems(layouts)" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('look.quiet')" :hint="c('look.quietTip')"><Toggle v-model="P.quietToasts" /></FieldRow>
     <FieldRow v-if="host.desktop" :label="t('shellmenu.icons')" :hint="t(host.os === 'linux' ? 'shellmenu.iconsTipLinux' : 'shellmenu.iconsTip')"><Toggle :model-value="prefs.systemIcons === true" data-pref="systemIcons" @update:model-value="(on: boolean) => setPref('systemIcons', on)" /></FieldRow>
     <SandboxRow v-if="SandboxRow && host.desktop && host.os === 'linux'" />

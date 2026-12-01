@@ -1,7 +1,7 @@
 // Motion that plays over the page rather than inside one component: a layer of its own above the panels, with
 // nothing in it that takes a click. Every piece reads its numbers from the level's dials in motion.css and takes
 // itself away when its animation ends, so a quick level and a slow one leave the page the same.
-import { glyph } from '@/core/glyphs';
+import { glyphBoth } from '@/core/glyphs';
 import { dial } from '@/core/motion';
 import { type Blast, type Burst, burst, type Picture, splinters } from './burst';
 
@@ -25,7 +25,7 @@ function host() {
 }
 
 const svg = (name: string) => {
-  const g = glyph(name);
+  const g = glyphBoth(name);
   return `<svg viewBox="${g.viewBox}" fill="currentColor">${g.svg}</svg>`;
 };
 

@@ -142,6 +142,9 @@ function glyph(g: CanvasRenderingContext2D, svg: SVGSVGElement, s: CSSStyleDecla
   copy.setAttribute('width', String(r.width));
   copy.setAttribute('height', String(r.height));
   copy.style.cssText = `color: ${s.color}; fill: ${s.fill}; stroke: ${s.stroke}; stroke-width: ${s.strokeWidth}`;
+  // As an image the copy is drawn without the page's stylesheet, so the drawing the look hides has to go.
+  const hidden = [...svg.querySelectorAll(':scope > :is(.glim-glyph-filled, .glim-glyph-line)')].map((d) => getComputedStyle(d).display === 'none');
+  copy.querySelectorAll(':scope > :is(.glim-glyph-filled, .glim-glyph-line)').forEach((d, i) => { if (hidden[i]) d.remove(); });
   const img = new Image();
   img.onload = () => {
     g.globalAlpha = alpha;

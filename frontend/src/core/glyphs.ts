@@ -1,5 +1,7 @@
 // Glyphs by name, and which glyph a file gets: the format list decides, the kind is the fallback.
+import { glyphArt } from '@glimstone/core';
 import coreGlyphs from '@glimstone/core/glyphs.json';
+import coreLines from '@glimstone/core/glyphs-line.json';
 import { setGlyphResolver } from '@glimstone/vue';
 import { type FunctionalComponent, h } from 'vue';
 import formats from './formats.json';
@@ -15,9 +17,8 @@ const DRAWN: Record<string, Glyph> = {
   IconPaneSend: { viewBox: '0 0 14 14', svg: '<path fill-rule="evenodd" clip-rule="evenodd" d="M2 1h2.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm.25 3.5a.5.5 0 0 0-.5.5v5.75a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5V5a.5.5 0 0 0-.5-.5ZM9.5 1H12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm.25 3.5a.5.5 0 0 0-.5.5v5.75a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5V5a.5.5 0 0 0-.5-.5Z"/><path d="M10.1 6.1l2 1.65-2 1.65Z"/>' },
   IconPaneSame: { viewBox: '0 0 14 14', svg: '<path fill-rule="evenodd" clip-rule="evenodd" d="M2 1h2.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm.25 3.5a.5.5 0 0 0-.5.5v5.75a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5V5a.5.5 0 0 0-.5-.5ZM9.5 1H12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm.25 3.5a.5.5 0 0 0-.5.5v5.75a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5V5a.5.5 0 0 0-.5-.5Z"/><path d="M2.5 6.6h1.5v1.1H2.5ZM2.5 8.4h1.5v1.1H2.5ZM10 6.6h1.5v1.1H10ZM10 8.4h1.5v1.1H10Z"/>' },
   IconColumns: { viewBox: '0 0 14 14', svg: '<path fill-rule="evenodd" clip-rule="evenodd" d="M2 1h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm-.25 2.25v7.5c0 .28.22.5.5.5h2.4V2.75h-2.4a.5.5 0 0 0-.5.5Zm4.15-.5v8.5h2.2V2.75Zm3.45 0v8.5h2.4a.5.5 0 0 0 .5-.5v-7.5a.5.5 0 0 0-.5-.5Z"/>' },
-  // The places of the desktop app: the home folder, the folders used last and a drive to eject.
+  // The places of the desktop app: the home folder and a drive to eject.
   IconHome: { viewBox: '0 0 14 14', svg: '<path d="M6.35.6a1 1 0 0 1 1.3 0l6 5.1a.75.75 0 0 1-.48 1.32H12.5V13a1 1 0 0 1-1 1H9V9.75a.75.75 0 0 0-.75-.75h-2.5a.75.75 0 0 0-.75.75V14H2.5a1 1 0 0 1-1-1V7.02H.83A.75.75 0 0 1 .35 5.7Z"/>' },
-  IconClock: { viewBox: '0 0 14 14', svg: '<path fill-rule="evenodd" clip-rule="evenodd" d="M7 0a7 7 0 1 1 0 14A7 7 0 0 1 7 0Zm-.75 3.25v4.06l2.72 2.72 1.06-1.06-2.28-2.28V3.25Z"/>' },
   IconEject: { viewBox: '0 0 14 14', svg: '<path d="M6.2 1.9a1 1 0 0 1 1.6 0l4.7 6A1 1 0 0 1 11.7 9.5H2.3a1 1 0 0 1-.8-1.6Z"/><rect x="1.5" y="11" width="11" height="2" rx="1"/>' },
 };
 const GLYPHS: Record<string, Glyph> = {
@@ -25,14 +26,36 @@ const GLYPHS: Record<string, Glyph> = {
   ...DRAWN,
 };
 
+// The line drawings of the glyphs drawn here, on the line set's 24 unit grid. A pane drawn filled is the one in use.
+const FRAMES = '<rect x="2" y="3" width="8.5" height="18" rx="2.5" /><rect x="13.5" y="3" width="8.5" height="18" rx="2.5" /><path d="M2 8h8.5" /><path d="M13.5 8h8.5" />';
+const LINES: Record<string, string> = {
+  ...Object.fromEntries(coreLines.map((g) => [g.name, g.svg])),
+  IconPaneOne: '<rect x="2" y="3" width="20" height="18" rx="3" /><path d="M2 8h20" />',
+  IconPaneTwo: FRAMES,
+  IconPaneLeft: FRAMES + '<rect x="2" y="3" width="8.5" height="18" rx="2.5" fill="currentColor" />',
+  IconPaneRight: FRAMES + '<rect x="13.5" y="3" width="8.5" height="18" rx="2.5" fill="currentColor" />',
+  IconPaneSend: FRAMES + '<path d="m16.5 11.5 2.5 2.5-2.5 2.5" />',
+  IconPaneSame: FRAMES + '<path d="M5 12.5h2.5" /><path d="M5 15.5h2.5" /><path d="M16.5 12.5h2.5" /><path d="M16.5 15.5h2.5" />',
+  IconColumns: '<rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /><path d="M15 3v18" />',
+  IconHome: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
+  IconEject: '<path d="M12 4 4.5 13.5h15Z" /><path d="M5 19h14" />',
+};
+
 export const hasGlyph = (name: string) => name in GLYPHS;
 export const glyph = (name: string): Glyph => GLYPHS[name] ?? GLYPHS.IconFile!;
+// Both drawings of a glyph, of which the stylesheet shows the one the look asks for.
+const arts = new Map<string, Glyph>();
+export function glyphBoth(name: string): Glyph {
+  const key = name in GLYPHS ? name : 'IconFile';
+  if (!arts.has(key)) arts.set(key, glyphArt(GLYPHS[key]!, LINES[key] === undefined ? undefined : { svg: LINES[key] }));
+  return arts.get(key)!;
+}
 
 // Some glyphs leave their paths unfilled and rely on the svg's own fill, as GlimStone's components set it.
 // Glyphs that point along the line of text, which a right to left page mirrors.
 const ALONG = new Set(['IconBack', 'IconForward', 'IconMove']);
 export const G: FunctionalComponent<{ n: string }> = ({ n }) => {
-  const d = glyph(n);
+  const d = glyphBoth(n);
   return h('svg', { viewBox: d.viewBox, fill: 'currentColor', 'aria-hidden': 'true', class: ALONG.has(n) ? 'glyph-flip' : undefined, innerHTML: d.svg });
 };
 G.props = ['n'];

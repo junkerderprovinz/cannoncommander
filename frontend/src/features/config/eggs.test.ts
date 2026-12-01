@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { forgetEggs, found, motionPressed, rainbowSwitched, shapePressed } from './eggs';
+import { forgetEggs, found, lightPressed, motionPressed, rainbowSwitched, shapePressed } from './eggs';
 
 beforeEach(forgetEggs);
 
@@ -29,6 +29,19 @@ describe('the storm', () => {
   it('never counts presses on a calmer level', () => {
     for (let n = 0; n < 10; n++) expect(motionPressed('off', 'off')).toBe('off');
     expect(found.storm).toBe(false);
+  });
+});
+
+describe('the stone', () => {
+  it('opens on the fifth press of glow once glow is chosen', () => {
+    const got = [1, 2, 3, 4, 5].map(() => lightPressed('glow', 'glow'));
+    expect(got).toEqual(['glow', 'glow', 'glow', 'glow', 'stone']);
+    expect(found.stone).toBe(true);
+  });
+
+  it('never counts presses on the edge', () => {
+    for (let n = 0; n < 10; n++) expect(lightPressed('edge', 'edge')).toBe('edge');
+    expect(found.stone).toBe(false);
   });
 });
 

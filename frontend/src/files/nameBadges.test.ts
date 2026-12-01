@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { ACCENTS, contrastRatio } from '@glimstone/core';
 import { describe, expect, it } from 'vitest';
 import { SRC } from '@/testing/motionCss';
-import { stoneOf } from '../../node_modules/@glimstone/core/dist/oklab.js';
+import { stoneOf } from '@glimstone/core/oklab';
 
 const source = (file: string) => readFileSync(join(SRC, file), 'utf8');
 const pill = (file: string, inner: RegExp) => source(file).match(new RegExp(`<Pill\\b[^>]*>(?=[^<]*${inner.source})`))?.[0] ?? '';

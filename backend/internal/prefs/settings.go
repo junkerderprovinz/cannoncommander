@@ -35,6 +35,7 @@ const (
 // later features pass unchecked.
 var kinds = map[string]kind{
 	"theme": kindString, "accent": kindString, "shape": kindString, "motion": kindString, "quietToasts": kindBool,
+	"light": kindString, "glyphs": kindString, "layout": kindString,
 	"labelsButtons": kindString, "labelsSidebar": kindString, "labelsTabs": kindString, "labelsBottombar": kindString,
 	"rainbow": kindBool, "reactive": kindBool, "rotate": kindBool, "tabOrder": kindArray,
 	"columns": kindArray, "colWidths": kindObject,

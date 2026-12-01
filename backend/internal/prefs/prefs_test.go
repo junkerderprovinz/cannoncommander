@@ -163,6 +163,8 @@ func TestSettingsKeepTheirTypes(t *testing.T) {
 	f := newFixture(t)
 	f.must(400, "jdp", "PUT", "/me/prefs", map[string]any{"dual": "yes"})
 	f.must(400, "jdp", "PUT", "/me/prefs", map[string]any{"trashDays": nil})
+	f.must(400, "jdp", "PUT", "/me/prefs", map[string]any{"light": true})
+	f.must(204, "jdp", "PUT", "/me/prefs", map[string]any{"light": "glow", "glyphs": "line", "layout": "flat"})
 	f.must(400, "jdp", "PUT", "/me/prefs", "[]")
 	f.must(400, "jdp", "PUT", "/me/prefs", "null")
 	f.must(400, "jdp", "GET", "/me/prefs?device=not%20ok", nil)
