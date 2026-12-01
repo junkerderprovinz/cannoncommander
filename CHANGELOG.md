@@ -4,6 +4,24 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.4 (2026-12-01)
+
+CannonCommander moves to GlimStone 5.0.3, with calmer stone colours, the Plex typeface and three new settings for light, icons and layout.
+
+## ✨ Added
+
+- **Light, Icons and Layout under Settings > Appearance.** Light picks how light falls on cards and buttons (Off, Edge or Glow), Icons draws every icon filled or as lines, and Layout shows the settings on cards or lays the groups flat on the page. CannonCommander saves them with your other settings.
+
+## 🎨 Design
+
+- **GlimStone 5.0.3.** The ground, the cards and the text take stone tones with a hint of your accent colour, cards, fields and menus lose their frames, and buttons in a state colour are soft washes. The warnings in the copy and permission windows sit on the same orange wash, and a disabled control dims its words instead of fading out.
+- **The typeface ships with the app.** CannonCommander uses IBM Plex Sans, with Noto Sans for Arabic, Hebrew and Thai, and no longer loads a font from Google.
+- **The settings tiles catch the light.** Only the open tile carries the accent colour, and the others keep a grey icon until you point at them.
+
+## 🐛 Fixed
+
+- **The version numbers under Settings > Info are readable in the light theme.** With a light accent such as the default yellow they stood at 1.6:1 on white.
+
 ## v1.4.3 (2026-11-29)
 
 Copying to the clipboard works over plain http, and disk usage counts the folders kept out of the index.
