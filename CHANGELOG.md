@@ -13,6 +13,7 @@ The settings stand in four groups on GlimStone's settings navigation, every sett
 - **The settings stand in four groups: Personal, Files, Access and System.** With cards (Settings > Appearance > Layout) the pages stay a column of tiles that you drag into your own order, or move with Alt and the arrow keys. Without cards they are a list under the group titles, and on a phone the list and the page take turns. The column and the page scroll on their own, so the last tiles stay in reach on a long page.
 - **Every row in a settings list shows one action and a More button.** Sources, shares, users, groups, access rules and the MCP keys keep the action you come for, such as Edit or Copy link, in view and put the rest under More actions.
 - **The open place in the sidebar and the folder tree takes the accent colour.** Marked files keep their soft wash, since a list often has dozens of them.
+- **The installer follows PommelPorter 1.2.9.** Its window takes GlimStone 5.0.3, with the same stone and typeface as the app.
 
 ## v1.4.4 (2026-12-01)
 
