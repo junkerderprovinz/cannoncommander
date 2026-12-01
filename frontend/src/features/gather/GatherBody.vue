@@ -25,11 +25,11 @@ const options = computed(() => (props.st.plan?.options ?? []).map((o) => [o.disk
   <SubCard class="bk-form">
     <FieldRowGroup>
       <FieldRow :label="t('gather.folder')" :hint="t('gather.folderTip')"><PathField v-model="st.path" v-bind="pathField('g-dir')" /></FieldRow>
-      <FieldRow :label="t('gather.task')" :hint="t('gather.taskTip')"><Selector id="g-mode" v-model="st.mode" :items="segItems(MODES)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+      <FieldRow :label="t('gather.task')" :hint="t('gather.taskTip')"><Selector id="g-mode" v-model="st.mode" :items="segItems(MODES)" size="sm" activation="manual" inline button-height /></FieldRow>
     </FieldRowGroup>
     <div id="g-pick">
       <FieldRow v-if="st.valid && options.length" :label="st.mode === 'gather' ? t('gather.target') : t('gather.source')" :hint="st.mode === 'gather' ? t('gather.targetTip') : t('gather.sourceTip')">
-        <Selector :id="st.mode === 'gather' ? 'g-target' : 'g-source'" v-model="st.disk" :items="segItems(options)" size="sm" activation="manual" inline button-height pairs-on-phone />
+        <Selector :id="st.mode === 'gather' ? 'g-target' : 'g-source'" v-model="st.disk" :items="segItems(options)" size="sm" activation="manual" inline button-height />
       </FieldRow>
     </div>
   </SubCard>

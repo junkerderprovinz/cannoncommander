@@ -31,7 +31,7 @@ const head = computed(() => (props.st.inside ? t('archive.fromArchive', { object
     <FieldRowGroup>
       <FieldRow :label="t('archive.folder')"><PathField v-model="st.dest" v-bind="pathField('x-dest')" /></FieldRow>
       <FieldRow :label="t('archive.own')" :hint="t('archive.ownTip')"><Toggle id="x-own" v-model="st.own" /></FieldRow>
-      <FieldRow :label="t('archive.clash')" :hint="t('archive.clashTip')"><Selector id="x-clash" v-model="st.clash" :items="segItems(clashes)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+      <FieldRow :label="t('archive.clash')" :hint="t('archive.clashTip')"><Selector id="x-clash" v-model="st.clash" :items="segItems(clashes)" size="sm" activation="manual" inline button-height /></FieldRow>
       <FieldRow v-if="st.locked" :label="t('archive.unpackPassword')" :hint="t('archive.unpackPasswordTip')"><PasswordField id="x-pw" v-model="st.password" width="grow" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
     </FieldRowGroup>
     <FieldRow :label="t('archive.lands')">

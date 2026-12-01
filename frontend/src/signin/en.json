@@ -28,12 +28,10 @@
   "tile": {
     "confirm": "Confirm",
     "needsPassword": {
-      "title": "Ready once there's a password",
-      "reason": "CannonCommander is open to everyone right now, so this has nothing to guard yet. Set a password above whenever you like, and this is ready."
+      "title": "Ready once there's a password"
     },
     "notLocal": {
-      "title": "This comes from your sign-in service",
-      "reason": "You sign in through {name}. Set up two-factor authentication and passkeys there."
+      "title": "This comes from your sign-in service"
     },
     "password": {
       "hint": "A password of {min} characters or more is hard to guess, though a shorter one works too. Changing it ends every other session.",
@@ -41,7 +39,6 @@
       "viaService": "You sign in through {name}, so this account has no password here.",
       "set": "Set",
       "none": "No password yet",
-      "noneHint": "Set one, and only people who know it get in.",
       "change": "Change",
       "add": "Set a password",
       "current": "Current password",
@@ -80,7 +77,6 @@
       "state": "Status",
       "on": "On",
       "none": "Not set up yet",
-      "noneHint": "Set it up, and a stolen password alone won't get anyone in.",
       "off": "Off",
       "setUp": "Set up",
       "codes": "Recovery codes",
@@ -111,7 +107,6 @@
       "hint": "A passkey signs you in with your fingerprint, your face or your device's PIN. Your password keeps working.",
       "add": "Add a passkey",
       "none": "No passkey yet",
-      "noneHint": "Add one and you sign in here without typing.",
       "created": "Added {when}",
       "used": "Last used {when}",
       "never": "Never used",
@@ -147,7 +142,6 @@
       "hint": "Scripts and other programs sign in with an API token, without your password. A token may never do more than you.",
       "create": "Create a token",
       "none": "No token yet",
-      "noneHint": "Scripts and other programs sign in with one.",
       "read": "Read",
       "all": "Read and write",
       "created": "created {when}",
@@ -180,6 +174,7 @@
       "unnamed": "Sign-in service",
       "hint": "A sign-in service signs people in over OpenID Connect, and the sign-in page shows its button while it's on.",
       "add": "Add a sign-in service",
+      "none": "No sign-in service yet",
       "untested": "Not tested yet",
       "paused": "Paused",
       "show": "On the sign-in page",

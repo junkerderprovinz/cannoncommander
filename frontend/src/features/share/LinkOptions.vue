@@ -21,8 +21,8 @@ watch(() => props.f.pw, async (on) => { if (on) { await nextTick(); pass.value?.
       <span class="cs-slugf"><span class="muted mono cs-host">{{ host }}</span><TextField id="cs-slug" v-model="f.slug" autocomplete="off" spellcheck="false" :aria-label="t('share.addressEnd')" mono /><IconButton id="cs-dice" :tip="t('share.dice')" :glyph="glyphComponent('IconRetry')" @click="f.slug = slugFor(name)" /></span>
     </FieldRow>
     <FieldRow :label="t('share.message')" :hint="t('share.messageTip')"><TextArea id="cs-msg" v-model="f.message" :maxlength="MESSAGE_MAX" rows="2" :placeholder="t('share.messagePlaceholder')" width="wide" /></FieldRow>
-    <FieldRow :label="t('share.valid')" :hint="t('share.validTip')"><Selector id="cs-exp" v-model="f.exp" :items="segItems(expiry)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
-    <FieldRow :label="t('share.limit')" :hint="t('share.limitTip')"><Selector id="cs-limit" v-model="f.limit" :items="segItems(limits)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow :label="t('share.valid')" :hint="t('share.validTip')"><Selector id="cs-exp" v-model="f.exp" :items="segItems(expiry)" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="t('share.limit')" :hint="t('share.limitTip')"><Selector id="cs-limit" v-model="f.limit" :items="segItems(limits)" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="t('share.withPassword')"><Toggle id="cs-pw" v-model="f.pw" /></FieldRow>
     <div id="cs-pwrow" :hidden="!f.pw">
       <FieldRow :label="t('share.password')"><PasswordField id="cs-pass" ref="pass" v-model="f.pass" :eye-attrs="{ 'data-eye': '' }" :placeholder="t('share.passwordPlaceholder')" autocomplete="new-password" width="wide" :text="eyeWords()" :note="shortNote(f.pass)" /></FieldRow>

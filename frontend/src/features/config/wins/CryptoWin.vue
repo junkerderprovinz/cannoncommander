@@ -16,7 +16,7 @@ onMounted(() => stepFoot(props.win, [closeBtn(), { label: c('info.copyAddress'),
 
 <template>
   <SubCard>
-    <FieldRow :label="c('info.coin')"><Selector id="cr-coin" v-model="coin" :items="segItems(COINS.map(([id, name]) => [id, name]))" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow :label="c('info.coin')"><Selector id="cr-coin" v-model="coin" :items="segItems(COINS.map(([id, name]) => [id, name]))" size="sm" activation="manual" inline button-height /></FieldRow>
     <div id="cr-addr" class="a-addr mono">{{ addr }}</div>
     <!-- XRP is the one coin here whose address would otherwise make a donor look for a tag. -->
     <p id="cr-note" class="a-text muted">{{ coin === 'xrp' ? c('info.xrpNote') : '' }}</p>

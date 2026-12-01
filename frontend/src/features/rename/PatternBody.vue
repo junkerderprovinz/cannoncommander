@@ -38,6 +38,6 @@ onMounted(() => setTimeout(() => input.value?.input?.select(), 20));
     <FieldRow :label="t('rename.mask')" :hint="t('rename.patternTip')"><TextField id="p-pat" ref="input" v-model="st.pattern" spellcheck="false" autocomplete="off" width="grow" mono @keydown.enter="pressPrimary" /></FieldRow>
     <div class="bk-tokens"><button v-for="p in PRESETS" :key="p" class="bk-chip mono" type="button" :data-bk-pre="p" @click="st.pattern = p">{{ p }}</button></div>
     <FieldRow :label="t('rename.withFolders')"><Toggle id="p-dirs" v-model="st.folders" /></FieldRow>
-    <FieldRow :label="t('rename.marking')" :hint="t('rename.markingTip')"><Selector id="p-mode" v-model="st.mode" :items="segItems(modes)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow :label="t('rename.marking')" :hint="t('rename.markingTip')"><Selector id="p-mode" v-model="st.mode" :items="segItems(modes)" size="sm" activation="manual" inline button-height /></FieldRow>
   </SubCard>
 </template>

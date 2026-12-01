@@ -17,7 +17,7 @@ const map = computed(() => nestedMap(props.items, props.w, props.h));
 const here = computed(() => props.path.split('/').pop() || '/');
 
 const look = (tile: MapTile) => {
-  if (tile.rest) return { fill: 'var(--carbon-surface3)', ink: 'var(--carbon-text)' };
+  if (tile.rest) return { fill: 'var(--stone-surface3)', ink: 'var(--stone-text)' };
   const k = keyOf(props.mode, tile.e);
   return { fill: fillOf(props.mode, k), ink: inkOf(props.mode, k) };
 };

@@ -135,7 +135,7 @@ describe('the window that adds a remote', () => {
     await open();
     await click(tile('Nextcloud'));
     expect(q('.glim-pick-window--form')).not.toBeNull();
-    expect(q('.glim-subcard .glim-panel-heading')?.textContent).toContain('Nextcloud');
+    expect(q('.glim-subcard-title')?.textContent).toContain('Nextcloud');
     expect(field('url')).not.toBeNull();
     expect(q<HTMLInputElement>('#a-rname')!.value).toBe('nextcloud');
     expect(footLabels()).toEqual(['Cancel', 'Back', 'Test', 'Add']);

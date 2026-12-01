@@ -17,8 +17,8 @@ const foldersFirst = computed({ get: () => prefs.foldersFirst !== false, set: (o
     <FieldRow :label="c('list.hidden')" :hint="c('list.hiddenTip')"><Toggle v-model="P.showHidden" /></FieldRow>
     <FieldRow :label="c('list.sizes')" :hint="c('list.sizesTip')"><Toggle v-model="P.folderSizes" /></FieldRow>
     <FieldRow :label="c('list.foldersFirst')" :hint="c('list.foldersFirstTip')"><Toggle v-model="foldersFirst" /></FieldRow>
-    <FieldRow :label="c('list.date')"><Selector v-model="P.dateFormat" :items="segItems([['short', fmtDate(sample)], ['long', fmtTime(sample)], ['relative', ago(sample)]])" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
-    <FieldRow :label="c('list.density')"><Selector v-model="P.density" :items="segItems([['compact', c('list.compact'), 'IconRowCompact'], ['medium', c('list.medium'), 'IconRowMedium'], ['comfortable', c('list.comfortable'), 'IconRowComfortable']])" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow :label="c('list.date')"><Selector v-model="P.dateFormat" :items="segItems([['short', fmtDate(sample)], ['long', fmtTime(sample)], ['relative', ago(sample)]])" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="c('list.density')"><Selector v-model="P.density" :items="segItems([['compact', c('list.compact'), 'IconRowCompact'], ['medium', c('list.medium'), 'IconRowMedium'], ['comfortable', c('list.comfortable'), 'IconRowComfortable']])" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('list.columns')" :hint="c('list.columnsTip')"><Button :label="c('list.chooseColumns')" label-key="IconSliders" data-run="columns" @click="run('columns')" /></FieldRow>
   </Card>
 </template>

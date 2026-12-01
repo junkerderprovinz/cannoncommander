@@ -4442,12 +4442,10 @@
     "tile": {
       "confirm": "Vahvista",
       "needsPassword": {
-        "title": "Valmis, kun salasana on asetettu",
-        "reason": "CannonCommander on nyt avoinna kaikille, joten täällä ei ole vielä mitään suojattavaa. Aseta salasana yllä milloin haluat, niin tämä on valmis."
+        "title": "Valmis, kun salasana on asetettu"
       },
       "notLocal": {
-        "title": "Tämä hoituu kirjautumispalvelussasi",
-        "reason": "Kirjaudut palvelulla {name}. Ota kaksivaiheinen tunnistautuminen ja pääsyavaimet käyttöön siellä."
+        "title": "Tämä hoituu kirjautumispalvelussasi"
       },
       "password": {
         "hint": "Vähintään {min} merkin salasanaa on vaikea arvata, mutta lyhyempikin toimii. Sen vaihtaminen päättää kaikki muut istunnot.",
@@ -4455,7 +4453,6 @@
         "viaService": "Kirjaudut palvelulla {name}, joten tällä tilillä ei ole täällä salasanaa.",
         "set": "Asetettu",
         "none": "Ei vielä salasanaa",
-        "noneHint": "Aseta sellainen, niin sisään pääsevät vain ne, jotka sen tietävät.",
         "change": "Vaihda",
         "add": "Aseta salasana",
         "current": "Nykyinen salasana",
@@ -4494,7 +4491,6 @@
         "state": "Tila",
         "on": "Käytössä",
         "none": "Ei vielä käytössä",
-        "noneHint": "Ota se käyttöön, niin pelkällä varastetulla salasanalla ei pääse kukaan sisään.",
         "off": "Pois",
         "setUp": "Ota käyttöön",
         "codes": "Palautuskoodit",
@@ -4525,7 +4521,6 @@
         "hint": "Pääsyavain kirjaa sinut sisään sormenjäljellä, kasvoilla tai laitteen PIN-koodilla. Salasanasi toimii edelleen.",
         "add": "Lisää pääsyavain",
         "none": "Ei vielä pääsyavainta",
-        "noneHint": "Lisää sellainen, niin kirjaudut tänne kirjoittamatta mitään.",
         "created": "Lisätty {when}",
         "used": "Viimeksi käytetty {when}",
         "never": "Ei koskaan käytetty",
@@ -4561,7 +4556,6 @@
         "hint": "Skriptit ja muut ohjelmat kirjautuvat API-tunnuksella ilman salasanaasi. Tunnus ei saa koskaan tehdä enempää kuin sinä.",
         "create": "Luo tunnus",
         "none": "Ei vielä tunnuksia",
-        "noneHint": "Skriptit ja muut ohjelmat kirjautuvat sellaisella.",
         "read": "Luku",
         "all": "Luku ja kirjoitus",
         "created": "luotu {when}",
@@ -4594,6 +4588,7 @@
         "unnamed": "Kirjautumispalvelu",
         "hint": "Kirjautumispalvelu kirjaa ihmiset sisään OpenID Connectilla, ja kirjautumissivu näyttää sen painikkeen niin kauan kuin se on päällä.",
         "add": "Lisää kirjautumispalvelu",
+        "none": "Ei vielä kirjautumispalvelua",
         "untested": "Ei vielä testattu",
         "paused": "Tauolla",
         "show": "Kirjautumissivulla",

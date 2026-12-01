@@ -28,12 +28,10 @@
   "tile": {
     "confirm": "Bestätigen",
     "needsPassword": {
-      "title": "Bereit, sobald es ein Passwort gibt",
-      "reason": "CannonCommander ist gerade für alle offen, hier gibt es also noch nichts zu schützen. Setz oben ein Passwort, wann immer du magst, dann ist das hier bereit."
+      "title": "Bereit, sobald es ein Passwort gibt"
     },
     "notLocal": {
-      "title": "Das läuft über deinen Anmeldedienst",
-      "reason": "Du meldest dich über {name} an. Zwei-Faktor-Authentifizierung und Passkeys richtest du dort ein."
+      "title": "Das läuft über deinen Anmeldedienst"
     },
     "password": {
       "hint": "Ein Passwort mit {min} Zeichen oder mehr ist schwer zu erraten, ein kürzeres geht aber auch. Wenn du es änderst, enden alle anderen Sitzungen.",
@@ -41,7 +39,6 @@
       "viaService": "Du meldest dich über {name} an, deshalb hat dieses Konto hier kein Passwort.",
       "set": "Gesetzt",
       "none": "Noch kein Passwort",
-      "noneHint": "Setz eins, dann kommt nur rein, wer es kennt.",
       "change": "Ändern",
       "add": "Passwort setzen",
       "current": "Aktuelles Passwort",
@@ -80,7 +77,6 @@
       "state": "Status",
       "on": "An",
       "none": "Noch nicht eingerichtet",
-      "noneHint": "Richte sie ein, dann reicht ein gestohlenes Passwort allein nicht mehr.",
       "off": "Aus",
       "setUp": "Einrichten",
       "codes": "Wiederherstellungscodes",
@@ -111,7 +107,6 @@
       "hint": "Ein Passkey meldet dich mit deinem Fingerabdruck, deinem Gesicht oder der PIN deines Geräts an. Dein Passwort gilt weiter.",
       "add": "Passkey hinzufügen",
       "none": "Noch kein Passkey",
-      "noneHint": "Leg einen an, dann meldest du dich hier ohne Tippen an.",
       "created": "Hinzugefügt {when}",
       "used": "Zuletzt benutzt {when}",
       "never": "Noch nie benutzt",
@@ -147,7 +142,6 @@
       "hint": "Skripte und andere Programme melden sich mit einem API-Token an, ohne dein Passwort. Ein Token darf nie mehr als du selbst.",
       "create": "Token erstellen",
       "none": "Noch kein Token",
-      "noneHint": "Skripte und andere Programme melden sich damit an.",
       "read": "Lesen",
       "all": "Lesen und schreiben",
       "created": "erstellt {when}",
@@ -180,6 +174,7 @@
       "unnamed": "Anmeldedienst",
       "hint": "Ein Anmeldedienst meldet Leute über OpenID Connect an, und die Anmeldeseite zeigt seinen Knopf, solange er an ist.",
       "add": "Anmeldedienst hinzufügen",
+      "none": "Noch kein Anmeldedienst",
       "untested": "Noch nicht getestet",
       "paused": "Pausiert",
       "show": "Auf der Anmeldeseite",

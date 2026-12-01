@@ -140,7 +140,7 @@ onBeforeUnmount(() => clearInterval(timer));
       </template>
       <template v-else>
         <FieldRow v-if="usable.length" :label="c('mcp.stepKey')">
-          <Selector v-model="mode" :items="segItems([['new', c('mcp.newKey')], ['pick', c('mcp.existingKey')]])" size="sm" activation="manual" inline button-height pairs-on-phone />
+          <Selector v-model="mode" :items="segItems([['new', c('mcp.newKey')], ['pick', c('mcp.existingKey')]])" size="sm" activation="manual" inline button-height />
         </FieldRow>
         <template v-if="mode === 'new'">
           <p v-if="full" class="a-text">{{ c('mcp.full', { n: data!.limit }) }}</p>

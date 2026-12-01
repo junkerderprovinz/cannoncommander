@@ -6,7 +6,7 @@
 :root[data-density="comfortable"] { --row-h: 2.6rem; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { background: var(--carbon-bg); color: var(--carbon-text); font-family: var(--font-sans); font-size: 14px; line-height: 1.4; overflow: hidden; }
+body { background: var(--stone-ground); color: var(--stone-text); font-family: var(--font-sans); font-size: 14px; line-height: 1.4; overflow: hidden; }
 /* In the layer below GlimStone's components, so that these plain defaults never beat a component. */
 @layer base {
   button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
@@ -15,10 +15,10 @@ body { background: var(--carbon-bg); color: var(--carbon-text); font-family: var
 svg { display: block; }
 .glim-num { font-variant-numeric: tabular-nums lining-nums; }
 .mono { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: 13px; }
-.muted { color: var(--carbon-text-muted); }
-.lazy-failed { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 1.5rem 1rem; color: var(--carbon-text-muted); text-align: center; }
+.muted { color: var(--stone-text-muted); }
+.lazy-failed { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 1.5rem 1rem; color: var(--stone-text-muted); text-align: center; }
 .lazy-failed p { margin: 0; }
-.sub { color: var(--carbon-text-sub); }
+.sub { color: var(--stone-text-sub); }
 
 /* The pages keep the prototype's room at the bottom, so screenshots of both line up. The file view keeps the same
    margin at the bottom as at the top, and the F-key bar and the phone's bottom bar get a row only while they show,
@@ -39,7 +39,7 @@ svg { display: block; }
 .brand-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Mirrored, the cannon still aims along the head into the app. */
 :root[dir="rtl"] .brand-logo { scale: -1 1; }
-.hsep { width: 1px; height: 1.5rem; margin: 0 .25rem; background: color-mix(in srgb, var(--carbon-text) 12%, transparent); flex: none; }
+.hsep { width: 1px; height: 1.5rem; margin: 0 .25rem; background: color-mix(in srgb, var(--stone-text) 12%, transparent); flex: none; }
 .brand-mark { width: 1.9rem; height: 1.9rem; border-radius: var(--radius-control); background: var(--accent); color: var(--accent-contrast); display: grid; place-items: center; }
 .brand-mark svg { width: 1.1rem; height: 1.1rem; }
 .brand-name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
@@ -48,14 +48,14 @@ svg { display: block; }
 .head .count.idle { display: none; }
 
 .count { min-width: 1.25rem; height: 1.25rem; padding: 0 .35rem; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-contrast); font-size: 12px; display: inline-grid; place-items: center; }
-.count.idle { background: var(--carbon-surface3); color: var(--carbon-text); }
+.count.idle { background: var(--stone-surface3); color: var(--stone-text); }
 .avatar .initials { font-size: 13px; font-weight: 700; line-height: 1; }
 /* The jobs live in the avatar's menu, so the avatar wears their count in its corner while any run. */
 .head .avatar { position: relative; overflow: visible; }
-.head .avatar .count { position: absolute; top: -.3rem; inset-inline-end: -.3rem; min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; font-size: 11px; box-shadow: 0 0 0 2px var(--carbon-surface); }
+.head .avatar .count { position: absolute; top: -.3rem; inset-inline-end: -.3rem; min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; font-size: 11px; box-shadow: 0 0 0 2px var(--stone-surface); }
 /* The menu titles take the shape and the words of the head's buttons, bare until the pointer is on one or its
    menu is open. */
-.head .glim-menubar-item { height: var(--btn-h); padding-inline: var(--btn-pad-x); font-size: var(--text-body); font-weight: 500; color: var(--carbon-text); transition: background-color var(--motion-control-dur, .15s); }
+.head .glim-menubar-item { height: var(--btn-h); padding-inline: var(--btn-pad-x); font-size: var(--text-body); font-weight: 500; color: var(--stone-text); transition: background-color var(--motion-control-dur, .15s); }
 
 /* Another program's icon fills the glyph's square in a menu row or a dropdown, in its own colours. */
 .glim-menu-glyph > .glyph-picture, .glim-select-glyph > .glyph-picture { width: 100%; height: 100%; object-fit: contain; }
@@ -69,14 +69,14 @@ svg { display: block; }
 
 .main { min-height: 0; display: flex; gap: var(--gut); }
 .side { width: var(--side-w); flex: none; margin-top: .9rem; display: flex; flex-direction: column; gap: calc(var(--gut) + .8rem); min-height: 0; }
-.side-card { flex: none; gap: 0; background: var(--carbon-sidebar); border-radius: var(--radius-card); box-shadow: var(--elevation), var(--hairline); padding: 1.35rem .75rem .6rem; }
+.side-card { flex: none; gap: 0; background: var(--stone-sidebar); border-radius: var(--radius-card); box-shadow: var(--elevation), var(--hairline); padding: 1.35rem .75rem .6rem; }
 .side-card .side-add { position: absolute; top: 0; right: 1rem; transform: translateY(-50%); z-index: 1; }
 /* The tree scrolls inside its card, so the card itself never clips its badge. */
 .side-card.side-tree { flex: 1; min-height: 0; }
 .side-tree #tree { flex: 1; min-height: 0; overflow: auto; }
 .app.no-side .side { display: none; }
 .glim-eyebrow { padding: 0 .55rem .4rem; display: flex; align-items: center; gap: .4rem; }
-.vmeter { width: 2.6rem; height: .35rem; border-radius: var(--radius-pill); background: var(--carbon-surface3); overflow: hidden; flex: none; }
+.vmeter { width: 2.6rem; height: .35rem; border-radius: var(--radius-pill); background: var(--stone-surface3); overflow: hidden; flex: none; }
 .vmeter i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .vmeter.full i { background: var(--status-fail-solid, #ff6b72); }
 .vcell { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
@@ -86,13 +86,13 @@ svg { display: block; }
 .glim-nav-row:hover .unpin { opacity: 1; }
 .unpin:hover { background: var(--hover); color: var(--accent-glyph); }
 /* The open place takes the same wash as a selected row in the list, with its text and glyph as on any row. */
-#side .glim-nav-row.glim-active { background-color: var(--accent-soft); color: var(--carbon-text); }
+#side .glim-nav-row.glim-active { background-color: var(--accent-soft); color: var(--stone-text); }
 #side .glim-nav-row.glim-active svg { color: var(--accent-glyph); }
 .glim-active .unpin:hover { background: var(--hover); color: inherit; }
-#side .meta { font-size: 12px; font-weight: 400; color: var(--carbon-text-muted); flex: none; }
+#side .meta { font-size: 12px; font-weight: 400; color: var(--stone-text-muted); flex: none; }
 .glim-nav-row:has(> .drop) { background-color: var(--row-cursor); }
 #side { --nav-row-h: 2.1rem; }
-.tree-tog { width: 1.1rem; height: 1.1rem; display: grid; place-items: center; flex: none; border-radius: var(--radius-control); color: var(--carbon-text-muted); }
+.tree-tog { width: 1.1rem; height: 1.1rem; display: grid; place-items: center; flex: none; border-radius: var(--radius-control); color: var(--stone-text-muted); }
 .tree-tog svg { width: .7rem; height: .7rem; color: currentColor; transform: rotate(-90deg); }
 .tree-tog.open svg { transform: none; }
 .tree-tog:hover { color: var(--accent-glyph); }
@@ -106,8 +106,8 @@ svg { display: block; }
 
 /* Tabs ride on the panel's top edge like heading badges; the open one is filled, the others stay quiet. */
 .ptabs { position: absolute; top: 0; left: 1rem; right: 1rem; transform: translateY(-50%); display: flex; gap: .35rem; align-items: center; overflow-x: auto; scrollbar-width: none; z-index: 1; }
-.ptab { height: 1.6rem; padding: 0 .8rem; border-radius: var(--radius-pill); background: var(--carbon-surface2); color: var(--carbon-text-sub); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; flex: none; }
-.ptab:hover { background: var(--hover); color: var(--carbon-text); }
+.ptab { height: 1.6rem; padding: 0 .8rem; border-radius: var(--radius-pill); background: var(--stone-surface2); color: var(--stone-text-sub); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; flex: none; }
+.ptab:hover { background: var(--hover); color: var(--stone-text); }
 .ptab.cur { background: var(--accent); color: var(--accent-contrast); }
 .ptab .x { width: 1.1rem; height: 1.1rem; margin-inline-end: -.4rem; border-radius: var(--radius-pill); display: grid; place-items: center; }
 .ptab .x svg { width: .55rem; height: .55rem; }
@@ -119,24 +119,24 @@ svg { display: block; }
 .crumbs { --btn-h: 1.9rem; }
 .crumbs .tools { margin-inline-start: auto; display: flex; gap: .3rem; flex: 0 1 auto; min-width: 0; }
 /* The path is one line that reads like a field: each folder can be clicked, the empty space edits the whole path. */
-.pathbar { flex: 1; min-width: 0; height: 1.9rem; display: flex; align-items: center; gap: 1px; padding: 0 .35rem; border-radius: var(--radius-control); background: var(--carbon-surface2); overflow: hidden; cursor: text; border: 0; outline: none; }
-.pathbar.pathedit { padding: 0 .7rem; color: var(--carbon-text); cursor: text; }
-.pathbar.pathedit:focus { background: var(--carbon-surface3); }
-.pseg { height: 1.45rem; padding: 0 .4rem; border-radius: var(--radius-control); font-size: 13px; color: var(--carbon-text-sub); white-space: nowrap; flex: none; cursor: pointer; }
-.pseg:hover { background: var(--hover); color: var(--carbon-text); }
-.pseg.last { color: var(--carbon-text); font-weight: 500; }
-.psep { color: var(--carbon-text-muted); font-size: 14px; padding: 0 1px; flex: none; }
+.pathbar { flex: 1; min-width: 0; height: 1.9rem; display: flex; align-items: center; gap: 1px; padding: 0 .35rem; border-radius: var(--radius-control); background: var(--stone-surface2); overflow: hidden; cursor: text; border: 0; outline: none; }
+.pathbar.pathedit { padding: 0 .7rem; color: var(--stone-text); cursor: text; }
+.pathbar.pathedit:focus { background: var(--stone-surface3); }
+.pseg { height: 1.45rem; padding: 0 .4rem; border-radius: var(--radius-control); font-size: 13px; color: var(--stone-text-sub); white-space: nowrap; flex: none; cursor: pointer; }
+.pseg:hover { background: var(--hover); color: var(--stone-text); }
+.pseg.last { color: var(--stone-text); font-weight: 500; }
+.psep { color: var(--stone-text-muted); font-size: 14px; padding: 0 1px; flex: none; }
 
 .list { flex: 1; min-height: 0; overflow: auto; position: relative; outline: none; border-radius: var(--radius-control); }
 .list.dragover { background: var(--accent-soft); }
 .lhead, .row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 1rem; min-width: var(--minw); }
-.lhead { position: sticky; top: 0; z-index: 2; height: 1.9rem; padding: 0 .5rem; font-size: 12px; color: var(--carbon-text-muted); background: var(--carbon-surface); }
+.lhead { position: sticky; top: 0; z-index: 2; height: 1.9rem; padding: 0 .5rem; font-size: 12px; color: var(--stone-text-muted); background: var(--stone-surface); }
 .lh { display: flex; align-items: center; gap: .3rem; height: 1.6rem; padding: 0 .35rem; margin: 0 -.35rem; border-radius: var(--radius-control); color: inherit; white-space: nowrap; cursor: grab; touch-action: none; }
 .lh[data-colid="name"] { cursor: pointer; }
 .lh-t { min-width: 0; overflow: hidden; }
 .lh.r { justify-content: flex-end; }
-.lh:hover { background: var(--hover); color: var(--carbon-text); }
-.lh.sorted { color: var(--carbon-text); }
+.lh:hover { background: var(--hover); color: var(--stone-text); }
+.lh.sorted { color: var(--stone-text); }
 .lh svg { width: .7rem; height: .7rem; flex: none; }
 .lh.moving { background: var(--accent); color: var(--accent-contrast); cursor: grabbing; }
 .lh { position: relative; }
@@ -144,29 +144,29 @@ svg { display: block; }
    takes it. Every line shows while the header row is hovered, since nobody can hover a line they cannot see. */
 .lh-grip { position: absolute; z-index: 1; top: 0; bottom: 0; inset-inline-end: -.65rem; width: 1rem; cursor: col-resize; }
 .lh-grip::after { content: ''; position: absolute; top: calc(50% - .625rem); height: 1.25rem; inset-inline-start: calc(50% - .5px); width: 1px; background: transparent; transition: background-color var(--motion-control-dur, .15s); }
-.lhead:hover .lh-grip::after, .col-sizing .lh-grip::after { background: var(--carbon-border); }
+.lhead:hover .lh-grip::after, .col-sizing .lh-grip::after { background: var(--stone-border); }
 .col-sizing, .col-sizing * { cursor: col-resize !important; user-select: none; }
 .row { height: var(--row-h); padding: 0 .5rem; border-radius: var(--radius-control); cursor: default; user-select: none; }
 .row:hover { background: var(--hover); }
-.cell { font-size: 13px; color: var(--carbon-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell { font-size: 13px; color: var(--stone-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cell.r { text-align: end; }
 .glyph { width: 1.25rem; display: grid; place-items: center; flex: none; }
 .glyph > svg { width: 1.05rem; height: 1.05rem; color: var(--accent-glyph); }
 /* Glyphs stand on their own everywhere, without a tile behind them. */
 .name { white-space: nowrap; overflow: hidden; display: flex; align-items: center; gap: .55rem; min-width: 0; }
 .name .t { overflow: hidden; text-overflow: ellipsis; }
-.name .link { color: var(--carbon-text-muted); font-size: 12px; }
+.name .link { color: var(--stone-text-muted); font-size: 12px; }
 /* The badges beside a name step back behind it: a shade darker in the light theme, and in the dark one the
    step closest to the card, where the third surface would stand out. */
-.name { --pill-ground: light-dark(var(--carbon-surface3), var(--carbon-surface2)); }
+.name { --pill-ground: light-dark(var(--stone-surface3), var(--stone-surface2)); }
 /* A selected row takes GlimStone's wash of the accent behind its whole width, so name, size and date read as on any
    row. While nothing is marked, the cursor row is the selection. */
 .row.marked, .list:not(.marking) > .row.cursor { background: var(--accent-soft); }
 .row.marked:hover, .list:not(.marking) > .row.cursor:hover { background: color-mix(in srgb, var(--accent-soft), var(--accent) 12%); }
-.row.marked .t { color: var(--carbon-text); }
+.row.marked .t { color: var(--stone-text); }
 /* The name being typed has neither a line nor a ground of its own; the selected name in the accent and the caret show
    where the typing goes. */
-.rn-field { flex: 1 1 auto; min-width: 6rem; height: 1.6em; margin: 0; padding: 0; border: 0; border-radius: 4px; outline: none; background: transparent; color: var(--carbon-text); caret-color: var(--accent-ink); font: inherit; }
+.rn-field { flex: 1 1 auto; min-width: 6rem; height: 1.6em; margin: 0; padding: 0; border: 0; border-radius: 4px; outline: none; background: transparent; color: var(--stone-text); caret-color: var(--accent-ink); font: inherit; }
 .rn-field::selection { background: var(--accent); color: var(--accent-contrast); }
 .gcard .rn-field, .citem .rn-field { width: 100%; }
 .rn-field[aria-invalid="true"] { background: var(--status-fail-bg); }
@@ -177,12 +177,12 @@ svg { display: block; }
 .panel.active .row.cursor.marked, .panel.active .list:not(.marking) > .row.cursor { background: var(--row-cursor); }
 .panel.active .list.marking > .row.cursor:not(.marked) { background: var(--hover); }
 /* With two panels the one that keys and commands act on stays bright; the other steps back. */
-.app.dual .panel:not(.active) .ptab.cur { background: var(--carbon-surface3); color: var(--carbon-text); }
+.app.dual .panel:not(.active) .ptab.cur { background: var(--stone-surface3); color: var(--stone-text); }
 .app.dual .panel:not(.active) :is(.list, .crumbs, .lfoot) { opacity: .62; transition: opacity var(--motion-control-dur, .15s); }
 .app.dual .panel:not(.active):hover :is(.list, .crumbs, .lfoot) { opacity: .85; }
-.row.up .t { color: var(--carbon-text-sub); }
-.row.hidden .t { color: var(--carbon-text-muted); }
-.lfoot { display: flex; align-items: center; gap: .5rem; padding: .5rem .5rem 0; font-size: 12px; color: var(--carbon-text-muted); }
+.row.up .t { color: var(--stone-text-sub); }
+.row.hidden .t { color: var(--stone-text-muted); }
+.lfoot { display: flex; align-items: center; gap: .5rem; padding: .5rem .5rem 0; font-size: 12px; color: var(--stone-text-muted); }
 .lfoot .grow { flex: 1; }
 /* The foot keeps to one line in every language: the store chip gives way first, and on a phone the meter does. */
 .lfoot { white-space: nowrap; }
@@ -200,7 +200,7 @@ svg { display: block; }
 .citem > .glim-rowmark { position: absolute; top: .65rem; inset-inline-start: .85rem; }
 .gcard .tag { display: none; }
 .glyph .glim-rowmark { width: 1.05rem; height: 1.05rem; }
-.qfilter { position: relative; flex: 0 1 17rem; min-width: 11rem; height: 1.9rem; width: auto; background: var(--carbon-surface2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.qfilter { position: relative; flex: 0 1 17rem; min-width: 11rem; height: 1.9rem; width: auto; background: var(--stone-surface2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
 .quickview { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: .8rem; padding: .25rem; }
 
 .fkeys { display: flex; align-items: center; gap: .45rem; padding: .55rem; overflow-x: auto; }
@@ -211,7 +211,7 @@ svg { display: block; }
 
 
 .glim-toast-stack { bottom: 4.5rem; }
-.bubble { position: fixed; z-index: 80; max-width: 280px; padding: 7px 10px; font-size: 12px; line-height: 1.45; pointer-events: none; border-radius: var(--radius-control); background: var(--carbon-surface); box-shadow: var(--elevation), var(--hairline); }
+.bubble { position: fixed; z-index: 80; max-width: 280px; padding: 7px 10px; font-size: 12px; line-height: 1.45; pointer-events: none; border-radius: var(--radius-control); background: var(--stone-surface); box-shadow: var(--elevation), var(--hairline); }
 
 /* Full-page views (settings and friends) keep the brand in the corner and centre the rest. */
 .page { min-height: 0; overflow: auto; }
@@ -248,21 +248,21 @@ svg { display: block; }
   .app:not(.side-open) .side { display: none; }
   .head-layout, .head .hback { display: none; }
   .bottombar { display: flex; height: 3rem; padding: 3px; gap: 3px; }
-  .bottombar button { flex: 1; min-width: 0; border-radius: var(--radius-control); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--carbon-text-sub); }
+  .bottombar button { flex: 1; min-width: 0; border-radius: var(--radius-control); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--stone-text-sub); }
   .bottombar button svg { width: 1.15rem; height: 1.15rem; }
   .bottombar button[aria-current="page"] { background: var(--accent); color: var(--accent-contrast); }
   .fkeys { display: none !important; }
 }
 
 button.psep { height: 1.45rem; padding: 0 .3rem; border-radius: var(--radius-control); cursor: pointer; }
-button.psep:hover { background: var(--hover); color: var(--carbon-text); }
-.pmore { display: none; height: 1.45rem; padding: 0 .45rem; border-radius: var(--radius-control); color: var(--carbon-text-sub); flex: none; }
-.pmore:hover { background: var(--hover); color: var(--carbon-text); }
+button.psep:hover { background: var(--hover); color: var(--stone-text); }
+.pmore { display: none; height: 1.45rem; padding: 0 .45rem; border-radius: var(--radius-control); color: var(--stone-text-sub); flex: none; }
+.pmore:hover { background: var(--hover); color: var(--stone-text); }
 .ptab > svg { width: .7rem; height: .7rem; margin-inline-start: -.2rem; }
 .lfree { display: flex; align-items: center; gap: .5rem; height: 1.5rem; padding: 0 .45rem; margin: 0 -.45rem; border-radius: var(--radius-control); color: inherit; font: inherit; }
-.lfree:hover { background: var(--hover); color: var(--carbon-text); }
+.lfree:hover { background: var(--hover); color: var(--stone-text); }
 .pdots { display: none; gap: .35rem; margin-inline-start: .5rem; }
-.pdots i { width: .5rem; height: .5rem; border-radius: var(--radius-pill); background: var(--carbon-surface3); cursor: pointer; }
+.pdots i { width: .5rem; height: .5rem; border-radius: var(--radius-pill); background: var(--stone-surface3); cursor: pointer; }
 .pdots i.on { background: var(--accent); }
 @media (max-width: 1100px) { .app.dual .pdots { display: inline-flex; } }
 @media (max-width: 760px) {
@@ -279,18 +279,18 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
 .dcard .dglyph svg { width: 2.1rem; height: 2.1rem; color: var(--accent-glyph); }
 .dcard .dtext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
 .dcard .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dcard .meta { font-size: 12px; color: var(--carbon-text-muted); }
-.dbar { height: .55rem; border-radius: var(--radius-pill); background: var(--carbon-surface3); overflow: hidden; }
+.dcard .meta { font-size: 12px; color: var(--stone-text-muted); }
+.dbar { height: .55rem; border-radius: var(--radius-pill); background: var(--stone-surface3); overflow: hidden; }
 .dbar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .dbar.full i { background: var(--status-fail-solid, #ff6b72); }
 .grid-view .row.gcard { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: .35rem; height: auto; min-width: 0; padding: .45rem; }
-.row .thumb { aspect-ratio: 4 / 3; border-radius: calc(var(--radius-control) * .8); display: grid; place-items: center; background: var(--carbon-surface2); overflow: hidden; }
+.row .thumb { aspect-ratio: 4 / 3; border-radius: calc(var(--radius-control) * .8); display: grid; place-items: center; background: var(--stone-surface2); overflow: hidden; }
 .row .thumb svg { width: 2.4rem; height: 2.4rem; color: var(--accent-glyph); }
-.gcard .t { font-size: 13px; color: var(--carbon-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .1rem; }
-.gcard .meta { font-size: 12px; color: var(--carbon-text-muted); padding: 0 .1rem; }
-.lclear { width: 1.2rem; height: 1.2rem; margin-inline-start: .35rem; display: inline-grid; place-items: center; vertical-align: middle; border-radius: var(--radius-pill); color: var(--carbon-text-sub); }
+.gcard .t { font-size: 13px; color: var(--stone-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .1rem; }
+.gcard .meta { font-size: 12px; color: var(--stone-text-muted); padding: 0 .1rem; }
+.lclear { width: 1.2rem; height: 1.2rem; margin-inline-start: .35rem; display: inline-grid; place-items: center; vertical-align: middle; border-radius: var(--radius-pill); color: var(--stone-text-sub); }
 .lclear svg { width: .55rem; height: .55rem; }
-.lclear:hover { background: var(--hover); color: var(--carbon-text); }
+.lclear:hover { background: var(--hover); color: var(--stone-text); }
 
 .list.view-compact { --row-h: 1.6rem; }
 .view-compact .cell, .view-compact .name .t { font-size: 12px; }
@@ -311,12 +311,12 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
 .list.zoomed { grid-template-columns: repeat(auto-fill, min(var(--zoom-tile), 100%)); scrollbar-gutter: stable; }
 .list.zoomed .row .thumb > svg { width: calc(var(--zoom-tile) * .265); height: calc(var(--zoom-tile) * .265); }
 .view-content .row.citem { position: relative; display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; align-items: center; gap: .9rem; height: auto; min-width: 0; padding: .4rem .5rem; }
-.view-content .row + .row { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--carbon-text) 7%, transparent); }
+.view-content .row + .row { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--stone-text) 7%, transparent); }
 .citem .thumb svg { width: 1.5rem; height: 1.5rem; }
 .c-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-.c-main .t { font-size: 13px; color: var(--carbon-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.c-sub { font-size: 12px; color: var(--carbon-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.c-side { display: flex; flex-direction: column; align-items: flex-end; gap: .15rem; font-size: 12px; color: var(--carbon-text-sub); white-space: nowrap; }
+.c-main .t { font-size: 13px; color: var(--stone-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-sub { font-size: 12px; color: var(--stone-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-side { display: flex; flex-direction: column; align-items: flex-end; gap: .15rem; font-size: 12px; color: var(--stone-text-sub); white-space: nowrap; }
 
 /* Card previews. Paper stays light in both themes, like a real page on a dark desk. */
 .row .thumb > svg.scene { width: 100% !important; height: 100% !important; }
@@ -328,7 +328,7 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
 .thumb.cover > svg { color: #fff !important; opacity: .9; }
 .thumb.cover .wave { position: absolute; inset-inline-start: 8%; inset-inline-end: 8%; bottom: 10%; height: 22%; display: flex; align-items: flex-end; gap: 2px; }
 .thumb.cover .wave i { flex: 1; border-radius: 1px; background: rgb(255 255 255 / .55); }
-.thumb.paper { position: relative; background: color-mix(in srgb, var(--carbon-surface2), #000 15%); }
+.thumb.paper { position: relative; background: color-mix(in srgb, var(--stone-surface2), #000 15%); }
 .thumb.paper .page { height: 88%; aspect-ratio: 3 / 4; padding: 7% 8%; background: #f6f5f2; border-radius: 2px; box-shadow: 0 1px 6px rgb(0 0 0 / .35); display: flex; flex-direction: column; gap: 6%; overflow: hidden; }
 .thumb.paper .page b { font: 600 7px/1.2 system-ui, sans-serif; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .thumb.paper .page i { display: block; height: 3px; border-radius: 2px; background: #c9c6bf; flex: none; }
@@ -348,7 +348,7 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
 .thumb.font small { font-size: 10px; color: #666; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .citem .thumb .page b, .citem .thumb .slide b, .citem .thumb .book b, .citem .thumb .tag, .citem .thumb .badge, .citem .thumb .wave, .citem .thumb.font small { display: none; }
 .citem .thumb.font span { font-size: 1.3rem; }
-.qdeep { display: inline-flex; align-items: center; gap: .35rem; height: 1.5rem; padding: 0 .45rem; flex: none; border-radius: var(--radius-pill); font-size: 12px; color: var(--carbon-text-sub); background: var(--carbon-surface3); }
+.qdeep { display: inline-flex; align-items: center; gap: .35rem; height: 1.5rem; padding: 0 .45rem; flex: none; border-radius: var(--radius-pill); font-size: 12px; color: var(--stone-text-sub); background: var(--stone-surface3); }
 .qdeep svg { width: .8rem; height: .8rem; }
 .qdeep.on { background: var(--accent); color: var(--accent-contrast); }
 .qdeep.on svg { color: var(--accent-contrast); }
@@ -356,21 +356,21 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
 .name .t { flex: 0 1 auto; min-width: 3rem; }
 .name .link { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :is(.row, .ptab, .pseg).drop { background: var(--row-cursor); }
-.lgroup { display: flex; align-items: center; gap: .5rem; height: 2rem; padding: .6rem .5rem 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--carbon-text-sub); grid-column: 1 / -1; }
-.lgroup .glim-num { font-weight: 500; letter-spacing: 0; color: var(--carbon-text-muted); }
-.lgroup::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--carbon-text) 9%, transparent); }
+.lgroup { display: flex; align-items: center; gap: .5rem; height: 2rem; padding: .6rem .5rem 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--stone-text-sub); grid-column: 1 / -1; }
+.lgroup .glim-num { font-weight: 500; letter-spacing: 0; color: var(--stone-text-muted); }
+.lgroup::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--stone-text) 9%, transparent); }
 .gcard .meta { display: flex; align-items: center; gap: .35rem; }
 .list.view-columns { display: flex; overflow-x: auto; overflow-y: hidden; }
-.mcol { flex: 0 0 14rem; min-width: 0; overflow-y: auto; padding: .1rem .35rem; box-shadow: inset -1px 0 0 color-mix(in srgb, var(--carbon-text) 8%, transparent); }
+.mcol { flex: 0 0 14rem; min-width: 0; overflow-y: auto; padding: .1rem .35rem; box-shadow: inset -1px 0 0 color-mix(in srgb, var(--stone-text) 8%, transparent); }
 .mcol.cur { flex-basis: 16rem; }
 .mcol .row.fitem { display: flex; align-items: center; min-width: 0; }
-.mitem { display: flex; align-items: center; gap: .55rem; height: var(--row-h); padding: 0 .5rem; border-radius: var(--radius-control); font-size: 13px; color: var(--carbon-text-sub); cursor: default; white-space: nowrap; }
+.mitem { display: flex; align-items: center; gap: .55rem; height: var(--row-h); padding: 0 .5rem; border-radius: var(--radius-control); font-size: 13px; color: var(--stone-text-sub); cursor: default; white-space: nowrap; }
 .mitem[data-go] { cursor: pointer; }
 .mitem > svg:first-child { width: 1rem; height: 1rem; flex: none; color: var(--accent-glyph); }
-.mitem > svg:last-child:not(:first-child) { width: .6rem; height: .6rem; margin-inline-start: auto; flex: none; transform: rotate(-90deg); color: var(--carbon-text-muted); }
+.mitem > svg:last-child:not(:first-child) { width: .6rem; height: .6rem; margin-inline-start: auto; flex: none; transform: rotate(-90deg); color: var(--stone-text-muted); }
 .mitem span { overflow: hidden; text-overflow: ellipsis; }
-.mitem:hover { background: var(--hover); color: var(--carbon-text); }
-.mitem.on { background: var(--accent-soft); color: var(--carbon-text); }
+.mitem:hover { background: var(--hover); color: var(--stone-text); }
+.mitem.on { background: var(--accent-soft); color: var(--stone-text); }
 
 /* Copy, move and delete: one quiet sentence of what goes where, the target below it. */
 .xwin .glim-window-body { gap: .95rem; }
@@ -379,14 +379,14 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
 .xsheet-tile svg { width: 1.2rem; height: 1.2rem; }
 .xsheet-say { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
 .xsheet-say b { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
-.xsheet-say span { font-size: 13px; color: var(--carbon-text-sub); overflow-wrap: anywhere; }
-.xnote { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--carbon-text-sub); max-width: 62ch; }
+.xsheet-say span { font-size: 13px; color: var(--stone-text-sub); overflow-wrap: anywhere; }
+.xnote { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--stone-text-sub); max-width: 62ch; }
 .xverify, .xtrash { align-self: flex-start; margin-inline-start: -.45rem; }
 .xdel { display: flex; align-items: center; gap: 1rem; padding: .6rem .3rem; }
 .xbin { width: 3rem; display: grid; place-items: center; flex: none; }
 .xbin svg { width: 2.4rem; height: 2.4rem; color: var(--accent-glyph); }
 .xdel b { display: block; font-size: 16px; font-weight: 600; word-break: break-word; }
-.xdel span { display: block; margin-top: .2rem; font-size: 13px; color: var(--carbon-text-sub); }
+.xdel span { display: block; margin-top: .2rem; font-size: 13px; color: var(--stone-text-sub); }
 @keyframes xshake { 25% { rotate: calc(var(--motion-bin-tilt, 8deg) * -1); } 75% { rotate: var(--motion-bin-tilt, 8deg); } }
 
 /* The motion of the shell and the delete window, timed by the level. Rotating colours stop at off, where a still
@@ -426,8 +426,6 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
     animation-delay: min(calc(var(--row-i, 0) * var(--motion-stagger-step, 30ms)), var(--motion-stagger-cap, 480ms));
   }
   :root .glim-stagger-row:nth-child(2n) { --row-side: -1; }
-  .glim-btn { transition: opacity var(--motion-control-dur, .12s), background-color var(--motion-control-dur, .12s), scale var(--motion-control-dur, .12s) ease-out; }
-  .glim-btn:not(:disabled):active { scale: var(--motion-press-scale, .95); }
   :root:not([data-motion="off"]) .list.dragover { animation: cc-dropzone var(--motion-dropzone-dur, .9s) ease-in-out infinite alternate; }
 }
 
@@ -440,11 +438,11 @@ button.psep:hover { background: var(--hover); color: var(--carbon-text); }
 [dir=rtl] :is(.mono:not(.bk-path), .glim-input--mono) { direction: ltr; unicode-bidi: isolate; }
 
 /* A foot button that carries a verdict, such as a connection test, wears it the way GlimStone's ok and danger tones do. */
-.glim-btn[data-tone='ok'] { background-color: var(--status-ok-solid); color: var(--carbon-bg); }
-.glim-btn[data-tone='danger'] { background-color: var(--status-fail-solid); color: var(--carbon-bg); }
+.glim-btn[data-tone='ok'] { background-color: var(--status-ok-wash); color: var(--status-ok-text); }
+.glim-btn[data-tone='danger'] { background-color: var(--status-fail-wash); color: var(--status-fail-text); }
 @media (hover: hover) {
-  .glim-btn[data-tone='ok']:hover { background-color: var(--status-ok-hover); }
-  .glim-btn[data-tone='danger']:hover { background-color: var(--status-fail-hover); }
+  .glim-btn[data-tone='ok']:hover { background-color: var(--status-ok-wash-hover); }
+  .glim-btn[data-tone='danger']:hover { background-color: var(--status-fail-wash-hover); }
 }
 
 /* Flatpak's README button, which GlimStone has no brand for: the blue of its button on the README, on both themes,

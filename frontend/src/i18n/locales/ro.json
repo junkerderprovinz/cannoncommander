@@ -4590,12 +4590,10 @@
     "tile": {
       "confirm": "Confirmă",
       "needsPassword": {
-        "title": "Gata imediat ce există o parolă",
-        "reason": "CannonCommander e deschis tuturor acum, deci aici nu e încă nimic de păzit. Setează o parolă mai sus oricând vrei, și asta va fi gata."
+        "title": "Gata imediat ce există o parolă"
       },
       "notLocal": {
-        "title": "Asta ține de serviciul tău de conectare",
-        "reason": "Te conectezi prin {name}. Configurează acolo autentificarea cu doi factori și cheile de acces."
+        "title": "Asta ține de serviciul tău de conectare"
       },
       "password": {
         "hint": "O parolă de {min} caractere sau mai mult e greu de ghicit, dar merge și una mai scurtă. Schimbarea ei încheie toate celelalte sesiuni.",
@@ -4603,7 +4601,6 @@
         "viaService": "Te conectezi prin {name}, așa că acest cont nu are parolă aici.",
         "set": "Setată",
         "none": "Încă nicio parolă",
-        "noneHint": "Setează una și intră doar cine o știe.",
         "change": "Schimbă",
         "add": "Setează o parolă",
         "current": "Parola actuală",
@@ -4644,7 +4641,6 @@
         "state": "Stare",
         "on": "Activă",
         "none": "Încă neconfigurată",
-        "noneHint": "Configureaz-o și o parolă furată singură nu mai lasă pe nimeni să intre.",
         "off": "Inactivă",
         "setUp": "Configurează",
         "codes": "Coduri de recuperare",
@@ -4676,7 +4672,6 @@
         "hint": "O cheie de acces te conectează cu amprenta, fața sau PIN-ul dispozitivului. Parola ta merge în continuare.",
         "add": "Adaugă o cheie de acces",
         "none": "Încă nicio cheie de acces",
-        "noneHint": "Adaugă una și te conectezi aici fără să tastezi.",
         "created": "Adăugată {when}",
         "used": "Folosită ultima dată {when}",
         "never": "Niciodată folosită",
@@ -4712,7 +4707,6 @@
         "hint": "Scripturile și alte programe se conectează cu un token API, fără parola ta. Un token nu poate face niciodată mai mult decât tine.",
         "create": "Creează un token",
         "none": "Încă niciun token",
-        "noneHint": "Scripturile și alte programe se conectează cu unul.",
         "read": "Citire",
         "all": "Citire și scriere",
         "created": "creat {when}",
@@ -4746,6 +4740,7 @@
         "unnamed": "Serviciu de conectare",
         "hint": "Un serviciu de conectare conectează oamenii prin OpenID Connect, iar pagina de conectare îi arată butonul cât timp e pornit.",
         "add": "Adaugă un serviciu de conectare",
+        "none": "Încă niciun serviciu de conectare",
         "untested": "Netestat încă",
         "paused": "În pauză",
         "show": "Pe pagina de conectare",

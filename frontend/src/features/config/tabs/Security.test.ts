@@ -108,7 +108,7 @@ describe('the account and security tab', () => {
       await mount();
       expect(document.querySelector('[data-signin-card="password"]')?.textContent).toContain('Du meldest dich über Pocket ID an, deshalb hat dieses Konto hier kein Passwort.');
       expect(document.querySelector('[data-signin-card="twoFactor"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
-      expect(document.querySelector('[data-signin-card="passkeys"]')?.textContent).toContain('Zwei-Faktor-Authentifizierung und Passkeys richtest du dort ein.');
+      expect(document.querySelector('[data-signin-card="passkeys"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
     } finally {
       Object.assign(me, { password: true, via: 'password', service: undefined });
     }

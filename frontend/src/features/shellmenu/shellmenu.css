@@ -1,6 +1,6 @@
 /* The tile Kontextmenü: each group of a menu as a block of rows, the way the menu draws its separators. */
 .sm-groups { display: flex; flex-direction: column; gap: .5rem; }
-.sm-group + .sm-group { padding-top: .5rem; border-top: 1px solid color-mix(in srgb, var(--carbon-text) 12%, transparent); }
+.sm-group + .sm-group { padding-top: .5rem; border-top: 1px solid color-mix(in srgb, var(--stone-text) 12%, transparent); }
 .sm-name { display: inline-flex; align-items: center; gap: .6rem; }
 .sm-name svg { width: 1rem; height: 1rem; flex: none; color: var(--accent-glyph); }
 .sm-acts { display: inline-flex; align-items: center; gap: .25rem; }

@@ -63,24 +63,24 @@ async function testNote() {
   <Card :title="c('general.use')">
     <FieldRowGroup>
       <FieldRow :label="c('general.start')" :hint="c('general.startTip')"><PathField ref="field" v-model="start" v-bind="pathField('a-start')" @change="save" @picked="save" /></FieldRow>
-      <FieldRow :label="c('general.dblclick')" :hint="c('general.dblclickTip')"><Selector v-model="P.dblclick" :items="segItems(DBLCLICK)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+      <FieldRow :label="c('general.dblclick')" :hint="c('general.dblclickTip')"><Selector v-model="P.dblclick" :items="segItems(DBLCLICK)" size="sm" activation="manual" inline button-height /></FieldRow>
       <DesktopRows v-if="DesktopRows && host.desktop" />
     </FieldRowGroup>
   </Card>
   <Card :title="c('general.delete')">
     <FieldRow :label="c('general.confirm')" :hint="c('general.confirmTip')"><Toggle v-model="P.confirmDelete" /></FieldRow>
     <FieldRow :label="c('general.trash')" :hint="c('general.trashTip')"><Toggle v-model="P.trash" /></FieldRow>
-    <FieldRow v-if="P.trash && !host.desktop" :label="c('general.keep')" :hint="c('general.keepTip')"><Selector v-model="P.trashDays" :items="segItems([7, 14, 30, 90].map((n) => [n, cn(n, 'general.days')]))" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow v-if="P.trash && !host.desktop" :label="c('general.keep')" :hint="c('general.keepTip')"><Selector v-model="P.trashDays" :items="segItems([7, 14, 30, 90].map((n) => [n, cn(n, 'general.days')]))" size="sm" activation="manual" inline button-height /></FieldRow>
   </Card>
   <Card :title="c('general.jobs')">
-    <FieldRow :label="c('general.jobMode')" :hint="c('general.jobModeTip')"><Selector v-model="P.jobMode" :items="segItems([['serial', c('general.serial')], ['parallel', c('general.parallel')]])" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
-    <FieldRow :label="c('general.speedCap')" :hint="c('general.speedCapTip')"><Selector v-model="P.speedCap" :items="segItems(CAPS)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow :label="c('general.jobMode')" :hint="c('general.jobModeTip')"><Selector v-model="P.jobMode" :items="segItems([['serial', c('general.serial')], ['parallel', c('general.parallel')]])" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="c('general.speedCap')" :hint="c('general.speedCapTip')"><Selector v-model="P.speedCap" :items="segItems(CAPS)" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow v-if="!U.st || U.available" :label="c('general.parityWait')" :hint="c('general.parityWaitTip')"><Toggle :model-value="P.parityWait !== false" @update:model-value="P.parityWait = $event" /></FieldRow>
     <FieldRow :label="c('general.notifyDone')" :hint="c('general.notifyDoneTip')"><Toggle :model-value="!!P.notifyDone" @update:model-value="notifyDone" /></FieldRow>
     <!-- Off Unraid, as in the desktop app, there is no Unraid to tell. -->
     <FieldRow v-if="!U.st || U.available" :label="c('general.notifyUnraid')" :hint="c('general.notifyUnraidTip')"><Toggle v-model="P.notifyUnraid" /></FieldRow>
     <template v-if="P.notifyDone || P.notifyUnraid">
-      <FieldRow :label="c('general.notifyAfter')" :hint="c('general.notifyAfterTip')"><Selector v-model="P.notifyAfter" :items="segItems(AFTER)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+      <FieldRow :label="c('general.notifyAfter')" :hint="c('general.notifyAfterTip')"><Selector v-model="P.notifyAfter" :items="segItems(AFTER)" size="sm" activation="manual" inline button-height /></FieldRow>
       <FieldRow :label="c('general.tryIt')"><Button id="f-notify-test" :label="c('general.sendTest')" label-key="IconSendTest" @click="testNote" /></FieldRow>
     </template>
   </Card>

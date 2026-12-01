@@ -311,7 +311,7 @@ const role = computed(() => ({ tree: 'tree', largest: 'listbox', types: 'list', 
 </script>
 
 <template>
-  <div class="du-top"><div id="du-crumbs" class="pathbar du-pathbar"><Crumbs :path="cur" attr="data-du-cd" @go="go" /></div><Selector id="du-view" :model-value="mode" :items="segItems(VIEWS)" size="sm" activation="manual" inline button-height pairs-on-phone @press="setView" /></div>
+  <div class="du-top"><div id="du-crumbs" class="pathbar du-pathbar"><Crumbs :path="cur" attr="data-du-cd" @go="go" /></div><Selector id="du-view" :model-value="mode" :items="segItems(VIEWS)" size="sm" activation="manual" inline button-height @press="setView" /></div>
   <SubCard v-show="!away" class="du-well">
     <div id="du-body" ref="body" :class="bodyClass" tabindex="0" :role="role" @click="click" @dblclick="dblclick" @contextmenu="context" @keydown="key">
       <template v-if="mode === 'tree'">

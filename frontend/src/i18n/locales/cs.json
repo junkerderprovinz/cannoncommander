@@ -4738,12 +4738,10 @@
     "tile": {
       "confirm": "Potvrdit",
       "needsPassword": {
-        "title": "Připraveno, jakmile bude heslo",
-        "reason": "CannonCommander je teď otevřený všem, takže tu zatím není co chránit. Nastavte nahoře heslo, kdykoli budete chtít, a bude to připravené."
+        "title": "Připraveno, jakmile bude heslo"
       },
       "notLocal": {
-        "title": "Tohle patří k vaší přihlašovací službě",
-        "reason": "Přihlašujete se přes {name}. Dvoufaktorové ověřování a přístupové klíče si nastavte tam."
+        "title": "Tohle patří k vaší přihlašovací službě"
       },
       "password": {
         "hint": "Heslo o {min} a více znacích se těžko uhodne, ale kratší funguje také. Jeho změna ukončí všechny ostatní relace.",
@@ -4751,7 +4749,6 @@
         "viaService": "Přihlašujete se přes {name}, takže tento účet tu nemá heslo.",
         "set": "Nastaveno",
         "none": "Zatím žádné heslo",
-        "noneHint": "Nastavte si ho a dovnitř se dostane jen ten, kdo ho zná.",
         "change": "Změnit",
         "add": "Nastavit heslo",
         "current": "Současné heslo",
@@ -4794,7 +4791,6 @@
         "state": "Stav",
         "on": "Zapnuto",
         "none": "Zatím nenastaveno",
-        "noneHint": "Nastavte ho a samotné ukradené heslo nikoho dovnitř nepustí.",
         "off": "Vypnuto",
         "setUp": "Nastavit",
         "codes": "Záchranné kódy",
@@ -4827,7 +4823,6 @@
         "hint": "Přístupový klíč vás přihlásí otiskem prstu, obličejem nebo PINem zařízení. Vaše heslo dál funguje.",
         "add": "Přidat přístupový klíč",
         "none": "Zatím žádný přístupový klíč",
-        "noneHint": "Přidejte si jeden a budete se tu přihlašovat bez psaní.",
         "created": "Přidán {when}",
         "used": "Naposledy použit {when}",
         "never": "Nikdy nepoužit",
@@ -4863,7 +4858,6 @@
         "hint": "Skripty a jiné programy se přihlašují tokenem API, bez vašeho hesla. Token nikdy nesmí víc než vy.",
         "create": "Vytvořit token",
         "none": "Zatím žádný token",
-        "noneHint": "Skripty a jiné programy se s ním přihlašují.",
         "read": "Čtení",
         "all": "Čtení a zápis",
         "created": "vytvořen {when}",
@@ -4898,6 +4892,7 @@
         "unnamed": "Přihlašovací služba",
         "hint": "Přihlašovací služba přihlašuje lidi přes OpenID Connect a přihlašovací stránka ukazuje její tlačítko, dokud je zapnutá.",
         "add": "Přidat přihlašovací službu",
+        "none": "Zatím žádná přihlašovací služba",
         "untested": "Zatím netestováno",
         "paused": "Pozastaveno",
         "show": "Na přihlašovací stránce",

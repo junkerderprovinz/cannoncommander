@@ -34,12 +34,12 @@ export const matchField = StateField.define<DecorationSet>({
 
 // The theme's own colours, so the code reads the same in light and dark and in every accent.
 const style = HighlightStyle.define([
-  { tag: [tags.comment, tags.meta], color: 'var(--carbon-text-muted)' },
+  { tag: [tags.comment, tags.meta], color: 'var(--stone-text-muted)' },
   { tag: [tags.string, tags.special(tags.string), tags.regexp, tags.character, tags.url], color: 'var(--status-ok-text)' },
   { tag: [tags.keyword, tags.controlKeyword, tags.operatorKeyword, tags.moduleKeyword, tags.definitionKeyword, tags.modifier, tags.heading, tags.tagName], color: 'var(--accent-ink)' },
   { tag: [tags.number, tags.bool, tags.atom, tags.null, tags.escape, tags.color, tags.unit], color: 'var(--status-warn-text)' },
   { tag: [tags.typeName, tags.className, tags.namespace, tags.attributeName, tags.propertyName, tags.labelName, tags.special(tags.variableName)], color: 'var(--status-info-text)' },
-  { tag: [tags.function(tags.variableName), tags.function(tags.propertyName), tags.definition(tags.variableName)], color: 'var(--carbon-text)', fontWeight: '600' },
+  { tag: [tags.function(tags.variableName), tags.function(tags.propertyName), tags.definition(tags.variableName)], color: 'var(--stone-text)', fontWeight: '600' },
   { tag: [tags.inserted], color: 'var(--status-ok-text)' },
   { tag: [tags.deleted, tags.invalid], color: 'var(--status-fail-text)' },
   { tag: tags.strong, fontWeight: '600' },
@@ -48,30 +48,30 @@ const style = HighlightStyle.define([
 ]);
 
 const look = EditorView.theme({
-  '&': { height: '100%', background: 'transparent', color: 'var(--carbon-text)', fontSize: '13px' },
+  '&': { height: '100%', background: 'transparent', color: 'var(--stone-text)', fontSize: '13px' },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { fontFamily: 'ui-monospace, "Cascadia Code", Menlo, monospace', lineHeight: '1.6', letterSpacing: '0', overflow: 'auto' },
   '.cm-content': { padding: '.7rem 0 3rem', caretColor: 'var(--accent-ink)' },
   '.cm-line': { padding: '0 1rem 0 1.1rem' },
-  '.cm-gutters': { background: 'transparent', border: 'none', color: 'var(--carbon-text-muted)', fontVariantNumeric: 'tabular-nums' },
+  '.cm-gutters': { background: 'transparent', border: 'none', color: 'var(--stone-text-muted)', fontVariantNumeric: 'tabular-nums' },
   '.cm-gutter.cm-lineNumbers .cm-gutterElement': { width: '3.1rem', padding: '0', textAlign: 'right' },
   '.cm-foldGutter .cm-gutterElement': { width: '1.1rem', textAlign: 'center', cursor: 'pointer', opacity: '.7' },
-  '.cm-activeLine, .cm-activeLineGutter': { background: 'var(--carbon-hover)' },
-  '.cm-activeLineGutter': { color: 'var(--carbon-text)' },
+  '.cm-activeLine, .cm-activeLineGutter': { background: 'var(--hover)' },
+  '.cm-activeLineGutter': { color: 'var(--stone-text)' },
   '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--accent-ink)', borderLeftWidth: '2px' },
   '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': { background: 'color-mix(in srgb, var(--accent) 30%, transparent) !important' },
   '.cm-selectionMatch': { background: 'color-mix(in srgb, var(--accent) 16%, transparent)', borderRadius: '2px' },
   '&.cm-focused .cm-matchingBracket': { background: 'color-mix(in srgb, var(--accent) 28%, transparent)', outline: '1px solid color-mix(in srgb, var(--accent-ink) 55%, transparent)', borderRadius: '2px' },
   '&.cm-focused .cm-nonmatchingBracket': { background: 'color-mix(in srgb, var(--status-fail-text) 25%, transparent)' },
-  '.cm-foldPlaceholder': { background: 'var(--carbon-surface3)', border: 'none', color: 'var(--carbon-text-sub)', borderRadius: 'var(--radius-pill)', padding: '0 .45rem', margin: '0 .2rem' },
+  '.cm-foldPlaceholder': { background: 'var(--stone-surface3)', border: 'none', color: 'var(--stone-text-sub)', borderRadius: 'var(--radius-pill)', padding: '0 .45rem', margin: '0 .2rem' },
   '.ce-mark': { background: 'color-mix(in srgb, var(--accent) 35%, transparent)', borderRadius: '3px' },
   '.ce-mark.cur': { background: 'var(--accent)' },
   // Vim's block caret and its command line.
   '.cm-fat-cursor': { background: 'color-mix(in srgb, var(--accent-ink) 70%, transparent) !important', color: 'var(--accent-contrast) !important' },
   '&:not(.cm-focused) .cm-fat-cursor': { background: 'none !important', outline: '1px solid var(--accent-ink)' },
-  '.cm-vim-panel': { padding: '.25rem 1.1rem', fontFamily: 'ui-monospace, "Cascadia Code", Menlo, monospace', background: 'var(--carbon-surface3)' },
-  '.cm-vim-panel input': { background: 'transparent', color: 'var(--carbon-text)', border: 'none', outline: 'none', fontFamily: 'inherit' },
-  '.cm-panels': { background: 'transparent', color: 'var(--carbon-text)' },
+  '.cm-vim-panel': { padding: '.25rem 1.1rem', fontFamily: 'ui-monospace, "Cascadia Code", Menlo, monospace', background: 'var(--stone-surface3)' },
+  '.cm-vim-panel input': { background: 'transparent', color: 'var(--stone-text)', border: 'none', outline: 'none', fontFamily: 'inherit' },
+  '.cm-panels': { background: 'transparent', color: 'var(--stone-text)' },
 });
 
 // The commands that have a named action of their own: CodeMirror's keys for them go, so the key the person gives

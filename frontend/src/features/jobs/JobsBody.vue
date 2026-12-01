@@ -51,7 +51,7 @@ function press(j: Job, e: PointerEvent) {
 </script>
 
 <template>
-  <SubCard><FieldRow :label="t('jobs.modeLabel')" :hint="t('jobs.modeTip')"><Selector id="jobs-mode" v-model="mode" :items="segItems(MODES)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow></SubCard>
+  <SubCard><FieldRow :label="t('jobs.modeLabel')" :hint="t('jobs.modeTip')"><Selector id="jobs-mode" v-model="mode" :items="segItems(MODES)" size="sm" activation="manual" inline button-height /></FieldRow></SubCard>
   <SubCard id="jobs-body">
     <div v-if="rows.length" ref="list" class="job-list glim-drag-rows">
       <div v-for="j in rows" :key="j.id" class="job" :class="[drag.look(j.id), { open: isOpen(j) }]" :data-job="j.id" :data-movable="isOpen(j) ? j.id : undefined" :tabindex="isOpen(j) ? 0 : undefined"

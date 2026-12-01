@@ -4590,12 +4590,10 @@
     "tile": {
       "confirm": "Confirmer",
       "needsPassword": {
-        "title": "Prêt dès qu'il y a un mot de passe",
-        "reason": "CannonCommander est ouvert à tous en ce moment, il n'y a donc encore rien à protéger ici. Définissez un mot de passe ci-dessus quand vous voulez, et ce sera prêt."
+        "title": "Prêt dès qu'il y a un mot de passe"
       },
       "notLocal": {
-        "title": "Cela relève de votre service de connexion",
-        "reason": "Vous vous connectez avec {name}. Configurez-y l'authentification à deux facteurs et les clés d'accès."
+        "title": "Cela relève de votre service de connexion"
       },
       "password": {
         "hint": "Un mot de passe de {min} caractères ou plus est difficile à deviner, mais un plus court fonctionne aussi. Le changer met fin à toutes les autres sessions.",
@@ -4603,7 +4601,6 @@
         "viaService": "Vous vous connectez avec {name}, ce compte n'a donc pas de mot de passe ici.",
         "set": "Défini",
         "none": "Pas encore de mot de passe",
-        "noneHint": "Définissez-en un, et seuls ceux qui le connaissent entrent.",
         "change": "Modifier",
         "add": "Définir un mot de passe",
         "current": "Mot de passe actuel",
@@ -4644,7 +4641,6 @@
         "state": "État",
         "on": "Activée",
         "none": "Pas encore configurée",
-        "noneHint": "Configurez-la, et un mot de passe volé ne suffira pas à lui seul pour entrer.",
         "off": "Désactivée",
         "setUp": "Configurer",
         "codes": "Codes de récupération",
@@ -4676,7 +4672,6 @@
         "hint": "Une clé d'accès vous connecte avec votre empreinte, votre visage ou le code PIN de votre appareil. Votre mot de passe reste valable.",
         "add": "Ajouter une clé d'accès",
         "none": "Aucune clé d'accès pour l'instant",
-        "noneHint": "Ajoutez-en une et vous vous connectez ici sans rien taper.",
         "created": "Ajoutée {when}",
         "used": "Dernière utilisation {when}",
         "never": "Jamais utilisée",
@@ -4712,7 +4707,6 @@
         "hint": "Les scripts et autres programmes se connectent avec un jeton d'API, sans votre mot de passe. Un jeton ne peut jamais faire plus que vous.",
         "create": "Créer un jeton",
         "none": "Aucun jeton pour l'instant",
-        "noneHint": "Les scripts et autres programmes se connectent avec un jeton.",
         "read": "Lecture",
         "all": "Lecture et écriture",
         "created": "créé {when}",
@@ -4746,6 +4740,7 @@
         "unnamed": "Service de connexion",
         "hint": "Un service de connexion connecte les personnes via OpenID Connect, et la page de connexion affiche son bouton tant qu'il est activé.",
         "add": "Ajouter un service de connexion",
+        "none": "Aucun service de connexion pour l'instant",
         "untested": "Pas encore testé",
         "paused": "En pause",
         "show": "Sur la page de connexion",

@@ -29,7 +29,7 @@ const missing = data.missing as [string, string][];
 .gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .5rem 1.25rem; }
 .gl-tile { display: flex; gap: .85rem; align-items: flex-start; padding: .55rem .25rem; }
 .gl-g svg { width: 2rem; height: 2rem; color: var(--accent-glyph); }
-.gl-g.muted-g svg { color: var(--carbon-text-muted); }
-.gl-use { font-size: 13px; color: var(--carbon-text-sub); }
-.gl-name { font-size: 12px; color: var(--carbon-text-muted); margin-top: .15rem; }
+.gl-g.muted-g svg { color: var(--stone-text-muted); }
+.gl-use { font-size: 13px; color: var(--stone-text-sub); }
+.gl-name { font-size: 12px; color: var(--stone-text-muted); margin-top: .15rem; }
 </style>

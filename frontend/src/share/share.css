@@ -6,7 +6,7 @@
 .sp-main { width: min(60rem, 100%); display: flex; flex-direction: column; gap: 1.6rem; flex: 1; justify-content: safe center; }
 .sp-card { padding: .7rem 1.3rem 1.3rem; }
 .sp-narrow { width: min(28rem, 100%); align-self: center; }
-.sp-text { margin: 0; color: var(--carbon-text-sub); line-height: 1.55; }
+.sp-text { margin: 0; color: var(--stone-text-sub); line-height: 1.55; }
 .sp-title { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
 .sp-title > svg { width: 2.2rem; height: 2.2rem; color: var(--accent-glyph); flex: none; }
 .sp-name { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
@@ -21,14 +21,14 @@
 .sp-gone > svg { width: 2.6rem; height: 2.6rem; color: var(--accent-glyph); }
 .sp-gone h1 { margin: 0; font-size: 20px; }
 .sp-wait { display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: 3rem 0; }
-.sp-spin { width: 2rem; height: 2rem; border-radius: 50%; border: 3px solid var(--carbon-surface3); border-top-color: var(--accent); animation: sp-spin 2.4s linear infinite; }
+.sp-spin { width: 2rem; height: 2rem; border-radius: 50%; border: 3px solid var(--stone-surface3); border-top-color: var(--accent); animation: sp-spin 2.4s linear infinite; }
 @keyframes sp-spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: no-preference) { .sp-spin { animation: sp-spin var(--motion-spinner-dur, .8s) linear infinite; } }
 
 .sp-crumbs { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
-.sp-crumb { height: 1.9rem; padding: 0 .6rem; border-radius: var(--radius-pill); color: var(--carbon-text-sub); }
-.sp-crumb:hover { background: var(--hover); color: var(--carbon-text); }
-.sp-crumb.cur { color: var(--carbon-text); font-weight: 600; }
+.sp-crumb { height: 1.9rem; padding: 0 .6rem; border-radius: var(--radius-pill); color: var(--stone-text-sub); }
+.sp-crumb:hover { background: var(--hover); color: var(--stone-text); }
+.sp-crumb.cur { color: var(--stone-text); font-weight: 600; }
 .sp-list { display: flex; flex-direction: column; }
 .sp-lhead, .sp-row { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 9rem 4.6rem; align-items: center; gap: .6rem; }
 .sp-lhead { font-size: 12px; padding: 0 .5rem .35rem; }
@@ -56,7 +56,7 @@
 .sp-send.done svg, .sp-send.skipped svg { color: var(--status-ok-text); }
 .sp-send.fail svg { color: var(--status-fail-text); }
 
-.sp-scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: color-mix(in srgb, var(--carbon-bg) 75%, transparent); }
+.sp-scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: color-mix(in srgb, var(--stone-ground) 75%, transparent); }
 .sp-view { width: min(64rem, 100%); max-height: calc(100vh - 2rem); display: flex; flex-direction: column; overflow: hidden; outline: none; }
 .sp-vhead { display: flex; align-items: center; gap: .5rem; padding: .6rem .7rem .6rem 1rem; }
 .sp-vhead > svg { width: 1.05rem; height: 1.05rem; color: var(--accent-glyph); flex: none; }
@@ -65,4 +65,4 @@
 .sp-vbody img, .sp-vbody video { max-width: 100%; max-height: calc(100vh - 8rem); border-radius: var(--radius-control); }
 .sp-vbody audio { width: min(30rem, 100%); margin: 2rem 0; }
 .sp-vbody.pdf iframe { width: 100%; height: calc(100vh - 8rem); border: 0; border-radius: var(--radius-control); background: #fff; }
-.sp-vbody pre { width: 100%; margin: 0; padding: .9rem 1rem; border-radius: var(--radius-control); background: var(--carbon-surface2); white-space: pre-wrap; overflow-wrap: anywhere; place-self: stretch; }
+.sp-vbody pre { width: 100%; margin: 0; padding: .9rem 1rem; border-radius: var(--radius-control); background: var(--stone-surface2); white-space: pre-wrap; overflow-wrap: anywhere; place-self: stretch; }

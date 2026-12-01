@@ -28,7 +28,7 @@ export function cardText(): SignInText {
     name: s('name'), password: s('password'), signIn: s('signIn'), signingIn: s('signingIn'), passkey: '', forgot: s('forgot'),
     code: s('codeLabel'), codeHint: s('codeTip'), codeInvalid: s('badCode'), back: s('back'),
     resetCode: s('logCode'), resetCodeTip: s('logCodeTip'), newPassword: s('newPassword'), confirmPassword: field.confirm,
-    setPassword: s('setPassword'), saving: s('saving'), mismatch: field.mismatch, tooShort: '', shortHint: s('shortHint'),
+    setPassword: s('setPassword'), saving: s('saving'), mismatch: field.mismatch, shortHint: s('shortHint'),
     resetRejected: s('resetRejected'), failed: s('failed'), ...eyeWords(),
   };
 }
@@ -75,11 +75,11 @@ export function tileText(): SignInTileText {
     cancel: t('core.cancel'), close: t('core.close'), confirm: tile('confirm'), ...copyWords(), back: s('back'),
     save: t('config.save'), remove: t('config.remove'), ...eyeWords(), confirmPassword: field.confirm, mismatch: field.mismatch,
     failed: s('failed'),
-    needsPassword: { title: tile('needsPassword.title'), reason: tile('needsPassword.reason') },
-    notLocal: { title: tile('notLocal.title'), reason: tile('notLocal.reason') },
+    needsPassword: { title: tile('needsPassword.title') },
+    notLocal: { title: tile('notLocal.title') },
     password: {
       title: s('password'), hint: tile('password.hint'), openHint: tile('password.openHint'), viaService: tile('password.viaService'), state: s('password'),
-      set: tile('password.set'), none: tile('password.none'), noneHint: tile('password.noneHint'), change: tile('password.change'), add: tile('password.add'),
+      set: tile('password.set'), none: tile('password.none'), change: tile('password.change'), add: tile('password.add'),
       current: tile('password.current'), next: s('newPassword'), save: tile('password.save'), saved: tile('password.saved'),
       first: tile('password.first'), wrongCurrent: tile('password.wrongCurrent'), shortHint: s('shortHint'), shortSaved: s('longer'),
       remove: tile('password.remove'), removeTitle: tile('password.removeTitle'), removeText: tile('password.removeText'),
@@ -95,7 +95,7 @@ export function tileText(): SignInTileText {
     },
     twoFactor: {
       title: tile('twoFactor.title'), hint: tile('twoFactor.hint'), state: tile('twoFactor.state'), on: tile('twoFactor.on'),
-      none: tile('twoFactor.none'), noneHint: tile('twoFactor.noneHint'), setUp: tile('twoFactor.setUp'), codesLeft: tile('twoFactor.codes'),
+      none: tile('twoFactor.none'), setUp: tile('twoFactor.setUp'), codesLeft: tile('twoFactor.codes'),
       codesLeftValue: counted('twoFactor.codesLeft'), newCodes: tile('twoFactor.newCodes'), turnOff: tile('twoFactor.turnOff'),
       setupTitle: tile('twoFactor.setupTitle'), scan: tile('twoFactor.scan'), qr: tile('twoFactor.qr'), key: tile('twoFactor.key'),
       code: tile('twoFactor.code'), confirm: tile('twoFactor.turnOn'), sixDigits: tile('twoFactor.sixDigits'),
@@ -106,7 +106,7 @@ export function tileText(): SignInTileText {
     },
     passkeys: {
       title: tile('passkeys.title'), hint: tile('passkeys.hint'), add: tile('passkeys.add'), none: tile('passkeys.none'),
-      noneHint: tile('passkeys.noneHint'), created: tile('passkeys.created'), used: tile('passkeys.used'), never: tile('passkeys.never'),
+      created: tile('passkeys.created'), used: tile('passkeys.used'), never: tile('passkeys.never'),
       here: tile('passkeys.here'), other: tile('passkeys.other'), synced: tile('passkeys.synced'), rename: tile('passkeys.rename'),
       renameTitle: tile('passkeys.renameTitle'), removeText: tile('passkeys.removeText'), removed: tile('passkeys.removed'),
       added: tile('passkeys.added'), renamed: tile('passkeys.renamed'), addTitle: tile('passkeys.add'), name: s('name'),
@@ -120,7 +120,7 @@ export function tileText(): SignInTileText {
     },
     tokens: {
       title: tile('tokens.title'), hint: tile('tokens.hint'), create: tile('tokens.create'), none: tile('tokens.none'),
-      noneHint: tile('tokens.noneHint'), scopes: { read: tile('tokens.read'), all: tile('tokens.all') },
+      scopes: { read: tile('tokens.read'), all: tile('tokens.all') },
       created: tile('tokens.created'), used: tile('tokens.used'), neverUsed: tile('tokens.neverUsed'), expires: tile('tokens.expires'),
       forever: tile('tokens.forever'), endsWhenClosed: tile('tokens.endsWhenClosed'), openHint: tile('tokens.openHint'), revoke: tile('tokens.revoke'), revokeText: tile('tokens.revokeText'), revoked: tile('tokens.revoked'),
       newTitle: tile('tokens.create'), name: s('name'), nameHint: tile('tokens.nameHint'), scope: tile('tokens.scope'),
@@ -129,7 +129,7 @@ export function tileText(): SignInTileText {
       shownText: tile('tokens.shownText'), shownDone: tile('tokens.shownDone'),
     },
     services: {
-      title: tile('services.title'), unnamed: tile('services.unnamed'), hint: tile('services.hint'), add: tile('services.add'), on: tile('twoFactor.on'),
+      title: tile('services.title'), unnamed: tile('services.unnamed'), hint: tile('services.hint'), add: tile('services.add'), none: tile('services.none'), on: tile('twoFactor.on'),
       off: tile('twoFactor.off'), untested: tile('services.untested'), paused: tile('services.paused'), show: tile('services.show'),
       mustTest: tile('services.mustTest'), test: tile('services.test'), testing: tile('services.testing'), testOk: tile('services.testOk'),
       testFailed: tile('services.testFailed'), tested: tile('services.tested'), fromConfig: tile('services.fromConfig'),

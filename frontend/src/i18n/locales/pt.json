@@ -4590,12 +4590,10 @@
     "tile": {
       "confirm": "Confirmar",
       "needsPassword": {
-        "title": "Pronto assim que houver uma palavra-passe",
-        "reason": "Neste momento o CannonCommander está aberto a todos, por isso aqui ainda não há nada a proteger. Defina uma palavra-passe acima quando quiser, e isto fica pronto."
+        "title": "Pronto assim que houver uma palavra-passe"
       },
       "notLocal": {
-        "title": "Isto depende do seu serviço de início de sessão",
-        "reason": "Inicia sessão com {name}. Configure lá a autenticação de dois fatores e as chaves de acesso."
+        "title": "Isto depende do seu serviço de início de sessão"
       },
       "password": {
         "hint": "Uma palavra-passe de {min} carateres ou mais é difícil de adivinhar, mas uma mais curta também funciona. Alterá-la termina todas as outras sessões.",
@@ -4603,7 +4601,6 @@
         "viaService": "Inicia sessão com {name}, por isso esta conta não tem palavra-passe aqui.",
         "set": "Definida",
         "none": "Ainda não há palavra-passe",
-        "noneHint": "Defina uma e só entra quem a conhece.",
         "change": "Alterar",
         "add": "Definir palavra-passe",
         "current": "Palavra-passe atual",
@@ -4644,7 +4641,6 @@
         "state": "Estado",
         "on": "Ligada",
         "none": "Ainda não configurada",
-        "noneHint": "Configure-a e uma palavra-passe roubada sozinha não deixa ninguém entrar.",
         "off": "Desligada",
         "setUp": "Configurar",
         "codes": "Códigos de recuperação",
@@ -4676,7 +4672,6 @@
         "hint": "Uma chave de acesso deixa-o entrar com a sua impressão digital, o seu rosto ou o PIN do seu dispositivo. A sua palavra-passe continua a funcionar.",
         "add": "Adicionar chave de acesso",
         "none": "Ainda não há nenhuma chave de acesso",
-        "noneHint": "Adicione uma e entra aqui sem escrever nada.",
         "created": "Adicionada {when}",
         "used": "Última utilização {when}",
         "never": "Nunca utilizada",
@@ -4712,7 +4707,6 @@
         "hint": "Scripts e outros programas entram com um token de API, sem a sua palavra-passe. Um token nunca pode fazer mais do que você.",
         "create": "Criar token",
         "none": "Ainda não há tokens",
-        "noneHint": "Scripts e outros programas entram com um.",
         "read": "Leitura",
         "all": "Leitura e escrita",
         "created": "criado {when}",
@@ -4746,6 +4740,7 @@
         "unnamed": "Serviço de início de sessão",
         "hint": "Um serviço de início de sessão deixa as pessoas entrar através de OpenID Connect, e a página de início de sessão mostra o seu botão enquanto está ligado.",
         "add": "Adicionar um serviço de início de sessão",
+        "none": "Ainda não há nenhum serviço de início de sessão",
         "untested": "Ainda não testado",
         "paused": "Em pausa",
         "show": "Na página de início de sessão",

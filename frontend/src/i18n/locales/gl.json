@@ -4442,12 +4442,10 @@
     "tile": {
       "confirm": "Confirmar",
       "needsPassword": {
-        "title": "Listo en canto haxa un contrasinal",
-        "reason": "Agora mesmo CannonCommander está aberto a todos, así que aquí aínda non hai nada que protexer. Pon un contrasinal arriba cando queiras, e isto quedará listo."
+        "title": "Listo en canto haxa un contrasinal"
       },
       "notLocal": {
-        "title": "Isto depende do teu servizo de inicio de sesión",
-        "reason": "Inicias sesión con {name}. Configura alí a autenticación de dous factores e as chaves de acceso."
+        "title": "Isto depende do teu servizo de inicio de sesión"
       },
       "password": {
         "hint": "Un contrasinal de {min} caracteres ou máis é difícil de adiviñar, aínda que un máis curto tamén funciona. Cambialo pecha todas as demais sesións.",
@@ -4455,7 +4453,6 @@
         "viaService": "Inicias sesión con {name}, así que esta conta non ten contrasinal aquí.",
         "set": "Definido",
         "none": "Aínda non hai contrasinal",
-        "noneHint": "Pon un e só entrará quen o coñeza.",
         "change": "Cambiar",
         "add": "Pór un contrasinal",
         "current": "Contrasinal actual",
@@ -4494,7 +4491,6 @@
         "state": "Estado",
         "on": "Activada",
         "none": "Aínda non está configurada",
-        "noneHint": "Configúraa e un contrasinal roubado non abondará para que ninguén entre.",
         "off": "Desactivada",
         "setUp": "Configurar",
         "codes": "Códigos de recuperación",
@@ -4525,7 +4521,6 @@
         "hint": "Unha chave de acceso déixate entrar coa túa pegada, a túa cara ou o PIN do teu dispositivo. O teu contrasinal segue valendo.",
         "add": "Engadir unha chave de acceso",
         "none": "Aínda non hai chaves de acceso",
-        "noneHint": "Engade unha e entras aquí sen escribir nada.",
         "created": "Engadida {when}",
         "used": "Último uso {when}",
         "never": "Nunca usada",
@@ -4561,7 +4556,6 @@
         "hint": "Os scripts e outros programas entran cun token de API, sen o teu contrasinal. Un token nunca pode facer máis ca ti.",
         "create": "Crear un token",
         "none": "Aínda non hai ningún token",
-        "noneHint": "Os scripts e outros programas entran cun.",
         "read": "Ler",
         "all": "Ler e escribir",
         "created": "creado {when}",
@@ -4594,6 +4588,7 @@
         "unnamed": "Servizo de inicio de sesión",
         "hint": "Un servizo de inicio de sesión deixa entrar as persoas mediante OpenID Connect, e a páxina de inicio de sesión amosa o seu botón mentres está activo.",
         "add": "Engadir un servizo de inicio de sesión",
+        "none": "Aínda non hai ningún servizo de inicio de sesión",
         "untested": "Aínda sen probar",
         "paused": "En pausa",
         "show": "Na páxina de inicio de sesión",

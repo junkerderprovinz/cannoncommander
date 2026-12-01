@@ -4,6 +4,8 @@
 if (typeof Element !== 'undefined') {
   Element.prototype.scrollIntoView ??= () => {};
   Element.prototype.scrollTo ??= () => {};
+  // GlimStone waits for a closing window's leave animations, which jsdom never runs.
+  Element.prototype.getAnimations ??= () => [];
 }
 
 // GlimStone's selectors, README buttons and path fields measure themselves

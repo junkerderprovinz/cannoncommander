@@ -18,8 +18,8 @@ onMounted(() => stepFoot(props.win, [cancelBtn(), { label: c('info.toPaypal'), g
 
 <template>
   <SubCard>
-    <FieldRow :label="c('info.often')"><Selector id="pp-often" v-model="often" :items="segItems([['once', c('info.once')], ['month', c('info.monthly')], ['year', c('info.yearly')]])" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
-    <FieldRow :label="c('info.amount')"><Selector id="pp-amount" v-model="amount" :items="segItems([['10', '10 €'], ['25', '25 €'], ['50', '50 €']])" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow :label="c('info.often')"><Selector id="pp-often" v-model="often" :items="segItems([['once', c('info.once')], ['month', c('info.monthly')], ['year', c('info.yearly')]])" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="c('info.amount')"><Selector id="pp-amount" v-model="amount" :items="segItems([['10', '10 €'], ['25', '25 €'], ['50', '50 €']])" size="sm" activation="manual" inline button-height /></FieldRow>
   </SubCard>
   <SubCard class="a-text"><p>{{ c('info.paypalText') }}</p></SubCard>
 </template>

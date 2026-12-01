@@ -4442,12 +4442,10 @@
     "tile": {
       "confirm": "Onayla",
       "needsPassword": {
-        "title": "Bir parola olunca hazır",
-        "reason": "CannonCommander şu an herkese açık, yani burada henüz korunacak bir şey yok. İstediğin zaman yukarıdan bir parola belirle, bu da hazır olur."
+        "title": "Bir parola olunca hazır"
       },
       "notLocal": {
-        "title": "Bu, giriş hizmetinden gelir",
-        "reason": "{name} üzerinden giriş yapıyorsun. İki faktörlü kimlik doğrulamayı ve geçiş anahtarlarını orada kur."
+        "title": "Bu, giriş hizmetinden gelir"
       },
       "password": {
         "hint": "{min} veya daha fazla karakterli bir parolayı tahmin etmek zordur, ama daha kısası da olur. Değiştirmek diğer tüm oturumları sonlandırır.",
@@ -4455,7 +4453,6 @@
         "viaService": "{name} üzerinden giriş yapıyorsun, bu yüzden bu hesabın burada parolası yok.",
         "set": "Ayarlı",
         "none": "Henüz parola yok",
-        "noneHint": "Bir tane belirle, yalnızca onu bilenler girebilsin.",
         "change": "Değiştir",
         "add": "Parola belirle",
         "current": "Mevcut parola",
@@ -4494,7 +4491,6 @@
         "state": "Durum",
         "on": "Açık",
         "none": "Henüz kurulmadı",
-        "noneHint": "Kur, çalınan bir parola tek başına kimseyi içeri sokmasın.",
         "off": "Kapalı",
         "setUp": "Kur",
         "codes": "Kurtarma kodları",
@@ -4525,7 +4521,6 @@
         "hint": "Geçiş anahtarı seni parmak izinle, yüzünle ya da cihazının PIN'iyle içeri alır. Parolan çalışmaya devam eder.",
         "add": "Geçiş anahtarı ekle",
         "none": "Henüz geçiş anahtarı yok",
-        "noneHint": "Bir tane ekle, burada yazmadan giriş yap.",
         "created": "Eklendi {when}",
         "used": "Son kullanım {when}",
         "never": "Hiç kullanılmadı",
@@ -4561,7 +4556,6 @@
         "hint": "Betikler ve diğer programlar parolan olmadan bir API belirteciyle giriş yapar. Bir belirteç asla senden fazlasını yapamaz.",
         "create": "Token oluştur",
         "none": "Henüz belirteç yok",
-        "noneHint": "Betikler ve diğer programlar bununla giriş yapar.",
         "read": "Okuma",
         "all": "Okuma ve yazma",
         "created": "oluşturuldu {when}",
@@ -4594,6 +4588,7 @@
         "unnamed": "Giriş hizmeti",
         "hint": "Bir giriş hizmeti insanları OpenID Connect üzerinden içeri alır ve giriş sayfası açık olduğu sürece düğmesini gösterir.",
         "add": "Giriş hizmeti ekle",
+        "none": "Henüz giriş hizmeti yok",
         "untested": "Henüz denenmedi",
         "paused": "Duraklatıldı",
         "show": "Giriş sayfasında",

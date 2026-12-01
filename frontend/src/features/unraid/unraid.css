@@ -5,10 +5,10 @@
 .name .u-cache { height: 1.1rem; padding: 0 .4rem; font-size: 11px; margin-inline-start: .4rem; }
 /* The cards keep their second line to the size and the marks; the badge belongs to the rows of the list. */
 .row .meta .u-cache { display: none; }
-.u-moon { display: inline-grid; place-items: center; color: var(--carbon-text-muted); }
+.u-moon { display: inline-grid; place-items: center; color: var(--stone-text-muted); }
 .u-moon svg { width: .85rem; height: .85rem; }
 .bk :not(.glim-info-icon) > svg { fill: currentColor; }
-.bk-val { margin-inline-start: auto; text-align: end; color: var(--carbon-text-sub); min-width: 0; }
+.bk-val { margin-inline-start: auto; text-align: end; color: var(--stone-text-sub); min-width: 0; }
 .bk-pathv { display: flex; align-items: center; gap: .2rem; max-width: 70%; }
 .bk-pathv .bk-path { font-size: 12.5px; }
 .bk-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; min-width: 0; }

@@ -4294,12 +4294,10 @@
     "tile": {
       "confirm": "Konfirmasi",
       "needsPassword": {
-        "title": "Siap begitu ada kata sandi",
-        "reason": "CannonCommander saat ini terbuka untuk semua orang, jadi belum ada yang perlu dijaga di sini. Atur kata sandi di atas kapan pun Anda mau, dan ini siap."
+        "title": "Siap begitu ada kata sandi"
       },
       "notLocal": {
-        "title": "Ini diatur di layanan masuk Anda",
-        "reason": "Anda masuk lewat {name}. Atur autentikasi dua faktor dan kunci sandi di sana."
+        "title": "Ini diatur di layanan masuk Anda"
       },
       "password": {
         "hint": "Kata sandi dengan {min} karakter atau lebih sulit ditebak, tetapi yang lebih pendek juga bisa. Mengubahnya mengakhiri semua sesi lain.",
@@ -4307,7 +4305,6 @@
         "viaService": "Anda masuk lewat {name}, jadi akun ini tidak punya kata sandi di sini.",
         "set": "Sudah diatur",
         "none": "Belum ada kata sandi",
-        "noneHint": "Pasang satu, dan hanya yang mengetahuinya yang bisa masuk.",
         "change": "Ubah",
         "add": "Pasang kata sandi",
         "current": "Kata sandi saat ini",
@@ -4344,7 +4341,6 @@
         "state": "Status",
         "on": "Aktif",
         "none": "Belum diatur",
-        "noneHint": "Aturlah, dan kata sandi curian saja tidak akan membuat siapa pun bisa masuk.",
         "off": "Mati",
         "setUp": "Atur",
         "codes": "Kode pemulihan",
@@ -4374,7 +4370,6 @@
         "hint": "Kunci sandi membawa Anda masuk dengan sidik jari, wajah, atau PIN perangkat. Kata sandi Anda tetap berfungsi.",
         "add": "Tambahkan kunci sandi",
         "none": "Belum ada kunci sandi",
-        "noneHint": "Tambahkan satu, dan Anda masuk di sini tanpa mengetik.",
         "created": "Ditambahkan {when}",
         "used": "Terakhir dipakai {when}",
         "never": "Belum pernah dipakai",
@@ -4410,7 +4405,6 @@
         "hint": "Skrip dan program lain masuk dengan token API, tanpa kata sandi Anda. Token tidak pernah boleh melakukan lebih dari Anda.",
         "create": "Buat token",
         "none": "Belum ada token",
-        "noneHint": "Skrip dan program lain masuk dengan token.",
         "read": "Baca",
         "all": "Baca dan tulis",
         "created": "dibuat {when}",
@@ -4442,6 +4436,7 @@
         "unnamed": "Layanan masuk",
         "hint": "Layanan masuk membawa orang masuk lewat OpenID Connect, dan halaman masuk menampilkan tombolnya selama aktif.",
         "add": "Tambahkan layanan masuk",
+        "none": "Belum ada layanan masuk",
         "untested": "Belum diuji",
         "paused": "Dijeda",
         "show": "Di halaman masuk",

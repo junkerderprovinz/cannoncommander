@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ACCENTS, contrastRatio } from '@glimstone/core';
 import { describe, expect, it } from 'vitest';
 import { SRC } from '@/testing/motionCss';
+import { stoneOf } from '../../node_modules/@glimstone/core/dist/oklab.js';
 
 const source = (file: string) => readFileSync(join(SRC, file), 'utf8');
 const pill = (file: string, inner: RegExp) => source(file).match(new RegExp(`<Pill\\b[^>]*>(?=[^<]*${inner.source})`))?.[0] ?? '';
@@ -11,15 +13,11 @@ const rules = readdirSync(SRC, { recursive: true, encoding: 'utf8' })
 const grounds = rules.filter((r) => /\.u-cache\b|\.glim-pill\.tag\b/.test(r.selector) && /background/.test(r.body));
 
 const tokens = readFileSync(join(SRC, '..', 'node_modules', '@glimstone', 'core', 'tokens.css'), 'utf8');
-const pairs = (token: string) => [...tokens.matchAll(new RegExp(`${token}: light-dark\\((#[0-9a-f]{6}), (#[0-9a-f]{6})\\)`, 'gi'))].map((m) => [m[1]!, m[2]!] as const);
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-};
-const contrast = (a: string, b: string) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi! + 0.05) / (lo! + 0.05);
-};
+// Each stone step is a lightness with a capped share of the accent's chroma, one for the light and one for the dark ramp.
+const STEP = String.raw`oklch\(from var\(--accent\) ([\d.]+) min\(calc\(c \* ([\d.]+)\), ([\d.]+)\) h\)`;
+const steps = (token: string) => [...tokens.matchAll(new RegExp(String.raw`${token}: light-dark\(${STEP}, ${STEP}\)`, 'g'))]
+  .map((m) => [m.slice(1, 4).map(Number), m.slice(4, 7).map(Number)] as const);
+const paint = (accent: string, [l, share, cap]: number[]) => stoneOf(accent, l!, share!, cap!);
 
 describe('the badges beside a name', () => {
   it('draw the archive bit in the neutral pill', () => {
@@ -44,15 +42,17 @@ describe('the badges beside a name', () => {
 
   it('sit on the third surface in the light theme and on the second in the dark one', () => {
     const name = rules.find((r) => r.file.endsWith('app.css') && r.selector === '.name' && /--pill-ground/.test(r.body));
-    expect(name?.body).toMatch(/--pill-ground: light-dark\(var\(--carbon-surface3\), var\(--carbon-surface2\)\)/);
+    expect(name?.body).toMatch(/--pill-ground: light-dark\(var\(--stone-surface3\), var\(--stone-surface2\)\)/);
   });
 
   it('keep their words at 4.5:1 on that ground in every theme', () => {
-    const ink = pairs('--carbon-text-sub'), light = pairs('--carbon-surface3'), dark = pairs('--carbon-surface2');
+    const ink = steps('--stone-text-sub'), light = steps('--stone-surface3'), dark = steps('--stone-surface2');
     expect(ink.length && light.length && dark.length).toBeTruthy();
-    for (const [inkLight, inkDark] of ink) {
-      for (const [ground] of light) expect(contrast(inkLight, ground), `${inkLight} on ${ground}`).toBeGreaterThanOrEqual(4.5);
-      for (const [, ground] of dark) expect(contrast(inkDark, ground), `${inkDark} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+    for (const { hex } of ACCENTS) {
+      for (const [inkLight, inkDark] of ink) {
+        for (const [ground] of light) expect(contrastRatio(paint(hex, inkLight), paint(hex, ground)), `${hex} light`).toBeGreaterThanOrEqual(4.5);
+        for (const [, ground] of dark) expect(contrastRatio(paint(hex, inkDark), paint(hex, ground)), `${hex} dark`).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 });

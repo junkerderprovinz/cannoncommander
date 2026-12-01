@@ -4442,12 +4442,10 @@
     "tile": {
       "confirm": "Bekräfta",
       "needsPassword": {
-        "title": "Klart så snart det finns ett lösenord",
-        "reason": "CannonCommander är öppen för alla just nu, så här finns inget att skydda än. Sätt ett lösenord ovan när du vill, så är det här klart."
+        "title": "Klart så snart det finns ett lösenord"
       },
       "notLocal": {
-        "title": "Det här sköts av din inloggningstjänst",
-        "reason": "Du loggar in via {name}. Ställ in tvåfaktorsautentisering och lösennycklar där."
+        "title": "Det här sköts av din inloggningstjänst"
       },
       "password": {
         "hint": "Ett lösenord på {min} tecken eller fler är svårt att gissa, men ett kortare fungerar också. Att ändra det avslutar alla andra sessioner.",
@@ -4455,7 +4453,6 @@
         "viaService": "Du loggar in via {name}, så det här kontot har inget lösenord här.",
         "set": "Angivet",
         "none": "Inget lösenord än",
-        "noneHint": "Välj ett, så kommer bara de som kan det in.",
         "change": "Ändra",
         "add": "Välj ett lösenord",
         "current": "Nuvarande lösenord",
@@ -4494,7 +4491,6 @@
         "state": "Status",
         "on": "På",
         "none": "Inte konfigurerad än",
-        "noneHint": "Konfigurera den, så kommer ingen in med bara ett stulet lösenord.",
         "off": "Av",
         "setUp": "Konfigurera",
         "codes": "Återställningskoder",
@@ -4525,7 +4521,6 @@
         "hint": "En lösennyckel loggar in dig med ditt fingeravtryck, ditt ansikte eller enhetens pinkod. Ditt lösenord fungerar fortfarande.",
         "add": "Lägg till en lösennyckel",
         "none": "Ingen lösennyckel än",
-        "noneHint": "Lägg till en, så loggar du in här utan att skriva.",
         "created": "Tillagd {when}",
         "used": "Senast använd {when}",
         "never": "Aldrig använd",
@@ -4561,7 +4556,6 @@
         "hint": "Skript och andra program loggar in med en API-token, utan ditt lösenord. En token får aldrig mer än du.",
         "create": "Skapa token",
         "none": "Ingen token än",
-        "noneHint": "Skript och andra program loggar in med en.",
         "read": "Läsa",
         "all": "Läsa och skriva",
         "created": "skapad {when}",
@@ -4594,6 +4588,7 @@
         "unnamed": "Inloggningstjänst",
         "hint": "En inloggningstjänst loggar in folk via OpenID Connect, och inloggningssidan visar dess knapp så länge den är på.",
         "add": "Lägg till en inloggningstjänst",
+        "none": "Ingen inloggningstjänst än",
         "untested": "Inte testad än",
         "paused": "Pausad",
         "show": "På inloggningssidan",

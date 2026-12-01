@@ -34,7 +34,6 @@ const MOMENTS: [string, RegExp, string[]][] = [
   ['the rows of a menu coming in', /\.glim-menu\s*>/, ['menu-step', 'menu-sway']],
   ['a window or dialog opening', /\.glim-modal-card\b/, ['win-dur', 'win-travel']],
   ['the rows of a folder coming in', /\.glim-stagger-row\b/, ['row-travel', 'row-sway']],
-  ['a button giving way under the press', /\.glim-btn\b.*:active/, ['press-scale']],
   ['a panel waiting for a drop', /\.dragover\b/, ['dropzone-dur', 'dropzone-glow']],
   ['a row that just changed', /\.row\.fresh\b/, ['fresh-dur', 'fresh-glow']],
   ['the cannonball of a copy in the storm', /\.fx-ball\b/, ['cannon-dur', 'cannon-arc']],

@@ -43,12 +43,12 @@ describe('the coloured treemap', () => {
 
   it('colours every tile by its largest type', async () => {
     await mount();
-    expect(tiles().map(fill)).toEqual(['var(--du-type-video)', 'var(--du-type-video)', 'var(--carbon-surface3)', 'var(--du-type-photo)', 'var(--du-type-photo)', 'var(--du-type-other)']);
+    expect(tiles().map(fill)).toEqual(['var(--du-type-video)', 'var(--du-type-video)', 'var(--stone-surface3)', 'var(--du-type-photo)', 'var(--du-type-photo)', 'var(--du-type-other)']);
   });
 
   it('colours every tile by the age that holds most of it', async () => {
     await mount({ mode: 'age' });
-    expect(tiles().map(fill)).toEqual(['var(--du-age-4)', 'var(--du-age-0)', 'var(--carbon-surface3)', 'var(--du-age-0)', 'var(--du-age-0)', 'var(--du-age-5)']);
+    expect(tiles().map(fill)).toEqual(['var(--du-age-4)', 'var(--du-age-0)', 'var(--stone-surface3)', 'var(--du-age-0)', 'var(--du-age-0)', 'var(--du-age-5)']);
   });
 
   it('dims the tiles of every other colour while one is highlighted', async () => {

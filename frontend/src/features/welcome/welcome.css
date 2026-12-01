@@ -6,11 +6,11 @@
 .wl-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; width: 100%; }
 .wl-way {
   position: relative; display: grid; align-content: start; gap: .375rem; padding: .625rem .625rem .875rem;
-  border: 0; border-radius: var(--radius-card); background: var(--carbon-surface2); color: var(--carbon-text);
+  border: 0; border-radius: var(--radius-card); background: var(--stone-surface2); color: var(--stone-text);
   font: inherit; text-align: start; cursor: pointer;
   transition: background-color var(--motion-control-dur, 0s) ease;
 }
-.wl-way:hover { background: color-mix(in srgb, var(--carbon-surface2), var(--carbon-text) 5%); }
+.wl-way:hover { background: color-mix(in srgb, var(--stone-surface2), var(--stone-text) 5%); }
 .wl-way--on, .wl-way--on:hover { background: var(--accent-soft); }
 .wl-way--on:hover { background: color-mix(in srgb, var(--accent-soft), var(--accent) 12%); }
 .wl-tick {
@@ -19,26 +19,26 @@
 }
 .wl-tick svg { width: .75rem; height: .75rem; }
 .wl-sketch { display: block; width: 100%; height: auto; margin-bottom: .375rem; }
-.wl-sketch-frame { fill: var(--carbon-bg); }
-.wl-sketch-bar { fill: var(--carbon-surface3); }
-.wl-sk-crumb { fill: var(--carbon-text-muted); opacity: .45; transform-box: fill-box; transform-origin: left center; }
-.wl-sketch-panel { fill: var(--carbon-surface); }
-.wl-sketch-row { fill: var(--carbon-text-muted); opacity: .4; }
+.wl-sketch-frame { fill: var(--stone-ground); }
+.wl-sketch-bar { fill: var(--stone-surface3); }
+.wl-sk-crumb { fill: var(--stone-text-muted); opacity: .45; transform-box: fill-box; transform-origin: left center; }
+.wl-sketch-panel { fill: var(--stone-surface); }
+.wl-sketch-row { fill: var(--stone-text-muted); opacity: .4; }
 .wl-sk-row { transform-box: fill-box; transform-origin: left center; }
 .wl-sk-cursor { fill: var(--accent); opacity: .35; }
 /* The file on its way across, the row it becomes, the highlights and rows a fade uses for reduced motion: hidden
    while the sketch stands still. */
 .wl-sk-chip, .wl-sk-glow { fill: var(--accent); opacity: 0; }
-.wl-sk-alt { fill: var(--carbon-text-muted); opacity: 0; }
+.wl-sk-alt { fill: var(--stone-text-muted); opacity: 0; }
 /* The pointer in the text colour with an outline of the window's ground, so it reads on every theme. */
-.wl-sk-arrow { fill: var(--carbon-text); stroke: var(--carbon-bg); stroke-width: .9; stroke-linejoin: round; paint-order: stroke; transform-box: fill-box; transform-origin: 0 0; }
+.wl-sk-arrow { fill: var(--stone-text); stroke: var(--stone-ground); stroke-width: .9; stroke-linejoin: round; paint-order: stroke; transform-box: fill-box; transform-origin: 0 0; }
 .wl-sk-ring { fill: none; stroke: var(--accent); stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .wl-sk-ptr-at { opacity: 0; }
 .wl-sk-new { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: left center; }
 .wl-name { padding-inline: .25rem; font-size: var(--text-title); font-weight: 600; }
-.wl-how { padding-inline: .25rem; color: var(--carbon-text-sub); font-size: var(--text-subline); line-height: 1.45; }
-.wl-hint { margin: 1.25rem 0 0; color: var(--carbon-text-muted); font-size: var(--text-subline); text-wrap: balance; }
-.wl-puff { fill: color-mix(in srgb, var(--carbon-text-muted) 55%, transparent); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.wl-how { padding-inline: .25rem; color: var(--stone-text-sub); font-size: var(--text-subline); line-height: 1.45; }
+.wl-hint { margin: 1.25rem 0 0; color: var(--stone-text-muted); font-size: var(--text-subline); text-wrap: balance; }
+.wl-puff { fill: color-mix(in srgb, var(--stone-text-muted) 55%, transparent); opacity: 0; transform-box: fill-box; transform-origin: center; }
 .wl-puff--high { --wl-drift: 1; }
 .wl-puff--low { --wl-drift: -1; }
 .wl-cannon { transform-box: fill-box; }

@@ -64,6 +64,6 @@ watch(src, () => { pic.value = true; });
 .thumb > img.scene { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb.paper > img.page-pic { height: 88%; max-width: 88%; object-fit: contain; border-radius: 2px; box-shadow: 0 1px 6px rgb(0 0 0 / .35); background: #f6f5f2; }
 .thumb.cover > img.scene { position: absolute; inset: 0; }
-.thumb.folderpic .fbadge { position: absolute; left: .4rem; bottom: .4rem; width: 1.6rem; height: 1.6rem; border-radius: var(--radius-control); display: grid; place-items: center; background: color-mix(in srgb, var(--carbon-surface) 82%, transparent); box-shadow: var(--hairline); }
+.thumb.folderpic .fbadge { position: absolute; left: .4rem; bottom: .4rem; width: 1.6rem; height: 1.6rem; border-radius: var(--radius-control); display: grid; place-items: center; background: color-mix(in srgb, var(--stone-surface) 82%, transparent); box-shadow: var(--hairline); }
 .thumb.folderpic .fbadge svg { width: .9rem; height: .9rem; color: var(--accent-glyph); }
 </style>

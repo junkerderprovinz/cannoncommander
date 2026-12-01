@@ -82,13 +82,13 @@ describe('the colour tokens', () => {
     const hues = TYPES.filter((k) => k !== 'other').map((k) => token(`du-type-${k}`)!.match(/^var\(--chart-(\d)\)$/)?.[1]);
     expect(new Set(hues).size).toBe(5);
     expect(hues).not.toContain(undefined);
-    expect(token('du-type-other')).toBe('var(--carbon-surface3)');
+    expect(token('du-type-other')).toBe('var(--stone-surface3)');
   });
 
   it('ramps the ages from the accent to grey without any blue', () => {
     expect(token('du-age-from')).toBe('var(--accent)');
     expect(token('du-age-0')).toBe('var(--du-age-from)');
-    expect(token(`du-age-${AGES.length - 1}`)).toBe('var(--carbon-surface3)');
+    expect(token(`du-age-${AGES.length - 1}`)).toBe('var(--stone-surface3)');
     AGES.forEach((_, i) => expect(token(`du-age-${i}`)).not.toMatch(/chart|#|oklch|rgb/));
   });
 });

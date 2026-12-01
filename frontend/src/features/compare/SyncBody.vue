@@ -68,8 +68,8 @@ onBeforeUnmount(() => { asked++; });
   <SubCard :title="t('compare.match')" class="bk-form">
     <div class="bk-sides"><span class="bk-side mono" :title="left"><bdi>{{ left }}</bdi></span><span id="y-arrow" class="bk-arrow"><G :n="arrow" /></span><span class="bk-side mono" :title="right"><bdi>{{ right }}</bdi></span></div>
     <div class="bk-rows">
-      <FieldRow :label="t('compare.direction')"><Selector id="y-dir" v-model="o.dir" :items="segItems(DIRS)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
-      <FieldRow :label="t('compare.by')" :hint="t('compare.byTip')"><Selector id="y-by" v-model="o.by" :items="segItems(BY)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+      <FieldRow :label="t('compare.direction')"><Selector id="y-dir" v-model="o.dir" :items="segItems(DIRS)" size="sm" activation="manual" inline button-height /></FieldRow>
+      <FieldRow :label="t('compare.by')" :hint="t('compare.byTip')"><Selector id="y-by" v-model="o.by" :items="segItems(BY)" size="sm" activation="manual" inline button-height /></FieldRow>
       <FieldRow :label="t('compare.recursive')"><Toggle id="y-rec" v-model="o.recursive" /></FieldRow>
       <FieldRow :label="t('compare.mirror')" :hint="t('compare.mirrorTip')"><Toggle id="y-mirror" v-model="o.mirror" :disabled="o.dir === 'both'" /></FieldRow>
     </div>

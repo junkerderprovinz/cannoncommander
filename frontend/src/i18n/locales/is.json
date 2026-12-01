@@ -4442,12 +4442,10 @@
     "tile": {
       "confirm": "Staðfesta",
       "needsPassword": {
-        "title": "Tilbúið um leið og lykilorð er komið",
-        "reason": "CannonCommander er opið öllum núna, svo hér er ekkert að verja enn. Settu lykilorð hér fyrir ofan hvenær sem þú vilt, og þetta er tilbúið."
+        "title": "Tilbúið um leið og lykilorð er komið"
       },
       "notLocal": {
-        "title": "Þetta kemur frá innskráningarþjónustunni þinni",
-        "reason": "Þú skráir þig inn með {name}. Settu upp tveggja þátta auðkenningu og aðgangslykla þar."
+        "title": "Þetta kemur frá innskráningarþjónustunni þinni"
       },
       "password": {
         "hint": "Lykilorð með {min} stöfum eða fleiri er erfitt að giska á, en styttra virkar líka. Að breyta því lýkur öllum öðrum setum.",
@@ -4455,7 +4453,6 @@
         "viaService": "Þú skráir þig inn með {name}, svo þessi aðgangur er ekki með lykilorð hér.",
         "set": "Stillt",
         "none": "Ekkert lykilorð enn",
-        "noneHint": "Settu eitt og aðeins þeir sem þekkja það komast inn.",
         "change": "Breyta",
         "add": "Setja lykilorð",
         "current": "Núverandi lykilorð",
@@ -4494,7 +4491,6 @@
         "state": "Staða",
         "on": "Kveikt",
         "none": "Ekki sett upp enn",
-        "noneHint": "Settu hana upp og stolið lykilorð eitt og sér hleypir engum inn.",
         "off": "Slökkt",
         "setUp": "Setja upp",
         "codes": "Endurheimtarkóðar",
@@ -4525,7 +4521,6 @@
         "hint": "Aðgangslykill skráir þig inn með fingrafari, andliti eða PIN-númeri tækisins. Lykilorðið þitt virkar áfram.",
         "add": "Bæta við aðgangslykli",
         "none": "Enginn aðgangslykill enn",
-        "noneHint": "Bættu einum við og þú skráir þig inn hér án þess að slá neitt inn.",
         "created": "Bætt við {when}",
         "used": "Síðast notaður {when}",
         "never": "Aldrei notaður",
@@ -4561,7 +4556,6 @@
         "hint": "Skriftur og önnur forrit skrá sig inn með API-tákni, án lykilorðsins þíns. Tákn má aldrei gera meira en þú.",
         "create": "Búa til tóka",
         "none": "Ekkert tákn enn",
-        "noneHint": "Skriftur og önnur forrit skrá sig inn með einu slíku.",
         "read": "Lesa",
         "all": "Lesa og skrifa",
         "created": "búið til {when}",
@@ -4594,6 +4588,7 @@
         "unnamed": "Innskráningarþjónusta",
         "hint": "Innskráningarþjónusta skráir fólk inn með OpenID Connect og innskráningarsíðan sýnir hnappinn hennar á meðan kveikt er á henni.",
         "add": "Bæta við innskráningarþjónustu",
+        "none": "Engin innskráningarþjónusta enn",
         "untested": "Ekki prófuð enn",
         "paused": "Í bið",
         "show": "Á innskráningarsíðunni",

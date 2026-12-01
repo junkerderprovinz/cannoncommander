@@ -4590,12 +4590,10 @@
     "tile": {
       "confirm": "Apstiprināt",
       "needsPassword": {
-        "title": "Gatavs, tiklīdz ir parole",
-        "reason": "CannonCommander šobrīd ir atvērts visiem, tāpēc šeit vēl nav ko sargāt. Iestati paroli augšā, kad vien vēlies, un tas būs gatavs."
+        "title": "Gatavs, tiklīdz ir parole"
       },
       "notLocal": {
-        "title": "Tas nāk no tava pierakstīšanās pakalpojuma",
-        "reason": "Tu pieraksties ar {name}. Divfaktoru autentifikāciju un piekļuves atslēgas iestati tur."
+        "title": "Tas nāk no tava pierakstīšanās pakalpojuma"
       },
       "password": {
         "hint": "Paroli ar {min} vai vairāk rakstzīmēm ir grūti uzminēt, taču der arī īsāka. Tās maiņa beidz visas pārējās sesijas.",
@@ -4603,7 +4601,6 @@
         "viaService": "Tu pieraksties ar {name}, tāpēc šim kontam šeit nav paroles.",
         "set": "Iestatīta",
         "none": "Vēl nav paroles",
-        "noneHint": "Iestati to, un iekšā tiks tikai tie, kas to zina.",
         "change": "Mainīt",
         "add": "Iestatīt paroli",
         "current": "Pašreizējā parole",
@@ -4644,7 +4641,6 @@
         "state": "Statuss",
         "on": "Ieslēgta",
         "none": "Vēl nav iestatīta",
-        "noneHint": "Iestati to, un ar nozagtu paroli vien neviens netiks iekšā.",
         "off": "Izslēgta",
         "setUp": "Iestatīt",
         "codes": "Atkopšanas kodi",
@@ -4676,7 +4672,6 @@
         "hint": "Piekļuves atslēga pieraksta tevi ar pirksta nospiedumu, seju vai ierīces PIN. Tava parole joprojām darbojas.",
         "add": "Pievienot piekļuves atslēgu",
         "none": "Vēl nav piekļuves atslēgas",
-        "noneHint": "Pievieno vienu, un te pierakstīsies bez rakstīšanas.",
         "created": "Pievienota {when}",
         "used": "Pēdējo reizi lietota {when}",
         "never": "Nekad nav lietota",
@@ -4712,7 +4707,6 @@
         "hint": "Skripti un citas programmas pierakstās ar API marķieri, bez tavas paroles. Marķieris nekad nedrīkst vairāk par tevi.",
         "create": "Izveidot marķieri",
         "none": "Vēl nav neviena marķiera",
-        "noneHint": "Skripti un citas programmas pierakstās ar to.",
         "read": "Lasīt",
         "all": "Lasīt un rakstīt",
         "created": "izveidots {when}",
@@ -4746,6 +4740,7 @@
         "unnamed": "Pierakstīšanās pakalpojums",
         "hint": "Pierakstīšanās pakalpojums pieraksta cilvēkus ar OpenID Connect, un pierakstīšanās lapa rāda tā pogu, kamēr tas ir ieslēgts.",
         "add": "Pievienot pierakstīšanās pakalpojumu",
+        "none": "Vēl nav pierakstīšanās pakalpojuma",
         "untested": "Vēl nav pārbaudīts",
         "paused": "Apturēts",
         "show": "Pierakstīšanās lapā",

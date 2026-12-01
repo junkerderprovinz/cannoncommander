@@ -4738,12 +4738,10 @@
     "tile": {
       "confirm": "Potwierdź",
       "needsPassword": {
-        "title": "Gotowe, gdy będzie hasło",
-        "reason": "CannonCommander jest teraz otwarty dla wszystkich, więc nie ma tu jeszcze czego chronić. Ustaw hasło powyżej, kiedy zechcesz, i to będzie gotowe."
+        "title": "Gotowe, gdy będzie hasło"
       },
       "notLocal": {
-        "title": "To należy do twojej usługi logowania",
-        "reason": "Logujesz się przez {name}. Uwierzytelnianie dwuskładnikowe i klucze dostępu ustawisz tam."
+        "title": "To należy do twojej usługi logowania"
       },
       "password": {
         "hint": "Hasło z {min} lub więcej znaków trudno odgadnąć, ale krótsze też działa. Jego zmiana kończy wszystkie inne sesje.",
@@ -4751,7 +4749,6 @@
         "viaService": "Logujesz się przez {name}, więc to konto nie ma tu hasła.",
         "set": "Ustawione",
         "none": "Jeszcze brak hasła",
-        "noneHint": "Ustaw je, a wejdą tylko ci, którzy je znają.",
         "change": "Zmień",
         "add": "Ustaw hasło",
         "current": "Obecne hasło",
@@ -4794,7 +4791,6 @@
         "state": "Stan",
         "on": "Wł.",
         "none": "Jeszcze nieskonfigurowane",
-        "noneHint": "Skonfiguruj je, a samo skradzione hasło nikogo nie wpuści.",
         "off": "Wył.",
         "setUp": "Skonfiguruj",
         "codes": "Kody odzyskiwania",
@@ -4827,7 +4823,6 @@
         "hint": "Klucz dostępu loguje cię odciskiem palca, twarzą albo kodem PIN urządzenia. Twoje hasło nadal działa.",
         "add": "Dodaj klucz dostępu",
         "none": "Jeszcze brak klucza dostępu",
-        "noneHint": "Dodaj jeden, a będziesz się tu logować bez wpisywania.",
         "created": "Dodany {when}",
         "used": "Ostatnio użyty {when}",
         "never": "Nigdy nieużyty",
@@ -4863,7 +4858,6 @@
         "hint": "Skrypty i inne programy logują się tokenem API, bez twojego hasła. Token nigdy nie może więcej niż ty.",
         "create": "Utwórz token",
         "none": "Jeszcze nie ma tokenów",
-        "noneHint": "Skrypty i inne programy logują się tokenem.",
         "read": "Odczyt",
         "all": "Odczyt i zapis",
         "created": "utworzony {when}",
@@ -4898,6 +4892,7 @@
         "unnamed": "Usługa logowania",
         "hint": "Usługa logowania loguje ludzi przez OpenID Connect, a strona logowania pokazuje jej przycisk, dopóki jest włączona.",
         "add": "Dodaj usługę logowania",
+        "none": "Jeszcze brak usługi logowania",
         "untested": "Jeszcze nie testowana",
         "paused": "Wstrzymana",
         "show": "Na stronie logowania",

@@ -4738,12 +4738,10 @@
     "tile": {
       "confirm": "Potrdi",
       "needsPassword": {
-        "title": "Pripravljeno, ko bo geslo",
-        "reason": "CannonCommander je zdaj odprt za vse, zato tu še ni ničesar za varovanje. Geslo nastavite zgoraj, kadar želite, in to bo pripravljeno."
+        "title": "Pripravljeno, ko bo geslo"
       },
       "notLocal": {
-        "title": "To ureja vaša storitev za prijavo",
-        "reason": "Prijavljate se prek {name}. Dvostopenjsko preverjanje pristnosti in ključ za dostop nastavite tam."
+        "title": "To ureja vaša storitev za prijavo"
       },
       "password": {
         "hint": "Geslo s {min} ali več znaki je težko uganiti, vendar deluje tudi krajše. Njegova sprememba konča vse druge seje.",
@@ -4751,7 +4749,6 @@
         "viaService": "Prijavljate se prek {name}, zato ta račun tukaj nima gesla.",
         "set": "Nastavljeno",
         "none": "Še ni gesla",
-        "noneHint": "Nastavite ga in vstopili bodo le tisti, ki ga poznajo.",
         "change": "Spremeni",
         "add": "Nastavi geslo",
         "current": "Trenutno geslo",
@@ -4794,7 +4791,6 @@
         "state": "Stanje",
         "on": "Vklop",
         "none": "Še ni nastavljeno",
-        "noneHint": "Nastavite ga in samo ukradeno geslo ne bo spustilo nikogar noter.",
         "off": "Izklop",
         "setUp": "Nastavi",
         "codes": "Obnovitvene kode",
@@ -4827,7 +4823,6 @@
         "hint": "Ključ za dostop vas prijavi s prstnim odtisom, obrazom ali kodo PIN naprave. Vaše geslo še vedno deluje.",
         "add": "Dodaj ključ za dostop",
         "none": "Še ni ključa za dostop",
-        "noneHint": "Dodajte enega in se tukaj prijavite brez tipkanja.",
         "created": "Dodan {when}",
         "used": "Nazadnje uporabljen {when}",
         "never": "Še nikoli uporabljen",
@@ -4863,7 +4858,6 @@
         "hint": "Skripti in drugi programi se prijavijo z žetonom API, brez vašega gesla. Žeton nikoli ne sme več kot vi.",
         "create": "Ustvari žeton",
         "none": "Še ni žetona",
-        "noneHint": "Skripti in drugi programi se prijavijo z njim.",
         "read": "Branje",
         "all": "Branje in pisanje",
         "created": "ustvarjen {when}",
@@ -4898,6 +4892,7 @@
         "unnamed": "Storitev za prijavo",
         "hint": "Storitev za prijavo prijavlja ljudi prek OpenID Connect, stran za prijavo pa prikazuje njen gumb, dokler je vklopljena.",
         "add": "Dodaj storitev za prijavo",
+        "none": "Še ni storitve za prijavo",
         "untested": "Še ni preizkušena",
         "paused": "Zaustavljena",
         "show": "Na strani za prijavo",

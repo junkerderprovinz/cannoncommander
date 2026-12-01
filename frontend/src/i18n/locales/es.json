@@ -4590,12 +4590,10 @@
     "tile": {
       "confirm": "Confirmar",
       "needsPassword": {
-        "title": "Listo en cuanto haya una contraseña",
-        "reason": "Ahora mismo CannonCommander está abierto a todos, así que aquí aún no hay nada que proteger. Pon una contraseña arriba cuando quieras, y esto quedará listo."
+        "title": "Listo en cuanto haya una contraseña"
       },
       "notLocal": {
-        "title": "Esto depende de tu servicio de inicio de sesión",
-        "reason": "Inicias sesión con {name}. Configura allí la autenticación de dos factores y las llaves de acceso."
+        "title": "Esto depende de tu servicio de inicio de sesión"
       },
       "password": {
         "hint": "Una contraseña de {min} caracteres o más es difícil de adivinar, aunque una más corta también funciona. Cambiarla cierra todas las demás sesiones.",
@@ -4603,7 +4601,6 @@
         "viaService": "Inicias sesión con {name}, así que esta cuenta no tiene contraseña aquí.",
         "set": "Establecida",
         "none": "Aún no hay contraseña",
-        "noneHint": "Pon una y solo entrará quien la conozca.",
         "change": "Cambiar",
         "add": "Poner una contraseña",
         "current": "Contraseña actual",
@@ -4644,7 +4641,6 @@
         "state": "Estado",
         "on": "Activada",
         "none": "Aún no está configurada",
-        "noneHint": "Configúrala y una contraseña robada no bastará para que nadie entre.",
         "off": "Desactivada",
         "setUp": "Configurar",
         "codes": "Códigos de recuperación",
@@ -4676,7 +4672,6 @@
         "hint": "Una llave de acceso te deja entrar con tu huella, tu cara o el PIN de tu dispositivo. Tu contraseña sigue valiendo.",
         "add": "Añadir llave de acceso",
         "none": "Aún no hay ninguna llave de acceso",
-        "noneHint": "Añade una y entrarás aquí sin escribir nada.",
         "created": "Añadida {when}",
         "used": "Último uso {when}",
         "never": "Nunca usada",
@@ -4712,7 +4707,6 @@
         "hint": "Los scripts y otros programas entran con un token de API, sin tu contraseña. Un token nunca puede hacer más que tú.",
         "create": "Crear token",
         "none": "Aún no hay ningún token",
-        "noneHint": "Los scripts y otros programas entran con uno.",
         "read": "Lectura",
         "all": "Lectura y escritura",
         "created": "creado {when}",
@@ -4746,6 +4740,7 @@
         "unnamed": "Servicio de inicio de sesión",
         "hint": "Un servicio de inicio de sesión deja entrar a las personas mediante OpenID Connect, y la página de inicio de sesión muestra su botón mientras está activo.",
         "add": "Añadir un servicio de inicio de sesión",
+        "none": "Aún no hay ningún servicio de inicio de sesión",
         "untested": "Aún sin probar",
         "paused": "En pausa",
         "show": "En la página de inicio de sesión",

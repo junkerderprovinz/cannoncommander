@@ -21,7 +21,7 @@ const change = (map: KeyMap) => commit(map, layout());
 <template>
   <Card :title="t('keys.use')">
     <FieldRow v-if="host.desktop" :label="t('keys.preset')" :hint="t('keys.layoutTip')">
-      <Selector id="kt-layout" :model-value="layout()" :items="segItems(layoutItems())" size="sm" activation="manual" inline button-height pairs-on-phone @update:model-value="useLayout($event as Preset)" />
+      <Selector id="kt-layout" :model-value="layout()" :items="segItems(layoutItems())" size="sm" activation="manual" inline button-height @update:model-value="useLayout($event as Preset)" />
     </FieldRow>
     <FieldRow v-if="host.desktop" :label="t('keys.clickSelect')" :hint="t('keys.clickSelectTip')">
       <Toggle id="d-clickselect" :model-value="!!prefs.clickSelect" @update:model-value="setPref('clickSelect', $event)" />

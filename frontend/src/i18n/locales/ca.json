@@ -4590,12 +4590,10 @@
     "tile": {
       "confirm": "Confirma",
       "needsPassword": {
-        "title": "A punt quan hi hagi una contrasenya",
-        "reason": "Ara mateix CannonCommander és obert a tothom, així que aquí encara no hi ha res a protegir. Poseu una contrasenya a dalt quan vulgueu, i això quedarà a punt."
+        "title": "A punt quan hi hagi una contrasenya"
       },
       "notLocal": {
-        "title": "Això ve del vostre servei d'inici de sessió",
-        "reason": "Inicieu la sessió amb {name}. Configureu-hi l'autenticació de dos factors i les claus d'accés."
+        "title": "Això ve del vostre servei d'inici de sessió"
       },
       "password": {
         "hint": "Una contrasenya de {min} caràcters o més costa d'endevinar, però una de més curta també funciona. Canviar-la tanca totes les altres sessions.",
@@ -4603,7 +4601,6 @@
         "viaService": "Inicieu la sessió amb {name}, així que aquest compte no té contrasenya aquí.",
         "set": "Definida",
         "none": "Encara no hi ha cap contrasenya",
-        "noneHint": "Definiu-ne una i només hi entrarà qui la sàpiga.",
         "change": "Canvia",
         "add": "Defineix una contrasenya",
         "current": "Contrasenya actual",
@@ -4644,7 +4641,6 @@
         "state": "Estat",
         "on": "Activada",
         "none": "Encara no està configurada",
-        "noneHint": "Configureu-la i una contrasenya robada tota sola no deixarà entrar ningú.",
         "off": "Desactivada",
         "setUp": "Configura",
         "codes": "Codis de recuperació",
@@ -4676,7 +4672,6 @@
         "hint": "Una clau d'accés us deixa entrar amb l'empremta, la cara o el PIN del dispositiu. La vostra contrasenya continua sent vàlida.",
         "add": "Afegeix una clau d'accés",
         "none": "Encara no hi ha cap clau d'accés",
-        "noneHint": "Afegiu-ne una i entrareu aquí sense escriure res.",
         "created": "Afegida {when}",
         "used": "Darrer ús {when}",
         "never": "Mai utilitzada",
@@ -4712,7 +4707,6 @@
         "hint": "Els scripts i altres programes entren amb un testimoni d'API, sense la vostra contrasenya. Un testimoni no pot fer mai més que vosaltres.",
         "create": "Crea un testimoni",
         "none": "Encara no hi ha cap testimoni",
-        "noneHint": "Els scripts i altres programes hi entren amb un.",
         "read": "Lectura",
         "all": "Lectura i escriptura",
         "created": "creat {when}",
@@ -4746,6 +4740,7 @@
         "unnamed": "Servei d'inici de sessió",
         "hint": "Un servei d'inici de sessió deixa entrar les persones amb OpenID Connect, i la pàgina d'inici de sessió mostra el seu botó mentre és actiu.",
         "add": "Afegeix un servei d'inici de sessió",
+        "none": "Encara no hi ha cap servei d'inici de sessió",
         "untested": "Encara no provat",
         "paused": "En pausa",
         "show": "A la pàgina d'inici de sessió",

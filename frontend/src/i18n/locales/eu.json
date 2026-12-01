@@ -4433,12 +4433,10 @@
     "tile": {
       "confirm": "Berretsi",
       "needsPassword": {
-        "title": "Prest, pasahitz bat dagoenean",
-        "reason": "CannonCommander denontzat irekita dago orain, beraz hemen ez dago babesteko ezer oraindik. Ezarri pasahitz bat goian nahi duzunean, eta hau prest egongo da."
+        "title": "Prest, pasahitz bat dagoenean"
       },
       "notLocal": {
-        "title": "Hau zure saio-hasierako zerbitzutik dator",
-        "reason": "{name} bidez hasten duzu saioa. Konfiguratu han bi faktoreko autentifikazioa eta sarbide-gakoak."
+        "title": "Hau zure saio-hasierako zerbitzutik dator"
       },
       "password": {
         "hint": "{min} karaktere edo gehiagoko pasahitza zaila da asmatzen, baina laburrago batek ere balio du. Aldatzeak beste saio guztiak amaitzen ditu.",
@@ -4446,7 +4444,6 @@
         "viaService": "{name} bidez hasten duzu saioa, beraz kontu honek ez du pasahitzik hemen.",
         "set": "Ezarrita",
         "none": "Oraindik ez dago pasahitzik",
-        "noneHint": "Ezarri bat, eta hura dakitenak bakarrik sartuko dira.",
         "change": "Aldatu",
         "add": "Ezarri pasahitza",
         "current": "Uneko pasahitza",
@@ -4485,7 +4482,6 @@
         "state": "Egoera",
         "on": "Aktibatuta",
         "none": "Oraindik konfiguratu gabe",
-        "noneHint": "Konfiguratu, eta lapurtutako pasahitz bat bakarrik ez da nahikoa izango inor sartzeko.",
         "off": "Desaktibatuta",
         "setUp": "Konfiguratu",
         "codes": "Berreskuratze-kodeak",
@@ -4516,7 +4512,6 @@
         "hint": "Sarbide-gako batek zure hatz-markarekin, aurpegiarekin edo gailuaren PINarekin hasten du saioa. Zure pasahitzak lanean jarraitzen du.",
         "add": "Gehitu sarbide-gakoa",
         "none": "Oraindik ez dago sarbide-gakorik",
-        "noneHint": "Gehitu bat eta hemen idatzi gabe hasiko duzu saioa.",
         "created": "Gehitua {when}",
         "used": "Azken erabilera {when}",
         "never": "Inoiz erabili gabea",
@@ -4552,7 +4547,6 @@
         "hint": "Script-ek eta beste programa batzuek API token batekin hasten dute saioa, zure pasahitzik gabe. Token batek ezin du inoiz zuk baino gehiago egin.",
         "create": "Sortu tokena",
         "none": "Oraindik ez dago tokenik",
-        "noneHint": "Script-ek eta beste programa batzuek token batekin hasten dute saioa.",
         "read": "Irakurri",
         "all": "Irakurri eta idatzi",
         "created": "sortua {when}",
@@ -4585,6 +4579,7 @@
         "unnamed": "Saio-hasierako zerbitzua",
         "hint": "Saio-hasierako zerbitzu batek OpenID Connect bidez hasten die saioa jendeari, eta saio-hasierako orriak bere botoia erakusten du aktibatuta dagoen bitartean.",
         "add": "Gehitu saio-hasierako zerbitzu bat",
+        "none": "Oraindik ez dago saio-hasierako zerbitzurik",
         "untested": "Oraindik probatu gabe",
         "paused": "Geldituta",
         "show": "Saio-hasierako orrian",

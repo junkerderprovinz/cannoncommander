@@ -59,7 +59,7 @@ describe('a dropdown', () => {
 
   it('stands on the filled ground of a text field, without a border', () => {
     const ground = rule('.glim-select-trigger:not(.glim-select-trigger--inset)');
-    expect(ground).toMatch(/background: var\(--carbon-surface2\)/);
+    expect(ground).toMatch(/background: var\(--stone-surface2\)/);
     expect(ground).toMatch(/border-color: transparent/);
     expect(rule('.glim-select-trigger:not(.glim-select-trigger--inset):hover')).toMatch(/background: var\(--hover\)/);
   });

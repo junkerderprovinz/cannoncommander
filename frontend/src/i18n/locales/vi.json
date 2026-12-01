@@ -4294,12 +4294,10 @@
     "tile": {
       "confirm": "Xác nhận",
       "needsPassword": {
-        "title": "Sẵn sàng khi có mật khẩu",
-        "reason": "Hiện CannonCommander đang mở cho mọi người, nên ở đây chưa có gì cần bảo vệ. Hãy đặt mật khẩu ở trên bất cứ lúc nào bạn muốn, và phần này sẽ sẵn sàng."
+        "title": "Sẵn sàng khi có mật khẩu"
       },
       "notLocal": {
-        "title": "Phần này thuộc về dịch vụ đăng nhập của bạn",
-        "reason": "Bạn đăng nhập qua {name}. Hãy thiết lập xác thực hai yếu tố và khóa truy cập ở đó."
+        "title": "Phần này thuộc về dịch vụ đăng nhập của bạn"
       },
       "password": {
         "hint": "Mật khẩu từ {min} ký tự trở lên khó đoán, nhưng ngắn hơn cũng dùng được. Đổi mật khẩu sẽ kết thúc mọi phiên khác.",
@@ -4307,7 +4305,6 @@
         "viaService": "Bạn đăng nhập qua {name}, nên tài khoản này không có mật khẩu ở đây.",
         "set": "Đã đặt",
         "none": "Chưa có mật khẩu",
-        "noneHint": "Đặt một mật khẩu, khi đó chỉ người biết nó mới vào được.",
         "change": "Đổi",
         "add": "Đặt mật khẩu",
         "current": "Mật khẩu hiện tại",
@@ -4344,7 +4341,6 @@
         "state": "Trạng thái",
         "on": "Bật",
         "none": "Chưa thiết lập",
-        "noneHint": "Thiết lập đi, khi đó chỉ một mật khẩu bị đánh cắp sẽ không đưa được ai vào.",
         "off": "Tắt",
         "setUp": "Thiết lập",
         "codes": "Mã khôi phục",
@@ -4374,7 +4370,6 @@
         "hint": "Khóa truy cập đăng nhập cho bạn bằng vân tay, khuôn mặt hoặc mã PIN của thiết bị. Mật khẩu của bạn vẫn dùng được.",
         "add": "Thêm khóa truy cập",
         "none": "Chưa có khóa truy cập",
-        "noneHint": "Thêm một khóa và bạn sẽ đăng nhập ở đây mà không cần gõ.",
         "created": "Thêm {when}",
         "used": "Dùng lần cuối {when}",
         "never": "Chưa từng dùng",
@@ -4410,7 +4405,6 @@
         "hint": "Script và các chương trình khác đăng nhập bằng mã thông báo API, không cần mật khẩu của bạn. Mã thông báo không bao giờ được làm nhiều hơn bạn.",
         "create": "Tạo token",
         "none": "Chưa có mã thông báo nào",
-        "noneHint": "Script và các chương trình khác đăng nhập bằng mã này.",
         "read": "Đọc",
         "all": "Đọc và ghi",
         "created": "tạo {when}",
@@ -4442,6 +4436,7 @@
         "unnamed": "Dịch vụ đăng nhập",
         "hint": "Dịch vụ đăng nhập cho mọi người đăng nhập qua OpenID Connect, và trang đăng nhập hiện nút của nó khi đang bật.",
         "add": "Thêm dịch vụ đăng nhập",
+        "none": "Chưa có dịch vụ đăng nhập nào",
         "untested": "Chưa thử",
         "paused": "Tạm dừng",
         "show": "Trên trang đăng nhập",

@@ -19,7 +19,7 @@ watch(() => props.st.format, (f) => { props.st.name = `${props.st.base}.${f === 
     <Table :label="t('share.format')" :columns="[{ key: 'name' }, { key: 'size', end: true }]" :rows="st.items.slice(0, 6).map((k) => ({ name: k.name, size: fmtSize(k.size) || '0 B' }))" :more="st.items.length > 6 ? plural(st.items.length - 6, 'share.more') : undefined" />
   </SubCard>
   <SubCard :title="t('share.archive')">
-    <FieldRow :label="t('share.format')" :hint="t('share.formatTip')"><Selector id="dl-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow>
+    <FieldRow :label="t('share.format')" :hint="t('share.formatTip')"><Selector id="dl-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="t('share.fileName')"><TextField id="dl-name" v-model="st.name" width="medium" /></FieldRow>
     <FieldRow :label="t('share.savesIn')" :hint="t('share.savesInTip')"><Pill>{{ t('share.browserFolder') }}</Pill></FieldRow>
   </SubCard>

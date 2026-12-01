@@ -28,7 +28,7 @@ const width = (r: SumRow) => (r.state === 'done' ? 1 : r.state === 'read' ? 0.6 
 </script>
 
 <template>
-  <SubCard class="bk-form"><FieldRow :label="t('checksum.algo')" :hint="t('checksum.algoTip')"><Selector id="c-algo" v-model="st.algo" :items="segItems(algos)" size="sm" activation="manual" inline button-height pairs-on-phone /></FieldRow></SubCard>
+  <SubCard class="bk-form"><FieldRow :label="t('checksum.algo')" :hint="t('checksum.algoTip')"><Selector id="c-algo" v-model="st.algo" :items="segItems(algos)" size="sm" activation="manual" inline button-height /></FieldRow></SubCard>
   <SubCard class="bk-fill"><div class="bk-tools"><span id="c-count" class="glim-eyebrow">{{ count }}</span></div>
     <div id="c-list" class="bk-list">
       <div v-for="(r, i) in st.rows" :id="`c-row-${i}`" :key="r.name" class="bk-sum">

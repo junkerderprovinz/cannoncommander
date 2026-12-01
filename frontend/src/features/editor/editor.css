@@ -6,8 +6,8 @@
 
 /* A tab per file, in the pills of the panels' tabs, with names written as they are. */
 .ce-tabs { display: flex; align-items: center; gap: .35rem; min-width: 0; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; }
-.ce-tab { height: 1.75rem; padding: 0 .3rem 0 .85rem; border-radius: var(--radius-pill); background: var(--carbon-surface2); color: var(--carbon-text-sub); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; flex: none; }
-.ce-tab:hover { background: var(--hover); color: var(--carbon-text); }
+.ce-tab { height: 1.75rem; padding: 0 .3rem 0 .85rem; border-radius: var(--radius-pill); background: var(--stone-surface2); color: var(--stone-text-sub); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; flex: none; }
+.ce-tab:hover { background: var(--hover); color: var(--stone-text); }
 .ce-tab.cur { background: var(--accent); color: var(--accent-contrast); }
 .ce-tab button { all: unset; cursor: pointer; display: inline-flex; align-items: center; }
 .ce-tab button:focus-visible { outline: 2px solid var(--focus-ring, var(--accent-ink)); outline-offset: 2px; border-radius: var(--radius-pill); }
@@ -23,26 +23,26 @@
 .ce-main:not(.split) .ce-preview { display: none; }
 .ce-pane { position: relative; min-width: 0; min-height: 0; display: flex; }
 /* CodeMirror draws the lines, the numbers and the marks itself; the pane only gives it the surface. */
-.ce-scroll { flex: 1; display: flex; overflow: hidden; border-radius: var(--radius-card); background: var(--carbon-surface2); }
+.ce-scroll { flex: 1; display: flex; overflow: hidden; border-radius: var(--radius-card); background: var(--stone-surface2); }
 .ce-scroll > .cm-editor { flex: 1; min-width: 0; }
-.ce-fold { display: inline-grid; place-items: center; width: .8rem; height: 1.6em; color: var(--carbon-text-muted); }
+.ce-fold { display: inline-grid; place-items: center; width: .8rem; height: 1.6em; color: var(--stone-text-muted); }
 .ce-fold svg { width: .7rem; height: .7rem; }
 .ce-fold.open svg { transform: rotate(90deg); }
-.ce-fold:hover { color: var(--carbon-text); }
+.ce-fold:hover { color: var(--stone-text); }
 .ce-find { position: absolute; top: .6rem; right: 1.4rem; z-index: 2; padding: .55rem; display: flex; flex-direction: column; gap: .45rem; width: min(31rem, calc(100% - 2rem)); }
 .ce-find[hidden] { display: none; }
 .ce-frow { display: flex; align-items: center; gap: .4rem; }
 .ce-frow .glim-input { flex: 1; min-width: 0; }
 .ce-frow .glim-pill { min-width: 4.5rem; justify-content: center; }
 .ce-fopts { gap: .4rem 1.1rem; flex-wrap: wrap; padding: .15rem .2rem 0; font-size: 13px; }
-.ce-preview { min-width: 0; overflow: auto; border-radius: var(--radius-card); background: var(--carbon-surface2); }
+.ce-preview { min-width: 0; overflow: auto; border-radius: var(--radius-card); background: var(--stone-surface2); }
 .ce-ask { display: flex; gap: .75rem; align-items: flex-start; line-height: 1.5; }
 .ce-ask svg { width: 1.2rem; height: 1.2rem; color: var(--accent-glyph); flex: none; margin-top: .1rem; }
 
 /* The status bar: where the caret is on the left, how the file is written on the right. */
-.ce-status { display: flex; align-items: center; gap: .35rem .9rem; min-height: 2.1rem; padding: .3rem .2rem 0; flex: none; font-size: 12px; color: var(--carbon-text-sub); font-variant-numeric: tabular-nums; }
+.ce-status { display: flex; align-items: center; gap: .35rem .9rem; min-height: 2.1rem; padding: .3rem .2rem 0; flex: none; font-size: 12px; color: var(--stone-text-sub); font-variant-numeric: tabular-nums; }
 .ce-pos { all: unset; cursor: pointer; white-space: nowrap; padding: .15rem .35rem; border-radius: var(--radius-control); }
-.ce-pos:hover { color: var(--carbon-text); background: var(--hover); }
+.ce-pos:hover { color: var(--stone-text); background: var(--hover); }
 .ce-pos:focus-visible { outline: 2px solid var(--focus-ring, var(--accent-ink)); }
 .ce-status .ce-flag { flex: none; }
 .ce-wrapsw { white-space: nowrap; }

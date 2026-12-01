@@ -4294,12 +4294,10 @@
     "tile": {
       "confirm": "Sahkan",
       "needsPassword": {
-        "title": "Sedia sebaik ada kata laluan",
-        "reason": "CannonCommander kini terbuka kepada semua orang, jadi belum ada apa-apa untuk dilindungi di sini. Tetapkan kata laluan di atas bila-bila masa anda mahu, dan ini akan sedia."
+        "title": "Sedia sebaik ada kata laluan"
       },
       "notLocal": {
-        "title": "Ini datang daripada perkhidmatan log masuk anda",
-        "reason": "Anda log masuk melalui {name}. Sediakan pengesahan dua faktor dan kunci laluan di sana."
+        "title": "Ini datang daripada perkhidmatan log masuk anda"
       },
       "password": {
         "hint": "Kata laluan dengan {min} aksara atau lebih sukar diteka, tetapi yang lebih pendek juga boleh. Menukarnya menamatkan semua sesi lain.",
@@ -4307,7 +4305,6 @@
         "viaService": "Anda log masuk melalui {name}, jadi akaun ini tiada kata laluan di sini.",
         "set": "Sudah ditetapkan",
         "none": "Belum ada kata laluan",
-        "noneHint": "Tetapkan satu, dan hanya mereka yang mengetahuinya boleh masuk.",
         "change": "Ubah",
         "add": "Tetapkan kata laluan",
         "current": "Kata laluan semasa",
@@ -4344,7 +4341,6 @@
         "state": "Status",
         "on": "Hidup",
         "none": "Belum disediakan",
-        "noneHint": "Sediakannya, dan kata laluan yang dicuri sahaja tidak akan membolehkan sesiapa masuk.",
         "off": "Mati",
         "setUp": "Sediakan",
         "codes": "Kod pemulihan",
@@ -4374,7 +4370,6 @@
         "hint": "Kunci laluan membawa anda masuk dengan cap jari, wajah atau PIN peranti. Kata laluan anda masih berfungsi.",
         "add": "Tambah kunci laluan",
         "none": "Belum ada kunci laluan",
-        "noneHint": "Tambah satu dan anda log masuk di sini tanpa menaip.",
         "created": "Ditambah {when}",
         "used": "Kali terakhir digunakan {when}",
         "never": "Belum pernah digunakan",
@@ -4410,7 +4405,6 @@
         "hint": "Skrip dan program lain log masuk dengan token API, tanpa kata laluan anda. Token tidak boleh melakukan lebih daripada anda.",
         "create": "Cipta token",
         "none": "Belum ada token",
-        "noneHint": "Skrip dan program lain log masuk dengan token.",
         "read": "Baca",
         "all": "Baca dan tulis",
         "created": "dicipta {when}",
@@ -4442,6 +4436,7 @@
         "unnamed": "Perkhidmatan log masuk",
         "hint": "Perkhidmatan log masuk membawa orang masuk melalui OpenID Connect, dan halaman log masuk memaparkan butangnya selagi ia hidup.",
         "add": "Tambah perkhidmatan log masuk",
+        "none": "Belum ada perkhidmatan log masuk",
         "untested": "Belum diuji",
         "paused": "Dijeda",
         "show": "Di halaman log masuk",

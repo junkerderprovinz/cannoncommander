@@ -40,8 +40,8 @@ function theme(): ITheme {
   const light = document.documentElement.dataset.theme === 'light';
   return {
     ...(light ? LIGHT : {}),
-    background: v('--carbon-bg'), foreground: v('--carbon-text'),
-    cursor: v('--accent'), cursorAccent: v('--carbon-bg'),
+    background: v('--stone-ground'), foreground: v('--stone-text'),
+    cursor: v('--accent'), cursorAccent: v('--stone-ground'),
     selectionBackground: v('--accent-soft') || v('--accent'),
   };
 }

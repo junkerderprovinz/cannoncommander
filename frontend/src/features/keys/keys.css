@@ -5,13 +5,13 @@
 .kb-group { display: flex; flex-direction: column; gap: 1px; }
 .kb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .6rem; min-height: 2.2rem; padding: 0 .3rem 0 .5rem; border-radius: var(--radius-control); }
 .kb-row:hover { background: var(--hover); }
-.kb-row.rec { background: color-mix(in srgb, var(--accent) 14%, var(--carbon-surface2)); }
+.kb-row.rec { background: color-mix(in srgb, var(--accent) 14%, var(--stone-surface2)); }
 .kb-name { display: flex; align-items: center; gap: .6rem; min-width: 0; font-size: 14px; }
 .kb-name svg { width: .95rem; height: .95rem; color: var(--accent-glyph); flex: none; }
 .kb-name .ph { width: .95rem; flex: none; }
 .kb-key { grid-column: 3; grid-row: 1; justify-self: end; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .3rem; max-width: 18rem; min-height: 1.8rem; padding: .2rem .55rem; border-radius: var(--radius-control); font-size: 13px; }
-.kb-row.rec .kb-key { background: var(--carbon-surface2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
-.kb-row.own .kb-key .glim-kbd { background: color-mix(in srgb, var(--accent) 22%, var(--carbon-surface3)); }
+.kb-row.rec .kb-key { background: var(--stone-surface2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.kb-row.own .kb-key .glim-kbd { background: color-mix(in srgb, var(--accent) 22%, var(--stone-surface3)); }
 /* Under the pointer and the keyboard's focus the key caps light up in the accent, without a frame around them. The
    glow is the focus mark too, so a key without caps keeps the usual ring. */
 .kb-key:focus-visible:has(.glim-kbd) { outline: none; }

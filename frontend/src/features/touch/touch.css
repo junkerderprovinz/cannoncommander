@@ -1,11 +1,11 @@
 .touch-sel .row { user-select: none; -webkit-user-select: none; }
-.touch-sel .row .glyph .glim-rowmark:not(.glim-rowmark--on) { box-shadow: inset 0 0 0 1.5px var(--carbon-text-muted); background: transparent; }
-.touch-sel :is(.gcard, .citem) > .glim-rowmark:not(.glim-rowmark--on) { box-shadow: inset 0 0 0 1.5px var(--carbon-text-muted); background: var(--carbon-surface); }
+.touch-sel .row .glyph .glim-rowmark:not(.glim-rowmark--on) { box-shadow: inset 0 0 0 1.5px var(--stone-text-muted); background: transparent; }
+.touch-sel :is(.gcard, .citem) > .glim-rowmark:not(.glim-rowmark--on) { box-shadow: inset 0 0 0 1.5px var(--stone-text-muted); background: var(--stone-surface); }
 .touchbar { position: fixed; z-index: 45; left: 50%; translate: -50% 0; bottom: 1rem; width: min(36rem, calc(100vw - 1.5rem)); display: flex; align-items: stretch; gap: 3px; padding: 3px; }
-.touchbar .tb-count { display: flex; align-items: center; padding: 0 .7rem; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--carbon-text); }
-.touchbar button { flex: 1; min-width: 0; min-height: 3rem; border-radius: var(--radius-control); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--carbon-text-sub); }
+.touchbar .tb-count { display: flex; align-items: center; padding: 0 .7rem; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--stone-text); }
+.touchbar button { flex: 1; min-width: 0; min-height: 3rem; border-radius: var(--radius-control); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--stone-text-sub); }
 .touchbar button svg { width: 1.15rem; height: 1.15rem; color: var(--accent-glyph); }
-.touchbar button:hover:not(:disabled) { background: var(--hover); color: var(--carbon-text); }
+.touchbar button:hover:not(:disabled) { background: var(--hover); color: var(--stone-text); }
 .touchbar button:disabled { opacity: .4; }
 .touchbar .tb-done { background: var(--accent); color: var(--accent-contrast); }
 .touchbar .tb-done svg { color: var(--accent-contrast); }

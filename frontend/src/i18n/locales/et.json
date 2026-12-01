@@ -4442,12 +4442,10 @@
     "tile": {
       "confirm": "Kinnita",
       "needsPassword": {
-        "title": "Valmis, kui parool on olemas",
-        "reason": "CannonCommander on praegu kõigile avatud, nii et siin pole veel midagi kaitsta. Määra üleval parool, millal soovid, ja see on valmis."
+        "title": "Valmis, kui parool on olemas"
       },
       "notLocal": {
-        "title": "See käib sinu sisselogimisteenuse kaudu",
-        "reason": "Sa logid sisse teenusega {name}. Seadista kaheastmeline autentimine ja pääsuvõtmed seal."
+        "title": "See käib sinu sisselogimisteenuse kaudu"
       },
       "password": {
         "hint": "Vähemalt {min}-märgilist parooli on raske ära arvata, kuid lühem töötab ka. Selle muutmine lõpetab kõik teised seansid.",
@@ -4455,7 +4453,6 @@
         "viaService": "Sa logid sisse teenusega {name}, seega sellel kontol pole siin parooli.",
         "set": "Määratud",
         "none": "Parooli veel pole",
-        "noneHint": "Määra see ja sisse pääsevad ainult need, kes seda teavad.",
         "change": "Muuda",
         "add": "Määra parool",
         "current": "Praegune parool",
@@ -4494,7 +4491,6 @@
         "state": "Olek",
         "on": "Sees",
         "none": "Veel seadistamata",
-        "noneHint": "Seadista see ja varastatud paroolist üksi ei piisa kellelegi sisse pääsemiseks.",
         "off": "Väljas",
         "setUp": "Seadista",
         "codes": "Taastekoodid",
@@ -4525,7 +4521,6 @@
         "hint": "Pääsuvõti logib sind sisse sõrmejälje, näo või seadme PIN-koodiga. Sinu parool töötab edasi.",
         "add": "Lisa pääsuvõti",
         "none": "Pääsuvõtit veel pole",
-        "noneHint": "Lisa üks ja logid siin sisse ilma midagi tippimata.",
         "created": "Lisatud {when}",
         "used": "Viimati kasutatud {when}",
         "never": "Pole kunagi kasutatud",
@@ -4561,7 +4556,6 @@
         "hint": "Skriptid ja muud programmid logivad sisse API-tõendiga, ilma sinu paroolita. Tõend ei tohi kunagi teha rohkem kui sina.",
         "create": "Loo luba",
         "none": "Tõendeid veel pole",
-        "noneHint": "Skriptid ja muud programmid logivad sellega sisse.",
         "read": "Lugemine",
         "all": "Lugemine ja kirjutamine",
         "created": "loodud {when}",
@@ -4594,6 +4588,7 @@
         "unnamed": "Sisselogimisteenus",
         "hint": "Sisselogimisteenus logib inimesi sisse OpenID Connecti kaudu ja sisselogimisleht näitab selle nuppu seni, kuni see on sees.",
         "add": "Lisa sisselogimisteenus",
+        "none": "Sisselogimisteenust veel pole",
         "untested": "Pole veel testitud",
         "paused": "Pausil",
         "show": "Sisselogimislehel",
