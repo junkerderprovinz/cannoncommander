@@ -1,6 +1,6 @@
 // Four hidden looks, each opened by repeating one gesture five times: the leaf on the corners, the storm on the
-// motion, the stone on the light and disco on the rainbow. Whether one was found lives here and not in the prefs, so it is offered only while
-// it is chosen or until the page is reloaded.
+// motion, the stone on the light and disco on the rainbow. Whether one was found lives here and not in the prefs, so
+// it is offered only while it is chosen or until the page is reloaded.
 import { discoTap, leafTap, stoneTap, stormTap } from '@glimstone/core';
 import { reactive } from 'vue';
 
