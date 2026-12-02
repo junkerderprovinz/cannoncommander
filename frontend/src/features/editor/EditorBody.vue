@@ -460,7 +460,7 @@ function repKey(e: KeyboardEvent) {
     <span class="grow"></span>
     <span v-if="isMd" class="cv-swl">{{ t('editor.preview') }} <Toggle id="ce-split" v-model="opts.split" /></span>
     <Button id="ce-findbtn" :compact-below="760" :label="t('editor.find')" label-key="IconSearch" :title="t('editor.findKey')" @click="openFind()" />
-    <IconButton id="ce-more" :tip="t('editor.more')" :glyph="glyphComponent('IconMore')" @click="moreMenu" />
+    <Button id="ce-more" :compact-below="760" :label="t('editor.more')" label-key="IconMore" @click="moreMenu" />
   </div>
   <div class="ce-main" :class="{ split: isMd && opts.split }">
     <div class="ce-pane">
