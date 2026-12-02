@@ -1037,7 +1037,9 @@ func (idx *Index) processFileItem(file os.FileInfo, indexPath string, opts Optio
 	} else {
 		size, shouldCountSize = idx.handleFile(file, indexPath, fullCombined, opts.IsRoutineScan, scanner)
 	}
-	itemInfo.Size = int64(size)
+	// The folder counts what the file takes on disk, the file keeps its
+	// length, which is what the listing and the search show for it.
+	itemInfo.Size = file.Size()
 
 	// The index row matches only when the file is unchanged (same size and
 	// mtime at index precision) - otherwise detection runs fresh below.
@@ -1085,7 +1087,7 @@ func (idx *Index) processFileItem(file os.FileInfo, indexPath string, opts Optio
 		itemInfo.HasPreview = false
 	}
 
-	return itemInfo, itemInfo.Size, shouldCountSize, bubblesUpHasPreview
+	return itemInfo, int64(size), shouldCountSize, bubblesUpHasPreview
 }
 
 // GetDirInfoCore is the consolidated implementation for both GetDirInfo and GetDirInfoViewableOnly.

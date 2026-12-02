@@ -145,6 +145,31 @@ func TestAQuickScanReadsANewFolderWithItsFiles(t *testing.T) {
 	}
 }
 
+func TestTheIndexKeepsAFileAtItsLengthWhenCountingDiskUsage(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "cloud"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "cloud", "notes.txt"), make([]byte, 1000), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	idx := benchIndex(t, root)
+	idx.Config.UseLogicalSize = false
+	if err := idx.createScanner("/cloud/").runFullScanChild(); err != nil {
+		t.Fatal(err)
+	}
+	got, err := idx.db.GetItem(idx.Name, "/cloud/notes.txt")
+	if err != nil || got == nil {
+		t.Fatalf("notes.txt after the scan: %+v, %v", got, err)
+	}
+	if got.Size != 1000 {
+		t.Errorf("notes.txt holds %d bytes in the index, want 1000", got.Size)
+	}
+	if size, ok := idx.GetFolderSize("/cloud/"); !ok || size < 4096 {
+		t.Errorf("size of the folder %d (known %v), want the space it takes on disk", size, ok)
+	}
+}
+
 func TestTheRootQuickScanReadsTheFoldersInTheRoot(t *testing.T) {
 	idx, _ := quickScanIndex(t, "a")
 	s := idx.createScanner("/")
