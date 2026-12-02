@@ -38,6 +38,10 @@ type folderNode struct {
 const (
 	hasSize uint8 = 1 << iota
 	unsynced
+	// unread marks a folder that came back from the database with nothing
+	// counted. A read of its parent may have listed it before anything in
+	// it was looked at.
+	unread
 )
 
 var nameSeed = maphash.MakeSeed()
@@ -149,7 +153,7 @@ func (f *folderSizes) setID(id uint32, size uint64) {
 		f.sized++
 	}
 	n.size = size
-	n.flags |= hasSize | unsynced
+	n.flags = (n.flags | hasSize | unsynced) &^ unread
 }
 
 func (f *folderSizes) set(path string, size uint64) { f.setID(f.node(path), size) }
@@ -159,6 +163,16 @@ func (f *folderSizes) restore(path string, size uint64) {
 	id := f.node(path)
 	f.setID(id, size)
 	f.nodes[id].flags &^= unsynced
+}
+
+// takeUnread reports whether path is marked unread and clears the mark.
+func (f *folderSizes) takeUnread(path string) bool {
+	id, ok := f.lookup(path)
+	if !ok || f.nodes[id].flags&unread == 0 {
+		return false
+	}
+	f.nodes[id].flags &^= unread
+	return true
 }
 
 // remove drops the size of path and returns the one it had. The folders

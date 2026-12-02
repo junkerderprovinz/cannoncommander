@@ -258,7 +258,19 @@ func (idx *Index) restoreFolderSizes() bool {
 		return false
 	}
 	sizes := newFolderSizes()
-	if err := idx.db.LoadFolderSizes(idx.Name, sizes.restore); err != nil {
+	// Counting disk usage, a folder with nothing counted still shows 4 KB.
+	var empty uint64
+	if !idx.Config.UseLogicalSize {
+		empty = 4096
+	}
+	err := idx.db.LoadFolderSizes(idx.Name, func(path string, size uint64) {
+		sizes.restore(path, size)
+		if size <= empty {
+			id := sizes.node(path)
+			sizes.nodes[id].flags |= unread
+		}
+	})
+	if err != nil {
 		logger.Errorf("[%s] Failed to load persisted folder sizes: %v", idx.Name, err)
 		return false
 	}

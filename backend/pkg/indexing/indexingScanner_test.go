@@ -145,6 +145,35 @@ func TestAQuickScanReadsANewFolderWithItsFiles(t *testing.T) {
 	}
 }
 
+func TestAQuickScanAfterARestartReadsAFolderTheIndexHeldEmpty(t *testing.T) {
+	idx, _ := quickScanIndex(t, "d")
+	put(t, idx.Path, "cloud/d/S01E01/episode.mkv")
+	past := time.Now().Add(-2 * time.Hour)
+	for _, dir := range []string{"cloud/d/S01E01", "cloud/d"} {
+		if err := os.Chtimes(filepath.Join(idx.Path, dir), past, past); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// A read of d listed S01E01 before the downloader filled it.
+	listed := &iteminfo.FileInfo{Path: "/cloud/d/S01E01/", ItemInfo: iteminfo.ItemInfo{Name: "S01E01", Type: "directory", ModTime: past}}
+	if err := idx.db.InsertItem(idx.Name, "/cloud/d/S01E01/", listed); err != nil {
+		t.Fatal(err)
+	}
+
+	again := &Index{Source: idx.Source, db: idx.db, mock: true, folderSizes: newFolderSizes(), scanUpdatedPaths: map[string]bool{}}
+	if !again.restoreFolderSizes() {
+		t.Fatal("nothing restored")
+	}
+	s := again.createScanner("/cloud/")
+	s.lastScanned = time.Now().Add(-time.Hour)
+	if err := s.runQuickScanChild(); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := again.db.GetItem(again.Name, "/cloud/d/S01E01/episode.mkv"); err != nil || got == nil {
+		t.Errorf("file in the folder after the quick scan: %+v, %v", got, err)
+	}
+}
+
 func TestTheIndexKeepsAFileAtItsLengthWhenCountingDiskUsage(t *testing.T) {
 	root := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(root, "cloud"), 0o755); err != nil {

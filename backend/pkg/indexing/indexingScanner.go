@@ -628,6 +628,14 @@ func (idx *Index) unsizedFolders(dirInfo *iteminfo.FileInfo) []string {
 	return out
 }
 
+// takeUnread reports whether the first quick scan after a start still has
+// to read folderPath, since it came back from the database empty.
+func (idx *Index) takeUnread(folderPath string) bool {
+	idx.folderSizesMu.Lock()
+	defer idx.folderSizesMu.Unlock()
+	return idx.folderSizes.takeUnread(folderPath)
+}
+
 // checkFolderModtime checks if a folder's modtime changed since last scan
 // Returns (changed, error) where changed=true if modtime is after lastScanned, false otherwise
 func (s *Scanner) checkFolderModtime(folderPath string) (bool, error) {
@@ -652,7 +660,7 @@ func (s *Scanner) checkFolderModtime(folderPath string) (bool, error) {
 
 	// Compare folder modtime against when the last scan started
 	// If modtime is after last scan, the folder has been modified
-	modtimeChanged := info.ModTime().After(s.lastScanned)
+	modtimeChanged := info.ModTime().After(s.lastScanned) || s.idx.takeUnread(folderPath)
 
 	if modtimeChanged {
 		// Modtime changed - read directory contents and update database
