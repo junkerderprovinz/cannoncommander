@@ -10,8 +10,10 @@ import { CHOICES, pick } from './rules';
 
 // One name at a time: a button in the foot answers it and goes on to the next. With Für alle übernehmen ticked, the
 // button answers every name left, and Nur Neuere ersetzen joins the buttons. A running job may still meet names
-// later, so it offers the box for its only one too.
-function conflictWindow(conflicts: JobConflict[], dest: string, onAnswer: (choice: Record<string, Choice>, all: Choice | null) => void, onLeave: () => void, later = false) {
+// later, so it offers the box for its only one too. A move offers Ersetzen first, since what is moved usually comes
+// to take the place of what is there.
+function conflictWindow(conflicts: JobConflict[], dest: string, kind: string, onAnswer: (choice: Record<string, Choice>, all: Choice | null) => void, onLeave: () => void, later = false) {
+  const first: Choice = kind === 'move' ? 'replace' : 'both';
   const st = reactive({ at: 0, all: false });
   const choice: Record<string, Choice> = {};
   let answered = false;
@@ -25,7 +27,7 @@ function conflictWindow(conflicts: JobConflict[], dest: string, onAnswer: (choic
     onAnswer(choice, all ? v : null);
     return true;
   }
-  const button = ([v, label, g]: readonly [Choice, string, string]): FootButton => ({ label, g, primary: v === 'both', run: () => answer(v) });
+  const button = ([v, label, g]: readonly [Choice, string, string]): FootButton => ({ label, g, primary: v === first, run: () => answer(v) });
   const foot = (): FootButton[] => [
     { start: t('transfer.target', { dest }) }, cancelBtn(),
     ...(forAll() ? [button(['newer', t('transfer.choice.newer'), 'IconUpdate'])] : []),
@@ -40,8 +42,8 @@ function conflictWindow(conflicts: JobConflict[], dest: string, onAnswer: (choic
 }
 
 // Resolves to an answer per conflict key, or null when the window was left without one.
-export const resolveConflicts = (conflicts: JobConflict[], dest: string) => new Promise<Record<string, Choice> | null>((resolve) => {
-  conflictWindow(conflicts, dest, (choice) => resolve(choice), () => resolve(null));
+export const resolveConflicts = (conflicts: JobConflict[], dest: string, kind = 'copy') => new Promise<Record<string, Choice> | null>((resolve) => {
+  conflictWindow(conflicts, dest, kind, (choice) => resolve(choice), () => resolve(null));
 });
 
 // A job that meets a name on its way waits; leaving the window keeps it waiting, the jobs window can answer later.
@@ -50,7 +52,7 @@ export function askRunning(job: Job, conflict: JobConflict) {
   if (asking.has(job.id + conflict.key)) return;
   asking.add(job.id + conflict.key);
   const done = () => asking.delete(job.id + conflict.key);
-  conflictWindow([conflict], job.dest || '', (choice, all) => {
+  conflictWindow([conflict], job.dest || '', job.kind, (choice, all) => {
     done();
     useJobs().decide(job, conflict.key, all ?? choice[conflict.key]!, !!all).catch((e) => toast(e.message, 'warn'));
   }, done, true);

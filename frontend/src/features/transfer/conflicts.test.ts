@@ -37,6 +37,13 @@ describe('the conflict window', () => {
     expect(winStack).toHaveLength(0);
   });
 
+  it('offers Ersetzen first when the files are moved', async () => {
+    const answer = resolveConflicts([conflict('album.flac')], '/mnt/user/musik', 'move');
+    expect(top().foot.find((f) => f.primary)?.label).toBe('Ersetzen');
+    press('Ersetzen');
+    expect(await answer).toEqual({ 'album.flac': 'replace' });
+  });
+
   it('goes on to the next name after each answer', async () => {
     const answer = resolveConflicts([conflict('a.mkv'), conflict('b.mkv'), conflict('c.mkv')], '/mnt/user/filme');
     press('Überspringen');
@@ -63,6 +70,11 @@ describe('the conflict window', () => {
     const answer = resolveConflicts([conflict('a.mkv')], '/mnt/user/filme');
     press('Abbrechen');
     expect(await answer).toBeNull();
+  });
+
+  it('offers Ersetzen first to a move that meets a name on its way', () => {
+    askRunning({ id: 'j2', kind: 'move', dest: '/mnt/user/filme' } as Job, conflict('b.mkv'));
+    expect(top().foot.find((f) => f.primary)?.label).toBe('Ersetzen');
   });
 
   it('tells a waiting job the answer for its name and, when ticked, for all after it', async () => {

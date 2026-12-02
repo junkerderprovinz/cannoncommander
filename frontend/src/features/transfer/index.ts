@@ -151,7 +151,7 @@ export async function transfer(job: Transfer) {
     } catch (e) { return warn(e); }
   }
   if (pf.conflicts.length && params.rule === 'ask') {
-    const decisions = await resolveConflicts(pf.conflicts, job.dest);
+    const decisions = await resolveConflicts(pf.conflicts, job.dest, kind);
     if (!decisions) return;
     params.decisions = decisions;
   }
