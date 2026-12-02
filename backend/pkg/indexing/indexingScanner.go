@@ -601,6 +601,33 @@ func (s *Scanner) syncStatsWithDB() {
 	})
 }
 
+// readChanged reads the folder at folderPath without the folders inside it.
+func (s *Scanner) readChanged(realPath, folderPath string, info os.FileInfo) (*iteminfo.FileInfo, error) {
+	dir, err := os.Open(realPath)
+	if err != nil {
+		logger.Errorf("[QUICK_SCAN] Error opening %s: %v", folderPath, err)
+		return nil, err
+	}
+	defer dir.Close()
+	dirInfo, err := s.idx.GetDirInfo(dir, info, folderPath, Options{IsRoutineScan: true}, s)
+	if err != nil && !errors.Is(err, errScanStopped) {
+		logger.Errorf("[QUICK_SCAN] Error getting dir info for %s: %v", folderPath, err)
+	}
+	return dirInfo, err
+}
+
+// unsizedFolders lists the folders in dirInfo the index holds no size for.
+func (idx *Index) unsizedFolders(dirInfo *iteminfo.FileInfo) []string {
+	var out []string
+	for _, f := range dirInfo.Folders {
+		p := utils.AddTrailingSlashIfNotExists(dirInfo.Path + f.Name)
+		if _, ok := idx.GetFolderSize(p); !ok {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
 // checkFolderModtime checks if a folder's modtime changed since last scan
 // Returns (changed, error) where changed=true if modtime is after lastScanned, false otherwise
 func (s *Scanner) checkFolderModtime(folderPath string) (bool, error) {
@@ -633,24 +660,27 @@ func (s *Scanner) checkFolderModtime(folderPath string) (bool, error) {
 			s.filesChanged = true
 		})
 
-		dir, err := os.Open(realPath)
+		dirInfo, err := s.readChanged(realPath, folderPath, info)
 		if err != nil {
-			logger.Errorf("[QUICK_SCAN] Error opening %s: %v", folderPath, err)
 			return true, err
 		}
-		defer dir.Close()
-
-		opts := Options{
-			Recursive:     false, // Don't recurse - we're checking each folder individually
-			IsRoutineScan: true,
-		}
-
-		dirInfo, err := s.idx.GetDirInfo(dir, info, folderPath, opts, s)
-		if err != nil {
-			if !errors.Is(err, errScanStopped) {
-				logger.Errorf("[QUICK_SCAN] Error getting dir info for %s: %v", folderPath, err)
+		// Quick scans check only the folders they hold a size for, so a
+		// folder another program made here would wait for the next full
+		// scan before anything inside it could be found. Such folders are
+		// read whole, and this one again so their sizes count.
+		if fresh := s.idx.unsizedFolders(dirInfo); len(fresh) > 0 {
+			for _, p := range fresh {
+				_, _, err := s.idx.readDirectory(p, Options{Recursive: true, IsRoutineScan: true}, s)
+				if errors.Is(err, errScanStopped) {
+					return true, err
+				}
+				if err != nil {
+					logger.Debugf("[QUICK_SCAN] Failed to read new folder %s: %v", p, err)
+				}
 			}
-			return true, err
+			if dirInfo, err = s.readChanged(realPath, folderPath, info); err != nil {
+				return true, err
+			}
 		}
 
 		// Update metadata (will be batched)

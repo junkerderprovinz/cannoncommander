@@ -131,6 +131,20 @@ func TestAQuickScanReadsAChangedFolderDeepDown(t *testing.T) {
 	}
 }
 
+func TestAQuickScanReadsANewFolderWithItsFiles(t *testing.T) {
+	idx, s := quickScanIndex(t, "d")
+	put(t, idx.Path, "cloud/d/S01E01/episode.mkv")
+	if err := s.runQuickScanChild(); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := idx.db.GetItem(idx.Name, "/cloud/d/S01E01/episode.mkv"); err != nil || got == nil {
+		t.Errorf("file in the new folder after the quick scan: %+v, %v", got, err)
+	}
+	if size, ok := idx.GetFolderSize("/cloud/d/S01E01/"); !ok || size != 4 {
+		t.Errorf("size of the new folder %d (known %v), want 4", size, ok)
+	}
+}
+
 func TestTheRootQuickScanReadsTheFoldersInTheRoot(t *testing.T) {
 	idx, _ := quickScanIndex(t, "a")
 	s := idx.createScanner("/")
