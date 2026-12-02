@@ -32,10 +32,10 @@ export default function setup() {
   action('saveSearch', { label: tl('search.saveFilter'), g: 'IconSave', when: () => !!F.T().filter.trim(), run: saveFilter });
   kindLabels.contentSearch = (j) => t('search.job', { name: t('search.quoted', { text: j.name }), to: placeName(j.dest) });
 
-  // A panel showing a saved search lists its hits instead of the folder; any step elsewhere ends that.
+  // A panel showing a saved search lists its hits below the folder instead of the folder; any step elsewhere ends that.
   addTo('entryFilters', (list, _path, i) => {
     const s = search.byId(F.T(i).smart);
-    return s ? search.hitsOf(s).items.map(toEntry) : list;
+    return s ? search.hitsOf(s, F.T(i).path).items.map(toEntry) : list;
   });
   addTo('afterGo', (_path, i) => { F.T(i).smart = null; });
   addTo('tabLabels', (tab) => {

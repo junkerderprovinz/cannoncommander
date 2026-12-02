@@ -51,26 +51,37 @@ describe('saved searches', () => {
   it('lists the hits of a search and keeps the old ones while it asks again', async () => {
     const find = vi.spyOn(tools, 'find').mockResolvedValue({ path: '/mnt/user', items: [{ ...hit('a.mkv'), time: 0, owner: '', group: '' }], total: 1, more: false, scanned: 9, pending: 0, unknown: [], indexed: true });
     const S = useSearch(), s = saved(1);
-    expect(S.hitsOf(s).done).toBe(false);
+    expect(S.hitsOf(s, '/mnt/user').done).toBe(false);
     await tick();
-    expect(S.hitsOf(s)).toMatchObject({ total: 1, done: true });
-    const again = S.refresh(s);
+    expect(S.hitsOf(s, '/mnt/user')).toMatchObject({ total: 1, done: true });
+    const again = S.refresh(s, '/mnt/user');
     expect(again.items.map((h) => h.name)).toEqual(['a.mkv']);
     expect(find).toHaveBeenCalledTimes(2);
+  });
+
+  it('runs below the folder it is asked for and keeps the hits of each folder apart', async () => {
+    const find = vi.spyOn(tools, 'find').mockImplementation(async (q) => ({ path: q.in, items: [], total: q.in === '/mnt/user/filme' ? 3 : 1, more: false, scanned: 0, pending: 0, unknown: [], indexed: true }));
+    const S = useSearch(), s = saved(1, { in: '/mnt/user/download' });
+    S.refresh(s, '/mnt/user/filme');
+    S.refresh(s, '/mnt/user/serien');
+    await tick();
+    expect(find.mock.calls.map(([q]) => q.in)).toEqual(['/mnt/user/filme', '/mnt/user/serien']);
+    expect(S.found(s, '/mnt/user/filme')?.total).toBe(3);
+    expect(S.found(s, '/mnt/user/serien')?.total).toBe(1);
   });
 
   it('finds nothing for a line with unknown fields', async () => {
     vi.spyOn(tools, 'find').mockResolvedValue({ path: '/mnt/user', items: [], total: 0, more: false, scanned: 0, pending: 0, unknown: ['foo'], indexed: true });
     const S = useSearch(), s = saved(1, { name: 'foo:1' });
-    S.hitsOf(s);
+    S.hitsOf(s, '/mnt/user');
     await tick();
-    expect(S.hitsOf(s)).toMatchObject({ items: [], total: 0, done: true });
+    expect(S.hitsOf(s, '/mnt/user')).toMatchObject({ items: [], total: 0, done: true });
   });
 
   it('runs a search for text as a job and takes its hits as they come', async () => {
     vi.spyOn(tools, 'findText').mockResolvedValue(job('c', 'queued'));
     const S = useSearch(), s = saved(1, { text: 'plex' });
-    const got = S.hitsOf(s);
+    const got = S.hitsOf(s, '/mnt/user');
     await tick();
     emit({ type: 'job.created', data: job('c', 'running') });
     emit({ type: 'search.hits', data: { job: 'c', items: [hit('compose.yml', '/mnt/user/appdata')], total: 1, scanned: 40 } });

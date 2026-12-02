@@ -18,13 +18,14 @@ const props = defineProps<{ i: number }>();
 const F = usePanels(), search = useSearch();
 const tab = computed(() => F.T(props.i));
 
-// The counts are the current ones; a search through file contents is a job, so it keeps the count it had.
-onMounted(() => { for (const s of search.saved) if (!s.query.text?.trim()) search.refresh(s); });
+// The counts are the current ones below the panel's folder; a search through file contents is a job, so it keeps the
+// count it had.
+onMounted(() => { for (const s of search.saved) if (!s.query.text?.trim()) search.refresh(s, tab.value.path); });
 const count = (s: SavedSearch) => {
-  const h = search.hits.get(s.id);
+  const h = search.found(s, tab.value.path);
   return h && (h.done || h.total) ? num(h.total) : '';
 };
-const tip = (s: SavedSearch) => t('search.rowTip', { names: localQuery(s.query.name) || t('search.allNames'), path: s.query.in });
+const tip = (s: SavedSearch) => t('search.rowTip', { names: localQuery(s.query.name) || t('search.allNames'), path: tab.value.path });
 const words = () => ({ tag: t('search.exampleWords.tag'), word: t('search.exampleWords.word') });
 
 async function example(q: string) {

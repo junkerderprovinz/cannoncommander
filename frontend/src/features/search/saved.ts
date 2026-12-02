@@ -7,7 +7,7 @@ import { toast } from '@/core/toast';
 import { go as goView, view } from '@/core/views';
 import { isHidden } from '@/files/entries';
 import { cancelBtn, win, winStack } from '@/core/windows';
-import { split } from '@/files/paths';
+import { inArchive, split } from '@/files/paths';
 import { t } from '@/i18n';
 import { newTab, usePanels } from '@/stores/panels';
 import { BLANK, useSearch } from '@/stores/search';
@@ -30,17 +30,21 @@ const warn = (e: unknown) => toast((e as Error).message, 'warn');
 
 const suggest = (q: SearchQuery) => q.name.trim() || (q.text.trim() ? t('search.suggestText', { text: q.text.trim() }) : t('search.suggestIn', { name: split(q.in).pop() || t('search.server') }));
 
+// A saved search runs below the folder the panel shows. From another view, or inside an archive, it goes back to
+// the folder it was saved in.
 export async function openSaved(s: SavedSearch, asTab = false) {
   const F = usePanels(), search = useSearch();
-  if (view.id !== 'files') goView('files');
+  const here = F.T().path, stay = view.id === 'files' && !inArchive(here);
+  const dir = stay ? here : s.query.in;
+  if (!stay) goView('files');
   if (asTab) {
     const p = F.P();
-    p.tabs.push(newTab(s.query.in));
+    p.tabs.push(newTab(dir));
     p.cur = p.tabs.length - 1;
   }
-  await F.go(s.query.in, F.active, !asTab);
-  if (F.T().path !== s.query.in) return;
-  search.refresh(s);
+  if (asTab || dir !== here) await F.go(dir, F.active, !asTab);
+  if (F.T().path !== dir) return;
+  search.refresh(s, dir);
   F.T().smart = s.id;
 }
 

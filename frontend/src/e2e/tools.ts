@@ -12,6 +12,6 @@ export function provideTools(provide: (name: string, value: unknown) => void) {
   provide('CC.smart', {
     save: (q: SearchQuery) => saveSearch(q),
     saveFilter,
-    rows: () => search.saved.map((s) => `<button class="qrow ${F.T().smart === s.id ? 'cur' : ''}" data-smart="${s.id}"><span>${esc(s.name)}</span><span class="glim-num">${search.hits.get(s.id)?.total ?? ''}</span></button>`).join(''),
+    rows: () => search.saved.map((s) => `<button class="qrow ${F.T().smart === s.id ? 'cur' : ''}" data-smart="${s.id}"><span>${esc(s.name)}</span><span class="glim-num">${search.found(s, F.T().path)?.total ?? ''}</span></button>`).join(''),
   });
 }

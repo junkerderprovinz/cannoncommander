@@ -17,5 +17,5 @@ function leave() {
 </script>
 
 <template>
-  <div v-if="s" class="smart-bar"><G n="IconFilter" /><span>{{ t('search.bar') }} <b>{{ s.name }}</b>{{ plural(F.entries(i).length, 'search.barRest', { path: s.query.in }) }}</span><IconButton :tip="t('search.barClose')" :glyph="glyphComponent('IconClose')" data-smart-close @click="leave" /></div>
+  <div v-if="s" class="smart-bar"><G n="IconFilter" /><span>{{ t('search.bar') }} <b>{{ s.name }}</b>{{ plural(F.entries(i).length, 'search.barRest', { path: F.T(i).path }) }}</span><IconButton :tip="t('search.barClose')" :glyph="glyphComponent('IconClose')" data-smart-close @click="leave" /></div>
 </template>
