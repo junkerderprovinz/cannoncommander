@@ -4,6 +4,14 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.8 (2026-12-02)
+
+A search finds the files in folders that the index kept empty across a restart.
+
+## 🐛 Fixed
+
+- **A search finds files in a folder the index kept empty across a restart.** When the quick scan read a folder, it listed the new folders inside without reading them, and after a restart those came back as known but empty. No quick scan looked into them again, so a saved search for `*.mkv` in a series folder found nothing until the next full scan. The first quick scan after a start reads every folder the index holds empty.
+
 ## v1.4.7 (2026-12-02)
 
 A search finds files in folders that another program made, a saved search runs in whatever folder you open it in, and the README explains how to set CannonCommander up on a Synology, QNAP or UGREEN NAS.
