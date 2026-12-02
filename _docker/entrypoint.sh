@@ -22,8 +22,14 @@ if [ ! -f "$CC_CONFIG" ]; then
   cp /app/config.default.yaml "$CC_CONFIG"
 fi
 
-# rclone mounts the remotes below /remotes as PUID.
-chown "$PUID:$PGID" /remotes
+# rclone mounts the remotes below /remotes as PUID. Ubuntu's AppArmor profile
+# for fusermount3 allows FUSE mounts below /media but not below /remotes, so
+# /remotes points at /media/remotes, the path the profile checks.
+if [ ! -L /remotes ] && rmdir /remotes 2>/dev/null; then
+  mkdir -p /media/remotes
+  ln -s /media/remotes /remotes
+fi
+chown "$PUID:$PGID" /remotes/
 
 # A path for /mnt/remotes with shared propagation sits inside the /mnt bind,
 # and every start of the container doubles the mounts there on the server.
