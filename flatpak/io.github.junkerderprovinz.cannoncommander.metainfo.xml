@@ -80,6 +80,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.4.7" date="2026-12-02">
+      <description>
+        <p>A search finds files in folders that another program made, a saved search runs in whatever folder you open it in, and the README explains how to set CannonCommander up on a Synology, QNAP or UGREEN NAS.</p>
+      </description>
+      <url type="details">https://github.com/junkerderprovinz/cannoncommander/releases/tag/v1.4.7</url>
+    </release>
     <release version="1.4.6" date="2026-12-01">
       <description>
         <p>CannonCommander moves to GlimStone 5.0.4, which keeps disabled buttons grey and shows the busy ring in a Windows contrast theme.</p>
