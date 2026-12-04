@@ -9,7 +9,7 @@ require (
 	github.com/bodgit/sevenzip v1.6.5
 	github.com/boombuler/barcode v1.1.1
 	github.com/coder/websocket v1.8.15
-	github.com/coreos/go-systemd/v22 v22.7.0
+	github.com/coreos/go-systemd/v22 v22.8.0
 	github.com/creack/pty v1.1.24
 	github.com/dhowden/tag v0.0.0-20240417053706-3d75831295e8
 	github.com/dsoprea/go-exif/v3 v3.0.1
@@ -30,7 +30,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.9.0
 	github.com/nwaples/rardecode/v2 v2.4.6
 	github.com/pquerna/otp v1.5.0
-	github.com/spf13/afero v1.15.0
+	github.com/spf13/afero v1.16.1
 	github.com/stretchr/testify v1.12.1
 	github.com/ulikunitz/xz v0.5.18
 	github.com/yeka/zip v0.0.0-20231116150916-03d6312748a9
@@ -45,7 +45,7 @@ require (
 	golang.org/x/tools v0.53.0
 	gopkg.in/yaml.v3 v3.0.1
 	lukechampine.com/blake3 v1.5.3
-	modernc.org/sqlite v1.63.0
+	modernc.org/sqlite v1.64.0
 )
 
 require (
