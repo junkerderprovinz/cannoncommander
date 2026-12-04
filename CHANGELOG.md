@@ -4,6 +4,14 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.9 (2026-12-04)
+
+CannonCommander moves to ParleyPort 1.4.0, and signing in works just as before.
+
+## ⚡ Improved
+
+- **The sign-in comes from ParleyPort 1.4.0.** CannonCommander uses only ParleyPort's sign-in, and that code is the same in 1.4.0. The go-jose fix that ParleyPort 1.4.0 names for sign-in services was in CannonCommander already: it has carried go-jose 4.1.9 since version 1.0.
+
 ## v1.4.8 (2026-12-02)
 
 A search finds the files in folders that the index kept empty across a restart.
