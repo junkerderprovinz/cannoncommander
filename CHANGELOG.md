@@ -6,11 +6,13 @@ Every release is written by hand. The full notes for each release are in
 
 ## v1.4.9 (2026-12-04)
 
-CannonCommander moves to ParleyPort 1.4.0, and signing in works just as before.
+The folder tree calls the remotes Remotes in English.
 
-## ⚡ Improved
+## 🐛 Fixed
 
-- **The sign-in comes from ParleyPort 1.4.0.** CannonCommander uses only ParleyPort's sign-in, and that code is the same in 1.4.0. The go-jose fix that ParleyPort 1.4.0 names for sign-in services was in CannonCommander already: it has carried go-jose 4.1.9 since version 1.0.
+- **The remotes show up as Remotes in the folder tree** ([#90](https://github.com/junkerderprovinz/cannoncommander/issues/90)). The config that comes with the container named that source in German, so English users saw "Fernziele" at the bottom of the folder tree. New installs get Remotes, and an existing config that still says Fernziele reads as Remotes too. A name you gave the source yourself under Settings, Sources stays as it is.
+
+Thanks to @JGrantman for the report.
 
 ## v1.4.8 (2026-12-02)
 
