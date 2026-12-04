@@ -4,6 +4,16 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.9 (2026-12-04)
+
+The folder tree calls the remotes Remotes in English.
+
+## 🐛 Fixed
+
+- **The remotes show up as Remotes in the folder tree** ([#90](https://github.com/junkerderprovinz/cannoncommander/issues/90)). The config that comes with the container named that source in German, so English users saw "Fernziele" at the bottom of the folder tree. New installs get Remotes, and an existing config that still says Fernziele reads as Remotes too. A name you gave the source yourself under Settings, Sources stays as it is.
+
+Thanks to @JGrantman for the report.
+
 ## v1.4.8 (2026-12-02)
 
 A search finds the files in folders that the index kept empty across a restart.
