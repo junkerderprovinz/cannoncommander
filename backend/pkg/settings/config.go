@@ -612,6 +612,11 @@ func loadConfigWithDefaults(configFile string, generate bool) error {
 	MigrateLegacyPasswordAdminFromAuth()
 	for _, s := range Config.Server.Sources {
 		s.Path = remotesPath(s.Path)
+		// The container copies its config.yaml once, on the first start, and
+		// an old copy still gives the remotes their German name.
+		if s.Path == "/remotes" && s.Name == "Fernziele" {
+			s.Name = "Remotes"
+		}
 	}
 
 	attachSourceDefaultPermissionsFromConfig(filteredConfig)

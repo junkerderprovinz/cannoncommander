@@ -155,3 +155,59 @@ server:
 		t.Errorf("sources.json gives %+v, %v", list, err)
 	}
 }
+
+func remotesName(t *testing.T) string {
+	t.Helper()
+	for _, s := range Config.Server.Sources {
+		if s.Path == "/remotes" {
+			return s.Name
+		}
+	}
+	t.Fatal("no source at /remotes")
+	return ""
+}
+
+func TestTheContainerConfigNamesTheRemotesInEnglish(t *testing.T) {
+	saved := Config
+	t.Cleanup(func() { Config = saved })
+	if err := loadConfigWithDefaults(filepath.Join("..", "..", "..", "_docker", "config.yaml"), true); err != nil {
+		t.Fatal(err)
+	}
+	if got := remotesName(t); got != "Remotes" {
+		t.Errorf("the remotes are called %q", got)
+	}
+}
+
+func TestAnOlderContainerConfigCallsTheRemotesRemotes(t *testing.T) {
+	saved := Config
+	t.Cleanup(func() { Config = saved })
+	cfg := filepath.Join(t.TempDir(), "config.yaml")
+	yaml := `
+server:
+  sources:
+    - path: "/mnt/user"
+      name: "Shares"
+    - path: "/remotes"
+      name: "Fernziele"
+`
+	if err := os.WriteFile(cfg, []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := loadConfigWithDefaults(cfg, true); err != nil {
+		t.Fatal(err)
+	}
+	if got := remotesName(t); got != "Remotes" {
+		t.Errorf("the remotes are called %q", got)
+	}
+}
+
+func TestASavedNameForTheRemotesStays(t *testing.T) {
+	file := filepath.Join(t.TempDir(), SourcesFileName)
+	if err := os.WriteFile(file, []byte(`[{"name": "Fernziele", "path": "/remotes"}]`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	list, _, err := ReadStoredSources(file)
+	if err != nil || len(list) != 1 || list[0].Name != "Fernziele" {
+		t.Errorf("sources.json gives %+v, %v", list, err)
+	}
+}

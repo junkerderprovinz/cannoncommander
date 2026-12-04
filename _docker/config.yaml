@@ -10,7 +10,7 @@ server:
       name: "Shares"
     # Remotes are browsed live, indexing them would read whole clouds.
     - path: "/remotes"
-      name: "Fernziele"
+      name: "Remotes"
       config:
         rules:
           - folderPath: "/"
