@@ -4,6 +4,15 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.11 (2026-12-05)
+
+CannonCommander moves to ParleyPort 1.4.7, and signing in works just as before.
+
+## ⚡ Improved
+
+- **The sign-in comes from ParleyPort 1.4.7.** ParleyPort's sign-in code is the same as in 1.4.1, so nothing changes when you sign in.
+- **Updated dependencies:** go-oidc 3.22.0, modernc.org/sqlite 1.64.0, afero 1.16.1, go-systemd 22.8.0 and minor updates for the web interface.
+
 ## v1.4.10 (2026-12-04)
 
 CannonCommander moves to ParleyPort 1.4.1, and signing in works just as before.
