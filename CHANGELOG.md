@@ -4,6 +4,14 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.4.12 (2026-12-05)
+
+The Flatpak builds against its own copy of the GNOME SDK.
+
+## ⚡ Improved
+
+- **A steadier Flatpak build.** The build installs the GNOME SDK for its own user instead of updating the copy in the build image, where the update could fail with "Invalid cross-device link".
+
 ## v1.4.11 (2026-12-05)
 
 CannonCommander moves to ParleyPort 1.4.7, and signing in works just as before.
