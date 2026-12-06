@@ -15,5 +15,8 @@ const GLYPH: Record<string, string> = { online: 'IconCloud', local: 'IconCheck',
 <style scoped>
 .fs-cloud { display: inline-flex; flex: none; margin-inline-start: .35rem; color: var(--stone-text-muted); }
 .fs-cloud > svg { width: .95rem; height: .95rem; }
-.fs-cloud.pinned, .fs-cloud.local { color: var(--status-ok-text); }
+.fs-cloud.local { color: var(--status-ok-text); }
+/* A file kept on the device for good is the quiet normal case, so its pin stays grey and small. */
+.fs-cloud.pinned { opacity: .7; }
+.fs-cloud.pinned > svg { width: .8rem; height: .8rem; }
 </style>
