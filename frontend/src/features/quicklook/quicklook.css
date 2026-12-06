@@ -1,7 +1,7 @@
 /* Quick look on the space bar: a window without a frame that floats over the panels and leaves them clickable. */
 .ql { position: fixed; z-index: var(--z-chrome); display: flex; flex-direction: column; border-radius: var(--radius-card); background: var(--surface-overlay); color: var(--stone-text); box-shadow: var(--elevation-float), var(--hairline); }
 .ql.media { background: #000; }
-.ql-head { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; gap: .6rem; min-height: var(--btn-h); padding: .3rem .3rem .3rem 1rem; border-radius: var(--radius-card) var(--radius-card) 0 0; cursor: grab; user-select: none; touch-action: none; }
+.ql-head { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; gap: .6rem; min-height: var(--btn-h); padding: .3rem .3rem .3rem 1rem; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--surface-overlay); cursor: grab; user-select: none; touch-action: none; }
 .ql-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .ql-count { margin-inline-end: auto; font-weight: 500; letter-spacing: 0; opacity: .7; white-space: nowrap; }
 .ql-body { flex: 1; min-height: 0; overflow: auto; border-radius: inherit; padding: calc(var(--btn-h) + .6rem) .9rem .9rem; }
