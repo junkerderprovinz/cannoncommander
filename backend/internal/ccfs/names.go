@@ -57,8 +57,10 @@ func (r *Resolver) WithDataFolder(dir string) *Resolver {
 			}
 		}
 		// Looking into a disk for the marker would wake it. A disk or pool
-		// holds the folder where the user shares have it.
-		if s.Device {
+		// holds the folder where the user shares have it. A network drive
+		// answers each folder slowly while its cache is cold, and only the
+		// data of another instance could lie there.
+		if s.Device || remoteRoot(s.Root) {
 			continue
 		}
 		for _, rel := range markedFolders(s.Root) {

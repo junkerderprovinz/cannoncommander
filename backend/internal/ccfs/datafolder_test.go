@@ -146,3 +146,19 @@ func TestTheDataFolderIsClosedInTheUserSharesAndOnEveryPool(t *testing.T) {
 		t.Errorf("a remote counts as a volume: %v", got)
 	}
 }
+
+func TestANetworkDriveIsNotSearchedForTheMarker(t *testing.T) {
+	root := t.TempDir()
+	writeAll(t, root, "elsewhere/"+dataMarker, "plex/config.xml")
+	was := remoteRoot
+	t.Cleanup(func() { remoteRoot = was })
+	remoteRoot = func(string) bool { return true }
+	r, err := New(nil, Source{Name: "V:", Mount: "/V", Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	r = r.WithDataFolder(t.TempDir())
+	if m := r.current().marked; len(m) != 0 {
+		t.Errorf("a network drive was searched: %v", m)
+	}
+}
