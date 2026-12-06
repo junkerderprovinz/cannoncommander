@@ -101,6 +101,9 @@ type Service struct {
 	// slots bounds the files read at the same time, since most readers
 	// start a program or seek on a disk that may have to spin up.
 	slots chan struct{}
+	// system asks the computer's own thumbnail handlers for a picture of
+	// about px pixels, where the server runs as a desktop app.
+	system func(ctx context.Context, real string, px int) ([]byte, error)
 }
 
 // New returns a service that caches in the database db returns, which may
@@ -112,6 +115,7 @@ func New(db func() *sql.DB) *Service {
 		places:  places.Default,
 		devices: func(p string) []string { return unraid.Default().DevicesOf(p) },
 		slots:   make(chan struct{}, 4),
+		system:  systemPicture,
 	}
 }
 

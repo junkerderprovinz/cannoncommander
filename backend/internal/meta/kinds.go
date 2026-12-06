@@ -35,6 +35,16 @@ var (
 	)
 )
 
+// mupdfExts are the files MuPDF draws pages of. It reads Office Open XML as
+// flowing text, without the layout Office gives it.
+var mupdfExts = set("pdf", "epub", "xps", "oxps", "cbz", "fb2", "mobi", "psd",
+	"docx", "docm", "dotx", "dotm", "xlsx", "xlsm", "xltx", "xltm", "pptx", "pptm", "ppsx", "ppsm", "potx", "potm")
+
+// pictureExts are the files the page route shows a single picture of: the
+// preview the file carries, or the computer's own thumbnail.
+var pictureExts = set("ai", "eps", "ps", "psb", "indd", "idml", "xd", "kra", "sketch",
+	"doc", "dot", "rtf", "odt", "ods", "odp", "xls", "xlsb", "ppt", "pps", "vsd", "vsdx", "pub", "one")
+
 var rotatedLog = regexp.MustCompile(`\.log\.\d+$`)
 
 // extOf returns the lower case extension without the dot. Rotated logs

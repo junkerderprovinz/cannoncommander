@@ -1,8 +1,10 @@
 package meta
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -15,6 +17,10 @@ const (
 	MaxPageWidth     = 4096
 )
 
+// maxSystemWidth caps what the computer's thumbnail handlers are asked
+// for. Windows keeps nothing larger in its thumbnail cache.
+const maxSystemWidth = 2560
+
 // ErrNoPage means the document has no page with that number or cannot be
 // drawn at all.
 var ErrNoPage = errors.New("the document has no such page")
@@ -22,9 +28,61 @@ var ErrNoPage = errors.New("the document has no such page")
 // ErrNoRenderer means MuPDF is not installed.
 var ErrNoRenderer = errors.New("MuPDF is not installed")
 
-// Page draws one page of a document as a PNG, counted from 1, and tells
-// how many pages the document has.
+// Page draws one page of a document, counted from 1, and tells how many
+// pages the document has. MuPDF draws what it can open. Other files show
+// the preview picture they carry, or the one the computer's own thumbnail
+// handlers draw, as a single page. The picture is a PNG or a JPEG.
 func (s *Service) Page(ctx context.Context, real string, page, width int) ([]byte, int, error) {
+	var muErr error
+	if opensInMuPDF(real) {
+		data, pages, err := s.mupdfPage(ctx, real, page, width)
+		// A PDF keeps MuPDF's answer, as the browser reads PDFs itself.
+		if err == nil || page > 1 || ctx.Err() != nil || extOf(filepath.Base(real)) == "pdf" {
+			return data, pages, err
+		}
+		muErr = err
+	}
+	if page > 1 {
+		return nil, 0, ErrNoPage
+	}
+	if data, err := embeddedPicture(ctx, real, width); err == nil {
+		return data, 1, nil
+	} else if ctx.Err() != nil {
+		return nil, 0, ctx.Err()
+	}
+	if s.system != nil {
+		if data, err := s.system(ctx, real, min(width, maxSystemWidth)); err == nil {
+			return data, 1, nil
+		}
+	}
+	if errors.Is(muErr, ErrNoRenderer) {
+		return nil, 0, ErrNoRenderer
+	}
+	return nil, 0, errors.Join(ErrNoPage, muErr)
+}
+
+// opensInMuPDF says whether MuPDF reads the file. An Illustrator file is a
+// PDF inside since version 9, older ones are PostScript.
+func opensInMuPDF(real string) bool {
+	ext := extOf(filepath.Base(real))
+	if ext == "ai" {
+		return startsWith(real, []byte("%PDF"))
+	}
+	return mupdfExts[ext]
+}
+
+func startsWith(real string, magic []byte) bool {
+	f, err := os.Open(real)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	head := make([]byte, len(magic))
+	_, err = io.ReadFull(f, head)
+	return err == nil && bytes.Equal(head, magic)
+}
+
+func (s *Service) mupdfPage(ctx context.Context, real string, page, width int) ([]byte, int, error) {
 	mutool, ok := s.tools.find("mutool")
 	if !ok {
 		return nil, 0, ErrNoRenderer

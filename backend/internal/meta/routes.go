@@ -131,7 +131,7 @@ func (h handlers) page(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	ext := extOf(path.Base(loc.Path))
-	if !info.Mode().IsRegular() || !(pagedExts[ext] || officeExts[ext]) {
+	if !info.Mode().IsRegular() || !(mupdfExts[ext] || pictureExts[ext]) {
 		return v1.Coded(http.StatusUnsupportedMediaType, "noPages", "this file has no pages to show")
 	}
 	etag := fmt.Sprintf(`"%x-%x-p%d-w%d"`, info.Size(), info.ModTime().UnixNano(), page, width)
@@ -160,7 +160,7 @@ func (h handlers) page(w http.ResponseWriter, r *http.Request) error {
 		}
 		return err
 	}
-	hdr.Set("Content-Type", "image/png")
+	hdr.Set("Content-Type", http.DetectContentType(data))
 	hdr.Set("X-Page-Count", strconv.Itoa(pages))
 	hdr.Set("X-Content-Type-Options", "nosniff")
 	w.WriteHeader(http.StatusOK)

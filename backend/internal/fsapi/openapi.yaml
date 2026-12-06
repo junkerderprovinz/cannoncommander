@@ -296,11 +296,15 @@ paths:
   /fs/page:
     get:
       operationId: fsPage
-      summary: One page of a PDF or office file as an image
+      summary: One page of a document, office or Adobe file as an image
       description: |
         Draws a page with MuPDF as a PNG of the given width. Works for PDF,
-        XPS, EPUB, CBZ, FB2 and MOBI, and for office files as far as MuPDF
-        reads them. X-Page-Count tells how many pages the document has.
+        XPS, EPUB, CBZ, FB2, MOBI, Photoshop files, Illustrator files with
+        PDF inside, and Office Open XML as far as MuPDF reads it. Files
+        MuPDF cannot open show as one page: the preview picture they carry
+        (EPS, InDesign, IDML, XD, PSB, Krita, Sketch, OpenDocument), or in
+        the desktop app the picture the computer's own thumbnail handlers
+        draw. X-Page-Count tells how many pages the document has.
         Needs the download right. A client that adds the file's mtime as v
         may cache the answer for good.
       parameters:
@@ -335,6 +339,10 @@ paths:
                 type: integer
           content:
             image/png:
+              schema:
+                type: string
+                format: binary
+            image/jpeg:
               schema:
                 type: string
                 format: binary
