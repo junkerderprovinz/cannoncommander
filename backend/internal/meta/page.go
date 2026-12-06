@@ -28,10 +28,9 @@ var ErrNoPage = errors.New("the document has no such page")
 // ErrNoRenderer means MuPDF is not installed.
 var ErrNoRenderer = errors.New("MuPDF is not installed")
 
-// Page draws one page of a document, counted from 1, and tells how many
-// pages the document has. MuPDF draws what it can open. Other files show
-// the preview picture they carry, or the one the computer's own thumbnail
-// handlers draw, as a single page. The picture is a PNG or a JPEG.
+// Page draws one page of a document as a PNG or JPEG, counted from 1, and
+// tells how many pages it has. Files MuPDF cannot open show the preview
+// they carry, or the computer's own thumbnail, as their single page.
 func (s *Service) Page(ctx context.Context, real string, page, width int) ([]byte, int, error) {
 	var muErr error
 	if opensInMuPDF(real) {
