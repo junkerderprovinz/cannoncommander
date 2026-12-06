@@ -10,6 +10,7 @@ import { hashPath, pushNav, setNavSource, syncHash } from '@/core/nav';
 import { prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { go as goView, view } from '@/core/views';
+import type { WinEntry } from '@/core/windows';
 import { Columns } from '@/files/columns';
 import { type Entry, groupEntries, nameMatcher, shown, sortEntries, toEntry } from '@/files/entries';
 import { recordVisit } from '@/files/frequent';
@@ -44,8 +45,9 @@ export interface Tab {
 export interface Panel { tabs: Tab[]; cur: number }
 // A short word on a row, such as "kopiert", that a feature puts there and the next folder change takes away.
 export interface RowMark { label: string; tone?: string }
-// The kind link puts hard links instead of copies; the options are what the transfer window asked.
-export interface TransferOptions { rule?: 'ask' | 'skip' | 'replace' | 'both' | 'newer'; verify?: boolean }
+// The kind link puts hard links instead of copies; the options are what the transfer window asked, and win is the
+// window that goes on to show the job.
+export interface TransferOptions { rule?: 'ask' | 'skip' | 'replace' | 'both' | 'newer'; verify?: boolean; win?: WinEntry }
 export interface Transfer extends TransferOptions { kind: 'copy' | 'move' | 'link'; items: Entry[]; dest: string; from: string }
 
 // A folder that answers sooner opens without the panel saying it waits, so a quick one never flickers.

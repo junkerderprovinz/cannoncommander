@@ -25,14 +25,14 @@ beforeEach(() => {
 });
 
 describe('the same copy again after a cancel', () => {
-  it('takes the cancelled job up where it stopped, without asking about what it left', async () => {
+  it('takes the cancelled job up where it stopped and shows it, without asking about what it left', async () => {
     vi.spyOn(ops, 'preflight').mockResolvedValue(preflight({ resume: 'j1' }));
     const retried = vi.spyOn(ops, 'jobStep').mockResolvedValue(job);
     const started = vi.spyOn(ops, 'startJob').mockResolvedValue({ ...job, id: 'j2' });
     await transfer({ kind: 'copy', items: [album], dest: '/mnt/user/backups', from: '/mnt/user/fotos' });
     expect(retried).toHaveBeenCalledWith('j1', 'retry');
     expect(started).not.toHaveBeenCalled();
-    expect(winStack).toHaveLength(0);
+    expect(winStack.map((w) => w.props)).toEqual([{ id: 'j1', from: '/mnt/user/fotos' }]);
   });
 
   it('starts a job of its own when there is nothing to take up', async () => {
