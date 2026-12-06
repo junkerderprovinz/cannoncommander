@@ -1242,6 +1242,7 @@
       "ffmpegTip": "Önizleme resimleri, videolar ve medya ayrıntıları",
       "sevenZipTip": "7z arşivleri paketler",
       "mupdfTip": "PDF sayfalarını ve ayrıntılarını gösterir",
+      "ghostscriptTip": "EPS, PostScript ve eski Illustrator dosyalarını gösterir",
       "fetching": "%{n} indirildi",
       "fetched": "Kullanmak için yeniden başlat",
       "fetchFailed": "Yardımcı programlar indirilemedi. Lütfen daha sonra tekrar dene",

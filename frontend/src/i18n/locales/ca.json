@@ -1285,6 +1285,7 @@
       "ffmpegTip": "Miniatures, vídeos i detalls multimèdia",
       "sevenZipTip": "Empaqueta arxius 7z",
       "mupdfTip": "Mostra pàgines PDF i els seus detalls",
+      "ghostscriptTip": "Mostra fitxers EPS, PostScript i fitxers antics d'Illustrator",
       "fetching": "{n} % baixat",
       "fetched": "Reinicia per fer-los servir",
       "fetchFailed": "Els programes auxiliars no s'han baixat. Torna-ho a provar més tard",

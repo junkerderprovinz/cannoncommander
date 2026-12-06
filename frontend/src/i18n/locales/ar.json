@@ -1414,6 +1414,7 @@
       "ffmpegTip": "صور المعاينة والفيديو وتفاصيل الوسائط",
       "sevenZipTip": "يحزم أرشيفات 7z",
       "mupdfTip": "يعرض صفحات PDF وتفاصيلها",
+      "ghostscriptTip": "يعرض ملفات EPS وPostScript وملفات Illustrator القديمة",
       "fetching": "تم تنزيل {n}%",
       "fetched": "أعد التشغيل لاستخدامها",
       "fetchFailed": "لم يتم تنزيل البرامج المساعدة. حاول مرة أخرى لاحقًا",

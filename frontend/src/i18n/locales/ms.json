@@ -1199,6 +1199,7 @@
       "ffmpegTip": "Gambar pratonton, video dan butiran media",
       "sevenZipTip": "Membungkus arkib 7z",
       "mupdfTip": "Menunjukkan halaman PDF dan butirannya",
+      "ghostscriptTip": "Menunjukkan fail EPS, PostScript dan fail Illustrator lama",
       "fetching": "{n}% dimuat turun",
       "fetched": "Mulakan semula untuk menggunakannya",
       "fetchFailed": "Program pembantu tidak dapat dimuat turun. Cuba lagi nanti",

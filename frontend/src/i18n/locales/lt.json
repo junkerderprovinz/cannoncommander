@@ -1328,6 +1328,7 @@
       "ffmpegTip": "Peržiūros paveikslėliai, vaizdo įrašai ir medijos informacija",
       "sevenZipTip": "Pakuoja 7z archyvus",
       "mupdfTip": "Rodo PDF puslapius ir jų informaciją",
+      "ghostscriptTip": "Rodo EPS, PostScript ir senus Illustrator failus",
       "fetching": "Atsisiųsta {n} %",
       "fetched": "Paleisk iš naujo, kad galėtum naudoti",
       "fetchFailed": "Pagalbinių programų atsisiųsti nepavyko. Pabandyk vėliau",

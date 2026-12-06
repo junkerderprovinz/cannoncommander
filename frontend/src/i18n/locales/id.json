@@ -1199,6 +1199,7 @@
       "ffmpegTip": "Gambar pratinjau, video, dan detail media",
       "sevenZipTip": "Mengemas arsip 7z",
       "mupdfTip": "Menampilkan halaman PDF dan detailnya",
+      "ghostscriptTip": "Menampilkan file EPS, PostScript, dan file Illustrator lama",
       "fetching": "{n}% terunduh",
       "fetched": "Mulai ulang untuk memakainya",
       "fetchFailed": "Program pembantu gagal diunduh. Coba lagi nanti",

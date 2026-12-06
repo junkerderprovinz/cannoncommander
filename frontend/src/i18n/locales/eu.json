@@ -1718,6 +1718,7 @@
       "ffmpegTip": "Aurrebistak, bideoak eta multimedia xehetasunak",
       "sevenZipTip": "7z artxiboak paketatzen ditu",
       "mupdfTip": "PDF orriak eta haien xehetasunak erakusten ditu",
+      "ghostscriptTip": "EPS, PostScript eta Illustrator-en fitxategi zaharrak erakusten ditu",
       "fetching": "% {n} deskargatuta",
       "fetched": "Berrabiarazi erabiltzeko",
       "fetchFailed": "Programa laguntzaileak ez dira deskargatu. Saiatu berriro geroago",

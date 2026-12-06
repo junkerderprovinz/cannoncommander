@@ -1199,6 +1199,7 @@
       "ffmpegTip": "预览图、视频和媒体详情",
       "sevenZipTip": "打包 7z 压缩包",
       "mupdfTip": "显示 PDF 页面及其详情",
+      "ghostscriptTip": "显示 EPS、PostScript 和旧版 Illustrator 文件",
       "fetching": "已下载 {n}%",
       "fetched": "重新启动以使用",
       "fetchFailed": "辅助程序下载失败。请稍后再试",

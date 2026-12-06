@@ -1285,6 +1285,7 @@
       "ffmpegTip": "Miniaturi, videoclipuri și detalii media",
       "sevenZipTip": "Creează arhive 7z",
       "mupdfTip": "Arată paginile PDF și detaliile lor",
+      "ghostscriptTip": "Arată fișiere EPS, PostScript și fișiere Illustrator vechi",
       "fetching": "{n}% descărcat",
       "fetched": "Repornește pentru a le folosi",
       "fetchFailed": "Programele ajutătoare nu s-au descărcat. Încearcă din nou mai târziu",

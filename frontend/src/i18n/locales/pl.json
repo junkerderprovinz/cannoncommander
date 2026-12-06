@@ -1328,6 +1328,7 @@
       "ffmpegTip": "Miniatury, filmy i szczegóły multimediów",
       "sevenZipTip": "Pakuje archiwa 7z",
       "mupdfTip": "Pokazuje strony PDF i ich szczegóły",
+      "ghostscriptTip": "Pokazuje pliki EPS, PostScript i stare pliki Illustratora",
       "fetching": "Pobrano {n}%",
       "fetched": "Uruchom ponownie, aby ich używać",
       "fetchFailed": "Nie udało się pobrać programów pomocniczych. Spróbuj ponownie później",

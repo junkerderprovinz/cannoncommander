@@ -1242,6 +1242,7 @@
       "ffmpegTip": "Miniatyrbilder, video og mediedetaljer",
       "sevenZipTip": "Pakker 7z-arkiver",
       "mupdfTip": "Viser PDF-sider og detaljene deres",
+      "ghostscriptTip": "Viser EPS-, PostScript- og gamle Illustrator-filer",
       "fetching": "{n} % lastet ned",
       "fetched": "Start på nytt for å bruke dem",
       "fetchFailed": "Hjelpeprogrammene ble ikke lastet ned. Prøv igjen senere",

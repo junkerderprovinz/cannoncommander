@@ -1285,6 +1285,7 @@
       "ffmpegTip": "Priekšskatījumi, video un multivides informācija",
       "sevenZipTip": "Pako 7z arhīvus",
       "mupdfTip": "Rāda PDF lapas un to informāciju",
+      "ghostscriptTip": "Rāda EPS, PostScript un vecus Illustrator failus",
       "fetching": "Lejupielādēti {n}%",
       "fetched": "Restartē, lai tās lietotu",
       "fetchFailed": "Palīgprogrammas neizdevās lejupielādēt. Mēģini vēlāk vēlreiz",

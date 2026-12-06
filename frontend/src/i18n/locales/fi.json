@@ -1242,6 +1242,7 @@
       "ffmpegTip": "Esikatselukuvat, videot ja mediatiedot",
       "sevenZipTip": "Pakkaa 7z-arkistoja",
       "mupdfTip": "Näyttää PDF-sivut ja niiden tiedot",
+      "ghostscriptTip": "Näyttää EPS- ja PostScript-tiedostot sekä vanhat Illustrator-tiedostot",
       "fetching": "{n} % ladattu",
       "fetched": "Käynnistä uudelleen käyttääksesi niitä",
       "fetchFailed": "Apuohjelmat eivät latautuneet. Yritä myöhemmin uudelleen",

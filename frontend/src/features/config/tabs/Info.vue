@@ -50,6 +50,7 @@ const helpers = computed(() => [
   { name: 'ffmpeg', tool: sys.value?.tools.ffmpeg, tip: c('info.ffmpegTip') },
   { name: '7-Zip', tool: sys.value?.tools['7zz'], tip: c('info.sevenZipTip') },
   { name: 'MuPDF', tool: sys.value?.tools.mutool, tip: c('info.mupdfTip') },
+  { name: 'Ghostscript', tool: sys.value?.tools.gs, tip: c('info.ghostscriptTip') },
 ]);
 const found = (t?: Tool) => (t?.checking ? c('integrations.checking') : t?.available ? plain(t.version) || t.path : c('integrations.notFound'));
 const fetchable = (t?: Tool) => !!mods.value?.offered && !t?.available && !t?.checking;

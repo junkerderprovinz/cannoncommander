@@ -1285,6 +1285,7 @@
       "ffmpegTip": "Anteprime, video e dettagli dei media",
       "sevenZipTip": "Crea archivi 7z",
       "mupdfTip": "Mostra le pagine PDF e i loro dettagli",
+      "ghostscriptTip": "Mostra file EPS, PostScript e vecchi file di Illustrator",
       "fetching": "{n}% scaricato",
       "fetched": "Riavvia per usarli",
       "fetchFailed": "I programmi di supporto non sono stati scaricati. Riprova più tardi",

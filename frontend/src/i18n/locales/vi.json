@@ -1199,6 +1199,7 @@
       "ffmpegTip": "Ảnh xem trước, video và chi tiết phương tiện",
       "sevenZipTip": "Đóng gói tệp nén 7z",
       "mupdfTip": "Hiển thị các trang PDF và chi tiết của chúng",
+      "ghostscriptTip": "Hiển thị tệp EPS, PostScript và tệp Illustrator cũ",
       "fetching": "Đã tải {n}%",
       "fetched": "Khởi động lại để dùng",
       "fetchFailed": "Không tải được các chương trình hỗ trợ. Hãy thử lại sau",

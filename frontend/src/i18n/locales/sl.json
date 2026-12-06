@@ -1328,6 +1328,7 @@
       "ffmpegTip": "Sličice, videoposnetki in podrobnosti o medijih",
       "sevenZipTip": "Pakira arhive 7z",
       "mupdfTip": "Prikazuje strani PDF in njihove podrobnosti",
+      "ghostscriptTip": "Prikazuje datoteke EPS, PostScript in stare datoteke Illustratorja",
       "fetching": "Preneseno {n} %",
       "fetched": "Znova zaženi, da jih uporabiš",
       "fetchFailed": "Pomožnih programov ni bilo mogoče prenesti. Poskusi znova pozneje",

@@ -1242,6 +1242,7 @@
       "ffmpegTip": "Eelvaated, videod ja meedia üksikasjad",
       "sevenZipTip": "Pakib 7z-arhiive",
       "mupdfTip": "Näitab PDF-lehti ja nende üksikasju",
+      "ghostscriptTip": "Näitab EPS-, PostScript- ja vanu Illustratori faile",
       "fetching": "{n}% alla laaditud",
       "fetched": "Taaskäivita, et neid kasutada",
       "fetchFailed": "Abiprogramme ei õnnestunud alla laadida. Proovi hiljem uuesti",

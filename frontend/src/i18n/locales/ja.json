@@ -1199,6 +1199,7 @@
       "ffmpegTip": "プレビュー画像、動画、メディアの詳細",
       "sevenZipTip": "7z アーカイブを作成します",
       "mupdfTip": "PDF のページと詳細を表示します",
+      "ghostscriptTip": "EPS、PostScript、古い Illustrator ファイルを表示します",
       "fetching": "{n}% ダウンロード済み",
       "fetched": "再起動して使う",
       "fetchFailed": "補助プログラムをダウンロードできませんでした。しばらくしてからもう一度お試しください",

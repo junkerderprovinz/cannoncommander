@@ -1242,6 +1242,7 @@
       "ffmpegTip": "Forskoðunarmyndir, myndskeið og upplýsingar um miðla",
       "sevenZipTip": "Pakkar 7z-söfnum",
       "mupdfTip": "Sýnir PDF-síður og upplýsingar um þær",
+      "ghostscriptTip": "Sýnir EPS- og PostScript-skrár og gamlar Illustrator-skrár",
       "fetching": "{n}% sótt",
       "fetched": "Endurræstu til að nota þau",
       "fetchFailed": "Ekki tókst að sækja hjálparforritin. Reyndu aftur síðar",

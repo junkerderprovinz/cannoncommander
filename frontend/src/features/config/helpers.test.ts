@@ -16,7 +16,7 @@ vi.mock('@/api/admin', async (original) => {
 
 const system = (deployment: 'container' | 'desktop') => ({
   version: '1.4.0', release: true, deployment, go: '', os: 'windows', arch: 'amd64', started: 0, uptime: 0,
-  tools: { ffmpeg: { available: true, version: '9.0.2', path: 'ffmpeg' }, '7zz': { available: false }, mutool: { available: false } },
+  tools: { ffmpeg: { available: true, version: '9.0.2', path: 'ffmpeg' }, '7zz': { available: false }, mutool: { available: false }, gs: { available: true, version: '10.08.0', path: 'gswin64c' } },
   unraid: { available: false, socket: false }, features: {},
 });
 const idle = { offered: true, running: false, fraction: 0, ready: false, failed: false };
@@ -57,6 +57,7 @@ describe('the helper programs card', () => {
     expect(row('7-Zip')?.textContent).toContain('Nicht gefunden');
     expect(row('7-Zip')?.querySelector('button')?.textContent).toContain('Herunterladen');
     expect(row('MuPDF')?.querySelector('button')?.textContent).toContain('Herunterladen');
+    expect(row('Ghostscript')?.textContent).toContain('10.08.0');
   });
 
   it('offers no download in the container, whose image brings the programs', async () => {

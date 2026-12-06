@@ -1328,6 +1328,7 @@
       "ffmpegTip": "Náhledy, videa a podrobnosti o médiích",
       "sevenZipTip": "Balí archivy 7z",
       "mupdfTip": "Zobrazuje stránky PDF a jejich podrobnosti",
+      "ghostscriptTip": "Zobrazuje soubory EPS, PostScript a starší soubory Illustratoru",
       "fetching": "Staženo {n} %",
       "fetched": "Restartovat a začít je používat",
       "fetchFailed": "Pomocné programy se nepodařilo stáhnout. Zkus to prosím později",

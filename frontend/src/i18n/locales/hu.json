@@ -1242,6 +1242,7 @@
       "ffmpegTip": "Előnézeti képek, videók és médiaadatok",
       "sevenZipTip": "7z-archívumokat csomagol",
       "mupdfTip": "PDF-oldalakat és adataikat mutatja",
+      "ghostscriptTip": "EPS-, PostScript- és régi Illustrator-fájlokat mutat",
       "fetching": "{n}% letöltve",
       "fetched": "Újraindítás a használatukhoz",
       "fetchFailed": "A segédprogramok letöltése nem sikerült. Próbáld újra később",

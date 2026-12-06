@@ -1285,6 +1285,7 @@
       "ffmpegTip": "Miniaturas, vídeos e detalhes multimédia",
       "sevenZipTip": "Cria arquivos 7z",
       "mupdfTip": "Mostra páginas PDF e os seus detalhes",
+      "ghostscriptTip": "Mostra ficheiros EPS, PostScript e ficheiros antigos do Illustrator",
       "fetching": "{n}% transferido",
       "fetched": "Reiniciar para os usar",
       "fetchFailed": "Não foi possível transferir os programas auxiliares. Tente novamente mais tarde",

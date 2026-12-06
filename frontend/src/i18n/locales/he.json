@@ -1285,6 +1285,7 @@
       "ffmpegTip": "תמונות תצוגה מקדימה, סרטונים ופרטי מדיה",
       "sevenZipTip": "אורזת ארכיוני 7z",
       "mupdfTip": "מציגה עמודי PDF ואת פרטיהם",
+      "ghostscriptTip": "מציגה קובצי EPS ו־PostScript וקובצי Illustrator ישנים",
       "fetching": "{n}% הורדו",
       "fetched": "הפעלה מחדש כדי להשתמש בהן",
       "fetchFailed": "תוכניות העזר לא הורדו. נסו שוב מאוחר יותר",

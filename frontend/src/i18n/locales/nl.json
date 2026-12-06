@@ -1242,6 +1242,7 @@
       "ffmpegTip": "Voorbeeldafbeeldingen, video's en mediagegevens",
       "sevenZipTip": "Pakt 7z-archieven in",
       "mupdfTip": "Toont pdf-pagina's en hun gegevens",
+      "ghostscriptTip": "Toont EPS-, PostScript- en oude Illustrator-bestanden",
       "fetching": "{n}% gedownload",
       "fetched": "Herstart om ze te gebruiken",
       "fetchFailed": "De hulpprogramma's zijn niet gedownload. Probeer het later opnieuw",
