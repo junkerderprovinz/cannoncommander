@@ -197,6 +197,16 @@ func TestDriveNamesMapEachDriveToItsName(t *testing.T) {
 	}
 }
 
+func TestHiddenPlacesFollowThePersonLikeBookmarks(t *testing.T) {
+	f := newFixture(t)
+	f.must(400, "jdp", "PUT", "/me/prefs?device=desk", map[string]any{"hiddenPlaces": "trash"})
+	f.must(204, "jdp", "PUT", "/me/prefs?device=desk", map[string]any{"hiddenPlaces": []string{"trash", "music"}})
+	got := decode[map[string]any](t, f.must(200, "jdp", "GET", "/me/prefs?device=phone", nil))
+	if hidden, _ := got["hiddenPlaces"].([]any); len(hidden) != 2 || hidden[0] != "trash" || hidden[1] != "music" {
+		t.Errorf("hiddenPlaces = %v", got["hiddenPlaces"])
+	}
+}
+
 func TestSavingSettingsTellsOnlyThatUser(t *testing.T) {
 	f := newFixture(t)
 	mine, _, _ := f.hub.Connect("tab-1", "jdp", 0)

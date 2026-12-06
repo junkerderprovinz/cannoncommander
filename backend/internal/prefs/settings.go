@@ -43,7 +43,7 @@ var kinds = map[string]kind{
 	"foldersFirst": kindBool, "dblclick": kindString, "fkeys": kindBool, "side": kindBool, "dual": kindBool,
 	"quickview": kindBool, "confirmDelete": kindBool, "trash": kindBool, "trashDays": kindNumber, "stayDays": kindNumber,
 	"language": kindString, "dateFormat": kindString, "startFolder": kindString,
-	"folderViews": kindObject, "folderGroups": kindObject, "quickBox": kindObject, "driveNames": kindObject,
+	"folderViews": kindObject, "folderGroups": kindObject, "quickBox": kindObject, "driveNames": kindObject, "hiddenPlaces": kindArray,
 }
 
 const (
