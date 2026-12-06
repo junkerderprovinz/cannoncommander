@@ -22,7 +22,7 @@ Four ways to see a file without opening it in another program.
 
 ## The viewer {#viewer}
 
-++f3++ opens the file in the viewer: pictures, video, audio, PDF, Markdown, text and code, Office files, e-books, 3D models and archives.
+++f3++ opens the file in the viewer: pictures, video, audio, PDF, EPS and PostScript, Markdown, text and code, Office files, e-books, 3D models and archives.
 
 ![The viewer with a holiday photo, its size and date, and a strip of the other pictures in the folder.](../assets/screenshots/viewer.png)
 

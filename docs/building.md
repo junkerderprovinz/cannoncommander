@@ -10,7 +10,7 @@ cd cannoncommander
 docker build -t cannoncommander -f _docker/Dockerfile .
 ```
 
-That builds the same image the releases use, with ffmpeg, MuPDF, rclone and 7-Zip inside.
+That builds the same image the releases use, with ffmpeg, MuPDF, Ghostscript, rclone and 7-Zip inside.
 
 ## Working on the code {#dev}
 

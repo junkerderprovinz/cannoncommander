@@ -30,6 +30,14 @@ Contributors, licensed under the ISC License; the full text is in
 LICENSES/ISC-Lucide.txt. The line drawing of the home folder in
 frontend/src/core/glyphs.ts is Lucide's house.
 
+The desktop app for Windows brings Ghostscript (https://ghostscript.com),
+Copyright Artifex Software, Inc., licensed under the GNU Affero General Public
+License v3.0 or later. Its licence comes with it as COPYING in the ghostscript
+module. The container installs Ghostscript from Alpine Linux. The source of
+every Ghostscript release is at
+https://github.com/ArtifexSoftware/ghostpdl-downloads/releases, under the tag
+of the version desktop/modules/sources.json names.
+
 The flags in frontend/src/i18n/flags.css come from flag-icons
 (https://github.com/lipis/flag-icons), Copyright Panayiotis Lipiridis, licensed
 under the MIT License.
