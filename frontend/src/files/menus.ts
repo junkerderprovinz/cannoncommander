@@ -43,9 +43,9 @@ export function rowMenu(x: number, y: number, shift = false) {
   const tab = F.T(), sel = F.sel(), file = sel.find((k) => !k.dir);
   const oneFolder = sel.length === 1 && sel[0]!.dir && !sel[0]!.up && !inArchive(tab.path);
   const items: MenuEntry[] = [
-    ...(oneFolder ? folderItems(join(tab.path, sel[0]!.name)) : ['view', 'edit', ...openExtras.flatMap((fn) => fn(sel, tab.path)), ...(file?.archive || sel[0]?.kind === 'arch' ? ['unpack', 'testArchive'] : [])]), '-',
+    ...(oneFolder ? folderItems(join(tab.path, sel[0]!.name)) : ['view', 'edit', ...openExtras.flatMap((fn) => fn(sel, tab.path))]), '-',
     'copy', 'move', 'rename', 'clipCut', 'clipCopy', '-',
-    'share', 'collect', 'download', 'pack', 'checksum', 'symlink', 'hardlink', ...(sel.length === 2 && sel.every((k) => !k.dir) ? ['diff'] : []), '-',
+    'share', 'collect', 'download', 'pack', ...(file?.archive || sel[0]?.kind === 'arch' ? ['unpack', 'testArchive'] : []), 'checksum', 'symlink', 'hardlink', ...(sel.length === 2 && sel.every((k) => !k.dir) ? ['diff'] : []), '-',
     ...rowExtras.flatMap((fn) => fn(sel, tab.path)), '-', 'props', 'fixPerms', 'copyPath', '-', 'delete',
   ];
   open('row', items, { x, y, shift });

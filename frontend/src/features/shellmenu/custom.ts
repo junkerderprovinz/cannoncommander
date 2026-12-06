@@ -12,9 +12,9 @@ export type MenuKind = 'row' | 'list';
 // keeps its place and cannot be hidden.
 export const CATALOGUE: Record<MenuKind, string[][]> = {
   row: [
-    ['folderOpen', 'folderLink', 'folderOther', 'folderTab', 'folderBookmark', 'view', 'edit', 'openWith', 'runAs', 'unpack', 'testArchive'],
+    ['folderOpen', 'folderLink', 'folderOther', 'folderTab', 'folderBookmark', 'view', 'edit', 'openWith', 'runAs'],
     ['copy', 'move', 'rename', 'clipCut', 'clipCopy'],
-    ['share', 'collect', 'download', 'pack', 'checksum', 'symlink', 'diff'],
+    ['share', 'collect', 'download', 'pack', 'unpack', 'testArchive', 'checksum', 'symlink', 'diff'],
     ['labelColour', 'labelTags'],
     ['props', 'fixPerms', 'copyPath'],
     ['delete'],
