@@ -1,8 +1,9 @@
-// Verpacken, Entpacken and Archiv testen. All three run as jobs; a damaged archive keeps a red mark in the list until
-// a test passes again.
+// Verpacken, Entpacken and Archiv testen. All three run as jobs, each in its window; a damaged archive keeps a red mark
+// in the list until a test passes again.
 import { Pill } from '@glimstone/vue';
 import { h, reactive, watch } from 'vue';
 import { ApiError } from '@/api/client';
+import type { Job } from '@/api/ops';
 import { type PackResult, type TestedArchive, tools, type UnpackResult } from '@/api/tools';
 import { action } from '@/core/actions';
 import { addTo } from '@/core/extend';
@@ -13,7 +14,7 @@ import { toast } from '@/core/toast';
 import { cancelBtn, closeBtn, win } from '@/core/windows';
 import type { Entry } from '@/files/entries';
 import { inArchive, join, outsideArchive, parent, split } from '@/files/paths';
-import { kindLabels } from '@/features/jobs/label';
+import { jobLabel, kindLabels } from '@/features/jobs/label';
 import { t, tl } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
@@ -51,15 +52,15 @@ function packWindow() {
     foot: [{ start: ' ' }, cancelBtn(), { label: t('archive.pack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.file) return false;
       const dest = clean(st.dest);
-      void startJob('pack', {
+      void startJob(w, 'pack', {
         sources: sel.map((k) => join(k.at || src, k.name)), dest, name: st.name.trim(), format: st.format,
         level: Number(st.level), ...(st.password ? { password: st.password } : {}),
       }, (j) => {
         const path = (j.result as PackResult).path;
         void reveal(path);
-        doneToast(t('archive.packed', { path }), path);
+        doneToast(t('archive.packed', { path }), path, j);
       });
-      return true;
+      return false;
     } }],
   });
   watch(() => [st.file, st.format, st.level], () => {
@@ -94,16 +95,16 @@ function unpackWindow() {
     foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('archive.unpack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.ok) return false;
       const dest = clean(st.dest);
-      void startJob('unpack', {
+      void startJob(w, 'unpack', {
         archives: inside ? [src] : paths, ...(inside ? { items: sel.map((k) => k.name) } : {}), dest, own: st.own, clash: st.clash,
         ...(st.password ? { password: st.password } : {}),
       }, (j) => {
         const r = j.result as UnpackResult, first = r.paths[0];
         const path = st.own && first ? first : dest;
         if (first) void reveal(first);
-        doneToast(r.skipped ? plural(r.skipped, 'archive.unpackedSkipped', { path }) : t('archive.unpacked', { path }), path);
+        doneToast(r.skipped ? plural(r.skipped, 'archive.unpackedSkipped', { path }) : t('archive.unpacked', { path }), path, j);
       });
-      return true;
+      return false;
     } }],
   });
   watch(() => [st.ok, st.size], () => {
@@ -137,7 +138,15 @@ function testWindow() {
       at += r.size;
     }
   });
-  startJob('testArchive', { paths: rows.map((r) => r.path) }, (j) => {
+  // The test shows its own rows, so it needs no job window.
+  jobs.start({ kind: 'testArchive', params: { paths: rows.map((r) => r.path) } }).then((started) => {
+    st.job = started.id;
+    jobs.whenDone(started, (j) => {
+      if (j.state === 'done') tested(j);
+      else if (j.state === 'failed') toast(t('ui.failed', { label: jobLabel(j), error: j.error || '' }), 'fault');
+    });
+  }, (e) => toast((e as Error).message, 'warn'));
+  function tested(j: Job) {
     for (const a of (j.result as { archives: TestedArchive[] }).archives) {
       const r = rows.find((x) => x.path === a.path);
       if (!r) continue;
@@ -148,7 +157,7 @@ function testWindow() {
     const bad = rows.filter((r) => r.state === 'broken').length;
     st.sum = bad ? plural(bad, 'archive.broken') : rows.length === 1 ? t('archive.oneOk') : t('archive.allOk');
     setStart(w, bad ? t('archive.stayRed') : t('archive.fine'));
-  }).then((started) => { st.job = started?.id ?? ''; });
+  }
 }
 
 export default function setup() {
