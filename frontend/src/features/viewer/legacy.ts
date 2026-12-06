@@ -189,7 +189,7 @@ function sharedStrings(chunks: Uint8Array[]) {
   return out;
 }
 
-export function readPpt(data: Uint8Array): { slides: Slide[] } {
+export function readPpt(data: Uint8Array): { slides: Slide[]; thumbnail?: Uint8Array } {
   const { s: ppt } = stream(data, 'PowerPoint Document');
   const v = view(ppt);
   const children = (from: number, to: number) => {
