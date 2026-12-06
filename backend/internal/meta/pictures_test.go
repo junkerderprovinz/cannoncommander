@@ -227,7 +227,7 @@ func TestPicturesInsideAdobeFiles(t *testing.T) {
 		{"riesig.psb", func(*testing.T) []byte { return psdFile(2, 6, 4, [3]byte{0xff, 0, 0}, true) }, 6, 4},
 		{"flach.psb", func(*testing.T) []byte { return psdFile(2, 6, 4, [3]byte{0xff, 0, 0}, false) }, 6, 4},
 	}
-	s := newService(t)
+	s := withoutGhostscript(newService(t))
 	dir := t.TempDir()
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -274,7 +274,7 @@ func TestALargePhotoshopPictureIsDrawnAtTheAskedWidth(t *testing.T) {
 }
 
 func TestAFileWithoutAnyPictureHasNoPage(t *testing.T) {
-	s := newService(t)
+	s := withoutGhostscript(newService(t))
 	p := writeFile(t, filepath.Join(t.TempDir(), "leer.eps"), []byte(plainEPS))
 	if _, _, err := s.Page(context.Background(), p, 1, 600); !errors.Is(err, ErrNoPage) {
 		t.Fatalf("got %v, want ErrNoPage", err)
@@ -282,7 +282,7 @@ func TestAFileWithoutAnyPictureHasNoPage(t *testing.T) {
 }
 
 func TestAPictureHasOnlyOnePage(t *testing.T) {
-	s := newService(t)
+	s := withoutGhostscript(newService(t))
 	p := writeFile(t, filepath.Join(t.TempDir(), "skizze.eps"), []byte(epsiPreview()))
 	if _, _, err := s.Page(context.Background(), p, 2, 600); !errors.Is(err, ErrNoPage) {
 		t.Fatalf("got %v, want ErrNoPage", err)
@@ -290,7 +290,7 @@ func TestAPictureHasOnlyOnePage(t *testing.T) {
 }
 
 func TestTheSystemsPictureIsTheLastResort(t *testing.T) {
-	s := newService(t)
+	s := withoutGhostscript(newService(t))
 	var asked []string
 	s.system = func(_ context.Context, real string, px int) ([]byte, error) {
 		asked = append(asked, fmt.Sprintf("%s@%d", filepath.Base(real), px))

@@ -50,6 +50,7 @@ type Environment struct {
 	// ConfigSourceDefaultPermissions maps permission flags explicitly set in config defaultPermissions (e.g. view -> true).
 	ConfigSourceDefaultPermissions map[string]bool `json:"-"`
 	MuPdfAvailable                 bool            `json:"-"` // used internally if compiled with mupdf support
+	GhostscriptAvailable           bool            `json:"-"` // Ghostscript was found at startup and draws EPS and PostScript
 	EmbeddedFs                     bool            `json:"-"` // used internally if compiled with embedded fs support
 }
 

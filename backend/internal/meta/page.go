@@ -29,17 +29,24 @@ var ErrNoPage = errors.New("the document has no such page")
 var ErrNoRenderer = errors.New("MuPDF is not installed")
 
 // Page draws one page of a document as a PNG or JPEG, counted from 1, and
-// tells how many pages it has. Files MuPDF cannot open show the preview
-// they carry, or the computer's own thumbnail, as their single page.
+// tells how many pages it has. MuPDF draws PDF and its kin, Ghostscript
+// draws PostScript. Files neither can draw show the preview they carry, or
+// the computer's own thumbnail, as their single page.
 func (s *Service) Page(ctx context.Context, real string, page, width int) ([]byte, int, error) {
-	var muErr error
+	var drawErr error
 	if opensInMuPDF(real) {
 		data, pages, err := s.mupdfPage(ctx, real, page, width)
 		// A PDF keeps MuPDF's answer, as the browser reads PDFs itself.
 		if err == nil || page > 1 || ctx.Err() != nil || extOf(filepath.Base(real)) == "pdf" {
 			return data, pages, err
 		}
-		muErr = err
+		drawErr = err
+	} else if gs := s.ghostscript(); gs != "" && drawsInGhostscript(real) {
+		data, pages, err := s.ghostscriptPage(ctx, gs, real, page, width)
+		if err == nil || ctx.Err() != nil {
+			return data, pages, err
+		}
+		drawErr = err
 	}
 	if page > 1 {
 		return nil, 0, ErrNoPage
@@ -54,10 +61,10 @@ func (s *Service) Page(ctx context.Context, real string, page, width int) ([]byt
 			return data, 1, nil
 		}
 	}
-	if errors.Is(muErr, ErrNoRenderer) {
+	if errors.Is(drawErr, ErrNoRenderer) {
 		return nil, 0, ErrNoRenderer
 	}
-	return nil, 0, errors.Join(ErrNoPage, muErr)
+	return nil, 0, errors.Join(ErrNoPage, drawErr)
 }
 
 // opensInMuPDF says whether MuPDF reads the file. An Illustrator file is a

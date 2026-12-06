@@ -104,18 +104,21 @@ type Service struct {
 	// system asks the computer's own thumbnail handlers for a picture of
 	// about px pixels, where the server runs as a desktop app.
 	system func(ctx context.Context, real string, px int) ([]byte, error)
+	// ghostscript finds the program that draws PostScript, or returns "".
+	ghostscript func() string
 }
 
 // New returns a service that caches in the database db returns, which may
 // be nil while there is none.
 func New(db func() *sql.DB) *Service {
 	return &Service{
-		cache:   cache{db: db},
-		tools:   &tools{},
-		places:  places.Default,
-		devices: func(p string) []string { return unraid.Default().DevicesOf(p) },
-		slots:   make(chan struct{}, 4),
-		system:  systemPicture,
+		cache:       cache{db: db},
+		tools:       &tools{},
+		places:      places.Default,
+		devices:     func(p string) []string { return unraid.Default().DevicesOf(p) },
+		slots:       make(chan struct{}, 4),
+		system:      systemPicture,
+		ghostscript: Ghostscript,
 	}
 }
 

@@ -426,7 +426,7 @@ components:
           description: Seconds since the start.
         tools:
           type: object
-          description: ffmpeg, ffprobe, mutool, 7zz and rclone.
+          description: ffmpeg, ffprobe, mutool, gs, 7zz and rclone.
           additionalProperties:
             $ref: "#/components/schemas/SystemTool"
         unraid:
@@ -460,6 +460,9 @@ components:
               description: Whether the WebDAV server at /dav/ answers.
             mupdf:
               type: boolean
+            ghostscript:
+              type: boolean
+              description: Whether Ghostscript draws EPS and PostScript files.
             terminal:
               type: boolean
               description: Whether admins may open a terminal. Always in the desktop app, which opens the computer's own.

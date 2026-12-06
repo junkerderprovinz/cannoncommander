@@ -40,8 +40,9 @@ var (
 var mupdfExts = set("pdf", "epub", "xps", "oxps", "cbz", "fb2", "mobi", "psd",
 	"docx", "docm", "dotx", "dotm", "xlsx", "xlsm", "xltx", "xltm", "pptx", "pptm", "ppsx", "ppsm", "potx", "potm")
 
-// pictureExts are the files the page route shows a single picture of: the
-// preview the file carries, or the computer's own thumbnail.
+// pictureExts are the other files the page route shows: PostScript as
+// Ghostscript draws it, and otherwise a single picture, the preview the file
+// carries or the computer's own thumbnail.
 var pictureExts = set("ai", "eps", "ps", "psb", "indd", "idml", "xd", "kra", "sketch",
 	"doc", "dot", "rtf", "odt", "ods", "odp", "xls", "xlsb", "ppt", "pps", "vsd", "vsdx", "pub", "one")
 

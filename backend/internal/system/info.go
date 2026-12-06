@@ -11,6 +11,7 @@ import (
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/archives"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/ffmpeg"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/meta"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/unraid"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/version"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
@@ -65,6 +66,8 @@ type Features struct {
 	Video  bool       `json:"videoPreview"`
 	WebDAV bool       `json:"webdav"`
 	MuPDF  bool       `json:"mupdf"`
+	// Ghostscript draws EPS and PostScript files.
+	Ghostscript bool `json:"ghostscript"`
 	// Terminal says whether admins may open a terminal. The desktop app
 	// opens the computer's own terminal and needs no switch for it, except
 	// in a Flatpak, which cannot reach one.
@@ -90,6 +93,7 @@ var probes = []probe{
 	{"ffmpeg", []string{"-version"}, func() string { return ffmpeg.Get().FFmpegPath() }, true},
 	{"ffprobe", []string{"-version"}, func() string { return ffmpeg.Get().FFprobePath() }, true},
 	{"mutool", []string{"-v"}, nil, false},
+	{"gs", []string{"--version"}, meta.Ghostscript, false},
 	{"7zz", nil, sevenZip, false},
 	{"rclone", []string{"version"}, RcloneBinary, false},
 }
@@ -196,12 +200,13 @@ func (s *service) info(ctx context.Context) (Info, error) {
 		Tools:      s.tools.get(),
 		Unraid:     UnraidInfo{Socket: unraid.ConfigFromEnv().Write},
 		Feature: Features{
-			Office:   OfficeInfo{Kind: app.Office.Kind, URL: app.Office.URL},
-			Thumbs:   app.Previews.Thumbs,
-			Video:    app.Previews.Video,
-			WebDAV:   app.WebDAV,
-			MuPDF:    settings.Env.MuPdfAvailable,
-			Terminal: app.Terminal,
+			Office:      OfficeInfo{Kind: app.Office.Kind, URL: app.Office.URL},
+			Thumbs:      app.Previews.Thumbs,
+			Video:       app.Previews.Video,
+			WebDAV:      app.WebDAV,
+			MuPDF:       settings.Env.MuPdfAvailable,
+			Ghostscript: settings.Env.GhostscriptAvailable,
+			Terminal:    app.Terminal,
 		},
 	}
 	if desktop.Active() {

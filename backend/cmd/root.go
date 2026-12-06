@@ -15,6 +15,7 @@ import (
 	"github.com/gtsteffaniak/go-logger/logger"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/adapters/fs/fileutils"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/app"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/meta"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/preview"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/state"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/system"
@@ -203,6 +204,8 @@ func rootCMD(ctx context.Context, serverConfig *settings.Server, shutdownComplet
 		logger.Fatalf("Error starting preview service: %v", err)
 	}
 	logger.Debugf("MuPDF Enabled            : %v", settings.Env.MuPdfAvailable)
+	settings.Env.GhostscriptAvailable = meta.Ghostscript() != ""
+	logger.Debugf("Ghostscript Enabled      : %v", settings.Env.GhostscriptAvailable)
 
 	web.StartHttp(ctx, shutdownComplete, listening)
 	return nil
