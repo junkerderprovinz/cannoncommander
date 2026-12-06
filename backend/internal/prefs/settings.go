@@ -15,9 +15,9 @@ import (
 )
 
 // deviceKeys follow the screen rather than the person: the phone wants one
-// panel without the F-key bar while the desktop keeps two panels and its
-// column widths.
-var deviceKeys = map[string]bool{"dual": true, "side": true, "fkeys": true, "colWidths": true}
+// panel without the F-key bar while the desktop keeps two panels, its
+// column widths and where the quick look window sits.
+var deviceKeys = map[string]bool{"dual": true, "side": true, "fkeys": true, "colWidths": true, "quickBox": true}
 
 type kind byte
 
@@ -43,7 +43,7 @@ var kinds = map[string]kind{
 	"foldersFirst": kindBool, "dblclick": kindString, "fkeys": kindBool, "side": kindBool, "dual": kindBool,
 	"quickview": kindBool, "confirmDelete": kindBool, "trash": kindBool, "trashDays": kindNumber, "stayDays": kindNumber,
 	"language": kindString, "dateFormat": kindString, "startFolder": kindString,
-	"folderViews": kindObject, "folderGroups": kindObject,
+	"folderViews": kindObject, "folderGroups": kindObject, "quickBox": kindObject,
 }
 
 const (

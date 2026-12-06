@@ -141,6 +141,20 @@ func TestEachDeviceKeepsItsOwnLayoutWhileTheRestIsShared(t *testing.T) {
 	}
 }
 
+func TestTheQuickLookWindowStaysOnTheScreenItWasPlacedOn(t *testing.T) {
+	f := newFixture(t)
+	f.must(204, "jdp", "PUT", "/me/prefs?device=desk", map[string]any{"quickBox": map[string]int{"x": 900, "y": 80, "w": 800, "h": 450}})
+
+	desk := decode[map[string]any](t, f.must(200, "jdp", "GET", "/me/prefs?device=desk", nil))
+	if desk["quickBox"] == nil {
+		t.Errorf("desk = %v", desk)
+	}
+	phone := decode[map[string]any](t, f.must(200, "jdp", "GET", "/me/prefs?device=phone", nil))
+	if phone["quickBox"] != nil {
+		t.Errorf("phone = %v", phone)
+	}
+}
+
 func TestSettingsSavedWithoutDeviceServeEveryDevice(t *testing.T) {
 	f := newFixture(t)
 	f.must(204, "jdp", "PUT", "/me/prefs", map[string]any{"dual": false, "side": false})
