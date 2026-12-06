@@ -3,7 +3,8 @@
 package desktop
 
 // Modules is what a desktop app offers that brings its helper programs
-// itself: ffmpeg, 7-Zip and MuPDF's mutool. The server finds it on Current.
+// itself: ffmpeg, 7-Zip, MuPDF's mutool and Ghostscript. The server finds it
+// on Current.
 type Modules interface {
 	ModulesState() ModulesState
 	// FetchModules starts fetching the modules of the app's version and

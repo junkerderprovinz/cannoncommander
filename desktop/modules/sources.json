@@ -33,6 +33,22 @@
         }
       ]
     },
+    "ghostscript": {
+      "version": "10.08.0",
+      "path": "bin",
+      "env": { "CC_GS": "bin/gswin64c.exe" },
+      "sources": [
+        {
+          "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/gs10080w64.exe",
+          "sha256": "52a91b8bf09298788d7a57b9206127026c23eacd75405f0a131e26dc381dce50",
+          "keep": {
+            "bin/gswin64c.exe": "bin",
+            "bin/gsdll64.dll": "bin",
+            "doc/COPYING": "."
+          }
+        }
+      ]
+    },
     "mupdf": {
       "version": "1.28.5",
       "path": ".",
@@ -79,6 +95,22 @@
             "arm64/7za.exe": ".",
             "License.txt": ".",
             "readme.txt": "."
+          }
+        }
+      ]
+    },
+    "ghostscript": {
+      "version": "10.08.0",
+      "path": "bin",
+      "env": { "CC_GS": "bin/gswin64c.exe" },
+      "sources": [
+        {
+          "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/gs10080w64.exe",
+          "sha256": "52a91b8bf09298788d7a57b9206127026c23eacd75405f0a131e26dc381dce50",
+          "keep": {
+            "bin/gswin64c.exe": "bin",
+            "bin/gsdll64.dll": "bin",
+            "doc/COPYING": "."
           }
         }
       ]

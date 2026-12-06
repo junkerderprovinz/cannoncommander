@@ -1,7 +1,7 @@
 //go:build desktop
 
 // Package modules lets Settings fetch the helper programs the desktop app
-// brings, ffmpeg, 7-Zip and mutool, when they are missing.
+// brings, ffmpeg, 7-Zip, mutool and Ghostscript, when they are missing.
 package modules
 
 import (

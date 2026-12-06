@@ -245,7 +245,8 @@ jobs:
 
   # The helper programs the app fetches beside itself, one zip per platform,
   # put together from the upstream files desktop/modules/sources.json pins.
-  # The Windows zips need no Windows runner: nothing in them is built. mutool
+  # The Windows zips need no Windows runner: nothing in them is built, and
+  # 7-Zip opens the NSIS installer Ghostscript comes in. mutool
   # is built from MuPDF's source for Linux, so each Linux zip is made on its
   # own processor. The Mac bundle carries its modules; scripts/desktop.mjs
   # puts them in.
@@ -276,6 +277,10 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: backend/go.mod
+
+      - name: Install 7-Zip
+        if: startsWith(matrix.modules, 'windows/')
+        run: command -v 7zz || command -v 7z || (sudo apt-get update && sudo apt-get install -y 7zip)
 
       - name: Assemble the modules
         working-directory: desktop

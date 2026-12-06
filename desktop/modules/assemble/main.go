@@ -6,7 +6,7 @@
 //	go run ./modules/assemble -platform darwin/arm64 -release v1.4.0 -dir CannonCommander.app/Contents/Resources/modules/arm64
 //
 // Every download is checked against its SHA-256 before it is unpacked. Zips
-// and 7z archives are unpacked here, tarballs by tar.
+// and 7z archives are unpacked here, tarballs by tar and installers by 7-Zip.
 package main
 
 import (
@@ -232,6 +232,8 @@ func unpack(file, name, dir string) error {
 		return run("tar", "-xf", file, "-C", dir)
 	case strings.HasSuffix(lower, ".7z"):
 		return un7z(file, dir)
+	case strings.HasSuffix(lower, ".exe"):
+		return unInstaller(file, dir)
 	}
 	return copyFile(file, filepath.Join(dir, name), 0o644)
 }
@@ -284,6 +286,22 @@ func extract7z(root *os.Root, f *sevenzip.File, name string) error {
 		return err
 	}
 	return out.Close()
+}
+
+// unInstaller extracts the files an NSIS installer holds, as Ghostscript
+// ships for Windows. Only the 7-Zip program reads NSIS, the 7z package does
+// not.
+func unInstaller(file, dir string) error {
+	seven := os.Getenv("CC_7ZZ")
+	for _, name := range []string{"7zz", "7z"} {
+		if seven == "" {
+			seven, _ = exec.LookPath(name)
+		}
+	}
+	if seven == "" {
+		return fmt.Errorf("an installer needs 7-Zip to unpack: put 7zz or 7z on the PATH or set CC_7ZZ")
+	}
+	return run(seven, "x", "-tNsis", "-y", "-bso0", "-o"+dir, file)
 }
 
 func run(name string, args ...string) error {

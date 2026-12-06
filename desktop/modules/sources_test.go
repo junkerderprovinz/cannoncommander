@@ -42,6 +42,39 @@ func TestSourcesJSONPinsTheThreeModulesForEveryPlatformTheAppUpdatesOn(t *testin
 	}
 }
 
+func TestTheWindowsAppsBringGhostscriptAndPointCCGSAtIt(t *testing.T) {
+	data, err := os.ReadFile("sources.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src, err := ParseSources(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for platform := range update.Assets {
+		if !strings.HasPrefix(platform, "windows/") {
+			continue
+		}
+		gs, ok := src[platform]["ghostscript"]
+		if !ok {
+			t.Errorf("%s has no ghostscript", platform)
+			continue
+		}
+		if gs.Env["CC_GS"] != "bin/gswin64c.exe" {
+			t.Errorf("%s: CC_GS is %q, want the console program in bin", platform, gs.Env["CC_GS"])
+		}
+		kept := map[string]bool{}
+		for _, s := range gs.Sources {
+			for pattern := range s.Keep {
+				kept[pattern] = true
+			}
+		}
+		if !kept["bin/gsdll64.dll"] {
+			t.Errorf("%s: ghostscript leaves out gsdll64.dll, without which gswin64c does not start", platform)
+		}
+	}
+}
+
 func TestEveryModuleKeepsALicence(t *testing.T) {
 	data, err := os.ReadFile("sources.json")
 	if err != nil {
