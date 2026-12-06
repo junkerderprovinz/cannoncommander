@@ -9,7 +9,7 @@ import { viewKind } from '@/features/viewer/kinds';
 import Preview from '@/features/viewer/Preview.vue';
 import { t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
-import { type Box, EDGES, type Edge, fit, look, moved, resized, within } from './state';
+import { type Box, EDGES, type Edge, fit, grown, look, moved, resized, within } from './state';
 
 const F = usePanels();
 const k = computed(() => (look.open ? F.cursorEntry() : undefined));
@@ -37,7 +37,24 @@ watch(() => look.open, (open) => {
 }, { immediate: true });
 watch(media, (m) => { if (!m) ratio.value = 0; });
 
-const box = computed(() => (ratio.value ? fit(chosen.value, ratio.value, room.value) : within(chosen.value, room.value)));
+// The height everything else needs: its content and the room the head and the padding take.
+const body = ref<HTMLElement | null>(null);
+const need = ref(0);
+const sizer = new ResizeObserver(() => {
+  const b = body.value, c = b?.querySelector<HTMLElement>(':scope > .cv-compact');
+  if (!b || !c) return;
+  const s = getComputedStyle(b);
+  need.value = c.offsetHeight + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
+});
+watch([k, body], () => {
+  sizer.disconnect();
+  const c = body.value?.querySelector(':scope > .cv-compact');
+  if (c) sizer.observe(c);
+}, { flush: 'post' });
+const sized = computed(() => !media.value && need.value > 0);
+const edges = computed(() => (sized.value ? EDGES.filter((e) => e !== 'n' && e !== 's') : EDGES));
+
+const box = computed(() => (ratio.value ? fit(chosen.value, ratio.value, room.value) : sized.value ? grown(chosen.value, need.value, room.value) : within(chosen.value, room.value)));
 const style = computed(() => ({ left: `${box.value.x}px`, top: `${box.value.y}px`, width: `${box.value.w}px`, height: `${box.value.h}px` }));
 
 function measure(e: Event) {
@@ -64,7 +81,7 @@ function drag(e: PointerEvent, edge?: Edge) {
     const dx = ev.clientX - x0, dy = ev.clientY - y0;
     if (!going && !edge && Math.hypot(dx, dy) < SLOP) return;
     going = true;
-    if (edge) chosen.value = resized(start, edge, dx, dy, ratio.value, room.value);
+    if (edge) chosen.value = resized(start, edge, dx, sized.value ? 0 : dy, ratio.value, room.value);
     else {
       const b = moved(start, dx, dy, room.value);
       chosen.value = { ...size, x: b.x + (b.w - size.w) / 2, y: b.y + (b.h - size.h) / 2 };
@@ -92,7 +109,10 @@ function afterDrag(e: MouseEvent) {
 
 const fresh = () => { room.value = roomNow(); };
 onMounted(() => addEventListener('resize', fresh));
-onBeforeUnmount(() => removeEventListener('resize', fresh));
+onBeforeUnmount(() => {
+  removeEventListener('resize', fresh);
+  sizer.disconnect();
+});
 </script>
 
 <template>
@@ -101,7 +121,7 @@ onBeforeUnmount(() => removeEventListener('resize', fresh));
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="look.open = false" />
     </div>
-    <div class="ql-body" @load.capture="measure" @loadedmetadata.capture="measure"><Preview :key="folder + '/' + k.name" :n="k" :folder="folder" autoplay /></div>
-    <i v-for="e in EDGES" :key="e" class="ql-edge" :data-edge="e" @pointerdown.stop="drag($event, e)"></i>
+    <div ref="body" class="ql-body" @load.capture="measure" @loadedmetadata.capture="measure"><Preview :key="folder + '/' + k.name" :n="k" :folder="folder" autoplay /></div>
+    <i v-for="e in edges" :key="e" class="ql-edge" :data-edge="e" @pointerdown.stop="drag($event, e)"></i>
   </div>
 </template>

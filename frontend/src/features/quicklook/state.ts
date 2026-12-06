@@ -26,6 +26,13 @@ export function fit(b: Box, ratio: number, room: Box): Box {
   return within({ x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w, h }, room);
 }
 
+// A file without a shape of its own, such as a song or a document, takes the height its content needs, so it scrolls
+// only when the content is taller than the room.
+export const grown = (b: Box, need: number, room: Box) => {
+  const h = Math.max(MIN, need);
+  return within({ ...b, y: b.y + (b.h - h) / 2, h }, room);
+};
+
 // A ratio of 0 resizes freely. Pulled at a corner, the axis that moved further leads.
 export function resized(b: Box, edge: Edge, dx: number, dy: number, ratio: number, room: Box): Box {
   let w = b.w + (edge.includes('e') ? dx : edge.includes('w') ? -dx : 0);

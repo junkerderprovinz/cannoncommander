@@ -5,7 +5,6 @@
 .ql-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .ql-count { margin-inline-end: auto; font-weight: 500; letter-spacing: 0; opacity: .7; white-space: nowrap; }
 .ql-body { flex: 1; min-height: 0; overflow: auto; border-radius: inherit; padding: calc(var(--btn-h) + .6rem) .9rem .9rem; }
-.ql-body > .cv-compact { min-height: 100%; }
 .ql:not(.with-info) .cv-details { display: none; }
 .ql.with-info .cv-details { position: absolute; z-index: 1; top: calc(var(--btn-h) + .6rem); inset-inline-end: .6rem; width: min(17rem, calc(100% - 1.2rem)); max-height: calc(100% - var(--btn-h) - 1.2rem); overflow: auto; background: var(--surface-overlay); box-shadow: var(--elevation-float), var(--hairline); }
 

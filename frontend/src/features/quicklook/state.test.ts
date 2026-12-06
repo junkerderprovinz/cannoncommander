@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fit, moved, resized } from './state';
+import { fit, grown, moved, resized } from './state';
 
 const screen = { x: 0, y: 0, w: 1600, h: 1000 };
 
@@ -43,5 +43,17 @@ describe('the quick look window', () => {
   it('moves anywhere on the screen but not off it', () => {
     expect(moved({ x: 100, y: 100, w: 400, h: 300 }, 900, 500, screen)).toEqual({ x: 1000, y: 600, w: 400, h: 300 });
     expect(moved({ x: 100, y: 100, w: 400, h: 300 }, 5000, -5000, { ...screen, y: 40, h: 960 })).toEqual({ x: 1200, y: 40, w: 400, h: 300 });
+  });
+
+  it('takes the height its content needs for a file without a shape of its own, around the same middle', () => {
+    expect(grown({ x: 100, y: 300, w: 400, h: 300 }, 520, screen)).toEqual({ x: 100, y: 190, w: 400, h: 520 });
+  });
+
+  it('gets no smaller than a usable window for a short content', () => {
+    expect(grown({ x: 100, y: 100, w: 400, h: 300 }, 40, screen).h).toBe(160);
+  });
+
+  it('stops at the screen for a content taller than it, and moves up to stay on it', () => {
+    expect(grown({ x: 100, y: 600, w: 400, h: 300 }, 1400, screen)).toEqual({ x: 100, y: 0, w: 400, h: 1000 });
   });
 });

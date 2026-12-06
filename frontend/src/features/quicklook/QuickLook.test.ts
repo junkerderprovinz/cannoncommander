@@ -11,6 +11,7 @@ const entries = [
   { name: 'strand.jpg', size: 1, time: 0 },
   { name: 'berg.jpg', size: 1, time: 0 },
   { name: 'turm.jpg', size: 1, time: 0 },
+  { name: 'lied.flac', size: 1, time: 0 },
 ];
 const panels = { active: 0, T: () => tab, entries: () => entries, cursorEntry: () => entries[tab.cursor], open: vi.fn() };
 vi.mock('@/stores/panels', () => ({ usePanels: () => panels }));
@@ -34,7 +35,23 @@ async function picture(w: number, h: number) {
   await nextTick();
 }
 
+// The window learns its content's height from a ResizeObserver, which the test calls by hand.
+const observers: (() => void)[] = [];
+async function content(h: number) {
+  Object.defineProperty(frame().querySelector('.cv-compact')!, 'offsetHeight', { value: h, configurable: true });
+  for (const o of observers) o();
+  await nextTick();
+}
+
 beforeAll(() => {
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(cb: () => void) { observers.push(cb); }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  });
+  // jsdom plays nothing, and a song starts by itself in the quick look.
+  HTMLMediaElement.prototype.play = () => Promise.resolve();
   setActivePinia(createPinia());
   setup();
 });
@@ -103,6 +120,22 @@ describe('the quick look', () => {
     const [w2, h2] = size();
     expect(w2).toBeCloseTo(w + 40);
     expect(w2 / h2).toBeCloseTo(16 / 9);
+  });
+
+  it('takes the height a song needs instead of scrolling', async () => {
+    tab.cursor = 3;
+    await nextTick();
+    await content(520);
+    expect(size()).toEqual([400, 520]);
+    expect(place()[1]).toBe(40);
+  });
+
+  it('scrolls a song only once it is taller than the screen', async () => {
+    tab.cursor = 3;
+    await nextTick();
+    await content(5000);
+    expect(size()[1]).toBe(innerHeight);
+    expect(place()[1]).toBe(0);
   });
 
   it('closes with its close button', async () => {
