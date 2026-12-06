@@ -59,15 +59,24 @@ beforeEach(() => {
 });
 
 describe('the row menu in the desktop app', () => {
-  it('ends with the system menu, as in Windows 11', () => {
-    expect(rows('Brief.txt').at(-1)).toBe('Weitere Optionen anzeigen');
-    expect(shiftRows('Brief.txt').at(-1)).toBe('Weitere Optionen anzeigen');
+  it('ends with the properties, right below the system menu', () => {
+    for (const labels of [rows('Brief.txt'), shiftRows('Brief.txt')]) {
+      expect(labels.at(-1)).toBe('Eigenschaften und Rechte');
+      expect(labels.at(-2)).toBe('Weitere Optionen anzeigen');
+    }
+    expect(toGlim(menuState.list ?? []).at(-2)).toBe('-');
+  });
+
+  it('ends the menu of empty space with the properties too', () => {
+    listMenu(5, 6, true);
+    const labels = shown().map((r) => r.label);
+    expect(labels.slice(-2)).toEqual(['Weitere Optionen anzeigen', 'Eigenschaften und Rechte']);
   });
 
   it('shows the short menu on a plain right click', () => {
     expect(rows('Brief.txt')).toEqual([
       'Ansehen', 'Bearbeiten', 'Öffnen mit', 'Öffnen', 'Ausschneiden', 'Kopieren in die Ablage', 'Umbenennen',
-      'Freigeben', 'Verpacken', 'Farbe', 'Schlagworte', 'Eigenschaften und Rechte', 'Löschen', 'Weitere Optionen anzeigen',
+      'Freigeben', 'Verpacken', 'Farbe', 'Schlagworte', 'Löschen', 'Weitere Optionen anzeigen', 'Eigenschaften und Rechte',
     ]);
   });
 
@@ -96,12 +105,13 @@ describe('the row menu in the desktop app', () => {
     prefs.menuHidden = ['row:clipCut', 'row:moreOptions'];
     const labels = shiftRows('Brief.txt');
     expect(labels).not.toContain('Ausschneiden');
-    expect(labels.at(-1)).not.toBe('Weitere Optionen anzeigen');
+    expect(labels).not.toContain('Weitere Optionen anzeigen');
+    expect(labels.at(-1)).toBe('Eigenschaften und Rechte');
   });
 
   it('opens the extended system menu from Weitere Optionen anzeigen on Shift', () => {
     shiftRows('Brief.txt');
-    shown().at(-1)!.onSelect!();
+    shown().at(-2)!.onSelect!();
     expect(posted).toEqual([{ url: '/api/v1/shell/menu', body: { paths: [HERE + '/Brief.txt'], x: 30, y: 40, extended: true, background: false } }]);
   });
 

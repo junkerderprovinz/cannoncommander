@@ -10,13 +10,13 @@ For a file it shows, group by group:
 - **Cut**, **Copy to the clipboard** and **Rename**
 - **Share** and **Pack**, and **Unpack** for an archive
 - **Colour** and **Tags**
-- **Properties and rights**
 - **Delete**
 - **Show more options**
+- **Properties and rights**
 
 For a folder the first group is **Open**, **Open in the other panel** and **Open in a new tab**. **Open with**, **Open** and **Show more options** come with the desktop app.
 
-A right click in the empty space next to the files offers **New**, **New folder**, **Upload**, **Paste**, **Select all**, **Refresh** and **Properties and rights**.
+A right click in the empty space next to the files offers **New**, **New folder**, **Upload**, **Paste**, **Select all**, **Refresh** and, at the very end, **Properties and rights**.
 
 ## More with Shift {#shift}
 
@@ -34,7 +34,7 @@ This works the same in the browser and in the desktop app.
 
 ## The menu of your system {#system}
 
-In the desktop app **Show more options** stays the last entry. It opens the menu Windows shows for the file, with everything other programs have put there. After a right click with ++shift++ it opens the extended Windows menu. On Linux it lists the actions of Dolphin, Nemo, Nautilus and Thunar.
+In the desktop app **Show more options** sits right above **Properties and rights**, which always stays the last entry. It opens the menu Windows shows for the file, with everything other programs have put there. After a right click with ++shift++ it opens the extended Windows menu. On Linux it lists the actions of Dolphin, Nemo, Nautilus and Thunar.
 
 ++shift+f10++ skips the app's menu and opens the system's menu right away, for the file under the cursor or, with nothing marked, for the folder.
 

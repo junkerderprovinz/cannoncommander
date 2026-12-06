@@ -42,6 +42,13 @@ describe('the tile Kontextmenü', () => {
     expect(chosen('row:clipCut')).toBe('Immer');
   });
 
+  it('lists the properties last, as both menus show them', () => {
+    for (const kind of ['row', 'list']) {
+      const listed = [...document.querySelectorAll<HTMLElement>(`[data-menu-row^="${kind}:"]`)].map((r) => r.dataset.menuRow);
+      expect(listed.at(-1)).toBe(`${kind}:props`);
+    }
+  });
+
   it('keeps the choice made', async () => {
     choices('row:copyPath')[0]!.click();
     await nextTick();

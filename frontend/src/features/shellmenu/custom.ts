@@ -18,15 +18,17 @@ export const CATALOGUE: Record<MenuKind, string[][]> = {
     ['clipCut', 'clipCopy', 'copy', 'move', 'rename', 'copyPath', 'folderLink'],
     ['share', 'collect', 'download', 'pack', 'unpack', 'testArchive', 'checksum', 'diff', 'symlink', 'hardlink', 'createShortcut'],
     ['labelColour', 'labelTags', 'cloudKeep', 'cloudFree', 'eject'],
-    ['props', 'fixPerms'],
+    ['fixPerms'],
     ['delete'],
     ['moreOptions'],
+    ['props'],
   ],
   list: [
     ['newMenu', 'newFolder', 'newFile', 'upload', 'clipPaste'],
     ['selectAll', 'selectPattern'],
-    ['refresh', 'props', 'fixPerms', 'terminal'],
+    ['refresh', 'fixPerms', 'terminal'],
     ['moreOptions'],
+    ['props'],
   ],
 };
 

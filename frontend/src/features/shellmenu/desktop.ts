@@ -1,7 +1,7 @@
-// The computer's own context menu, the way Windows 11 has it: Weitere Optionen anzeigen at the end of the app's menu,
-// which opens the whole system menu after a right click with Shift, and the whole system menu at once with Shift+F10.
-// On Linux the actions of the other file managers stand in for it. Beside it live Als Administrator ausführen, the way
-// to the system's properties dialog and the system's icons.
+// The computer's own context menu: Weitere Optionen anzeigen near the end of the app's menu, with only the properties
+// below it. It opens the whole system menu after a right click with Shift, and Shift+F10 opens that at once. On Linux
+// the actions of the other file managers stand in for it. Beside it live Als Administrator ausführen, the way to the
+// system's properties dialog and the system's icons.
 import { h } from 'vue';
 import { action } from '@/core/actions';
 import { addTo } from '@/core/extend';
@@ -49,7 +49,9 @@ export default function setup() {
   loadShell().catch(warn);
   reachSystemMenu((kind, items, { x, y, shift }) => {
     const more = moreOptions(kind, x, y, shift);
-    return more ? [...items, '-', more] : items;
+    if (!more) return items;
+    const props = items.lastIndexOf('props');
+    return props < 0 ? [...items, '-', more] : [...items.slice(0, props), more, '-', ...items.slice(props)];
   });
   // An action of its own, so it can take a key like any other.
   const here = () => { const F = usePanels(); return programFor(F.sel(), F.T().path); };

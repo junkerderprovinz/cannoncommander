@@ -55,6 +55,14 @@ describe('the menus in the container', () => {
     expect(labels).not.toContain('Kopieren');
   });
 
+  it('end with the properties', () => {
+    usePanels().T().marked = new Set(['Brief.txt']);
+    for (const shift of [false, true]) {
+      rowMenu(30, 40, shift);
+      expect(toGlim(menuState.list ?? []).filter(isRow).at(-1)?.label).toBe('Eigenschaften und Rechte');
+    }
+  });
+
   it('keep a hidden row out, also on Shift', () => {
     prefs.menuHidden = ['row:copy'];
     usePanels().T().marked = new Set(['Brief.txt']);

@@ -24,7 +24,7 @@ export function folderItems(path: string, at = ''): MenuItem[] {
 }
 
 type RowExtra = (sel: ReturnType<ReturnType<typeof usePanels>['sel']>, path: string) => MenuEntry[];
-// Features add their own rows for the selection here, such as colours and tags, between sharing and properties.
+// Features add their own rows for the selection here, such as colours and tags, after sharing.
 const rowExtras: RowExtra[] = [];
 export const addRowMenuItems = (fn: RowExtra) => rowExtras.push(fn);
 // Rows that open files another way stand below Ansehen and Bearbeiten, where Explorer keeps Öffnen mit.
@@ -50,7 +50,7 @@ export function rowMenu(x: number, y: number, shift = false) {
     'clipCut', 'clipCopy', 'copy', 'move', 'rename', 'copyPath', ...folder.filter((it) => it.id === 'folderLink'), '-',
     'share', 'collect', 'download', 'pack', ...(file?.archive || sel[0]?.kind === 'arch' ? ['unpack', 'testArchive'] : []), 'checksum',
     ...(sel.length === 2 && sel.every((k) => !k.dir) ? ['diff'] : []), 'symlink', 'hardlink', 'createShortcut', '-',
-    ...rowExtras.flatMap((fn) => fn(sel, tab.path)), '-', 'props', 'fixPerms', '-', 'delete',
+    ...rowExtras.flatMap((fn) => fn(sel, tab.path)), '-', 'fixPerms', '-', 'delete', '-', 'props',
   ];
   open('row', items, { x, y, shift });
 }
@@ -60,7 +60,7 @@ const listExtras: ((path: string) => MenuEntry[])[] = [];
 export const addListMenuItems = (fn: (typeof listExtras)[number]) => listExtras.push(fn);
 
 export const listMenu = (x: number, y: number, shift = false) => open('list', [
-  'newFolder', 'newFile', 'upload', 'clipPaste', ...listExtras.flatMap((fn) => fn(usePanels().T().path)), '-', 'selectAll', 'selectPattern', '-', 'refresh', 'props', 'fixPerms', 'terminal',
+  'newFolder', 'newFile', 'upload', 'clipPaste', ...listExtras.flatMap((fn) => fn(usePanels().T().path)), '-', 'selectAll', 'selectPattern', '-', 'refresh', 'fixPerms', 'terminal', '-', 'props',
 ], { x, y, shift });
 
 export const tabMenu = (x: number, y: number) => menu(x, y, ['newTab', 'dupTab', 'lockTab', '-', 'closeTab', 'closeOtherTabs']);
