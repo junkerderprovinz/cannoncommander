@@ -66,6 +66,8 @@ func CodeOf(err error) (string, map[string]any) {
 		return "inCloud", nil
 	case errors.Is(err, ccfs.ErrProtected):
 		return "protected", nil
+	case errors.Is(err, ccfs.ErrInUse):
+		return "inUse", nil
 	case errors.As(err, &errno):
 		switch errno {
 		case syscall.ENOSPC:
@@ -105,6 +107,8 @@ func ProblemFor(err error) *Problem {
 		return Coded(http.StatusForbidden, "protected", "a rule protects something in this folder")
 	case errors.Is(err, ccfs.ErrInCloud):
 		return Coded(http.StatusConflict, "inCloud", "the file lies in the cloud only")
+	case errors.Is(err, ccfs.ErrInUse):
+		return Coded(http.StatusConflict, "inUse", "another program has it open")
 	case errors.Is(err, ccfs.ErrReadOnly):
 		return Coded(http.StatusForbidden, "readOnly", "path is read only")
 	case errors.Is(err, ccfs.ErrForbidden), errors.Is(err, ccfs.ErrEscape), errors.Is(err, fs.ErrPermission):

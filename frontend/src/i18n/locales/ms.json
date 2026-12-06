@@ -4104,6 +4104,7 @@
     "groupNameMissing": "Beri nama kepada kumpulan ini",
     "inArchive": "Ini berada dalam arkib",
     "inCloud": "Fail ini hanya ada dalam awan. Buka sekali dan ia akan ada pada peranti ini juga",
+    "inUse": "Program lain sedang membuka item ini atau sesuatu di dalamnya. Tutup program itu dan cuba lagi",
     "inTrash": "Ini sudah berada dalam tong sampah",
     "intoItself": "Folder tidak boleh masuk ke dalam dirinya sendiri",
     "ioError": "Cakera melaporkan ralat baca atau tulis",

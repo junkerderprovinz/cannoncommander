@@ -4539,6 +4539,7 @@
     "groupNameMissing": "Pojmenujte skupinu",
     "inArchive": "To leží v archivu",
     "inCloud": "Soubor je jen v cloudu. Jednou ho otevřete a bude i v tomto zařízení",
+    "inUse": "Jiný program má otevřené toto nebo něco uvnitř. Zavřete ho a zkuste to znovu",
     "inTrash": "To už je v koši",
     "intoItself": "Složka nemůže do sebe samé",
     "ioError": "Disk ohlásil chybu čtení nebo zápisu",

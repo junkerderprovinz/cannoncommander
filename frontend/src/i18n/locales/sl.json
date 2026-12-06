@@ -4539,6 +4539,7 @@
     "groupNameMissing": "Poimenujte skupino",
     "inArchive": "To je v arhivu",
     "inCloud": "Datoteka je samo v oblaku. Odprite jo enkrat in bo tudi v tej napravi",
+    "inUse": "Drug program ima to ali nekaj v tem odprto. Zaprite ga in poskusite znova",
     "inTrash": "To je že v košu",
     "intoItself": "Mapa ne more v samo sebe",
     "ioError": "Disk je javil napako pri branju ali pisanju",

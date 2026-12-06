@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Anna rühmale nimi",
     "inArchive": "See on arhiivis",
     "inCloud": "Fail on ainult pilves. Ava see korra ja see on ka selles seadmes",
+    "inUse": "Teine programm hoiab seda või midagi selle sees avatuna. Sulgege see ja proovige uuesti",
     "inTrash": "See on juba prügikastis",
     "intoItself": "Kausta ei saa iseendasse panna",
     "ioError": "Ketas teatas lugemis- või kirjutamisveast",

@@ -4394,6 +4394,7 @@
     "groupNameMissing": "Dă un nume grupului",
     "inArchive": "Asta se află într-o arhivă",
     "inCloud": "Fișierul este doar în cloud. Deschide-l o dată și va fi și pe acest dispozitiv",
+    "inUse": "Un alt program are deschis acest element sau ceva din el. Închideți-l și încercați din nou",
     "inTrash": "Asta e deja în coș",
     "intoItself": "Un dosar nu poate intra în el însuși",
     "ioError": "Discul a raportat o eroare de citire sau de scriere",

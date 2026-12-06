@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Giv gruppen et navn",
     "inArchive": "Det ligger i et arkiv",
     "inCloud": "Filen ligger kun i skyen. Åbn den én gang, så ligger den også på denne enhed",
+    "inUse": "Et andet program har dette eller noget i det åbent. Luk det, og prøv igen",
     "inTrash": "Det ligger allerede i papirkurven",
     "intoItself": "En mappe kan ikke flyttes ind i sig selv",
     "ioError": "Disken meldte en læse- eller skrivefejl",

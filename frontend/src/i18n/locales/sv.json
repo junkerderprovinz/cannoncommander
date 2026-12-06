@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Ge gruppen ett namn",
     "inArchive": "Det ligger i ett arkiv",
     "inCloud": "Filen finns bara i molnet. Öppna den en gång så finns den även på den här enheten",
+    "inUse": "Ett annat program har det här eller något i det öppet. Stäng det och försök igen",
     "inTrash": "Det ligger redan i papperskorgen",
     "intoItself": "En mapp kan inte flyttas in i sig själv",
     "ioError": "Disken rapporterade ett läs- eller skrivfel",

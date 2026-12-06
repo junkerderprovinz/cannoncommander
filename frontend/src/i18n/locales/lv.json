@@ -4394,6 +4394,7 @@
     "groupNameMissing": "Piešķir grupai nosaukumu",
     "inArchive": "Tas atrodas arhīvā",
     "inCloud": "Fails ir tikai mākonī. Atveriet to vienreiz, un tas būs arī šajā ierīcē",
+    "inUse": "Cita programma ir atvērusi šo vai kaut ko tajā. Aizveriet to un mēģiniet vēlreiz",
     "inTrash": "Tas jau ir atkritnē",
     "intoItself": "Mapi nevar ievietot pašā sevī",
     "ioError": "Disks ziņoja par lasīšanas vai rakstīšanas kļūdu",

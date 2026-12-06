@@ -4104,6 +4104,7 @@
     "groupNameMissing": "Beri nama untuk grup ini",
     "inArchive": "Ini ada di dalam arsip",
     "inCloud": "File hanya ada di cloud. Buka sekali, lalu file juga ada di perangkat ini",
+    "inUse": "Program lain sedang membuka ini atau sesuatu di dalamnya. Tutup program itu lalu coba lagi",
     "inTrash": "Ini sudah ada di Tempat Sampah",
     "intoItself": "Folder tidak bisa masuk ke dirinya sendiri",
     "ioError": "Disk melaporkan kesalahan baca atau tulis",

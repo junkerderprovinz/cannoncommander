@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Anna ryhmälle nimi",
     "inArchive": "Tämä on arkiston sisällä",
     "inCloud": "Tiedosto on vain pilvessä. Avaa se kerran, niin se on myös tällä laitteella",
+    "inUse": "Toinen ohjelma pitää tätä tai jotain sen sisällä auki. Sulje se ja yritä uudelleen",
     "inTrash": "Tämä on jo roskakorissa",
     "intoItself": "Kansiota ei voi siirtää itseensä",
     "ioError": "Levy ilmoitti luku- tai kirjoitusvirheestä",

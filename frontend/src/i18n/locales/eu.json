@@ -4240,6 +4240,7 @@
     "groupNameMissing": "Eman izen bat taldeari",
     "inArchive": "Hau artxibo baten barruan dago",
     "inCloud": "Fitxategia hodeian bakarrik dago. Ireki behin eta gailu honetan ere egongo da",
+    "inUse": "Beste programa batek hau edo barruko zerbait irekita dauka. Itxi ezazu eta saiatu berriro",
     "inTrash": "Hau zakarrontzian dago jada",
     "intoItself": "Karpeta bat ezin da bere barrura sartu",
     "ioError": "Diskoak irakurtze- edo idazte-errore bat jakinarazi du",

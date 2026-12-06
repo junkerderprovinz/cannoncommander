@@ -4539,6 +4539,7 @@
     "groupNameMissing": "Suteik grupei pavadinimą",
     "inArchive": "Tai yra archyve",
     "inCloud": "Failas yra tik debesyje. Atidarykite jį vieną kartą ir jis bus ir šiame įrenginyje",
+    "inUse": "Kita programa laiko atvertą šį elementą arba kažką jo viduje. Uždarykite ją ir bandykite dar kartą",
     "inTrash": "Tai jau šiukšlinėje",
     "intoItself": "Aplankas negali būti perkeltas į save patį",
     "ioError": "Diskas pranešė apie skaitymo ar rašymo klaidą",

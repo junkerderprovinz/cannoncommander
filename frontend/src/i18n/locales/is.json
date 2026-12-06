@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Gefðu hópnum heiti",
     "inArchive": "Þetta er í safnskrá",
     "inCloud": "Skráin er aðeins í skýinu. Opnaðu hana einu sinni og þá er hún líka í þessu tæki",
+    "inUse": "Annað forrit er með þetta eða eitthvað í því opið. Lokaðu því og reyndu aftur",
     "inTrash": "Þetta er þegar í ruslinu",
     "intoItself": "Mappa getur ekki farið inn í sjálfa sig",
     "ioError": "Diskurinn tilkynnti les- eða skrifvillu",

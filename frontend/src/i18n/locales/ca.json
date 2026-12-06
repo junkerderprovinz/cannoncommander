@@ -4394,6 +4394,7 @@
     "groupNameMissing": "Doneu un nom al grup",
     "inArchive": "Això és dins d'un arxiu",
     "inCloud": "El fitxer només és al núvol. Obre'l una vegada i també serà en aquest dispositiu",
+    "inUse": "Un altre programa té obert això o alguna cosa de dins. Tanqueu-lo i torneu-ho a provar",
     "inTrash": "Això ja és a la paperera",
     "intoItself": "Una carpeta no pot anar dins de si mateixa",
     "ioError": "El disc ha informat d'un error de lectura o d'escriptura",

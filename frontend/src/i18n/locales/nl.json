@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Geef de groep een naam",
     "inArchive": "Dit staat in een archief",
     "inCloud": "Het bestand staat alleen in de cloud. Open het één keer, dan staat het ook op dit apparaat",
+    "inUse": "Een ander programma heeft dit of iets daarin geopend. Sluit het en probeer het opnieuw",
     "inTrash": "Dit staat al in de prullenbak",
     "intoItself": "Een map kan niet in zichzelf",
     "ioError": "De schijf meldde een lees- of schrijffout",

@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Ponlle un nome ao grupo",
     "inArchive": "Isto está dentro dun arquivo",
     "inCloud": "O ficheiro só está na nube. Ábreo unha vez e estará tamén neste dispositivo",
+    "inUse": "Outro programa ten aberto isto ou algo de dentro. Péchao e téntao de novo",
     "inTrash": "Isto xa está no lixo",
     "intoItself": "Un cartafol non pode ir dentro de si mesmo",
     "ioError": "O disco informou dun erro de lectura ou escritura",

@@ -12,6 +12,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/winshell"
 )
 
@@ -270,15 +271,36 @@ func shellRecycle(path string) error {
 	case deCancelled, uintptr(windows.ERROR_CANCELLED):
 		return ErrCancelled
 	case uintptr(windows.ERROR_ACCESS_DENIED), deAccessDenied:
+		if mayDelete(path) {
+			return &fs.PathError{Op: "recycle", Path: path, Err: ccfs.ErrInUse}
+		}
 		return &fs.PathError{Op: "recycle", Path: path, Err: windows.ERROR_ACCESS_DENIED}
 	case uintptr(windows.ERROR_FILE_NOT_FOUND), uintptr(windows.ERROR_PATH_NOT_FOUND), deInvalidFiles:
 		return &fs.PathError{Op: "recycle", Path: path, Err: fs.ErrNotExist}
 	case dePathTooDeep, deNameTooLong, uintptr(windows.ERROR_FILENAME_EXCED_RANGE):
 		return &fs.PathError{Op: "recycle", Path: path, Err: windows.ERROR_FILENAME_EXCED_RANGE}
 	case uintptr(windows.ERROR_SHARING_VIOLATION), uintptr(windows.ERROR_LOCK_VIOLATION):
-		return &fs.PathError{Op: "recycle", Path: path, Err: windows.ERROR_SHARING_VIOLATION}
+		return &fs.PathError{Op: "recycle", Path: path, Err: ccfs.ErrInUse}
 	}
 	return fmt.Errorf("the shell could not recycle %s (code %#x)", path, r)
+}
+
+// mayDelete reports whether this process has the right to delete path. If it
+// has, a refusal from the shell means a program holds something inside path
+// open, which Windows answers with access denied as well.
+func mayDelete(path string) bool {
+	p, err := windows.UTF16PtrFromString(path)
+	if err != nil {
+		return false
+	}
+	h, err := windows.CreateFile(p, windows.DELETE,
+		windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE|windows.FILE_SHARE_DELETE, nil,
+		windows.OPEN_EXISTING, windows.FILE_FLAG_BACKUP_SEMANTICS|windows.FILE_FLAG_OPEN_REPARSE_POINT, 0)
+	if err != nil {
+		return false
+	}
+	windows.CloseHandle(h)
+	return true
 }
 
 // shellChanged tells the Explorer that a Recycle Bin folder changed behind

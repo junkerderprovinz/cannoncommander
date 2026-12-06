@@ -4394,6 +4394,7 @@
     "groupNameMissing": "Dê um nome ao grupo",
     "inArchive": "Isto está dentro de um arquivo",
     "inCloud": "O ficheiro está apenas na nuvem. Abra-o uma vez e passa a estar também neste dispositivo",
+    "inUse": "Outro programa tem isto ou algo dentro aberto. Feche-o e tente novamente",
     "inTrash": "Isto já está na reciclagem",
     "intoItself": "Uma pasta não pode ir para dentro de si própria",
     "ioError": "O disco comunicou um erro de leitura ou escrita",

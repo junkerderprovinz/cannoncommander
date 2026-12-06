@@ -4104,6 +4104,7 @@
     "groupNameMissing": "Hãy đặt tên cho nhóm",
     "inArchive": "Mục này nằm trong tệp nén",
     "inCloud": "Tệp chỉ có trên đám mây. Mở một lần là tệp cũng có trên thiết bị này",
+    "inUse": "Một chương trình khác đang mở mục này hoặc thứ gì đó bên trong. Hãy đóng chương trình đó rồi thử lại",
     "inTrash": "Mục này đã ở trong thùng rác",
     "intoItself": "Thư mục không thể nằm trong chính nó",
     "ioError": "Ổ đĩa báo lỗi đọc hoặc lỗi ghi",

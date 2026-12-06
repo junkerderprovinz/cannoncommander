@@ -187,6 +187,16 @@ func TestAPermissionErrorOfAnySystemIsDenied(t *testing.T) {
 	}
 }
 
+func TestSomethingAnotherProgramHoldsOpenIsInUse(t *testing.T) {
+	err := &fs.PathError{Op: "recycle", Path: "/C/Users/anna/Videos", Err: ccfs.ErrInUse}
+	if code, _ := CodeOf(err); code != "inUse" {
+		t.Fatalf("got %q", code)
+	}
+	if p := ProblemFor(err); p.Code != "inUse" || p.Status != http.StatusConflict {
+		t.Fatalf("got %+v", p)
+	}
+}
+
 func TestADesktopContractAnswersDesktopOnly(t *testing.T) {
 	r := NewRouter(Deps{}, func(http.ResponseWriter, *http.Request) (*users.User, error) { return &users.User{}, nil })
 	r.DesktopContract("demo", []byte(sample))

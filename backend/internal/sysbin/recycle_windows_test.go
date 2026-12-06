@@ -8,6 +8,10 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"golang.org/x/sys/windows"
+
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 )
 
 // realBin works on the Recycle Bin of this computer, so it only runs on
@@ -121,6 +125,25 @@ func TestNetworkDrivesHaveNoBin(t *testing.T) {
 	}
 	b := &recycleBin{sid: "S-1-0-0"}
 	if _, err := b.Put(`\\server\share\a.txt`); !errors.Is(err, ErrNoBin) {
+		t.Fatalf("got %v", err)
+	}
+}
+
+func TestAFolderWithSomethingOpenInsideIsInUse(t *testing.T) {
+	b, dir := realBin(t)
+	inside := filepath.Join(dir, "Videos", "NVIDIA")
+	if err := os.MkdirAll(inside, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	p, _ := windows.UTF16PtrFromString(inside)
+	h, err := windows.CreateFile(p, windows.FILE_LIST_DIRECTORY,
+		windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE|windows.FILE_SHARE_DELETE, nil,
+		windows.OPEN_EXISTING, windows.FILE_FLAG_BACKUP_SEMANTICS, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer windows.CloseHandle(h)
+	if _, err := b.Put(filepath.Join(dir, "Videos")); !errors.Is(err, ccfs.ErrInUse) {
 		t.Fatalf("got %v", err)
 	}
 }

@@ -4249,6 +4249,7 @@
     "groupNameMissing": "Gruba bir ad ver",
     "inArchive": "Bu bir arşivin içinde",
     "inCloud": "Dosya yalnızca bulutta. Bir kez açın, bu cihazda da olsun",
+    "inUse": "Başka bir program bunu ya da içindeki bir şeyi açık tutuyor. Programı kapatıp yeniden deneyin",
     "inTrash": "Bu zaten çöp kutusunda",
     "intoItself": "Bir klasör kendi içine giremez",
     "ioError": "Disk bir okuma ya da yazma hatası bildirdi",
