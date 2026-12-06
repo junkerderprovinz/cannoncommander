@@ -1,13 +1,20 @@
 package preview
 
 import (
+	"bytes"
 	"context"
+	"crypto/md5"
+	"encoding/hex"
 	"errors"
+	"fmt"
+	"image"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
+
+	"golang.org/x/image/tiff"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/indexing/iteminfo"
 )
@@ -115,5 +122,41 @@ func TestGenerateImagePreviewUsesPNGFormat(t *testing.T) {
 	}
 	if len(got) < 8 || string(got[:8]) != "\x89PNG\r\n\x1a\n" {
 		t.Fatalf("expected PNG signature, got %x", got[:min(8, len(got))])
+	}
+}
+
+func TestCachedTIFFPreviewIsMadeAgain(t *testing.T) {
+	dir := t.TempDir()
+	old := service
+	service = NewPreviewGenerator(1, dir)
+	t.Cleanup(func() { service = old })
+
+	var src bytes.Buffer
+	img := image.NewRGBA(image.Rect(0, 0, 900, 600))
+	for i := range img.Pix {
+		img.Pix[i] = byte(i * 7)
+	}
+	if err := tiff.Encode(&src, img, nil); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, "scan.tif")
+	if err := os.WriteFile(path, src.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	file := iteminfo.ExtendedFileInfo{
+		FileInfo: iteminfo.FileInfo{ItemInfo: iteminfo.ItemInfo{Name: "scan.tif", Size: int64(src.Len()), ModTime: time.Now(), Type: "image/tiff", HasPreview: true}},
+		RealPath: path,
+	}
+	sum := md5.Sum([]byte(fmt.Sprintf("%s:%d:%s", file.RealPath, file.Size, file.ModTime.Format(time.RFC3339Nano))))
+	if err := service.fileCache.Store(context.Background(), CacheKey(hex.EncodeToString(sum[:]), "large", 0), src.Bytes()); err != nil {
+		t.Fatal(err)
+	}
+
+	got, err := GetPreviewForFile(context.Background(), file, "large", "", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !isJPEG(got) {
+		t.Fatalf("preview starts with %x, want a JPEG", got[:4])
 	}
 }

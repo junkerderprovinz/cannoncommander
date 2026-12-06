@@ -201,7 +201,10 @@ func GetPreviewForFile(ctx context.Context, file iteminfo.ExtendedFileInfo, prev
 		if len(data) < minPreviewSize {
 			return nil, ErrPreviewTooSmall
 		}
-		return data, nil
+		// A preview kept as TIFF is one no browser draws, so it is made again.
+		if !isTIFF(data) {
+			return data, nil
+		}
 	}
 	return GeneratePreviewWithMD5(ctx, file, previewSize, url, seekPercentage, cacheHash)
 }
