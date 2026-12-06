@@ -1,9 +1,10 @@
-// A copy, move or delete window stays open once its job has started and shows it to the end. Unless the person keeps
-// it open, a job that went well closes it by itself; one that failed always leaves it open with the result.
+// A window that starts a job stays open and shows it to the end, and a job started without one gets a window of its
+// own. Only the way to the background puts it away while it runs. Unless the person keeps it open, a job that went well
+// closes it by itself; one that failed always leaves it open with the result.
 import { markRaw, watch } from 'vue';
 import type { Job } from '@/api/ops';
 import { prefs } from '@/core/prefs';
-import { closeBtn, type FootButton, type WinEntry, winStack } from '@/core/windows';
+import { closeBtn, type FootButton, win, type WinEntry, winStack } from '@/core/windows';
 import { t } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
@@ -13,6 +14,10 @@ import JobBody from './JobBody.vue';
 export { toggleDetails } from './details';
 
 const opensTarget = (j: Job) => (j.kind === 'copy' || j.kind === 'move') && !!j.dest;
+
+export const jobWindow = (title: string) => win({ title, body: JobBody });
+// A job still in a window says there itself how it ended, so its toast is only for one that went to the background.
+export const inWindow = (j: Job) => winStack.some((w) => w.body === JobBody && w.props?.id === j.id);
 
 export function followJob(w: WinEntry, job: Job, from?: string) {
   const jobs = useJobs();
@@ -38,12 +43,13 @@ export function followJob(w: WinEntry, job: Job, from?: string) {
         return [background, cancel];
     }
   }
-  w.body = markRaw(JobBody);
-  w.startBody = markRaw(DetailsToggle);
-  w.props = { id: job.id, from };
-  const stop = watch(() => now().state, (state, was) => {
+  const through = () => now().state === 'done' && !now().failedItems && prefs.keepJobWindow !== true;
+  // The job may be through before its window takes it up, and the window may have been closed while the job started.
+  if (through() || !winStack.includes(w)) return w.close();
+  Object.assign(w, { body: markRaw(JobBody), startBody: markRaw(DetailsToggle), props: { id: job.id, from }, cls: 'xwin', wide: false, full: false, closeOnBackdrop: false });
+  const stop = watch(() => now().state, () => {
     if (!winStack.includes(w)) return stop();
-    if (state === 'done' && was && was !== 'done' && !now().failedItems && prefs.keepJobWindow !== true) {
+    if (through()) {
       stop();
       return w.close();
     }
