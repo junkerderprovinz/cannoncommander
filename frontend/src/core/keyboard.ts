@@ -8,7 +8,7 @@ import { openMenuBar } from './menus';
 import { currentView, go } from './views';
 import { closeWin, winStack } from './windows';
 
-const typing = (t: EventTarget | null) => !!(t as Element | null)?.closest?.('input, textarea, select, [contenteditable]');
+export const typing = (t: EventTarget | null) => !!(t as Element | null)?.closest?.('input, textarea, select, [contenteditable]');
 
 // While something covers the whole app, such as the sign in after a session ran out, its keys stay with it.
 let covered = () => false;
