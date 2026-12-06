@@ -11,7 +11,7 @@ The folders and files in these pictures are made up.
 
 Each panel shows a folder, with tabs if you want more. Mark files on one side, press ++f5++ and they are copied to the other. ++f6++ moves, ++f7++ makes a folder, ++f8++ deletes. ++ctrl+k++ finds any command by name.
 
-[Panels and tabs](using/panels.md) · [Keyboard shortcuts](using/keys.md)
+[Panels and tabs](using/panels.md) · [Keyboard shortcuts](using/keys.md) · [Context menu](using/context-menu.md)
 
 ## Copies run as jobs {#jobs}
 

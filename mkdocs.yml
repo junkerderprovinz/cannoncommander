@@ -87,6 +87,7 @@ nav:
   - Using it:
       - using/panels.md
       - using/keys.md
+      - using/context-menu.md
       - using/jobs.md
       - using/quick-look.md
       - using/views.md
