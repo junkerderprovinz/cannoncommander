@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // A text document as formatted text on a sheet of paper: Word through mammoth, Word 97, OpenDocument and RTF through
-// readers of their own. Without an office server there are no real pages, so the paper simply grows with the text.
+// readers of their own. Without an office server there are no real pages, so the paper grows with the text.
 import DOMPurify from 'dompurify';
 import { onMounted, ref } from 'vue';
 import { t } from '@/i18n';
