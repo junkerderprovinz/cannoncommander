@@ -1914,7 +1914,6 @@
     "badUrl": "这不是有效的网址。网址应以 https:// 或 http:// 开头",
     "badName": "文件名为空或包含斜杠",
     "noDir": "此目标文件夹不存在",
-    "loading": "正在下载 {name}",
     "arrived": "{name} 已下载完成",
     "go": "前往",
     "job": "下载：{what}",
@@ -3093,8 +3092,6 @@
       "other": "{n} 项"
     },
     "target": "目标：{dest}",
-    "running": "{label} 正在运行",
-    "toJobs": "任务",
     "copied": "已复制：{what} 到 {to}",
     "moved": "已移动：{what} 到 {to}",
     "failed": "{label} 失败：{error}",

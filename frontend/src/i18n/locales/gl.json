@@ -1981,7 +1981,6 @@
     "badUrl": "Este non é un enderezo válido. Comeza por https:// ou http://",
     "badName": "Falta o nome do ficheiro ou contén unha barra",
     "noDir": "Este cartafol de destino non existe",
-    "loading": "Descargando {name}",
     "arrived": "{name} xa chegou",
     "go": "Ir alí",
     "job": "Descargar: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} elementos"
     },
     "target": "Destino: {dest}",
-    "running": "{label} en marcha",
-    "toJobs": "Tarefas",
     "copied": "Copiado: {what} a {to}",
     "moved": "Movido: {what} a {to}",
     "failed": "{label} non funcionou: {error}",

@@ -1981,7 +1981,6 @@
     "badUrl": "See pole kehtiv aadress. See algab https:// või http://",
     "badName": "Failinimi puudub või sisaldab kaldkriipsu",
     "noDir": "Seda sihtkausta pole olemas",
-    "loading": "Laadin: {name}",
     "arrived": "{name} on kohal",
     "go": "Mine",
     "job": "Laadi: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} üksust"
     },
     "target": "Sihtkoht: {dest}",
-    "running": "{label} käib",
-    "toJobs": "Tööd",
     "copied": "Kopeeritud: {what} → {to}",
     "moved": "Teisaldatud: {what} → {to}",
     "failed": "{label} ebaõnnestus: {error}",

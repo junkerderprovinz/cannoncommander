@@ -2115,7 +2115,6 @@
     "badUrl": "To není platná adresa. Začíná na https:// nebo http://",
     "badName": "Název souboru chybí nebo obsahuje lomítko",
     "noDir": "Tato cílová složka neexistuje",
-    "loading": "{name} se stahuje",
     "arrived": "{name} je tady",
     "go": "Přejít",
     "job": "Stahování: {what}",
@@ -3393,8 +3392,6 @@
       "other": "{n} položek"
     },
     "target": "Cíl: {dest}",
-    "running": "{label} běží",
-    "toJobs": "Úlohy",
     "copied": "Zkopírováno: {what} do {to}",
     "moved": "Přesunuto: {what} do {to}",
     "failed": "{label} se nepovedlo: {error}",

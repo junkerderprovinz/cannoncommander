@@ -10,7 +10,6 @@
   "badUrl": "Das ist keine gültige Adresse. Sie beginnt mit https:// oder http://",
   "badName": "Der Dateiname fehlt oder enthält einen Schrägstrich",
   "noDir": "Diesen Zielordner gibt es nicht",
-  "loading": "{name} wird geladen",
   "arrived": "{name} ist da",
   "go": "Hingehen",
   "job": "Laden: {what}",

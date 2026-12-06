@@ -1981,7 +1981,6 @@
     "badUrl": "Dat is geen geldig adres. Het begint met https:// of http://",
     "badName": "De bestandsnaam ontbreekt of bevat een schuine streep",
     "noDir": "Deze doelmap bestaat niet",
-    "loading": "{name} wordt geladen",
     "arrived": "{name} is binnen",
     "go": "Erheen",
     "job": "Laden: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} items"
     },
     "target": "Doel: {dest}",
-    "running": "{label} loopt",
-    "toJobs": "Taken",
     "copied": "Gekopieerd: {what} naar {to}",
     "moved": "Verplaatst: {what} naar {to}",
     "failed": "{label} is niet gelukt: {error}",

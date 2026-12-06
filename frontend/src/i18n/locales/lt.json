@@ -2115,7 +2115,6 @@
     "badUrl": "Tai netinkamas adresas. Jis prasideda https:// arba http://",
     "badName": "Trūksta failo pavadinimo arba jame yra pasvirasis brūkšnys",
     "noDir": "Tokio paskirties aplanko nėra",
-    "loading": "{name} atsisiunčiamas",
     "arrived": "{name} atkeliavo",
     "go": "Eiti ten",
     "job": "Atsisiųsti: {what}",
@@ -3393,8 +3392,6 @@
       "other": "{n} elementų"
     },
     "target": "Paskirtis: {dest}",
-    "running": "{label} vyksta",
-    "toJobs": "Užduotys",
     "copied": "Nukopijuota: {what} į {to}",
     "moved": "Perkelta: {what} į {to}",
     "failed": "{label} nepavyko: {error}",

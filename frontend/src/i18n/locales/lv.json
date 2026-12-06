@@ -2048,7 +2048,6 @@
     "badUrl": "Tā nav derīga adrese. Tā sākas ar https:// vai http://",
     "badName": "Trūkst faila nosaukuma vai tajā ir slīpsvītra",
     "noDir": "Šādas galamērķa mapes nav",
-    "loading": "{name} tiek lejupielādēts",
     "arrived": "{name} ir klāt",
     "go": "Doties turp",
     "job": "Lejupielādēt: {what}",
@@ -3293,8 +3292,6 @@
       "other": "{n} vienumi"
     },
     "target": "Galamērķis: {dest}",
-    "running": "{label} notiek",
-    "toJobs": "Uzdevumi",
     "copied": "Nokopēts: {what} uz {to}",
     "moved": "Pārvietots: {what} uz {to}",
     "failed": "{label} neizdevās: {error}",

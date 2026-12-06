@@ -1914,7 +1914,6 @@
     "badUrl": "Itu bukan alamat yang sah. Alamat bermula dengan https:// atau http://",
     "badName": "Nama fail kosong atau mengandungi garis condong",
     "noDir": "Folder destinasi ini tidak wujud",
-    "loading": "{name} sedang dimuatkan",
     "arrived": "{name} sudah tiba",
     "go": "Pergi ke sana",
     "job": "Muat: {what}",
@@ -3093,8 +3092,6 @@
       "other": "{n} item"
     },
     "target": "Destinasi: {dest}",
-    "running": "{label} sedang berjalan",
-    "toJobs": "Tugas",
     "copied": "Disalin: {what} ke {to}",
     "moved": "Dialihkan: {what} ke {to}",
     "failed": "{label} gagal: {error}",

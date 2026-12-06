@@ -10,7 +10,6 @@
   "badUrl": "That is no valid address. It starts with https:// or http://",
   "badName": "The file name is missing or holds a slash",
   "noDir": "This target folder does not exist",
-  "loading": "{name} is being loaded",
   "arrived": "{name} has arrived",
   "go": "Go there",
   "job": "Load: {what}",

@@ -1914,7 +1914,6 @@
     "badUrl": "올바른 주소가 아닙니다. https:// 또는 http://로 시작해야 합니다",
     "badName": "파일 이름이 비어 있거나 슬래시가 들어 있습니다",
     "noDir": "이 대상 폴더가 없습니다",
-    "loading": "{name} 가져오는 중",
     "arrived": "{name} 도착",
     "go": "이동",
     "job": "가져오기: {what}",
@@ -3093,8 +3092,6 @@
       "other": "항목 {n}개"
     },
     "target": "대상: {dest}",
-    "running": "{label} 실행 중",
-    "toJobs": "작업",
     "copied": "복사 완료: {what} → {to}",
     "moved": "이동 완료: {what} → {to}",
     "failed": "{label} 실패: {error}",

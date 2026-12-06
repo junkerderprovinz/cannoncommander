@@ -38,8 +38,6 @@
   "newer": "newer",
   "entries": { "one": "{n} item", "other": "{n} items" },
   "target": "Target: {dest}",
-  "running": "{label} is running",
-  "toJobs": "Jobs",
   "copied": "Copied: {what} to {to}",
   "moved": "Moved: {what} to {to}",
   "failed": "{label} did not work: {error}",

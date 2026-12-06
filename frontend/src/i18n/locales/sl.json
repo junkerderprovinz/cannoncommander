@@ -2115,7 +2115,6 @@
     "badUrl": "To ni veljaven naslov. Začne se s https:// ali http://",
     "badName": "Ime datoteke manjka ali vsebuje poševnico",
     "noDir": "Ta ciljna mapa ne obstaja",
-    "loading": "{name} se prenaša",
     "arrived": "{name} je tu",
     "go": "Pojdi tja",
     "job": "Prenos: {what}",
@@ -3393,8 +3392,6 @@
       "other": "{n} elementov"
     },
     "target": "Cilj: {dest}",
-    "running": "{label} teče",
-    "toJobs": "Opravila",
     "copied": "Kopirano: {what} v {to}",
     "moved": "Premaknjeno: {what} v {to}",
     "failed": "{label} ni uspelo: {error}",

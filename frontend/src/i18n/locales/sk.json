@@ -2115,7 +2115,6 @@
     "badUrl": "To nie je platná adresa. Začína na https:// alebo http://",
     "badName": "Názov súboru chýba alebo obsahuje lomku",
     "noDir": "Tento cieľový priečinok neexistuje",
-    "loading": "{name} sa sťahuje",
     "arrived": "{name} je tu",
     "go": "Prejsť",
     "job": "Sťahovanie: {what}",
@@ -3393,8 +3392,6 @@
       "other": "{n} položiek"
     },
     "target": "Cieľ: {dest}",
-    "running": "{label} beží",
-    "toJobs": "Úlohy",
     "copied": "Skopírované: {what} do {to}",
     "moved": "Presunuté: {what} do {to}",
     "failed": "{label} sa nepodarilo: {error}",

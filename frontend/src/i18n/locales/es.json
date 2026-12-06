@@ -2048,7 +2048,6 @@
     "badUrl": "No es una dirección válida. Empieza por https:// o http://",
     "badName": "Falta el nombre de archivo o contiene una barra",
     "noDir": "Esta carpeta de destino no existe",
-    "loading": "Cargando {name}",
     "arrived": "{name} ya está aquí",
     "go": "Ir allí",
     "job": "Cargar: {what}",
@@ -3293,8 +3292,6 @@
       "other": "{n} elementos"
     },
     "target": "Destino: {dest}",
-    "running": "{label} en marcha",
-    "toJobs": "Tareas",
     "copied": "Copiado: {what} a {to}",
     "moved": "Movido: {what} a {to}",
     "failed": "{label} no ha funcionado: {error}",

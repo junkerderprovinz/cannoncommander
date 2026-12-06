@@ -1914,7 +1914,6 @@
     "badUrl": "Đây không phải địa chỉ hợp lệ. Địa chỉ bắt đầu bằng https:// hoặc http://",
     "badName": "Tên tệp bị thiếu hoặc có dấu gạch chéo",
     "noDir": "Thư mục đích này không tồn tại",
-    "loading": "Đang tải {name}",
     "arrived": "{name} đã về",
     "go": "Đến đó",
     "job": "Tải: {what}",
@@ -3093,8 +3092,6 @@
       "other": "{n} mục"
     },
     "target": "Đích: {dest}",
-    "running": "{label} đang chạy",
-    "toJobs": "Công việc",
     "copied": "Đã sao chép: {what} sang {to}",
     "moved": "Đã di chuyển: {what} sang {to}",
     "failed": "{label} không thành công: {error}",

@@ -2249,7 +2249,6 @@
     "badUrl": "هذا ليس عنوانًا صالحًا. يبدأ بـ https://‎ أو http://‎",
     "badName": "اسم الملف ناقص أو فيه شرطة مائلة",
     "noDir": "مجلد الوجهة هذا غير موجود",
-    "loading": "جارٍ تنزيل {name}",
     "arrived": "وصل {name}",
     "go": "الانتقال",
     "job": "تنزيل: {what}",
@@ -3593,8 +3592,6 @@
       "other": "{n} عنصر"
     },
     "target": "الوجهة: {dest}",
-    "running": "{label} جارٍ",
-    "toJobs": "المهام",
     "copied": "نُسخ: {what} إلى {to}",
     "moved": "نُقل: {what} إلى {to}",
     "failed": "فشل {label}: {error}",
