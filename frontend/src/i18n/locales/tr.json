@@ -1271,6 +1271,7 @@
       "toPaypal": "PayPal'a devam et",
       "paypalText": "PayPal kendi penceresinde açılır. Kartla PayPal hesabı olmadan da olur.",
       "coin": "Coin",
+      "network": "Ağ",
       "copyAddress": "Adresi kopyala",
       "xrpNote": "Destination tag ya da memo gerekmez."
     },

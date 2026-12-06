@@ -1228,6 +1228,7 @@
       "toPaypal": "ไปที่ PayPal",
       "paypalText": "PayPal จะเปิดในหน้าต่างของตัวเอง ถ้าใช้บัตรก็ไม่ต้องมีบัญชี PayPal",
       "coin": "เหรียญ",
+      "network": "เครือข่าย",
       "copyAddress": "คัดลอกที่อยู่",
       "xrpNote": "ไม่ต้องใส่ destination tag หรือ memo"
     },

@@ -1314,6 +1314,7 @@
       "toPaypal": "Continuer vers PayPal",
       "paypalText": "PayPal s'ouvre dans sa propre fenêtre. Avec une carte, cela fonctionne aussi sans compte PayPal.",
       "coin": "Pièce",
+      "network": "Réseau",
       "copyAddress": "Copier l'adresse",
       "xrpNote": "Pas besoin de Destination Tag ni de mémo."
     },

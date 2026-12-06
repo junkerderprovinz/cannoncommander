@@ -1443,6 +1443,7 @@
       "toPaypal": "المتابعة إلى PayPal",
       "paypalText": "يُفتح PayPal في نافذة خاصة. بالبطاقة يعمل أيضًا دون حساب PayPal.",
       "coin": "العملة",
+      "network": "الشبكة",
       "copyAddress": "نسخ العنوان",
       "xrpNote": "لا حاجة إلى Destination Tag ولا Memo."
     },

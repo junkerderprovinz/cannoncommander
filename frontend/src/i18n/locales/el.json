@@ -1271,6 +1271,7 @@
       "toPaypal": "Συνέχεια στο PayPal",
       "paypalText": "Το PayPal ανοίγει σε δικό του παράθυρο. Με κάρτα γίνεται και χωρίς λογαριασμό PayPal.",
       "coin": "Νόμισμα",
+      "network": "Δίκτυο",
       "copyAddress": "Αντιγραφή διεύθυνσης",
       "xrpNote": "Δεν χρειάζεται destination tag ούτε memo."
     },

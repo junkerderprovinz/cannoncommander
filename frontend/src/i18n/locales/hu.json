@@ -1271,6 +1271,7 @@
       "toPaypal": "Tovább a PayPalra",
       "paypalText": "A PayPal saját ablakban nyílik meg. Kártyával PayPal-fiók nélkül is működik.",
       "coin": "Érme",
+      "network": "Hálózat",
       "copyAddress": "Cím másolása",
       "xrpNote": "Nem kell Destination Tag és memo."
     },

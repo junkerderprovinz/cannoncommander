@@ -1271,6 +1271,7 @@
       "toPaypal": "Към PayPal",
       "paypalText": "PayPal се отваря в отделен прозорец. С карта става и без акаунт в PayPal.",
       "coin": "Монета",
+      "network": "Мрежа",
       "copyAddress": "Копирай адреса",
       "xrpNote": "Не са нужни Destination Tag и Memo."
     },

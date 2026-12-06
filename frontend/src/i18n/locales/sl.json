@@ -1357,6 +1357,7 @@
       "toPaypal": "Naprej na PayPal",
       "paypalText": "PayPal se odpre v svojem oknu. S kartico gre tudi brez računa PayPal.",
       "coin": "Kovanec",
+      "network": "Omrežje",
       "copyAddress": "Kopiraj naslov",
       "xrpNote": "Destination Tag in memo nista potrebna."
     },

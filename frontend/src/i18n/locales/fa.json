@@ -1271,6 +1271,7 @@
       "toPaypal": "ادامه به PayPal",
       "paypalText": "PayPal در پنجرهٔ جداگانه باز می‌شود. با کارت بدون حساب PayPal هم کار می‌کند.",
       "coin": "سکه",
+      "network": "شبکه",
       "copyAddress": "رونوشت نشانی",
       "xrpNote": "destination tag و memo لازم نیست."
     },

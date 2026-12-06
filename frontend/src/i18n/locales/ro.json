@@ -1314,6 +1314,7 @@
       "toPaypal": "Mai departe la PayPal",
       "paypalText": "PayPal se deschide într-o fereastră proprie. Cu cardul merge și fără cont PayPal.",
       "coin": "Monedă",
+      "network": "Rețea",
       "copyAddress": "Copiază adresa",
       "xrpNote": "Nu e nevoie de destination tag sau memo."
     },

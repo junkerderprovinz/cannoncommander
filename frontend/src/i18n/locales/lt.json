@@ -1357,6 +1357,7 @@
       "toPaypal": "Toliau į PayPal",
       "paypalText": "PayPal atsidaro atskirame lange. Su kortele galima ir be PayPal paskyros.",
       "coin": "Moneta",
+      "network": "Tinklas",
       "copyAddress": "Kopijuoti adresą",
       "xrpNote": "Destination tag ir memo nereikia."
     },

@@ -1228,6 +1228,7 @@
       "toPaypal": "Teruskan ke PayPal",
       "paypalText": "PayPal dibuka dalam tetingkapnya sendiri. Dengan kad, ia juga boleh tanpa akaun PayPal.",
       "coin": "Syiling",
+      "network": "Rangkaian",
       "copyAddress": "Salin alamat",
       "xrpNote": "Tidak perlu destination tag atau memo."
     },

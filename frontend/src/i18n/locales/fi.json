@@ -1271,6 +1271,7 @@
       "toPaypal": "Jatka PayPaliin",
       "paypalText": "PayPal avautuu omaan ikkunaansa. Kortilla onnistuu myös ilman PayPal-tiliä.",
       "coin": "Kolikko",
+      "network": "Verkko",
       "copyAddress": "Kopioi osoite",
       "xrpNote": "Destination tagia tai memoa ei tarvita."
     },

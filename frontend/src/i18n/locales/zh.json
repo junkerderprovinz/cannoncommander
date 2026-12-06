@@ -1228,6 +1228,7 @@
       "toPaypal": "前往 PayPal",
       "paypalText": "PayPal 会在单独的窗口中打开。使用银行卡时，没有 PayPal 账户也可以。",
       "coin": "币种",
+      "network": "网络",
       "copyAddress": "复制地址",
       "xrpNote": "无需 Destination Tag，也无需备注。"
     },

@@ -1271,6 +1271,7 @@
       "toPaypal": "PayPal पर आगे बढ़ें",
       "paypalText": "PayPal अपनी अलग विंडो में खुलता है। कार्ड से PayPal खाते के बिना भी चलता है।",
       "coin": "सिक्का",
+      "network": "नेटवर्क",
       "copyAddress": "पता कॉपी करें",
       "xrpNote": "destination tag या memo की ज़रूरत नहीं।"
     },

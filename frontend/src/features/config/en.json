@@ -263,7 +263,7 @@
     "coffee2": "Buy Me a Coffee takes cards, PayPal, Apple Pay and Google Pay. You don't need an account there.",
     "often": "How often", "once": "Once", "monthly": "Monthly", "yearly": "Yearly", "amount": "Amount", "toPaypal": "On to PayPal",
     "paypalText": "PayPal opens in a window of its own. With a card it works without a PayPal account too.",
-    "coin": "Coin", "copyAddress": "Copy address", "xrpNote": "No destination tag and no memo needed."
+    "coin": "Coin", "network": "Network", "copyAddress": "Copy address", "xrpNote": "No destination tag and no memo needed."
   },
   "news": {
     "title": "New in {v}", "allSeen": "Mark all as seen · {n}", "showAll": "Show all again · {n}", "go": "Go there",

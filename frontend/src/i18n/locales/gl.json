@@ -1271,6 +1271,7 @@
       "toPaypal": "Seguir a PayPal",
       "paypalText": "PayPal ábrese nunha xanela propia. Con tarxeta tamén funciona sen conta de PayPal.",
       "coin": "Moeda",
+      "network": "Rede",
       "copyAddress": "Copiar o enderezo",
       "xrpNote": "Non fai falta destination tag nin memo."
     },

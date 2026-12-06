@@ -1228,6 +1228,7 @@
       "toPaypal": "Tiếp tục đến PayPal",
       "paypalText": "PayPal mở trong một cửa sổ riêng. Dùng thẻ thì không cần tài khoản PayPal.",
       "coin": "Đồng tiền",
+      "network": "Mạng",
       "copyAddress": "Sao chép địa chỉ",
       "xrpNote": "Không cần destination tag hay memo."
     },

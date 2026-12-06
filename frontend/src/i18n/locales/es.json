@@ -1314,6 +1314,7 @@
       "toPaypal": "Continuar a PayPal",
       "paypalText": "PayPal se abre en su propia ventana. Con tarjeta también funciona sin cuenta de PayPal.",
       "coin": "Moneda",
+      "network": "Red",
       "copyAddress": "Copiar dirección",
       "xrpNote": "No hace falta Destination Tag ni memo."
     },

@@ -1357,6 +1357,7 @@
       "toPaypal": "Перейти в PayPal",
       "paypalText": "PayPal откроется в отдельном окне. С картой можно и без учётной записи PayPal.",
       "coin": "Монета",
+      "network": "Сеть",
       "copyAddress": "Копировать адрес",
       "xrpNote": "Destination Tag и Memo не нужны."
     },

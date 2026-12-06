@@ -1271,6 +1271,7 @@
       "toPaypal": "Verder naar PayPal",
       "paypalText": "PayPal opent in een eigen venster. Met een kaart werkt het ook zonder PayPal-account.",
       "coin": "Munt",
+      "network": "Netwerk",
       "copyAddress": "Adres kopiëren",
       "xrpNote": "Geen destination tag en geen memo nodig."
     },

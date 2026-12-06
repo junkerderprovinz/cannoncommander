@@ -1271,6 +1271,7 @@
       "toPaypal": "Áfram á PayPal",
       "paypalText": "PayPal opnast í sérglugga. Með korti gengur það líka án PayPal-aðgangs.",
       "coin": "Mynt",
+      "network": "Net",
       "copyAddress": "Afrita vistfang",
       "xrpNote": "Ekki þarf destination tag eða memo."
     },

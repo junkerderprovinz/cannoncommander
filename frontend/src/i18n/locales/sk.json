@@ -1357,6 +1357,7 @@
       "toPaypal": "Ďalej na PayPal",
       "paypalText": "PayPal sa otvorí vo vlastnom okne. Kartou to ide aj bez účtu PayPal.",
       "coin": "Minca",
+      "network": "Sieť",
       "copyAddress": "Kopírovať adresu",
       "xrpNote": "Destination Tag ani memo nie sú potrebné."
     },

@@ -1228,6 +1228,7 @@
       "toPaypal": "PayPal로 계속",
       "paypalText": "PayPal이 별도 창에서 열립니다. 카드로는 PayPal 계정 없이도 결제할 수 있습니다.",
       "coin": "코인",
+      "network": "네트워크",
       "copyAddress": "주소 복사",
       "xrpNote": "Destination Tag와 메모는 필요 없습니다."
     },

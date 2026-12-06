@@ -1314,6 +1314,7 @@
       "toPaypal": "המשך ל־PayPal",
       "paypalText": "PayPal נפתח בחלון משלו. עם כרטיס זה עובד גם בלי חשבון PayPal.",
       "coin": "מטבע",
+      "network": "רשת",
       "copyAddress": "העתקת הכתובת",
       "xrpNote": "לא צריך destination tag ולא memo."
     },

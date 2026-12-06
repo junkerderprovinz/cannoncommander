@@ -1357,6 +1357,7 @@
       "toPaypal": "Dalej do PayPal",
       "paypalText": "PayPal otwiera się we własnym oknie. Kartą można zapłacić także bez konta PayPal.",
       "coin": "Moneta",
+      "network": "Sieć",
       "copyAddress": "Kopiuj adres",
       "xrpNote": "Destination Tag ani memo nie są potrzebne."
     },

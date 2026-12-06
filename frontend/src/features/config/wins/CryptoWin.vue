@@ -1,23 +1,30 @@
 <script setup lang="ts">
 import { FieldRow, Selector, SubCard } from '@glimstone/vue';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { closeBtn, type WinEntry } from '@/core/windows';
 import { c, stepFoot } from '@/features/config/shared';
 import { copyText, segItems } from '@/ui/kit';
+import QrCode from '@/ui/QrCode.vue';
+import { COINS } from '../donate';
 
 const props = defineProps<{ win: WinEntry }>();
-const COINS: [string, string, string][] = [['btc', 'Bitcoin', 'bc1q078lt57t4n5zq5md3knz3ythum0w78zmjw5eda'], ['eth', 'Ethereum', '0xFF6726C5bd76C8FD6b6bE7Ea5CEd4621fde5e841'],
-  ['sol', 'Solana', 'GrTyhSbZVArdaZAr3TqWDrkEGahomLtNZJ41qPLm3dHd'], ['xrp', 'XRP', 'rwMK2nXqChT4JYWVypMypnpctDcM9jgWmG']];
 const coin = ref('btc');
-const addr = computed(() => COINS.find((x) => x[0] === coin.value)![2]);
+const networks = computed(() => COINS.find((x) => x.id === coin.value)!.networks);
+const net = ref(networks.value[0].id);
+watch(coin, () => { net.value = networks.value[0].id; });
+const addr = computed(() => (networks.value.find((n) => n.id === net.value) ?? networks.value[0]).address);
 
 onMounted(() => stepFoot(props.win, [closeBtn(), { label: c('info.copyAddress'), g: 'IconCopy', primary: true, run: () => { copyText(addr.value); return false; } }]));
 </script>
 
 <template>
   <SubCard>
-    <FieldRow :label="c('info.coin')"><Selector id="cr-coin" v-model="coin" :items="segItems(COINS.map(([id, name]) => [id, name]))" size="sm" activation="manual" inline button-height /></FieldRow>
-    <div id="cr-addr" class="a-addr mono">{{ addr }}</div>
+    <FieldRow :label="c('info.coin')"><Selector id="cr-coin" v-model="coin" :items="segItems(COINS.map((x) => [x.id, x.name]))" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow v-if="networks.length > 1" :label="c('info.network')"><Selector id="cr-net" v-model="net" :items="segItems(networks.map((n) => [n.id, n.name]))" size="sm" activation="manual" inline button-height /></FieldRow>
+    <div class="cr-give">
+      <QrCode id="cr-qr" class="cr-qr" :value="addr" />
+      <div id="cr-addr" class="a-addr mono">{{ addr }}</div>
+    </div>
     <!-- XRP is the one coin here whose address would otherwise make a donor look for a tag. -->
     <p id="cr-note" class="a-text muted">{{ coin === 'xrp' ? c('info.xrpNote') : '' }}</p>
   </SubCard>

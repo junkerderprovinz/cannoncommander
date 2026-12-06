@@ -1314,6 +1314,7 @@
       "toPaypal": "Tālāk uz PayPal",
       "paypalText": "PayPal atveras atsevišķā logā. Ar karti var arī bez PayPal konta.",
       "coin": "Monēta",
+      "network": "Tīkls",
       "copyAddress": "Kopēt adresi",
       "xrpNote": "Destination tag un memo nav vajadzīgi."
     },

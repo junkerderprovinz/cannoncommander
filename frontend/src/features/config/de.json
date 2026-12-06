@@ -260,7 +260,7 @@
     "coffee2": "Buy Me a Coffee nimmt Karte, PayPal sowie Apple Pay und Google Pay. Ein Konto brauchst du dort nicht.",
     "often": "Wie oft", "once": "Einmal", "monthly": "Monatlich", "yearly": "Jährlich", "amount": "Betrag", "toPaypal": "Weiter zu PayPal",
     "paypalText": "PayPal öffnet sich in einem eigenen Fenster. Mit der Karte geht es auch ohne PayPal-Konto.",
-    "coin": "Münze", "copyAddress": "Adresse kopieren", "xrpNote": "Kein Destination Tag und kein Memo nötig."
+    "coin": "Münze", "network": "Netz", "copyAddress": "Adresse kopieren", "xrpNote": "Kein Destination Tag und kein Memo nötig."
   },
   "news": {
     "title": "Neu in {v}", "allSeen": "Alle als gesehen markieren · {n}", "showAll": "Wieder alle zeigen · {n}", "go": "Hingehen",

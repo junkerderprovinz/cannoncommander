@@ -1228,6 +1228,7 @@
       "toPaypal": "PayPal へ進む",
       "paypalText": "PayPal は別のウィンドウで開きます。カードなら PayPal アカウントがなくても支払えます。",
       "coin": "通貨",
+      "network": "ネットワーク",
       "copyAddress": "アドレスをコピー",
       "xrpNote": "宛先タグもメモも不要です。"
     },

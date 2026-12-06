@@ -1314,6 +1314,7 @@
       "toPaypal": "Даље на PayPal",
       "paypalText": "PayPal се отвара у засебном прозору. Са картицом иде и без PayPal налога.",
       "coin": "Новчић",
+      "network": "Мрежа",
       "copyAddress": "Копирај адресу",
       "xrpNote": "Destination Tag и Memo нису потребни."
     },

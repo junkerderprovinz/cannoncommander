@@ -1228,6 +1228,7 @@
       "toPaypal": "Lanjut ke PayPal",
       "paypalText": "PayPal terbuka di jendelanya sendiri. Dengan kartu, Anda juga bisa membayar tanpa akun PayPal.",
       "coin": "Koin",
+      "network": "Jaringan",
       "copyAddress": "Salin alamat",
       "xrpNote": "Tidak perlu destination tag maupun memo."
     },

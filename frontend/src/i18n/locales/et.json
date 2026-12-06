@@ -1271,6 +1271,7 @@
       "toPaypal": "Edasi PayPali",
       "paypalText": "PayPal avaneb eraldi aknas. Kaardiga saab ka ilma PayPali kontota.",
       "coin": "Münt",
+      "network": "Võrk",
       "copyAddress": "Kopeeri aadress",
       "xrpNote": "Destination tagi ega memot pole vaja."
     },

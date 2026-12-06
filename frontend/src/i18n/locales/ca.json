@@ -1314,6 +1314,7 @@
       "toPaypal": "Continua a PayPal",
       "paypalText": "PayPal s'obre en una finestra pròpia. Amb targeta també funciona sense compte de PayPal.",
       "coin": "Moneda",
+      "network": "Xarxa",
       "copyAddress": "Copia l'adreça",
       "xrpNote": "No cal Destination Tag ni memo."
     },

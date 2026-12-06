@@ -1271,6 +1271,7 @@
       "toPaypal": "Videre til PayPal",
       "paypalText": "PayPal åbner i sit eget vindue. Med kort går det også uden PayPal-konto.",
       "coin": "Mønt",
+      "network": "Netværk",
       "copyAddress": "Kopiér adresse",
       "xrpNote": "Intet destination tag og intet memo nødvendigt."
     },
