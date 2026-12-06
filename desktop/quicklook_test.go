@@ -1,0 +1,116 @@
+package main
+
+import (
+	"math"
+	"testing"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+
+	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
+)
+
+var (
+	left  = &application.Screen{WorkArea: application.Rect{X: 0, Y: 0, Width: 1920, Height: 1040}}
+	right = &application.Screen{WorkArea: application.Rect{X: 1920, Y: 0, Width: 1280, Height: 984}}
+	home  = application.Rect{X: 100, Y: 80, Width: 1280, Height: 820}
+)
+
+func TestTheQuickLookFirstOpensInTheMiddleOfTheMainWindow(t *testing.T) {
+	chosen, box := lookBox([]*application.Screen{left, right}, Bounds{}, home, desktop.Shape{})
+	if chosen != box || box.Width != 896 || box.Height != 672 {
+		t.Fatalf("opened at %+v", box)
+	}
+	if mid := box.X + box.Width/2; mid != home.X+home.Width/2 {
+		t.Errorf("middle at %d", mid)
+	}
+}
+
+func TestTheQuickLookComesBackWhereItWasOnTheSecondScreen(t *testing.T) {
+	kept := Bounds{X: 2200, Y: 100, Width: 600, Height: 400}
+	_, box := lookBox([]*application.Screen{left, right}, kept, home, desktop.Shape{})
+	if box != (application.Rect{X: 2200, Y: 100, Width: 600, Height: 400}) {
+		t.Fatalf("opened at %+v", box)
+	}
+}
+
+func TestTheQuickLookFromAScreenSinceUnpluggedOpensBesideTheMainWindow(t *testing.T) {
+	kept := Bounds{X: 2200, Y: 100, Width: 600, Height: 400}
+	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{})
+	if box.X+box.Width/2 != home.X+home.Width/2 {
+		t.Fatalf("opened at %+v", box)
+	}
+}
+
+func TestTheQuickLookShrinksToTheScreenItIsOn(t *testing.T) {
+	kept := Bounds{X: 2000, Y: 50, Width: 1800, Height: 1200}
+	_, box := lookBox([]*application.Screen{left, right}, kept, home, desktop.Shape{})
+	if box != right.WorkArea {
+		t.Fatalf("opened at %+v", box)
+	}
+}
+
+func TestTheQuickLookTakesThePicturesShapeAtTheChosenSize(t *testing.T) {
+	kept := Bounds{X: 400, Y: 200, Width: 600, Height: 600}
+	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Ratio: 2})
+	if r := float64(box.Width) / float64(box.Height); math.Abs(r-2) > 0.01 {
+		t.Errorf("ratio %.3f", r)
+	}
+	if a := box.Width * box.Height; math.Abs(float64(a)-360000) > 2000 {
+		t.Errorf("area %d", a)
+	}
+	if mid := box.X + box.Width/2; math.Abs(float64(mid-700)) > 1 {
+		t.Errorf("middle at %d", mid)
+	}
+}
+
+func TestTheQuickLookTakesTheHeightASongNeeds(t *testing.T) {
+	kept := Bounds{X: 100, Y: 300, Width: 400, Height: 300}
+	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Need: 520})
+	if box != (application.Rect{X: 100, Y: 190, Width: 400, Height: 520}) {
+		t.Fatalf("got %+v", box)
+	}
+	_, box = lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Need: 40})
+	if box.Height != lookMin {
+		t.Fatalf("a short song got %d", box.Height)
+	}
+}
+
+func TestMovingTheQuickLookKeepsTheSizeChosenForIt(t *testing.T) {
+	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}
+	placed := application.Rect{X: 100, Y: 250, Width: 600, Height: 300}
+	got, changed := settled(chosen, placed, application.Rect{X: 900, Y: 450, Width: 600, Height: 300})
+	if !changed || got != (application.Rect{X: 900, Y: 300, Width: 600, Height: 600}) {
+		t.Fatalf("got %+v %v", got, changed)
+	}
+}
+
+func TestResizingTheQuickLookChoosesItsNewSize(t *testing.T) {
+	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}
+	placed := application.Rect{X: 100, Y: 250, Width: 600, Height: 300}
+	now := application.Rect{X: 100, Y: 250, Width: 800, Height: 400}
+	if got, changed := settled(chosen, placed, now); !changed || got != now {
+		t.Fatalf("got %+v %v", got, changed)
+	}
+}
+
+// Scaled screens turn the box the app sets into one a pixel off.
+func TestTheQuickLooksOwnPlacingChangesNothing(t *testing.T) {
+	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}
+	placed := application.Rect{X: 100, Y: 250, Width: 600, Height: 300}
+	if got, changed := settled(chosen, placed, application.Rect{X: 101, Y: 249, Width: 601, Height: 300}); changed || got != chosen {
+		t.Fatalf("got %+v %v", got, changed)
+	}
+}
+
+func TestTheQuickLooksWindowStaysOutOfTheTaskbarAndCannotFillTheScreen(t *testing.T) {
+	o := lookOptions("http://127.0.0.1:1/desktop/enter?key=k&view=quicklook")
+	if !o.Frameless || !o.Hidden || !o.Windows.HiddenOnTaskbar {
+		t.Errorf("frameless %v, hidden %v, off the taskbar %v", o.Frameless, o.Hidden, o.Windows.HiddenOnTaskbar)
+	}
+	if o.MaximiseButtonState != application.ButtonHidden || o.MinimiseButtonState != application.ButtonHidden {
+		t.Error("it can be maximised or minimised on its own")
+	}
+	if o.MinWidth != lookMin || o.MinHeight != lookMin || o.Name == "main" {
+		t.Errorf("got %+v", o)
+	}
+}

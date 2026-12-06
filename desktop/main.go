@@ -104,7 +104,11 @@ func run() error {
 			UniqueID: instanceID(dir),
 			OnSecondInstanceLaunch: sh.secondLaunch,
 		},
-		Windows: application.WindowsOptions{WebviewUserDataPath: filepath.Join(dir, "webview"), AdditionalBrowserArgs: debugArgs()},
+		Windows: application.WindowsOptions{
+			WebviewUserDataPath:   filepath.Join(dir, "webview"),
+			AdditionalBrowserArgs: debugArgs(),
+			WndProcInterceptor:    lookInterceptor,
+		},
 		Linux:   linuxOptions(),
 	})
 	sh.app = app
@@ -168,8 +172,9 @@ func run() error {
 	go sh.catchUp(ctx)
 
 	window = openWindow(app, state)
-	sh.followWindow(window)
 	base := "http://127.0.0.1:" + strconv.Itoa(port)
+	sh.followQuickLook(window, lookURL(base, key))
+	sh.followWindow(window)
 	go func() {
 		if waitServing(ctx, base, 2*time.Minute) {
 			window.SetURL(enterURL(base, key, start))
@@ -206,6 +211,7 @@ type shell struct {
 	restart     atomic.Bool
 	volumes     volumeWatch
 	standby
+	looks
 	*helpers
 }
 
@@ -279,7 +285,7 @@ func openWindow(app *application.App, state *stateStore) *application.WebviewWin
 		opts.StartState = application.WindowStateMaximised
 	}
 	w := app.Window.NewWithOptions(opts)
-	w.OnWindowEvent(events.Windows.WebViewNavigationCompleted, func(*application.WindowEvent) { dropWebViewPlaceholders() })
+	dropPlaceholdersOnLoad(w)
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
 		if b.Width > 0 && !b.Maximised && onScreen(app.Screen.GetAll(), b) {
 			w.SetBounds(application.Rect{X: b.X, Y: b.Y, Width: b.Width, Height: b.Height})

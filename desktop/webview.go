@@ -1,6 +1,11 @@
 package main
 
-import "os"
+import (
+	"os"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/events"
+)
 
 // webViewPlaceholders are the values Wails sets before it creates a WebView2,
 // to keep settings of the user and the registry away from the window. WebView2
@@ -22,4 +27,12 @@ func dropWebViewPlaceholders() {
 			os.Unsetenv(name)
 		}
 	}
+}
+
+// dropPlaceholdersOnLoad drops them once w's page has loaded. Every window
+// needs it, since each window's WebView2 sets them again.
+func dropPlaceholdersOnLoad(w interface {
+	OnWindowEvent(events.WindowEventType, func(*application.WindowEvent)) func()
+}) {
+	w.OnWindowEvent(events.Windows.WebViewNavigationCompleted, func(*application.WindowEvent) { dropWebViewPlaceholders() })
 }

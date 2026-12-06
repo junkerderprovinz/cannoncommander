@@ -24,6 +24,9 @@ type State struct {
 	// Window is where the window was when it closed, and whether it filled
 	// the screen. Zero means nobody moved it yet.
 	Window Bounds `json:"window"`
+	// QuickLook is the size and place chosen for the quick look's window,
+	// which fits each picture into it.
+	QuickLook Bounds `json:"quickLook"`
 	// Words label the tray icon's menu while the app is the computer's file
 	// manager, in the language of the window.
 	Words desktop.Words `json:"words"`
