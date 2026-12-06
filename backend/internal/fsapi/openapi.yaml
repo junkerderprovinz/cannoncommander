@@ -164,6 +164,91 @@ paths:
           $ref: "#/components/responses/NotFound"
         "416":
           description: The range lies outside the file.
+  /fs/video:
+    get:
+      operationId: fsVideo
+      summary: How a browser plays a video
+      description: |
+        Looks at the video with ffprobe and says whether the browser plays
+        the file as it is (direct), or needs GET /fs/video/stream, which
+        copies the video into fragmented MP4 (remux) or encodes it anew
+        (transcode). none means it would need encoding, but ffmpeg has no
+        H.264 encoder. Without ffmpeg, and inside archives, the answer is
+        direct. Needs the download right.
+      parameters:
+        - $ref: "#/components/parameters/Path"
+        - name: hevc
+          in: query
+          description: The browser decodes HEVC.
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: The way to play it.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoPlan"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /fs/video/stream:
+    get:
+      operationId: fsVideoStream
+      summary: A video as fragmented MP4, made while it plays
+      description: |
+        ffmpeg turns the video into fragmented MP4 with H.264 and AAC while
+        the browser reads it, from t seconds on. The stream has no length
+        and no ranges, so a client seeks by asking again with another t
+        and takes the length from GET /fs/video. ffmpeg stops when the
+        request ends. Needs the download right.
+      parameters:
+        - $ref: "#/components/parameters/Path"
+        - name: t
+          in: query
+          description: Where the stream starts, in seconds.
+          schema:
+            type: number
+            minimum: 0
+            default: 0
+        - name: hevc
+          in: query
+          description: The browser decodes HEVC, so HEVC video is copied.
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: The stream.
+          content:
+            video/mp4:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: ffmpeg cannot read the video (code unplayable).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: ffmpeg is not installed (code noFFmpeg) or has no H.264 encoder (code noEncoder).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /fs/thumb:
     get:
       operationId: fsThumb
@@ -749,6 +834,16 @@ components:
               description: Below /mnt/user, the disks and pools that hold the path, such as cache or disk2.
             volume:
               $ref: "#/components/schemas/Volume"
+    VideoPlan:
+      type: object
+      required: [play]
+      properties:
+        play:
+          type: string
+          enum: [direct, remux, transcode, none]
+        duration:
+          type: number
+          description: Seconds, as ffprobe measures them.
     FsText:
       type: object
       required: [path, size, mtime, encoding, text]
