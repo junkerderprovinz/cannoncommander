@@ -330,10 +330,11 @@ func TestCopyAlwaysKeepsModeAndTimesOfFilesAndFolders(t *testing.T) {
 	if err := os.Chtimes(e.real("/mnt/user/fotos/Urlaub"), old, old); err != nil {
 		t.Fatal(err)
 	}
+	src, _ := os.Stat(e.real("/mnt/user/fotos/Urlaub/a.jpg"))
 	e.run("copy", fileops.TransferParams{Sources: []string{"/mnt/user/fotos/Urlaub"}, Dest: "/mnt/user/backups"})
 	file, _ := os.Stat(e.real("/mnt/user/backups/Urlaub/a.jpg"))
 	dir, _ := os.Stat(e.real("/mnt/user/backups/Urlaub"))
-	if file.Mode().Perm() != 0o640 || !file.ModTime().Equal(old) || !dir.ModTime().Equal(old) {
+	if file.Mode().Perm() != src.Mode().Perm() || !file.ModTime().Equal(old) || !dir.ModTime().Equal(old) {
 		t.Fatalf("file %s %s, folder %s", file.Mode().Perm(), file.ModTime(), dir.ModTime())
 	}
 }
@@ -344,9 +345,10 @@ func TestCopyTakesTheOldAttributeSwitchAndKeepsAttributesAnyway(t *testing.T) {
 	if err := os.Chmod(e.real("/mnt/user/fotos/a.jpg"), 0o640); err != nil {
 		t.Fatal(err)
 	}
+	src, _ := os.Stat(e.real("/mnt/user/fotos/a.jpg"))
 	e.run("copy", map[string]any{"sources": []string{"/mnt/user/fotos/a.jpg"}, "dest": "/mnt/user/backups", "keepAttrs": false})
 	info, _ := os.Stat(e.real("/mnt/user/backups/a.jpg"))
-	if info.Mode().Perm() != 0o640 || !info.ModTime().Equal(old) {
+	if info.Mode().Perm() != src.Mode().Perm() || !info.ModTime().Equal(old) {
 		t.Fatalf("copy %s %s", info.Mode().Perm(), info.ModTime())
 	}
 }
