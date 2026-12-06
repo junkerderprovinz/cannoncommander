@@ -14,6 +14,7 @@ import { usePanels } from '@/stores/panels';
 import { COL, columnLabel, Columns, fills } from './columns';
 import { useBand } from './band';
 import { editing, endInline, inline, startInline } from './inline';
+import { entranceDue } from './entrance';
 import { type Entry, groupHeads } from './entries';
 import { columnMenu, listMenu, rowMenu } from './menus';
 import ListItem from './ListItem.vue';
@@ -170,8 +171,8 @@ function onWheel(e: WheelEvent) {
 onMounted(() => el.value?.addEventListener('wheel', onWheel, { passive: false }));
 onBeforeUnmount(() => el.value?.removeEventListener('wheel', onWheel));
 
-// The rows of a folder just opened come in one after another, on GlimStone's stagger dials. A key or a press ends it
-// at once, so the entrance never stands between a key and the row it moves to.
+// The rows of the first folder come in one after another, on GlimStone's stagger dials. A key or a press ends it at
+// once, so the entrance never stands between a key and the row it moves to.
 const entering = ref(false);
 let entered: ReturnType<typeof setTimeout> | undefined;
 function settle() {
@@ -185,7 +186,7 @@ watch(() => F.loaded(props.i) && list.value.length > 0, (ready) => {
   if (!ready || arrived) return;
   arrived = true;
   const lasts = dialMs('--motion-stagger-cap') + dialMs('--motion-stagger-dur');
-  if (!moving() || !lasts) return;
+  if (!moving() || !lasts || !entranceDue()) return;
   entering.value = true;
   entered = setTimeout(settle, lasts);
   addEventListener('keydown', settle, true);
