@@ -2,7 +2,7 @@
 // A card shows what a file looks like: the server's picture for photos, films and documents, the first lines of text
 // files, and a sketched page for anything the server has no picture of. A feature can hand in a picture of its own first.
 import { computed, ref, watch } from 'vue';
-import { api } from '@/api/client';
+import { api, BASE, q } from '@/api/client';
 import { extend } from '@/core/extend';
 import { ext, FORMAT_ID, G } from '@/core/glyphs';
 import { Render } from '@/core/Render';
@@ -31,7 +31,9 @@ const tag = computed(() => (f.value === 'pdf' ? 'PDF' : ext(props.k.name).toUppe
 const wave = computed(() => Array.from({ length: 18 }, (_, i) => 20 + (hashOf(props.k.name + i) % 80)));
 const lines = (n: number, short: number[]) => Array.from({ length: n }, (_, i) => short.includes(i));
 const text = computed(() => (TEXT_LIKE.includes(f.value) ? (listing.text(path.value) ?? '').split('\n').slice(0, 16).join('\n') : ''));
-const src = computed(() => api.thumbUrl(path.value, props.size, props.k.time));
+// Neither the preview service nor Windows draws an SVG, but the drawing is a picture itself, and an img runs nothing
+// in it.
+const src = computed(() => (ext(props.k.name) === 'svg' ? BASE + '/fs/raw' + q({ path: path.value }) : api.thumbUrl(path.value, props.size, props.k.time)));
 // A file the server cannot picture falls back to the sketch, and a changed file gets another try.
 const pic = ref(true);
 watch(src, () => { pic.value = true; });
