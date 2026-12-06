@@ -1,6 +1,7 @@
 import { reactive } from 'vue';
 
-export const look = reactive({ open: false });
+// windowed is set where the desktop app shows the quick look in a window of its own instead of in the page.
+export const look = reactive({ open: false, windowed: false });
 
 // A place on the screen in pixels: the window, or the room it may take.
 export interface Box { x: number; y: number; w: number; h: number }

@@ -138,6 +138,13 @@ describe('the quick look', () => {
     expect(place()[1]).toBe(0);
   });
 
+  it('leaves the page empty where the desktop app shows it in a window of its own', async () => {
+    look.windowed = true;
+    await nextTick();
+    expect(document.querySelector('.ql')).toBeNull();
+    look.windowed = false;
+  });
+
   it('closes with its close button', async () => {
     const close = frame().querySelector<HTMLElement>('.ql-head button')!;
     pointer(close, 'pointerdown', 0, 0);

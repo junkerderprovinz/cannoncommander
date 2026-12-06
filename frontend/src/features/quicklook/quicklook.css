@@ -40,3 +40,7 @@
 .ql-edge[data-edge="se"] { bottom: -.3rem; right: -.3rem; cursor: nwse-resize; }
 .ql-edge[data-edge="ne"] { top: -.3rem; right: -.3rem; cursor: nesw-resize; }
 .ql-edge[data-edge="sw"] { bottom: -.3rem; left: -.3rem; cursor: nesw-resize; }
+
+/* In a window of its own it fills the window, whose corners the system rounds where it can. */
+.ql.windowed { inset: 0; border-radius: 0; box-shadow: none; }
+.ql.windowed :is(.ql-head, .cv-vbar, .cv-actl) { border-radius: 0; }

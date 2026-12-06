@@ -9,6 +9,7 @@ import { viewKind } from '@/features/viewer/kinds';
 import Preview from '@/features/viewer/Preview.vue';
 import { t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
+import { useShape } from './shape';
 import { type Box, EDGES, type Edge, fit, grown, look, moved, resized, within } from './state';
 
 const F = usePanels();
@@ -29,40 +30,17 @@ function firstBox(r: Box): Box {
 const room = ref(roomNow());
 // The size and place someone gave the window. A picture or film is fitted into it in its own shape.
 const chosen = ref<Box>(firstBox(room.value));
-const ratio = ref(0);
 watch(() => look.open, (open) => {
   if (!open) return;
   room.value = roomNow();
   chosen.value = (prefs.quickBox as Box | undefined) ?? firstBox(room.value);
 }, { immediate: true });
-watch(media, (m) => { if (!m) ratio.value = 0; });
-
-// The height everything else needs: its content and the room the head and the padding take.
-const body = ref<HTMLElement | null>(null);
-const need = ref(0);
-const sizer = new ResizeObserver(() => {
-  const b = body.value, c = b?.querySelector<HTMLElement>(':scope > .cv-compact');
-  if (!b || !c) return;
-  const s = getComputedStyle(b);
-  need.value = c.offsetHeight + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
-});
-watch([k, body], () => {
-  sizer.disconnect();
-  const c = body.value?.querySelector(':scope > .cv-compact');
-  if (c) sizer.observe(c);
-}, { flush: 'post' });
+const { ratio, measure, body, need } = useShape(k, media);
 const sized = computed(() => !media.value && need.value > 0);
 const edges = computed(() => (sized.value ? EDGES.filter((e) => e !== 'n' && e !== 's') : EDGES));
 
 const box = computed(() => (ratio.value ? fit(chosen.value, ratio.value, room.value) : sized.value ? grown(chosen.value, need.value, room.value) : within(chosen.value, room.value)));
 const style = computed(() => ({ left: `${box.value.x}px`, top: `${box.value.y}px`, width: `${box.value.w}px`, height: `${box.value.h}px` }));
-
-function measure(e: Event) {
-  const el = e.target;
-  if (!media.value) return;
-  const [w, h] = el instanceof HTMLVideoElement ? [el.videoWidth, el.videoHeight] : el instanceof HTMLImageElement ? [el.naturalWidth, el.naturalHeight] : [0, 0];
-  if (w && h) ratio.value = w / h;
-}
 
 // A press that travels less than this is a click, such as play on a film.
 const SLOP = 3;
@@ -109,14 +87,11 @@ function afterDrag(e: MouseEvent) {
 
 const fresh = () => { room.value = roomNow(); };
 onMounted(() => addEventListener('resize', fresh));
-onBeforeUnmount(() => {
-  removeEventListener('resize', fresh);
-  sizer.disconnect();
-});
+onBeforeUnmount(() => removeEventListener('resize', fresh));
 </script>
 
 <template>
-  <div v-if="look.open && k" class="ql" :class="{ media, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
+  <div v-if="look.open && k && !look.windowed" class="ql" :class="{ media, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
     <div class="ql-head">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="look.open = false" />

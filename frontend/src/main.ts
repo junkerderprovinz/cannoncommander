@@ -25,6 +25,7 @@ import FilesView from '@/files/FilesView.vue';
 import { installDragDrop } from '@/files/dnd';
 import { filesKey, installJumpReset, typingClaims } from '@/files/keys';
 import { setLanguage, useLocales } from '@/i18n';
+import { onQuickLookPage } from '@/features/quicklook/bridge';
 import { keepConsentQuery, onConsentPage } from '@/pages/consent';
 import SettingsPage from '@/pages/SettingsPage.vue';
 import { usePanels } from '@/stores/panels';
@@ -97,7 +98,9 @@ function startConsent() {
 // Only a clear 401 means signed out. A server that cannot say, as with the fixture's older parts, gets the app. The
 // consent page needs a session too, so somebody signed out signs in first and lands on it again.
 const signedOut = (e: unknown) => e instanceof ApiError && e.status === 401;
-if (onConsentPage()) {
+if (import.meta.env.DESKTOP && onQuickLookPage()) {
+  void import('@/features/quicklook/page').then((m) => m.startQuickLook());
+} else if (onConsentPage()) {
   keepConsentQuery();
   api.me().then(startConsent, (e) => (signedOut(e) ? startSignIn() : startConsent()));
 } else {

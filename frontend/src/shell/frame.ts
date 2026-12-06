@@ -47,11 +47,13 @@ const CURSOR: Record<Exclude<Edge, ''>, string> = {
 };
 
 // A frameless window has no border for Windows or GTK to grab, so the page shows the resize cursor at an edge and
-// hands a press there to Wails, which starts the system's own resize. It returns what takes the edges back.
-export function resizeFromEdges(): () => void {
+// hands a press there to Wails, which starts the system's own resize. Only the edges allows lets through resize. It
+// returns what takes the edges back.
+export function resizeFromEdges(allows: (edge: Exclude<Edge, ''>) => boolean = () => true): () => void {
   let edge: Edge = '';
   const move = (e: PointerEvent) => {
-    const next = edgeAt(e.clientX, e.clientY, innerWidth, innerHeight);
+    const at = edgeAt(e.clientX, e.clientY, innerWidth, innerHeight);
+    const next = at && allows(at) ? at : '';
     if (next === edge) return;
     edge = next;
     document.body.style.cursor = edge ? CURSOR[edge] : '';

@@ -1,0 +1,93 @@
+<script setup lang="ts">
+// The quick look in a window of its own in the desktop app. The app's window says what it shows and takes its keys;
+// this page shows the file, moves and pulls the window through the system, and tells the app the file's shape, which
+// the app fits the window to.
+import { IconButton } from '@glimstone/vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { call, json } from '@/api/client';
+import { glyphComponent } from '@/core/glyphs';
+import { typing } from '@/core/keyboard';
+import { viewKind } from '@/features/viewer/kinds';
+import Preview from '@/features/viewer/Preview.vue';
+import { t } from '@/i18n';
+import { frame, resizeFromEdges } from '@/shell/frame';
+import { type FromLook, openChannel, type Shown, type ToLook } from './bridge';
+import { lookKey } from './keys';
+import { useShape } from './shape';
+
+const shown = ref<Shown | null>(null);
+const k = computed(() => shown.value?.file);
+const count = computed(() => shown.value && t('quicklook.of', { i: shown.value.i, n: shown.value.n }));
+const kind = computed(() => k.value && viewKind(k.value));
+const media = computed(() => kind.value === 'img' || kind.value === 'video');
+const { ratio, measure, body, need } = useShape(k, media);
+const sized = computed(() => !media.value && need.value > 0);
+
+const channel = openChannel();
+const say = (m: FromLook) => channel.postMessage(m);
+channel.onmessage = ({ data }: MessageEvent<ToLook>) => { shown.value = data.type === 'show' ? data : null; };
+
+// A picture or film waits for its first frame. The app shows the window after a moment anyway.
+const shape = computed(() => (media.value ? ratio.value && { ratio: ratio.value, need: 0 } : need.value && { ratio: 0, need: need.value }));
+let told = '';
+watch([shown, shape], ([s, sh]) => {
+  if (!s) told = '';
+  if (!s || !sh || JSON.stringify(sh) === told) return;
+  told = JSON.stringify(sh);
+  void call('/window/quicklook/shape', json('PUT', sh)).catch(() => {});
+});
+
+// A press that travels less than this is a click, such as play on a film.
+const SLOP = 3;
+
+// A picture or film moves from anywhere on it, everything else from its head, so text can still be selected. Once the
+// press travels, the system moves the window.
+function press(e: PointerEvent) {
+  const at = e.target as Element;
+  if (e.button !== 0 || at.closest('button, a, input, [role="slider"], .cv-vbar, .cv-details') || !(media.value || at.closest('.ql-head'))) return;
+  e.preventDefault();
+  const x0 = e.clientX, y0 = e.clientY;
+  const move = (ev: PointerEvent) => {
+    if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < SLOP) return;
+    done();
+    frame.drag();
+  };
+  const done = () => {
+    removeEventListener('pointermove', move);
+    removeEventListener('pointerup', done);
+    removeEventListener('pointercancel', done);
+  };
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', done);
+  addEventListener('pointercancel', done);
+}
+
+function onKey(e: KeyboardEvent) {
+  if (!shown.value || typing(e.target) || !lookKey(e.key)) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  say({ type: 'key', key: e.key });
+}
+
+let edges = () => {};
+onMounted(() => {
+  addEventListener('keydown', onKey, true);
+  edges = resizeFromEdges((edge) => !sized.value || !/^[ns]$/.test(edge));
+  say({ type: 'hello' });
+});
+onBeforeUnmount(() => {
+  removeEventListener('keydown', onKey, true);
+  edges();
+  channel.close();
+});
+</script>
+
+<template>
+  <div v-if="k" class="ql windowed" :class="{ media, 'with-info': shown?.info }" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
+    <div class="ql-head">
+      <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
+      <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="say({ type: 'close' })" />
+    </div>
+    <div ref="body" class="ql-body" @load.capture="measure" @loadedmetadata.capture="measure"><Preview :key="shown!.folder + '/' + k.name" :n="k" :folder="shown!.folder" autoplay /></div>
+  </div>
+</template>

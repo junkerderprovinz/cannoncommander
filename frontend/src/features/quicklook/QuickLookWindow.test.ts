@@ -1,0 +1,143 @@
+import { createPinia } from 'pinia';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type App, createApp, nextTick } from 'vue';
+import { FakeBroadcastChannel } from '@/testing/broadcast';
+import type { FromLook, ToLook } from './bridge';
+
+const call = vi.fn((..._: unknown[]) => Promise.resolve({ body: null }));
+vi.mock('@/api/client', async (real) => ({ ...(await real<object>()), call: (...a: unknown[]) => call(...a) }));
+const drag = vi.fn();
+let allows: (edge: string) => boolean = () => true;
+vi.mock('@/shell/frame', () => ({ frame: { drag: () => drag() }, resizeFromEdges: (a: typeof allows) => { allows = a; return () => {}; } }));
+
+vi.stubGlobal('BroadcastChannel', FakeBroadcastChannel);
+const { default: QuickLookWindow } = await import('./QuickLookWindow.vue');
+
+const observers: (() => void)[] = [];
+const settle = () => new Promise((r) => setTimeout(r, 0));
+const frame = () => document.querySelector<HTMLElement>('.ql');
+const shapes = () => call.mock.calls.filter(([path]) => path === '/window/quicklook/shape').map(([, init]) => JSON.parse((init as RequestInit).body as string));
+const pointer = (target: EventTarget, type: string, x: number, y: number) =>
+  target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0 }));
+
+let app: App;
+let main: FakeBroadcastChannel;
+let heard: FromLook[];
+const tell = async (m: ToLook) => { main.postMessage(m); await settle(); await nextTick(); await nextTick(); };
+const show = (name: string, more: object = {}) => tell({ type: 'show', file: { name, size: 1, time: 0 }, folder: '/Fotos', i: 1, n: 4, info: false, ...more });
+
+async function picture(w: number, h: number) {
+  const img = frame()!.querySelector('img')!;
+  Object.defineProperty(img, 'naturalWidth', { value: w, configurable: true });
+  Object.defineProperty(img, 'naturalHeight', { value: h, configurable: true });
+  img.dispatchEvent(new Event('load'));
+  await nextTick();
+}
+async function content(h: number) {
+  Object.defineProperty(frame()!.querySelector('.cv-compact')!, 'offsetHeight', { value: h, configurable: true });
+  for (const o of observers) o();
+  await nextTick();
+}
+
+beforeAll(() => {
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(cb: () => void) { observers.push(cb); }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  });
+  HTMLMediaElement.prototype.play = () => Promise.resolve();
+});
+beforeEach(async () => {
+  FakeBroadcastChannel.open.clear();
+  call.mockClear();
+  drag.mockClear();
+  main = new FakeBroadcastChannel('cannoncommander-quicklook');
+  heard = [];
+  main.onmessage = (e) => heard.push(e.data as FromLook);
+  app = createApp(QuickLookWindow).use(createPinia());
+  app.mount(document.body.appendChild(document.createElement('div')));
+  await settle();
+});
+afterEach(() => {
+  app.unmount();
+  document.body.innerHTML = '';
+});
+
+describe('the quick look in a window of its own', () => {
+  it('asks the app\'s window what to show once it has loaded', () => {
+    expect(heard).toEqual([{ type: 'hello' }]);
+    expect(frame()).toBeNull();
+  });
+
+  it('shows the file it is told and tells the app the picture\'s shape', async () => {
+    await show('strand.jpg');
+    expect(frame()!.querySelector('.ql-name')!.textContent).toBe('strand.jpg');
+    expect(frame()!.querySelector('img')!.getAttribute('src')).toContain('strand.jpg');
+    await picture(1600, 900);
+    expect(shapes()).toEqual([{ ratio: 1600 / 900, need: 0 }]);
+  });
+
+  it('tells the app the height a song needs', async () => {
+    await show('lied.flac');
+    await content(520);
+    expect(shapes()).toEqual([{ ratio: 0, need: 520 }]);
+  });
+
+  it('tells a shape once while it stays and again for the next look', async () => {
+    await show('strand.jpg');
+    await picture(1600, 900);
+    await show('berg.jpg');
+    await picture(1600, 900);
+    expect(shapes()).toHaveLength(1);
+    await tell({ type: 'hide' });
+    expect(frame()).toBeNull();
+    await show('berg.jpg');
+    await picture(1600, 900);
+    expect(shapes()).toHaveLength(2);
+  });
+
+  it('lays the details over the file when the app says so', async () => {
+    await show('strand.jpg', { info: true });
+    expect(frame()!.classList).toContain('with-info');
+  });
+
+  it('hands its keys to the app\'s window, but leaves a field its own', async () => {
+    await show('strand.jpg');
+    const e = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+    document.body.dispatchEvent(e);
+    const field = document.body.appendChild(document.createElement('input'));
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    await settle();
+    expect(e.defaultPrevented).toBe(true);
+    expect(heard.slice(1)).toEqual([{ type: 'key', key: ' ' }]);
+  });
+
+  it('closes from its close button', async () => {
+    await show('strand.jpg');
+    frame()!.querySelector<HTMLElement>('.ql-head button')!.click();
+    await settle();
+    expect(heard.at(-1)).toEqual({ type: 'close' });
+  });
+
+  it('moves the window when a picture is dragged, and leaves a click alone', async () => {
+    await show('strand.jpg');
+    const img = frame()!.querySelector('img')!;
+    pointer(img, 'pointerdown', 100, 100);
+    pointer(window, 'pointerup', 101, 100);
+    expect(drag).not.toHaveBeenCalled();
+    pointer(img, 'pointerdown', 100, 100);
+    pointer(window, 'pointermove', 110, 100);
+    pointer(window, 'pointermove', 130, 100);
+    expect(drag).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets a song be pulled only at its sides, since it takes the height it needs', async () => {
+    await show('strand.jpg');
+    expect(allows('n')).toBe(true);
+    await show('lied.flac');
+    await content(520);
+    expect(allows('n')).toBe(false);
+    expect(allows('e')).toBe(true);
+  });
+});

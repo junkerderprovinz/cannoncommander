@@ -13,13 +13,18 @@ const texts = import.meta.glob<Texts>('./*/{de,en}.json', { eager: true, import:
 const modules = import.meta.glob<Setup>('./*/index.ts', { eager: true });
 const desktopModules = import.meta.env.DESKTOP ? import.meta.glob<Setup>('./*/desktop.ts') : {};
 
-export function loadFeatures() {
+// A page that shows one feature on its own, such as the quick look's window, needs the texts without the features.
+export function addFeatureTexts() {
   const byFeature: Record<string, Record<string, Texts>> = {};
   for (const [file, table] of Object.entries(texts)) {
     const [, name, lang] = file.match(/^\.\/([^/]+)\/(de|en)\.json$/)!;
     (byFeature[name!] ??= {})[lang!] = table;
   }
   for (const [name, t] of Object.entries(byFeature)) addMessages(name, t as never);
+}
+
+export function loadFeatures() {
+  addFeatureTexts();
   for (const mod of Object.values(modules)) mod.default();
   if (import.meta.env.DESKTOP) watch(() => host.desktop, (desktop) => { if (desktop) void loadDesktopFeatures(); }, { immediate: true });
 }

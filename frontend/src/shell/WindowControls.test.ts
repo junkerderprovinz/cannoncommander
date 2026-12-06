@@ -2,7 +2,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { createApp, nextTick } from 'vue';
 import { host } from '@/core/host';
 import { addMessages, setLanguage } from '@/i18n';
-import { drawsOwnFrame, edgeAt } from './frame';
+import { drawsOwnFrame, edgeAt, resizeFromEdges } from './frame';
 import WindowControls from './WindowControls.vue';
 
 beforeAll(() => {
@@ -30,6 +30,24 @@ describe('the window frame', () => {
     expect(edgeAt(990, 598, 1000, 600)).toBe('se');
     expect(edgeAt(2, 10, 1000, 600)).toBe('nw');
     expect(edgeAt(10, 10, 1000, 600)).toBe('');
+  });
+});
+
+describe('resizing from the edges', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('leaves the edges alone that it is told to', () => {
+    const posted: string[] = [];
+    vi.stubGlobal('chrome', { webview: { postMessage: (m: string) => posted.push(m) } });
+    const stop = resizeFromEdges((edge) => edge !== 's');
+    const at = (type: string, y: number) => dispatchEvent(new PointerEvent(type, { clientX: 500, clientY: y, button: 0, cancelable: true }));
+    at('pointermove', innerHeight - 1);
+    at('pointerdown', innerHeight - 1);
+    expect(document.body.style.cursor).toBe('');
+    at('pointermove', 1);
+    at('pointerdown', 1);
+    expect(posted).toEqual(['wails:resize:n-resize']);
+    stop();
   });
 });
 
