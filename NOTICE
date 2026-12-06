@@ -30,6 +30,13 @@ Contributors, licensed under the ISC License; the full text is in
 LICENSES/ISC-Lucide.txt. The line drawing of the home folder in
 frontend/src/core/glyphs.ts is Lucide's house.
 
+The desktop app brings MuPDF's mutool (https://mupdf.com), Copyright Artifex
+Software, Inc., licensed under the GNU Affero General Public License v3.0 or
+later. Its licence comes with it as COPYING.txt in the mupdf module, and the
+container installs mupdf-tools from Alpine Linux. Builds with the mupdf tag
+link MuPDF through go-fitz (https://github.com/gen2brain/go-fitz). The source
+of every MuPDF release is at https://mupdf.com/releases.
+
 The desktop app for Windows brings Ghostscript (https://ghostscript.com),
 Copyright Artifex Software, Inc., licensed under the GNU Affero General Public
 License v3.0 or later. Its licence comes with it as COPYING in the ghostscript
