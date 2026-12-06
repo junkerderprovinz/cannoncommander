@@ -8,3 +8,9 @@
 .row:has(.bk-damaged) .name .t { color: var(--status-fail-text, #ff8389); }
 .row .name .glim-pill.bk-damaged { margin-inline-start: .5rem; height: 1.2rem; font-size: 11px; }
 @media (max-width: 760px) { .at-row { grid-template-columns: 1.75rem minmax(0, 1fr) auto; } .at-row .bar, .at-row .glim-pill.glim-num { display: none; } }
+.bk-lands { display: flex; align-items: center; gap: .3rem; min-width: 0; }
+.bk-lands .bk-arrow { width: 1rem; height: 1rem; flex: none; }
+.bk-lands .bk-arrow svg { width: .75rem; height: .75rem; }
+.bk-lands .glim-pill { flex: none; }
+/* The switch needs only its own width, which leaves the choice beside it room for its words. */
+.bk-xopts { grid-template-columns: max-content auto max-content minmax(0, 1fr); }

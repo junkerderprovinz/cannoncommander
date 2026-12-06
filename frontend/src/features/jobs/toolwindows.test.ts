@@ -1,5 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type Component, createApp, nextTick } from 'vue';
 import type { Item } from '@/api/client';
 import { type Job, ops } from '@/api/ops';
 import { run } from '@/core/actions';
@@ -115,6 +116,43 @@ describe('a tool window that starts a job', () => {
     useJobs().upsert(job('pack', { state: 'done', result: { path: HERE + '/Urlaub.zip' } }));
     expect(winStack).toHaveLength(0);
     expect(toasts.filter((t) => t.kind === 'ok').map((t) => t.act?.label)).toEqual(['Pfad kopieren']);
+  });
+});
+
+// The body as the window draws it, so its layout can be looked at.
+async function body() {
+  const w = top(), host = document.body.appendChild(document.createElement('div'));
+  createApp(w.body as Component, w.props).mount(host);
+  for (let i = 0; i < 3; i++) await nextTick();
+  return host;
+}
+// Two rows stand side by side in a group of two columns unless one of them spans both.
+const sameRow = (el: Element, a: string, b: string) => {
+  const [ra, rb] = [a, b].map((s) => el.querySelector(s)!.closest('.glim-field-row')!);
+  const group = ra.parentElement!;
+  return group === rb.parentElement && group.style.getPropertyValue('--field-columns') === '2' && ![ra, rb].some((r) => r.classList.contains('glim-field-row--wide'));
+};
+
+describe('the pack and unpack windows', () => {
+  it('Entpacken opens wide with one line about the archive and no section headings', async () => {
+    pick('Urlaub.zip');
+    run('unpack');
+    expect(top().wide).toBe(true);
+    const el = await body();
+    expect(el.querySelector('.glim-subcard-title')).toBeNull();
+    expect(el.querySelector('.xsheet')!.textContent).toContain('Urlaub.zip');
+    expect(sameRow(el, '#x-own', '#x-clash')).toBe(true);
+  });
+
+  it('Verpacken opens wide with one line about what it packs and no section headings', async () => {
+    pick('Urlaub.jpg');
+    run('pack');
+    expect(top().wide).toBe(true);
+    const el = await body();
+    expect(el.querySelector('.glim-subcard-title')).toBeNull();
+    expect(el.querySelector('.xsheet')!.textContent).toContain('Urlaub.jpg');
+    expect(sameRow(el, '#k-fmt', '#k-level')).toBe(true);
+    expect(sameRow(el, '#k-name', '#k-pw')).toBe(true);
   });
 });
 

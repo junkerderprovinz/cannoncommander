@@ -48,7 +48,7 @@ function packWindow() {
   });
   packFormats().then((can) => { if (can.length) st.formats = st.formats.filter((f) => can.includes(f)); });
   const w = win({
-    title: t('archive.pack'), cls: 'bk', body: PackBody, props: { st },
+    title: t('archive.pack'), wide: true, cls: 'bk xwin', body: PackBody, props: { st },
     foot: [{ start: ' ' }, cancelBtn(), { label: t('archive.pack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.file) return false;
       const dest = clean(st.dest);
@@ -91,7 +91,7 @@ function unpackWindow() {
     });
   }
   const w = win({
-    title: t('archive.unpack'), cls: 'bk', body: UnpackBody, props: { st },
+    title: t('archive.unpack'), wide: true, cls: 'bk xwin', body: UnpackBody, props: { st },
     foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('archive.unpack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.ok) return false;
       const dest = clean(st.dest);
