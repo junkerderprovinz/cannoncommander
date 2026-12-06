@@ -60,7 +60,7 @@ Forgot where something is? ++ctrl+k++ opens the command search. Type a few lette
 | Clear it | ++minus++ |
 | Mark everything | ++ctrl+a++ |
 
-A right click on a file opens its context menu with the commands that fit it.
+A right click on a file opens its [context menu](context-menu.md) with the commands that fit it. ++shift++ and a right click show the rarer ones too.
 
 ## Unraid in view {#unraid}
 

@@ -18,7 +18,7 @@ Any of these opens one in the current folder:
 
 - type `bash`, `cmd`, `terminal` or `powershell` into the path field (++ctrl+l++) and press ++enter++,
 - **Tools > Open terminal here**,
-- **Open terminal here** in the context menu of the list.
+- **Open terminal here** in the context menu of the list, which shows it after a right click with ++shift++.
 
 Until the switch is on, CannonCommander says so and offers a way to the settings.
 

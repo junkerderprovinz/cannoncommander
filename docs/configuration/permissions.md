@@ -34,6 +34,6 @@ The window also shows whether the file lies on the cache or the array, and its o
 
 ## Set permissions the Unraid way {#unraid}
 
-Files a container wrote as root can lock out your SMB users. **Tools > Set permissions the Unraid way**, or the same entry in the context menu, gives the marked files to `nobody:users` with the rights Unraid uses for its shares. It runs as a job.
+Files a container wrote as root can lock out your SMB users. **Tools > Set permissions the Unraid way**, or the same entry in the context menu after a right click with ++shift++, gives the marked files to `nobody:users` with the rights Unraid uses for its shares. It runs as a job.
 
 ![The Tools menu: search, compare and sync, duplicates, clean up, disk usage, gather a folder, set permissions the Unraid way, jobs, remotes and spin disks down.](../assets/screenshots/menu-tools.png)

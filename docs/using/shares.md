@@ -20,7 +20,7 @@ Send someone a link to a file or a folder. They open it in their browser without
 
 ## Share files from several folders {#collection}
 
-1. Mark files, in as many folders or search results as you like, and pick **Into the collection** in the context menu.
+1. Mark files, in as many folders or search results as you like, and pick **Into the collection** in the context menu, which shows it after a right click with ++shift++.
 2. Choose **File > Collection** to see what is in it.
 3. **Share together** makes one link. The visitor sees one folder with all the files side by side. The files stay where they are.
 
