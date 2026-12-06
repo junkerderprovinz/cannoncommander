@@ -148,7 +148,7 @@ func (h handlers) page(w http.ResponseWriter, r *http.Request) error {
 		w.WriteHeader(http.StatusNotModified)
 		return nil
 	}
-	data, err := h.s.Page(r.Context(), loc.Real, page, width)
+	data, pages, err := h.s.Page(r.Context(), loc.Real, page, width)
 	if err != nil {
 		hdr.Del("ETag")
 		hdr.Del("Cache-Control")
@@ -161,6 +161,7 @@ func (h handlers) page(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	hdr.Set("Content-Type", "image/png")
+	hdr.Set("X-Page-Count", strconv.Itoa(pages))
 	hdr.Set("X-Content-Type-Options", "nosniff")
 	w.WriteHeader(http.StatusOK)
 	_, err = w.Write(data)

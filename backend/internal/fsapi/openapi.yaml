@@ -300,7 +300,7 @@ paths:
       description: |
         Draws a page with MuPDF as a PNG of the given width. Works for PDF,
         XPS, EPUB, CBZ, FB2 and MOBI, and for office files as far as MuPDF
-        reads them. The number of pages is the pages column of fs/meta.
+        reads them. X-Page-Count tells how many pages the document has.
         Needs the download right. A client that adds the file's mtime as v
         may cache the answer for good.
       parameters:
@@ -328,6 +328,11 @@ paths:
       responses:
         "200":
           description: The page.
+          headers:
+            X-Page-Count:
+              description: How many pages the document has.
+              schema:
+                type: integer
           content:
             image/png:
               schema:

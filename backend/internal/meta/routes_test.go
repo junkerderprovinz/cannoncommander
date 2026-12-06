@@ -140,6 +140,9 @@ func TestPageDrawsAPDF(t *testing.T) {
 	if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "image/png" {
 		t.Fatalf("status %d %s: %s", rec.Code, rec.Header().Get("Content-Type"), rec.Body)
 	}
+	if got := rec.Header().Get("X-Page-Count"); got != "2" {
+		t.Errorf("page count %q, want 2", got)
+	}
 	etag := rec.Header().Get("ETag")
 	req := httptest.NewRequest(http.MethodGet, "/fs/page?path=/mnt/user/docs/steuer.pdf&page=1&width=200&v=1", nil)
 	req.Header.Set("X-User", "jdp")

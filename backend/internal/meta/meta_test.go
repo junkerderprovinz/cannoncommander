@@ -348,14 +348,17 @@ func TestDocumentsThroughMuPDF(t *testing.T) {
 	expect(t, valuesOf(t, s, p, "pages", "doctitle", "author", "subject", "app", "encrypted"), Values{
 		"pages": int64(2), "doctitle": "Steuer 2025", "author": "jdp", "subject": "Belege", "app": "LibreOffice Writer", "encrypted": false,
 	})
-	png, err := s.Page(context.Background(), p, 2, 300)
+	png, pages, err := s.Page(context.Background(), p, 2, 300)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if pages != 2 {
+		t.Errorf("%d pages, want 2", pages)
 	}
 	if !bytes.HasPrefix(png, []byte("\x89PNG")) {
 		t.Errorf("page 2 is not a PNG: % x", png[:min(8, len(png))])
 	}
-	if _, err := s.Page(context.Background(), p, 3, 300); err == nil {
+	if _, _, err := s.Page(context.Background(), p, 3, 300); err == nil {
 		t.Error("page 3 of 2 was drawn")
 	}
 }
