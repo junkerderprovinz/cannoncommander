@@ -4211,7 +4211,9 @@
     "optical": "Unidade de DVD",
     "network": "Unidade de rede",
     "shareOn": "{share} em {server}",
-    "volume": "Volume de {size}"
+    "volume": "Volume de {size}",
+    "rename": "Mudar o nome da unidade",
+    "renameHint": "Um campo vazio repõe o nome habitual"
   },
   "files": {
     "freeOn": "{name}: {size} livres",

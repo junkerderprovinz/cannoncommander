@@ -4069,7 +4069,9 @@
     "optical": "درایو DVD",
     "network": "درایو شبکه",
     "shareOn": "{share} روی {server}",
-    "volume": "حجم {size}"
+    "volume": "حجم {size}",
+    "rename": "تغییر نام درایو",
+    "renameHint": "خانهٔ خالی نام همیشگی را برمی‌گرداند"
   },
   "files": {
     "freeOn": "{name}: {size} آزاد",

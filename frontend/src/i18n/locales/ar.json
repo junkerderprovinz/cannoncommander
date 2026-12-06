@@ -4637,7 +4637,9 @@
     "optical": "محرك أقراص DVD",
     "network": "محرك أقراص الشبكة",
     "shareOn": "{share} على {server}",
-    "volume": "وحدة تخزين {size}"
+    "volume": "وحدة تخزين {size}",
+    "rename": "إعادة تسمية محرك الأقراص",
+    "renameHint": "يعيد الحقل الفارغ الاسم المعتاد"
   },
   "files": {
     "freeOn": "{name}: {size} متاحة",

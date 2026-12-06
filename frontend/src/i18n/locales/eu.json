@@ -4060,7 +4060,9 @@
     "optical": "DVD unitatea",
     "network": "Sareko unitatea",
     "shareOn": "{share} {server} zerbitzarian",
-    "volume": "{size}eko bolumena"
+    "volume": "{size}eko bolumena",
+    "rename": "Aldatu unitatearen izena",
+    "renameHint": "Eremu hutsak ohiko izena itzultzen du"
   },
   "files": {
     "freeOn": "{name}: {size} libre",

@@ -4069,7 +4069,9 @@
     "optical": "DVD Sürücüsü",
     "network": "Ağ Sürücüsü",
     "shareOn": "{server} üzerindeki {share}",
-    "volume": "{size} birim"
+    "volume": "{size} birim",
+    "rename": "Sürücüyü yeniden adlandır",
+    "renameHint": "Boş bırakılırsa olağan ad geri gelir"
   },
   "files": {
     "freeOn": "{name}: {size} boş",

@@ -4353,7 +4353,9 @@
     "optical": "Jednotka DVD",
     "network": "Síťová jednotka",
     "shareOn": "{share} na {server}",
-    "volume": "Svazek {size}"
+    "volume": "Svazek {size}",
+    "rename": "Přejmenovat jednotku",
+    "renameHint": "Prázdné pole vrátí obvyklý název"
   },
   "files": {
     "freeOn": "{name}: volných {size}",

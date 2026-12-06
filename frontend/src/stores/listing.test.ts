@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api, ApiError, type Listing } from '@/api/client';
 import { emit, watch } from '@/api/sse';
+import { prefs } from '@/core/prefs';
 import { useListing } from './listing';
 
 vi.mock('@/api/sse', async (original) => ({ ...(await original<typeof import('@/api/sse')>()), watch: vi.fn() }));
@@ -221,5 +222,21 @@ describe('the name of a place', () => {
     L.trees.set('/C/Users', [{ name: 'Public', path: '/C/Users/Public', hasDirs: true }]);
     expect(L.placeLabel('/C/Users/Public')).toBe('Öffentlich');
     expect(L.placeLabel('/C/Users/Anna')).toBeUndefined();
+  });
+});
+
+describe('a drive the person names', () => {
+  it("carries the name in the tree and the listing at once, and the computer's own name once it is taken back", async () => {
+    vi.spyOn(api, 'fsTree').mockResolvedValue({ path: '/', items: [{ name: 'D', path: '/D', hasDirs: true, kind: 'fixed', label: 'Volume' }] });
+    vi.spyOn(api, 'fsList').mockResolvedValue({ ...listing('/D', []), volume: { path: '/D', label: 'Volume', kind: 'fixed', free: 1, total: 2 } });
+    const L = useListing();
+    await L.tree('/');
+    await L.load('/D');
+    prefs.driveNames = { '/D': 'Daten' };
+    await settle();
+    expect([L.placeOf('/D')?.label, L.lists.get('/D')?.volume?.label]).toEqual(['Daten (D:)', 'Daten (D:)']);
+    prefs.driveNames = {};
+    await settle();
+    expect([L.placeOf('/D')?.label, L.lists.get('/D')?.volume?.label]).toEqual(['Volume (D:)', 'Volume (D:)']);
   });
 });

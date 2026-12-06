@@ -4069,7 +4069,9 @@
     "optical": "DVD-enhet",
     "network": "Nätverksenhet",
     "shareOn": "{share} på {server}",
-    "volume": "{size}-volym"
+    "volume": "{size}-volym",
+    "rename": "Byt namn på enheten",
+    "renameHint": "Ett tomt fält ger tillbaka det vanliga namnet"
   },
   "files": {
     "freeOn": "{name}: {size} ledigt",

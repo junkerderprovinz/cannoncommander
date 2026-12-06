@@ -1,4 +1,5 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { prefs } from '@/core/prefs';
 import { addMessages, setLanguage } from '@/i18n';
 import { driveName, freeText } from './drives';
 
@@ -33,5 +34,17 @@ describe('the free space in the footer', () => {
   it('names a drive of the computer and leaves a source of the server unnamed', () => {
     expect(freeText({ path: '/run/user/1000/gvfs/smb-share:server=localhost,share=ccshare', label: 'ccshare auf localhost', kind: 'network', free: 22 * 2 ** 30, total: 40 * 2 ** 30 })).toMatch(/^ccshare auf localhost: 22.* frei$/);
     expect(freeText({ path: '/mnt/user', label: 'Shares', free: 2 ** 30, total: 2 ** 31 })).toMatch(/^1.* frei$/);
+  });
+});
+
+describe('a drive the person named', () => {
+  afterEach(() => { prefs.driveNames = {}; });
+
+  it('goes by that name with its letter beside it', () => {
+    prefs.driveNames = { '/D': 'Daten', '/Z': 'NAS Medien', '/run/media/jdp/URLAUB': 'Fotostick' };
+    expect(driveName({ path: '/D', label: 'Volume', kind: 'fixed' })).toBe('Daten (D:)');
+    expect(driveName({ path: '/Z', kind: 'network', remote: '\\nas\daten' })).toBe('NAS Medien (Z:)');
+    expect(driveName({ path: '/run/media/jdp/URLAUB', kind: 'removable', label: 'URLAUB' })).toBe('Fotostick');
+    expect(driveName({ path: '/C', label: 'Windows', kind: 'fixed' })).toBe('Windows (C:)');
   });
 });

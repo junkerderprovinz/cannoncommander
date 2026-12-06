@@ -1,11 +1,12 @@
 // Folder contents, the folder tree, metadata columns and search hits, cached by path. A copy is asked for again with
 // its ETag, and an fs.changed event about a folder on screen reads it again at once.
 import { defineStore } from 'pinia';
-import { reactive, shallowReactive } from 'vue';
+import { reactive, shallowReactive, watch as follow } from 'vue';
 import { api, ApiError, type Item, type Listing } from '@/api/client';
 import { on, type ServerEvent, watch } from '@/api/sse';
-import type { TreeItem } from '@/api/types';
+import type { TreeItem, Volume } from '@/api/types';
 import { windowsPaths } from '@/core/host';
+import { prefs } from '@/core/prefs';
 import { driveName } from '@/files/drives';
 import type { MetaValue } from '@/files/entries';
 import { join, parent, split } from '@/files/paths';
@@ -33,12 +34,25 @@ export const useListing = defineStore('listing', () => {
   let shown: string[] = [];
   let measuring: ReturnType<typeof setTimeout> | undefined;
 
+  // What the computer calls each drive, so its name comes back when the person takes theirs away.
+  const given = new Map<string, string | undefined>();
+  function drive<T extends TreeItem | Volume>(d: T): T {
+    given.set(d.path, d.label);
+    return { ...d, label: driveName(d) };
+  }
+  function relabel() {
+    const again = <T extends TreeItem | Volume>(d: T): T => ({ ...d, label: driveName({ ...d, label: given.get(d.path) }) });
+    for (const [p, items] of trees) if (items.some((k) => k.kind)) trees.set(p, items.map((k) => (k.kind ? again(k) : k)));
+    for (const [p, l] of lists) if (l.volume?.kind) lists.set(p, { ...l, volume: again(l.volume) });
+  }
+  follow(() => prefs.driveNames, relabel);
+
   async function load(path: string): Promise<Listing> {
     if (pending.has(path)) return pending.get(path)!;
     const have = lists.get(path);
     const job = api.fsList(path, have?.etag)
       .then((fresh) => {
-        if (fresh?.volume?.kind) fresh.volume = { ...fresh.volume, label: driveName(fresh.volume) };
+        if (fresh?.volume?.kind) fresh.volume = drive(fresh.volume);
         const next = fresh ?? have!;
         lists.set(path, next);
         failedTrees.delete(path);
@@ -54,7 +68,7 @@ export const useListing = defineStore('listing', () => {
     return job;
   }
 
-  const named = (items: TreeItem[]) => items.map((k) => (k.kind ? { ...k, label: driveName(k) } : k.path === '/net' && windowsPaths() ? { ...k, label: t('files.network') } : k));
+  const named = (items: TreeItem[]) => items.map((k) => (k.kind ? drive(k) : k.path === '/net' && windowsPaths() ? { ...k, label: t('files.network') } : k));
 
   // Reads a folder's subfolders again and swaps them in once they arrive, so the tree keeps its rows meanwhile and
   // nothing below them moves.

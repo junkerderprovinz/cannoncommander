@@ -4069,7 +4069,9 @@
     "optical": "DVD устройство",
     "network": "Мрежово устройство",
     "shareOn": "{share} на {server}",
-    "volume": "Том от {size}"
+    "volume": "Том от {size}",
+    "rename": "Преименувай устройството",
+    "renameHint": "Празното поле връща обичайното име"
   },
   "files": {
     "freeOn": "{name}: {size} свободни",

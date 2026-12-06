@@ -3927,7 +3927,9 @@
     "optical": "DVD 驱动器",
     "network": "网络驱动器",
     "shareOn": "{server} 上的 {share}",
-    "volume": "{size} 卷"
+    "volume": "{size} 卷",
+    "rename": "重命名驱动器",
+    "renameHint": "留空即恢复默认名称"
   },
   "files": {
     "freeOn": "{name}：可用 {size}",

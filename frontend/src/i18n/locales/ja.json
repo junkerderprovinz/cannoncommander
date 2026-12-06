@@ -3927,7 +3927,9 @@
     "optical": "DVD ドライブ",
     "network": "ネットワーク ドライブ",
     "shareOn": "{server} 上の {share}",
-    "volume": "{size} ボリューム"
+    "volume": "{size} ボリューム",
+    "rename": "ドライブ名の変更",
+    "renameHint": "空欄にすると通常の名前に戻ります"
   },
   "files": {
     "freeOn": "{name}: 空き {size}",

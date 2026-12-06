@@ -5,10 +5,13 @@ import { admin, type Device, type IndexState, type Source } from '@/api/admin';
 import { run } from '@/core/actions';
 import { fmtSize } from '@/core/format';
 import { G, glyphComponent } from '@/core/glyphs';
+import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { go } from '@/core/views';
 import { win } from '@/core/windows';
 import { ago, attempt, c, cn, confirmWin, fail, soon } from '@/features/config/shared';
+import { renameDrive, sourceDrive } from '@/files/driveNames';
+import { t } from '@/i18n';
 import { rowAction, rowMenu } from '@/ui/kit';
 import SourceWin from '../wins/SourceWin.vue';
 
@@ -60,11 +63,20 @@ async function reindex(s?: Source) {
   await load();
 }
 
-// A source is read again only once it has an index and nothing reads it at the moment.
-const sourceMenu = (s: Source) => rowMenu(
-  hasIndex(s) && !busy(stateOf(s)) && [c('sources.reindex'), 'IconRefresh', () => reindex(s)],
-  [c('remove'), 'IconTrash', () => remove(s)],
-);
+// A source is read again only once it has an index and nothing reads it at the moment. One that is a whole drive can
+// give the drive a name of its own.
+function sourceMenu(s: Source) {
+  const drive = sourceDrive(s.path);
+  return rowMenu(
+    hasIndex(s) && !busy(stateOf(s)) && [c('sources.reindex'), 'IconRefresh', () => reindex(s)],
+    !!drive && [t('drives.rename'), 'IconPencil', () => renameDrive(drive)],
+    [c('remove'), 'IconTrash', () => remove(s)],
+  );
+}
+const driveLabel = (s: Source) => {
+  const drive = sourceDrive(s.path);
+  return drive && prefs.driveNames[drive];
+};
 function edit(s: Source | null) {
   win({ title: s ? c('sources.edit') : c('sources.add'), body: SourceWin, props: { source: s, all: sources.value, saved: load } });
 }
@@ -89,6 +101,7 @@ function remove(s: Source) {
         <template #tile><G :n="glyph(s)" /></template>
         <template #badges>
           <Pill class="mono">{{ s.path }}</Pill>
+          <Pill v-if="driveLabel(s)">{{ driveLabel(s) }}</Pill>
           <Pill v-if="busy(stateOf(s))" class="run">{{ c('sources.readingPill') }}</Pill>
           <template v-else-if="hasIndex(s)"><Pill>{{ fmtSize(stateOf(s)!.size) }}</Pill><Pill class="glim-num">{{ cn(stateOf(s)!.files, 'sources.files') }}</Pill></template>
           <Pill v-else tone="state">{{ c('sources.noIndex') }}</Pill>

@@ -4211,7 +4211,9 @@
     "optical": "כונן DVD",
     "network": "כונן רשת",
     "shareOn": "{share} על {server}",
-    "volume": "אמצעי אחסון בגודל {size}"
+    "volume": "אמצעי אחסון בגודל {size}",
+    "rename": "שינוי שם הכונן",
+    "renameHint": "שדה ריק מחזיר את השם הרגיל"
   },
   "files": {
     "freeOn": "{name}: {size} פנויים",

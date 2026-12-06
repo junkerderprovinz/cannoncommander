@@ -7,6 +7,7 @@ import { newTab, usePanels } from '@/stores/panels';
 import { useUser } from '@/stores/user';
 import { addBookmark, copyInternalLink, unpin } from './bookmarks';
 import { COLUMN_GROUPS, COLUMNS, columnLabel, Columns } from './columns';
+import { isDrive, renameDrive } from './driveNames';
 import { inArchive, join } from './paths';
 
 export function folderItems(path: string): MenuItem[] {
@@ -17,6 +18,7 @@ export function folderItems(path: string): MenuItem[] {
     { id: 'folderOther', label: t('ctx.openOther'), g: 'IconPaneSend', run: () => { prefs.dual = true; F.go(path, F.other()); } },
     { id: 'folderTab', label: t('ctx.openTab'), g: 'IconAdd', run: () => { const p = F.P(); p.tabs.push(newTab(path)); p.cur = p.tabs.length - 1; } },
     pinned ? { label: t('side.unpin'), g: 'IconUnlink', run: () => unpin(pinned) } : { id: 'folderBookmark', label: t('ctx.addBookmark'), g: 'IconStar', run: () => addBookmark(path) },
+    ...(isDrive(path) ? [{ id: 'driveRename', label: t('drives.rename'), g: 'IconPencil', run: () => renameDrive(path) }] : []),
   ];
 }
 

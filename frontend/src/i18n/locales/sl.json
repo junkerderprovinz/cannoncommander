@@ -4353,7 +4353,9 @@
     "optical": "Pogon DVD",
     "network": "Omrežni pogon",
     "shareOn": "{share} na {server}",
-    "volume": "Nosilec {size}"
+    "volume": "Nosilec {size}",
+    "rename": "Preimenuj pogon",
+    "renameHint": "Prazno polje vrne običajno ime"
   },
   "files": {
     "freeOn": "{name}: {size} prosto",

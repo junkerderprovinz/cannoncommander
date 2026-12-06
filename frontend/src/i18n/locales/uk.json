@@ -4353,7 +4353,9 @@
     "optical": "DVD-дисковод",
     "network": "Мережний диск",
     "shareOn": "{share} на {server}",
-    "volume": "Том {size}"
+    "volume": "Том {size}",
+    "rename": "Перейменувати диск",
+    "renameHint": "Порожнє поле поверне звичайну назву"
   },
   "files": {
     "freeOn": "{name}: вільно {size}",
