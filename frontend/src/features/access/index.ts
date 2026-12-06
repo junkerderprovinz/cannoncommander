@@ -3,6 +3,7 @@ import { nextTick, watch } from 'vue';
 import { action, run } from '@/core/actions';
 import { say } from '@/core/announce';
 import { fmtSize } from '@/core/format';
+import { typing } from '@/core/keyboard';
 import { prefs, setPref } from '@/core/prefs';
 import { go as goView, view } from '@/core/views';
 import { addTo } from '@/core/extend';
@@ -82,10 +83,11 @@ export default function setup() {
   action('focusRight', { label: tl('access.focusRight'), g: 'IconPaneRight', key: 'Alt+3', run: () => toList(1) });
   action('focusJobs', { label: tl('access.focusJobs'), g: 'IconQueued', key: 'Alt+4', run: toJobs });
 
-  // In the sidebar the arrows walk its rows; the frame's keys would move the list's cursor instead.
+  // In the sidebar the arrows walk its rows; the frame's keys would move the list's cursor instead. A field in a row,
+  // as when a drive is renamed, keeps its keys.
   document.addEventListener('keydown', (e) => {
     const row = (e.target as Element | null)?.closest?.<HTMLElement>('#side .glim-nav-row');
-    if (!row || e.altKey || e.ctrlKey) return;
+    if (!row || e.altKey || e.ctrlKey || typing(e.target)) return;
     const rows = [...document.querySelectorAll<HTMLElement>('#side .glim-nav-row')], i = rows.indexOf(row);
     const to = ({ ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: rows.length - 1 } as Record<string, number>)[e.key];
     if (to !== undefined) pressOf(rows[Math.max(0, Math.min(rows.length - 1, to))]!).focus();
