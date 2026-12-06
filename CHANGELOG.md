@@ -12,6 +12,7 @@ CannonCommander moves to ParleyPort 1.4.9, and the Flatpak builds against its ow
 
 - **The sign-in comes from ParleyPort 1.4.9.** Its one fix is for the fortress, which CannonCommander does not use, so signing in works just as before.
 - **A steadier Flatpak build.** The build installs the GNOME SDK for its own user instead of updating the copy in the build image, where the update could fail with "Invalid cross-device link".
+- **The installer follows PommelPorter 1.3.1.** Its window takes GlimStone 5.0.5 and looks just as before.
 - **Fresh building blocks.** The image moves to Alpine 3.25 and golang.org/x/crypto to 0.60.0.
 
 ## v1.4.11 (2026-12-05)
