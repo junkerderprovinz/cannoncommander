@@ -2031,6 +2031,7 @@
     "howWindows": "Kad turpināsi, Windows lūgs tavu atļauju, un pēc tam CannonCommander turpinās darbu.",
     "howLinux": "Kad turpināsi, sistēma prasīs tavu paroli, un pēc tam CannonCommander turpinās darbu.",
     "declined": "Labi, bez administratora tiesībām {what} paliek, kā bija.",
+    "refused": "Pat ar administratora tiesībām CannonCommander nevar piekļūt {what}. Varbūt to tur atvērtu cita programma vai to aizsargā sistēma.",
     "go": "Turpināt"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "Administratora tiesības netika piešķirtas",
     "elevationFailed": "Palīgs ar administratora tiesībām neatbildēja",
     "elevationUnsupported": "Šajā sistēmā CannonCommander nevar pieprasīt administratora tiesības",
+    "deniedElevated": "Sistēma liedz piekļuvi pat ar administratora tiesībām",
     "expiryPast": "Derīguma termiņš ir pagātnē",
     "fileInTheWay": "Tur, kur jābūt mapei, ir fails",
     "folderInTheWay": "Traucē mape ar šādu nosaukumu",

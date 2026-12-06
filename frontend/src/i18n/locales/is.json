@@ -1964,6 +1964,7 @@
     "howWindows": "Með Halda áfram biður Windows um leyfi þitt og svo heldur CannonCommander áfram.",
     "howLinux": "Með Halda áfram biður kerfið um lykilorðið þitt og svo heldur CannonCommander áfram.",
     "declined": "Allt í lagi, án stjórnandaréttinda helst {what} eins og það var.",
+    "refused": "Jafnvel með stjórnandaréttindum kemst CannonCommander ekki að {what}. Kannski er annað forrit með það opið, eða kerfið verndar það.",
     "go": "Halda áfram"
   },
   "fetch": {
@@ -4239,6 +4240,7 @@
     "elevationDeclined": "Stjórnandaréttindi voru ekki veitt",
     "elevationFailed": "Hjálparforritið með stjórnandaréttindi svaraði ekki",
     "elevationUnsupported": "Á þessu kerfi getur CannonCommander ekki beðið um stjórnandaréttindi",
+    "deniedElevated": "Kerfið neitar aðgangi jafnvel með stjórnandaréttindum",
     "expiryPast": "Gildistíminn er liðinn",
     "fileInTheWay": "Skrá er þar sem mappa á að vera",
     "folderInTheWay": "Mappa með þessu heiti er fyrir",

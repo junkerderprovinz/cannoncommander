@@ -1897,6 +1897,7 @@
     "howWindows": "続行すると Windows が許可を求め、その後 CannonCommander が処理を続けます。",
     "howLinux": "続行するとシステムがパスワードを求め、その後 CannonCommander が処理を続けます。",
     "declined": "わかりました。管理者権限がないため、{what} はそのままです。",
+    "refused": "管理者権限があっても CannonCommander は {what} にアクセスできません。ほかのプログラムが開いているか、システムが保護している可能性があります。",
     "go": "続行"
   },
   "fetch": {
@@ -4094,6 +4095,7 @@
     "elevationDeclined": "管理者権限が与えられませんでした",
     "elevationFailed": "管理者権限で動くヘルパーが応答しませんでした",
     "elevationUnsupported": "このシステムでは CannonCommander は管理者権限を要求できません",
+    "deniedElevated": "管理者権限があってもシステムがアクセスを拒否しています",
     "expiryPast": "有効期限が過去の日付です",
     "fileInTheWay": "フォルダーがあるべき場所にファイルがあります",
     "folderInTheWay": "同じ名前のフォルダーがあります",

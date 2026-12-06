@@ -2031,6 +2031,7 @@
     "howWindows": "Con Continua, Windows ti chiede il permesso e poi CannonCommander va avanti.",
     "howLinux": "Con Continua, il sistema ti chiede la password e poi CannonCommander va avanti.",
     "declined": "Va bene, senza diritti di amministratore {what} resta com'era.",
+    "refused": "Nemmeno con i diritti di amministratore CannonCommander riesce ad accedere a {what}. Forse un altro programma lo tiene aperto, oppure il sistema lo protegge.",
     "go": "Continua"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "I diritti di amministratore non sono stati concessi",
     "elevationFailed": "L'assistente con i diritti di amministratore non ha risposto",
     "elevationUnsupported": "Su questo sistema CannonCommander non può chiedere i diritti di amministratore",
+    "deniedElevated": "Il sistema nega l'accesso anche con i diritti di amministratore",
     "expiryPast": "La data di scadenza è nel passato",
     "fileInTheWay": "Dove dovrebbe stare una cartella c'è un file",
     "folderInTheWay": "Una cartella con questo nome è d'intralcio",

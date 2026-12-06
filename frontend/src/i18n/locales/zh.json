@@ -1897,6 +1897,7 @@
     "howWindows": "点击继续后，Windows 会请求你的许可，然后 CannonCommander 接着完成。",
     "howLinux": "点击继续后，系统会询问你的密码，然后 CannonCommander 接着完成。",
     "declined": "好的，没有管理员权限，{what} 保持原样。",
+    "refused": "即使有管理员权限，CannonCommander 也无法访问 {what}。可能有其他程序正打开着它，或者系统在保护它。",
     "go": "继续"
   },
   "fetch": {
@@ -4094,6 +4095,7 @@
     "elevationDeclined": "未授予管理员权限",
     "elevationFailed": "具有管理员权限的辅助程序没有响应",
     "elevationUnsupported": "CannonCommander 无法在此系统上请求管理员权限",
+    "deniedElevated": "即使有管理员权限，系统也拒绝访问",
     "expiryPast": "过期日期已经过去",
     "fileInTheWay": "应该是文件夹的位置上有一个文件",
     "folderInTheWay": "有一个同名文件夹挡住了",

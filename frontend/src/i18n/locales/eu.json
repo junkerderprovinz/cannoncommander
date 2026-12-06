@@ -2426,6 +2426,7 @@
     "howWindows": "Jarraitu sakatuta, Windowsek zure baimena eskatuko du, eta gero CannonCommanderrek jarraituko du.",
     "howLinux": "Jarraitu sakatuta, sistemak zure pasahitza eskatuko du, eta gero CannonCommanderrek jarraituko du.",
     "declined": "Ados, administratzaile-baimenik gabe {what} zegoen bezala geratzen da.",
+    "refused": "Administratzaile-baimenekin ere CannonCommander-ek ezin du {what} atzitu. Agian beste programa batek irekita dauka, edo sistemak babesten du.",
     "go": "Jarraitu"
   },
   "fetch": {
@@ -4230,6 +4231,7 @@
     "elevationDeclined": "Ez dira administratzaile-baimenak eman",
     "elevationFailed": "Administratzaile-baimenak dituen laguntzaileak ez du erantzun",
     "elevationUnsupported": "Sistema honetan CannonCommanderrek ezin ditu administratzaile-baimenak eskatu",
+    "deniedElevated": "Sistemak sarbidea ukatzen du administratzaile-baimenekin ere",
     "expiryPast": "Iraungitze-data iraganean dago",
     "fileInTheWay": "Karpeta bat egon beharko lukeen lekuan fitxategi bat dago",
     "folderInTheWay": "Izen hori duen karpeta bat oztopo da",

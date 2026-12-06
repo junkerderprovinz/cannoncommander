@@ -1964,6 +1964,7 @@
     "howWindows": "Kun jatkat, Windows pyytää lupaasi ja sitten CannonCommander jatkaa.",
     "howLinux": "Kun jatkat, järjestelmä kysyy salasanaasi ja sitten CannonCommander jatkaa.",
     "declined": "Selvä, ilman järjestelmänvalvojan oikeuksia {what} pysyy ennallaan.",
+    "refused": "CannonCommander ei pääse kohteeseen {what} edes järjestelmänvalvojan oikeuksilla. Ehkä jokin toinen ohjelma pitää sitä auki, tai järjestelmä suojaa sitä.",
     "go": "Jatka"
   },
   "fetch": {
@@ -4239,6 +4240,7 @@
     "elevationDeclined": "Järjestelmänvalvojan oikeuksia ei myönnetty",
     "elevationFailed": "Järjestelmänvalvojan oikeuksin toimiva apuohjelma ei vastannut",
     "elevationUnsupported": "Tässä järjestelmässä CannonCommander ei voi pyytää järjestelmänvalvojan oikeuksia",
+    "deniedElevated": "Järjestelmä estää pääsyn myös järjestelmänvalvojan oikeuksilla",
     "expiryPast": "Vanhenemispäivä on menneisyydessä",
     "fileInTheWay": "Kansion paikalla on tiedosto",
     "folderInTheWay": "Samanniminen kansio on tiellä",

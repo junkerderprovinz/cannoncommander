@@ -1897,6 +1897,7 @@
     "howWindows": "계속을 누르면 Windows에서 허락을 요청하고, 그다음 CannonCommander가 이어서 작업합니다.",
     "howLinux": "계속을 누르면 시스템에서 비밀번호를 묻고, 그다음 CannonCommander가 이어서 작업합니다.",
     "declined": "알겠습니다. 관리자 권한이 없으므로 {what}은(는) 그대로 둡니다.",
+    "refused": "관리자 권한으로도 CannonCommander가 {what}에 접근할 수 없습니다. 다른 프로그램이 열어 두었거나 시스템이 보호하고 있을 수 있습니다.",
     "go": "계속"
   },
   "fetch": {
@@ -4094,6 +4095,7 @@
     "elevationDeclined": "관리자 권한이 허용되지 않았습니다",
     "elevationFailed": "관리자 권한으로 실행한 도우미가 응답하지 않았습니다",
     "elevationUnsupported": "이 시스템에서는 CannonCommander가 관리자 권한을 요청할 수 없습니다",
+    "deniedElevated": "관리자 권한으로도 시스템이 접근을 거부합니다",
     "expiryPast": "만료일이 이미 지났습니다",
     "fileInTheWay": "폴더가 있어야 할 자리에 파일이 있습니다",
     "folderInTheWay": "같은 이름의 폴더가 가로막고 있습니다",

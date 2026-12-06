@@ -1964,6 +1964,7 @@
     "howWindows": "Devam'a bastığında Windows iznini ister, ardından CannonCommander devam eder.",
     "howLinux": "Devam'a bastığında sistem parolanı ister, ardından CannonCommander devam eder.",
     "declined": "Tamam, yönetici hakları olmadan {what} olduğu gibi kalır.",
+    "refused": "Yönetici haklarıyla bile CannonCommander {what} öğesine erişemiyor. Belki başka bir program onu açık tutuyor ya da sistem onu koruyor.",
     "go": "Devam"
   },
   "fetch": {
@@ -4239,6 +4240,7 @@
     "elevationDeclined": "Yönetici hakları verilmedi",
     "elevationFailed": "Yönetici haklarıyla çalışan yardımcı yanıt vermedi",
     "elevationUnsupported": "CannonCommander bu sistemde yönetici hakları isteyemez",
+    "deniedElevated": "Sistem yönetici haklarıyla bile erişimi reddediyor",
     "expiryPast": "Bitiş tarihi geçmişte",
     "fileInTheWay": "Klasörün olması gereken yerde bir dosya var",
     "folderInTheWay": "Bu adda bir klasör yolu kapatıyor",

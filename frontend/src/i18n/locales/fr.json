@@ -2031,6 +2031,7 @@
     "howWindows": "Avec Continuer, Windows vous demande votre autorisation, puis CannonCommander poursuit.",
     "howLinux": "Avec Continuer, le système vous demande votre mot de passe, puis CannonCommander poursuit.",
     "declined": "D'accord. Sans droits d'administrateur, {what} reste tel quel.",
+    "refused": "Même avec les droits d'administrateur, CannonCommander ne peut pas accéder à {what}. Un autre programme l'a peut-être ouvert, ou le système le protège.",
     "go": "Continuer"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "Les droits d'administrateur n'ont pas été accordés",
     "elevationFailed": "L'assistant avec droits d'administrateur n'a pas répondu",
     "elevationUnsupported": "Sur ce système, CannonCommander ne peut pas demander de droits d'administrateur",
+    "deniedElevated": "Le système refuse l'accès même avec les droits d'administrateur",
     "expiryPast": "La date d'expiration est dans le passé",
     "fileInTheWay": "Un fichier se trouve là où doit aller un dossier",
     "folderInTheWay": "Un dossier de ce nom gêne",

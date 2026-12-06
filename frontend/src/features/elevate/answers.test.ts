@@ -22,6 +22,8 @@ describe('a failed job the offer to go on as administrator answers', () => {
     expect(await elevationAnswers(failed('copy', [{ errorCode: 'denied' }]))).toBe(true);
     expect(await elevationAnswers(failed('move', [{ state: 'pending' }], 'denied'))).toBe(true);
     expect(await elevationAnswers(failed('delete', [{ errorCode: 'elevationDeclined' }]))).toBe(true);
+    expect(await elevationAnswers(failed('copy', [{ errorCode: 'deniedElevated' }]))).toBe(true);
+    expect(await elevationAnswers(failed('move', [{ state: 'pending' }], 'deniedElevated'))).toBe(true);
   });
 
   it('leaves every other failure to its own toast', async () => {

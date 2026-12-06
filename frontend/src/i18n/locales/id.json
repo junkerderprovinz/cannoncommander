@@ -1897,6 +1897,7 @@
     "howWindows": "Dengan Lanjutkan, Windows meminta izin Anda, lalu CannonCommander melanjutkan.",
     "howLinux": "Dengan Lanjutkan, sistem meminta kata sandi Anda, lalu CannonCommander melanjutkan.",
     "declined": "Baik, tanpa hak administrator {what} tetap seperti semula.",
+    "refused": "Bahkan dengan hak administrator, CannonCommander tidak bisa mengakses {what}. Mungkin program lain sedang membukanya, atau sistem melindunginya.",
     "go": "Lanjutkan"
   },
   "fetch": {
@@ -4094,6 +4095,7 @@
     "elevationDeclined": "Hak administrator tidak diberikan",
     "elevationFailed": "Proses pembantu dengan hak administrator tidak merespons",
     "elevationUnsupported": "Di sistem ini CannonCommander tidak bisa meminta hak administrator",
+    "deniedElevated": "Sistem menolak akses bahkan dengan hak administrator",
     "expiryPast": "Tanggal kedaluwarsa sudah lewat",
     "fileInTheWay": "Ada berkas di tempat yang seharusnya untuk folder",
     "folderInTheWay": "Ada folder dengan nama ini yang menghalangi",

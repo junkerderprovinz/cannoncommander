@@ -1964,6 +1964,7 @@
     "howWindows": "Met Doorgaan vraagt Windows om je toestemming, daarna gaat CannonCommander verder.",
     "howLinux": "Met Doorgaan vraagt het systeem om je wachtwoord, daarna gaat CannonCommander verder.",
     "declined": "Prima, zonder beheerdersrechten blijft {what} zoals het was.",
+    "refused": "Ook met beheerdersrechten kan CannonCommander niet bij {what}. Misschien heeft een ander programma het open, of beschermt het systeem het.",
     "go": "Doorgaan"
   },
   "fetch": {
@@ -4239,6 +4240,7 @@
     "elevationDeclined": "De beheerdersrechten zijn niet gegeven",
     "elevationFailed": "De helper met beheerdersrechten heeft niet gereageerd",
     "elevationUnsupported": "Op dit systeem kan CannonCommander geen beheerdersrechten vragen",
+    "deniedElevated": "Het systeem weigert de toegang, ook met beheerdersrechten",
     "expiryPast": "De vervaldatum ligt in het verleden",
     "fileInTheWay": "Waar een map hoort, staat een bestand",
     "folderInTheWay": "Een map met deze naam zit in de weg",

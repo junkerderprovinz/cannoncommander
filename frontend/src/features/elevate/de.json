@@ -11,5 +11,6 @@
   "howWindows": "Mit Fortsetzen fragt Windows nach deiner Erlaubnis, danach macht CannonCommander weiter.",
   "howLinux": "Mit Fortsetzen fragt das System nach deinem Passwort, danach macht CannonCommander weiter.",
   "declined": "Alles klar, ohne Administratorrechte bleibt {what}, wie es war.",
+  "refused": "Auch mit Administratorrechten kommt CannonCommander nicht an {what} heran. Vielleicht hat ein anderes Programm das gerade offen, oder das System schützt es selbst.",
   "go": "Fortsetzen"
 }

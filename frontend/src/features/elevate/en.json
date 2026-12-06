@@ -11,5 +11,6 @@
   "howWindows": "Continue asks Windows for your permission, and then CannonCommander carries on.",
   "howLinux": "Continue asks the system for your password, and then CannonCommander carries on.",
   "declined": "All right, without administrator rights {what} stays as it was.",
+  "refused": "Even with administrator rights, CannonCommander can't get at {what}. Another program may have it open, or the system protects it.",
   "go": "Continue"
 }

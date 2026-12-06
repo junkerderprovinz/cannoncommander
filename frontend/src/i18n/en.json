@@ -472,6 +472,7 @@
     "elevationDeclined": "Administrator rights were not given",
     "elevationFailed": "The helper with administrator rights did not answer",
     "elevationUnsupported": "CannonCommander cannot ask for administrator rights on this system",
+    "deniedElevated": "The system refuses access even with administrator rights",
     "expiryPast": "The expiry date lies in the past",
     "fileInTheWay": "A file stands where a folder belongs",
     "folderInTheWay": "A folder of this name is in the way",

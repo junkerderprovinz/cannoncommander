@@ -2031,6 +2031,7 @@
     "howWindows": "Ao continuar, o Windows pede a sua autorização e depois o CannonCommander prossegue.",
     "howLinux": "Ao continuar, o sistema pede a sua palavra-passe e depois o CannonCommander prossegue.",
     "declined": "Muito bem, sem privilégios de administrador {what} fica como estava.",
+    "refused": "Nem com privilégios de administrador o CannonCommander consegue aceder a {what}. Talvez outro programa o tenha aberto, ou o sistema o protege.",
     "go": "Continuar"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "Os privilégios de administrador não foram concedidos",
     "elevationFailed": "O assistente com privilégios de administrador não respondeu",
     "elevationUnsupported": "Neste sistema, o CannonCommander não consegue pedir privilégios de administrador",
+    "deniedElevated": "O sistema recusa o acesso mesmo com privilégios de administrador",
     "expiryPast": "A data de expiração já passou",
     "fileInTheWay": "Está um ficheiro onde deveria estar uma pasta",
     "folderInTheWay": "Uma pasta com este nome está no caminho",

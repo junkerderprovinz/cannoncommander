@@ -1964,6 +1964,7 @@
     "howWindows": "Jätkamisel küsib Windows sinu luba ja siis jätkab CannonCommander.",
     "howLinux": "Jätkamisel küsib süsteem sinu parooli ja siis jätkab CannonCommander.",
     "declined": "Selge, ilma administraatori õigusteta jääb {what} nii, nagu oli.",
+    "refused": "Isegi administraatori õigustega ei pääse CannonCommander ligi üksusele {what}. Võib-olla on see mõnes teises programmis avatud või kaitseb seda süsteem.",
     "go": "Jätka"
   },
   "fetch": {
@@ -4239,6 +4240,7 @@
     "elevationDeclined": "Administraatori õigusi ei antud",
     "elevationFailed": "Administraatori õigustega abiline ei vastanud",
     "elevationUnsupported": "Selles süsteemis ei saa CannonCommander administraatori õigusi küsida",
+    "deniedElevated": "Süsteem keelab ligipääsu ka administraatori õigustega",
     "expiryPast": "Aegumiskuupäev on minevikus",
     "fileInTheWay": "Kausta kohal on fail",
     "folderInTheWay": "Sama nimega kaust on ees",

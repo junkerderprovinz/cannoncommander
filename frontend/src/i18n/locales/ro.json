@@ -2031,6 +2031,7 @@
     "howWindows": "Cu Continuă, Windows îți cere permisiunea, apoi CannonCommander merge mai departe.",
     "howLinux": "Cu Continuă, sistemul îți cere parola, apoi CannonCommander merge mai departe.",
     "declined": "Bine, fără drepturi de administrator {what} rămâne cum era.",
+    "refused": "Nici cu drepturi de administrator CannonCommander nu poate accesa {what}. Poate un alt program îl ține deschis sau sistemul îl protejează.",
     "go": "Continuă"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "Drepturile de administrator nu au fost acordate",
     "elevationFailed": "Asistentul cu drepturi de administrator nu a răspuns",
     "elevationUnsupported": "Pe acest sistem CannonCommander nu poate cere drepturi de administrator",
+    "deniedElevated": "Sistemul refuză accesul chiar și cu drepturi de administrator",
     "expiryPast": "Data de expirare este în trecut",
     "fileInTheWay": "Acolo unde trebuie un dosar se află un fișier",
     "folderInTheWay": "Un dosar cu acest nume stă în cale",

@@ -2098,6 +2098,7 @@
     "howWindows": "Po kliknięciu Kontynuuj Windows poprosi o twoją zgodę, a potem CannonCommander będzie działać dalej.",
     "howLinux": "Po kliknięciu Kontynuuj system poprosi o twoje hasło, a potem CannonCommander będzie działać dalej.",
     "declined": "W porządku, bez uprawnień administratora {what} zostaje tak, jak było.",
+    "refused": "Nawet z uprawnieniami administratora CannonCommander nie ma dostępu do {what}. Może inny program trzyma to otwarte albo system to chroni.",
     "go": "Kontynuuj"
   },
   "fetch": {
@@ -4529,6 +4530,7 @@
     "elevationDeclined": "Nie przyznano uprawnień administratora",
     "elevationFailed": "Pomocnik z uprawnieniami administratora nie odpowiedział",
     "elevationUnsupported": "W tym systemie CannonCommander nie może poprosić o uprawnienia administratora",
+    "deniedElevated": "System odmawia dostępu nawet z uprawnieniami administratora",
     "expiryPast": "Data wygaśnięcia leży w przeszłości",
     "fileInTheWay": "Tam, gdzie powinien być folder, leży plik",
     "folderInTheWay": "Folder o tej nazwie stoi na drodze",

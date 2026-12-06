@@ -2031,6 +2031,7 @@
     "howWindows": "בלחיצה על המשך, Windows יבקש אישור, ואז CannonCommander ימשיך.",
     "howLinux": "בלחיצה על המשך, המערכת תבקש את הסיסמה, ואז CannonCommander ימשיך.",
     "declined": "בסדר, בלי הרשאות מנהל {what} נשאר כמו שהיה.",
+    "refused": "גם עם הרשאות מנהל CannonCommander לא מצליח לגשת אל {what}. אולי תוכנה אחרת פתחה את זה, או שהמערכת מגינה עליו.",
     "go": "המשך"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "הרשאות המנהל לא ניתנו",
     "elevationFailed": "תהליך העזר עם הרשאות מנהל לא הגיב",
     "elevationUnsupported": "במערכת הזו CannonCommander לא יכול לבקש הרשאות מנהל",
+    "deniedElevated": "המערכת מסרבת לגישה גם עם הרשאות מנהל",
     "expiryPast": "תאריך התפוגה כבר עבר",
     "fileInTheWay": "במקום שבו צריכה להיות תיקייה יש קובץ",
     "folderInTheWay": "תיקייה בשם הזה עומדת בדרך",

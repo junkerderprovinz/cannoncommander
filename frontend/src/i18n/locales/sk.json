@@ -2098,6 +2098,7 @@
     "howWindows": "Po kliknutí na Pokračovať požiada Windows o vaše povolenie a potom CannonCommander pokračuje.",
     "howLinux": "Po kliknutí na Pokračovať požiada systém o vaše heslo a potom CannonCommander pokračuje.",
     "declined": "V poriadku, bez oprávnení správcu zostane {what} tak, ako bolo.",
+    "refused": "Ani s oprávneniami správcu sa CannonCommander k {what} nedostane. Možno to má otvorené iný program alebo to chráni systém.",
     "go": "Pokračovať"
   },
   "fetch": {
@@ -4529,6 +4530,7 @@
     "elevationDeclined": "Oprávnenia správcu neboli udelené",
     "elevationFailed": "Pomocník s oprávneniami správcu neodpovedal",
     "elevationUnsupported": "V tomto systéme nemôže CannonCommander požiadať o oprávnenia správcu",
+    "deniedElevated": "Systém odmieta prístup aj s oprávneniami správcu",
     "expiryPast": "Dátum vypršania je v minulosti",
     "fileInTheWay": "Tam, kam patrí priečinok, leží súbor",
     "folderInTheWay": "Priečinok s týmto názvom prekáža",

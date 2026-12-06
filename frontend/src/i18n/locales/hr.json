@@ -2031,6 +2031,7 @@
     "howWindows": "Kad nastavite, Windows traži vaše dopuštenje, a zatim CannonCommander nastavlja.",
     "howLinux": "Kad nastavite, sustav traži vašu lozinku, a zatim CannonCommander nastavlja.",
     "declined": "U redu, bez administratorskih prava {what} ostaje kako je bilo.",
+    "refused": "Ni s administratorskim pravima CannonCommander ne može pristupiti stavci {what}. Možda je drugi program drži otvorenom ili je sustav štiti.",
     "go": "Nastavi"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "Administratorska prava nisu dodijeljena",
     "elevationFailed": "Pomoćnik s administratorskim pravima nije se javio",
     "elevationUnsupported": "Na ovom sustavu CannonCommander ne može zatražiti administratorska prava",
+    "deniedElevated": "Sustav odbija pristup čak i s administratorskim pravima",
     "expiryPast": "Datum isteka je u prošlosti",
     "fileInTheWay": "Ondje gdje treba biti mapa nalazi se datoteka",
     "folderInTheWay": "Mapa s ovim nazivom smeta",

@@ -2098,6 +2098,7 @@
     "howWindows": "Kai tęsi, Windows paprašys tavo leidimo, o tada CannonCommander tęs darbą.",
     "howLinux": "Kai tęsi, sistema paprašys tavo slaptažodžio, o tada CannonCommander tęs darbą.",
     "declined": "Gerai, be administratoriaus teisių {what} lieka kaip buvo.",
+    "refused": "Net su administratoriaus teisėmis CannonCommander negali pasiekti {what}. Galbūt jį laiko atidarytą kita programa arba jį saugo sistema.",
     "go": "Tęsti"
   },
   "fetch": {
@@ -4529,6 +4530,7 @@
     "elevationDeclined": "Administratoriaus teisės nesuteiktos",
     "elevationFailed": "Pagalbinė programa su administratoriaus teisėmis neatsakė",
     "elevationUnsupported": "Šioje sistemoje CannonCommander negali paprašyti administratoriaus teisių",
+    "deniedElevated": "Sistema neleidžia prieigos net su administratoriaus teisėmis",
     "expiryPast": "Galiojimo pabaiga yra praeityje",
     "fileInTheWay": "Ten, kur turi būti aplankas, yra failas",
     "folderInTheWay": "Trukdo aplankas tokiu pavadinimu",

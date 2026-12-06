@@ -1964,6 +1964,7 @@
     "howWindows": "Ha a Folytatásra kattint, a Windows az engedélyét kéri, aztán a CannonCommander folytatja.",
     "howLinux": "Ha a Folytatásra kattint, a rendszer a jelszavát kéri, aztán a CannonCommander folytatja.",
     "declined": "Rendben, rendszergazdai jogok nélkül {what} úgy marad, ahogy volt.",
+    "refused": "CannonCommander rendszergazdai jogokkal sem fér hozzá ehhez: {what}. Lehet, hogy egy másik program nyitva tartja, vagy a rendszer védi.",
     "go": "Folytatás"
   },
   "fetch": {
@@ -4239,6 +4240,7 @@
     "elevationDeclined": "A rendszergazdai jogokat nem adták meg",
     "elevationFailed": "A rendszergazdai jogokkal futó segéd nem válaszolt",
     "elevationUnsupported": "Ezen a rendszeren a CannonCommander nem tud rendszergazdai jogokat kérni",
+    "deniedElevated": "A rendszer rendszergazdai jogokkal is megtagadja a hozzáférést",
     "expiryPast": "A lejárati dátum a múltban van",
     "fileInTheWay": "Ahová mappa való, ott egy fájl van",
     "folderInTheWay": "Egy ilyen nevű mappa útban van",

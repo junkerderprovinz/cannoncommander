@@ -2098,6 +2098,7 @@
     "howWindows": "Ko nadaljujete, Windows vpraša za vaše dovoljenje, nato CannonCommander nadaljuje.",
     "howLinux": "Ko nadaljujete, sistem vpraša za vaše geslo, nato CannonCommander nadaljuje.",
     "declined": "Prav, brez skrbniških pravic {what} ostane, kot je bilo.",
+    "refused": "Tudi s skrbniškimi pravicami CannonCommander ne more do {what}. Morda ga ima odprtega drug program ali pa ga ščiti sistem.",
     "go": "Nadaljuj"
   },
   "fetch": {
@@ -4529,6 +4530,7 @@
     "elevationDeclined": "Skrbniške pravice niso bile odobrene",
     "elevationFailed": "Pomočnik s skrbniškimi pravicami se ni odzval",
     "elevationUnsupported": "V tem sistemu CannonCommander ne more zaprositi za skrbniške pravice",
+    "deniedElevated": "Sistem zavrne dostop tudi s skrbniškimi pravicami",
     "expiryPast": "Datum poteka je v preteklosti",
     "fileInTheWay": "Kjer bi morala biti mapa, je datoteka",
     "folderInTheWay": "Mapa s tem imenom je v napoto",

@@ -2031,6 +2031,7 @@
     "howWindows": "Con Continuar, Windows te pide permiso y después CannonCommander sigue.",
     "howLinux": "Con Continuar, el sistema te pide tu contraseña y después CannonCommander sigue.",
     "declined": "Vale, sin permisos de administrador {what} se queda como estaba.",
+    "refused": "Ni con permisos de administrador CannonCommander puede acceder a {what}. Quizá otro programa lo tenga abierto, o el sistema lo protege.",
     "go": "Continuar"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "No se concedieron los permisos de administrador",
     "elevationFailed": "El asistente con permisos de administrador no respondió",
     "elevationUnsupported": "En este sistema CannonCommander no puede pedir permisos de administrador",
+    "deniedElevated": "El sistema deniega el acceso incluso con permisos de administrador",
     "expiryPast": "La fecha de caducidad ya ha pasado",
     "fileInTheWay": "Hay un archivo donde debería ir una carpeta",
     "folderInTheWay": "Una carpeta con este nombre estorba",

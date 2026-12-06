@@ -2031,6 +2031,7 @@
     "howWindows": "Amb Continua, el Windows us demana permís i després CannonCommander segueix.",
     "howLinux": "Amb Continua, el sistema us demana la contrasenya i després CannonCommander segueix.",
     "declined": "D'acord, sense permisos d'administrador {what} es queda com estava.",
+    "refused": "Ni amb permisos d'administrador CannonCommander pot accedir a {what}. Potser un altre programa ho té obert, o el sistema ho protegeix.",
     "go": "Continua"
   },
   "fetch": {
@@ -4384,6 +4385,7 @@
     "elevationDeclined": "No s'han concedit els permisos d'administrador",
     "elevationFailed": "L'assistent amb permisos d'administrador no ha respost",
     "elevationUnsupported": "En aquest sistema, CannonCommander no pot demanar permisos d'administrador",
+    "deniedElevated": "El sistema denega l'accés fins i tot amb permisos d'administrador",
     "expiryPast": "La data de caducitat ja ha passat",
     "fileInTheWay": "Hi ha un fitxer on hauria d'anar una carpeta",
     "folderInTheWay": "Una carpeta amb aquest nom fa nosa",

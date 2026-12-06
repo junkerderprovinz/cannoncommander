@@ -1964,6 +1964,7 @@
     "howWindows": "Med Fortsæt beder Windows om din tilladelse, og derefter fortsætter CannonCommander.",
     "howLinux": "Med Fortsæt beder systemet om din adgangskode, og derefter fortsætter CannonCommander.",
     "declined": "Helt i orden, uden administratorrettigheder forbliver {what}, som det var.",
+    "refused": "Selv med administratorrettigheder kan CannonCommander ikke komme til {what}. Måske har et andet program det åbent, eller systemet beskytter det.",
     "go": "Fortsæt"
   },
   "fetch": {
@@ -4239,6 +4240,7 @@
     "elevationDeclined": "Administratorrettighederne blev ikke givet",
     "elevationFailed": "Hjælperen med administratorrettigheder svarede ikke",
     "elevationUnsupported": "På dette system kan CannonCommander ikke bede om administratorrettigheder",
+    "deniedElevated": "Systemet nægter adgang selv med administratorrettigheder",
     "expiryPast": "Udløbsdatoen ligger i fortiden",
     "fileInTheWay": "Der ligger en fil, hvor en mappe hører til",
     "folderInTheWay": "En mappe med dette navn er i vejen",

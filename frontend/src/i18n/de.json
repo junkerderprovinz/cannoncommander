@@ -472,6 +472,7 @@
     "elevationDeclined": "Die Administratorrechte wurden nicht erteilt",
     "elevationFailed": "Der Helfer mit Administratorrechten hat sich nicht gemeldet",
     "elevationUnsupported": "Auf diesem System kann CannonCommander keine Administratorrechte anfragen",
+    "deniedElevated": "Auch mit Administratorrechten verweigert das System den Zugriff",
     "expiryPast": "Das Ablaufdatum liegt in der Vergangenheit",
     "fileInTheWay": "Wo ein Ordner hingehört, liegt eine Datei",
     "folderInTheWay": "Ein Ordner mit diesem Namen ist im Weg",

@@ -1897,6 +1897,7 @@
     "howWindows": "Khi bạn bấm Tiếp tục, Windows sẽ xin phép bạn, sau đó CannonCommander làm tiếp.",
     "howLinux": "Khi bạn bấm Tiếp tục, hệ thống sẽ hỏi mật khẩu của bạn, sau đó CannonCommander làm tiếp.",
     "declined": "Được rồi, không có quyền quản trị thì {what} vẫn giữ nguyên.",
+    "refused": "Ngay cả với quyền quản trị, CannonCommander vẫn không truy cập được {what}. Có thể chương trình khác đang mở nó, hoặc hệ thống đang bảo vệ nó.",
     "go": "Tiếp tục"
   },
   "fetch": {
@@ -4094,6 +4095,7 @@
     "elevationDeclined": "Quyền quản trị không được cấp",
     "elevationFailed": "Trình trợ giúp có quyền quản trị không phản hồi",
     "elevationUnsupported": "Trên hệ thống này, CannonCommander không thể xin quyền quản trị",
+    "deniedElevated": "Hệ thống từ chối truy cập ngay cả với quyền quản trị",
     "expiryPast": "Ngày hết hạn đã qua",
     "fileInTheWay": "Có một tệp nằm ở chỗ dành cho thư mục",
     "folderInTheWay": "Một thư mục trùng tên đang cản đường",
