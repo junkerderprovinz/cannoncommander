@@ -4066,7 +4066,9 @@
     "optical": "DVD-asema",
     "network": "Verkkoasema",
     "shareOn": "{share} palvelimella {server}",
-    "volume": "{size}:n taltio"
+    "volume": "{size}:n taltio",
+    "rename": "Nimeä asema uudelleen",
+    "renameHint": "Tyhjä kenttä palauttaa tavallisen nimen"
   },
   "files": {
     "freeOn": "{name}: {size} vapaana",

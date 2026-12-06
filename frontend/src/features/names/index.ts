@@ -5,6 +5,7 @@ import { type FsChanged, ops } from '@/api/ops';
 import { action, actions, run } from '@/core/actions';
 import { toast } from '@/core/toast';
 import { cancelBtn, win } from '@/core/windows';
+import { isDrive, renameDrive } from '@/files/driveNames';
 import { onInlineSave, startInline } from '@/files/inline';
 import { join } from '@/files/paths';
 import { plural, t, tl } from '@/i18n';
@@ -115,6 +116,7 @@ export default function setup() {
     const sel = F.sel();
     if (sel.length > 1 && actions.multiRename) return run('multiRename');
     const k = sel[0]!, folder = k.at || here(), idx = F.entries().indexOf(k);
+    if (isDrive(join(folder, k.name))) return renameDrive(join(folder, k.name));
     if (drawnRow(F.active, idx)) return startInline(F.active, folder, k.name);
     return nameWindow(t('names.rename'), k.name, t('names.rename'), 'IconPencil', !k.dir, (name) => ops.rename(join(folder, k.name), name), k.name);
   } });

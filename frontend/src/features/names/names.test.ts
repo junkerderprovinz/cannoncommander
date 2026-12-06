@@ -8,6 +8,7 @@ import { host } from '@/core/host';
 import { winStack } from '@/core/windows';
 import { endInline, inline, saveInline } from '@/files/inline';
 import { addMessages } from '@/i18n';
+import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
 import de from './de.json';
 import en from './en.json';
@@ -66,6 +67,15 @@ describe('Umbenennen', () => {
     run('rename');
     expect(inline).toMatchObject({ panel: 0, folder: '/home/jdp', name: 'b.txt' });
     expect(winStack).toHaveLength(0);
+  });
+
+  it('names a drive in its own window instead of renaming its folder', () => {
+    const name = 'Citizen.Vigilante.2026.German.DTSHD.DL.2160p.UHD.BluRay.DV.HDR.x265-VECTOR';
+    useListing().trees.set('/home/jdp', [{ name, path: '/home/jdp/' + name, hasDirs: true, kind: 'removable', label: 'Stick' }]);
+    row(cursorOn(name));
+    run('rename');
+    expect(inline.panel).toBe(-1);
+    expect(winStack.at(-1)?.title).toBe('Laufwerk umbenennen');
   });
 
   it('keeps the window of its own for several entries', () => {

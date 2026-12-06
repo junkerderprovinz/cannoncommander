@@ -4208,7 +4208,9 @@
     "optical": "DVD уређај",
     "network": "Мрежни диск",
     "shareOn": "{share} на {server}",
-    "volume": "Волумен од {size}"
+    "volume": "Волумен од {size}",
+    "rename": "Преименуј диск",
+    "renameHint": "Празно поље враћа уобичајено име"
   },
   "files": {
     "freeOn": "{name}: {size} слободно",

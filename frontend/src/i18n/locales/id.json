@@ -3924,7 +3924,9 @@
     "optical": "Drive DVD",
     "network": "Drive Jaringan",
     "shareOn": "{share} di {server}",
-    "volume": "Volume {size}"
+    "volume": "Volume {size}",
+    "rename": "Ganti nama drive",
+    "renameHint": "Kolom kosong mengembalikan nama biasa"
   },
   "files": {
     "freeOn": "{name}: {size} kosong",

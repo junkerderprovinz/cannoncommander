@@ -4066,7 +4066,9 @@
     "optical": "Dvd-station",
     "network": "Netwerkstation",
     "shareOn": "{share} op {server}",
-    "volume": "Volume van {size}"
+    "volume": "Volume van {size}",
+    "rename": "Station hernoemen",
+    "renameHint": "Een leeg veld geeft de gewone naam terug"
   },
   "files": {
     "freeOn": "{name}: {size} vrij",

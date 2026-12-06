@@ -4066,7 +4066,9 @@
     "optical": "DVD-drif",
     "network": "Netdrif",
     "shareOn": "{share} á {server}",
-    "volume": "{size} gagnasvæði"
+    "volume": "{size} gagnasvæði",
+    "rename": "Endurnefna drif",
+    "renameHint": "Tómur reitur skilar venjulega nafninu"
   },
   "files": {
     "freeOn": "{name}: {size} laust",

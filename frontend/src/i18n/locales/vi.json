@@ -3924,7 +3924,9 @@
     "optical": "Ổ DVD",
     "network": "Ổ mạng",
     "shareOn": "{share} trên {server}",
-    "volume": "Ổ đĩa {size}"
+    "volume": "Ổ đĩa {size}",
+    "rename": "Đổi tên ổ",
+    "renameHint": "Để trống để dùng lại tên thường"
   },
   "files": {
     "freeOn": "{name}: trống {size}",

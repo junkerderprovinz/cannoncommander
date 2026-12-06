@@ -3924,7 +3924,9 @@
     "optical": "Pemacu DVD",
     "network": "Pemacu Rangkaian",
     "shareOn": "{share} di {server}",
-    "volume": "Volum {size}"
+    "volume": "Volum {size}",
+    "rename": "Namakan semula pemacu",
+    "renameHint": "Medan kosong memulihkan nama biasa"
   },
   "files": {
     "freeOn": "{name}: {size} kosong",

@@ -4066,7 +4066,9 @@
     "optical": "DVD-meghajtó",
     "network": "Hálózati meghajtó",
     "shareOn": "{share} itt: {server}",
-    "volume": "{size} kötet"
+    "volume": "{size} kötet",
+    "rename": "Meghajtó átnevezése",
+    "renameHint": "Üresen hagyva visszaáll a szokásos név"
   },
   "files": {
     "freeOn": "{name}: {size} szabad",

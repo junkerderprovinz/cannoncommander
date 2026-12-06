@@ -4066,7 +4066,9 @@
     "optical": "Dvd-drev",
     "network": "Netværksdrev",
     "shareOn": "{share} på {server}",
-    "volume": "{size}-diskenhed"
+    "volume": "{size}-diskenhed",
+    "rename": "Omdøb drev",
+    "renameHint": "Et tomt felt giver det sædvanlige navn tilbage"
   },
   "files": {
     "freeOn": "{name}: {size} ledig",

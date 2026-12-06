@@ -3924,7 +3924,9 @@
     "optical": "DVD 드라이브",
     "network": "네트워크 드라이브",
     "shareOn": "{server}의 {share}",
-    "volume": "{size} 볼륨"
+    "volume": "{size} 볼륨",
+    "rename": "드라이브 이름 바꾸기",
+    "renameHint": "비워 두면 원래 이름으로 돌아갑니다"
   },
   "files": {
     "freeOn": "{name}: {size} 사용 가능",

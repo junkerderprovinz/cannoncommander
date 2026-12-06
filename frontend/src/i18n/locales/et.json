@@ -4066,7 +4066,9 @@
     "optical": "DVD-draiv",
     "network": "Võrgudraiv",
     "shareOn": "{share} serveris {server}",
-    "volume": "{size} köide"
+    "volume": "{size} köide",
+    "rename": "Nimeta draiv ümber",
+    "renameHint": "Tühi väli toob tagasi tavalise nime"
   },
   "files": {
     "freeOn": "{name}: {size} vaba",

@@ -305,7 +305,9 @@
     "optical": "DVD-Laufwerk",
     "network": "Netzlaufwerk",
     "shareOn": "{share} auf {server}",
-    "volume": "Datenträger mit {size}"
+    "volume": "Datenträger mit {size}",
+    "rename": "Laufwerk umbenennen",
+    "renameHint": "Leer lassen für den üblichen Namen"
   },
   "files": {
     "freeOn": "{name}: {size} frei",

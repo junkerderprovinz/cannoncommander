@@ -4066,7 +4066,9 @@
     "optical": "DVD ड्राइव",
     "network": "नेटवर्क ड्राइव",
     "shareOn": "{server} पर {share}",
-    "volume": "{size} वॉल्यूम"
+    "volume": "{size} वॉल्यूम",
+    "rename": "ड्राइव का नाम बदलें",
+    "renameHint": "खाली छोड़ने पर सामान्य नाम लौट आता है"
   },
   "files": {
     "freeOn": "{name}: {size} खाली",

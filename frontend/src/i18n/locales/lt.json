@@ -4350,7 +4350,9 @@
     "optical": "DVD įrenginys",
     "network": "Tinklo diskas",
     "shareOn": "{share} serveryje {server}",
-    "volume": "{size} tomas"
+    "volume": "{size} tomas",
+    "rename": "Pervardyti diską",
+    "renameHint": "Tuščias laukas grąžina įprastą pavadinimą"
   },
   "files": {
     "freeOn": "{name}: laisva {size}",

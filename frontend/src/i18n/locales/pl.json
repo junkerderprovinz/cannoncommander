@@ -4350,7 +4350,9 @@
     "optical": "Stacja dysków DVD",
     "network": "Dysk sieciowy",
     "shareOn": "{share} na {server}",
-    "volume": "Wolumin {size}"
+    "volume": "Wolumin {size}",
+    "rename": "Zmień nazwę dysku",
+    "renameHint": "Puste pole przywraca zwykłą nazwę"
   },
   "files": {
     "freeOn": "{name}: {size} wolne",

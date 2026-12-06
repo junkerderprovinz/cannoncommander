@@ -3924,7 +3924,9 @@
     "optical": "ไดรฟ์ DVD",
     "network": "ไดรฟ์เครือข่าย",
     "shareOn": "{share} บน {server}",
-    "volume": "โวลุ่ม {size}"
+    "volume": "โวลุ่ม {size}",
+    "rename": "เปลี่ยนชื่อไดรฟ์",
+    "renameHint": "เว้นว่างไว้เพื่อใช้ชื่อเดิม"
   },
   "files": {
     "freeOn": "{name}: ว่าง {size}",

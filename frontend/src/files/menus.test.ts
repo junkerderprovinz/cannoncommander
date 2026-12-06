@@ -4,7 +4,8 @@ import { api } from '@/api/client';
 import { menu } from '@/core/menu';
 import { usePanels } from '@/stores/panels';
 import type { Entry } from './entries';
-import { addListMenuItems, listMenu, rowMenu } from './menus';
+import { useListing } from '@/stores/listing';
+import { addListMenuItems, folderItems, listMenu, rowMenu } from './menus';
 
 vi.mock('@/core/menu', () => ({ menu: vi.fn() }));
 
@@ -43,5 +44,13 @@ describe('row menu', () => {
     const items = vi.mocked(menu).mock.calls.at(-1)![2] as string[];
     expect(items).toContain('pack');
     expect(items).not.toContain('unpack');
+  });
+});
+
+describe('folder menu', () => {
+  it('offers to rename a drive and leaves a plain folder without it', () => {
+    useListing().trees.set('/', [{ name: 'D', path: '/D', hasDirs: true, kind: 'fixed', label: 'Daten (D:)' }, { name: 'net', path: '/net', hasDirs: true }]);
+    expect(folderItems('/D').map((k) => k.id)).toContain('driveRename');
+    expect(folderItems('/net').map((k) => k.id)).not.toContain('driveRename');
   });
 });

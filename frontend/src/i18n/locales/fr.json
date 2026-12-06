@@ -4208,7 +4208,9 @@
     "optical": "Lecteur DVD",
     "network": "Lecteur réseau",
     "shareOn": "{share} sur {server}",
-    "volume": "Volume de {size}"
+    "volume": "Volume de {size}",
+    "rename": "Renommer le lecteur",
+    "renameHint": "Un champ vide rétablit le nom habituel"
   },
   "files": {
     "freeOn": "{name} : {size} libres",

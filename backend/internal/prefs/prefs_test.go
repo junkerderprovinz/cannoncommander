@@ -187,6 +187,16 @@ func TestSettingsKeepTheirTypes(t *testing.T) {
 	f.must(401, "", "GET", "/me/prefs", nil)
 }
 
+func TestDriveNamesMapEachDriveToItsName(t *testing.T) {
+	f := newFixture(t)
+	f.must(400, "jdp", "PUT", "/me/prefs", map[string]any{"driveNames": "Daten"})
+	f.must(204, "jdp", "PUT", "/me/prefs", map[string]any{"driveNames": map[string]string{"/D": "Daten"}})
+	got := decode[map[string]any](t, f.must(200, "jdp", "GET", "/me/prefs", nil))
+	if names, _ := got["driveNames"].(map[string]any); names["/D"] != "Daten" {
+		t.Errorf("driveNames = %v", got["driveNames"])
+	}
+}
+
 func TestSavingSettingsTellsOnlyThatUser(t *testing.T) {
 	f := newFixture(t)
 	mine, _, _ := f.hub.Connect("tab-1", "jdp", 0)
