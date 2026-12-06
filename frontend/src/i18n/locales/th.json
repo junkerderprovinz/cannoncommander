@@ -3914,7 +3914,9 @@
     "bookmarkExists": "มีทางลัดนี้อยู่แล้ว",
     "bookmarkAdded": "เพิ่มทางลัด “{name}” แล้ว",
     "renameTitle": "เปลี่ยนชื่อทางลัด",
-    "rename": "เปลี่ยนชื่อ"
+    "rename": "เปลี่ยนชื่อ",
+    "bookmarksAdded": "เพิ่มทางลัดแล้ว",
+    "pinDrop": "เพิ่มเป็นทางลัด"
   },
   "drives": {
     "fixed": "ดิสก์ภายในเครื่อง",

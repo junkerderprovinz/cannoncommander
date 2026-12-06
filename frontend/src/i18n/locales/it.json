@@ -4198,7 +4198,9 @@
     "bookmarkExists": "Questo collegamento esiste già",
     "bookmarkAdded": "Collegamento «{name}» creato",
     "renameTitle": "Rinomina collegamento",
-    "rename": "Rinomina"
+    "rename": "Rinomina",
+    "bookmarksAdded": "Collegamenti creati",
+    "pinDrop": "Crea come collegamento"
   },
   "drives": {
     "fixed": "Disco locale",

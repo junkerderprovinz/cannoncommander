@@ -12,11 +12,26 @@ import { inArchive, split } from './paths';
 
 const save = () => api.saveBookmarks(useUser().bookmarks).catch(() => toast(t('side.notSaved'), 'warn'));
 
-export function addBookmark(path: string) {
+function shortcut(path: string): Bookmark {
   const label = useListing().placeLabel(path);
-  if (inArchive(path)) return toast(t('side.archiveNoBookmark'), 'warn');
   const g = label ? (path === '/boot' ? 'IconFlash' : path === '/remotes' ? 'IconCloud' : 'IconZFS') : 'IconFolder';
-  pin(label || split(path).pop() || rootName(), path, g);
+  return { name: label || split(path).pop() || rootName(), path, g };
+}
+
+export function addBookmark(path: string) {
+  if (inArchive(path)) return toast(t('side.archiveNoBookmark'), 'warn');
+  const b = shortcut(path);
+  pin(b.name, b.path, b.g);
+}
+
+// Folders dropped on the shortcuts go in at the place of the drop, and the ones already there stay where they are.
+export function pinFolders(paths: string[], at: number) {
+  const user = useUser();
+  const fresh = paths.filter((p) => !inArchive(p) && !user.bookmarks.some((b) => b.path === p)).map(shortcut);
+  if (!fresh.length) return toast(t(paths.every(inArchive) ? 'side.archiveNoBookmark' : 'side.bookmarkExists'), 'warn');
+  user.bookmarks.splice(at, 0, ...fresh);
+  save();
+  toast(fresh.length === 1 ? t('side.bookmarkAdded', { name: fresh[0]!.name }) : t('side.bookmarksAdded'));
 }
 
 export function pin(name: string, path: string, g: string) {

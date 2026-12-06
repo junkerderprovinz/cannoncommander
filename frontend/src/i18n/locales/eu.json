@@ -4047,7 +4047,9 @@
     "bookmarkExists": "Lasterbide hau badago jada",
     "bookmarkAdded": "«{name}» lasterbidea gehituta",
     "renameTitle": "Aldatu lasterbidearen izena",
-    "rename": "Aldatu izena"
+    "rename": "Aldatu izena",
+    "bookmarksAdded": "Lasterbideak gehituta",
+    "pinDrop": "Gehitu lasterbide gisa"
   },
   "drives": {
     "fixed": "Disko lokala",

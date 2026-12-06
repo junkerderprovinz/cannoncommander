@@ -4056,7 +4056,9 @@
     "bookmarkExists": "Ez a parancsikon már létezik",
     "bookmarkAdded": "„{name}” parancsikon hozzáadva",
     "renameTitle": "Parancsikon átnevezése",
-    "rename": "Átnevezés"
+    "rename": "Átnevezés",
+    "bookmarksAdded": "Parancsikonok hozzáadva",
+    "pinDrop": "Hozzáadás parancsikonként"
   },
   "drives": {
     "fixed": "Helyi lemez",

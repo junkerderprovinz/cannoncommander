@@ -9,6 +9,7 @@ import de from '@/features/transfer/de.json';
 import en from '@/features/transfer/en.json';
 import { useListing } from '@/stores/listing';
 import { type Transfer, usePanels } from '@/stores/panels';
+import { useUser } from '@/stores/user';
 import { dragOp, installDragDrop } from './dnd';
 
 addMessages('transfer', { de, en });
@@ -182,5 +183,86 @@ describe('a drag inside the browser', () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(linked).toHaveBeenCalledWith(HERE + '/notes.txt', HERE + '/Bilder/notes.txt');
     expect(moved).toEqual([]);
+  });
+});
+
+describe('the shortcuts card', () => {
+  const ev = (type: string, y = 40) =>
+    Object.assign(new Event(type, { bubbles: true, cancelable: true }), { dataTransfer: { setData: () => {}, effectAllowed: '', dropEffect: '', types: [], files: [] }, clientX: 40, clientY: y, ...keys() });
+  const badge = () => document.querySelector('.drag-op')?.textContent?.trim();
+  const shortcut = (path: string) => ({ name: path.split('/').pop()!, path, g: 'IconFolder' });
+
+  // The card the sidebar draws: a row per shortcut, 40 pixels high and stacked, and the trash below them.
+  function card() {
+    const { folder, file } = panel();
+    document.body.insertAdjacentHTML('beforeend', `<div class="side-card side-pins"><div id="shortcuts">
+      <div class="bm-row"><button data-go="/home/jdp/Musik" data-bm="0"></button></div>
+      <div class="bm-row"><button data-go="/home/jdp/Texte" data-bm="1"></button></div>
+      <div class="trash-row"><button data-run="openTrash"></button></div></div></div>`);
+    const rows = [...document.querySelectorAll<HTMLElement>('.bm-row')];
+    rows.forEach((r, i) => { r.getBoundingClientRect = () => ({ top: i * 40, bottom: i * 40 + 40, height: 40, left: 0, right: 200, width: 200, x: 0, y: i * 40, toJSON: () => ({}) }); });
+    return { folder, file, pins: document.querySelector('.side-pins')!, rows, trash: document.querySelector('[data-run="openTrash"]')! };
+  }
+
+  beforeEach(() => {
+    Object.assign(host, { desktop: false, os: 'linux' });
+    useUser().bookmarks = [shortcut('/home/jdp/Musik'), shortcut('/home/jdp/Texte')];
+  });
+
+  it('takes the folders dropped on it as shortcuts and copies nothing', async () => {
+    const { folder, trash, pins } = card();
+    folder.dispatchEvent(ev('dragstart'));
+    const over = ev('dragover', 100);
+    trash.dispatchEvent(over);
+    expect([over.dataTransfer.dropEffect, badge(), pins.classList.contains('dragover')]).toEqual(['link', 'Als Verknüpfung anlegen', true]);
+    trash.dispatchEvent(ev('drop', 100));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte', HERE + '/Bilder']);
+    expect(moved).toEqual([]);
+    expect(pins.classList.contains('dragover')).toBe(false);
+  });
+
+  it('puts a folder dropped on the edge between two shortcuts in between them', () => {
+    const { folder, rows } = card();
+    folder.dispatchEvent(ev('dragstart'));
+    rows[1]!.firstElementChild!.dispatchEvent(ev('dragover', 42));
+    expect(rows[1]!.classList.contains('pin-before')).toBe(true);
+    rows[1]!.firstElementChild!.dispatchEvent(ev('drop', 42));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', HERE + '/Bilder', '/home/jdp/Texte']);
+    expect(document.querySelector('.pin-before')).toBeNull();
+  });
+
+  it('still copies into the folder of a shortcut dropped right onto it', async () => {
+    useListing().lists.set('/home/jdp/Musik', { path: '/home/jdp/Musik', items: [] });
+    const { folder, rows } = card();
+    folder.dispatchEvent(ev('dragstart'));
+    rows[0]!.firstElementChild!.dispatchEvent(ev('dragover', 20));
+    expect(badge()).toBe('Kopieren');
+    rows[0]!.firstElementChild!.dispatchEvent(ev('drop', 20));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(moved.map((j) => [j.kind, j.dest])).toEqual([['copy', '/home/jdp/Musik']]);
+    expect(useUser().bookmarks).toHaveLength(2);
+  });
+
+  it('turns files away', () => {
+    const { file, trash, pins } = card();
+    file.dispatchEvent(ev('dragstart'));
+    const over = ev('dragover', 100);
+    trash.dispatchEvent(over);
+    expect([over.defaultPrevented, pins.classList.contains('dragover')]).toEqual([false, false]);
+    trash.dispatchEvent(ev('drop', 100));
+    expect(useUser().bookmarks).toHaveLength(2);
+    expect(moved).toEqual([]);
+  });
+
+  it('takes a folder the window of the desktop app drops on Linux as a shortcut', async () => {
+    Object.assign(host, { desktop: true, os: 'linux' });
+    const { folder, trash } = card();
+    folder.dispatchEvent(Object.assign(new Event('dragstart', { bubbles: true, cancelable: true }), { dataTransfer: { setData: () => {}, effectAllowed: '' } }));
+    document.elementFromPoint = () => trash;
+    hooks().handlePlatformFileDrop([HERE + '/Bilder'], 40, 100);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte', HERE + '/Bilder']);
+    expect([moved, dropped]).toEqual([[], []]);
   });
 });

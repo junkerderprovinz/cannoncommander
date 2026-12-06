@@ -4340,7 +4340,9 @@
     "bookmarkExists": "Такой ярлык уже есть",
     "bookmarkAdded": "Ярлык «{name}» добавлен",
     "renameTitle": "Переименовать ярлык",
-    "rename": "Переименовать"
+    "rename": "Переименовать",
+    "bookmarksAdded": "Ярлыки добавлены",
+    "pinDrop": "Добавить как ярлык"
   },
   "drives": {
     "fixed": "Локальный диск",

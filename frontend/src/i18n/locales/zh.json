@@ -3914,7 +3914,9 @@
     "bookmarkExists": "此书签已存在",
     "bookmarkAdded": "已添加书签“{name}”",
     "renameTitle": "重命名书签",
-    "rename": "重命名"
+    "rename": "重命名",
+    "bookmarksAdded": "已添加书签",
+    "pinDrop": "添加为书签"
   },
   "drives": {
     "fixed": "本地磁盘",

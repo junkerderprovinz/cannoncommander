@@ -295,7 +295,9 @@
     "bookmarkExists": "Diese Verknüpfung gibt es schon",
     "bookmarkAdded": "Verknüpfung „{name}“ angelegt",
     "renameTitle": "Verknüpfung umbenennen",
-    "rename": "Umbenennen"
+    "rename": "Umbenennen",
+    "bookmarksAdded": "Verknüpfungen angelegt",
+    "pinDrop": "Als Verknüpfung anlegen"
   },
   "drives": {
     "fixed": "Lokaler Datenträger",

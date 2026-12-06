@@ -4198,7 +4198,9 @@
     "bookmarkExists": "Šāda saīsne jau ir",
     "bookmarkAdded": "Saīsne „{name}” izveidota",
     "renameTitle": "Pārdēvēt saīsni",
-    "rename": "Pārdēvēt"
+    "rename": "Pārdēvēt",
+    "bookmarksAdded": "Saīsnes izveidotas",
+    "pinDrop": "Izveidot saīsni"
   },
   "drives": {
     "fixed": "Lokālais disks",

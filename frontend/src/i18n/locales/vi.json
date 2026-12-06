@@ -3914,7 +3914,9 @@
     "bookmarkExists": "Lối tắt này đã có rồi",
     "bookmarkAdded": "Đã thêm lối tắt “{name}”",
     "renameTitle": "Đổi tên lối tắt",
-    "rename": "Đổi tên"
+    "rename": "Đổi tên",
+    "bookmarksAdded": "Đã thêm lối tắt",
+    "pinDrop": "Thêm làm lối tắt"
   },
   "drives": {
     "fixed": "Đĩa cục bộ",

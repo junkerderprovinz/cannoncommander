@@ -4340,7 +4340,9 @@
     "bookmarkExists": "Táto skratka už existuje",
     "bookmarkAdded": "Skratka „{name}“ pridaná",
     "renameTitle": "Premenovať skratku",
-    "rename": "Premenovať"
+    "rename": "Premenovať",
+    "bookmarksAdded": "Skratky pridané",
+    "pinDrop": "Pridať ako skratku"
   },
   "drives": {
     "fixed": "Lokálny disk",

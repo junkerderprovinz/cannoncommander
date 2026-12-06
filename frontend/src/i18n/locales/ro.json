@@ -4198,7 +4198,9 @@
     "bookmarkExists": "Această scurtătură există deja",
     "bookmarkAdded": "Scurtătura „{name}” a fost adăugată",
     "renameTitle": "Redenumește scurtătura",
-    "rename": "Redenumește"
+    "rename": "Redenumește",
+    "bookmarksAdded": "Scurtăturile au fost adăugate",
+    "pinDrop": "Adaugă ca scurtătură"
   },
   "drives": {
     "fixed": "Disc local",

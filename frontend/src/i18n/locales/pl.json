@@ -4340,7 +4340,9 @@
     "bookmarkExists": "Ten skrót już istnieje",
     "bookmarkAdded": "Dodano skrót „{name}”",
     "renameTitle": "Zmień nazwę skrótu",
-    "rename": "Zmień nazwę"
+    "rename": "Zmień nazwę",
+    "bookmarksAdded": "Dodano skróty",
+    "pinDrop": "Dodaj jako skrót"
   },
   "drives": {
     "fixed": "Dysk lokalny",
