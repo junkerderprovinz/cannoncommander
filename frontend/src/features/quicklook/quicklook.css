@@ -1,15 +1,24 @@
 /* Quick look on the space bar: a window without a frame that floats over the panels and leaves them clickable. */
 .ql { position: fixed; z-index: var(--z-chrome); display: flex; flex-direction: column; border-radius: var(--radius-card); background: var(--surface-overlay); color: var(--stone-text); box-shadow: var(--elevation-float), var(--hairline); }
 .ql.media { background: #000; }
-.ql-head { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; gap: .6rem; min-height: var(--btn-h); padding: .3rem .3rem .3rem 1rem; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--surface-overlay); cursor: grab; user-select: none; touch-action: none; }
+.ql-head { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; gap: .6rem; min-height: var(--btn-h); padding: .3rem .3rem .3rem 1rem; border-radius: var(--radius-card) var(--radius-card) 0 0; background: linear-gradient(var(--surface-overlay) 60%, transparent); cursor: grab; user-select: none; touch-action: none; }
 .ql-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .ql-count { margin-inline-end: auto; font-weight: 500; letter-spacing: 0; opacity: .7; white-space: nowrap; }
-.ql-body { flex: 1; min-height: 0; overflow: auto; border-radius: inherit; padding: calc(var(--btn-h) + .6rem) .9rem .9rem; }
+.ql-body { flex: 1; min-height: 0; overflow: auto; border-radius: inherit; padding: .9rem; }
+.ql .cv-audio.compact .cv-actl { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.4rem .9rem .6rem; border-radius: 0 0 var(--radius-card) var(--radius-card); background: linear-gradient(transparent, var(--surface-overlay) 45%); }
 .ql:not(.with-info) .cv-details { display: none; }
 .ql.with-info .cv-details { position: absolute; z-index: 1; top: calc(var(--btn-h) + .6rem); inset-inline-end: .6rem; width: min(17rem, calc(100% - 1.2rem)); max-height: calc(100% - var(--btn-h) - 1.2rem); overflow: auto; background: var(--surface-overlay); box-shadow: var(--elevation-float), var(--hairline); }
 
-/* A picture or a film fills the window edge to edge; its name and the film's controls come up under the pointer. */
-.ql.media .ql-head { color: #fff; background: linear-gradient(rgb(0 0 0 / .55), transparent); opacity: 0; }
+/* The name and the controls come up under the pointer, so the file itself shows without a frame. */
+.ql :is(.ql-head, .cv-vbar, .cv-actl) { opacity: 0; }
+.ql:is(:hover, :focus-within) :is(.ql-head, .cv-vbar, .cv-actl) { opacity: 1; }
+@media (hover: none) { .ql :is(.ql-head, .cv-vbar, .cv-actl) { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ql :is(.ql-head, .cv-vbar, .cv-actl) { transition: opacity var(--motion-control-dur, .12s); }
+}
+
+/* A picture or a film fills the window edge to edge. */
+.ql.media .ql-head { color: #fff; background: linear-gradient(rgb(0 0 0 / .55), transparent); }
 .ql.media .ql-head .glim-icon-btn { color: inherit; }
 .ql.media .ql-body { overflow: hidden; padding: 0; touch-action: none; }
 .ql.media .cv-compact { height: 100%; gap: 0; }
@@ -17,13 +26,8 @@
 .ql.media .cv-pic-c img { object-fit: contain; }
 .ql.media .cv-screen.compact { height: 100%; aspect-ratio: auto; border-radius: inherit; }
 .ql.media .cv-screen > img.cv-poster { object-fit: contain; transform: none; }
-.ql.media .cv-vbar { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.6rem .9rem .55rem; border-radius: 0 0 var(--radius-card) var(--radius-card); color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .6)); opacity: 0; }
+.ql.media .cv-vbar { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.6rem .9rem .55rem; border-radius: 0 0 var(--radius-card) var(--radius-card); color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .6)); }
 .ql.media .cv-vbar .muted { color: rgb(255 255 255 / .75); }
-.ql.media:is(:hover, :focus-within) :is(.ql-head, .cv-vbar) { opacity: 1; }
-@media (hover: none) { .ql.media :is(.ql-head, .cv-vbar) { opacity: 1; } }
-@media (prefers-reduced-motion: no-preference) {
-  .ql.media :is(.ql-head, .cv-vbar) { transition: opacity var(--motion-control-dur, .12s); }
-}
 
 /* The edges and corners resize it, invisible until the pointer finds them. */
 .ql-edge { position: absolute; z-index: 3; touch-action: none; }
