@@ -1,14 +1,16 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createApp, h, nextTick } from 'vue';
 import { type Job, ops } from '@/api/ops';
 import { prefs } from '@/core/prefs';
+import WindowHost from '@/core/WindowHost.vue';
 import { win, winStack } from '@/core/windows';
 import { addMessages } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import de from './de.json';
 import en from './en.json';
-import { followJob, toggleDetails } from './follow';
+import { followJob, inWindow, jobWindow, toggleDetails } from './follow';
 
 beforeAll(() => addMessages('jobs', { de, en }));
 
@@ -123,5 +125,72 @@ describe('a window that started a job', () => {
     expect(prefs.jobDetails).toBe(true);
     toggleDetails();
     expect(prefs.jobDetails).toBe(false);
+  });
+});
+
+describe('a job started without a window', () => {
+  it('gets a window of its own that shows it running', () => {
+    const J = useJobs(), j = job();
+    J.upsert(j);
+    followJob(jobWindow('Kopieren'), j, '/mnt/user/fotos');
+    expect(winStack).toHaveLength(1);
+    expect(top()).toMatchObject({ title: 'Kopieren', props: { id: 'j1', from: '/mnt/user/fotos' } });
+    expect(buttons()).toEqual(['Im Hintergrund', 'Anhalten', 'Abbrechen']);
+    expect(inWindow(j)).toBe(true);
+  });
+
+  it('gets no window when it went through before it could be shown', () => {
+    const J = useJobs(), j = job({ state: 'done', doneBytes: 100 });
+    J.upsert(j);
+    followJob(jobWindow('Kopieren'), j);
+    expect(winStack).toHaveLength(0);
+    expect(inWindow(j)).toBe(false);
+  });
+
+  it('is shown after all when it went through and the box is ticked', () => {
+    prefs.keepJobWindow = true;
+    const J = useJobs(), j = job({ state: 'done', doneBytes: 100 });
+    J.upsert(j);
+    followJob(jobWindow('Kopieren'), j);
+    expect(buttons()).toEqual(['Ziel öffnen', 'Schließen']);
+  });
+});
+
+describe('a job window', () => {
+  it('closes the window that started a job which went through before it was taken up', () => {
+    const { w } = started({ state: 'done', doneBytes: 100 });
+    expect(winStack).not.toContain(w);
+  });
+
+  it('leaves the job alone when its window was closed while the job started', () => {
+    const J = useJobs(), j = job();
+    J.upsert(j);
+    const w = win({ title: 'Kopieren', body: 'confirm', foot: [] });
+    w.close();
+    followJob(w, j);
+    expect(winStack).toHaveLength(0);
+    expect(inWindow(j)).toBe(false);
+  });
+
+  it('looks the same whichever window it grew out of', () => {
+    const J = useJobs(), j = job({ kind: 'sync' });
+    J.upsert(j);
+    const w = win({ title: 'Synchronisieren', body: 'plan', wide: true, cls: 'bk bk-sync', foot: [] });
+    followJob(w, j);
+    expect(w).toMatchObject({ wide: false, cls: 'xwin' });
+  });
+
+  it('stays when a click lands beside it, so only the minimise sends it to the background', async () => {
+    vi.stubGlobal('matchMedia', (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
+    const app = createApp({ render: () => h(WindowHost) });
+    app.mount(document.body.appendChild(document.createElement('div')));
+    started();
+    await nextTick();
+    const backdrop = document.querySelector<HTMLElement>('.glim-modal-backdrop')!;
+    backdrop.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    await nextTick();
+    expect(winStack).toHaveLength(1);
+    app.unmount();
+    vi.unstubAllGlobals();
   });
 });

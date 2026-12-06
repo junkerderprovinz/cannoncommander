@@ -41,7 +41,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <Window ref="frame" class="win" :class="w.cls" :title="w.title" :actions="actions" :start="w.startBody ? ' ' : start" :size="w.full ? 'full' : w.wide ? 'wide' : 'normal'" :text="text" @close="asked">
+  <Window ref="frame" class="win" :class="w.cls" :title="w.title" :actions="actions" :start="w.startBody ? ' ' : start" :size="w.full ? 'full' : w.wide ? 'wide' : 'normal'" :close-on-backdrop="w.closeOnBackdrop !== false" :text="text" @close="asked">
     <template v-if="w.startBody" #start><component :is="w.startBody" v-bind="w.props" :win="w" /></template>
     <template v-if="w.dot" #title>{{ w.title }}<i class="ce-dot" :aria-label="w.dot"></i></template>
     <div v-if="typeof w.body === 'string'" v-html="w.body"></div>

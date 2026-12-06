@@ -22,6 +22,8 @@ export interface WinOptions {
   wide?: boolean;
   full?: boolean;
   cls?: string;
+  // Off for a window that a stray click beside it must not put away; Escape and the foot still close it.
+  closeOnBackdrop?: boolean;
   onOpen?: (el: HTMLElement, close: () => void) => void;
   onClose?: () => void;
 }
