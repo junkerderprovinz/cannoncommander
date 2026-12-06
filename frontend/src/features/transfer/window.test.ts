@@ -55,9 +55,9 @@ describe('the copy window', () => {
 });
 
 describe('a hard link', () => {
-  it('has its own row in the right-click menu', () => {
+  it('has its own row in the right-click menu with Shift', () => {
     vi.spyOn(usePanels(), 'sel').mockReturnValue(files);
-    rowMenu(10, 10);
+    rowMenu(10, 10, true);
     expect((menuState.list ?? []).some((e) => typeof e === 'object' && 'id' in e && e.id === 'hardlink')).toBe(true);
   });
 

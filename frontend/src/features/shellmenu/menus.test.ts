@@ -18,10 +18,18 @@ const item = (name: string, dir = false): Item => ({ name, dir, size: 1, time: 0
 const isRow = (e: GlimEntry): e is GlimItem => e !== '-' && !('head' in e);
 let posted: { url: string; body: Record<string, unknown> }[] = [];
 
+const shown = () => toGlim(menuState.list ?? []).filter(isRow);
+
 function rows(...names: string[]) {
   usePanels().T().marked = new Set(names);
   rowMenu(30, 40);
-  return toGlim(menuState.list ?? []).filter(isRow).map((r) => r.label);
+  return shown().map((r) => r.label);
+}
+
+function shiftRows(...names: string[]) {
+  usePanels().T().marked = new Set(names);
+  rowMenu(30, 40, true);
+  return shown().map((r) => r.label);
 }
 
 beforeAll(async () => {
@@ -40,6 +48,7 @@ beforeEach(() => {
   Object.assign(host, { desktop: true, os: 'windows' });
   Object.assign(shell, { menu: 'native', properties: true, runAs: ['.exe', '.cmd'] });
   delete prefs.menuHidden;
+  delete prefs.menuWhen;
   delete prefs.menuOrder;
   posted = [];
   closeMenu();
@@ -52,30 +61,57 @@ beforeEach(() => {
 describe('the row menu in the desktop app', () => {
   it('ends with the system menu, as in Windows 11', () => {
     expect(rows('Brief.txt').at(-1)).toBe('Weitere Optionen anzeigen');
+    expect(shiftRows('Brief.txt').at(-1)).toBe('Weitere Optionen anzeigen');
   });
 
-  it('offers to run a program as administrator below opening it', () => {
-    const labels = rows('setup.exe');
-    expect(labels).toContain('Als Administrator ausführen');
-    expect(rows('Brief.txt')).not.toContain('Als Administrator ausführen');
+  it('shows the short menu on a plain right click', () => {
+    expect(rows('Brief.txt')).toEqual([
+      'Ansehen', 'Bearbeiten', 'Öffnen mit', 'Öffnen', 'Ausschneiden', 'Kopieren in die Ablage', 'Umbenennen',
+      'Freigeben', 'Verpacken', 'Farbe', 'Schlagworte', 'Eigenschaften und Rechte', 'Löschen', 'Weitere Optionen anzeigen',
+    ]);
+  });
+
+  it('adds the rarer rows on Shift, each in its group', () => {
+    const labels = shiftRows('Brief.txt');
+    for (const row of ['Kopieren', 'Verschieben', 'Pfad kopieren', 'Prüfsummen erstellen', 'Symbolische Verknüpfung', 'Hart verlinken', 'Verknüpfung erstellen']) expect(labels).toContain(row);
+    expect(labels.indexOf('Pfad kopieren')).toBeLessThan(labels.indexOf('Freigeben'));
+    expect(labels.indexOf('Verknüpfung erstellen')).toBeLessThan(labels.indexOf('Farbe'));
+    expect(posted).toEqual([]);
+  });
+
+  it('offers to run a program as administrator below opening it, on Shift', () => {
+    expect(rows('setup.exe')).not.toContain('Als Administrator ausführen');
+    const labels = shiftRows('setup.exe');
+    expect(labels.indexOf('Als Administrator ausführen')).toBe(labels.indexOf('Öffnen') + 1);
+    expect(shiftRows('Brief.txt')).not.toContain('Als Administrator ausführen');
+  });
+
+  it('keeps the cloud rows for Shift', () => {
+    useListing().lists.set(HERE, { path: HERE, items: [{ ...item('Bericht.docx'), cloud: 'online' }] });
+    expect(rows('Bericht.docx')).not.toContain('Speicher freigeben');
+    expect(shiftRows('Bericht.docx')).toEqual(expect.arrayContaining(['Immer auf diesem Gerät behalten', 'Speicher freigeben']));
   });
 
   it('leaves out what the person hid', () => {
-    prefs.menuHidden = ['row:copy', 'row:moreOptions'];
-    const labels = rows('Brief.txt');
-    expect(labels).not.toContain('Kopieren');
+    prefs.menuHidden = ['row:clipCut', 'row:moreOptions'];
+    const labels = shiftRows('Brief.txt');
+    expect(labels).not.toContain('Ausschneiden');
     expect(labels.at(-1)).not.toBe('Weitere Optionen anzeigen');
   });
 
-  it('opens the system menu at once on Shift, with the extended rows', () => {
-    usePanels().T().marked = new Set(['Brief.txt']);
-    rowMenu(30, 40, true);
-    expect(menuState.list).toBeNull();
+  it('opens the extended system menu from Weitere Optionen anzeigen on Shift', () => {
+    shiftRows('Brief.txt');
+    shown().at(-1)!.onSelect!();
     expect(posted).toEqual([{ url: '/api/v1/shell/menu', body: { paths: [HERE + '/Brief.txt'], x: 30, y: 40, extended: true, background: false } }]);
   });
 
-  it('opens the menu of the folder itself on Shift in empty space', () => {
+  it('keeps the menu of empty space short, with more on Shift', () => {
+    listMenu(5, 6);
+    const short = shown().map((r) => r.label);
+    expect(short).toContain('Aktualisieren');
+    expect(short).not.toContain('Nach Muster markieren');
     listMenu(5, 6, true);
-    expect(posted[0]!.body).toMatchObject({ paths: [HERE], background: true });
+    expect(shown().map((r) => r.label)).toContain('Nach Muster markieren');
+    expect(posted).toEqual([]);
   });
 });

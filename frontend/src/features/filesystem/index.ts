@@ -61,10 +61,9 @@ export default function setup() {
     const sc = k.shortcut, to = sc?.kind === 'desktop' ? sc.name : sc?.target;
     return to ? h('span', { class: 'link' }, `→ ${to}`) : null;
   });
-  addRowMenuItems(() => (host.os === 'windows' ? ['createShortcut'] : []));
   addListMenuItems(() => ['newMenu']);
   addRowMenuItems((sel, path) => (sel.some((k) => k.cloud) ? [
-    { label: t('filesystem.keep'), g: 'IconPin', run: () => keepOnDevice(sel, path, true) },
-    { label: t('filesystem.free'), g: 'IconCloud', run: () => keepOnDevice(sel, path, false) },
+    { id: 'cloudKeep', label: t('filesystem.keep'), g: 'IconPin', run: () => keepOnDevice(sel, path, true) },
+    { id: 'cloudFree', label: t('filesystem.free'), g: 'IconCloud', run: () => keepOnDevice(sel, path, false) },
   ] : []));
 }

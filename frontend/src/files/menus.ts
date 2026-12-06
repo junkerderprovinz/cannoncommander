@@ -31,25 +31,26 @@ export const addRowMenuItems = (fn: RowExtra) => rowExtras.push(fn);
 const openExtras: RowExtra[] = [];
 export const addOpenMenuItems = (fn: RowExtra) => openExtras.push(fn);
 
-// A feature may reshape a menu before it opens, such as the settings that hide or move its rows, or take it over by
-// returning null, as the system's own menu does on Shift.
-export type MenuShaper = (kind: 'row' | 'list', items: MenuEntry[], at: { x: number; y: number; shift: boolean }) => MenuEntry[] | null;
+// A feature may reshape a menu before it opens, such as the settings that pick which rows show with or without Shift.
+export type MenuShaper = (kind: 'row' | 'list', items: MenuEntry[], at: { x: number; y: number; shift: boolean }) => MenuEntry[];
 const shapers: MenuShaper[] = [];
 export const shapeMenus = (fn: MenuShaper) => shapers.push(fn);
 function open(kind: 'row' | 'list', items: MenuEntry[], at: { x: number; y: number; shift: boolean }) {
-  const shaped = shapers.reduce<MenuEntry[] | null>((list, fn) => list && fn(kind, list, at), items);
-  if (shaped) menu(at.x, at.y, shaped);
+  menu(at.x, at.y, shapers.reduce((list, fn) => fn(kind, list, at), items));
 }
 
 export function rowMenu(x: number, y: number, shift = false) {
   const F = usePanels();
   const tab = F.T(), sel = F.sel(), file = sel.find((k) => !k.dir);
   const oneFolder = sel.length === 1 && sel[0]!.dir && !sel[0]!.up && !inArchive(tab.path);
+  // A folder's internal link is copied like its path, so it stands beside Pfad kopieren.
+  const folder = oneFolder ? folderItems(join(tab.path, sel[0]!.name), panelPlace(F.active)) : [];
   const items: MenuEntry[] = [
-    ...(oneFolder ? folderItems(join(tab.path, sel[0]!.name), panelPlace(F.active)) : ['view', 'edit', ...openExtras.flatMap((fn) => fn(sel, tab.path))]), '-',
-    'copy', 'move', 'rename', 'clipCut', 'clipCopy', '-',
-    'share', 'collect', 'download', 'pack', ...(file?.archive || sel[0]?.kind === 'arch' ? ['unpack', 'testArchive'] : []), 'checksum', 'symlink', 'hardlink', ...(sel.length === 2 && sel.every((k) => !k.dir) ? ['diff'] : []), '-',
-    ...rowExtras.flatMap((fn) => fn(sel, tab.path)), '-', 'props', 'fixPerms', 'copyPath', '-', 'delete',
+    ...(oneFolder ? folder.filter((it) => it.id !== 'folderLink') : ['view', 'edit', ...openExtras.flatMap((fn) => fn(sel, tab.path))]), '-',
+    'clipCut', 'clipCopy', 'copy', 'move', 'rename', 'copyPath', ...folder.filter((it) => it.id === 'folderLink'), '-',
+    'share', 'collect', 'download', 'pack', ...(file?.archive || sel[0]?.kind === 'arch' ? ['unpack', 'testArchive'] : []), 'checksum',
+    ...(sel.length === 2 && sel.every((k) => !k.dir) ? ['diff'] : []), 'symlink', 'hardlink', 'createShortcut', '-',
+    ...rowExtras.flatMap((fn) => fn(sel, tab.path)), '-', 'props', 'fixPerms', '-', 'delete',
   ];
   open('row', items, { x, y, shift });
 }

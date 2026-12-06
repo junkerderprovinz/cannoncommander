@@ -39,6 +39,24 @@ describe('row menu', () => {
     expect(items.slice(at, at + 3)).toEqual(['pack', 'unpack', 'testArchive']);
   });
 
+  it('keeps Pfad kopieren with the clipboard rows and the links with the rows that make something', () => {
+    vi.spyOn(usePanels(), 'sel').mockReturnValue([{ name: 'brief.txt', kind: 'text' } as Entry]);
+    rowMenu(10, 20);
+    const items = vi.mocked(menu).mock.calls.at(-1)![2] as string[];
+    expect(items.slice(0, items.indexOf('share'))).toEqual(expect.arrayContaining(['clipCut', 'clipCopy', 'rename', 'copyPath']));
+    const at = items.indexOf('symlink');
+    expect(items.slice(at, at + 4)).toEqual(['symlink', 'hardlink', 'createShortcut', '-']);
+  });
+
+  it("puts a folder's internal link beside Pfad kopieren", () => {
+    vi.spyOn(usePanels(), 'sel').mockReturnValue([{ name: 'Fotos', dir: true } as Entry]);
+    rowMenu(10, 20);
+    const items = vi.mocked(menu).mock.calls.at(-1)![2] as (string | { id?: string })[];
+    const ids = items.map((it) => (typeof it === 'string' ? it : it.id));
+    expect(ids.slice(0, ids.indexOf('-'))).not.toContain('folderLink');
+    expect(ids[ids.indexOf('copyPath') + 1]).toBe('folderLink');
+  });
+
   it('leaves Entpacken out for a file that is no archive', () => {
     vi.spyOn(usePanels(), 'sel').mockReturnValue([{ name: 'brief.txt', kind: 'text' } as Entry]);
     rowMenu(10, 20);

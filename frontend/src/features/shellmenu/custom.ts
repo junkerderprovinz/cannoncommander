@@ -1,5 +1,6 @@
-// The person's own shape of the app's context menus: rows hidden, and rows moved within the group they stand in.
-// Hidden rows are kept as menu:id, such as row:copy, the order as every id of a menu in the order its groups show.
+// The person's own shape of the app's context menus: when each row shows, and rows moved within their group. Rows
+// that never show are kept in menuHidden as menu:id, such as row:copy, rows that differ from their usual always or
+// Shift in menuWhen, and the order as every id of a menu in the order its groups show.
 import { actions, labelOf } from '@/core/actions';
 import { host } from '@/core/host';
 import type { MenuEntry } from '@/core/menu';
@@ -7,25 +8,35 @@ import { prefs, setPref } from '@/core/prefs';
 import { t } from '@/i18n';
 
 export type MenuKind = 'row' | 'list';
+export type When = 'always' | 'shift' | 'never';
 
 // The rows each menu can show, in its groups and in the order it shows them. A row a feature adds without an id here
-// keeps its place and cannot be hidden.
+// keeps its place and always shows.
 export const CATALOGUE: Record<MenuKind, string[][]> = {
   row: [
-    ['folderOpen', 'folderLink', 'folderOther', 'folderTab', 'folderBookmark', 'view', 'edit', 'openWith', 'runAs'],
-    ['copy', 'move', 'rename', 'clipCut', 'clipCopy'],
-    ['share', 'collect', 'download', 'pack', 'unpack', 'testArchive', 'checksum', 'symlink', 'diff'],
-    ['labelColour', 'labelTags'],
-    ['props', 'fixPerms', 'copyPath'],
+    ['folderOpen', 'folderOther', 'folderTab', 'folderBookmark', 'driveRename', 'view', 'edit', 'editBuiltIn', 'openWith', 'launch', 'runAs'],
+    ['clipCut', 'clipCopy', 'copy', 'move', 'rename', 'copyPath', 'folderLink'],
+    ['share', 'collect', 'download', 'pack', 'unpack', 'testArchive', 'checksum', 'diff', 'symlink', 'hardlink', 'createShortcut'],
+    ['labelColour', 'labelTags', 'cloudKeep', 'cloudFree', 'eject'],
+    ['props', 'fixPerms'],
     ['delete'],
     ['moreOptions'],
   ],
   list: [
-    ['newFolder', 'newFile', 'upload', 'clipPaste'],
+    ['newMenu', 'newFolder', 'newFile', 'upload', 'clipPaste'],
     ['selectAll', 'selectPattern'],
     ['refresh', 'props', 'fixPerms', 'terminal'],
     ['moreOptions'],
   ],
+};
+
+// The rows a plain right click leaves out and Shift adds.
+const EXTENDED: Record<MenuKind, string[]> = {
+  row: [
+    'folderBookmark', 'driveRename', 'editBuiltIn', 'runAs', 'copy', 'move', 'copyPath', 'folderLink', 'collect', 'download',
+    'testArchive', 'checksum', 'diff', 'symlink', 'hardlink', 'createShortcut', 'cloudKeep', 'cloudFree', 'eject', 'fixPerms',
+  ],
+  list: ['newFile', 'selectPattern', 'fixPerms', 'terminal'],
 };
 
 // Rows that are no action of their own, by the text and glyph the menu gives them.
@@ -35,10 +46,14 @@ const ROWS: Record<string, { label: () => string; g: string; desktop?: boolean }
   folderOther: { label: () => t('ctx.openOther'), g: 'IconPaneSend' },
   folderTab: { label: () => t('ctx.openTab'), g: 'IconAdd' },
   folderBookmark: { label: () => t('ctx.addBookmark'), g: 'IconStar' },
+  driveRename: { label: () => t('drives.rename'), g: 'IconPencil', desktop: true },
   openWith: { label: () => t('openwith.menu'), g: 'IconExternalLink', desktop: true },
   runAs: { label: () => t('shellmenu.runAs'), g: 'IconShieldOn', desktop: true },
   labelColour: { label: () => t('labels.colour'), g: 'IconTabLook' },
   labelTags: { label: () => t('labels.tags'), g: 'IconHash' },
+  cloudKeep: { label: () => t('filesystem.keep'), g: 'IconPin', desktop: true },
+  cloudFree: { label: () => t('filesystem.free'), g: 'IconCloud', desktop: true },
+  eject: { label: () => t('places.eject'), g: 'IconEject', desktop: true },
   moreOptions: { label: () => t('shellmenu.more'), g: 'IconMore', desktop: true },
 };
 
@@ -56,15 +71,29 @@ export function rowOf(id: string): CatalogueRow | null {
 export const idOf = (it: MenuEntry) => (typeof it === 'string' ? (it === '-' ? '' : it) : 'head' in it ? '' : it.id ?? '');
 
 const hiddenList = () => (Array.isArray(prefs.menuHidden) ? (prefs.menuHidden as string[]) : []);
+const whens = () => (prefs.menuWhen && typeof prefs.menuWhen === 'object' ? (prefs.menuWhen as Record<string, When>) : {});
 const orders = () => (prefs.menuOrder && typeof prefs.menuOrder === 'object' ? (prefs.menuOrder as Partial<Record<MenuKind, string[]>>) : {});
 
-export const isHidden = (kind: MenuKind, id: string) => hiddenList().includes(`${kind}:${id}`);
-export const orderOf = (kind: MenuKind) => orders()[kind] ?? [];
+const usual = (kind: MenuKind, id: string): When => (EXTENDED[kind].includes(id) ? 'shift' : 'always');
 
-export function setHidden(kind: MenuKind, id: string, hidden: boolean) {
+export function whenOf(kind: MenuKind, id: string): When {
   const key = `${kind}:${id}`;
-  setPref('menuHidden', hidden ? [...new Set([...hiddenList(), key])] : hiddenList().filter((k) => k !== key));
+  return hiddenList().includes(key) ? 'never' : whens()[key] ?? usual(kind, id);
 }
+
+function shows(kind: MenuKind, id: string, shift: boolean) {
+  const when = whenOf(kind, id);
+  return when === 'always' || (shift && when === 'shift');
+}
+
+export function setWhen(kind: MenuKind, id: string, when: When) {
+  const key = `${kind}:${id}`;
+  setPref('menuHidden', when === 'never' ? [...new Set([...hiddenList(), key])] : hiddenList().filter((k) => k !== key));
+  const { [key]: _, ...rest } = whens();
+  setPref('menuWhen', when === 'never' || when === usual(kind, id) ? rest : { ...rest, [key]: when });
+}
+
+export const orderOf = (kind: MenuKind) => orders()[kind] ?? [];
 
 // reorder puts the rows of list that order names into the order it gives them, each into a place one of them held,
 // so the rows it does not name stay where they are.
@@ -91,17 +120,20 @@ export function move(kind: MenuKind, id: string, step: -1 | 1) {
   setPref('menuOrder', { ...orders(), [kind]: now.flat() });
 }
 
+const ofKind = (kind: MenuKind, key: string) => key.startsWith(kind + ':');
+
 export function resetMenu(kind: MenuKind) {
-  setPref('menuHidden', hiddenList().filter((k) => !k.startsWith(kind + ':')));
+  setPref('menuHidden', hiddenList().filter((k) => !ofKind(kind, k)));
+  setPref('menuWhen', Object.fromEntries(Object.entries(whens()).filter(([k]) => !ofKind(kind, k))));
   const { [kind]: _, ...rest } = orders();
   setPref('menuOrder', rest);
 }
 
-export const customised = (kind: MenuKind) => orderOf(kind).length > 0 || hiddenList().some((k) => k.startsWith(kind + ':'));
+export const customised = (kind: MenuKind) => orderOf(kind).length > 0 || [...hiddenList(), ...Object.keys(whens())].some((k) => ofKind(kind, k));
 
-// shape gives a menu the person's shape: hidden rows out, moved rows in their places, and no separator left over at
-// an end or next to another.
-export function shape(kind: MenuKind, items: MenuEntry[], hidden: (id: string) => boolean = (id) => isHidden(kind, id), order = orderOf(kind)): MenuEntry[] {
+// shape gives a menu the person's shape: the rows that show without Shift or with it, moved rows in their places, and
+// no separator left over at an end or next to another.
+export function shape(kind: MenuKind, items: MenuEntry[], shift = false, hidden = (id: string) => !shows(kind, id, shift), order = groups(kind).flat()): MenuEntry[] {
   const parts: MenuEntry[][] = [[]];
   for (const it of items) {
     if (it === '-') parts.push([]);

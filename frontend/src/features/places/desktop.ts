@@ -35,7 +35,7 @@ export default function setup() {
   });
   addRowMenuItems((sel, path) => {
     const v = sel.length === 1 && sel[0]!.dir ? ejectableAt(join(path, sel[0]!.name)) : undefined;
-    return v ? [{ label: t('places.eject'), g: 'IconEject', run: () => eject(v) }] : [];
+    return v ? [{ id: 'eject', label: t('places.eject'), g: 'IconEject', run: () => eject(v) }] : [];
   });
   on('desktop.volumes', (e) => volumesChanged(e.data as VolumesEvent));
   on('resync', () => { if (host.desktop) void loadPlaces().catch(() => {}); });

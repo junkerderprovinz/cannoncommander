@@ -1,7 +1,7 @@
 // The computer's own context menu, the way Windows 11 has it: Weitere Optionen anzeigen at the end of the app's menu,
-// and the whole system menu at once with Shift and a right click or with Shift+F10. On Linux the actions of the other
-// file managers stand in for it. Beside it live Als Administrator ausführen, the way to the system's properties
-// dialog and the system's icons.
+// which opens the whole system menu after a right click with Shift, and the whole system menu at once with Shift+F10.
+// On Linux the actions of the other file managers stand in for it. Beside it live Als Administrator ausführen, the way
+// to the system's properties dialog and the system's icons.
 import { h } from 'vue';
 import { action } from '@/core/actions';
 import { addTo } from '@/core/extend';
@@ -21,13 +21,13 @@ import { actionsSub, canAsk, iconUrl, loadShell, runAsAdmin, selection, shell, s
 // The selection of the row menu, or the folder itself for the menu of its empty space.
 const pathsFor = (kind: 'row' | 'list') => (kind === 'list' ? [usePanels().T().path] : selection());
 
-function moreOptions(kind: 'row' | 'list', x: number, y: number): MenuEntry | null {
+function moreOptions(kind: 'row' | 'list', x: number, y: number, extended: boolean): MenuEntry | null {
   const paths = pathsFor(kind);
   if (!canAsk(paths)) return null;
   const row = { id: 'moreOptions', label: t('shellmenu.more'), g: 'IconMore' };
   return shell.menu === 'actions'
     ? { ...row, sub: actionsSub(paths) }
-    : { ...row, run: () => systemMenu(paths, x, y, { background: kind === 'list' }) };
+    : { ...row, run: () => systemMenu(paths, x, y, { extended, background: kind === 'list' }) };
 }
 
 // programFor is the program the selection names, when Windows offers to start it as administrator.
@@ -48,11 +48,7 @@ function fromKeyboard() {
 export default function setup() {
   loadShell().catch(warn);
   reachSystemMenu((kind, items, { x, y, shift }) => {
-    if (shift && canAsk(pathsFor(kind))) {
-      void systemMenu(pathsFor(kind), x, y, { extended: true, background: kind === 'list' });
-      return null;
-    }
-    const more = moreOptions(kind, x, y);
+    const more = moreOptions(kind, x, y, shift);
     return more ? [...items, '-', more] : items;
   });
   // An action of its own, so it can take a key like any other.
