@@ -11,6 +11,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/gtsteffaniak/go-logger/logger"
+
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/users"
@@ -130,13 +132,22 @@ func (r *Run) Begin(seq int) {
 // Finish records the outcome of an item. A nil err with state done or
 // skipped counts the whole item as handled.
 func (r *Run) Finish(seq int, state string, err error) {
+	var elevated bool
+	var name string
 	r.item(seq, func(it *Item) {
 		it.State, it.Error, it.ErrorCode, it.ErrorParams, it.Resumed = state, "", "", nil, false
 		if err != nil {
 			it.State, it.Error = ItemFailed, errorText(err)
 			it.ErrorCode, it.ErrorParams = v1.CodeOf(err)
+			elevated, name = r.j.elevated, it.Path
+			if elevated {
+				it.ErrorCode = elevatedCode(it.ErrorCode)
+			}
 		}
 	})
+	if elevated {
+		logger.Warningf("jobs: %s %s: %s failed with administrator rights: %v", r.j.Kind, r.j.ID, name, err)
+	}
 	r.m.mu.Lock()
 	defer r.m.mu.Unlock()
 	r.j.inflightBytes, r.j.inflightFiles = 0, 0

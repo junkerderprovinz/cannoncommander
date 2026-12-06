@@ -102,7 +102,7 @@ func Run(ctx context.Context, ops []Op, report func(i int, err error)) error {
 	}
 	conn, secret, err := launch(ctx)
 	if err != nil {
-		return err
+		return notStarted(ctx, err)
 	}
 	defer conn.Close()
 	stop := context.AfterFunc(ctx, func() { conn.Close() })
@@ -139,6 +139,15 @@ func Run(ctx context.Context, ops []Op, report func(i int, err error)) error {
 		return ErrNoHelper
 	}
 	return nil
+}
+
+// notStarted counts a launch that failed as a helper that did not answer, so
+// an access denied from the launcher does not read as a refusal of the files.
+func notStarted(ctx context.Context, err error) error {
+	if ctx.Err() != nil || errors.Is(err, ErrDeclined) || errors.Is(err, ErrUnsupported) || errors.Is(err, ErrNoHelper) {
+		return err
+	}
+	return fmt.Errorf("%w: %v", ErrNoHelper, err)
 }
 
 // overTCP is the line over a loopback port, for systems where the parent
@@ -271,12 +280,16 @@ func dialTCP(arg string, stdin io.Reader) (net.Conn, []byte, error) {
 }
 
 // InProcess makes Run hand its jobs to a helper in this process, with the
-// rights the process has, for the tests of the packages that use Run. It
-// returns the function that undoes it.
-func InProcess() (undo func()) {
+// rights the process has, for the tests of the packages that use Run. Each
+// function in starting runs as a helper starts, which lets a test hand it
+// rights the app itself lacks. It returns the function that undoes it.
+func InProcess(starting ...func()) (undo func()) {
 	was := launch
 	launch = func(ctx context.Context) (io.ReadWriteCloser, []byte, error) {
 		return overTCP(ctx, func(port int, secret []byte) (func() error, error) {
+			for _, f := range starting {
+				f()
+			}
 			done := make(chan error, 1)
 			go func() { done <- Serve(fmt.Sprintf("%d:%x", port, secret), nil) }()
 			return func() error { return <-done }, nil

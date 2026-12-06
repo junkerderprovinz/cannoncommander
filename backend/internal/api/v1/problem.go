@@ -64,6 +64,8 @@ func CodeOf(err error) (string, map[string]any) {
 		return p.Code, p.Params
 	case errors.Is(err, ccfs.ErrInCloud):
 		return "inCloud", nil
+	case errors.Is(err, ccfs.ErrProtected):
+		return "protected", nil
 	case errors.As(err, &errno):
 		switch errno {
 		case syscall.ENOSPC:

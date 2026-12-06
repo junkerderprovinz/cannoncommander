@@ -718,6 +718,7 @@ func runKind(ctx context.Context, do func(context.Context, *Run) error, r *Run) 
 // end closes a job after its run returned, or right away when it never
 // ran. It returns the finish hooks to call once m.mu is released.
 func (m *Manager) end(j *job, err error) []func() {
+	elevated := j.elevated
 	j.live, j.allowed, j.elevated = false, false, false
 	if j.cancel != nil {
 		j.cancel()
@@ -733,6 +734,10 @@ func (m *Manager) end(j *job, err error) []func() {
 	case err != nil:
 		j.State, j.Error = Failed, errorText(err)
 		j.ErrorCode, j.ErrorParams = v1.CodeOf(err)
+		if elevated {
+			j.ErrorCode = elevatedCode(j.ErrorCode)
+			logger.Warningf("jobs: %s %s failed with administrator rights: %v", j.Kind, j.ID, err)
+		}
 	case j.FailedItems > 0:
 		j.State = Failed
 		if j.Error == "" {

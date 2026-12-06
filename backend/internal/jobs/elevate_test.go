@@ -4,6 +4,7 @@ package jobs
 
 import (
 	"context"
+	"io/fs"
 	"testing"
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
@@ -27,6 +28,24 @@ func init() {
 		}
 		return nil
 	})
+}
+
+func init() {
+	refused := func(ctx context.Context, run *Run) error {
+		for _, it := range run.Items() {
+			if it.State == ItemPending {
+				run.Finish(it.Seq, ItemDone, &fs.PathError{Op: "remove", Path: it.Path, Err: fs.ErrPermission})
+			}
+		}
+		return nil
+	}
+	RegisterKind("stubborn", Kind{Run: refused})
+	Elevates("stubborn", refused)
+	whole := func(context.Context, *Run) error {
+		return &fs.PathError{Op: "mkdir", Path: "neu", Err: fs.ErrPermission}
+	}
+	RegisterKind("stubbornWhole", Kind{Run: whole})
+	Elevates("stubbornWhole", whole)
 }
 
 type inWindow struct{ desktop.App }
@@ -72,5 +91,35 @@ func TestTheServerOnItsOwnNeverElevates(t *testing.T) {
 	e.waitState(t, j.ID, Failed)
 	if _, err := e.m.Elevate(j.ID); err == nil {
 		t.Fatal("the container went on with administrator rights")
+	}
+}
+
+func TestAnItemRefusedEvenWithAdministratorRightsSaysSo(t *testing.T) {
+	inDesktop(t)
+	e := newEnv(t)
+	j := e.submit(t, "stubborn", "", 1)
+	if failed := e.waitState(t, j.ID, Failed); failed.Items[0].ErrorCode != "denied" {
+		t.Fatalf("failed job: %+v", failed)
+	}
+	if _, err := e.m.Elevate(j.ID); err != nil {
+		t.Fatal(err)
+	}
+	if again := e.waitState(t, j.ID, Failed); again.Items[0].ErrorCode != "deniedElevated" {
+		t.Fatalf("refused again: %+v", again.Items[0])
+	}
+}
+
+func TestAJobRefusedEvenWithAdministratorRightsSaysSo(t *testing.T) {
+	inDesktop(t)
+	e := newEnv(t)
+	j := e.submit(t, "stubbornWhole", "", 1)
+	if failed := e.waitState(t, j.ID, Failed); failed.ErrorCode != "denied" {
+		t.Fatalf("failed job: %+v", failed)
+	}
+	if _, err := e.m.Elevate(j.ID); err != nil {
+		t.Fatal(err)
+	}
+	if again := e.waitState(t, j.ID, Failed); again.ErrorCode != "deniedElevated" {
+		t.Fatalf("refused again: %s %s", again.ErrorCode, again.Error)
 	}
 }

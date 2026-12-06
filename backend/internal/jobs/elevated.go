@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"path"
 
+	"github.com/gtsteffaniak/go-logger/logger"
+
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/elevate"
 )
@@ -48,6 +50,7 @@ func (r *Run) Elevated(ctx context.Context, items []Item, ops []elevate.Op, afte
 		return ctx.Err()
 	}
 	if err != nil {
+		logger.Warningf("jobs: %s %s: %v", r.j.Kind, r.j.ID, err)
 		err = ElevationError(err)
 		for i, it := range items {
 			if !done[i] {

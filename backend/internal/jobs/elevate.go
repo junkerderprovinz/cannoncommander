@@ -40,3 +40,13 @@ func (m *Manager) Elevate(id string) (Job, error) {
 	}
 	return m.retry(id, true)
 }
+
+// elevatedCode is code for a failure of a job that already had administrator
+// rights. A refusal then is one the rights cannot lift, such as a file another
+// program holds open, so the app does not offer them again.
+func elevatedCode(code string) string {
+	if code == "denied" {
+		return "deniedElevated"
+	}
+	return code
+}

@@ -252,6 +252,25 @@ func (r *Resolver) Whole(ctx context.Context, u *users.User, loc Location, perm 
 	return r.walk(ctx, u, top, perm, false)
 }
 
+// Unruled reports whether everything below p may go along for u without a
+// look at each entry: no rule could hide or freeze anything there and no
+// folder of the app's own lies inside. carried asks as Carry does.
+func (r *Resolver) Unruled(u *users.User, p string, carried bool) bool {
+	if r.holdsClosed(p) {
+		return false
+	}
+	if r.rules == nil {
+		return true
+	}
+	if b, ok := r.rules.(carryRules); ok && carried {
+		return !b.CarryBelow(u, p)
+	}
+	if b, ok := r.rules.(belowRules); ok {
+		return !b.Below(u, p)
+	}
+	return false
+}
+
 // Carry checks that loc can be deleted, moved or renamed with all it holds. An
 // entry hidden by a pattern on its name goes along, while a rule on a path keeps
 // the folder where it is, and so does a read rule of either kind.

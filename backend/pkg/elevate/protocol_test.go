@@ -105,6 +105,18 @@ func TestAHelperThatNeverCallsEndsTheRun(t *testing.T) {
 	}
 }
 
+func TestAHelperThatCannotBeStartedIsNoRefusalOfTheFiles(t *testing.T) {
+	was := launch
+	launch = viaTCP(func(int, []byte) (func() error, error) {
+		return nil, &os.PathError{Op: "runas", Path: "cannoncommander.exe", Err: os.ErrPermission}
+	})
+	t.Cleanup(func() { launch = was })
+	err := Run(context.Background(), []Op{{Kind: Mkdir, To: filepath.Join(t.TempDir(), "x")}}, func(int, error) {})
+	if !errors.Is(err, ErrNoHelper) || errors.Is(err, os.ErrPermission) || !strings.Contains(err.Error(), "runas") {
+		t.Fatalf("got %v", err)
+	}
+}
+
 func TestTheParentTurnsAwayAStrangerAndWaitsForTheHelper(t *testing.T) {
 	dir := t.TempDir()
 	was := launch

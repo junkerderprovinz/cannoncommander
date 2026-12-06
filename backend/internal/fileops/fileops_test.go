@@ -71,6 +71,12 @@ func (r *pathRules) CarryBelow(*users.User, string) bool {
 	return len(r.paths) > 0
 }
 
+func (r *pathRules) Below(*users.User, string) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return len(r.paths) > 0 || len(r.names) > 0
+}
+
 func (r *pathRules) set(p string, effect ccfs.Effect) {
 	r.mu.Lock()
 	defer r.mu.Unlock()

@@ -154,6 +154,12 @@ func planElevated(ctx context.Context, run *jobs.Run, it jobs.Item, dest ccfs.Lo
 	if err != nil {
 		return op, "", false, err
 	}
+	// A target this item made before it was refused is its own work and is
+	// merged into, as a normal run that was cut off does.
+	if it.Resumed && ours(info, there) {
+		op.Replace = true
+		return op, target, false, nil
+	}
 	choice := run.Answer(name)
 	if choice == "" {
 		c := jobs.NewConflict(name, side(node{src.Path, src.Real}, info), side(node{target, to.Real}, there))
@@ -187,17 +193,27 @@ func leftBehind(ctx context.Context, fsys *ccfs.Resolver, u *users.User, src ccf
 	}
 	var out []string
 	err := filepath.WalkDir(src.Real, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || p == src.Real {
-			return err
-		}
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
-		rel, err := filepath.Rel(src.Real, p)
-		if err != nil {
+		rel, rerr := filepath.Rel(src.Real, p)
+		if rerr != nil {
+			return rerr
+		}
+		api := path.Join(src.Path, filepath.ToSlash(rel))
+		// A folder this process may not list is what the helper has the
+		// rights for, so it goes along whole, unless a rule could hide
+		// something in it that nobody here can see.
+		if d != nil && errors.Is(err, fs.ErrPermission) {
+			if !fsys.Unruled(u, api, move) {
+				return ccfs.ErrProtected
+			}
+			return filepath.SkipDir
+		}
+		if err != nil || p == src.Real {
 			return err
 		}
-		if _, err := check(u, path.Join(src.Path, filepath.ToSlash(rel)), perm); err != nil || IsPart(d.Name()) {
+		if _, err := check(u, api, perm); err != nil || IsPart(d.Name()) {
 			out = append(out, p)
 			if d.IsDir() {
 				return filepath.SkipDir

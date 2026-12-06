@@ -11,11 +11,7 @@ import (
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/jobs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/trash"
-	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
-	"github.com/junkerderprovinz/cannoncommander/backend/pkg/elevate"
 )
-
-type window struct{ desktop.App }
 
 // denied gives a folder no write rights, which the job meets as a refusal
 // of the system, and returns the function that gives them back, standing in
@@ -33,23 +29,19 @@ func denied(t *testing.T, e *env, api string) func() {
 	return func() { os.Chmod(dir, 0o777) }
 }
 
-// elevated starts the desktop app's way of going on with administrator
-// rights, with the helper in this process.
-func elevated(t *testing.T) {
-	t.Cleanup(elevate.InProcess())
-	desktop.Use(window{}, desktop.Options{})
-	t.Cleanup(func() { desktop.Use(nil, desktop.Options{}) })
-}
-
-func (e *env) goOnElevated(j jobs.Job) jobs.Job {
-	e.t.Helper()
-	if j.State != jobs.Failed || j.Items[0].ErrorCode != "denied" {
-		e.t.Fatalf("the job did not fail for lack of rights: %+v", j)
+// unlisted takes the right to list a folder, and returns the function that
+// gives it back.
+func unlisted(t *testing.T, e *env, api string) func() {
+	t.Helper()
+	if os.Geteuid() == 0 {
+		t.Skip("root is never refused")
 	}
-	if code := e.call("anna", "POST", "/jobs/"+j.ID+"/elevate", nil, nil); code != http.StatusOK {
-		e.t.Fatalf("elevate: %d", code)
+	dir := e.real(api)
+	if err := os.Chmod(dir, 0o000); err != nil {
+		t.Fatal(err)
 	}
-	return e.ended(j.ID)
+	t.Cleanup(func() { os.Chmod(dir, 0o777) })
+	return func() { os.Chmod(dir, 0o777) }
 }
 
 func TestADeniedCopyGoesOnWithAdministratorRights(t *testing.T) {
@@ -102,7 +94,7 @@ func TestAHelperWithoutTheRightsLeavesTheItemsFailed(t *testing.T) {
 	denied(t, e, "/mnt/user/fotos")
 	j := e.wait(e.start("delete", map[string]any{"paths": []string{"/mnt/user/fotos/a.jpg"}}).ID)
 	j = e.goOnElevated(j)
-	if j.State != jobs.Failed || j.Items[0].ErrorCode != "denied" || e.gone("/mnt/user/fotos/a.jpg") {
+	if j.State != jobs.Failed || j.Items[0].ErrorCode != "deniedElevated" || e.gone("/mnt/user/fotos/a.jpg") {
 		t.Fatalf("ended %s: %+v", j.State, j.Items)
 	}
 }
