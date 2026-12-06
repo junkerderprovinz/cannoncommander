@@ -1,10 +1,14 @@
-// Quick look on the space bar. The arrows walk through the folder while it is open, I adds the file's details
-// beside the picture, Enter opens the file and Space or Escape close it again.
+// Quick look on the space bar. The arrows or a click in the list walk through the folder while it is open, I lays
+// the file's details over the picture, Enter opens the file and Space or Escape close it again.
 import './quicklook.css';
+import { windowIsOpen } from '@glimstone/core';
 import { getActivePinia } from 'pinia';
 import { createApp, nextTick, watch } from 'vue';
 import { action } from '@/core/actions';
+import { typing } from '@/core/keyboard';
+import { isMenuOpen } from '@/core/menu';
 import { prefs, setPref } from '@/core/prefs';
+import { winStack } from '@/core/windows';
 import { tl } from '@/i18n';
 import { usePanels } from '@/stores/panels';
 import QuickLook from './QuickLook.vue';
@@ -18,9 +22,9 @@ function step(d: number) {
   nextTick(() => document.querySelector('.panel.active .row.cursor')?.scrollIntoView({ block: 'nearest' }));
 }
 
-// While the preview is up it owns the keyboard; everything else would act on the list behind it.
+// While the preview is up it takes the list's keys, but a field, a menu or a window above it keeps its own.
 function onKey(e: KeyboardEvent) {
-  if (!look.open) return;
+  if (!look.open || typing(e.target) || isMenuOpen() || winStack.length || windowIsOpen()) return;
   const F = usePanels();
   const steps: Record<string, number> = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
   const act = e.key === ' ' || e.key === 'Escape' ? () => { look.open = false; }
