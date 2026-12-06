@@ -279,6 +279,7 @@ func openWindow(app *application.App, state *stateStore) *application.WebviewWin
 		opts.StartState = application.WindowStateMaximised
 	}
 	w := app.Window.NewWithOptions(opts)
+	w.OnWindowEvent(events.Windows.WebViewNavigationCompleted, func(*application.WindowEvent) { dropWebViewPlaceholders() })
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
 		if b.Width > 0 && !b.Maximised && onScreen(app.Screen.GetAll(), b) {
 			w.SetBounds(application.Rect{X: b.X, Y: b.Y, Width: b.Width, Height: b.Height})
