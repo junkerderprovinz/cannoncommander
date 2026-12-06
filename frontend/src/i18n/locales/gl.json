@@ -4067,8 +4067,7 @@
     "network": "Unidade de rede",
     "shareOn": "{share} en {server}",
     "volume": "Volume de {size}",
-    "rename": "Renomear a unidade",
-    "renameHint": "Un campo baleiro recupera o nome habitual"
+    "rename": "Renomear a unidade"
   },
   "files": {
     "freeOn": "{name}: {size} libres",

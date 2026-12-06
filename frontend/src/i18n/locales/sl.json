@@ -4351,8 +4351,7 @@
     "network": "Omrežni pogon",
     "shareOn": "{share} na {server}",
     "volume": "Nosilec {size}",
-    "rename": "Preimenuj pogon",
-    "renameHint": "Prazno polje vrne običajno ime"
+    "rename": "Preimenuj pogon"
   },
   "files": {
     "freeOn": "{name}: {size} prosto",

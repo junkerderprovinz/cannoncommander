@@ -4058,8 +4058,7 @@
     "network": "Sareko unitatea",
     "shareOn": "{share} {server} zerbitzarian",
     "volume": "{size}eko bolumena",
-    "rename": "Aldatu unitatearen izena",
-    "renameHint": "Eremu hutsak ohiko izena itzultzen du"
+    "rename": "Aldatu unitatearen izena"
   },
   "files": {
     "freeOn": "{name}: {size} libre",

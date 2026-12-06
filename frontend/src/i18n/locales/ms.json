@@ -3925,8 +3925,7 @@
     "network": "Pemacu Rangkaian",
     "shareOn": "{share} di {server}",
     "volume": "Volum {size}",
-    "rename": "Namakan semula pemacu",
-    "renameHint": "Medan kosong memulihkan nama biasa"
+    "rename": "Namakan semula pemacu"
   },
   "files": {
     "freeOn": "{name}: {size} kosong",

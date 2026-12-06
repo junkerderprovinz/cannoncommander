@@ -4351,8 +4351,7 @@
     "network": "Sieťová jednotka",
     "shareOn": "{share} na {server}",
     "volume": "Zväzok {size}",
-    "rename": "Premenovať jednotku",
-    "renameHint": "Prázdne pole vráti obvyklý názov"
+    "rename": "Premenovať jednotku"
   },
   "files": {
     "freeOn": "{name}: voľných {size}",

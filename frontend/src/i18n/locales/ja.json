@@ -3925,8 +3925,7 @@
     "network": "ネットワーク ドライブ",
     "shareOn": "{server} 上の {share}",
     "volume": "{size} ボリューム",
-    "rename": "ドライブ名の変更",
-    "renameHint": "空欄にすると通常の名前に戻ります"
+    "rename": "ドライブ名の変更"
   },
   "files": {
     "freeOn": "{name}: 空き {size}",

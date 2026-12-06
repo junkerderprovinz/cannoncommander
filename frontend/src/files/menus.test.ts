@@ -5,6 +5,7 @@ import { menu } from '@/core/menu';
 import { usePanels } from '@/stores/panels';
 import type { Entry } from './entries';
 import { useListing } from '@/stores/listing';
+import { endDriveName, namingDrive } from './driveNames';
 import { addListMenuItems, folderItems, listMenu, rowMenu } from './menus';
 
 vi.mock('@/core/menu', () => ({ menu: vi.fn() }));
@@ -48,9 +49,12 @@ describe('row menu', () => {
 });
 
 describe('folder menu', () => {
-  it('offers to rename a drive and leaves a plain folder without it', () => {
+  it('offers to rename a drive where its name can be typed, and leaves a plain folder without it', () => {
     useListing().trees.set('/', [{ name: 'D', path: '/D', hasDirs: true, kind: 'fixed', label: 'Daten (D:)' }, { name: 'net', path: '/net', hasDirs: true }]);
-    expect(folderItems('/D').map((k) => k.id)).toContain('driveRename');
-    expect(folderItems('/net').map((k) => k.id)).not.toContain('driveRename');
+    folderItems('/D', 'tree').find((k) => k.id === 'driveRename')!.run!();
+    expect(namingDrive('/D', 'tree')).toBe(true);
+    expect(folderItems('/D').map((k) => k.id)).not.toContain('driveRename');
+    expect(folderItems('/net', 'tree').map((k) => k.id)).not.toContain('driveRename');
+    endDriveName();
   });
 });

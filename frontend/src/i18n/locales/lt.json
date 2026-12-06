@@ -4351,8 +4351,7 @@
     "network": "Tinklo diskas",
     "shareOn": "{share} serveryje {server}",
     "volume": "{size} tomas",
-    "rename": "Pervardyti diską",
-    "renameHint": "Tuščias laukas grąžina įprastą pavadinimą"
+    "rename": "Pervardyti diską"
   },
   "files": {
     "freeOn": "{name}: laisva {size}",

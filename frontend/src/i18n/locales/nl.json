@@ -4067,8 +4067,7 @@
     "network": "Netwerkstation",
     "shareOn": "{share} op {server}",
     "volume": "Volume van {size}",
-    "rename": "Station hernoemen",
-    "renameHint": "Een leeg veld geeft de gewone naam terug"
+    "rename": "Station hernoemen"
   },
   "files": {
     "freeOn": "{name}: {size} vrij",

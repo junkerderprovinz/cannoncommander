@@ -7,10 +7,11 @@ import { newTab, usePanels } from '@/stores/panels';
 import { useUser } from '@/stores/user';
 import { addBookmark, copyInternalLink, unpin } from './bookmarks';
 import { COLUMN_GROUPS, COLUMNS, columnLabel, Columns } from './columns';
-import { isDrive, renameDrive } from './driveNames';
+import { isDrive, panelPlace, renameDrive } from './driveNames';
 import { inArchive, join } from './paths';
 
-export function folderItems(path: string): MenuItem[] {
+// A drive is offered for renaming only where its name can be typed, at the place given.
+export function folderItems(path: string, at = ''): MenuItem[] {
   const F = usePanels(), pinned = useUser().bookmarks.find((b) => b.path === path);
   return [
     { id: 'folderOpen', label: t('ctx.open'), g: 'IconFolderOpen', run: () => F.go(path) },
@@ -18,7 +19,7 @@ export function folderItems(path: string): MenuItem[] {
     { id: 'folderOther', label: t('ctx.openOther'), g: 'IconPaneSend', run: () => { prefs.dual = true; F.go(path, F.other()); } },
     { id: 'folderTab', label: t('ctx.openTab'), g: 'IconAdd', run: () => { const p = F.P(); p.tabs.push(newTab(path)); p.cur = p.tabs.length - 1; } },
     pinned ? { label: t('side.unpin'), g: 'IconUnlink', run: () => unpin(pinned) } : { id: 'folderBookmark', label: t('ctx.addBookmark'), g: 'IconStar', run: () => addBookmark(path) },
-    ...(isDrive(path) ? [{ id: 'driveRename', label: t('drives.rename'), g: 'IconPencil', run: () => renameDrive(path) }] : []),
+    ...(at && isDrive(path) ? [{ id: 'driveRename', label: t('drives.rename'), g: 'IconPencil', run: () => renameDrive(path, at) }] : []),
   ];
 }
 
@@ -45,7 +46,7 @@ export function rowMenu(x: number, y: number, shift = false) {
   const tab = F.T(), sel = F.sel(), file = sel.find((k) => !k.dir);
   const oneFolder = sel.length === 1 && sel[0]!.dir && !sel[0]!.up && !inArchive(tab.path);
   const items: MenuEntry[] = [
-    ...(oneFolder ? folderItems(join(tab.path, sel[0]!.name)) : ['view', 'edit', ...openExtras.flatMap((fn) => fn(sel, tab.path))]), '-',
+    ...(oneFolder ? folderItems(join(tab.path, sel[0]!.name), panelPlace(F.active)) : ['view', 'edit', ...openExtras.flatMap((fn) => fn(sel, tab.path))]), '-',
     'copy', 'move', 'rename', 'clipCut', 'clipCopy', '-',
     'share', 'collect', 'download', 'pack', ...(file?.archive || sel[0]?.kind === 'arch' ? ['unpack', 'testArchive'] : []), 'checksum', 'symlink', 'hardlink', ...(sel.length === 2 && sel.every((k) => !k.dir) ? ['diff'] : []), '-',
     ...rowExtras.flatMap((fn) => fn(sel, tab.path)), '-', 'props', 'fixPerms', 'copyPath', '-', 'delete',

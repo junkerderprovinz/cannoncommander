@@ -4209,8 +4209,7 @@
     "network": "Tīkla disks",
     "shareOn": "{share} serverī {server}",
     "volume": "{size} sējums",
-    "rename": "Pārdēvēt disku",
-    "renameHint": "Tukšs lauks atjauno parasto nosaukumu"
+    "rename": "Pārdēvēt disku"
   },
   "files": {
     "freeOn": "{name}: brīvi {size}",

@@ -1,11 +1,13 @@
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createApp, nextTick } from 'vue';
 import { host } from '@/core/host';
 import { prefs } from '@/core/prefs';
 import { places } from '@/features/places/store';
 import { winStack } from '@/core/windows';
 import { useListing } from '@/stores/listing';
-import { isDrive, nameDrive, renameDrive, sourceDrive } from './driveNames';
+import { endDriveName, isDrive, nameDrive, namingDrive, renameDrive, sourceDrive } from './driveNames';
+import DriveNameField from './DriveNameField.vue';
 
 beforeEach(() => {
   setActivePinia(createPinia());
@@ -40,16 +42,80 @@ describe('the name of a drive', () => {
     expect(sourceDrive('/D')).toBeNull();
   });
 
-  it('is asked for in a window that starts from the name the drive shows', () => {
-    renameDrive('/D');
-    const st = (winStack.at(-1)!.props as { st: { name: string } }).st;
-    expect(st.name).toBe('Volume');
-    winStack.at(-1)!.foot.at(-1)!.run!(document.body);
-    expect(prefs.driveNames).toEqual({});
-    renameDrive('/D');
-    const next = winStack.at(-1)!;
-    (next.props as { st: { name: string } }).st.name = ' NAS Medien ';
-    next.foot.at(-1)!.run!(document.body);
+  it('is typed where it was asked for and opens no window', () => {
+    renameDrive('/D', 'tree');
+    expect(winStack).toHaveLength(0);
+    expect([namingDrive('/D', 'tree'), namingDrive('/D', 'drives'), namingDrive('/E', 'tree')]).toEqual([true, false, false]);
+  });
+});
+
+describe('the field for the name of a drive', () => {
+  let app: ReturnType<typeof createApp> | undefined;
+  const mount = (path = '/D') => {
+    renameDrive(path, 'tree');
+    app = createApp(DriveNameField, { path });
+    app.mount(document.body.appendChild(document.createElement('div')));
+    return document.querySelector<HTMLInputElement>('.rn-field')!;
+  };
+  const press = (el: HTMLElement, key: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  afterEach(() => {
+    app?.unmount();
+    endDriveName();
+    document.body.innerHTML = '';
+  });
+
+  it('starts with all of the name the drive shows, without its letter', async () => {
+    const el = mount();
+    await nextTick();
+    expect(el.value).toBe('Volume');
+    expect([el.selectionStart, el.selectionEnd]).toEqual([0, 6]);
+    expect(document.activeElement).toBe(el);
+  });
+
+  it('starts from a name the drive was given', () => {
+    prefs.driveNames = { '/D': 'Daten' };
+    expect(mount().value).toBe('Daten');
+  });
+
+  it('starts from the drives card name of a drive the tree does not show', () => {
+    places.volumes = [{ id: 'x', path: '/X', kind: 'network', remote: '\\\\BOTTICH\\download' }];
+    expect(mount('/X').value).toBe('download (\\\\BOTTICH)');
+    places.volumes = [];
+  });
+
+  it('keeps the new name on Enter and closes', () => {
+    const el = mount();
+    el.value = ' NAS Medien ';
+    press(el, 'Enter');
     expect(prefs.driveNames).toEqual({ '/D': 'NAS Medien' });
+    expect(namingDrive('/D', 'tree')).toBe(false);
+  });
+
+  it('keeps the new name when it loses the focus', () => {
+    const el = mount();
+    el.value = 'NAS Medien';
+    el.dispatchEvent(new FocusEvent('blur'));
+    expect(prefs.driveNames).toEqual({ '/D': 'NAS Medien' });
+  });
+
+  it('leaves the name as it was on Escape', () => {
+    const el = mount();
+    el.value = 'NAS Medien';
+    press(el, 'Escape');
+    expect(prefs.driveNames).toEqual({});
+    expect(namingDrive('/D', 'tree')).toBe(false);
+  });
+
+  it('stores nothing for the name the drive already shows', () => {
+    press(mount(), 'Enter');
+    expect(prefs.driveNames).toEqual({});
+  });
+
+  it('gives the drive its usual name back when emptied', () => {
+    prefs.driveNames = { '/D': 'Daten', '/E': 'Stick' };
+    const el = mount();
+    el.value = '  ';
+    press(el, 'Enter');
+    expect(prefs.driveNames).toEqual({ '/E': 'Stick' });
   });
 });

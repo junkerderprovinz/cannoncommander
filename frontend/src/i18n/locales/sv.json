@@ -4067,8 +4067,7 @@
     "network": "Nätverksenhet",
     "shareOn": "{share} på {server}",
     "volume": "{size}-volym",
-    "rename": "Byt namn på enheten",
-    "renameHint": "Ett tomt fält ger tillbaka det vanliga namnet"
+    "rename": "Byt namn på enheten"
   },
   "files": {
     "freeOn": "{name}: {size} ledigt",

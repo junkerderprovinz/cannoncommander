@@ -20,6 +20,8 @@ import { useUser } from '@/stores/user';
 import { moveBookmark, renameBookmark, unpin } from './bookmarks';
 import { driveGlyph } from './drives';
 import { shown } from './entries';
+import DriveNameField from './DriveNameField.vue';
+import { namingDrive } from './driveNames';
 import { folderItems } from './menus';
 
 const F = usePanels();
@@ -96,17 +98,22 @@ function bookmarkMenu(e: MouseEvent, b: Bookmark) {
     <Render v-for="(card, k) in extend.sideCards" :key="'card' + k" :node="card()" />
     <Card class="side-card glim-sidebar side-tree" :title="t('side.tree')">
       <div id="tree">
-        <SidebarRow v-for="{ k, depth, open } in rows" :key="k.path" :depth="depth" :label="k.label || k.name" :glyph="glyphComponent(glyphOf(k, open))" :active="cur === k.path"
-          :data-go="k.path" :data-tip="k.remote" @click="F.go(k.path)" @contextmenu.prevent.stop="menu($event.clientX, $event.clientY, folderItems(k.path))">
-          <template #before>
-            <button v-if="k.hasDirs" class="tree-tog" :class="{ open }" :data-tog="k.path" :aria-label="open ? t('side.collapse') : t('side.expand')" @click.stop="toggle(k.path)"><G n="IconExpand" /></button>
-            <span v-else class="tree-tog"></span>
-          </template>
-          <template #after>
-            <Render v-for="(dec, n) in extend.treeDecorators" :key="n" :node="dec(k.path)" />
-            <span v-if="k.free" class="meta glim-num">{{ t('files.free', { size: fmtSize(k.free) }) }}</span>
-          </template>
-        </SidebarRow>
+        <template v-for="{ k, depth, open } in rows" :key="k.path">
+          <div v-if="namingDrive(k.path, 'tree')" class="glim-nav-row glim-nav-row--tree side-naming" :style="{ '--nav-depth': depth }">
+            <span class="tree-tog"></span><G :n="glyphOf(k, open)" /><DriveNameField :path="k.path" />
+          </div>
+          <SidebarRow v-else :depth="depth" :label="k.label || k.name" :glyph="glyphComponent(glyphOf(k, open))" :active="cur === k.path"
+            :data-go="k.path" :data-tip="k.remote" @click="F.go(k.path)" @contextmenu.prevent.stop="menu($event.clientX, $event.clientY, folderItems(k.path, 'tree'))">
+            <template #before>
+              <button v-if="k.hasDirs" class="tree-tog" :class="{ open }" :data-tog="k.path" :aria-label="open ? t('side.collapse') : t('side.expand')" @click.stop="toggle(k.path)"><G n="IconExpand" /></button>
+              <span v-else class="tree-tog"></span>
+            </template>
+            <template #after>
+              <Render v-for="(dec, n) in extend.treeDecorators" :key="n" :node="dec(k.path)" />
+              <span v-if="k.free" class="meta glim-num">{{ t('files.free', { size: fmtSize(k.free) }) }}</span>
+            </template>
+          </SidebarRow>
+        </template>
       </div>
     </Card>
   </aside>

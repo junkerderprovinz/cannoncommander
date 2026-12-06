@@ -306,8 +306,7 @@
     "network": "Netzlaufwerk",
     "shareOn": "{share} auf {server}",
     "volume": "Datenträger mit {size}",
-    "rename": "Laufwerk umbenennen",
-    "renameHint": "Leer lassen für den üblichen Namen"
+    "rename": "Laufwerk umbenennen"
   },
   "files": {
     "freeOn": "{name}: {size} frei",

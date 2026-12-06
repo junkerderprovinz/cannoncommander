@@ -4351,8 +4351,7 @@
     "network": "Сетевой диск",
     "shareOn": "{share} на {server}",
     "volume": "Том {size}",
-    "rename": "Переименовать диск",
-    "renameHint": "Пустое поле вернёт обычное имя"
+    "rename": "Переименовать диск"
   },
   "files": {
     "freeOn": "{name}: свободно {size}",

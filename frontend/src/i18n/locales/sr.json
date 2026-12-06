@@ -4209,8 +4209,7 @@
     "network": "Мрежни диск",
     "shareOn": "{share} на {server}",
     "volume": "Волумен од {size}",
-    "rename": "Преименуј диск",
-    "renameHint": "Празно поље враћа уобичајено име"
+    "rename": "Преименуј диск"
   },
   "files": {
     "freeOn": "{name}: {size} слободно",

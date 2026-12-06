@@ -4209,8 +4209,7 @@
     "network": "Lecteur réseau",
     "shareOn": "{share} sur {server}",
     "volume": "Volume de {size}",
-    "rename": "Renommer le lecteur",
-    "renameHint": "Un champ vide rétablit le nom habituel"
+    "rename": "Renommer le lecteur"
   },
   "files": {
     "freeOn": "{name} : {size} libres",

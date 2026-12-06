@@ -4067,8 +4067,7 @@
     "network": "Netværksdrev",
     "shareOn": "{share} på {server}",
     "volume": "{size}-diskenhed",
-    "rename": "Omdøb drev",
-    "renameHint": "Et tomt felt giver det sædvanlige navn tilbage"
+    "rename": "Omdøb drev"
   },
   "files": {
     "freeOn": "{name}: {size} ledig",

@@ -4067,8 +4067,7 @@
     "network": "Nettverksstasjon",
     "shareOn": "{share} på {server}",
     "volume": "{size}-volum",
-    "rename": "Gi stasjonen nytt navn",
-    "renameHint": "Et tomt felt gir det vanlige navnet tilbake"
+    "rename": "Gi stasjonen nytt navn"
   },
   "files": {
     "freeOn": "{name}: {size} ledig",

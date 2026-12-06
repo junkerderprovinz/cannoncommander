@@ -4209,8 +4209,7 @@
     "network": "Unitat de xarxa",
     "shareOn": "{share} a {server}",
     "volume": "Volum de {size}",
-    "rename": "Canvia el nom de la unitat",
-    "renameHint": "Un camp buit torna el nom habitual"
+    "rename": "Canvia el nom de la unitat"
   },
   "files": {
     "freeOn": "{name}: {size} lliures",

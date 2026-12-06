@@ -44,7 +44,7 @@ export async function eject(v: Volume) {
 }
 
 export function driveMenu(v: Volume): MenuItem[] {
-  const items = v.path ? folderItems(v.path) : [{ label: t('ctx.open'), g: 'IconFolderOpen', run: () => openVolume(v) }];
+  const items = v.path ? folderItems(v.path, 'drives') : [{ label: t('ctx.open'), g: 'IconFolderOpen', run: () => openVolume(v) }];
   return v.eject ? [...items, { label: t('places.eject'), g: 'IconEject', run: () => eject(v) }] : items;
 }
 

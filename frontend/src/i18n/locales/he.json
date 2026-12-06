@@ -4209,8 +4209,7 @@
     "network": "כונן רשת",
     "shareOn": "{share} על {server}",
     "volume": "אמצעי אחסון בגודל {size}",
-    "rename": "שינוי שם הכונן",
-    "renameHint": "שדה ריק מחזיר את השם הרגיל"
+    "rename": "שינוי שם הכונן"
   },
   "files": {
     "freeOn": "{name}: {size} פנויים",

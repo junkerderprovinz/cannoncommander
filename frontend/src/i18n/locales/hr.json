@@ -4209,8 +4209,7 @@
     "network": "Mrežni pogon",
     "shareOn": "{share} na {server}",
     "volume": "Volumen od {size}",
-    "rename": "Preimenuj pogon",
-    "renameHint": "Prazno polje vraća uobičajeni naziv"
+    "rename": "Preimenuj pogon"
   },
   "files": {
     "freeOn": "{name}: {size} slobodno",

@@ -4067,8 +4067,7 @@
     "network": "Hálózati meghajtó",
     "shareOn": "{share} itt: {server}",
     "volume": "{size} kötet",
-    "rename": "Meghajtó átnevezése",
-    "renameHint": "Üresen hagyva visszaáll a szokásos név"
+    "rename": "Meghajtó átnevezése"
   },
   "files": {
     "freeOn": "{name}: {size} szabad",

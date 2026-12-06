@@ -306,8 +306,7 @@
     "network": "Network Drive",
     "shareOn": "{share} on {server}",
     "volume": "{size} Volume",
-    "rename": "Rename drive",
-    "renameHint": "Leave it empty for the usual name"
+    "rename": "Rename drive"
   },
   "files": {
     "freeOn": "{name}: {size} free",

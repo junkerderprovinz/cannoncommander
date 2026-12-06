@@ -4067,8 +4067,7 @@
     "network": "درایو شبکه",
     "shareOn": "{share} روی {server}",
     "volume": "حجم {size}",
-    "rename": "تغییر نام درایو",
-    "renameHint": "خانهٔ خالی نام همیشگی را برمی‌گرداند"
+    "rename": "تغییر نام درایو"
   },
   "files": {
     "freeOn": "{name}: {size} آزاد",

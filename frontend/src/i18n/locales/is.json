@@ -4067,8 +4067,7 @@
     "network": "Netdrif",
     "shareOn": "{share} á {server}",
     "volume": "{size} gagnasvæði",
-    "rename": "Endurnefna drif",
-    "renameHint": "Tómur reitur skilar venjulega nafninu"
+    "rename": "Endurnefna drif"
   },
   "files": {
     "freeOn": "{name}: {size} laust",

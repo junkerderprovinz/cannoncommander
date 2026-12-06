@@ -3925,8 +3925,7 @@
     "network": "Drive Jaringan",
     "shareOn": "{share} di {server}",
     "volume": "Volume {size}",
-    "rename": "Ganti nama drive",
-    "renameHint": "Kolom kosong mengembalikan nama biasa"
+    "rename": "Ganti nama drive"
   },
   "files": {
     "freeOn": "{name}: {size} kosong",

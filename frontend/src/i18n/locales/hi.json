@@ -4067,8 +4067,7 @@
     "network": "नेटवर्क ड्राइव",
     "shareOn": "{server} पर {share}",
     "volume": "{size} वॉल्यूम",
-    "rename": "ड्राइव का नाम बदलें",
-    "renameHint": "खाली छोड़ने पर सामान्य नाम लौट आता है"
+    "rename": "ड्राइव का नाम बदलें"
   },
   "files": {
     "freeOn": "{name}: {size} खाली",

@@ -4351,8 +4351,7 @@
     "network": "Dysk sieciowy",
     "shareOn": "{share} na {server}",
     "volume": "Wolumin {size}",
-    "rename": "Zmień nazwę dysku",
-    "renameHint": "Puste pole przywraca zwykłą nazwę"
+    "rename": "Zmień nazwę dysku"
   },
   "files": {
     "freeOn": "{name}: {size} wolne",

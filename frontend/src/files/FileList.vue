@@ -14,6 +14,7 @@ import { usePanels } from '@/stores/panels';
 import { COL, columnLabel, Columns, fills } from './columns';
 import { useBand } from './band';
 import { markByClick } from './click';
+import { endDriveName, isDrive, naming, namingDrive, panelPlace, renameDrive } from './driveNames';
 import { editing, endInline, inline, startInline } from './inline';
 import { entranceDue } from './entrance';
 import { type Entry, groupHeads } from './entries';
@@ -114,7 +115,10 @@ watch([v, tile, () => list.value.length, () => prefs.density], () => nextTick(()
   measure();
   if (v.value === 'columns' && el.value) el.value.scrollLeft = el.value.scrollWidth;
 }));
-watch(() => tab.value.path, () => { if (inline.panel === props.i) endInline(); });
+watch(() => tab.value.path, () => {
+  if (inline.panel === props.i) endInline();
+  if (naming.at === panelPlace(props.i)) endDriveName();
+});
 onBeforeUnmount(() => clearTimeout(slow));
 const onScroll = () => { if (virtual.value && el.value) size.top = el.value.scrollTop; };
 
@@ -265,7 +269,12 @@ function onClick(e: MouseEvent) {
       F.open(props.i, l[idx]!);
     } else if (named) {
       const k = l[idx]!;
-      slow = setTimeout(() => { if (tab.value.cursor === idx) startInline(props.i, k.at || tb.path, k.name); }, 500);
+      const folder = k.at || tb.path, path = join(folder, k.name);
+      slow = setTimeout(() => {
+        if (tab.value.cursor !== idx) return;
+        if (isDrive(path)) renameDrive(path, panelPlace(props.i));
+        else startInline(props.i, folder, k.name);
+      }, 500);
     }
     return;
   }
@@ -373,7 +382,7 @@ const cutOf = (k: Entry) => !!F.clip?.cut && F.clip.from === tab.value.path && F
       <div v-if="virtual && range.before" class="vpad" aria-hidden="true" :style="{ height: pad(range.before) }"></div>
       <template v-for="(d, n) in drawn" :key="d.k ? (d.k.at || '') + d.k.name : d.idx">
         <div v-if="d.head" class="lgroup"><span>{{ groupName(d.head.name) }}</span><span class="glim-num">{{ d.head.count }}</span></div>
-        <ListItem v-else :k="d.k!" :idx="d.idx" :view="v" :path="tab.path" :marked="tab.marked.has(d.k!.name)" :cursor="d.idx === tab.cursor" :cut="cutOf(d.k!)" :mark="F.marks[i]?.[d.k!.name]" :thumb="thumb" :renaming="editing(i, d.k!.at || tab.path, d.k!.name)"
+        <ListItem v-else :k="d.k!" :idx="d.idx" :view="v" :path="tab.path" :marked="tab.marked.has(d.k!.name)" :cursor="d.idx === tab.cursor" :cut="cutOf(d.k!)" :mark="F.marks[i]?.[d.k!.name]" :thumb="thumb" :renaming="editing(i, d.k!.at || tab.path, d.k!.name) || namingDrive(join(d.k!.at || tab.path, d.k!.name), panelPlace(i))"
           :class="{ 'glim-stagger-row': entering && !cutOf(d.k!) }" :style="entering ? { '--row-i': n } : undefined" />
       </template>
       <div v-if="virtual && range.after" class="vpad" aria-hidden="true" :style="{ height: pad(range.after) }"></div>

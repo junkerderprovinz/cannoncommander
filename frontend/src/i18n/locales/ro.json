@@ -4209,8 +4209,7 @@
     "network": "Unitate de rețea",
     "shareOn": "{share} pe {server}",
     "volume": "Volum de {size}",
-    "rename": "Redenumește unitatea",
-    "renameHint": "Un câmp gol readuce numele obișnuit"
+    "rename": "Redenumește unitatea"
   },
   "files": {
     "freeOn": "{name}: {size} liberi",

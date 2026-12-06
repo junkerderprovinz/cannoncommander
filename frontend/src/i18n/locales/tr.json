@@ -4067,8 +4067,7 @@
     "network": "Ağ Sürücüsü",
     "shareOn": "{server} üzerindeki {share}",
     "volume": "{size} birim",
-    "rename": "Sürücüyü yeniden adlandır",
-    "renameHint": "Boş bırakılırsa olağan ad geri gelir"
+    "rename": "Sürücüyü yeniden adlandır"
   },
   "files": {
     "freeOn": "{name}: {size} boş",

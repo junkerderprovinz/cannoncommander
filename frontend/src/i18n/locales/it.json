@@ -4209,8 +4209,7 @@
     "network": "Unità di rete",
     "shareOn": "{share} su {server}",
     "volume": "Volume da {size}",
-    "rename": "Rinomina unità",
-    "renameHint": "Un campo vuoto riporta il nome solito"
+    "rename": "Rinomina unità"
   },
   "files": {
     "freeOn": "{name}: {size} liberi",
