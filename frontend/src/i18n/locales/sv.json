@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} är inte monterad just nu. En administratör kan montera den i inställningarna.",
     "open": "Öppna",
     "pin": "Fäst i snabbåtkomst",
-    "unpin": "Ta bort från snabbåtkomst",
+    "unpin": "Ta bort från sidofältet",
     "pinLabel": "Fäst {name} i snabbåtkomst",
     "unpinLabel": "Ta bort {name} från snabbåtkomst",
     "mount": "Montera",

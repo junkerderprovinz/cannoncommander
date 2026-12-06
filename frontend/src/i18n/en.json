@@ -281,7 +281,7 @@
     "bookmarks": "Shortcuts",
     "tree": "Folder tree",
     "addBookmark": "Add the current folder as a shortcut",
-    "unpin": "Remove from quick access",
+    "unpin": "Remove from the sidebar",
     "unpinLabel": "Remove {name} from quick access",
     "unpinned": "“{name}” removed from quick access",
     "hide": "Remove from the sidebar",

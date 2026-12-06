@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} is nu niet gekoppeld. Een beheerder kan het koppelen in de instellingen.",
     "open": "Openen",
     "pin": "Vastzetten in snelle toegang",
-    "unpin": "Uit snelle toegang halen",
+    "unpin": "Uit de zijbalk halen",
     "pinLabel": "{name} vastzetten in snelle toegang",
     "unpinLabel": "{name} uit snelle toegang halen",
     "mount": "Koppelen",

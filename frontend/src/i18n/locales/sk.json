@@ -2824,7 +2824,7 @@
     "askAdmin": "{name} momentálne nie je pripojené. Pripojiť ho môže správca v nastaveniach.",
     "open": "Otvoriť",
     "pin": "Pripnúť do rýchleho prístupu",
-    "unpin": "Odopnúť z rýchleho prístupu",
+    "unpin": "Odopnúť z bočného panela",
     "pinLabel": "Pripnúť {name} do rýchleho prístupu",
     "unpinLabel": "Odopnúť {name} z rýchleho prístupu",
     "mount": "Pripojiť",

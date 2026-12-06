@@ -2575,7 +2575,7 @@
     "askAdmin": "{name} 当前未挂载。管理员可以在设置中挂载它。",
     "open": "打开",
     "pin": "固定到快速访问",
-    "unpin": "从快速访问中移除",
+    "unpin": "从侧边栏移除",
     "pinLabel": "将 {name} 固定到快速访问",
     "unpinLabel": "将 {name} 从快速访问中移除",
     "mount": "挂载",

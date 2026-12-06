@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} pole praegu haagitud. Administraator saab selle seadetes haakida.",
     "open": "Ava",
     "pin": "Kinnita kiirjuurdepääsu",
-    "unpin": "Eemalda kiirjuurdepääsust",
+    "unpin": "Eemalda külgribalt",
     "pinLabel": "Kinnita {name} kiirjuurdepääsu",
     "unpinLabel": "Eemalda {name} kiirjuurdepääsust",
     "mount": "Haagi",

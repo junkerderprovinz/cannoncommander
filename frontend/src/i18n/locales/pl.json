@@ -2824,7 +2824,7 @@
     "askAdmin": "{name} nie jest teraz zamontowany. Administrator może go zamontować w ustawieniach.",
     "open": "Otwórz",
     "pin": "Przypnij do szybkiego dostępu",
-    "unpin": "Odepnij od szybkiego dostępu",
+    "unpin": "Odepnij od paska bocznego",
     "pinLabel": "Przypnij {name} do szybkiego dostępu",
     "unpinLabel": "Odepnij {name} od szybkiego dostępu",
     "mount": "Zamontuj",

@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} er ikke monteret lige nu. En administrator kan montere det i indstillingerne.",
     "open": "Åbn",
     "pin": "Fastgør til hurtig adgang",
-    "unpin": "Fjern fra hurtig adgang",
+    "unpin": "Fjern fra sidepanelet",
     "pinLabel": "Fastgør {name} til hurtig adgang",
     "unpinLabel": "Fjern {name} fra hurtig adgang",
     "mount": "Montér",

@@ -281,7 +281,7 @@
     "bookmarks": "Verknüpfungen",
     "tree": "Ordnerbaum",
     "addBookmark": "Aktuellen Ordner als Verknüpfung anlegen",
-    "unpin": "Vom Schnellzugriff lösen",
+    "unpin": "Aus der Seitenleiste lösen",
     "unpinLabel": "{name} vom Schnellzugriff lösen",
     "unpinned": "„{name}“ vom Schnellzugriff gelöst",
     "hide": "Aus der Seitenleiste lösen",

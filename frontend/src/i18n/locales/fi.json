@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} ei ole juuri nyt liitettynä. Ylläpitäjä voi liittää sen asetuksissa.",
     "open": "Avaa",
     "pin": "Kiinnitä pikakäyttöön",
-    "unpin": "Irrota pikakäytöstä",
+    "unpin": "Irrota sivupalkista",
     "pinLabel": "Kiinnitä {name} pikakäyttöön",
     "unpinLabel": "Irrota {name} pikakäytöstä",
     "mount": "Liitä",

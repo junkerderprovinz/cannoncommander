@@ -2575,7 +2575,7 @@
     "askAdmin": "{name} tidak dilekap sekarang. Pentadbir boleh melekapnya dalam tetapan.",
     "open": "Buka",
     "pin": "Sematkan pada akses pantas",
-    "unpin": "Buang daripada akses pantas",
+    "unpin": "Buang daripada bar sisi",
     "pinLabel": "Sematkan {name} pada akses pantas",
     "unpinLabel": "Buang {name} daripada akses pantas",
     "mount": "Lekap",

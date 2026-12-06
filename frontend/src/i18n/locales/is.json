@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} er ekki tengt eins og er. Stjórnandi getur tengt það í stillingunum.",
     "open": "Opna",
     "pin": "Festa í flýtiaðgangi",
-    "unpin": "Losa úr flýtiaðgangi",
+    "unpin": "Losa úr hliðarstiku",
     "pinLabel": "Festa {name} í flýtiaðgangi",
     "unpinLabel": "Losa {name} úr flýtiaðgangi",
     "mount": "Tengja",

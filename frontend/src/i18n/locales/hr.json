@@ -2741,7 +2741,7 @@
     "askAdmin": "{name} trenutačno nije montirana. Administrator je može montirati u postavkama.",
     "open": "Otvori",
     "pin": "Prikvači u brzi pristup",
-    "unpin": "Otkvači iz brzog pristupa",
+    "unpin": "Otkvači iz bočne trake",
     "pinLabel": "Prikvači {name} u brzi pristup",
     "unpinLabel": "Otkvači {name} iz brzog pristupa",
     "mount": "Montiraj",

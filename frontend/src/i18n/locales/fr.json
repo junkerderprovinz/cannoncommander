@@ -2741,7 +2741,7 @@
     "askAdmin": "{name} n'est pas monté pour l'instant. Un administrateur peut le monter dans les paramètres.",
     "open": "Ouvrir",
     "pin": "Épingler à l'accès rapide",
-    "unpin": "Retirer de l'accès rapide",
+    "unpin": "Retirer de la barre latérale",
     "pinLabel": "Épingler {name} à l'accès rapide",
     "unpinLabel": "Retirer {name} de l'accès rapide",
     "mount": "Monter",

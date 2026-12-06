@@ -2824,7 +2824,7 @@
     "askAdmin": "{name} šiuo metu neprijungta. Administratorius gali ją prijungti nustatymuose.",
     "open": "Atidaryti",
     "pin": "Prisegti prie sparčiosios prieigos",
-    "unpin": "Atsegti nuo sparčiosios prieigos",
+    "unpin": "Atsegti nuo šoninės juostos",
     "pinLabel": "Prisegti {name} prie sparčiosios prieigos",
     "unpinLabel": "Atsegti {name} nuo sparčiosios prieigos",
     "mount": "Prijungti",

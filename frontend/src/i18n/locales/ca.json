@@ -2741,7 +2741,7 @@
     "askAdmin": "{name} ara mateix no està muntat. Un administrador el pot muntar a la configuració.",
     "open": "Obre",
     "pin": "Fixa a l'accés ràpid",
-    "unpin": "Treu de l'accés ràpid",
+    "unpin": "Treu de la barra lateral",
     "pinLabel": "Fixa {name} a l'accés ràpid",
     "unpinLabel": "Treu {name} de l'accés ràpid",
     "mount": "Munta",

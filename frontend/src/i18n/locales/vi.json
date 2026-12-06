@@ -2575,7 +2575,7 @@
     "askAdmin": "{name} hiện chưa được gắn kết. Quản trị viên có thể gắn kết nó trong phần cài đặt.",
     "open": "Mở",
     "pin": "Ghim vào truy cập nhanh",
-    "unpin": "Bỏ khỏi truy cập nhanh",
+    "unpin": "Bỏ khỏi thanh bên",
     "pinLabel": "Ghim {name} vào truy cập nhanh",
     "unpinLabel": "Bỏ {name} khỏi truy cập nhanh",
     "mount": "Gắn kết",

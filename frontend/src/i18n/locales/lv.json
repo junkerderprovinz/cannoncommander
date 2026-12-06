@@ -2741,7 +2741,7 @@
     "askAdmin": "{name} pašlaik nav uzmontēta. Administrators to var uzmontēt iestatījumos.",
     "open": "Atvērt",
     "pin": "Piespraust ātrajai piekļuvei",
-    "unpin": "Atspraust no ātrās piekļuves",
+    "unpin": "Atspraust no sānjoslas",
     "pinLabel": "Piespraust {name} ātrajai piekļuvei",
     "unpinLabel": "Atspraust {name} no ātrās piekļuves",
     "mount": "Montēt",

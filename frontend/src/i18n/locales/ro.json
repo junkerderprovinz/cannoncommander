@@ -2741,7 +2741,7 @@
     "askAdmin": "{name} nu e montată acum. Un administrator o poate monta din setări.",
     "open": "Deschide",
     "pin": "Fixează în acces rapid",
-    "unpin": "Scoate din acces rapid",
+    "unpin": "Scoate din bara laterală",
     "pinLabel": "Fixează {name} în acces rapid",
     "unpinLabel": "Scoate {name} din acces rapid",
     "mount": "Montează",

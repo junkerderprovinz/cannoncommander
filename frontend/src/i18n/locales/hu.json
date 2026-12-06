@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} most nincs csatolva. Egy rendszergazda csatolhatja a beállításokban.",
     "open": "Megnyitás",
     "pin": "Rögzítés a gyorseléréshez",
-    "unpin": "Levétel a gyorselérésről",
+    "unpin": "Levétel az oldalsávról",
     "pinLabel": "{name} rögzítése a gyorseléréshez",
     "unpinLabel": "{name} levétele a gyorselérésről",
     "mount": "Csatolás",

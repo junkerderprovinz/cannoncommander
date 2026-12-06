@@ -2575,7 +2575,7 @@
     "askAdmin": "{name} sedang tidak terkait. Admin bisa mengaitkannya di pengaturan.",
     "open": "Buka",
     "pin": "Sematkan ke akses cepat",
-    "unpin": "Lepas dari akses cepat",
+    "unpin": "Lepas dari bilah samping",
     "pinLabel": "Sematkan {name} ke akses cepat",
     "unpinLabel": "Lepas {name} dari akses cepat",
     "mount": "Kaitkan",

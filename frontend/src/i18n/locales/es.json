@@ -2741,7 +2741,7 @@
     "askAdmin": "{name} no está montado ahora mismo. Un administrador puede montarlo en los ajustes.",
     "open": "Abrir",
     "pin": "Fijar en el acceso rápido",
-    "unpin": "Quitar del acceso rápido",
+    "unpin": "Quitar de la barra lateral",
     "pinLabel": "Fijar {name} en el acceso rápido",
     "unpinLabel": "Quitar {name} del acceso rápido",
     "mount": "Montar",

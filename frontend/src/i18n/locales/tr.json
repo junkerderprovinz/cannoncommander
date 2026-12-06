@@ -2658,7 +2658,7 @@
     "askAdmin": "{name} şu anda bağlı değil. Bir yönetici ayarlardan bağlayabilir.",
     "open": "Aç",
     "pin": "Hızlı erişime sabitle",
-    "unpin": "Hızlı erişimden kaldır",
+    "unpin": "Kenar çubuğundan kaldır",
     "pinLabel": "{name} öğesini hızlı erişime sabitle",
     "unpinLabel": "{name} öğesini hızlı erişimden kaldır",
     "mount": "Bağla",

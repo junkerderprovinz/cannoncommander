@@ -4031,7 +4031,7 @@
     "bookmarks": "Lasterbideak",
     "tree": "Karpeta-zuhaitza",
     "addBookmark": "Gehitu uneko karpeta lasterbide gisa",
-    "unpin": "Kendu sarbide azkarretik",
+    "unpin": "Kendu alboko barratik",
     "unpinLabel": "Kendu {name} sarbide azkarretik",
     "unpinned": "«{name}» sarbide azkarretik kenduta",
     "hide": "Kendu alboko barratik",

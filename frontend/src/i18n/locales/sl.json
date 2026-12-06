@@ -2824,7 +2824,7 @@
     "askAdmin": "{name} trenutno ni priklopljen. Priklopi ga lahko skrbnik v nastavitvah.",
     "open": "Odpri",
     "pin": "Pripni v hitri dostop",
-    "unpin": "Odpni iz hitrega dostopa",
+    "unpin": "Odpni iz stranske vrstice",
     "pinLabel": "Pripni {name} v hitri dostop",
     "unpinLabel": "Odpni {name} iz hitrega dostopa",
     "mount": "Priklopi",
