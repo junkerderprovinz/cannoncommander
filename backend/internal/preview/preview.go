@@ -343,11 +343,17 @@ func (s *Service) generateVideoPreviewBytes(ctx context.Context, file iteminfo.E
 
 // generateImagePreview generates preview for regular image files
 func (s *Service) generateImagePreview(ctx context.Context, file iteminfo.ExtendedFileInfo, previewSize string) ([]byte, error) {
+	format, formatErr := s.FormatFromExtension(strings.ToLower(filepath.Ext(file.Name)))
+	// A TIFF is never its own preview, however small, because browsers do not draw it.
+	keep := formatErr != nil || format.drawable()
 	const maxSizeForOriginal = 256 * 1024 // 256KB
-	if previewSize != "original" && (file.Size < maxSizeForOriginal || ShouldServeOriginalImage(file.RealPath, previewSize)) {
+	if previewSize != "original" && keep && (file.Size < maxSizeForOriginal || ShouldServeOriginalImage(file.RealPath, previewSize)) {
 		if original, err := os.ReadFile(file.RealPath); err == nil {
 			return original, nil
 		}
+	}
+	if formatErr != nil {
+		return nil, formatErr
 	}
 
 	// Stream from file instead of os.ReadFile so we don't load every image fully into memory
@@ -363,11 +369,6 @@ func (s *Service) generateImagePreview(ctx context.Context, file iteminfo.Extend
 		return nil, err
 	}
 
-	ext := strings.ToLower(filepath.Ext(file.Name))
-	format, err := s.FormatFromExtension(ext)
-	if err != nil {
-		return nil, err
-	}
 	options.Format = format
 
 	imageBytes, err := s.CreatePreview(ctx, f, file.Size, options)

@@ -129,16 +129,22 @@ func (x Format) toImaging() imaging.Format {
 	}
 }
 
-// encodable reports whether imaging can encode this format.
-// imaging only encodes JPEG, PNG, GIF, TIFF and BMP; webp and the netpbm
-// formats are decode-only, so previews for them must be written as JPEG.
+// encodable reports whether a preview can be written in this format: imaging
+// encodes it and browsers draw it. webp and the netpbm formats are
+// decode-only and browsers draw no TIFF, so previews for them are JPEG.
 func (x Format) encodable() bool {
 	switch x {
-	case FormatJpeg, FormatPng, FormatGif, FormatTiff, FormatBmp:
+	case FormatJpeg, FormatPng, FormatGif, FormatBmp:
 		return true
 	default:
 		return false
 	}
+}
+
+// drawable reports whether browsers draw this format, so that a small file
+// can be its own preview.
+func (x Format) drawable() bool {
+	return x.encodable() || x == FormatWebp
 }
 
 /*

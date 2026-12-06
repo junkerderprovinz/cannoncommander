@@ -14,6 +14,8 @@ import (
 	"sync"
 	"testing"
 
+	"golang.org/x/image/tiff"
+
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/adapters/fs/fileutils"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/preview"
 )
@@ -71,6 +73,22 @@ func TestThumbOfAnImage(t *testing.T) {
 	}
 	if rec := f.get(t, "jdp", "/fs/thumb", "/mnt/user/fotos/2025/bunt.png", "size", "huge"); rec.Code != http.StatusBadRequest {
 		t.Errorf("unknown size: %d", rec.Code)
+	}
+}
+
+// Browsers draw no TIFF, so its preview has to come back in a format they do.
+func TestThumbOfATIFFIsAPictureBrowsersDraw(t *testing.T) {
+	withPreviews(t)
+	f := newFixture(t)
+	for name, img := range map[string]*image.RGBA{"klein.tif": noise(64, 48), "gross.tiff": noise(900, 600)} {
+		encode(t, filepath.Join(f.share, "fotos", name), func(b *bytes.Buffer) error { return tiff.Encode(b, img, nil) })
+		rec := f.get(t, "jdp", "/fs/thumb", "/mnt/user/fotos/"+name, "size", "large")
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s: %d %s", name, rec.Code, rec.Body)
+		}
+		if ct := rec.Header().Get("Content-Type"); ct != "image/jpeg" && ct != "image/png" {
+			t.Errorf("%s: content type %q", name, ct)
+		}
 	}
 }
 
