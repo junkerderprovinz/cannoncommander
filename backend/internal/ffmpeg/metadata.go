@@ -52,10 +52,11 @@ func resolveLocalMediaPath(mediaPath string) (string, os.FileInfo, error) {
 
 // FileProbeInfo holds ffprobe results for a local media file.
 type FileProbeInfo struct {
-	Duration   float64
-	VideoCodec string
-	AudioCodec string
-	FormatName string
+	Duration    float64
+	VideoCodec  string
+	PixelFormat string
+	AudioCodec  string
+	FormatName  string
 }
 
 // ProbeFile extracts duration and codec info from a media file.
@@ -79,10 +80,11 @@ func (s *Service) ProbeFile(ctx context.Context, mediaPath string) (*FileProbeIn
 	}
 
 	return &FileProbeInfo{
-		Duration:   info.Duration,
-		VideoCodec: info.VideoCodec,
-		AudioCodec: info.AudioCodec,
-		FormatName: info.FormatName,
+		Duration:    info.Duration,
+		VideoCodec:  info.VideoCodec,
+		PixelFormat: info.PixelFormat,
+		AudioCodec:  info.AudioCodec,
+		FormatName:  info.FormatName,
 	}, nil
 }
 

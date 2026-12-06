@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"strings"
+	"sync"
 	"sync/atomic"
 
 	goffmpeg "github.com/gtsteffaniak/go-ffmpeg"
@@ -18,6 +19,9 @@ import (
 type Service struct {
 	inner    *goffmpeg.Service
 	cacheDir string
+
+	encoderOnce sync.Once
+	encoder     string
 }
 
 // FFmpegService is kept for existing callers.
