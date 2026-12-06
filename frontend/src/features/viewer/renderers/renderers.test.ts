@@ -4,6 +4,8 @@ import { addMessages, setLanguage } from '@/i18n';
 import de from '../de.json';
 import en from '../en.json';
 import Stage from '../Stage.vue';
+import { office } from '../../../../../testing/generate/formats.mjs';
+import { odf } from '../../../../../testing/generate/legacy.mjs';
 
 beforeAll(() => {
   addMessages('viewer', { de, en });
@@ -94,5 +96,44 @@ describe('mails', () => {
     serve({ '/fs/raw': 'Subject: Kurz\r\n\r\nErste Zeile\r\nZweite Zeile' });
     await show('kurz.eml', true);
     expect(document.querySelector('.mail-text')?.textContent).toBe('Erste Zeile\r\nZweite Zeile');
+  });
+});
+
+const bytes = (layout: { length: number; chunks: { offset: number; buf: Uint8Array }[] }) => {
+  const out = new Uint8Array(layout.length);
+  for (const c of layout.chunks) out.set(c.buf, c.offset);
+  return out;
+};
+const T = Date.UTC(2026, 9, 1);
+
+describe('office files the viewer reads itself', () => {
+  it('shows the text of an OpenDocument text', async () => {
+    serve({ '/fs/raw': odf('text', '<text:h text:outline-level="1">Mietvertrag</text:h><text:p>Zwischen Anna und Bert</text:p>') as BodyInit });
+    await show('vertrag.odt');
+    expect(document.querySelector('.cv-paper h1')?.textContent).toBe('Mietvertrag');
+  });
+
+  it('shows the cells of an OpenDocument spreadsheet', async () => {
+    serve({ '/fs/raw': odf('spreadsheet', '<table:table table:name="Haushalt"><table:table-row><table:table-cell office:value-type="string"><text:p>Strom</text:p></table:table-cell></table:table-row></table:table>') as BodyInit });
+    await show('haushalt.ods');
+    expect(document.querySelector('.cv-sheet td[data-rc="0,0"]')?.textContent).toBe('Strom');
+  });
+
+  it('shows the slides of an OpenDocument presentation', async () => {
+    serve({ '/fs/raw': odf('presentation', '<draw:page><draw:frame presentation:class="title"><draw:text-box><text:p>Rückblick</text:p></draw:text-box></draw:frame></draw:page>') as BodyInit });
+    await show('rueckblick.odp');
+    expect(document.querySelector('.cv-slide h2')?.textContent).toBe('Rückblick');
+  });
+
+  // mammoth reads Word files in the browser only, so the Word templates have no test here.
+  it('shows Excel macro files and PowerPoint shows like their plain kin', async () => {
+    const lines = ['Erste Zeile'];
+    serve({ '/fs/raw': bytes(office('xlsx', { title: 'Makros', lines, rows: [['Wert', 3]], time: T, size: 0 })) as BodyInit });
+    await show('rechner.xlsm');
+    expect(document.querySelector('.cv-sheet td[data-rc="0,0"]')?.textContent).toBe('Wert');
+    app!.unmount();
+    serve({ '/fs/raw': bytes(office('pptx', { title: 'Schau', lines, time: T, size: 0 })) as BodyInit });
+    await show('vortrag.ppsx');
+    expect(document.querySelector('.cv-slide h2')?.textContent).toBe('Schau');
   });
 });

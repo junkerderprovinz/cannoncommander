@@ -1,12 +1,13 @@
 <script setup lang="ts">
-// The slides of a presentation: the preview picture Office keeps in the file stands for the first, the text of
-// each slide for the rest.
+// The slides of a presentation: the preview picture Office or LibreOffice keeps in the file stands for the first,
+// the text of each slide for the rest.
 import { IconButton, Pill } from '@glimstone/vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { rawUrl } from '../content';
-import { joinPath, plural } from '../kinds';
+import { ext, joinPath, plural } from '../kinds';
+import { readOdp } from '../odf';
 import { readPptx, type Slide } from '../ooxml';
 import type { REmits, RProps } from './types';
 
@@ -22,7 +23,7 @@ onMounted(async () => {
   try {
     const res = await fetch(rawUrl(joinPath(props.folder, props.n.name)));
     if (!res.ok) throw new Error(String(res.status));
-    const got = readPptx(new Uint8Array(await res.arrayBuffer()));
+    const got = (ext(props.n.name) === 'odp' ? readOdp : readPptx)(new Uint8Array(await res.arrayBuffer()));
     slides.value = got.slides.length ? got.slides : [{ title: '', lines: [] }];
     if (got.thumbnail) picture.value = URL.createObjectURL(new Blob([got.thumbnail as BlobPart], { type: 'image/jpeg' }));
     emit('info', plural(slides.value.length, 'slides'));

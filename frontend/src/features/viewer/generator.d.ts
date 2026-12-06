@@ -6,4 +6,5 @@ declare module '*/testing/generate/formats.mjs' {
 declare module '*/testing/generate/legacy.mjs' {
   export function cfb(streams: Record<string, Uint8Array | string>): Uint8Array;
   export function msg(o: { subject: string; from: string; email: string; to: string; cc?: string; body: string; html?: string; date: Date; files?: string[] }): Uint8Array;
+  export function odf(type: 'text' | 'spreadsheet' | 'presentation', body: string, o?: { styles?: string; thumbnail?: Uint8Array }): Uint8Array;
 }

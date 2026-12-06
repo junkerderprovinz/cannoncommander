@@ -1,5 +1,6 @@
-// Small but real files in the formats older Office and Outlook write: the compound file that holds them, and inside it
-// Outlook's msg. Each builder returns a Buffer.
+// Small but real files in the formats Office 97 to 2003, Outlook and LibreOffice write: the compound file that holds
+// the older ones, Outlook's msg, Word, Excel and PowerPoint documents, and OpenDocument. Each builder returns a Buffer.
+import { zip } from './formats.mjs';
 
 const SECTOR = 512;
 const MINI = 64;
@@ -129,4 +130,28 @@ export function msg({ subject, from, email, to, cc = '', body, html, date, files
     streams[`${dir}/__substg1.0_37010102`] = Buffer.from('Inhalt');
   });
   return cfb(streams);
+}
+
+const flat = (layout) => {
+  const out = Buffer.alloc(layout.length);
+  for (const c of layout.chunks) Buffer.from(c.buf).copy(out, c.offset);
+  return out;
+};
+const NS_ODF = [
+  'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"', 'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"',
+  'xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"', 'xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"',
+  'xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"', 'xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"',
+  'xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0"',
+].join(' ');
+
+// An OpenDocument package of the given type (text, spreadsheet or presentation) around the body's XML, with the
+// automatic styles given and, when one is given, the thumbnail LibreOffice keeps.
+export function odf(type, body, { styles = '', thumbnail } = {}) {
+  const content = `<?xml version="1.0" encoding="UTF-8"?><office:document-content ${NS_ODF}><office:automatic-styles>${styles}</office:automatic-styles><office:body><office:${type}>${body}</office:${type}></office:body></office:document-content>`;
+  const entries = [
+    { name: 'mimetype', data: Buffer.from(`application/vnd.oasis.opendocument.${type}`) },
+    { name: 'content.xml', data: Buffer.from(content) },
+  ];
+  if (thumbnail) entries.push({ name: 'Thumbnails/thumbnail.png', data: Buffer.from(thumbnail) });
+  return flat(zip(entries));
 }
