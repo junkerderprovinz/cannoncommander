@@ -13,14 +13,18 @@ export function usePlayer(media: Ref<HTMLMediaElement | null>) {
     st.t = m.currentTime;
     if (Number.isFinite(m.duration)) st.dur = m.duration;
   };
+  // timeupdate comes about four times a second, too seldom for a bar that should glide, so playing reads every frame.
+  let frame = 0;
+  const follow = () => { sync(); frame = requestAnimationFrame(follow); };
+  const stop = () => { cancelAnimationFrame(frame); st.playing = false; };
   const on: Record<string, () => void> = {
     timeupdate: sync,
     loadedmetadata: sync,
     durationchange: sync,
-    play: () => { st.playing = true; },
-    pause: () => { st.playing = false; },
-    ended: () => { st.playing = false; },
-    error: () => { st.failed = true; st.playing = false; },
+    play: () => { st.playing = true; cancelAnimationFrame(frame); frame = requestAnimationFrame(follow); },
+    pause: stop,
+    ended: stop,
+    error: () => { st.failed = true; stop(); },
   };
   watch(media, (m, old) => {
     for (const [ev, fn] of Object.entries(on)) {
@@ -71,6 +75,6 @@ export function usePlayer(media: Ref<HTMLMediaElement | null>) {
     return undefined;
   };
 
-  onBeforeUnmount(() => media.value?.pause());
+  onBeforeUnmount(() => { cancelAnimationFrame(frame); media.value?.pause(); });
   return { st, toggle, seek, scrub, keys };
 }
