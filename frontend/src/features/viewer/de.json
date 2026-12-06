@@ -33,7 +33,10 @@
     "playBig": "Im großen Fenster abspielen (F3)",
     "prevTrack": "Vorheriger Titel",
     "nextTrack": "Nächster Titel",
-    "cantPlay": "Diese Datei kann der Browser leider nicht abspielen. Herunterladen klappt aber immer."
+    "cantPlay": "Diese Datei kann der Browser leider nicht abspielen. Herunterladen klappt aber immer.",
+    "noPlay": "Dieses Video lässt sich hier leider nicht abspielen.",
+    "noPlayOpen": "Dein Videoprogramm öffnet es aber.",
+    "noPlayDownload": "Lade es herunter, dann öffnet es dein Videoprogramm."
   },
   "langs": {
     "de": "Deutsch", "en": "Englisch", "fr": "Französisch", "es": "Spanisch", "it": "Italienisch", "nl": "Niederländisch", "pl": "Polnisch",

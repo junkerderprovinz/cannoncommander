@@ -515,7 +515,10 @@
       "playBig": "Erreproduzitu leiho handian (F3)",
       "prevTrack": "Aurreko pista",
       "nextTrack": "Hurrengo pista",
-      "cantPlay": "Barkatu, nabigatzaileak ezin du fitxategi hau erreproduzitu. Deskargatzeak beti funtzionatzen du, ordea."
+      "cantPlay": "Barkatu, nabigatzaileak ezin du fitxategi hau erreproduzitu. Deskargatzeak beti funtzionatzen du, ordea.",
+      "noPlay": "Barkatu, bideo hau ezin da hemen erreproduzitu.",
+      "noPlayOpen": "Zure bideo-erreproduzitzaileak ireki dezake, ordea.",
+      "noPlayDownload": "Deskargatu eta ireki zure bideo-erreproduzitzailean."
     },
     "langs": {
       "de": "Alemana",

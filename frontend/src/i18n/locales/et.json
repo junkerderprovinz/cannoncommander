@@ -3576,7 +3576,10 @@
       "playBig": "Esita suures aknas (F3)",
       "prevTrack": "Eelmine lugu",
       "nextTrack": "Järgmine lugu",
-      "cantPlay": "Brauser ei saa seda faili kahjuks esitada. Allalaadimine töötab aga alati."
+      "cantPlay": "Brauser ei saa seda faili kahjuks esitada. Allalaadimine töötab aga alati.",
+      "noPlay": "Seda videot ei saa siin kahjuks esitada.",
+      "noPlayOpen": "Sinu videopleier saab selle siiski avada.",
+      "noPlayDownload": "Laadi see alla ja ava oma videopleieris."
     },
     "langs": {
       "de": "Saksa",

@@ -3699,7 +3699,10 @@
       "playBig": "Reproducir en la ventana grande (F3)",
       "prevTrack": "Pista anterior",
       "nextTrack": "Pista siguiente",
-      "cantPlay": "Lo sentimos, el navegador no puede reproducir este archivo. Descargarlo funciona siempre."
+      "cantPlay": "Lo sentimos, el navegador no puede reproducir este archivo. Descargarlo funciona siempre.",
+      "noPlay": "Lo sentimos, este vídeo no se puede reproducir aquí.",
+      "noPlayOpen": "Tu reproductor de vídeo sí puede abrirlo.",
+      "noPlayDownload": "Descárgalo y ábrelo con tu reproductor de vídeo."
     },
     "langs": {
       "de": "Alemán",

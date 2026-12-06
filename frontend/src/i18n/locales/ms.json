@@ -3453,7 +3453,10 @@
       "playBig": "Main dalam tetingkap besar (F3)",
       "prevTrack": "Lagu sebelumnya",
       "nextTrack": "Lagu seterusnya",
-      "cantPlay": "Maaf, pelayar anda tidak dapat memainkan fail ini. Tetapi memuat turunnya sentiasa boleh."
+      "cantPlay": "Maaf, pelayar anda tidak dapat memainkan fail ini. Tetapi memuat turunnya sentiasa boleh.",
+      "noPlay": "Maaf, video ini tidak dapat dimainkan di sini.",
+      "noPlayOpen": "Tetapi pemain video anda boleh membukanya.",
+      "noPlayDownload": "Muat turun dan buka dalam pemain video anda."
     },
     "langs": {
       "de": "Jerman",

@@ -3822,7 +3822,10 @@
       "playBig": "Přehrát ve velkém okně (F3)",
       "prevTrack": "Předchozí skladba",
       "nextTrack": "Další skladba",
-      "cantPlay": "Tento soubor prohlížeč bohužel neumí přehrát. Stažení ale funguje vždy."
+      "cantPlay": "Tento soubor prohlížeč bohužel neumí přehrát. Stažení ale funguje vždy.",
+      "noPlay": "Toto video tady bohužel přehrát nejde.",
+      "noPlayOpen": "Váš přehrávač videa ho ale otevře.",
+      "noPlayDownload": "Stáhněte si ho a otevřete v přehrávači videa."
     },
     "langs": {
       "de": "Němčina",

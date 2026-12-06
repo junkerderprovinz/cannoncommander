@@ -3576,7 +3576,10 @@
       "playBig": "Spela upp i stort fönster (F3)",
       "prevTrack": "Föregående spår",
       "nextTrack": "Nästa spår",
-      "cantPlay": "Webbläsaren kan tyvärr inte spela upp den här filen. Men att ladda ned den fungerar alltid."
+      "cantPlay": "Webbläsaren kan tyvärr inte spela upp den här filen. Men att ladda ned den fungerar alltid.",
+      "noPlay": "Tyvärr kan den här videon inte spelas upp här.",
+      "noPlayOpen": "Din videospelare kan däremot öppna den.",
+      "noPlayDownload": "Ladda ned den och öppna den i din videospelare."
     },
     "langs": {
       "de": "Tyska",

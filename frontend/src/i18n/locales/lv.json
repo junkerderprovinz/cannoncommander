@@ -3699,7 +3699,10 @@
       "playBig": "Atskaņot lielā logā (F3)",
       "prevTrack": "Iepriekšējais ieraksts",
       "nextTrack": "Nākamais ieraksts",
-      "cantPlay": "Diemžēl pārlūks šo failu nevar atskaņot. Bet lejupielādēt var vienmēr."
+      "cantPlay": "Diemžēl pārlūks šo failu nevar atskaņot. Bet lejupielādēt var vienmēr.",
+      "noPlay": "Diemžēl šo video šeit nevar atskaņot.",
+      "noPlayOpen": "Bet jūsu video atskaņotājs to var atvērt.",
+      "noPlayDownload": "Lejupielādējiet to un atveriet savā video atskaņotājā."
     },
     "langs": {
       "de": "Vācu",

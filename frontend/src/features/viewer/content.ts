@@ -10,6 +10,14 @@ export const rawUrl = (path: string, download = false) => BASE + '/fs/raw' + q({
 export const thumbUrl = (path: string, size: 'small' | 'large' = 'small', v?: number) => BASE + '/fs/thumb' + q({ path, size, v });
 export const pageUrl = (path: string, page: number, width: number, v?: number) => BASE + '/fs/page' + q({ path, page, width, v });
 
+// How the browser gets to see a video: the file as it is, or a stream ffmpeg makes while it plays. none means the
+// server would have to encode it and cannot.
+export interface VideoPlan { play: 'direct' | 'remux' | 'transcode' | 'none'; duration?: number }
+const yes = (on: boolean) => (on ? 'true' : undefined);
+export const videoPlan = async (path: string, hevc: boolean) => (await call<VideoPlan>('/fs/video' + q({ path, hevc: yes(hevc) }))).body!;
+export const streamUrl = (path: string, start: number, hevc: boolean) =>
+  BASE + '/fs/video/stream' + q({ path, t: start > 0 ? Math.round(start * 1000) / 1000 : undefined, hevc: yes(hevc) });
+
 export interface TextFile {
   path: string;
   size: number;

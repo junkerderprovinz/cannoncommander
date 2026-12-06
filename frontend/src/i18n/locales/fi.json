@@ -3576,7 +3576,10 @@
       "playBig": "Toista suuressa ikkunassa (F3)",
       "prevTrack": "Edellinen kappale",
       "nextTrack": "Seuraava kappale",
-      "cantPlay": "Selain ei valitettavasti voi toistaa tätä tiedostoa. Lataaminen onnistuu kuitenkin aina."
+      "cantPlay": "Selain ei valitettavasti voi toistaa tätä tiedostoa. Lataaminen onnistuu kuitenkin aina.",
+      "noPlay": "Tätä videota ei valitettavasti voi toistaa täällä.",
+      "noPlayOpen": "Videosoittimesi avaa sen kuitenkin.",
+      "noPlayDownload": "Lataa se ja avaa se videosoittimessasi."
     },
     "langs": {
       "de": "Saksa",

@@ -3576,7 +3576,10 @@
       "playBig": "Reproducir na xanela grande (F3)",
       "prevTrack": "Pista anterior",
       "nextTrack": "Pista seguinte",
-      "cantPlay": "Vaia, o navegador non pode reproducir este ficheiro. Descargalo funciona sempre."
+      "cantPlay": "Vaia, o navegador non pode reproducir este ficheiro. Descargalo funciona sempre.",
+      "noPlay": "Vaia, este vídeo non se pode reproducir aquí.",
+      "noPlayOpen": "O teu reprodutor de vídeo si pode abrilo.",
+      "noPlayDownload": "Descárgao e ábreo co teu reprodutor de vídeo."
     },
     "langs": {
       "de": "Alemán",

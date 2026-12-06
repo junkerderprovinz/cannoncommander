@@ -3453,7 +3453,10 @@
       "playBig": "Putar di jendela besar (F3)",
       "prevTrack": "Lagu sebelumnya",
       "nextTrack": "Lagu berikutnya",
-      "cantPlay": "Maaf, browser Anda tidak bisa memutar berkas ini. Tetapi mengunduhnya selalu bisa."
+      "cantPlay": "Maaf, browser Anda tidak bisa memutar berkas ini. Tetapi mengunduhnya selalu bisa.",
+      "noPlay": "Maaf, video ini tidak bisa diputar di sini.",
+      "noPlayOpen": "Tetapi pemutar video Anda bisa membukanya.",
+      "noPlayDownload": "Unduh dan buka di pemutar video Anda."
     },
     "langs": {
       "de": "Jerman",

@@ -3576,7 +3576,10 @@
       "playBig": "Lejátszás nagy ablakban (F3)",
       "prevTrack": "Előző szám",
       "nextTrack": "Következő szám",
-      "cantPlay": "Ezt a fájlt a böngésző sajnos nem tudja lejátszani. A letöltés viszont mindig működik."
+      "cantPlay": "Ezt a fájlt a böngésző sajnos nem tudja lejátszani. A letöltés viszont mindig működik.",
+      "noPlay": "Ezt a videót sajnos itt nem lehet lejátszani.",
+      "noPlayOpen": "A videolejátszód viszont meg tudja nyitni.",
+      "noPlayDownload": "Töltsd le, és nyisd meg a videolejátszódban."
     },
     "langs": {
       "de": "Német",

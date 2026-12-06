@@ -3699,7 +3699,10 @@
       "playBig": "Reprodueix a la finestra gran (F3)",
       "prevTrack": "Pista anterior",
       "nextTrack": "Pista següent",
-      "cantPlay": "El navegador no pot reproduir aquest fitxer. Però baixar-lo funciona sempre."
+      "cantPlay": "El navegador no pot reproduir aquest fitxer. Però baixar-lo funciona sempre.",
+      "noPlay": "Aquest vídeo no es pot reproduir aquí.",
+      "noPlayOpen": "El teu reproductor de vídeo sí que el pot obrir.",
+      "noPlayDownload": "Baixa'l i obre'l amb el teu reproductor de vídeo."
     },
     "langs": {
       "de": "Alemany",

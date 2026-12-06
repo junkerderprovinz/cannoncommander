@@ -3576,7 +3576,10 @@
       "playBig": "Spila í stórum glugga (F3)",
       "prevTrack": "Fyrra lag",
       "nextTrack": "Næsta lag",
-      "cantPlay": "Vafrinn getur því miður ekki spilað þessa skrá. Niðurhal virkar þó alltaf."
+      "cantPlay": "Vafrinn getur því miður ekki spilað þessa skrá. Niðurhal virkar þó alltaf.",
+      "noPlay": "Því miður er ekki hægt að spila þetta myndband hér.",
+      "noPlayOpen": "Myndspilarinn þinn getur þó opnað það.",
+      "noPlayDownload": "Sæktu það og opnaðu í myndspilaranum þínum."
     },
     "langs": {
       "de": "Þýska",

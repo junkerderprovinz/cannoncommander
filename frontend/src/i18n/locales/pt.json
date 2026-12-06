@@ -3699,7 +3699,10 @@
       "playBig": "Reproduzir na janela grande (F3)",
       "prevTrack": "Faixa anterior",
       "nextTrack": "Faixa seguinte",
-      "cantPlay": "Lamentamos, o navegador não consegue reproduzir este ficheiro. Mas transferi-lo funciona sempre."
+      "cantPlay": "Lamentamos, o navegador não consegue reproduzir este ficheiro. Mas transferi-lo funciona sempre.",
+      "noPlay": "Lamentamos, este vídeo não pode ser reproduzido aqui.",
+      "noPlayOpen": "Mas o seu leitor de vídeo consegue abri-lo.",
+      "noPlayDownload": "Transfira-o e abra-o no seu leitor de vídeo."
     },
     "langs": {
       "de": "Alemão",

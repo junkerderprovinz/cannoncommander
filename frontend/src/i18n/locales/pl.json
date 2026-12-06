@@ -3822,7 +3822,10 @@
       "playBig": "Odtwórz w dużym oknie (F3)",
       "prevTrack": "Poprzedni utwór",
       "nextTrack": "Następny utwór",
-      "cantPlay": "Niestety przeglądarka nie potrafi odtworzyć tego pliku. Pobranie działa jednak zawsze."
+      "cantPlay": "Niestety przeglądarka nie potrafi odtworzyć tego pliku. Pobranie działa jednak zawsze.",
+      "noPlay": "Niestety tego filmu nie da się tu odtworzyć.",
+      "noPlayOpen": "Twój odtwarzacz wideo jednak go otworzy.",
+      "noPlayDownload": "Pobierz go i otwórz w swoim odtwarzaczu wideo."
     },
     "langs": {
       "de": "Niemiecki",

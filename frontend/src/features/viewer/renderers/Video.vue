@@ -1,19 +1,21 @@
 <script lang="ts">
-import { Button, IconButton } from '@glimstone/vue';
+import { Button, EmptyState, IconButton } from '@glimstone/vue';
 import { reactive } from 'vue';
 
 // The chosen subtitles and sound track carry over to the next film.
 const pick = reactive({ sub: 'off', audio: 0 });
+// Whether the system decodes HEVC, which the server then copies instead of encoding it.
+const hevc = !!document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"');
 </script>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
-import { run } from '@/core/actions';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { actions, labelOf, run } from '@/core/actions';
 import { G, glyphComponent } from '@/core/glyphs';
 import { menu } from '@/core/menu';
 import { t } from '@/i18n';
 import { useListing } from '@/stores/listing';
-import { fsText, rawUrl, thumbUrl } from '../content';
+import { fsText, rawUrl, streamUrl, thumbUrl, type VideoPlan, videoPlan } from '../content';
 import { filmOf, filmTitle, fmtDur, joinPath } from '../kinds';
 import { usePlayer } from './player';
 import { type Cue, cueAt, parseCues, subsFor } from './subs';
@@ -28,7 +30,30 @@ const film = computed(() => filmOf(props.n.name, props.folder));
 const title = computed(() => filmTitle(film.value));
 const poster = computed(() => thumbUrl(path.value, props.compact ? 'small' : 'large', props.n.time));
 const video = ref<HTMLVideoElement | null>(null);
-const { st, toggle, scrub, keys } = usePlayer(video);
+
+// The server says whether the browser plays the file as it is or gets a stream it makes while it plays. A preview
+// that shows only the poster has no use for the answer.
+const plan = ref<VideoPlan | null>(null);
+const start = ref(0);
+const stream = computed(() => plan.value?.play === 'remux' || plan.value?.play === 'transcode');
+const src = computed(() => plan.value && (stream.value ? streamUrl(path.value, start.value, hevc) : rawUrl(path.value)));
+async function jump(to: number, play: boolean) {
+  start.value = to;
+  await nextTick();
+  if (play) video.value?.play().catch(() => {});
+}
+const { st, toggle, scrub, keys } = usePlayer(video, {
+  quiet: true,
+  live: { start: () => start.value, length: () => (stream.value ? plan.value?.duration ?? 0 : 0), jump },
+});
+const unplayable = computed(() => plan.value?.play === 'none' || st.failed);
+const launch = computed(() => actions.launch);
+const planned = props.compact && !props.autoplay ? Promise.resolve() : videoPlan(path.value, hevc)
+  .catch((): VideoPlan => ({ play: 'direct' }))
+  .then((p) => {
+    plan.value = p;
+    if (stream.value && p.duration) emit('info', fmtDur(p.duration));
+  });
 const noPoster = ref(false);
 const seen = computed(() => st.playing || st.t > 0);
 
@@ -86,7 +111,11 @@ function openPick(e: MouseEvent, which: 'sub' | 'audio') {
 
 const fullscreen = (e: MouseEvent) => (e.currentTarget as HTMLElement).requestFullscreen?.().catch(() => {});
 
-onMounted(() => { if (props.autoplay) toggle(); });
+onMounted(async () => {
+  await planned;
+  await nextTick();
+  if (props.autoplay) toggle();
+});
 defineExpose({ keys: (e: KeyboardEvent, combo: string) => (props.compact && !props.autoplay ? undefined : keys(e, combo)) });
 </script>
 
@@ -94,10 +123,14 @@ defineExpose({ keys: (e: KeyboardEvent, combo: string) => (props.compact && !pro
   <button v-if="compact && !autoplay" class="cv-screen compact" data-run="view" :data-tip="t('viewer.media.playBig')" @click="run('view')">
     <img v-if="!noPoster" class="cv-poster" :src="poster" alt="" @error="noPoster = true"><span class="cv-big"><G n="IconPlay" /></span>
   </button>
+  <EmptyState v-else-if="unplayable" nested :glyph="glyphComponent('IconFileVideo')" :title="t('viewer.media.noPlay')" :hint="t(launch ? 'viewer.media.noPlayOpen' : 'viewer.media.noPlayDownload')">
+    <Button v-if="launch" :label="labelOf(launch)" label-key="IconExternalLink" data-run="launch" @click="run('launch', path)" />
+    <Button v-else :label="t('viewer.download')" label-key="IconDownload" :href="rawUrl(path, true)" :download="n.name" />
+  </EmptyState>
   <template v-else-if="compact">
     <div class="cv-screen compact" :class="{ playing: st.playing }" data-play @click="toggle">
       <img v-if="!noPoster" class="cv-poster" :src="poster" alt="" @error="noPoster = true">
-      <video ref="video" :class="{ seen }" :src="rawUrl(path)" preload="metadata" playsinline @loadedmetadata="metadata"></video>
+      <video v-if="src" ref="video" :class="{ seen }" :src="src" :preload="stream ? 'none' : 'metadata'" playsinline @loadedmetadata="metadata"></video>
       <span class="cv-big"><G :n="st.playing ? 'IconPause' : 'IconPlay'" /></span>
     </div>
     <div class="cv-vbar">
@@ -109,7 +142,7 @@ defineExpose({ keys: (e: KeyboardEvent, combo: string) => (props.compact && !pro
   <div v-else class="cv-video" :class="{ playing: st.playing }">
     <div class="cv-screen" data-play @click="toggle" @dblclick="fullscreen">
       <img v-if="!noPoster" class="cv-poster" :src="poster" alt="" @error="noPoster = true">
-      <video ref="video" :class="{ seen }" :src="rawUrl(path)" preload="metadata" playsinline @loadedmetadata="metadata"></video>
+      <video v-if="src" ref="video" :class="{ seen }" :src="src" :preload="stream ? 'none' : 'metadata'" playsinline @loadedmetadata="metadata"></video>
       <div class="cv-vtitle"><b>{{ title.name }}</b><span class="glim-num">{{ title.year }}</span></div>
       <span class="cv-big"><G n="IconPlay" /></span>
       <div class="cv-sub">{{ line }}</div>

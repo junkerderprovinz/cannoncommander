@@ -3822,7 +3822,10 @@
       "playBig": "Leisti dideliame lange (F3)",
       "prevTrack": "Ankstesnis kūrinys",
       "nextTrack": "Kitas kūrinys",
-      "cantPlay": "Deja, naršyklė šio failo paleisti negali. Bet atsisiųsti visada galima."
+      "cantPlay": "Deja, naršyklė šio failo paleisti negali. Bet atsisiųsti visada galima.",
+      "noPlay": "Deja, šio vaizdo įrašo čia paleisti negalima.",
+      "noPlayOpen": "Bet jūsų vaizdo grotuvas jį atidarys.",
+      "noPlayDownload": "Atsisiųskite jį ir atidarykite vaizdo grotuvu."
     },
     "langs": {
       "de": "Vokiečių",

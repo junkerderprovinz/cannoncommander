@@ -3822,7 +3822,10 @@
       "playBig": "Predvajaj v velikem oknu (F3)",
       "prevTrack": "Prejšnja skladba",
       "nextTrack": "Naslednja skladba",
-      "cantPlay": "Te datoteke brskalnik žal ne more predvajati. Prenos pa vedno deluje."
+      "cantPlay": "Te datoteke brskalnik žal ne more predvajati. Prenos pa vedno deluje.",
+      "noPlay": "Tega videoposnetka tukaj žal ni mogoče predvajati.",
+      "noPlayOpen": "Vaš predvajalnik videa ga lahko odpre.",
+      "noPlayDownload": "Prenesite ga in ga odprite v svojem predvajalniku videa."
     },
     "langs": {
       "de": "Nemščina",
