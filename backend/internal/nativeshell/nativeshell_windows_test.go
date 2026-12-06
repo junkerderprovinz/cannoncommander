@@ -192,3 +192,21 @@ func TestAStoredLabelKeepsNoNameOfTheFilesItWasShownFor(t *testing.T) {
 		}
 	}
 }
+
+func TestTheSystemDrawsALargePictureForThePageView(t *testing.T) {
+	var b bytes.Buffer
+	if err := png.Encode(&b, image.NewRGBA(image.Rect(0, 0, 2400, 1600))); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(t.TempDir(), "poster.png")
+	if err := os.WriteFile(file, b.Bytes(), 0o666); err != nil {
+		t.Fatal(err)
+	}
+	thumb, err := Thumbnail(context.Background(), file, 1536)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := decodePNG(t, thumb).Bounds(); got.Dx() < 1536 {
+		t.Fatalf("got %v, want at least 1536 wide", got)
+	}
+}
