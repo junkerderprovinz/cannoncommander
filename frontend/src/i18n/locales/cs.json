@@ -3929,6 +3929,17 @@
       "owner": "Vlastník",
       "rights": "Oprávnění"
     },
+    "design": {
+      "none": "Pro tento soubor není náhled k dispozici. Můžeš ho otevřít v programu, ve kterém vznikl."
+    },
+    "mail": {
+      "info": "E-mail",
+      "from": "Od",
+      "to": "Komu",
+      "cc": "Kopie",
+      "date": "Odesláno",
+      "files": "Přílohy"
+    },
     "epub": {
       "book": "E-kniha",
       "prev": "Předchozí stránka",

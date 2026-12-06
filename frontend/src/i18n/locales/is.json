@@ -3679,6 +3679,17 @@
       "owner": "Eigandi",
       "rights": "Heimildir"
     },
+    "design": {
+      "none": "Engin forskoðun er til fyrir þessa skrá. Þú getur opnað hana í forritinu sem hún var gerð í."
+    },
+    "mail": {
+      "info": "Tölvupóstur",
+      "from": "Frá",
+      "to": "Til",
+      "cc": "Afrit",
+      "date": "Sent",
+      "files": "Viðhengi"
+    },
     "epub": {
       "book": "Rafbók",
       "prev": "Fyrri síða",

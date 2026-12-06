@@ -3,7 +3,8 @@ import formats from '@/core/formats.json';
 import { nameTellsNothing, textInside } from '@/files/sniff';
 import { plural as count, t } from '@/i18n';
 
-export type ViewKind = 'dir' | 'img' | 'video' | 'audio' | 'pdf' | 'office' | 'md' | 'text' | 'code' | 'arch' | 'disk' | 'epub' | 'model' | 'file';
+export type ViewKind = 'dir' | 'img' | 'video' | 'audio' | 'pdf' | 'office' | 'design' | 'mail' | 'md' | 'text' | 'code' | 'arch' | 'disk' | 'epub' | 'model'
+  | 'file';
 
 export interface FileNode {
   name: string;
@@ -41,6 +42,8 @@ export function viewKind(n: { name: string; dir?: boolean }): ViewKind {
   if (f === 'image' || f === 'raw') return 'img';
   if (f === 'video' || f === 'audio' || f === 'pdf') return f;
   if (f === 'doc' || f === 'sheet' || f === 'slides') return 'office';
+  if (f === 'design') return 'design';
+  if (e === 'eml' || e === 'msg') return 'mail';
   if (f === 'archive') return 'arch';
   if (f === 'diskimage') return 'disk';
   // YAML reads like code more than like a settings file, as the prototype has it.
@@ -54,10 +57,13 @@ export function viewKind(n: { name: string; dir?: boolean }): ViewKind {
 export const EDITED: ViewKind[] = ['text', 'code', 'md'];
 export const editable = (n: { name: string; dir?: boolean }) => !n.dir && EDITED.includes(viewKind(n));
 
-// A file whose name tells nothing shows as text when it holds text, and in the hex view otherwise.
-export const unsure = (n: { name: string; dir?: boolean }) => viewKind(n) === 'file' && nameTellsNothing(n);
+// A file whose name tells nothing shows as text when it holds text, and in the hex view otherwise. A public key and a
+// Publisher file both end in .pub, and only the key is text.
+export const unsure = (n: { name: string; dir?: boolean }) => (viewKind(n) === 'file' && nameTellsNothing(n)) || (!n.dir && ext(n.name) === 'pub');
 export async function contentKind(n: FileNode, folder: string): Promise<ViewKind> {
-  return unsure(n) && (await textInside(joinPath(folder, n.name), n)) ? 'text' : viewKind(n);
+  if (!unsure(n)) return viewKind(n);
+  if (await textInside(joinPath(folder, n.name), n)) return 'text';
+  return ext(n.name) === 'pub' ? 'design' : viewKind(n);
 }
 
 // Browsers draw these themselves; everything else in the picture group comes through the server's thumbnailer.

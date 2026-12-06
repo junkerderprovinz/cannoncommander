@@ -3679,6 +3679,17 @@
       "owner": "Sahip",
       "rights": "İzinler"
     },
+    "design": {
+      "none": "Bu dosya için önizleme yok. Dosyayı oluşturulduğu programla açabilirsin."
+    },
+    "mail": {
+      "info": "E-posta",
+      "from": "Kimden",
+      "to": "Kime",
+      "cc": "Bilgi",
+      "date": "Gönderildi",
+      "files": "Ekler"
+    },
     "epub": {
       "book": "E-kitap",
       "prev": "Önceki sayfa",

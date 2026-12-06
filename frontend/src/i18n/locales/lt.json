@@ -3929,6 +3929,17 @@
       "owner": "Savininkas",
       "rights": "Teisės"
     },
+    "design": {
+      "none": "Šiam failui peržiūros nėra. Gali jį atidaryti programa, kuria jis buvo sukurtas."
+    },
+    "mail": {
+      "info": "El. laiškas",
+      "from": "Nuo",
+      "to": "Kam",
+      "cc": "Kopija",
+      "date": "Išsiųsta",
+      "files": "Priedai"
+    },
     "epub": {
       "book": "El. knyga",
       "prev": "Ankstesnis puslapis",

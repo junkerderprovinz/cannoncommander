@@ -3554,6 +3554,17 @@
       "owner": "Pemilik",
       "rights": "Kebenaran"
     },
+    "design": {
+      "none": "Tiada pratonton untuk fail ini. Anda boleh membukanya dengan program yang digunakan untuk membuatnya."
+    },
+    "mail": {
+      "info": "E-mel",
+      "from": "Daripada",
+      "to": "Kepada",
+      "cc": "Sk",
+      "date": "Dihantar",
+      "files": "Lampiran"
+    },
     "epub": {
       "book": "E-buku",
       "prev": "Halaman sebelumnya",

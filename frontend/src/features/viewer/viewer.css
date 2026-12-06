@@ -225,6 +225,8 @@ i.k { font-style: normal; color: var(--accent-ink); }
 .cv-paper.flow .pg { height: auto; padding: 4rem 4.5rem; font-size: 15px; }
 .cv-compact .cv-paper:not(.img) { aspect-ratio: 1 / 1.414; }
 .cv-compact .cv-paper .pg { font-size: 1.85cqw; padding: 8cqw 9cqw; overflow: hidden; }
+.cv-paper .mail-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cv-paper .mail-html { overflow-wrap: anywhere; font-family: var(--font-sans); }
 .cv-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .cv-pdf, .cv-office iframe { flex: 1; min-height: 0; width: 100%; border: 0; border-radius: var(--radius-card); background: var(--stone-surface2); }
 .cv-office { flex: 1; min-height: 24rem; display: flex; border-radius: var(--radius-card); overflow: hidden; background: var(--stone-surface2); }

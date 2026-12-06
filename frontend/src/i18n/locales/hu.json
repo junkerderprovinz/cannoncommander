@@ -3679,6 +3679,17 @@
       "owner": "Tulajdonos",
       "rights": "Jogosultságok"
     },
+    "design": {
+      "none": "Ehhez a fájlhoz nincs előnézet. Megnyithatod abban a programban, amelyben készült."
+    },
+    "mail": {
+      "info": "E-mail",
+      "from": "Feladó",
+      "to": "Címzett",
+      "cc": "Másolat",
+      "date": "Elküldve",
+      "files": "Mellékletek"
+    },
     "epub": {
       "book": "E-könyv",
       "prev": "Előző oldal",

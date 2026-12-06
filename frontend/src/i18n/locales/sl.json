@@ -3929,6 +3929,17 @@
       "owner": "Lastnik",
       "rights": "Dovoljenja"
     },
+    "design": {
+      "none": "Za to datoteko ni predogleda. Odpreš jo lahko s programom, v katerem je nastala."
+    },
+    "mail": {
+      "info": "E-pošta",
+      "from": "Od",
+      "to": "Za",
+      "cc": "Kp",
+      "date": "Poslano",
+      "files": "Priloge"
+    },
     "epub": {
       "book": "E-knjiga",
       "prev": "Prejšnja stran",

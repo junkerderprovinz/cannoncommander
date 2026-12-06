@@ -13,6 +13,8 @@ import Sheet from './Sheet.vue';
 import Slides from './Slides.vue';
 import type { REmits, RProps } from './types';
 
+// Stage listens for failed, which the inner renderers emit on the way to this one's own fallbacks.
+defineOptions({ inheritAttrs: false });
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
 

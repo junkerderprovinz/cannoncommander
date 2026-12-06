@@ -3554,6 +3554,17 @@
       "owner": "Pemilik",
       "rights": "Izin"
     },
+    "design": {
+      "none": "Tidak ada pratinjau untuk file ini. Kamu bisa membukanya dengan program yang dipakai untuk membuatnya."
+    },
+    "mail": {
+      "info": "Email",
+      "from": "Dari",
+      "to": "Kepada",
+      "cc": "Cc",
+      "date": "Terkirim",
+      "files": "Lampiran"
+    },
     "epub": {
       "book": "E-book",
       "prev": "Halaman sebelumnya",

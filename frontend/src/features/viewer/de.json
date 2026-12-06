@@ -95,6 +95,8 @@
   },
   "dir": { "none": "leer", "empty": "Dieser Ordner ist leer" },
   "details": { "size": "Größe", "content": "Inhalt", "format": "Format", "changed": "Geändert", "owner": "Besitzer", "rights": "Rechte" },
+  "design": { "none": "Für diese Datei gibt es keine Vorschau. Du kannst sie mit dem Programm öffnen, in dem sie entstanden ist." },
+  "mail": { "info": "E-Mail", "from": "Von", "to": "An", "cc": "Cc", "date": "Gesendet", "files": "Anhänge" },
   "epub": { "book": "E-Book", "prev": "Vorherige Seite", "next": "Nächste Seite" },
   "model": { "info": "3D-Modell, {format}", "hint": "Ziehen dreht das Modell, das Mausrad holt es näher" },
   "lang": { "nginx": "Nginx", "config": "Konfiguration", "log": "Log", "subtitle": "Untertitel", "checksum": "Prüfsumme", "text": "Text" },

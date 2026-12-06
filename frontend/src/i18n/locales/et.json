@@ -3679,6 +3679,17 @@
       "owner": "Omanik",
       "rights": "Õigused"
     },
+    "design": {
+      "none": "Selle faili jaoks eelvaadet pole. Saad selle avada programmiga, milles see tehti."
+    },
+    "mail": {
+      "info": "E-kiri",
+      "from": "Saatja",
+      "to": "Saaja",
+      "cc": "Koopia",
+      "date": "Saadetud",
+      "files": "Manused"
+    },
     "epub": {
       "book": "E-raamat",
       "prev": "Eelmine lehekülg",

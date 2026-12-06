@@ -3804,6 +3804,17 @@
       "owner": "Propriétaire",
       "rights": "Permissions"
     },
+    "design": {
+      "none": "Il n'y a pas d'aperçu pour ce fichier. Vous pouvez l'ouvrir avec le programme qui l'a créé."
+    },
+    "mail": {
+      "info": "E-mail",
+      "from": "De",
+      "to": "À",
+      "cc": "Cc",
+      "date": "Envoyé",
+      "files": "Pièces jointes"
+    },
     "epub": {
       "book": "Livre numérique",
       "prev": "Page précédente",

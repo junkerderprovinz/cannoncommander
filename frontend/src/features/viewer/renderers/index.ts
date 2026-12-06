@@ -4,10 +4,12 @@ import { lazyComponent } from '@/core/lazy';
 import type { ViewKind } from '../kinds';
 import Arch from './Arch.vue';
 import Audio from './Audio.vue';
+import Design from './Design.vue';
 import Dir from './Dir.vue';
 import Disk from './Disk.vue';
 import Hex from './Hex.vue';
 import Img from './Img.vue';
+import Mail from './Mail.vue';
 import Md from './Md.vue';
 import Office from './Office.vue';
 import Pages from './Pages.vue';
@@ -15,7 +17,7 @@ import Text from './Text.vue';
 import Video from './Video.vue';
 
 export const RENDERERS: Record<ViewKind, Component> = {
-  dir: Dir, img: Img, video: Video, audio: Audio, pdf: Pages, office: Office, md: Md, text: Text, code: Text,
+  dir: Dir, img: Img, video: Video, audio: Audio, pdf: Pages, office: Office, design: Design, mail: Mail, md: Md, text: Text, code: Text,
   arch: Arch, disk: Disk, file: Hex,
   epub: lazyComponent(() => import('./Epub.vue')),
   model: lazyComponent(() => import('./Model.vue')),

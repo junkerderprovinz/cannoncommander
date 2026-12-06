@@ -3679,6 +3679,17 @@
       "owner": "Ägare",
       "rights": "Behörigheter"
     },
+    "design": {
+      "none": "Det finns ingen förhandsvisning för den här filen. Du kan öppna den i programmet den skapades i."
+    },
+    "mail": {
+      "info": "E-post",
+      "from": "Från",
+      "to": "Till",
+      "cc": "Kopia",
+      "date": "Skickat",
+      "files": "Bilagor"
+    },
     "epub": {
       "book": "E-bok",
       "prev": "Föregående sida",

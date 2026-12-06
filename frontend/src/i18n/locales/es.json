@@ -3804,6 +3804,17 @@
       "owner": "Propietario",
       "rights": "Permisos"
     },
+    "design": {
+      "none": "Este archivo no tiene vista previa. Puedes abrirlo con el programa con el que se creó."
+    },
+    "mail": {
+      "info": "Correo",
+      "from": "De",
+      "to": "Para",
+      "cc": "CC",
+      "date": "Enviado",
+      "files": "Adjuntos"
+    },
     "epub": {
       "book": "Libro electrónico",
       "prev": "Página anterior",

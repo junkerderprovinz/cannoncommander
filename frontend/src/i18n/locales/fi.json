@@ -3679,6 +3679,17 @@
       "owner": "Omistaja",
       "rights": "Oikeudet"
     },
+    "design": {
+      "none": "Tälle tiedostolle ei ole esikatselua. Voit avata sen ohjelmalla, jolla se on tehty."
+    },
+    "mail": {
+      "info": "Sähköposti",
+      "from": "Lähettäjä",
+      "to": "Vastaanottaja",
+      "cc": "Kopio",
+      "date": "Lähetetty",
+      "files": "Liitteet"
+    },
     "epub": {
       "book": "E-kirja",
       "prev": "Edellinen sivu",

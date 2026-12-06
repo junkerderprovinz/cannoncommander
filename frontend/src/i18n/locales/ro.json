@@ -3804,6 +3804,17 @@
       "owner": "Proprietar",
       "rights": "Permisiuni"
     },
+    "design": {
+      "none": "Pentru acest fișier nu există previzualizare. Îl poți deschide cu programul în care a fost creat."
+    },
+    "mail": {
+      "info": "E-mail",
+      "from": "De la",
+      "to": "Către",
+      "cc": "Cc",
+      "date": "Trimis",
+      "files": "Atașamente"
+    },
     "epub": {
       "book": "Carte electronică",
       "prev": "Pagina anterioară",

@@ -3679,6 +3679,17 @@
       "owner": "Propietario",
       "rights": "Permisos"
     },
+    "design": {
+      "none": "Non hai vista previa para este ficheiro. Podes abrilo co programa co que se creou."
+    },
+    "mail": {
+      "info": "Correo",
+      "from": "De",
+      "to": "Para",
+      "cc": "CC",
+      "date": "Enviado",
+      "files": "Anexos"
+    },
     "epub": {
       "book": "Libro electrónico",
       "prev": "Páxina anterior",

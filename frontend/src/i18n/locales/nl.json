@@ -3679,6 +3679,17 @@
       "owner": "Eigenaar",
       "rights": "Rechten"
     },
+    "design": {
+      "none": "Voor dit bestand is er geen voorbeeld. Je kunt het openen in het programma waarmee het is gemaakt."
+    },
+    "mail": {
+      "info": "E-mail",
+      "from": "Van",
+      "to": "Aan",
+      "cc": "Cc",
+      "date": "Verzonden",
+      "files": "Bijlagen"
+    },
     "epub": {
       "book": "E-book",
       "prev": "Vorige pagina",

@@ -3679,6 +3679,17 @@
       "owner": "Eier",
       "rights": "Tillatelser"
     },
+    "design": {
+      "none": "Det finnes ingen forhåndsvisning av denne filen. Du kan åpne den i programmet den ble laget i."
+    },
+    "mail": {
+      "info": "E-post",
+      "from": "Fra",
+      "to": "Til",
+      "cc": "Kopi",
+      "date": "Sendt",
+      "files": "Vedlegg"
+    },
     "epub": {
       "book": "E-bok",
       "prev": "Forrige side",

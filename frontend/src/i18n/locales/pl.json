@@ -3929,6 +3929,17 @@
       "owner": "Właściciel",
       "rights": "Uprawnienia"
     },
+    "design": {
+      "none": "Dla tego pliku nie ma podglądu. Możesz go otworzyć w programie, w którym powstał."
+    },
+    "mail": {
+      "info": "E-mail",
+      "from": "Od",
+      "to": "Do",
+      "cc": "DW",
+      "date": "Wysłano",
+      "files": "Załączniki"
+    },
     "epub": {
       "book": "E-book",
       "prev": "Poprzednia strona",

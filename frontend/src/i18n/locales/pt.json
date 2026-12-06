@@ -3804,6 +3804,17 @@
       "owner": "Proprietário",
       "rights": "Permissões"
     },
+    "design": {
+      "none": "Não há pré-visualização para este ficheiro. Pode abri-lo com o programa em que foi criado."
+    },
+    "mail": {
+      "info": "E-mail",
+      "from": "De",
+      "to": "Para",
+      "cc": "Cc",
+      "date": "Enviado",
+      "files": "Anexos"
+    },
     "epub": {
       "book": "E-book",
       "prev": "Página anterior",

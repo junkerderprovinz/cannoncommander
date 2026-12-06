@@ -3554,6 +3554,17 @@
       "owner": "Chủ sở hữu",
       "rights": "Quyền"
     },
+    "design": {
+      "none": "Tệp này không có bản xem trước. Bạn có thể mở bằng chương trình đã tạo ra nó."
+    },
+    "mail": {
+      "info": "Thư",
+      "from": "Từ",
+      "to": "Đến",
+      "cc": "Cc",
+      "date": "Đã gửi",
+      "files": "Tệp đính kèm"
+    },
     "epub": {
       "book": "Sách điện tử",
       "prev": "Trang trước",

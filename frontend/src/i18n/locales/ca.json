@@ -3804,6 +3804,17 @@
       "owner": "Propietari",
       "rights": "Permisos"
     },
+    "design": {
+      "none": "No hi ha vista prèvia per a aquest fitxer. Pots obrir-lo amb el programa amb què es va crear."
+    },
+    "mail": {
+      "info": "Correu",
+      "from": "De",
+      "to": "Per a",
+      "cc": "A/c",
+      "date": "Enviat",
+      "files": "Adjunts"
+    },
     "epub": {
       "book": "Llibre electrònic",
       "prev": "Pàgina anterior",

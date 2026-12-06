@@ -3,7 +3,7 @@
 // cannot draw opens in the browser's own reader.
 import { computed, ref, watch } from 'vue';
 import { rawUrl } from './content';
-import { contentKind, type FileNode, joinPath, unsure, type ViewKind, viewKind } from './kinds';
+import { contentKind, ext, type FileNode, joinPath, unsure, type ViewKind, viewKind } from './kinds';
 import { RENDERERS } from './renderers';
 import type { KeyHandler } from './renderers/types';
 
@@ -27,7 +27,7 @@ defineExpose({ keys: (e: KeyboardEvent, combo: string) => inner.value?.keys?.(e,
 </script>
 
 <template>
-  <iframe v-if="failed && kind === 'pdf'" class="cv-pdf" :src="rawUrl(joinPath(folder, n.name))" :title="n.name"></iframe>
+  <iframe v-if="failed && ext(n.name) === 'pdf'" class="cv-pdf" :src="rawUrl(joinPath(folder, n.name))" :title="n.name"></iframe>
   <component :is="renderer" v-else-if="renderer" ref="inner" :key="n.name + failed" :n="n" :folder="folder" :sibs="sibs" :compact="compact" :autoplay="autoplay"
     @info="emit('info', $event)" @go="(to: FileNode, play?: boolean) => emit('go', to, play)" @failed="failed = true" />
 </template>

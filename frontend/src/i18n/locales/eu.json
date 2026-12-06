@@ -617,6 +617,17 @@
       "owner": "Jabea",
       "rights": "Baimenak"
     },
+    "design": {
+      "none": "Fitxategi honek ez du aurrebistarik. Sortu zen programarekin ireki dezakezu."
+    },
+    "mail": {
+      "info": "Posta",
+      "from": "Nork",
+      "to": "Nori",
+      "cc": "Kopia",
+      "date": "Bidalia",
+      "files": "Eranskinak"
+    },
     "epub": {
       "book": "Liburu elektronikoa",
       "prev": "Aurreko orria",

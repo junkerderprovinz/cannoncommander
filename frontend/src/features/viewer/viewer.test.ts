@@ -53,6 +53,25 @@ describe('which renderer a file gets', () => {
     expect(editable({ name: 'docs', dir: true })).toBe(false);
   });
 
+  it('shows Adobe and design files as the pictures the server draws', () => {
+    const names = ['plakat.psd', 'riesig.psb', 'logo.ai', 'druck.eps', 'druck.ps', 'broschuere.indd', 'layout.idml', 'app.xd', 'skizze.kra', 'plan.vsd', 'plan.vsdx'];
+    expect(names.filter((name) => viewKind({ name }) !== 'design')).toEqual([]);
+  });
+
+  it('opens every Office format in the office view', () => {
+    const names = ['a.doc', 'a.docx', 'a.docm', 'a.dot', 'a.dotx', 'a.rtf', 'a.odt', 'a.xls', 'a.xlsx', 'a.xlsm', 'a.xlsb', 'a.ods', 'a.csv',
+      'a.ppt', 'a.pptx', 'a.pptm', 'a.pps', 'a.ppsx', 'a.odp', 'a.one'];
+    expect(names.filter((name) => viewKind({ name }) !== 'office')).toEqual([]);
+  });
+
+  it('pages through XPS like a PDF', () => {
+    expect([viewKind({ name: 'plan.xps' }), viewKind({ name: 'plan.oxps' })]).toEqual(['pdf', 'pdf']);
+  });
+
+  it('shows a mail with its headers and keeps a mailbox as text', () => {
+    expect([viewKind({ name: 'rechnung.eml' }), viewKind({ name: 'rechnung.msg' }), viewKind({ name: 'archiv.mbox' })]).toEqual(['mail', 'mail', 'text']);
+  });
+
   it('reads rotated logs as text', () => {
     expect(viewKind({ name: 'syslog.1' })).toBe('text');
     expect(viewKind({ name: 'engine.log.2' })).toBe('text');
@@ -174,6 +193,11 @@ describe('a file whose name tells nothing', () => {
 
   it('keeps the hex view when it holds none', async () => {
     expect(await kindWith(415)).toEqual(['file', 1]);
+  });
+
+  it('tells a Publisher file from a public key, which share .pub', async () => {
+    expect(await kindWith(200, 'id_ed25519.pub')).toEqual(['text', 1]);
+    expect(await kindWith(415, 'flyer.pub')).toEqual(['design', 1]);
   });
 
   it('is not looked into when its extension tells', async () => {

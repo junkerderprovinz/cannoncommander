@@ -3804,6 +3804,17 @@
       "owner": "Īpašnieks",
       "rights": "Atļaujas"
     },
+    "design": {
+      "none": "Šim failam nav priekšskatījuma. Vari to atvērt programmā, kurā tas tika izveidots."
+    },
+    "mail": {
+      "info": "E-pasts",
+      "from": "No",
+      "to": "Kam",
+      "cc": "Kopija",
+      "date": "Nosūtīts",
+      "files": "Pielikumi"
+    },
     "epub": {
       "book": "E-grāmata",
       "prev": "Iepriekšējā lappuse",

@@ -3804,6 +3804,17 @@
       "owner": "Vlasnik",
       "rights": "Dozvole"
     },
+    "design": {
+      "none": "Za ovu datoteku nema pregleda. Možeš je otvoriti programom u kojem je nastala."
+    },
+    "mail": {
+      "info": "E-pošta",
+      "from": "Od",
+      "to": "Za",
+      "cc": "Kopija",
+      "date": "Poslano",
+      "files": "Privici"
+    },
     "epub": {
       "book": "E-knjiga",
       "prev": "Prethodna stranica",

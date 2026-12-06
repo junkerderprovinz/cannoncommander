@@ -95,6 +95,8 @@
   },
   "dir": { "none": "empty", "empty": "This folder is empty" },
   "details": { "size": "Size", "content": "Contents", "format": "Format", "changed": "Changed", "owner": "Owner", "rights": "Permissions" },
+  "design": { "none": "There's no preview for this file. You can open it in the program it was made with." },
+  "mail": { "info": "Mail", "from": "From", "to": "To", "cc": "Cc", "date": "Sent", "files": "Attachments" },
   "epub": { "book": "E-book", "prev": "Previous page", "next": "Next page" },
   "model": { "info": "3D model, {format}", "hint": "Drag to turn the model, scroll to bring it closer" },
   "lang": { "nginx": "Nginx", "config": "Configuration", "log": "Log", "subtitle": "Subtitles", "checksum": "Checksum", "text": "Text" },
