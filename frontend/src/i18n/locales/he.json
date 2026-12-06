@@ -2048,7 +2048,6 @@
     "badUrl": "זו לא כתובת תקינה. היא מתחילה ב־https:// או ב־http://",
     "badName": "שם הקובץ חסר או מכיל לוכסן",
     "noDir": "תיקיית היעד הזו לא קיימת",
-    "loading": "{name} נטען",
     "arrived": "{name} הגיע",
     "go": "מעבר לשם",
     "job": "טעינה: {what}",
@@ -3293,8 +3292,6 @@
       "other": "{n} פריטים"
     },
     "target": "יעד: {dest}",
-    "running": "{label} רץ",
-    "toJobs": "משימות",
     "copied": "הועתק: {what} אל {to}",
     "moved": "הועבר: {what} אל {to}",
     "failed": "{label} לא הצליח: {error}",

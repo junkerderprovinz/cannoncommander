@@ -1914,7 +1914,6 @@
     "badUrl": "Itu bukan alamat yang valid. Alamat diawali https:// atau http://",
     "badName": "Nama berkas kosong atau berisi garis miring",
     "noDir": "Folder tujuan ini tidak ada",
-    "loading": "{name} sedang dimuat",
     "arrived": "{name} sudah tiba",
     "go": "Ke sana",
     "job": "Muat: {what}",
@@ -3093,8 +3092,6 @@
       "other": "{n} item"
     },
     "target": "Tujuan: {dest}",
-    "running": "{label} sedang berjalan",
-    "toJobs": "Tugas",
     "copied": "Disalin: {what} ke {to}",
     "moved": "Dipindahkan: {what} ke {to}",
     "failed": "{label} gagal: {error}",

@@ -1981,7 +1981,6 @@
     "badUrl": "Ez nem érvényes cím. https:// vagy http:// előtaggal kezdődik",
     "badName": "A fájlnév hiányzik, vagy perjelet tartalmaz",
     "noDir": "Ez a célmappa nem létezik",
-    "loading": "Letöltés folyamatban: {name}",
     "arrived": "Megérkezett: {name}",
     "go": "Odaugrás",
     "job": "Letöltés: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} elem"
     },
     "target": "Cél: {dest}",
-    "running": "Fut: {label}",
-    "toJobs": "Feladatok",
     "copied": "Másolva: {what}, ide: {to}",
     "moved": "Áthelyezve: {what}, ide: {to}",
     "failed": "{label} nem sikerült: {error}",

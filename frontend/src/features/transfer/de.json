@@ -38,8 +38,6 @@
   "newer": "neuer",
   "entries": { "one": "{n} Objekt", "other": "{n} Objekte" },
   "target": "Ziel: {dest}",
-  "running": "{label} läuft",
-  "toJobs": "Aufgaben",
   "copied": "Kopiert: {what} nach {to}",
   "moved": "Verschoben: {what} nach {to}",
   "failed": "{label} hat nicht geklappt: {error}",

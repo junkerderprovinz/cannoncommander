@@ -2115,7 +2115,6 @@
     "badUrl": "To nie jest prawidłowy adres. Zaczyna się od https:// albo http://",
     "badName": "Brakuje nazwy pliku albo zawiera ukośnik",
     "noDir": "Ten folder docelowy nie istnieje",
-    "loading": "Pobieranie {name}",
     "arrived": "{name} już jest",
     "go": "Przejdź",
     "job": "Pobieranie: {what}",
@@ -3393,8 +3392,6 @@
       "other": "{n} elementu"
     },
     "target": "Cel: {dest}",
-    "running": "{label} działa",
-    "toJobs": "Zadania",
     "copied": "Skopiowano: {what} do {to}",
     "moved": "Przeniesiono: {what} do {to}",
     "failed": "{label} się nie powiodło: {error}",

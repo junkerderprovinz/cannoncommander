@@ -1981,7 +1981,6 @@
     "badUrl": "Bu geçerli bir adres değil. https:// ya da http:// ile başlar",
     "badName": "Dosya adı eksik ya da eğik çizgi içeriyor",
     "noDir": "Bu hedef klasör yok",
-    "loading": "{name} indiriliyor",
     "arrived": "{name} geldi",
     "go": "Oraya git",
     "job": "İndir: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} öğe"
     },
     "target": "Hedef: {dest}",
-    "running": "{label} çalışıyor",
-    "toJobs": "İşler",
     "copied": "Kopyalandı: {what} → {to}",
     "moved": "Taşındı: {what} → {to}",
     "failed": "{label} başarısız oldu: {error}",

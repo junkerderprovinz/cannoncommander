@@ -1981,7 +1981,6 @@
     "badUrl": "Det är ingen giltig adress. Den börjar med https:// eller http://",
     "badName": "Filnamnet saknas eller innehåller ett snedstreck",
     "noDir": "Den här målmappen finns inte",
-    "loading": "{name} hämtas",
     "arrived": "{name} har kommit",
     "go": "Gå dit",
     "job": "Hämta: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} objekt"
     },
     "target": "Mål: {dest}",
-    "running": "{label} körs",
-    "toJobs": "Jobb",
     "copied": "Kopierat: {what} till {to}",
     "moved": "Flyttat: {what} till {to}",
     "failed": "{label} misslyckades: {error}",

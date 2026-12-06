@@ -2048,7 +2048,6 @@
     "badUrl": "Aceasta nu este o adresă validă. Începe cu https:// sau http://",
     "badName": "Numele fișierului lipsește sau conține o bară",
     "noDir": "Acest dosar de destinație nu există",
-    "loading": "{name} se descarcă",
     "arrived": "{name} a sosit",
     "go": "Mergi acolo",
     "job": "Descărcare: {what}",
@@ -3293,8 +3292,6 @@
       "other": "{n} de elemente"
     },
     "target": "Destinație: {dest}",
-    "running": "{label} rulează",
-    "toJobs": "Sarcini",
     "copied": "Copiat: {what} în {to}",
     "moved": "Mutat: {what} în {to}",
     "failed": "{label} nu a reușit: {error}",

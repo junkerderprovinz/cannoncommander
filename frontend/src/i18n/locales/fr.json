@@ -2048,7 +2048,6 @@
     "badUrl": "Ce n'est pas une adresse valide. Elle commence par https:// ou http://",
     "badName": "Le nom du fichier manque ou contient une barre oblique",
     "noDir": "Ce dossier de destination n'existe pas",
-    "loading": "Chargement de {name}",
     "arrived": "{name} est arrivé",
     "go": "Y aller",
     "job": "Charger : {what}",
@@ -3293,8 +3292,6 @@
       "other": "{n} éléments"
     },
     "target": "Destination : {dest}",
-    "running": "{label} en cours",
-    "toJobs": "Tâches",
     "copied": "Copié : {what} vers {to}",
     "moved": "Déplacé : {what} vers {to}",
     "failed": "{label} a échoué : {error}",

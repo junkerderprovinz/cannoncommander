@@ -1981,7 +1981,6 @@
     "badUrl": "Tämä ei ole kelvollinen osoite. Se alkaa https:// tai http://",
     "badName": "Tiedostonimi puuttuu tai siinä on kauttaviiva",
     "noDir": "Tätä kohdekansiota ei ole olemassa",
-    "loading": "Ladataan: {name}",
     "arrived": "{name} on saapunut",
     "go": "Siirry",
     "job": "Lataa: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} kohdetta"
     },
     "target": "Kohde: {dest}",
-    "running": "{label} on käynnissä",
-    "toJobs": "Työt",
     "copied": "Kopioitu: {what} → {to}",
     "moved": "Siirretty: {what} → {to}",
     "failed": "{label} epäonnistui: {error}",

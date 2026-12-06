@@ -2048,7 +2048,6 @@
     "badUrl": "To nije valjana adresa. Počinje s https:// ili http://",
     "badName": "Naziv datoteke nedostaje ili sadrži kosu crtu",
     "noDir": "Ta odredišna mapa ne postoji",
-    "loading": "{name} se učitava",
     "arrived": "{name} je stigla",
     "go": "Idi onamo",
     "job": "Učitavanje: {what}",
@@ -3293,8 +3292,6 @@
       "other": "{n} stavki"
     },
     "target": "Odredište: {dest}",
-    "running": "{label} radi",
-    "toJobs": "Zadaci",
     "copied": "Kopirano: {what} u {to}",
     "moved": "Premješteno: {what} u {to}",
     "failed": "{label} nije uspjelo: {error}",

@@ -2443,7 +2443,6 @@
     "badUrl": "Hau ez da helbide baliodun bat. https:// edo http:// aurrizkiarekin hasten da",
     "badName": "Fitxategi-izena falta da edo barra bat du",
     "noDir": "Helburuko karpeta hau ez dago",
-    "loading": "{name} kargatzen",
     "arrived": "{name} iritsi da",
     "go": "Joan hara",
     "job": "Kargatu: {what}",
@@ -3636,8 +3635,6 @@
       "other": "{n} elementu"
     },
     "target": "Helburua: {dest}",
-    "running": "{label} martxan",
-    "toJobs": "Lanak",
     "copied": "Kopiatuta: {what} → {to}",
     "moved": "Mugituta: {what} → {to}",
     "failed": "{label} ez da ondo atera: {error}",

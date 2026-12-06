@@ -1981,7 +1981,6 @@
     "badUrl": "Þetta er ekki gilt vistfang. Það byrjar á https:// eða http://",
     "badName": "Skráarheitið vantar eða inniheldur skástrik",
     "noDir": "Þessi áfangamappa er ekki til",
-    "loading": "{name} er sótt",
     "arrived": "{name} er komin",
     "go": "Fara þangað",
     "job": "Sækja: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} atriði"
     },
     "target": "Áfangastaður: {dest}",
-    "running": "{label} er í gangi",
-    "toJobs": "Verk",
     "copied": "Afritað: {what} í {to}",
     "moved": "Fært: {what} í {to}",
     "failed": "{label} tókst ekki: {error}",

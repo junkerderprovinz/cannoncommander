@@ -1914,7 +1914,6 @@
     "badUrl": "有効なアドレスではありません。https:// または http:// で始まります",
     "badName": "ファイル名が空か、スラッシュを含んでいます",
     "noDir": "この保存先フォルダーは存在しません",
-    "loading": "{name} を取得しています",
     "arrived": "{name} を取得しました",
     "go": "移動",
     "job": "取得: {what}",
@@ -3093,8 +3092,6 @@
       "other": "{n} 個の項目"
     },
     "target": "宛先: {dest}",
-    "running": "{label} を実行中",
-    "toJobs": "ジョブ",
     "copied": "コピーしました: {what} を {to} へ",
     "moved": "移動しました: {what} を {to} へ",
     "failed": "{label} に失敗しました: {error}",

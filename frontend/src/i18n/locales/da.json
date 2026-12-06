@@ -1981,7 +1981,6 @@
     "badUrl": "Det er ikke en gyldig adresse. Den starter med https:// eller http://",
     "badName": "Filnavnet mangler eller indeholder en skråstreg",
     "noDir": "Denne målmappe findes ikke",
-    "loading": "{name} hentes",
     "arrived": "{name} er kommet",
     "go": "Gå dertil",
     "job": "Hent: {what}",
@@ -3193,8 +3192,6 @@
       "other": "{n} elementer"
     },
     "target": "Mål: {dest}",
-    "running": "{label} kører",
-    "toJobs": "Job",
     "copied": "Kopieret: {what} til {to}",
     "moved": "Flyttet: {what} til {to}",
     "failed": "{label} lykkedes ikke: {error}",

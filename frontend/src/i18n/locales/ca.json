@@ -2048,7 +2048,6 @@
     "badUrl": "Aquesta adreça no és vàlida. Comença per https:// o http://",
     "badName": "Falta el nom del fitxer o conté una barra",
     "noDir": "Aquesta carpeta de destinació no existeix",
-    "loading": "S'està carregant {name}",
     "arrived": "{name} ha arribat",
     "go": "Ves-hi",
     "job": "Carrega: {what}",
@@ -3293,8 +3292,6 @@
       "other": "{n} elements"
     },
     "target": "Destinació: {dest}",
-    "running": "{label} en curs",
-    "toJobs": "Tasques",
     "copied": "Copiat: {what} a {to}",
     "moved": "Mogut: {what} a {to}",
     "failed": "{label} no ha funcionat: {error}",
