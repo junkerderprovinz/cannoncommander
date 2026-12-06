@@ -22,6 +22,8 @@ import { driveGlyph } from './drives';
 import { shown } from './entries';
 import DriveNameField from './DriveNameField.vue';
 import { namingDrive } from './driveNames';
+import { hiddenRows, hideItem, isHidden, showRow } from './fixedRows';
+import HidePin from './HidePin.vue';
 import { folderItems } from './menus';
 
 const F = usePanels();
@@ -80,18 +82,33 @@ function bookmarkMenu(e: MouseEvent, b: Bookmark) {
     { label: t('side.unpin'), g: 'IconUnlink', run: () => unpin(b) },
   ]);
 }
+
+// With nothing hidden there is nothing to choose from, so the plus button pins the current folder at once.
+function addOrRestore(e: MouseEvent) {
+  const hidden = hiddenRows();
+  if (!hidden.length) return run('addBookmark');
+  const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+  menu(r.left, r.bottom + 6, [
+    { label: t('side.addBookmark'), g: 'IconStar', run: () => run('addBookmark') },
+    { head: t('side.hiddenHead') },
+    ...hidden.map((h) => ({ label: h.name, g: h.g, run: () => showRow(h.id) })),
+  ]);
+}
 </script>
 
 <template>
   <aside id="side" class="side">
     <Card class="side-card glim-sidebar side-pins" :title="t('side.bookmarks')">
-      <button class="ptab add side-add" data-run="addBookmark" :data-tip="t('side.addBookmark')" @click="run('addBookmark')"><G n="IconAdd" /></button>
+      <button class="ptab add side-add" data-run="addBookmark" :data-tip="t(hiddenRows().length ? 'side.addOrRestore' : 'side.addBookmark')" @click="addOrRestore"><G n="IconAdd" /></button>
       <div id="shortcuts">
         <Render v-for="(row, k) in extend.sideTop" :key="'top' + k" :node="row()" />
         <SidebarRow v-for="(s, i) in user.bookmarks" :key="s.path" class="bm-row" :label="s.name" :glyph="glyphComponent(s.g)" :active="cur === s.path" :data-go="s.path" :data-bm="i" @click="F.reach(s.path)" @contextmenu.prevent.stop="bookmarkMenu($event, s)">
           <template #after><button class="unpin" :data-unpin="i" :data-tip="t('side.unpin')" :aria-label="t('side.unpinLabel', { name: s.name })" @click.stop="unpin(s)"><G n="IconPin" /></button></template>
         </SidebarRow>
-        <SidebarRow :label="t('side.trash')" :glyph="glyphComponent('IconTrash')" data-run="openTrash" @click="run('openTrash')"><template #after><span class="meta glim-num">{{ trash.items.length }}</span></template></SidebarRow>
+        <SidebarRow v-if="!isHidden('trash')" :label="t('side.trash')" :glyph="glyphComponent('IconTrash')" data-run="openTrash" @click="run('openTrash')"
+          @contextmenu.prevent.stop="menu($event.clientX, $event.clientY, ['openTrash', '-', hideItem('trash', t('side.trash'))])">
+          <template #after><span class="meta glim-num">{{ trash.items.length }}</span><HidePin id="trash" :name="t('side.trash')" /></template>
+        </SidebarRow>
         <Render v-for="(row, k) in extend.sideRows" :key="k" :node="row()" />
       </div>
     </Card>

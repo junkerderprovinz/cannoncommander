@@ -5,7 +5,9 @@ import { computed, ref, watch } from 'vue';
 import { G, glyphComponent } from '@/core/glyphs';
 import { host, rootName, windowsPaths } from '@/core/host';
 import { menu } from '@/core/menu';
+import { hideItem, isHidden } from '@/files/fixedRows';
 import { recentFolders } from '@/files/frequent';
+import HidePin from '@/files/HidePin.vue';
 import { folderItems } from '@/files/menus';
 import { nativePath, split } from '@/files/paths';
 import { t } from '@/i18n';
@@ -33,10 +35,12 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <template v-if="host.desktop && rows.length">
-    <SidebarRow :label="t('places.recent')" :glyph="glyphComponent('IconClock')" data-recent @click="open = !open">
+  <template v-if="host.desktop && rows.length && !isHidden('recent')">
+    <SidebarRow :label="t('places.recent')" :glyph="glyphComponent('IconClock')" data-recent @click="open = !open"
+      @contextmenu.prevent.stop="menu($event.clientX, $event.clientY, [hideItem('recent', t('places.recent'))])">
       <template #after>
         <span class="tree-tog" :class="{ open }" :aria-label="open ? t('side.collapse') : t('side.expand')"><G n="IconExpand" /></span>
+        <HidePin id="recent" :name="t('places.recent')" />
       </template>
     </SidebarRow>
     <template v-if="open">

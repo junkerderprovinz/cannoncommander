@@ -29,6 +29,9 @@ export interface ExtensionPoints {
   sideTop: Array<() => VNodeChild>;
   sideRows: Array<() => VNodeChild>;
   sideCards: Array<() => VNodeChild>;
+  // The rows of the first card every user has, such as the trash, in the order they stand there. Someone may take
+  // them out of the sidebar, and the plus button above the card offers them back.
+  sideFixed: Array<() => { id: string; name: string; g: string }[]>;
   treeDecorators: Array<(path: string) => VNodeChild>;
   // Eigenschaften shows these below its head, for the one entry or folder it describes.
   propsWells: Array<(path: string) => VNodeChild>;
@@ -39,7 +42,7 @@ export interface ExtensionPoints {
 
 export const extend: ExtensionPoints = {
   entryFilters: shallowReactive([]), tagMatchers: shallowReactive([]), beforeGo: shallowReactive([]), afterGo: shallowReactive([]), pathWords: shallowReactive([]), transferPipeline: shallowReactive([]),
-  footerSlots: shallowReactive([]), filterSlots: shallowReactive([]), panelBars: shallowReactive([]), tabLabels: shallowReactive([]), nameBadges: shallowReactive([]), thumbProviders: shallowReactive([]), entryIcons: shallowReactive([]), sideTop: shallowReactive([]), sideRows: shallowReactive([]), sideCards: shallowReactive([]),
+  footerSlots: shallowReactive([]), filterSlots: shallowReactive([]), panelBars: shallowReactive([]), tabLabels: shallowReactive([]), nameBadges: shallowReactive([]), thumbProviders: shallowReactive([]), entryIcons: shallowReactive([]), sideTop: shallowReactive([]), sideRows: shallowReactive([]), sideCards: shallowReactive([]), sideFixed: shallowReactive([]),
   treeDecorators: shallowReactive([]), propsWells: shallowReactive([]), actionWrappers: shallowReactive([]), onRender: shallowReactive([]), toastHistory: shallowReactive([]),
 };
 

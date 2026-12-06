@@ -13,11 +13,13 @@ import { eject, ejectableAt, volumesChanged } from './actions';
 import DrivesCard from './DrivesCard.vue';
 import KnownRows from './KnownRows.vue';
 import RecentRows from './RecentRows.vue';
-import { loadPlaces, places, visited, type VolumesEvent, within } from './store';
+import { loadPlaces, PLACE_GLYPHS, placeName, places, visited, type VolumesEvent, within } from './store';
 
 export default function setup() {
   addTo('sideTop', () => h(KnownRows));
   addTo('sideRows', () => h(RecentRows), SIDE_ROWS.recent);
+  addTo('sideFixed', () => places.folders.map((p) => ({ id: p.kind, name: placeName(p), g: PLACE_GLYPHS[p.kind] })), -1);
+  addTo('sideFixed', () => [{ id: 'recent', name: t('places.recent'), g: 'IconClock' }], SIDE_ROWS.recent);
   addTo('sideCards', () => h(DrivesCard));
   addTo('afterGo', (path) => {
     visited.value++;
