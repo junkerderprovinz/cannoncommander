@@ -6,6 +6,7 @@ import { computed, onMounted, ref } from 'vue';
 import { locale, t } from '@/i18n';
 import { rawUrl } from '../content';
 import { ext, joinPath, plural, stem } from '../kinds';
+import { readXls } from '../legacy';
 import { readOds } from '../odf';
 import { type Cell, colName, readCsv, readXlsx, type Sheet } from '../ooxml';
 import type { REmits, RProps } from './types';
@@ -31,7 +32,7 @@ onMounted(async () => {
     if (!res.ok) throw new Error(String(res.status));
     const e = ext(props.n.name);
     if (e === 'csv' || e === 'tsv') sheets.value = [{ name: stem(props.n.name), rows: readCsv(await res.text(), e === 'tsv' ? '\t' : undefined) }];
-    else sheets.value = (e === 'ods' ? readOds : readXlsx)(new Uint8Array(await res.arrayBuffer()), num);
+    else sheets.value = (e === 'ods' ? readOds : e === 'xls' ? readXls : readXlsx)(new Uint8Array(await res.arrayBuffer()), num);
     emit('info', `${t('viewer.office.sheet')}, ${plural(sheets.value.length, 'sheets')}`);
   } catch {
     emit('failed');

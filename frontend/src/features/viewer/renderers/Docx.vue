@@ -1,12 +1,14 @@
 <script setup lang="ts">
-// A text document as formatted text on a sheet of paper: Word through mammoth, OpenDocument through its own reader.
-// Without an office server there are no real pages, so the paper simply grows with the text.
+// A text document as formatted text on a sheet of paper: Word through mammoth, Word 97, OpenDocument and RTF through
+// readers of their own. Without an office server there are no real pages, so the paper simply grows with the text.
 import DOMPurify from 'dompurify';
 import { onMounted, ref } from 'vue';
 import { t } from '@/i18n';
 import { rawUrl } from '../content';
 import { ext, joinPath } from '../kinds';
+import { readDoc } from '../legacy';
 import { readOdt } from '../odf';
+import { readRtf } from '../rtf';
 import type { REmits, RProps } from './types';
 import { twice } from '@/core/lazy';
 
@@ -16,6 +18,8 @@ const html = ref<string | null>(null);
 
 async function convert(e: string, data: ArrayBuffer) {
   if (e === 'odt') return readOdt(new Uint8Array(data));
+  if (e === 'doc' || e === 'dot') return readDoc(new Uint8Array(data));
+  if (e === 'rtf') return readRtf(new TextDecoder('latin1').decode(data));
   const { convertToHtml } = await twice(() => import('mammoth'))();
   const out = await convertToHtml({ arrayBuffer: data }, { styleMap: ["p[style-name='Title'] => h1:fresh", "p[style-name='Subtitle'] => p.lead:fresh"] });
   return out.value;

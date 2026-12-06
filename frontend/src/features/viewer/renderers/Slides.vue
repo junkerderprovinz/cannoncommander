@@ -7,6 +7,7 @@ import { glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { rawUrl } from '../content';
 import { ext, joinPath, plural } from '../kinds';
+import { readPpt } from '../legacy';
 import { readOdp } from '../odf';
 import { readPptx, type Slide } from '../ooxml';
 import type { REmits, RProps } from './types';
@@ -23,7 +24,8 @@ onMounted(async () => {
   try {
     const res = await fetch(rawUrl(joinPath(props.folder, props.n.name)));
     if (!res.ok) throw new Error(String(res.status));
-    const got = (ext(props.n.name) === 'odp' ? readOdp : readPptx)(new Uint8Array(await res.arrayBuffer()));
+    const e = ext(props.n.name);
+    const got = (e === 'odp' ? readOdp : e === 'ppt' || e === 'pps' ? readPpt : readPptx)(new Uint8Array(await res.arrayBuffer()));
     slides.value = got.slides.length ? got.slides : [{ title: '', lines: [] }];
     if (got.thumbnail) picture.value = URL.createObjectURL(new Blob([got.thumbnail as BlobPart], { type: 'image/jpeg' }));
     emit('info', plural(slides.value.length, 'slides'));

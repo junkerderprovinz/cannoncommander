@@ -5,7 +5,7 @@ import de from '../de.json';
 import en from '../en.json';
 import Stage from '../Stage.vue';
 import { office } from '../../../../../testing/generate/formats.mjs';
-import { odf } from '../../../../../testing/generate/legacy.mjs';
+import { odf, pptShow, wordDoc, xlsBook } from '../../../../../testing/generate/legacy.mjs';
 
 beforeAll(() => {
   addMessages('viewer', { de, en });
@@ -135,5 +135,31 @@ describe('office files the viewer reads itself', () => {
     serve({ '/fs/raw': bytes(office('pptx', { title: 'Schau', lines, time: T, size: 0 })) as BodyInit });
     await show('vortrag.ppsx');
     expect(document.querySelector('.cv-slide h2')?.textContent).toBe('Schau');
+  });
+});
+
+describe('the Office formats before 2007', () => {
+  it('shows the text of an RTF file', async () => {
+    serve({ '/fs/raw': '{\\rtf1\\ansi {\\b Hallo} Welt\\par}' });
+    await show('notiz.rtf');
+    expect(document.querySelector('.cv-paper b')?.textContent).toBe('Hallo');
+  });
+
+  it('shows the paragraphs of a Word 97 document', async () => {
+    serve({ '/fs/raw': wordDoc([{ text: 'Mietvertrag\rZwischen Anna und Bert\r' }]) as BodyInit });
+    await show('vertrag.doc');
+    expect([...document.querySelectorAll('.cv-paper p')].map((p) => p.textContent)).toEqual(['Mietvertrag', 'Zwischen Anna und Bert']);
+  });
+
+  it('shows the cells of an Excel 97 workbook', async () => {
+    serve({ '/fs/raw': xlsBook([{ name: 'Haushalt', rows: [['Strom', 840]] }]) as BodyInit });
+    await show('haushalt.xls');
+    expect(document.querySelector('.cv-sheet td[data-rc="0,0"]')?.textContent).toBe('Strom');
+  });
+
+  it('shows the slides of a PowerPoint 97 show', async () => {
+    serve({ '/fs/raw': pptShow([{ title: 'Rückblick', lines: ['Umsatz'] }]) as BodyInit });
+    await show('rueckblick.pps');
+    expect(document.querySelector('.cv-slide h2')?.textContent).toBe('Rückblick');
   });
 });

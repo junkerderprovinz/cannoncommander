@@ -19,9 +19,9 @@ const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
 
 const BUILT_IN: Record<string, typeof Docx> = {
-  ...Object.fromEntries(['docx', 'docm', 'dotx', 'dotm', 'odt'].map((e) => [e, Docx])),
-  ...Object.fromEntries(['xlsx', 'xlsm', 'xltx', 'ods', 'csv', 'tsv'].map((e) => [e, Sheet])),
-  ...Object.fromEntries(['pptx', 'pptm', 'ppsx', 'potx', 'odp'].map((e) => [e, Slides])),
+  ...Object.fromEntries(['docx', 'docm', 'dotx', 'dotm', 'odt', 'doc', 'dot', 'rtf'].map((e) => [e, Docx])),
+  ...Object.fromEntries(['xlsx', 'xlsm', 'xltx', 'ods', 'xls', 'csv', 'tsv'].map((e) => [e, Sheet])),
+  ...Object.fromEntries(['pptx', 'pptm', 'ppsx', 'potx', 'odp', 'ppt', 'pps'].map((e) => [e, Slides])),
 };
 const how = ref<'wait' | 'suite' | 'own' | 'pages' | 'none'>('wait');
 const own = computed(() => BUILT_IN[ext(props.n.name)]);
