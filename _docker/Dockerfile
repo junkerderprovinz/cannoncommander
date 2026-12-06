@@ -42,7 +42,7 @@ LABEL org.opencontainers.image.title="cannoncommander" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
 COPY --from=ffmpeg [ "/ffmpeg", "/ffprobe", "/usr/local/bin/" ]
 # tini reaps the rclone processes the server leaves behind if it dies.
-RUN apk --no-cache add ca-certificates mailcap tzdata curl setpriv 7zip tini mupdf-tools
+RUN apk --no-cache add ca-certificates mailcap tzdata curl setpriv 7zip tini mupdf-tools ghostscript
 # rclone mounts the remotes below /remotes, outside the /mnt the container
 # shares with the host, so they stay inside the container.
 RUN apk --no-cache add rclone fuse3 && mkdir /remotes && chown 99:100 /remotes
