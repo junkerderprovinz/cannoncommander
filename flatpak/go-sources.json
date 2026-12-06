@@ -533,17 +533,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.4.7.mod",
-        "sha256": "98e81d439466438b5ff425e4255809d5ef590020b5f1a2c6a3e4450b6311b425",
+        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.4.9.mod",
+        "sha256": "004579c9065f672e1042d0316fd5e24381cd4d61b63d2393a30dbdf1fdf167e3",
         "dest": "gomod/github.com/junkerderprovinz/parleyport/@v",
-        "dest-filename": "v1.4.7.mod"
+        "dest-filename": "v1.4.9.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.4.7.zip",
-        "sha256": "4f48a9d108095fd8bb5af0f7bee0b3a704b98b7c9e96019b260daf2d562fbfb5",
+        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.4.9.zip",
+        "sha256": "b422f40f8c477b713105751df70e5252bad23c9aff867b7bcb0757b18e5ada32",
         "dest": "gomod/github.com/junkerderprovinz/parleyport/@v",
-        "dest-filename": "v1.4.7.zip"
+        "dest-filename": "v1.4.9.zip"
     },
     {
         "type": "file",
@@ -897,17 +897,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.59.0.mod",
-        "sha256": "56b5c7e9254d137bc34876aa0d910f78fb0620f7302baa3ca278465a074ca94e",
+        "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.60.0.mod",
+        "sha256": "25c02ae7b3768133bc5e104ad669c3413f6b0362bd659925ec2586361a1e947f",
         "dest": "gomod/golang.org/x/crypto/@v",
-        "dest-filename": "v0.59.0.mod"
+        "dest-filename": "v0.60.0.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.59.0.zip",
-        "sha256": "b5cff645013a39d6b3348dce3c53eb452de71309f9a6831c5b12b3f8d6caf1d2",
+        "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.60.0.zip",
+        "sha256": "9e6c799df7d9d95a47ca1773ba0d141ca6068059c9169bc79c18fe0e5b5e27a1",
         "dest": "gomod/golang.org/x/crypto/@v",
-        "dest-filename": "v0.59.0.zip"
+        "dest-filename": "v0.60.0.zip"
     },
     {
         "type": "file",
