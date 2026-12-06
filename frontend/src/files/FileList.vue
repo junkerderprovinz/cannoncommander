@@ -13,6 +13,7 @@ import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
 import { COL, columnLabel, Columns, fills } from './columns';
 import { useBand } from './band';
+import { markByClick } from './click';
 import { editing, endInline, inline, startInline } from './inline';
 import { entranceDue } from './entrance';
 import { type Entry, groupHeads } from './entries';
@@ -240,8 +241,7 @@ const onDragStart = (e: DragEvent) => {
   e.stopPropagation();
 };
 
-// Two clicks are paired here instead of by dblclick, so a Shift or Ctrl click never opens anything. As in a
-// commander, a click only moves the cursor and Ctrl or Shift mark; as in Explorer, a click marks the entry alone.
+// Two clicks are paired here instead of by dblclick, so a Shift or Ctrl click never opens anything.
 let lastClick: { idx?: number; panel?: number; at?: number } = {};
 // In the desktop app a second, slow click on the name of the entry under the cursor renames it in place, as in
 // Explorer. A double click cancels it.
@@ -255,15 +255,8 @@ function onClick(e: MouseEvent) {
   if (row) {
     const idx = +row.dataset.idx!, l = list.value;
     const named = host.desktop && tb.cursor === idx && !!target.closest('.t') && !e.shiftKey && !e.ctrlKey && !e.metaKey && !l[idx]!.up;
-    if (e.shiftKey) {
-      const [a, b] = [Math.min(tb.cursor, idx), Math.max(tb.cursor, idx)];
-      if (prefs.clickSelect) tb.marked = new Set();
-      for (let k = a; k <= b; k++) if (!l[k]!.up) tb.marked.add(l[k]!.name);
-    } else if (e.ctrlKey || e.metaKey) {
-      if (!l[idx]!.up) tb.marked.has(l[idx]!.name) ? tb.marked.delete(l[idx]!.name) : tb.marked.add(l[idx]!.name);
-    } else if (prefs.clickSelect) {
-      tb.marked = l[idx]!.up ? new Set() : new Set([l[idx]!.name]);
-    }
+    const picked = lastClick.idx === tb.cursor && lastClick.panel === props.i;
+    markByClick(tb, l, idx, { shift: e.shiftKey, ctrl: e.ctrlKey || e.metaKey }, picked);
     const again = lastClick.idx === idx && lastClick.panel === props.i && e.timeStamp - lastClick.at! < 450 && !e.shiftKey && !e.ctrlKey;
     lastClick = { idx, panel: props.i, at: e.timeStamp };
     tb.cursor = idx;
