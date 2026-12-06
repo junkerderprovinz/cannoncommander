@@ -47,10 +47,18 @@ describe('the menus in the container', () => {
     expect(asked.filter((u) => u.includes('/shell'))).toEqual([]);
   });
 
-  it('still take the person\'s shape', () => {
-    prefs.menuHidden = ['row:copy'];
+  it('add the rarer rows only on Shift', () => {
     usePanels().T().marked = new Set(['Brief.txt']);
     rowMenu(30, 40);
+    const labels = toGlim(menuState.list ?? []).filter(isRow).map((r) => r.label);
+    expect(labels).toContain('Ausschneiden');
+    expect(labels).not.toContain('Kopieren');
+  });
+
+  it('keep a hidden row out, also on Shift', () => {
+    prefs.menuHidden = ['row:copy'];
+    usePanels().T().marked = new Set(['Brief.txt']);
+    rowMenu(30, 40, true);
     expect(toGlim(menuState.list ?? []).filter(isRow).map((r) => r.label)).not.toContain('Kopieren');
     delete prefs.menuHidden;
   });
