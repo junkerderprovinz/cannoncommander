@@ -37,8 +37,9 @@ func GetEmbeddedAssets() embed.FS {
 	return assets
 }
 
-// StartHttp starts the HTTP server and blocks until ctx is cancelled.
-func StartHttp(ctx context.Context, shutdownComplete chan struct{}) {
+// StartHttp starts the HTTP server and blocks until ctx is cancelled. It
+// calls listening once the API is set up and the server opens its port.
+func StartHttp(ctx context.Context, shutdownComplete chan struct{}, listening func()) {
 	if settings.Env.IsDevMode {
 		go func() {
 			if err := http.ListenAndServe("localhost:6060", nil); err != nil {
@@ -65,6 +66,7 @@ func StartHttp(ctx context.Context, shutdownComplete chan struct{}) {
 		ConnContext: settings.AttachConnContext,
 	}
 	limitSlowClients(srv)
+	listening()
 	listenAddress := settings.Config.Http.ListenAddress
 	go func() {
 		var listener net.Listener

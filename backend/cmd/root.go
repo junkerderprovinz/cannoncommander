@@ -8,6 +8,7 @@ import (
 	"os/signal"
 	"strings"
 	"syscall"
+	"time"
 
 	_ "net/http/pprof"
 
@@ -68,6 +69,9 @@ func Start() {
 
 // serve runs the server until ctx ends and then shuts it down.
 func serve(ctx context.Context, dbExists bool, legacyEnv []string) {
+	listening := watchStart(10*time.Second, func(stacks string) {
+		logger.Warningf("Still not listening after 10s, waiting in:\n%s", stacks)
+	})
 	system.ApplyStored(context.Background(), state.MainDB())
 	database := fmt.Sprintf("Using existing database  : %v", settings.Config.Server.DatabaseV2.Path)
 	if !dbExists {
@@ -141,7 +145,7 @@ func serve(ctx context.Context, dbExists bool, legacyEnv []string) {
 	validateOfficeIntegration()
 	// Start the rootCMD in a goroutine
 	go func() {
-		if err := rootCMD(ctx, &serverConfig, shutdownComplete); err != nil {
+		if err := rootCMD(ctx, &serverConfig, shutdownComplete, listening); err != nil {
 			logger.Fatalf("Error starting the server: %v", err)
 		}
 		close(done) // Signal that the server has stopped
@@ -174,7 +178,7 @@ func serve(ctx context.Context, dbExists bool, legacyEnv []string) {
 	logger.Info("Shutdown complete.")
 }
 
-func rootCMD(ctx context.Context, serverConfig *settings.Server, shutdownComplete chan struct{}) error {
+func rootCMD(ctx context.Context, serverConfig *settings.Server, shutdownComplete chan struct{}, listening func()) error {
 	if serverConfig.NumImageProcessors < 1 {
 		logger.Fatal("Image resize workers count could not be < 1")
 	}
@@ -200,6 +204,6 @@ func rootCMD(ctx context.Context, serverConfig *settings.Server, shutdownComplet
 	}
 	logger.Debugf("MuPDF Enabled            : %v", settings.Env.MuPdfAvailable)
 
-	web.StartHttp(ctx, shutdownComplete)
+	web.StartHttp(ctx, shutdownComplete, listening)
 	return nil
 }
