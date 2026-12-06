@@ -86,7 +86,10 @@ function bookmarkMenu(e: MouseEvent, b: Bookmark) {
 // With nothing hidden there is nothing to choose from, so the plus button pins the current folder at once.
 function addOrRestore(e: MouseEvent) {
   const hidden = hiddenRows();
-  if (!hidden.length) return run('addBookmark');
+  if (!hidden.length) {
+    run('addBookmark');
+    return;
+  }
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
   menu(r.left, r.bottom + 6, [
     { label: t('side.addBookmark'), g: 'IconStar', run: () => run('addBookmark') },
