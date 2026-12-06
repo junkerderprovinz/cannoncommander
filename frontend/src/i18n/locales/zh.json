@@ -3896,7 +3896,6 @@
   },
   "side": {
     "bookmarks": "书签",
-    "places": "位置",
     "tree": "文件夹树",
     "addBookmark": "将当前文件夹添加为书签",
     "unpin": "从快速访问中移除",

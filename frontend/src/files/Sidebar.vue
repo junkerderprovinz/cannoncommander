@@ -6,7 +6,7 @@ import { run } from '@/core/actions';
 import { extend } from '@/core/extend';
 import { fmtSize } from '@/core/format';
 import { G, glyphComponent } from '@/core/glyphs';
-import { host, windowsPaths } from '@/core/host';
+import { windowsPaths } from '@/core/host';
 import { menu } from '@/core/menu';
 import { Render } from '@/core/Render';
 import { prefs } from '@/core/prefs';
@@ -84,7 +84,7 @@ function bookmarkMenu(e: MouseEvent, b: Bookmark) {
 
 <template>
   <aside id="side" class="side">
-    <Card class="side-card glim-sidebar side-pins" :title="host.desktop ? t('side.places') : t('side.bookmarks')">
+    <Card class="side-card glim-sidebar side-pins" :title="t('side.bookmarks')">
       <button class="ptab add side-add" data-run="addBookmark" :data-tip="t('side.addBookmark')" @click="run('addBookmark')"><G n="IconAdd" /></button>
       <div id="shortcuts">
         <Render v-for="(row, k) in extend.sideTop" :key="'top' + k" :node="row()" />

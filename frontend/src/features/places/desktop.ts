@@ -1,5 +1,5 @@
-// Orte in the desktop app: the computer's own folders above the pinned ones, the folders used last below them, and
-// a card with the drives, which follows sticks and shares as they come and go.
+// The shortcuts in the desktop app: the computer's own folders above the pinned ones, the folders used last below
+// them, and a card with the drives, which follows sticks and shares as they come and go.
 import './places.css';
 import { h, watch } from 'vue';
 import { on } from '@/api/sse';

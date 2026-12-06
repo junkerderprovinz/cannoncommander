@@ -279,7 +279,6 @@
   },
   "side": {
     "bookmarks": "Shortcuts",
-    "places": "Places",
     "tree": "Folder tree",
     "addBookmark": "Add the current folder as a shortcut",
     "unpin": "Remove from quick access",
