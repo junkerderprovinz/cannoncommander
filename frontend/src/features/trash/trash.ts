@@ -1,18 +1,18 @@
 // Deleting into the trash or for good, and restoring or purging what waits in it. Every one of these runs as a job;
-// its toast comes once the job is through.
+// its toast comes once the job is through, and a delete shows its job in a window until that goes to the background.
 import { reactive, watch } from 'vue';
 import { type Job, type JobItem, ops, type TrashItem } from '@/api/ops';
 import { fmtSize } from '@/core/format';
 import { host, windowsPaths } from '@/core/host';
 import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
-import { cancelBtn, win } from '@/core/windows';
+import { cancelBtn, win, type WinEntry } from '@/core/windows';
 import type { Entry } from '@/files/entries';
 import { nativePath } from '@/files/paths';
 import { plural, t } from '@/i18n';
 import { confirmWin } from '@/features/config/shared';
 import { answeredBy, elevationAnswers } from '@/features/elevate/answers';
-import { followJob } from '@/features/jobs/follow';
+import { followJob, inWindow, jobWindow } from '@/features/jobs/follow';
 import { objects } from '@/features/jobs/label';
 import { pathOf } from '@/features/transfer/paths';
 import { undoAct } from '@/features/undo/act';
@@ -40,7 +40,7 @@ async function trashFailed(j: Job, after?: () => void) {
   const items = (await ops.job(j.id).catch(() => null))?.items ?? [];
   const homeless = items.filter((i) => i.errorCode === 'noSystemTrash');
   if (!homeless.length) {
-    if (!answeredBy(j, items)) failed(j);
+    if (!answeredBy(j, items) && !inWindow(j)) failed(j);
     return;
   }
   const what = homeless.length === 1 ? homeless[0]!.name || homeless[0]!.path : objects(homeless.length);
@@ -52,10 +52,12 @@ async function trashFailed(j: Job, after?: () => void) {
 
 async function removeForGood(paths: string[], what: string, after?: () => void) {
   try {
-    whenThrough(await useJobs().start({ kind: 'delete', params: { paths } }), () => {
+    const job = await useJobs().start({ kind: 'delete', params: { paths } });
+    followJob(jobWindow(t('trash.delete')), job);
+    whenThrough(job, (j) => {
       after?.();
-      toast(t('trash.deleted', { what }), 'ok');
-    });
+      if (!inWindow(j)) toast(t('trash.deleted', { what }), 'ok');
+    }, (j) => inWindow(j) || failed(j));
   } catch (e) {
     toast((e as Error).message, 'warn');
   }
@@ -65,19 +67,20 @@ async function removeForGood(paths: string[], what: string, after?: () => void) 
 // that listed them.
 export function deleteItems(sel: Entry[], path: string, { forever = false, after }: { forever?: boolean; after?: () => void } = {}) {
   const { days, system } = useTrash();
-  const doIt = async (toTrash: boolean) => {
+  // The confirm window shows the job it started; a delete that asks nothing first opens one for it.
+  const doIt = async (toTrash: boolean, w?: WinEntry) => {
     const what = sel.length === 1 ? sel[0]!.name : objects(sel.length);
     try {
       const job = await useJobs().start({ kind: toTrash ? 'trash' : 'delete', params: { paths: sel.map((k) => pathOf(k, path)) } });
       usePanels().T().marked = new Set();
+      followJob(w ?? jobWindow(t('trash.delete')), job, path);
       whenThrough(job, (j) => {
         after?.();
-        toast(toTrash ? t('trash.inTrash', { what }) : t('trash.deleted', { what }), 'ok', toTrash && j.undo ? undoAct(j.undo) : undefined);
+        if (!inWindow(j)) toast(toTrash ? t('trash.inTrash', { what }) : t('trash.deleted', { what }), 'ok', toTrash && j.undo ? undoAct(j.undo) : undefined);
       }, (j) => trashFailed(j, after));
-      return job;
     } catch (e) {
+      w?.close();
       toast((e as Error).message, 'warn');
-      return null;
     }
   };
   const trash = !forever && prefs.trash !== false;
@@ -88,7 +91,7 @@ export function deleteItems(sel: Entry[], path: string, { forever = false, after
   const st = reactive({ trash });
   const primary = () => ({ label: st.trash ? t('trash.toTrash') : t('trash.forever'), g: 'IconTrash', primary: true, run: () => {
     stop();
-    void doIt(st.trash).then((job) => (job ? followJob(w, job, path) : w.close()));
+    void doIt(st.trash, w);
     return false;
   } });
   const w = win({
