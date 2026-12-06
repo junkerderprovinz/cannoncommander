@@ -63,8 +63,9 @@ const CookieName = "cc_desktop"
 // no cookie; it brings a key of its own, which the endpoint checks.
 const MCPPath = "/mcp"
 
-// EnterPath is where the window starts: it trades the key in the query for
-// the cookie and goes on to the interface, with the folders to open, if any.
+// EnterPath is where a window starts: it trades the key in the query for the
+// cookie and goes on to the interface, with the folders to open, if any, or
+// to the view the window shows, such as the quick look.
 const EnterPath = "/desktop/enter"
 
 // Guard lets through only what the window sends. The server listens on
@@ -97,9 +98,15 @@ func Guard(next http.Handler) http.Handler {
 				Name: CookieName, Value: key, Path: "/",
 				HttpOnly: true, SameSite: http.SameSiteStrictMode,
 			})
+			on := url.Values{}
+			for _, name := range []string{"open", "view"} {
+				if v := r.URL.Query().Get(name); v != "" {
+					on.Set(name, v)
+				}
+			}
 			to := "/"
-			if open := r.URL.Query().Get("open"); open != "" {
-				to += "?" + url.Values{"open": {open}}.Encode()
+			if len(on) > 0 {
+				to += "?" + on.Encode()
 			}
 			enter(w, to)
 			return

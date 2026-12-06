@@ -31,6 +31,15 @@ func (a *windowApp) MaximiseWindow(on bool) { a.maximised = on }
 func (a *windowApp) MinimiseWindow()        { a.minimised = true }
 func (a *windowApp) CloseWindow()           { a.closed = true }
 
+type lookApp struct {
+	windowApp
+	open  []bool
+	shape desktop.Shape
+}
+
+func (a *lookApp) OpenQuickLook(open bool)          { a.open = append(a.open, open) }
+func (a *lookApp) ShapeQuickLook(s desktop.Shape) { a.shape = s }
+
 func server(t *testing.T, app desktop.App) *httptest.Server {
 	t.Helper()
 	desktop.Use(app, desktop.Options{})
@@ -98,6 +107,41 @@ func TestWithoutAWindowTheButtonsAreDesktopOnly(t *testing.T) {
 			if status, got := call(t, srv, op.method, op.path, state{}); status != http.StatusNotFound || got["code"] != "desktopOnly" {
 				t.Errorf("%s %s %s: %d %v", name, op.method, op.path, status, got)
 			}
+		}
+	}
+}
+
+func TestTheQuickLookOpensAndTakesTheShapeOfItsFile(t *testing.T) {
+	app := &lookApp{}
+	srv := server(t, app)
+	if status, _ := call(t, srv, http.MethodGet, "/window/quicklook", nil); status != http.StatusNoContent {
+		t.Fatalf("offered: %d", status)
+	}
+	if status, _ := call(t, srv, http.MethodPut, "/window/quicklook", map[string]bool{"open": true}); status != http.StatusNoContent {
+		t.Fatalf("open: %d", status)
+	}
+	if status, _ := call(t, srv, http.MethodPut, "/window/quicklook/shape", desktop.Shape{Ratio: 1.5}); status != http.StatusNoContent || app.shape.Ratio != 1.5 {
+		t.Fatalf("shape: %d %+v", status, app.shape)
+	}
+	if status, _ := call(t, srv, http.MethodPut, "/window/quicklook", map[string]bool{"open": false}); status != http.StatusNoContent {
+		t.Fatalf("close: %d", status)
+	}
+	if want := []bool{true, false}; len(app.open) != 2 || app.open[0] != want[0] || app.open[1] != want[1] {
+		t.Fatalf("opened %v", app.open)
+	}
+}
+
+// A desktop app without a window for the quick look, as on macOS, keeps it in
+// the page.
+func TestWithoutItsOwnWindowTheQuickLookStaysInThePage(t *testing.T) {
+	srv := server(t, &windowApp{})
+	for _, op := range []struct{ method, path string }{
+		{http.MethodGet, "/window/quicklook"},
+		{http.MethodPut, "/window/quicklook"},
+		{http.MethodPut, "/window/quicklook/shape"},
+	} {
+		if status, got := call(t, srv, op.method, op.path, map[string]any{}); status != http.StatusNotFound || got["code"] != "desktopOnly" {
+			t.Errorf("%s %s: %d %v", op.method, op.path, status, got)
 		}
 	}
 }

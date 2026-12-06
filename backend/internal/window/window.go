@@ -24,6 +24,9 @@ func Routes(r *v1.Router) {
 	r.Handle("PUT /window", put)
 	r.Handle("POST /window/minimise", minimise)
 	r.Handle("POST /window/close", closeWindow)
+	r.Handle("GET /window/quicklook", lookOffered)
+	r.Handle("PUT /window/quicklook", openLook)
+	r.Handle("PUT /window/quicklook/shape", shapeLook)
 }
 
 type state struct {
@@ -80,6 +83,55 @@ func closeWindow(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	win.CloseWindow()
+	w.WriteHeader(http.StatusNoContent)
+	return nil
+}
+
+func quickLook() (desktop.QuickLook, error) {
+	q, ok := desktop.Current().(desktop.QuickLook)
+	if !ok {
+		return nil, errNotOffered
+	}
+	return q, nil
+}
+
+// lookOffered is GET /window/quicklook.
+func lookOffered(w http.ResponseWriter, r *http.Request) error {
+	if _, err := quickLook(); err != nil {
+		return err
+	}
+	w.WriteHeader(http.StatusNoContent)
+	return nil
+}
+
+// openLook is PUT /window/quicklook.
+func openLook(w http.ResponseWriter, r *http.Request) error {
+	q, err := quickLook()
+	if err != nil {
+		return err
+	}
+	var in struct {
+		Open bool `json:"open"`
+	}
+	if err := v1.DecodeJSON(r, &in); err != nil {
+		return err
+	}
+	q.OpenQuickLook(in.Open)
+	w.WriteHeader(http.StatusNoContent)
+	return nil
+}
+
+// shapeLook is PUT /window/quicklook/shape.
+func shapeLook(w http.ResponseWriter, r *http.Request) error {
+	q, err := quickLook()
+	if err != nil {
+		return err
+	}
+	var in desktop.Shape
+	if err := v1.DecodeJSON(r, &in); err != nil {
+		return err
+	}
+	q.ShapeQuickLook(in)
 	w.WriteHeader(http.StatusNoContent)
 	return nil
 }

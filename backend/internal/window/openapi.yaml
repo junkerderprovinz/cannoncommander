@@ -84,6 +84,76 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
       tags: [window]
+  /window/quicklook:
+    get:
+      operationId: windowQuickLookOffered
+      summary: Whether the quick look has a window of its own
+      description: |
+        On Windows and Linux the quick look opens in a frameless window of
+        its own, which can leave the main window. Elsewhere it stays in the
+        page.
+      responses:
+        "204":
+          description: The quick look has a window of its own.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Not the desktop app (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [window]
+    put:
+      operationId: windowQuickLookOpen
+      summary: Show or hide the quick look's window
+      description: |
+        The window shows once its page has told the shape of what it shows,
+        and leaves the keyboard with the main window.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuickLookOpen"
+      responses:
+        "204":
+          description: The window shows or is hidden.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Not the desktop app (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [window]
+  /window/quicklook/shape:
+    put:
+      operationId: windowQuickLookShape
+      summary: Fit the quick look's window to what it shows
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuickLookShape"
+      responses:
+        "204":
+          description: The window takes the shape.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Not the desktop app (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [window]
 components:
   schemas:
     WindowState:
@@ -92,3 +162,18 @@ components:
       properties:
         maximised:
           type: boolean
+    QuickLookOpen:
+      type: object
+      required: [open]
+      properties:
+        open:
+          type: boolean
+    QuickLookShape:
+      type: object
+      properties:
+        ratio:
+          type: number
+          description: Width over height of a picture or a film, 0 for anything else.
+        need:
+          type: integer
+          description: The height in pixels a song or a document takes, 0 for anything else.

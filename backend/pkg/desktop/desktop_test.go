@@ -126,3 +126,14 @@ func TestTheWindowKeepsTheFoldersItStartsWith(t *testing.T) {
 		t.Fatalf("goes on to %q", to)
 	}
 }
+
+func TestTheQuickLooksWindowEntersOnItsOwnPage(t *testing.T) {
+	h := guarded(t)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("GET", "http://127.0.0.1:47321"+EnterPath+"?"+url.Values{"key": {"s3cret"}, "view": {"quicklook"}}.Encode(), nil))
+	to := entered(t, rec)
+	loc, err := url.Parse(to)
+	if err != nil || loc.Path != "/" || loc.Query().Get("view") != "quicklook" || loc.Query().Has("key") {
+		t.Fatalf("goes on to %q", to)
+	}
+}

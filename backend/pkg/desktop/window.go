@@ -12,3 +12,23 @@ type Window interface {
 	// waits in the tray hides instead.
 	CloseWindow()
 }
+
+// QuickLook is the quick look's own window, which the page fills and which
+// floats beside the main window where the system lets a frameless window do
+// so. The server finds it on Current.
+type QuickLook interface {
+	// OpenQuickLook shows the window, once its page has told the shape of
+	// what it shows, without taking the keyboard from the main window, or
+	// hides it.
+	OpenQuickLook(open bool)
+	// ShapeQuickLook fits the window to what it shows.
+	ShapeQuickLook(s Shape)
+}
+
+// Shape is what the quick look fits its window to: Ratio is width over
+// height for a picture or a film, Need the height in pixels a song or a
+// document takes, and both are 0 for anything else.
+type Shape struct {
+	Ratio float64 `json:"ratio"`
+	Need  int     `json:"need"`
+}
