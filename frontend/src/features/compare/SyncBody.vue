@@ -51,8 +51,8 @@ watch(o, plan, { immediate: true });
 function apply() {
   const todo = on.value;
   if (!todo.length) return false;
-  void startSync(props.left, props.right, todo);
-  return true;
+  void startSync(props.left, props.right, todo, props.win);
+  return false;
 }
 watch(() => on.value.length, (n) => {
   props.win.foot = [

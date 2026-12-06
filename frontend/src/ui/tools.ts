@@ -2,9 +2,10 @@
 // and put the cursor on what a tool made.
 import { type Ref, ref, watch } from 'vue';
 import type { Job } from '@/api/ops';
-import { run } from '@/core/actions';
 import { toast } from '@/core/toast';
+import type { WinEntry } from '@/core/windows';
 import { inArchive, parent, split } from '@/files/paths';
+import { followJob, inWindow } from '@/features/jobs/follow';
 import { jobLabel } from '@/features/jobs/label';
 import { t } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
@@ -50,21 +51,23 @@ export async function reveal(path: string) {
   });
 }
 
-export const doneToast = (text: string, path: string) => toast(text, 'ok', { label: t('ui.copyPath'), run: () => { void copyText(path); } });
+// Given the job, the toast waits until its window is gone.
+export const doneToast = (text: string, path: string, job?: Job) => (job && inWindow(job) ? undefined : toast(text, 'ok', { label: t('ui.copyPath'), run: () => { void copyText(path); } }));
 
-// Starts a job, says that it runs and hands the finished job to done. A failure says why, in the words of how.failed
-// where it has some.
-export async function startJob(kind: string, params: unknown, done: (j: Job) => void, how: { running?: string; failed?: (j: Job) => string | void } = {}) {
+// Starts a job, shows it in w, the window that asked for it, and hands the finished job to done. A failure whose window
+// has closed says why, in the words of how.failed where it has some.
+export async function startJob(w: WinEntry, kind: string, params: unknown, done: (j: Job) => void, how: { failed?: (j: Job) => string | void } = {}) {
   const jobs = useJobs();
   try {
     const job = await jobs.start({ kind, params });
-    toast(how.running || t('ui.running', { label: jobLabel(job) }), 'ok', { label: t('ui.toJobs'), run: () => run('jobs') });
+    followJob(w, job);
     jobs.whenDone(job, (j) => {
       if (j.state === 'done') done(j);
-      else if (j.state === 'failed') toast(how.failed?.(j) || t('ui.failed', { label: jobLabel(j), error: j.error || '' }), 'fault');
+      else if (j.state === 'failed' && !inWindow(j)) toast(how.failed?.(j) || t('ui.failed', { label: jobLabel(j), error: j.error || '' }), 'fault');
     });
     return job;
   } catch (e) {
+    w.close();
     toast((e as Error).message, 'warn');
     return null;
   }

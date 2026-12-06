@@ -140,12 +140,12 @@ function splitWindow() {
     foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('checksum.split'), g: 'IconCompressMax', primary: true, disabled: true, run: () => {
       if (st.count < 2 || !st.ok) return false;
       const dest = clean(st.dest);
-      void startJob('split', { path: join(k.at || dir, k.name), dest, partSize: partSize(st), sum: st.sum }, (j) => {
+      void startJob(w, 'split', { path: join(k.at || dir, k.name), dest, partSize: partSize(st), sum: st.sum }, (j) => {
         const r = j.result as SplitResult;
         void reveal(r.first);
-        doneToast(plural(r.parts, 'checksum.splitDone', { dest }), r.first);
+        doneToast(plural(r.parts, 'checksum.splitDone', { dest }), r.first, j);
       });
-      return true;
+      return false;
     } }],
   });
   watch(() => [st.count, st.ok], () => setPrimary(w, { disabled: !st.ok || st.count < 2 }), { immediate: true });
@@ -161,12 +161,12 @@ function combineWindow() {
     foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('checksum.combine'), g: 'IconMerge', primary: true, disabled: true, run: () => {
       if (!st.ok) return false;
       const file = st.file, check = st.check;
-      void startJob('combine', { path: join(dir, pick.name), name: st.name.trim(), dest: clean(st.dest), check, drop: st.drop }, (j) => {
+      void startJob(w, 'combine', { path: join(dir, pick.name), name: st.name.trim(), dest: clean(st.dest), check, drop: st.drop }, (j) => {
         const r = j.result as CombineResult;
         void reveal(r.path);
-        doneToast(t(r.checked ? 'checksum.combinedChecked' : 'checksum.combined', { path: r.path }), r.path);
+        doneToast(t(r.checked ? 'checksum.combinedChecked' : 'checksum.combined', { path: r.path }), r.path, j);
       }, { failed: (j) => (check && /checksum/.test(j.error || '') ? t('checksum.sumWrong', { file }) : undefined) });
-      return true;
+      return false;
     } }],
   });
   watch(() => st.ok, (ok) => setPrimary(w, { disabled: !ok }), { immediate: true });
