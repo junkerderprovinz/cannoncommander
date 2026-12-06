@@ -106,7 +106,9 @@ func run() error {
 		},
 		Windows: application.WindowsOptions{
 			WebviewUserDataPath:   filepath.Join(dir, "webview"),
-			AdditionalBrowserArgs: debugArgs(),
+			// The quick look's window plays a song or a film by itself,
+			// though nobody pressed a key in that window.
+			AdditionalBrowserArgs: append(debugArgs(), "--autoplay-policy=no-user-gesture-required"),
 			WndProcInterceptor:    lookInterceptor,
 		},
 		Linux:   linuxOptions(),
