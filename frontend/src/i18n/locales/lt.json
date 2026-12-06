@@ -4343,7 +4343,9 @@
     "bookmarkExists": "Tokia nuoroda jau yra",
     "bookmarkAdded": "Nuoroda „{name}“ sukurta",
     "renameTitle": "Pervardyti nuorodą",
-    "rename": "Pervardyti"
+    "rename": "Pervardyti",
+    "bookmarksAdded": "Nuorodos sukurtos",
+    "pinDrop": "Sukurti nuorodą"
   },
   "drives": {
     "fixed": "Vietinis diskas",

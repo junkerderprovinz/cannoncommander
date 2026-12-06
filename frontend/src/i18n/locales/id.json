@@ -3917,7 +3917,9 @@
     "bookmarkExists": "Pintasan ini sudah ada",
     "bookmarkAdded": "Pintasan “{name}” ditambahkan",
     "renameTitle": "Ganti nama pintasan",
-    "rename": "Ganti nama"
+    "rename": "Ganti nama",
+    "bookmarksAdded": "Pintasan ditambahkan",
+    "pinDrop": "Tambahkan sebagai pintasan"
   },
   "drives": {
     "fixed": "Disk Lokal",

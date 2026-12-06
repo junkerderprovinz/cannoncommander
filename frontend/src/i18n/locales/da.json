@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Denne genvej findes allerede",
     "bookmarkAdded": "Genvejen »{name}« er tilføjet",
     "renameTitle": "Omdøb genvej",
-    "rename": "Omdøb"
+    "rename": "Omdøb",
+    "bookmarksAdded": "Genvejene er tilføjet",
+    "pinDrop": "Tilføj som genvej"
   },
   "drives": {
     "fixed": "Lokal disk",

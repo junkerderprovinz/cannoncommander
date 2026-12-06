@@ -3917,7 +3917,9 @@
     "bookmarkExists": "이미 있는 즐겨찾기입니다",
     "bookmarkAdded": "“{name}” 즐겨찾기를 추가했습니다",
     "renameTitle": "즐겨찾기 이름 바꾸기",
-    "rename": "이름 바꾸기"
+    "rename": "이름 바꾸기",
+    "bookmarksAdded": "즐겨찾기를 추가했습니다",
+    "pinDrop": "즐겨찾기에 추가"
   },
   "drives": {
     "fixed": "로컬 디스크",

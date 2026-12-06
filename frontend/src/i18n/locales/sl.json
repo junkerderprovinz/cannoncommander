@@ -4343,7 +4343,9 @@
     "bookmarkExists": "Ta bližnjica že obstaja",
     "bookmarkAdded": "Bližnjica „{name}“ dodana",
     "renameTitle": "Preimenuj bližnjico",
-    "rename": "Preimenuj"
+    "rename": "Preimenuj",
+    "bookmarksAdded": "Bližnjice dodane",
+    "pinDrop": "Dodaj kot bližnjico"
   },
   "drives": {
     "fixed": "Lokalni disk",

@@ -4059,7 +4059,9 @@
     "bookmarkExists": "यह शॉर्टकट पहले से है",
     "bookmarkAdded": "शॉर्टकट “{name}” जोड़ा गया",
     "renameTitle": "शॉर्टकट का नाम बदलें",
-    "rename": "नाम बदलें"
+    "rename": "नाम बदलें",
+    "bookmarksAdded": "शॉर्टकट जोड़े गए",
+    "pinDrop": "शॉर्टकट के रूप में जोड़ें"
   },
   "drives": {
     "fixed": "स्थानीय डिस्क",

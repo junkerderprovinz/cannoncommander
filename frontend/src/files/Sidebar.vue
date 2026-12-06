@@ -82,11 +82,11 @@ function bookmarkMenu(e: MouseEvent, b: Bookmark) {
 
 <template>
   <aside id="side" class="side">
-    <Card class="side-card glim-sidebar" :title="host.desktop ? t('side.places') : t('side.bookmarks')">
+    <Card class="side-card glim-sidebar side-pins" :title="host.desktop ? t('side.places') : t('side.bookmarks')">
       <button class="ptab add side-add" data-run="addBookmark" :data-tip="t('side.addBookmark')" @click="run('addBookmark')"><G n="IconAdd" /></button>
       <div id="shortcuts">
         <Render v-for="(row, k) in extend.sideTop" :key="'top' + k" :node="row()" />
-        <SidebarRow v-for="(s, i) in user.bookmarks" :key="s.path" :label="s.name" :glyph="glyphComponent(s.g)" :active="cur === s.path" :data-go="s.path" :data-bm="i" @click="F.reach(s.path)" @contextmenu.prevent.stop="bookmarkMenu($event, s)">
+        <SidebarRow v-for="(s, i) in user.bookmarks" :key="s.path" class="bm-row" :label="s.name" :glyph="glyphComponent(s.g)" :active="cur === s.path" :data-go="s.path" :data-bm="i" @click="F.reach(s.path)" @contextmenu.prevent.stop="bookmarkMenu($event, s)">
           <template #after><button class="unpin" :data-unpin="i" :data-tip="t('side.unpin')" :aria-label="t('side.unpinLabel', { name: s.name })" @click.stop="unpin(s)"><G n="IconPin" /></button></template>
         </SidebarRow>
         <SidebarRow :label="t('side.trash')" :glyph="glyphComponent('IconTrash')" data-run="openTrash" @click="run('openTrash')"><template #after><span class="meta glim-num">{{ trash.items.length }}</span></template></SidebarRow>

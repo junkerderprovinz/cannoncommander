@@ -4201,7 +4201,9 @@
     "bookmarkExists": "Ce raccourci existe déjà",
     "bookmarkAdded": "Raccourci « {name} » créé",
     "renameTitle": "Renommer le raccourci",
-    "rename": "Renommer"
+    "rename": "Renommer",
+    "bookmarksAdded": "Raccourcis créés",
+    "pinDrop": "Créer un raccourci"
   },
   "drives": {
     "fixed": "Disque local",

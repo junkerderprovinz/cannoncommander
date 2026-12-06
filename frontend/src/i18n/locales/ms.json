@@ -3917,7 +3917,9 @@
     "bookmarkExists": "Pintasan ini sudah ada",
     "bookmarkAdded": "Pintasan “{name}” ditambah",
     "renameTitle": "Namakan semula pintasan",
-    "rename": "Namakan semula"
+    "rename": "Namakan semula",
+    "bookmarksAdded": "Pintasan ditambah",
+    "pinDrop": "Tambah sebagai pintasan"
   },
   "drives": {
     "fixed": "Cakera Setempat",

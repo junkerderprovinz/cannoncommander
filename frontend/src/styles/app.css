@@ -90,6 +90,11 @@ svg { display: block; }
 #side .meta { font-size: 12px; font-weight: 400; color: var(--stone-text-muted); flex: none; }
 #side .glim-active :is(.meta, .tree-tog) { color: inherit; }
 .glim-nav-row:has(> .drop) { background-color: var(--row-cursor); }
+/* Folders dragged over the shortcuts light the card behind its rows, and a line shows where between two they go. */
+.side-pins { position: relative; isolation: isolate; }
+.side-pins.dragover::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: var(--accent-soft); pointer-events: none; }
+.bm-row.pin-before { box-shadow: inset 0 2px 0 var(--accent); }
+.bm-row.pin-after { box-shadow: inset 0 -2px 0 var(--accent); }
 #side { --nav-row-h: 2.1rem; }
 .tree-tog { width: 1.1rem; height: 1.1rem; display: grid; place-items: center; flex: none; border-radius: var(--radius-control); color: var(--stone-text-muted); }
 .tree-tog svg { width: .7rem; height: .7rem; color: currentColor; transform: rotate(-90deg); }
@@ -425,7 +430,7 @@ button.psep:hover { background: var(--hover); color: var(--stone-text); }
     animation-delay: min(calc(var(--row-i, 0) * var(--motion-stagger-step, 30ms)), var(--motion-stagger-cap, 480ms));
   }
   :root .glim-stagger-row:nth-child(2n) { --row-side: -1; }
-  :root:not([data-motion="off"]) .list.dragover { animation: cc-dropzone var(--motion-dropzone-dur, .9s) ease-in-out infinite alternate; }
+  :root:not([data-motion="off"]) .list.dragover, :root:not([data-motion="off"]) .side-pins.dragover::before { animation: cc-dropzone var(--motion-dropzone-dur, .9s) ease-in-out infinite alternate; }
 }
 
 /* Right to left: arrows that point along the line turn round, and a path cut at its start keeps to the start side. */

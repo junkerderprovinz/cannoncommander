@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Þessi flýtileið er þegar til",
     "bookmarkAdded": "Flýtileiðinni „{name}“ bætt við",
     "renameTitle": "Endurnefna flýtileið",
-    "rename": "Endurnefna"
+    "rename": "Endurnefna",
+    "bookmarksAdded": "Flýtileiðum bætt við",
+    "pinDrop": "Bæta við sem flýtileið"
   },
   "drives": {
     "fixed": "Staðbundinn diskur",

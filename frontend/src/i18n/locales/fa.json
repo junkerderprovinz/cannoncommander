@@ -4059,7 +4059,9 @@
     "bookmarkExists": "این میان‌بر از قبل هست",
     "bookmarkAdded": "میان‌بر «{name}» افزوده شد",
     "renameTitle": "تغییر نام میان‌بر",
-    "rename": "تغییر نام"
+    "rename": "تغییر نام",
+    "bookmarksAdded": "میان‌برها افزوده شدند",
+    "pinDrop": "افزودن به‌عنوان میان‌بر"
   },
   "drives": {
     "fixed": "دیسک محلی",

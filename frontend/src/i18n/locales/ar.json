@@ -4627,7 +4627,9 @@
     "bookmarkExists": "هذا الاختصار موجود بالفعل",
     "bookmarkAdded": "أُضيف الاختصار «{name}»",
     "renameTitle": "إعادة تسمية الاختصار",
-    "rename": "إعادة التسمية"
+    "rename": "إعادة التسمية",
+    "bookmarksAdded": "أُضيفت الاختصارات",
+    "pinDrop": "إضافة كاختصار"
   },
   "drives": {
     "fixed": "القرص المحلي",

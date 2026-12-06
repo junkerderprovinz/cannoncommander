@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Bu kısayol zaten var",
     "bookmarkAdded": "“{name}” kısayolu eklendi",
     "renameTitle": "Kısayolu yeniden adlandır",
-    "rename": "Yeniden adlandır"
+    "rename": "Yeniden adlandır",
+    "bookmarksAdded": "Kısayollar eklendi",
+    "pinDrop": "Kısayol olarak ekle"
   },
   "drives": {
     "fixed": "Yerel Disk",

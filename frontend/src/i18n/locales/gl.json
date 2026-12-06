@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Este atallo xa existe",
     "bookmarkAdded": "Atallo «{name}» engadido",
     "renameTitle": "Renomear o atallo",
-    "rename": "Renomear"
+    "rename": "Renomear",
+    "bookmarksAdded": "Atallos engadidos",
+    "pinDrop": "Engadir como atallo"
   },
   "drives": {
     "fixed": "Disco local",

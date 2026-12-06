@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Den snarveien finnes allerede",
     "bookmarkAdded": "Snarveien «{name}» er lagt til",
     "renameTitle": "Gi snarveien nytt navn",
-    "rename": "Gi nytt navn"
+    "rename": "Gi nytt navn",
+    "bookmarksAdded": "Snarveiene er lagt til",
+    "pinDrop": "Legg til som snarvei"
   },
   "drives": {
     "fixed": "Lokal disk",

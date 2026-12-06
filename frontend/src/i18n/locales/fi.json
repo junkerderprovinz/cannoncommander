@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Tämä pikakuvake on jo olemassa",
     "bookmarkAdded": "Pikakuvake ”{name}” lisätty",
     "renameTitle": "Nimeä pikakuvake uudelleen",
-    "rename": "Nimeä uudelleen"
+    "rename": "Nimeä uudelleen",
+    "bookmarksAdded": "Pikakuvakkeet lisätty",
+    "pinDrop": "Lisää pikakuvakkeeksi"
   },
   "drives": {
     "fixed": "Paikallinen levy",

@@ -4201,7 +4201,9 @@
     "bookmarkExists": "Aquesta drecera ja existeix",
     "bookmarkAdded": "S'ha creat la drecera «{name}»",
     "renameTitle": "Canvia el nom de la drecera",
-    "rename": "Canvia el nom"
+    "rename": "Canvia el nom",
+    "bookmarksAdded": "S'han creat les dreceres",
+    "pinDrop": "Crea com a drecera"
   },
   "drives": {
     "fixed": "Disc local",

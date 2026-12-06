@@ -4343,7 +4343,9 @@
     "bookmarkExists": "Такий ярлик уже є",
     "bookmarkAdded": "Ярлик «{name}» додано",
     "renameTitle": "Перейменувати ярлик",
-    "rename": "Перейменувати"
+    "rename": "Перейменувати",
+    "bookmarksAdded": "Ярлики додано",
+    "pinDrop": "Додати як ярлик"
   },
   "drives": {
     "fixed": "Локальний диск",

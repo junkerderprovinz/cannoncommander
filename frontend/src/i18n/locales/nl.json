@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Deze snelkoppeling bestaat al",
     "bookmarkAdded": "Snelkoppeling „{name}” toegevoegd",
     "renameTitle": "Snelkoppeling hernoemen",
-    "rename": "Hernoemen"
+    "rename": "Hernoemen",
+    "bookmarksAdded": "Snelkoppelingen toegevoegd",
+    "pinDrop": "Als snelkoppeling toevoegen"
   },
   "drives": {
     "fixed": "Lokale schijf",

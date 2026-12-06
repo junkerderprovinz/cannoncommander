@@ -4059,7 +4059,9 @@
     "bookmarkExists": "Den genvägen finns redan",
     "bookmarkAdded": "Genvägen ”{name}” har lagts till",
     "renameTitle": "Byt namn på genväg",
-    "rename": "Byt namn"
+    "rename": "Byt namn",
+    "bookmarksAdded": "Genvägarna har lagts till",
+    "pinDrop": "Lägg till som genväg"
   },
   "drives": {
     "fixed": "Lokal disk",

@@ -4059,7 +4059,9 @@
     "bookmarkExists": "See otsetee on juba olemas",
     "bookmarkAdded": "Otsetee „{name}“ lisatud",
     "renameTitle": "Nimeta otsetee ümber",
-    "rename": "Nimeta ümber"
+    "rename": "Nimeta ümber",
+    "bookmarksAdded": "Otseteed lisatud",
+    "pinDrop": "Lisa otseteena"
   },
   "drives": {
     "fixed": "Kohalik ketas",

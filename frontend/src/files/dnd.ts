@@ -1,6 +1,7 @@
 // Dragging rows onto a folder, a tab, a piece of the path, the sidebar or the other panel copies them. Shift moves and
 // Alt links, and a badge at the pointer says which, following the keys while the drag goes on. A folder under the drag
-// only lights up as the target and never opens. Files dragged in from outside go to the upload. In the
+// only lights up as the target and never opens. Folders dropped on the shortcuts card become shortcuts, put between
+// two of them where they land on the edge of a row. Files dragged in from outside go to the upload. In the
 // desktop app they are files on the same computer instead: they go onto the folder under the pointer, and rows dragged
 // out of the window reach the desktop or any other program as the files themselves.
 import { tools } from '@/api/tools';
@@ -12,10 +13,13 @@ import { prefs } from '@/core/prefs';
 import { view } from '@/core/views';
 import { plural, t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
+import { useUser } from '@/stores/user';
+import { pinFolders } from './bookmarks';
 import type { Entry } from './entries';
 import { inArchive, join, nativePath } from './paths';
 
-interface Target { el: Element; dest: string }
+// A target with pin takes the drag as shortcuts at that place in the list, and line marks the row it goes beside.
+interface Target { el: Element; dest: string; pin?: number; line?: [Element, 'pin-before' | 'pin-after'] }
 interface Drag { from: number; items: Entry[]; folder: string; op: DragOp; native?: boolean }
 
 export type DragOp = 'copy' | 'move' | 'link';
@@ -29,7 +33,9 @@ export function dragOp(k: Keys, mac: boolean, linkable: boolean): DragOp {
   return k.shiftKey || (mac && k.metaKey) ? 'move' : 'copy';
 }
 const onMac = () => host.os === 'darwin' || /^Mac/.test(navigator.platform);
-const OPS: Record<DragOp, [label: string, glyph: string]> = { copy: ['transfer.copy', 'IconCopy'], move: ['transfer.move', 'IconMove'], link: ['transfer.symlink', 'IconLink'] };
+const OPS: Record<DragOp | 'pin', [label: string, glyph: string]> = {
+  copy: ['transfer.copy', 'IconCopy'], move: ['transfer.move', 'IconMove'], link: ['transfer.symlink', 'IconLink'], pin: ['side.pinDrop', 'IconPin'],
+};
 
 // The window of the desktop app hands over dropped files through the hooks of Wails' runtime. The page defines them
 // itself, since the runtime would come from the page's own server, and says it is ready, after which the window
@@ -52,7 +58,7 @@ export function installDragDrop() {
   // Drops on Windows wait here for their paths, which come back from the window after the page passed it the files.
   const waiting: { dest: string; how: 'copy' | 'move' | 'auto' }[] = [];
   let badge: HTMLElement | null = null;
-  function showOp(op: DragOp, x: number, y: number) {
+  function showOp(op: DragOp | 'pin', x: number, y: number) {
     if (!badge) badge = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'drag-op glim-card' }));
     if (badge.dataset.op !== op) {
       const [label, g] = OPS[op], d = glyph(g);
@@ -72,11 +78,31 @@ export function installDragDrop() {
       toast((e as Error).message, 'warn');
     }
   }
+  function land(d: Drag, tgt: Target, op: DragOp) {
+    if (tgt.pin !== undefined) pinFolders(paths(d), tgt.pin);
+    else if (op === 'link') void linkHere(d, tgt.dest);
+    else F.transfer(op, d.items, tgt.dest, d.folder);
+  }
 
   const panelOf = (el: Element | null) => (el ? +(el as HTMLElement).dataset.panel! : F.active);
+  // Only folders of the app's own drag become shortcuts. The outer quarters of a shortcut's row put them beside it, the
+  // middle copies into its folder, and anywhere else on the card adds them at the end.
+  function pinTarget(at: (sel: string) => Element | null, d: Drag | null, y: number): Target | null {
+    const card = at('.side-pins');
+    if (!card || !d?.items.every((k) => k.dir)) return null;
+    const row = at('.bm-row');
+    if (row) {
+      const r = row.getBoundingClientRect(), i = +row.querySelector<HTMLElement>('[data-bm]')!.dataset.bm!;
+      if (y < r.top + r.height / 4) return { el: card, dest: '', pin: i, line: [row, 'pin-before'] };
+      if (y > r.bottom - r.height / 4) return { el: card, dest: '', pin: i + 1, line: [row, 'pin-after'] };
+    }
+    return at('[data-go]') ? null : { el: card, dest: '', pin: useUser().bookmarks.length };
+  }
   // Inside the app a drag skips its own folder and its own rows; one from outside lands on any folder.
-  function dropTarget(el: Element | null, d: Drag | null): Target | null {
+  function dropTarget(el: Element | null, d: Drag | null, y: number): Target | null {
     const at = (sel: string) => el?.closest?.(sel) ?? null;
+    const pin = pinTarget(at, d, y);
+    if (pin) return pin;
     const panelEl = at('.panel[data-panel]'), panel = panelOf(panelEl);
     const row = at('.row.dir') as HTMLElement | null;
     if (row && panelEl) {
@@ -96,13 +122,16 @@ export function installDragDrop() {
     if (list && (!d || panel !== d.from)) return { el: list, dest: F.T(panel).path };
     return null;
   }
-  const clearDrop = () => document.querySelectorAll('.dragover, .drop').forEach((x) => x.classList.remove('dragover', 'drop'));
+  const MARKS = ['dragover', 'drop', 'pin-before', 'pin-after'];
+  const clearDrop = () => document.querySelectorAll(MARKS.map((m) => '.' + m).join()).forEach((x) => x.classList.remove(...MARKS));
+  // The marks stay while the target does, so the glow of a drop zone keeps its rhythm.
   function hover(tgt: Target | null) {
     if (!tgt) return clearDrop();
-    if (!tgt.el.classList.contains('drop') && !tgt.el.classList.contains('dragover')) {
-      clearDrop();
-      tgt.el.classList.add(tgt.el.classList.contains('list') ? 'dragover' : 'drop');
-    }
+    const look = tgt.pin !== undefined || tgt.el.classList.contains('list') ? 'dragover' : 'drop';
+    if (tgt.el.classList.contains(look) && (!tgt.line || tgt.line[0].classList.contains(tgt.line[1]))) return;
+    clearDrop();
+    tgt.el.classList.add(look);
+    tgt.line?.[0].classList.add(tgt.line[1]);
   }
   function endDrag() {
     if (drag && !drag.native) ended = { drag, at: Date.now() };
@@ -147,7 +176,7 @@ export function installDragDrop() {
       list.classList.add('dragover');
       return;
     }
-    const tgt = dropTarget(e.target as Element, drag);
+    const tgt = dropTarget(e.target as Element, drag, e.clientY);
     hover(drag || files ? tgt : null);
     if (!tgt || (!drag && !files)) return hideOp();
     e.preventDefault();
@@ -155,6 +184,11 @@ export function installDragDrop() {
     // moves them itself where it should.
     if (!drag) {
       e.dataTransfer!.dropEffect = 'copy';
+      return;
+    }
+    if (tgt.pin !== undefined) {
+      e.dataTransfer!.dropEffect = 'link';
+      showOp('pin', e.clientX, e.clientY);
       return;
     }
     drag.op = dragOp(e, onMac(), linkable(drag, tgt.dest));
@@ -167,7 +201,7 @@ export function installDragDrop() {
     const files = e.dataTransfer?.files, shell = shellOf().chrome?.webview;
     if (host.desktop && !drag && files?.length && shell?.postMessageWithAdditionalObjects) {
       e.preventDefault();
-      const tgt = dropTarget(e.target as Element, null);
+      const tgt = dropTarget(e.target as Element, null, e.clientY);
       if (!tgt) return;
       waiting.push({ dest: tgt.dest, how: e.shiftKey ? 'move' : e.ctrlKey ? 'copy' : 'auto' });
       shell.postMessageWithAdditionalObjects(`file:drop:${Math.round(e.clientX)}:${Math.round(e.clientY)}`, [...files]);
@@ -182,13 +216,10 @@ export function installDragDrop() {
     }
     if (!drag) return;
     e.preventDefault();
-    const d = drag, tgt = dropTarget(e.target as Element, d);
+    const d = drag, tgt = dropTarget(e.target as Element, d, e.clientY);
     if (!d.native) drag = null;
     hideOp();
-    if (!tgt) return;
-    const op = dragOp(e, onMac(), linkable(d, tgt.dest));
-    if (op === 'link') void linkHere(d, tgt.dest);
-    else F.transfer(op, d.items, tgt.dest, d.folder);
+    if (tgt) land(d, tgt, dragOp(e, onMac(), linkable(d, tgt.dest)));
   });
 
   // The window's side of a drop. On Windows the page passed it the files and gets back their paths. On Linux the
@@ -205,19 +236,18 @@ export function installDragDrop() {
     if (own && list.length === own.items.length) {
       endDrag();
       ended = null;
-      const tgt = dropTarget(el, own);
-      if (tgt && own.op === 'link') void linkHere(own, tgt.dest);
-      else if (tgt) F.transfer(own.op, own.items, tgt.dest, own.folder);
+      const tgt = dropTarget(el, own, y);
+      if (tgt) land(own, tgt, own.op);
       return;
     }
-    const tgt = dropTarget(el, null);
+    const tgt = dropTarget(el, null, y);
     if (tgt) run('dropIn', list, tgt.dest, 'auto');
   }
   const wails = (shellOf()._wails ??= {});
   Object.assign(wails, {
     handlePlatformFileDrop: dropped,
     handleDragEnter: () => {},
-    handleDragOver: (x: number, y: number) => { if (!drag) hover(dropTarget(document.elementFromPoint(x, y), null)); },
+    handleDragOver: (x: number, y: number) => { if (!drag) hover(dropTarget(document.elementFromPoint(x, y), null, y)); },
     handleDragLeave: () => { if (!drag) clearDrop(); },
   } satisfies WailsHooks);
   const ready = () => wails.invoke?.('wails:runtime:ready');

@@ -4201,7 +4201,9 @@
     "bookmarkExists": "Ова пречица већ постоји",
     "bookmarkAdded": "Пречица „{name}“ је додата",
     "renameTitle": "Преименуј пречицу",
-    "rename": "Преименуј"
+    "rename": "Преименуј",
+    "bookmarksAdded": "Пречице су додате",
+    "pinDrop": "Додај као пречицу"
   },
   "drives": {
     "fixed": "Локални диск",

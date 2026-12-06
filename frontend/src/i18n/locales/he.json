@@ -4201,7 +4201,9 @@
     "bookmarkExists": "קיצור הדרך הזה כבר קיים",
     "bookmarkAdded": "קיצור הדרך „{name}“ נוסף",
     "renameTitle": "שינוי שם לקיצור הדרך",
-    "rename": "שינוי שם"
+    "rename": "שינוי שם",
+    "bookmarksAdded": "קיצורי הדרך נוספו",
+    "pinDrop": "להוסיף כקיצור דרך"
   },
   "drives": {
     "fixed": "דיסק מקומי",

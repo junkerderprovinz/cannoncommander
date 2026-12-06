@@ -4343,7 +4343,9 @@
     "bookmarkExists": "Tato zkratka už existuje",
     "bookmarkAdded": "Zkratka „{name}“ přidána",
     "renameTitle": "Přejmenovat zkratku",
-    "rename": "Přejmenovat"
+    "rename": "Přejmenovat",
+    "bookmarksAdded": "Zkratky přidány",
+    "pinDrop": "Přidat jako zkratku"
   },
   "drives": {
     "fixed": "Místní disk",

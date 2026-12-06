@@ -4201,7 +4201,9 @@
     "bookmarkExists": "Este atalho já existe",
     "bookmarkAdded": "Atalho «{name}» criado",
     "renameTitle": "Mudar o nome do atalho",
-    "rename": "Mudar o nome"
+    "rename": "Mudar o nome",
+    "bookmarksAdded": "Atalhos criados",
+    "pinDrop": "Criar como atalho"
   },
   "drives": {
     "fixed": "Disco Local",

@@ -295,7 +295,9 @@
     "bookmarkExists": "This shortcut is already there",
     "bookmarkAdded": "Shortcut “{name}” added",
     "renameTitle": "Rename shortcut",
-    "rename": "Rename"
+    "rename": "Rename",
+    "bookmarksAdded": "Shortcuts added",
+    "pinDrop": "Add as shortcut"
   },
   "drives": {
     "fixed": "Local Disk",

@@ -4201,7 +4201,9 @@
     "bookmarkExists": "Taj prečac već postoji",
     "bookmarkAdded": "Prečac „{name}“ je dodan",
     "renameTitle": "Preimenuj prečac",
-    "rename": "Preimenuj"
+    "rename": "Preimenuj",
+    "bookmarksAdded": "Prečaci su dodani",
+    "pinDrop": "Dodaj kao prečac"
   },
   "drives": {
     "fixed": "Lokalni disk",

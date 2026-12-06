@@ -4201,7 +4201,9 @@
     "bookmarkExists": "Este acceso directo ya existe",
     "bookmarkAdded": "Acceso directo «{name}» creado",
     "renameTitle": "Cambiar nombre del acceso directo",
-    "rename": "Cambiar nombre"
+    "rename": "Cambiar nombre",
+    "bookmarksAdded": "Accesos directos creados",
+    "pinDrop": "Crear como acceso directo"
   },
   "drives": {
     "fixed": "Disco local",
