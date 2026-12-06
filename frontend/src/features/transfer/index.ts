@@ -3,7 +3,7 @@
 import { reactive, watch } from 'vue';
 import { ApiError } from '@/api/client';
 import { type Job, ops, type Preflight, type TransferParams } from '@/api/ops';
-import { action, run } from '@/core/actions';
+import { action } from '@/core/actions';
 import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { cancelBtn, type FootButton, win, type WinEntry } from '@/core/windows';
@@ -21,7 +21,7 @@ import { type Transfer, usePanels } from '@/stores/panels';
 import { ask } from './ask';
 import { entriesOf, keep } from './clip';
 import { askRunning, resolveConflicts } from './conflicts';
-import { followJob } from '@/features/jobs/follow';
+import { followJob, inWindow, jobWindow } from '@/features/jobs/follow';
 import LinksBody from './LinksBody.vue';
 import ParityBody from './ParityBody.vue';
 import { ensureDir, pathOf, shareRel } from './paths';
@@ -80,7 +80,10 @@ function sameFileWindow(job: Transfer, pf: Preflight) {
   const shareFrom = '/mnt/user' + sub(relFrom), shareTo = '/mnt/user' + sub(relDest), diskFrom = `/mnt/${src}` + sub(relFrom);
   const st = reactive<SafeWay>({ way: 'disk', disk: trap.targets[0]?.disk ?? '' });
   const props = reactive({ kind, from: job.from, dest: job.dest, trap, st, plan: '' });
-  const primary = { label: t(`transfer.safely.${kind}`), g: 'IconShieldOn', primary: true, disabled: false, run: () => { go(); } };
+  const primary = { label: t(`transfer.safely.${kind}`), g: 'IconShieldOn', primary: true, disabled: false, run: () => {
+    void go().then((started) => started || w.close());
+    return false;
+  } };
   const w: WinEntry = win({ title: t('transfer.sameTitle'), wide: true, cls: 'bk u-win', body: SameFileBody, props, foot: [{ start: t('transfer.background') }, primary] });
   watch(st, () => {
     const nothing = st.way === 'share' && shareFrom === shareTo;
@@ -89,7 +92,7 @@ function sameFileWindow(job: Transfer, pf: Preflight) {
     w.foot = w.foot.map((f) => (f.primary ? { ...f, disabled: nothing } : f));
   }, { immediate: true });
   async function go() {
-    const F = usePanels(), options = { rule: job.rule, verify: job.verify };
+    const F = usePanels(), options = { rule: job.rule, verify: job.verify, win: w };
     if (st.way === 'share') return F.transfer(kind, job.items, shareTo, shareFrom, options);
     const to = `/mnt/${st.disk}` + sub(relDest), names = new Set(job.items.map((k) => k.name));
     const found = (await useListing().load(diskFrom).catch(() => null))?.items.filter((k) => names.has(k.name)).map(toEntry) ?? [];
@@ -108,14 +111,16 @@ export function doneText(done: Job, kind: 'copy' | 'move', what: string, to: str
   return t(kind === 'copy' ? 'transfer.copiedSame' : 'transfer.movedSame', { files: plural(done.doneFiles, 'jobs.files'), to, same: plural(same, 'transfer.sameSkipped') });
 }
 
-function announce(job: Job, kind: 'copy' | 'move') {
+// The window that asked, or a new one for a paste or a drop, shows the job; the corner hears of it once that is gone.
+function follow(job: Job, asked: Transfer, kind: 'copy' | 'move') {
+  followJob(asked.win ?? jobWindow(verbOf(kind)), job, asked.from);
   const what = job.count === 1 ? job.name : objects(job.count), to = placeName(job.dest);
   useJobs().whenDone(job, (done) => {
     if (done.state === 'done') {
       usePanels().T().marked = new Set();
-      toast(doneText(done, kind, what, to), 'ok', done.undo ? undoAct(done.undo) : undefined);
+      if (!inWindow(done)) toast(doneText(done, kind, what, to), 'ok', done.undo ? undoAct(done.undo) : undefined);
     } else if (done.state === 'failed') {
-      void elevationAnswers(done).then((answered) => answered || toast(done.error ? t('transfer.failed', { label: jobLabel(done), error: jobError(done) })
+      void elevationAnswers(done).then((answered) => answered || inWindow(done) || toast(done.error ? t('transfer.failed', { label: jobLabel(done), error: jobError(done) })
         : t('transfer.failedPlain', { label: jobLabel(done) }), 'fault'));
     }
   });
@@ -145,8 +150,7 @@ export async function transfer(job: Transfer) {
   if (pf.resume) {
     try {
       const again = useJobs().upsert(await ops.jobStep(pf.resume, 'retry'));
-      toast(t('transfer.running', { label: jobLabel(again) }), 'ok', { label: t('transfer.toJobs'), run: () => run('jobs') });
-      announce(again, kind);
+      follow(again, job, kind);
       return again;
     } catch (e) { return warn(e); }
   }
@@ -158,8 +162,7 @@ export async function transfer(job: Transfer) {
   if (u?.wakes.length) useUnraid().wake(u.wakes);
   try {
     const started = await useJobs().start({ kind, params, waitForParity });
-    toast(t('transfer.running', { label: jobLabel(started) }), 'ok', { label: t('transfer.toJobs'), run: () => run('jobs') });
-    announce(started, kind);
+    follow(started, job, kind);
     return started;
   } catch (e) { return warn(e); }
 }
@@ -174,8 +177,7 @@ function transferWindow(kind: 'copy' | 'move' | 'link') {
     : {
       label: st.pf?.unraid?.space ? t(`transfer.anyway.${kind}`) : verbOf(kind), g: kind === 'copy' ? 'IconCopy' : 'IconMove', primary: true,
       run: () => {
-        void Promise.resolve(F.transfer(kind, items, dest(), from, { rule: st.rule, verify: st.verify }))
-          .then((job) => (job && typeof job === 'object' && 'id' in job ? followJob(w, job as Job, from) : w.close()));
+        void F.transfer(kind, items, dest(), from, { rule: st.rule, verify: st.verify, win: w }).then((started) => started || w.close());
         return false;
       },
     };
