@@ -41,7 +41,7 @@ it('keeps every address to the shape its network expects', () => {
 
 it('gives every coin a mark, a tile colour and at least one network', () => {
   for (const coin of COINS) {
-    expect(CRYPTO_MARKS[coin.id], coin.id).toBeDefined();
+    expect(Object.keys(CRYPTO_MARKS), coin.id).toContain(coin.id);
     expect(coin.tile?.color, coin.id).toMatch(/^#[0-9a-f]{6}$/);
     expect(coin.networks.length, coin.id).toBeGreaterThan(0);
   }
