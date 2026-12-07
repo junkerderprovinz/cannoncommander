@@ -1905,6 +1905,13 @@
     },
     {
         "type": "file",
+        "url": "https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz",
+        "sha512": "9994a23fa4676c7978c4bd80a791df9232e79b17ca70f5a959efdcfb95f10ae7ad11e9ea98d15fd451ff7ed5cf0ad146e7f4c3a1b8ec8f3eac48d2f44abf19f6",
+        "dest-filename": "a23fa4676c7978c4bd80a791df9232e79b17ca70f5a959efdcfb95f10ae7ad11e9ea98d15fd451ff7ed5cf0ad146e7f4c3a1b8ec8f3eac48d2f44abf19f6",
+        "dest": "flatpak-node/npm-cache/_cacache/content-v2/sha512/99/94"
+    },
+    {
+        "type": "file",
         "url": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
         "sha512": "f29d00524e173838087b04a2d25f04a63b3e1159d688aecda03204194d07844efe67263c0f520c63ba1dbb9951ac55c683bd4bd79286f10acf9ae9b8e514ed74",
         "dest-filename": "00524e173838087b04a2d25f04a63b3e1159d688aecda03204194d07844efe67263c0f520c63ba1dbb9951ac55c683bd4bd79286f10acf9ae9b8e514ed74",
@@ -2887,6 +2894,12 @@
         "contents": "5521ce61a0b8400e16b221956f2d79afc42d7823\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/w3c-xmlserializer/-/w3c-xmlserializer-6.0.0.tgz\", \"integrity\": \"sha512-4Nsy8K5Tr6SPDH9jhKJOHf7ChDrc1zufZTVSF7x72hwuEXBqxqk9G6cK+K2NRUtB3iELRJqjXb4JPDMBjMTl2Q==\", \"time\": 0, \"size\": 5340, \"metadata\": {\"url\": \"https://registry.npmjs.org/w3c-xmlserializer/-/w3c-xmlserializer-6.0.0.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
         "dest-filename": "04169a1b222d75dc1371c8297986d4e767c7afad0ac3574d83701c3216a1",
         "dest": "flatpak-node/npm-cache/_cacache/index-v5/59/2a"
+    },
+    {
+        "type": "inline",
+        "contents": "56fcdfb0062189f3a5704a3073b85af435b6d4e8\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz\", \"integrity\": \"sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==\", \"time\": 0, \"size\": 190716, \"metadata\": {\"url\": \"https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
+        "dest-filename": "a3d5ae8cbb3531f1a64a0832ad2dd64c09ff8659dffeedbd12677043fa8b",
+        "dest": "flatpak-node/npm-cache/_cacache/index-v5/d5/2d"
     },
     {
         "type": "inline",
