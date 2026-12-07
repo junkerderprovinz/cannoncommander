@@ -32,17 +32,20 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // appPolicy keeps the app to what it loads itself, plus the document server,
-// whose editor script runs in the page and talks to its server. Frames stay
-// open because Collabora's address is not known here, and a frame runs nothing
-// in this page.
+// whose editor script runs in the page and talks to its server, and PayPal,
+// whose script draws its buttons in the giving window and calls home. Its
+// placeholder frame inherits this policy, so PayPal's logos need img-src.
+// Frames stay open because Collabora's address is not known here, and a frame
+// runs nothing in this page.
 func appPolicy() string {
+	const paypal = " https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com"
 	office := ""
 	for _, origin := range onlyOfficeScriptSrcOrigins() {
 		office += " " + origin
 	}
-	return "default-src 'self'; script-src 'self'" + office +
+	return "default-src 'self'; script-src 'self'" + paypal + office +
 		"; style-src 'self' 'unsafe-inline' blob:; font-src 'self' data: blob:" +
-		"; img-src 'self' blob: data:" + office + "; media-src 'self' blob:; connect-src 'self' blob: data:" + office +
+		"; img-src 'self' blob: data: https://www.paypalobjects.com" + office + "; media-src 'self' blob:; connect-src 'self' blob: data:" + paypal + office +
 		"; worker-src 'self' blob:; frame-src 'self' blob: http: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
 }
 

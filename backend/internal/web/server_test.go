@@ -138,6 +138,19 @@ func TestTheAppPolicyClosesBaseAndPlugins(t *testing.T) {
 	}
 }
 
+func TestTheAppPolicyLetsPaypalDrawItsButtons(t *testing.T) {
+	policy := appPolicy()
+	for _, want := range []string{
+		"script-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com",
+		"connect-src 'self' blob: data: https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com",
+		"img-src 'self' blob: data: https://www.paypalobjects.com",
+	} {
+		if !strings.Contains(policy, want) {
+			t.Errorf("policy %q lacks %s", policy, want)
+		}
+	}
+}
+
 func TestTheServerGivesUpOnSlowHeadersAndIdleConnectionsOnly(t *testing.T) {
 	srv := &http.Server{}
 	limitSlowClients(srv)
