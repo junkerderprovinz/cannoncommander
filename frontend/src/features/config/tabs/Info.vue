@@ -1,58 +1,72 @@
 <script setup lang="ts">
-import { Button, Card, FieldRow, FieldRowGroup, Pill, Toggle } from '@glimstone/vue';
-import { GLIMSTONE_RELEASE_URL, GLIMSTONE_VERSION } from '@glimstone/core';
+// The Info tile as every app of the workshop has it: Version, Components, Help and About.
+import { componentText, type ComponentRow, type UpdateRoute, type UpdateState } from '@glimstone/core';
+import { InfoComponentsCard, InfoHelpCard } from '@glimstone/vue';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { admin, type AppSettings, type Modules, type System, type Tool, type UpdateCheck } from '@/api/admin';
-import { toast } from '@/core/toast';
 import { run } from '@/core/actions';
-import { G } from '@/core/glyphs';
-import { win } from '@/core/windows';
-import { NEWS, unseen } from '../help';
+import { glyphComponent } from '@/core/glyphs';
+import { toast } from '@/core/toast';
 import { c } from '@/features/config/shared';
-import { bugReport, DISCORD, REPO, versionLink } from '../support';
-import CoffeeWin from '../wins/CoffeeWin.vue';
-import CryptoWin from '../wins/CryptoWin.vue';
-import PaypalWin from '../wins/PaypalWin.vue';
+import { language } from '@/i18n';
+import AboutCard from '../AboutCard.vue';
+import { unseen } from '../help';
+import { bugReport, DISCORD, DOCS, REPO } from '../support';
+import VersionCard from '../VersionCard.vue';
 
 const sys = ref<System | null>(null), app = ref<AppSettings | null>(null);
-const update = ref<'idle' | 'busy' | 'ok' | 'newer'>('idle');
-const latest = ref<UpdateCheck | null>(null);
+const words = computed(() => componentText(language()));
 onMounted(() => {
   admin.system().then((s) => { sys.value = s; }, () => {});
   admin.app().then((a) => { app.value = a; }, () => {});
   // The container answers 404: its helper programs come with the image.
   admin.modules().then((m) => { mods.value = m; if (m.running) follow(); }, () => {});
 });
-const saveUpdates = (change: Partial<AppSettings['updates']>) => {
-  Object.assign(app.value!.updates, change);
-  admin.saveApp({ updates: change }).then(() => toast(c('saved')), () => toast(c('notSaved'), 'warn'));
-};
-const autoCheck = computed({ get: () => !!app.value?.updates.autoCheck, set: (v: boolean) => saveUpdates({ autoCheck: v }) });
-// Only the desktop app can put a new version in place itself, and not as a Flatpak, which the software centre updates.
-const desktop = computed(() => sys.value?.deployment === 'desktop');
-const selfUpdating = computed(() => desktop.value && !sys.value?.flatpak);
-const autoUpdate = computed({ get: () => selfUpdating.value && !!app.value?.updates.autoUpdate, set: (v: boolean) => { if (selfUpdating.value) saveUpdates({ autoUpdate: v }); } });
 
-// A version number is a plain link to its release page, as in every app of the workshop. GlimStone's opens its newest
-// release, since a patch tag may have folded into the next minor.
-const plain = (v?: string) => v?.replace(/^v/, '');
-const rclone = computed(() => plain(sys.value?.tools.rclone?.version));
-const versions = computed(() => [
-  { name: 'CannonCommander', v: plain(sys.value?.version), href: sys.value ? versionLink(sys.value) : undefined },
-  { name: 'GlimStone', v: plain(GLIMSTONE_VERSION), href: GLIMSTONE_RELEASE_URL, tip: c('info.glimstoneTip') },
-  { name: 'rclone', v: rclone.value, href: 'https://github.com/rclone/rclone/releases/tag/v' + rclone.value, tip: c('info.rcloneTip') },
-]);
-const n = computed(() => unseen());
+const plain = (v?: string) => v?.replace(/^v/, '') ?? '';
+const open = (url: string) => window.open(url, '_blank', 'noopener');
+
+// Only the desktop app outside a Flatpak can put a new version in place itself. Everywhere else the one switch stands
+// refused with the reason, and a check by hand still works.
+const refused = computed(() => {
+  if (!sys.value) return undefined;
+  if (sys.value.deployment !== 'desktop') return c('app.autoUpdateTip');
+  return sys.value.flatpak ? c('app.autoUpdateFlatpakTip') : undefined;
+});
+const autoUpdate = computed({
+  get: () => (app.value && sys.value && !refused.value ? app.value.updates.autoUpdate : undefined),
+  set: (on: boolean | undefined) => {
+    app.value!.updates.autoUpdate = !!on;
+    admin.saveApp({ updates: { autoUpdate: !!on } }).then(() => toast(c('saved')), () => toast(c('notSaved'), 'warn'));
+  },
+});
+
+const latest = ref<UpdateCheck | null>(null);
+const checked = ref<UpdateState>({ kind: 'unchecked' });
+// A check nobody pressed for stays quiet when GitHub does not answer.
+async function check(quiet = false) {
+  checked.value = { kind: 'checking' };
+  const got = await admin.checkUpdate().catch(() => null);
+  latest.value = got;
+  if (!got) checked.value = quiet ? { kind: 'unchecked' } : { kind: 'failed', reason: c('app.noAnswer') };
+  else checked.value = got.updateAvailable ? { kind: 'available', version: plain(got.latest) } : { kind: 'current', checkedAt: new Date() };
+}
+// Once as the page opens while the switch is on, and once more when it is turned on.
+watch(autoUpdate, (on) => { if (on) void check(true); });
+
+const state = computed<UpdateState>(() => (latest.value?.ready ? { kind: 'ready', version: plain(latest.value.ready) } : checked.value));
+// The desktop app restarts into a version it has put in place. Short of that, a new version is installed the way the
+// copy came, which its release page explains.
+const route = computed<UpdateRoute>(() => (state.value.kind === 'ready' ? 'install' : 'guide'));
+const releasePage = computed(() => latest.value?.releaseUrl || `${REPO}/releases/latest`);
+// A new version's notes are not in this build, so they open on its release page.
+function whatsNew() {
+  if (state.value.kind === 'available' || state.value.kind === 'ready') open(releasePage.value);
+  else run('whatsNew');
+}
 
 // The helper programs the server runs. The desktop app fetches a missing one with the others of its version.
 const mods = ref<Modules | null>(null);
-const helpers = computed(() => [
-  { name: 'ffmpeg', tool: sys.value?.tools.ffmpeg, tip: c('info.ffmpegTip') },
-  { name: '7-Zip', tool: sys.value?.tools['7zz'], tip: c('info.sevenZipTip') },
-  { name: 'MuPDF', tool: sys.value?.tools.mutool, tip: c('info.mupdfTip') },
-  { name: 'Ghostscript', tool: sys.value?.tools.gs, tip: c('info.ghostscriptTip') },
-]);
-const found = (t?: Tool) => (t?.checking ? c('integrations.checking') : t?.available ? plain(t.version) || t.path : c('integrations.notFound'));
 const fetchable = (t?: Tool) => !!mods.value?.offered && !t?.available && !t?.checking;
 let poll: number | undefined;
 function follow() {
@@ -72,73 +86,66 @@ async function fetchModules() {
 }
 onUnmounted(() => window.clearTimeout(poll));
 
-// A check nobody pressed for stays quiet when GitHub does not answer.
-async function check(quiet = false) {
-  update.value = 'busy';
-  const got = await admin.checkUpdate().catch(() => null);
-  latest.value = got;
-  update.value = !got ? 'idle' : got.updateAvailable ? 'newer' : 'ok';
-  if (!got && !quiet) toast(c('app.noAnswer'), 'warn');
+// What a helper's row says beside its number, and the one thing to do about a missing one.
+function helper(name: string, tool: Tool | undefined, hint: string, where: Pick<ComponentRow, 'repoUrl' | 'releasePage'>): ComponentRow {
+  const row: ComponentRow = { name, kind: 'tool', hint, version: plain(tool?.version), ...(tool?.version ? where : {}) };
+  if (tool?.checking) return { ...row, status: c('integrations.checking') };
+  if (tool?.available) return tool.version ? row : { ...row, version: tool.path ?? '' };
+  if (!fetchable(tool)) return { ...row, status: c('integrations.notFound'), tone: 'warn' };
+  if (mods.value?.ready) return { ...row, action: { label: c('info.fetched'), labelKey: 'IconRefresh', onClick: () => void admin.restart() } };
+  if (mods.value?.running) return { ...row, status: c('info.fetching', { n: Math.round(mods.value.fraction * 100) }) };
+  return { ...row, action: { label: c('info.download'), labelKey: 'IconDownload', onClick: () => void fetchModules() } };
 }
-// Once as the page opens while the switch is on, and once more when it is turned on.
-watch(() => app.value?.updates.autoCheck, (on) => { if (on) void check(true); });
-const open = (url: string) => window.open(url, '_blank', 'noopener');
+const rows = computed<ComponentRow[]>(() => {
+  const tools = sys.value?.tools;
+  if (!tools) return [];
+  return [
+    helper('rclone', tools.rclone, c('info.rcloneTip'), { repoUrl: 'https://github.com/rclone/rclone' }),
+    helper('ffmpeg', tools.ffmpeg, c('info.ffmpegTip'), { releasePage: 'https://ffmpeg.org/download.html#releases' }),
+    helper('7-Zip', tools['7zz'], c('info.sevenZipTip'), { repoUrl: 'https://github.com/ip7z/7zip' }),
+    helper('MuPDF', tools.mutool, c('info.mupdfTip'), { releasePage: 'https://mupdf.com/releases' }),
+    helper('Ghostscript', tools.gs, c('info.ghostscriptTip'), { repoUrl: 'https://github.com/ArtifexSoftware/ghostpdl-downloads' }),
+  ];
+});
+// GlimStone's own words for its row end without a full stop, which every (i) here has.
+const componentsText = computed(() => ({ ...words.value.componentsCard, design: c('info.glimstoneTip') }));
 
-const readme = (tile: string, mark: string, glyph: string, name: string, sub: string | undefined, go: () => unknown, aria?: string, id?: string) => ({ tile, mark, glyph, name, sub, go, aria, id });
-const help = computed(() => [
-  readme('glim-tile-github', 'glim-github-mark', 'IconGithub', 'GitHub', undefined, () => open(REPO)),
-  readme('glim-tile-discord', 'glim-discord-mark', 'IconDiscord', 'Discord', undefined, () => open(DISCORD)),
-  readme('glim-tile-docs', 'glim-docs-mark', 'IconManual', c('info.docs'), c('info.open'), () => run('docs')),
-  readme('glim-tile-github', 'glim-github-mark', 'IconDiagnostics', c('info.bug'), c('info.download'), bugReport),
-]);
-const give = computed(() => [
-  readme('glim-tile-coffee', 'a-coffee-mark', 'IconCoffee', c('info.coffee'), undefined, () => win({ title: c('info.coffeeTitle'), body: CoffeeWin }), c('info.coffeeTitle'), 'a-coffee'),
-  readme('glim-tile-paypal', 'glim-paypal-mark', 'IconPayPal', 'PayPal', undefined, () => win({ title: 'PayPal', body: PaypalWin }), undefined, 'a-paypal'),
-  readme('glim-tile-bitcoin', 'glim-bitcoin-mark', 'IconBitcoin', c('info.crypto'), undefined, () => win({ title: c('info.crypto'), body: CryptoWin }), undefined, 'a-crypto'),
-]);
+// The handbook opens in its window inside the app, every other link in the browser.
+const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
 </script>
 
 <template>
-  <Card :title="c('info.version')" :hint="c('info.versionHint')">
-    <FieldRow v-for="x in versions" :key="x.name" :label="x.name" :hint="x.tip">
-      <a v-if="x.v" class="a-vlink glim-num" :href="x.href" target="_blank" rel="noopener">{{ x.v }}</a>
-    </FieldRow>
-    <div class="a-foot">
-      <Button :label="n ? c('info.newN', { n }) : c('info.new')" label-key="IconWhatsNew" data-run="whatsNew" @click="run('whatsNew')"><template #before><span class="a-dot" :class="{ seen: !n }"></span></template></Button>
-      <Button v-if="latest?.ready" id="a-update" :label="c('app.ready', { v: plain(latest.ready)! })" label-key="IconWhatsNew" tone="ok" @click="admin.restart()" />
-      <Button v-else-if="update === 'newer'" id="a-update" :label="c('app.newer', { v: latest!.latest })" label-key="IconWhatsNew" :href="latest?.releaseUrl || REPO + '/releases'" target="_blank" rel="noopener" />
-      <Button v-else id="a-update" :label="update === 'ok' ? c('info.current') : c('app.check')" :label-key="update === 'ok' ? 'IconCheck' : 'IconSearch'" :tone="update === 'ok' ? 'ok' : 'neutral'" :disabled="update === 'busy'" :title="update === 'ok' ? c('app.check') : undefined" @click="check()" />
-    </div>
-  </Card>
-  <Card v-if="app" :title="c('app.updates')">
-    <FieldRowGroup>
-      <FieldRow :label="c('app.autoCheck')" :hint="c(desktop ? 'app.autoCheckDesktopTip' : 'app.autoCheckTip')"><Toggle v-model="autoCheck" /></FieldRow>
-      <!-- A container and a Flatpak cannot replace themselves, so there this one stays off and says why. -->
-      <FieldRow :label="c('app.autoUpdate')" :hint="c(sys?.flatpak ? 'app.autoUpdateFlatpakTip' : desktop ? 'app.autoUpdateDesktopTip' : 'app.autoUpdateTip')"><Toggle v-model="autoUpdate" :disabled="!selfUpdating" /></FieldRow>
-    </FieldRowGroup>
-  </Card>
-  <Card :title="c('info.tools')" :hint="c(desktop ? 'info.toolsDesktopHint' : 'info.toolsHint')">
-    <FieldRow v-for="h in helpers" :key="h.name" :label="h.name" :hint="h.tip">
-      <Pill class="mono">{{ sys ? found(h.tool) : '' }}</Pill>
-      <Button v-if="mods?.ready && fetchable(h.tool)" :label="c('info.fetched')" label-key="IconRefresh" tone="ok" @click="admin.restart()" />
-      <Button v-else-if="fetchable(h.tool)" :label="mods?.running ? c('info.fetching', { n: Math.round(mods.fraction * 100) }) : c('info.download')" label-key="IconDownload" :disabled="mods?.running" @click="fetchModules" />
-    </FieldRow>
-  </Card>
-  <Card :title="c('info.help')" :hint="c('info.helpHint')">
-    <div class="a-about">
-      <p>{{ c('info.helpText') }}</p>
-      <div class="glim-readme-btn-rows">
-        <div v-for="b in help" :key="b.name" class="glim-readme-btn-unit group" :class="b.tile"><button class="glim-readme-btn glim-brand-tile" @click="b.go"><span class="glim-readme-btn-mark" :class="b.mark"><G :n="b.glyph" /></span><span class="glim-readme-btn-text"><span class="glim-readme-btn-name">{{ b.name }}</span><span v-if="b.sub" class="glim-readme-btn-sub">{{ b.sub }}</span></span></button></div>
-      </div>
-    </div>
-  </Card>
-  <Card :title="c('info.about')">
-    <div class="a-about">
-      <p>{{ c('info.about1') }}</p>
-      <p>{{ c('info.about2') }}</p>
-      <div class="glim-readme-btn-rows glim-about-give">
-        <div v-for="b in give" :key="b.name" class="glim-readme-btn-unit group" :class="b.tile"><button :id="b.id" class="glim-readme-btn glim-brand-tile" :aria-label="b.aria" @click="b.go"><span class="glim-readme-btn-mark" :class="b.mark"><G :n="b.glyph" /></span><span class="glim-readme-btn-text"><span class="glim-readme-btn-name">{{ b.name }}</span></span></button></div>
-      </div>
-    </div>
-  </Card>
+  <VersionCard
+    v-model:auto-update="autoUpdate"
+    :text="words.versionCard"
+    name="CannonCommander"
+    :version="plain(sys?.version)"
+    :repo-url="REPO"
+    :route="route"
+    :state="state"
+    :auto-refused="refused"
+    :on-check="() => void check()"
+    :on-restart="() => void admin.restart()"
+    :guide-url="releasePage"
+    :on-whats-new="whatsNew"
+    :unseen="unseen()"
+    :open-url="open"
+  />
+  <InfoComponentsCard :text="componentsText" name="CannonCommander" :rows="rows" :open-url="open" />
+  <InfoHelpCard
+    :text="{
+      title: c('info.help'), hint: c('info.helpHint'), report: c('info.helpText'), repoButton: 'GitHub', discordButton: 'Discord',
+      mailButton: '', mailSubject: '', manual: c('info.docs'), manualSub: c('info.open'), bugReport: c('info.bug'), bugReportSub: c('info.download'),
+    }"
+    :repo-url="REPO"
+    :repo-glyph="glyphComponent('IconGithub')"
+    :discord-url="DISCORD"
+    :discord-glyph="glyphComponent('IconDiscord')"
+    :manual-url="DOCS"
+    :manual-glyph="glyphComponent('IconManual')"
+    :on-bug-report="bugReport"
+    :bug-glyph="glyphComponent('IconDiagnostics')"
+    :open-url="reach"
+  />
+  <AboutCard />
 </template>

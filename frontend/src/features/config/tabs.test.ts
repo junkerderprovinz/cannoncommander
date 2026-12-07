@@ -16,7 +16,7 @@ import setup from '.';
 const { APP, SYS } = vi.hoisted(() => ({
   APP: {
     office: { kind: 'none', url: '' }, arrowloop: { url: '' }, previews: { thumbs: true, video: false }, webdav: false, terminal: false,
-    remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoCheck: true }, logLevel: 'info',
+    remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoUpdate: false }, logLevel: 'info',
   },
   SYS: { version: '1.0.0', release: false, deployment: 'container', go: '', os: '', arch: '', started: 0, uptime: 0, tools: {}, unraid: { available: false, socket: false }, features: {} },
 }));
@@ -162,7 +162,7 @@ describe('the settings', () => {
 
   it('open the newest GlimStone release from its version on the Info tile', async () => {
     await cardsOf('info');
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('a.a-vlink')].map((a) => a.getAttribute('href'));
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('a.glim-version-number')].map((a) => a.getAttribute('href'));
     expect(links).toContain('https://github.com/junkerderprovinz/glimstone/releases/latest');
   });
 
@@ -202,10 +202,7 @@ describe('the settings', () => {
     expect(await cardsOf('system')).toEqual(['Einstellungen sichern', 'Dienst']);
   });
 
-  it('put the updates on the info tile, after the version and before the helper programs', async () => {
-    const cards = await cardsOf('info');
-    expect(cards.map((t) => t.split(/\s/)[0])).toEqual(['Version', 'Updates', 'Hilfsprogramme', 'Hilfe', 'Über']);
-    // One button looks for a newer version, the one beside the version numbers.
-    expect(document.querySelectorAll('#a-update, #a-upd')).toHaveLength(1);
+  it('make the info tile Version, Components, Help and About, the last titled without the app name', async () => {
+    expect(await cardsOf('info')).toEqual(['Version', 'Komponenten', 'Hilfe', 'Über']);
   });
 });

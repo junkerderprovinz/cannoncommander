@@ -45,16 +45,38 @@ async function mount() {
   app.mount(document.body.appendChild(document.createElement('div')));
   for (let i = 0; i < 6; i++) await nextTick();
 }
-const row = (label: string) => [...document.querySelectorAll('.glim-field-row')].find((r) => r.querySelector('.glim-field-row-label')?.textContent?.trim() === label);
+const rows = () => [...document.querySelectorAll('[data-glim="InfoComponentsCard"] .glim-version-row')];
+const nameOf = (r: Element) => r.querySelector('.glim-version-part')?.textContent?.trim();
+const row = (label: string) => rows().find((r) => nameOf(r) === label);
 
-describe('the helper programs card', () => {
+describe('the components card', () => {
+  it('lists the bundled programs by name, then GlimStone, each number a plain link', async () => {
+    api.system.mockResolvedValue(system('container'));
+    api.modules.mockRejectedValue(new Error('desktopOnly'));
+    await mount();
+    expect(rows().map(nameOf)).toEqual(['7-Zip', 'ffmpeg', 'Ghostscript', 'MuPDF', 'rclone', 'GlimStone']);
+    const ffmpeg = row('ffmpeg')!.querySelector('.glim-version-number')!;
+    expect([ffmpeg.tagName, ffmpeg.textContent, ffmpeg.getAttribute('href')]).toEqual(['A', '9.0.2', 'https://ffmpeg.org/download.html#releases']);
+    expect(row('GlimStone')!.querySelector('.glim-version-number')?.getAttribute('href')).toBe('https://github.com/junkerderprovinz/glimstone/releases/latest');
+  });
+
+  it('says what a component is in its (i), ending with a full stop, and never in a line under its name', async () => {
+    api.system.mockResolvedValue(system('desktop'));
+    api.modules.mockResolvedValue(idle);
+    await mount();
+    for (const r of rows()) {
+      const tip = r.querySelector('.glim-info-icon')?.getAttribute('aria-label') ?? '';
+      expect(tip, nameOf(r)).toMatch(/\.$/);
+      expect(r.querySelector('.glim-version-name')!.children, nameOf(r)).toHaveLength(2);
+    }
+  });
+
   it('names each program with its version and offers a download for the missing ones in the desktop app', async () => {
     api.system.mockResolvedValue(system('desktop'));
     api.modules.mockResolvedValue(idle);
     await mount();
     expect(row('ffmpeg')?.textContent).toContain('9.0.2');
     expect(row('ffmpeg')?.querySelector('button')).toBeNull();
-    expect(row('7-Zip')?.textContent).toContain('Nicht gefunden');
     expect(row('7-Zip')?.querySelector('button')?.textContent).toContain('Herunterladen');
     expect(row('MuPDF')?.querySelector('button')?.textContent).toContain('Herunterladen');
     expect(row('Ghostscript')?.textContent).toContain('10.08.0');
@@ -64,7 +86,7 @@ describe('the helper programs card', () => {
     api.system.mockResolvedValue(system('container'));
     api.modules.mockRejectedValue(new Error('desktopOnly'));
     await mount();
-    expect(row('7-Zip')?.textContent).toContain('Nicht gefunden');
+    expect(row('7-Zip')?.querySelector('.glim-version-status')?.textContent).toBe('Nicht gefunden');
     expect(row('7-Zip')?.querySelector('button')).toBeNull();
   });
 
@@ -77,7 +99,7 @@ describe('the helper programs card', () => {
     row('7-Zip')!.querySelector('button')!.click();
     for (let i = 0; i < 4; i++) await nextTick();
     expect(api.fetchModules).toHaveBeenCalledTimes(1);
-    expect(row('7-Zip')?.querySelector('button')?.textContent).toContain('42 % geladen');
+    expect(row('7-Zip')?.querySelector('.glim-version-status')?.textContent).toContain('42 % geladen');
 
     api.modules.mockResolvedValue({ ...idle, fraction: 1, ready: true });
     await vi.advanceTimersByTimeAsync(1000);

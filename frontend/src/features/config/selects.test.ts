@@ -11,7 +11,7 @@ import Integrations from './tabs/Integrations.vue';
 const { APP, SYS } = vi.hoisted(() => ({
   APP: {
     office: { kind: 'none', url: '' }, arrowloop: { url: '' }, previews: { thumbs: true, video: false }, webdav: false, terminal: false,
-    remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoCheck: true }, logLevel: 'info',
+    remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoUpdate: false }, logLevel: 'info',
   },
   SYS: { version: '1.0.0', go: '', os: '', arch: '', started: 0, uptime: 0, tools: {}, unraid: { available: false, socket: false }, features: {} },
 }));

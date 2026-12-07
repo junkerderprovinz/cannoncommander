@@ -86,8 +86,8 @@ export interface AppSettings {
   webdav: boolean;
   terminal: boolean;
   remotes: { automount: boolean; cache: 'off' | 'writes' | 'full'; cacheSize: number };
-  // autoUpdate is the desktop app's own switch; a container reports it off.
-  updates: { autoCheck: boolean; autoUpdate: boolean };
+  // The one update switch, which the desktop app keeps itself. A container reports it off.
+  updates: { autoUpdate: boolean };
   logLevel: 'error' | 'info' | 'debug';
 }
 // A save sends only what changed, down to a single switch.

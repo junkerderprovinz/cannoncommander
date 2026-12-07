@@ -1,17 +1,21 @@
+import { componentText } from '@glimstone/core';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, type Component } from 'vue';
-import { addMessages } from '@/i18n';
+import { addMessages, setLanguage } from '@/i18n';
 import de from './de.json';
 import setup from '.';
 import Info from './tabs/Info.vue';
 import System from './tabs/System.vue';
 
-const { api, settings } = vi.hoisted(() => ({
+const { api, settings, system } = vi.hoisted(() => ({
   api: { app: vi.fn(), system: vi.fn(), checkUpdate: vi.fn(), saveApp: vi.fn(), restart: vi.fn() },
-  settings: (autoCheck: boolean) => ({
+  settings: (autoUpdate: boolean) => ({
     office: { kind: 'none', url: '' }, arrowloop: { url: '' }, previews: { thumbs: true, video: false }, webdav: false, terminal: false,
-    remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoCheck, autoUpdate: true }, logLevel: 'info',
+    remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoUpdate }, logLevel: 'info',
+  }),
+  system: (more: Record<string, unknown> = {}) => ({
+    version: '1.0.0', release: true, deployment: 'container', go: '', os: 'linux', arch: '', started: 0, uptime: 0, tools: {}, unraid: { available: false, socket: false }, features: {}, ...more,
   }),
 }));
 vi.mock('@/api/admin', async (original) => {
@@ -20,8 +24,10 @@ vi.mock('@/api/admin', async (original) => {
 });
 
 const RELEASE = 'https://github.com/junkerderprovinz/cannoncommander/releases/tag/v1.1.0';
+const words = componentText('de').versionCard;
 
 beforeAll(() => {
+  setLanguage('de');
   setActivePinia(createPinia());
   addMessages('config', { de });
   setup();
@@ -29,100 +35,120 @@ beforeAll(() => {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  api.system.mockResolvedValue({ version: '1.0.0', release: true, deployment: 'container', go: '', os: '', arch: '', started: 0, uptime: 0, tools: {}, unraid: { available: false, socket: false }, features: {} });
+  api.system.mockResolvedValue(system());
   api.checkUpdate.mockResolvedValue({ version: '1.0.0', latest: '1.1.0', updateAvailable: true, releaseUrl: RELEASE });
-  api.saveApp.mockImplementation(async (change: { updates?: { autoCheck: boolean } }) => settings(change.updates?.autoCheck ?? true));
+  api.saveApp.mockImplementation(async (change: { updates?: { autoUpdate: boolean } }) => settings(change.updates?.autoUpdate ?? true));
 });
 
 let app: ReturnType<typeof createApp> | undefined;
 afterEach(() => {
   app?.unmount();
   document.body.innerHTML = '';
+  vi.unstubAllGlobals();
 });
 
 async function mount(tab: Component) {
   app = createApp(tab);
   app.mount(document.body.appendChild(document.createElement('div')));
-  for (let i = 0; i < 6; i++) await nextTick();
+  for (let i = 0; i < 8; i++) await nextTick();
 }
-const row = (label: string) => [...document.querySelectorAll('.glim-field-row')].find((r) => r.querySelector('.glim-field-row-label')?.textContent?.trim() === label);
-const toggle = (label: string) => row(label)?.querySelector<HTMLButtonElement>('[role="switch"]');
+const card = () => document.querySelector<HTMLElement>('[data-glim="InfoVersionCard"]')!;
+const switches = () => [...card().querySelectorAll<HTMLButtonElement>('[role="switch"]')];
+const labels = () => [...card().querySelectorAll('.glim-field-row-label')].map((l) => l.textContent?.trim());
+const buttons = () => [...card().querySelectorAll<HTMLButtonElement>('.glim-version-actions button')];
+const button = (label: string) => buttons().find((b) => b.textContent?.includes(label));
 
-describe('the updates card', () => {
-  it('asks GitHub as the page opens and shows the newer release beside the version', async () => {
+describe('the version card', () => {
+  it('holds one switch, Automatisch aktualisieren, and no second one that only looks', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
+    api.app.mockResolvedValue(settings(true));
+    await mount(Info);
+    expect(labels()).toEqual([words.auto]);
+    expect(switches()).toHaveLength(1);
+    expect(document.body.textContent).not.toContain(words.autoCheck);
+  });
+
+  it('looks for updates as the page opens while the switch is on in the desktop app', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
     api.app.mockResolvedValue(settings(true));
     await mount(Info);
     expect(api.checkUpdate).toHaveBeenCalledTimes(1);
-    const offer = document.querySelector('#a-update');
-    expect(offer?.textContent).toContain('1.1.0 ist da');
-    expect(offer?.getAttribute('href')).toBe(RELEASE);
+    expect(switches()[0]!.getAttribute('aria-checked')).toBe('true');
   });
 
-  it('leaves GitHub alone while checking automatically is off', async () => {
+  it('leaves GitHub alone while the switch is off, and looks at once when it is turned on', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
     api.app.mockResolvedValue(settings(false));
     await mount(Info);
     expect(api.checkUpdate).not.toHaveBeenCalled();
-    expect(toggle(de.app.autoCheck)?.getAttribute('aria-checked')).toBe('false');
-  });
-
-  it('asks at once when checking automatically is turned on', async () => {
-    api.app.mockResolvedValue(settings(false));
-    await mount(Info);
-    toggle(de.app.autoCheck)!.click();
+    switches()[0]!.click();
     for (let i = 0; i < 4; i++) await nextTick();
-    expect(api.saveApp).toHaveBeenCalledWith({ updates: { autoCheck: true } });
+    expect(api.saveApp).toHaveBeenCalledWith({ updates: { autoUpdate: true } });
     expect(api.checkUpdate).toHaveBeenCalledTimes(1);
   });
 
-  it('greys out updating automatically and says how a container is updated', async () => {
-    api.app.mockResolvedValue(settings(true));
+  it('refuses the switch in a container and says why, while a check by hand still works', async () => {
+    api.app.mockResolvedValue(settings(false));
     await mount(Info);
-    const labels = [...document.querySelectorAll('.glim-field-row-label')].map((l) => l.textContent?.trim());
-    expect(labels.indexOf(de.app.autoUpdate)).toBe(labels.indexOf(de.app.autoCheck) + 1);
-    const updating = toggle(de.app.autoUpdate)!;
-    expect(updating.disabled).toBe(true);
-    expect(updating.getAttribute('aria-checked')).toBe('false');
-    expect(row(de.app.autoUpdate)?.querySelector('.glim-info-icon')?.getAttribute('aria-label')).toBe(de.app.autoUpdateTip);
-  });
-
-  it('lets the desktop app update itself', async () => {
-    api.system.mockResolvedValue({ version: '1.0.0', release: true, deployment: 'desktop', go: '', os: '', arch: '', started: 0, uptime: 0, tools: {}, unraid: { available: false, socket: false }, features: {} });
-    api.app.mockResolvedValue(settings(true));
-    await mount(Info);
-    const updating = toggle(de.app.autoUpdate)!;
-    expect(updating.disabled).toBe(false);
-    expect(updating.getAttribute('aria-checked')).toBe('true');
-    expect(row(de.app.autoUpdate)?.querySelector('.glim-info-icon')?.getAttribute('aria-label')).toBe(de.app.autoUpdateDesktopTip);
-    updating.click();
+    const only = switches()[0]!;
+    expect(switches()).toHaveLength(1);
+    expect(only.getAttribute('aria-checked')).toBe('false');
+    expect(only.getAttribute('aria-disabled')).toBe('true');
+    expect(card().querySelector('.glim-toggle-refusal')?.textContent).toBe(de.app.autoUpdateTip);
+    only.click();
+    await nextTick();
+    expect(api.saveApp).not.toHaveBeenCalled();
+    expect(api.checkUpdate).not.toHaveBeenCalled();
+    button(words.check)!.click();
     for (let i = 0; i < 4; i++) await nextTick();
-    expect(api.saveApp).toHaveBeenCalledWith({ updates: { autoUpdate: false } });
+    expect(api.checkUpdate).toHaveBeenCalledTimes(1);
   });
 
-  it('leaves the updates of the Flatpak to the software centre and says so', async () => {
-    api.system.mockResolvedValue({ version: '1.0.0', release: true, deployment: 'desktop', flatpak: true, go: '', os: '', arch: '', started: 0, uptime: 0, tools: {}, unraid: { available: false, socket: false }, features: {} });
-    api.app.mockResolvedValue(settings(true));
+  it('refuses the switch in a Flatpak with the software centre as the reason', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', flatpak: true }));
+    api.app.mockResolvedValue(settings(false));
     await mount(Info);
-    const updating = toggle(de.app.autoUpdate)!;
-    expect(updating.disabled).toBe(true);
-    expect(updating.getAttribute('aria-checked')).toBe('false');
-    expect(row(de.app.autoUpdate)?.querySelector('.glim-info-icon')?.getAttribute('aria-label')).toBe(de.app.autoUpdateFlatpakTip);
+    expect(switches()[0]!.getAttribute('aria-disabled')).toBe('true');
+    expect(card().querySelector('.glim-toggle-refusal')?.textContent).toBe(de.app.autoUpdateFlatpakTip);
+  });
+
+  it('puts the new version in the last row in place of the check, as plain text', async () => {
+    api.app.mockResolvedValue(settings(false));
+    await mount(Info);
+    button(words.check)!.click();
+    for (let i = 0; i < 4; i++) await nextTick();
+    expect(card().querySelector('.glim-version-state')?.textContent).toContain(words.available('1.1.0'));
+    expect(button(words.check)).toBeUndefined();
+    expect([...card().querySelectorAll('a')].filter((a) => a.textContent?.includes('1.1.0'))).toEqual([]);
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    button(words.guide)!.click();
+    expect(open).toHaveBeenCalledWith(RELEASE, '_blank', 'noopener');
   });
 
   it('offers a restart once the desktop app has the new version in place', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
     api.checkUpdate.mockResolvedValue({ version: '1.0.0', latest: '1.1.0', updateAvailable: true, releaseUrl: RELEASE, ready: '1.1.0' });
     api.app.mockResolvedValue(settings(true));
     await mount(Info);
-    const offer = document.querySelector<HTMLButtonElement>('#a-update')!;
-    expect(offer.textContent).toContain('Neu starten für 1.1.0');
-    offer.click();
+    button(words.restart('1.1.0'))!.click();
     expect(api.restart).toHaveBeenCalledTimes(1);
   });
 
-  it('holds only the two switches, the version stays on the card above', async () => {
-    api.app.mockResolvedValue(settings(true));
+  it('shows the version as a plain link to its newest release, never as a button', async () => {
+    api.app.mockResolvedValue(settings(false));
     await mount(Info);
-    const card = [...document.querySelectorAll('.glim-notch-card')].find((c) => c.querySelector('h2')?.textContent?.trim().startsWith('Updates'))!;
-    expect([...card.querySelectorAll('.glim-field-row-label')].map((l) => l.textContent?.trim())).toEqual([de.app.autoCheck, de.app.autoUpdate]);
+    const number = card().querySelector<HTMLAnchorElement>('.glim-version-head .glim-version-number')!;
+    expect(number.tagName).toBe('A');
+    expect(number.textContent).toBe('1.0.0');
+    expect(number.getAttribute('href')).toBe('https://github.com/junkerderprovinz/cannoncommander/releases/latest');
+    expect(number.className).not.toMatch(/glim-btn|glim-pill|glim-badge/);
+  });
+
+  it('keeps What\'s new in the button row', async () => {
+    api.app.mockResolvedValue(settings(false));
+    await mount(Info);
+    expect(buttons().map((b) => b.textContent?.trim().split(' · ')[0])).toEqual([words.whatsNew, words.check]);
   });
 
   it('leaves the service line without a call to restart', async () => {

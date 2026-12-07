@@ -134,10 +134,8 @@ function state() {
       arrowloop: { url: 'http://tower.lan:8095', token: 'al-token', paths: { '/mnt/user': '/data' } },
       previews: { thumbs: true, video: false }, webdav: false, terminal: false,
       remotes: { automount: true, cache: 'writes', cacheSize: 50 },
-      updates: { autoCheck: true, autoUpdate: false }, logLevel: 'info',
+      updates: { autoUpdate: false }, logLevel: 'info',
     },
-    // The switches the server only reads when it starts.
-    booted: { autoCheck: true },
     colours: [['red', '#ff6b72'], ['orange', '#ff8a3d'], ['yellow', '#f5c518'], ['green', '#4cc977'], ['blue', '#3b9cf5'], ['purple', '#a98bff']].map(([id, hex]) => ({ id, name: '', hex })),
     tags: [],
     labels: {
@@ -230,7 +228,6 @@ export function settingsFixtureMiddleware() {
     ...S.app,
     office: { kind: S.app.office.kind, url: S.app.office.url, secretSet: !!S.app.office.secret },
     arrowloop: { url: S.app.arrowloop.url, tokenSet: !!S.app.arrowloop.token, ...(Object.keys(S.app.arrowloop.paths).length ? { paths: S.app.arrowloop.paths } : {}) },
-    restartNeeded: S.app.updates.autoCheck !== S.booted.autoCheck,
   });
   const badUrl = (u) => !!u && !/^https?:\/\/[^/\s]+/.test(u);
 
@@ -416,7 +413,7 @@ export function settingsFixtureMiddleware() {
       delete S.app.restartNeeded;
       return app();
     }],
-    ['POST', '/admin/app/restart', () => { S.started = clock.now(); S.running = JSON.stringify(S.sources); S.booted = { autoCheck: S.app.updates.autoCheck }; return [202, {}]; }],
+    ['POST', '/admin/app/restart', () => { S.started = clock.now(); S.running = JSON.stringify(S.sources); return [202, {}]; }],
     ['POST', '/admin/app/export', (b) => {
       if (isFile(b.path)) return [409, 'there is a file of that name already'];
       S.exports.push({ path: b.path, time: clock.now() });
