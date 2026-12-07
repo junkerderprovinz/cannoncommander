@@ -99,12 +99,14 @@ func onRoom(b, room application.Rect) application.Rect {
 	}
 }
 
+// near says a and b differ by no more than a scaled screen rounds a box the
+// app sets.
+func near(a, b int) bool { return a-b <= 2 && b-a <= 2 }
+
 // settled is the chosen box after the window ended at now, where the app
 // last placed it at placed. A resize chooses the new size; a move takes the
 // chosen size along, so the next picture fits into it around the new middle.
-// A box a pixel or two off is the app's own, rounded on a scaled screen.
 func settled(chosen, placed, now application.Rect) (application.Rect, bool) {
-	near := func(a, b int) bool { return a-b <= 2 && b-a <= 2 }
 	sized := near(now.Width, placed.Width) && near(now.Height, placed.Height)
 	if sized && near(now.X, placed.X) && near(now.Y, placed.Y) {
 		return chosen, false
@@ -116,4 +118,10 @@ func settled(chosen, placed, now application.Rect) (application.Rect, bool) {
 		X: now.X + (now.Width-chosen.Width)/2, Y: now.Y + (now.Height-chosen.Height)/2,
 		Width: chosen.Width, Height: chosen.Height,
 	}, true
+}
+
+// pulledTo reports whether someone pulled a window without a shape of its own
+// to another height, which then wins over the height its content needs.
+func pulledTo(placed, now application.Rect, s desktop.Shape) bool {
+	return s.Ratio == 0 && !near(now.Height, placed.Height)
 }

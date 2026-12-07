@@ -34,7 +34,10 @@ type quickLook struct {
 	shown  bool
 	shape  desktop.Shape
 	// fresh says the page told the shape since the window last hid.
-	fresh  bool
+	fresh bool
+	// pulled says someone gave the window a height of their own, which a
+	// text keeps until a file with a shape of its own comes.
+	pulled bool
 	chosen application.Rect
 	placed application.Rect
 }
@@ -115,6 +118,9 @@ func (q *quickLook) reshape(s desktop.Shape) {
 	q.mu.Lock()
 	defer q.mu.Unlock()
 	q.shape, q.fresh = s, true
+	if s.Ratio > 0 {
+		q.pulled = false
+	}
 	if q.wanted {
 		q.show()
 	}
@@ -123,8 +129,12 @@ func (q *quickLook) reshape(s desktop.Shape) {
 // show places the window in the shape of its file and shows it without
 // taking the keyboard from the main window. The caller holds q.mu.
 func (q *quickLook) show() {
+	s := q.shape
+	if q.pulled {
+		s.Need = 0
+	}
 	var box application.Rect
-	q.chosen, box = lookBox(q.app.Screen.GetAll(), q.state.get().QuickLook, q.main.Bounds(), q.shape)
+	q.chosen, box = lookBox(q.app.Screen.GetAll(), q.state.get().QuickLook, q.main.Bounds(), s)
 	keepShape(q.win, q.shape.Ratio)
 	if box != q.placed || !q.shown {
 		q.win.SetBounds(box)
@@ -167,6 +177,7 @@ func (q *quickLook) settle() {
 	if !changed {
 		return
 	}
+	q.pulled = q.pulled || pulledTo(q.placed, now, q.shape)
 	err := q.state.update(func(s *State) {
 		s.QuickLook = Bounds{X: chosen.X, Y: chosen.Y, Width: chosen.Width, Height: chosen.Height}
 	})

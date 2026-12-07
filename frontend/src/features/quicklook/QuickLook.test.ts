@@ -12,6 +12,8 @@ const entries = [
   { name: 'berg.jpg', size: 1, time: 0 },
   { name: 'turm.jpg', size: 1, time: 0 },
   { name: 'lied.flac', size: 1, time: 0 },
+  { name: 'vertrag.pdf', size: 1, time: 0 },
+  { name: 'notizen.txt', size: 1, time: 0 },
 ];
 const panels = { active: 0, T: () => tab, entries: () => entries, cursorEntry: () => entries[tab.cursor], open: vi.fn() };
 vi.mock('@/stores/panels', () => ({ usePanels: () => panels }));
@@ -42,6 +44,18 @@ async function content(h: number) {
   for (const o of observers) o();
   await nextTick();
 }
+async function page(w: number, h: number) {
+  const p = frame().querySelector('.cv-paper')!;
+  Object.defineProperty(p, 'offsetWidth', { value: w, configurable: true });
+  Object.defineProperty(p, 'offsetHeight', { value: h, configurable: true });
+  await content(h);
+}
+const pull = async (edge: string, dx: number, dy: number) => {
+  pointer(frame().querySelector(`[data-edge="${edge}"]`)!, 'pointerdown', 300, 300);
+  pointer(window, 'pointermove', 300 + dx, 300 + dy);
+  pointer(window, 'pointerup', 300 + dx, 300 + dy);
+  await nextTick();
+};
 
 beforeAll(() => {
   vi.stubGlobal('ResizeObserver', class {
@@ -52,6 +66,8 @@ beforeAll(() => {
   });
   // jsdom plays nothing, and a song starts by itself in the quick look.
   HTMLMediaElement.prototype.play = () => Promise.resolve();
+  // A document's pages stay on their way, so it shows its blank first page.
+  vi.stubGlobal('fetch', () => new Promise(() => {}));
   setActivePinia(createPinia());
   setup();
 });
@@ -136,6 +152,45 @@ describe('the quick look', () => {
     await content(5000);
     expect(size()[1]).toBe(innerHeight);
     expect(place()[1]).toBe(0);
+  });
+
+  it('shows a document as one whole page as large as the screen lets it', async () => {
+    tab.cursor = 4;
+    await nextTick();
+    await page(600, 849);
+    const [w, h] = size();
+    expect(w! / h!).toBeCloseTo(600 / 849);
+    expect(h).toBeLessThanOrEqual(innerHeight);
+    expect(frame().classList).toContain('paged');
+  });
+
+  it("keeps a document's page shape when pulled", async () => {
+    tab.cursor = 4;
+    await nextTick();
+    await page(600, 849);
+    const [w] = size();
+    await pull('e', -60, 0);
+    const [w2, h2] = size();
+    expect(w2).toBeCloseTo(w! - 60);
+    expect(w2! / h2!).toBeCloseTo(600 / 849);
+  });
+
+  it('keeps the height a text was pulled to instead of the height of its content', async () => {
+    tab.cursor = 5;
+    await nextTick();
+    await content(500);
+    await pull('s', 0, -200);
+    expect(size()).toEqual([400, 300]);
+    await content(520);
+    expect(size()).toEqual([400, 300]);
+  });
+
+  it('lets a song be pulled only at its sides, since it takes the height it needs', async () => {
+    tab.cursor = 3;
+    await nextTick();
+    await content(520);
+    const edges = [...frame().querySelectorAll<HTMLElement>('.ql-edge')].map((e) => e.dataset.edge);
+    expect(edges).toEqual(['e', 'w']);
   });
 
   it('leaves the page empty where the desktop app shows it in a window of its own', async () => {

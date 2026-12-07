@@ -20,15 +20,14 @@ const k = computed(() => shown.value?.file);
 const count = computed(() => shown.value && t('quicklook.of', { i: shown.value.i, n: shown.value.n }));
 const kind = computed(() => k.value && viewKind(k.value));
 const media = computed(() => kind.value === 'img' || kind.value === 'video');
-const { ratio, measure, body, need } = useShape(k, media);
-const sized = computed(() => !media.value && need.value > 0);
+const { ratio, paged, measure, body, need, song } = useShape(k, media);
 
 const channel = openChannel();
 const say = (m: FromLook) => channel.postMessage(m);
 channel.onmessage = ({ data }: MessageEvent<ToLook>) => { shown.value = data.type === 'show' ? data : null; };
 
 // A picture or film waits for its first frame. The app shows the window after a moment anyway.
-const shape = computed(() => (media.value ? ratio.value && { ratio: ratio.value, need: 0 } : need.value && { ratio: 0, need: need.value }));
+const shape = computed(() => (ratio.value ? { ratio: ratio.value, need: 0 } : !media.value && need.value && { ratio: 0, need: need.value }));
 let told = '';
 watch([shown, shape], ([s, sh]) => {
   if (!s) told = '';
@@ -72,7 +71,7 @@ function onKey(e: KeyboardEvent) {
 let edges = () => {};
 onMounted(() => {
   addEventListener('keydown', onKey, true);
-  edges = resizeFromEdges((edge) => !sized.value || !/^[ns]$/.test(edge));
+  edges = resizeFromEdges((edge) => !song.value || edge === 'e' || edge === 'w');
   say({ type: 'hello' });
 });
 onBeforeUnmount(() => {
@@ -83,7 +82,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="k" class="ql windowed" :class="{ media, 'with-info': shown?.info }" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
+  <div v-if="k" class="ql windowed" :class="{ media, paged, 'with-info': shown?.info }" :style="paged ? { '--ql-page': ratio } : undefined" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
     <div class="ql-head">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="say({ type: 'close' })" />

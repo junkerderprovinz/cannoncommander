@@ -93,6 +93,20 @@ func TestResizingTheQuickLookChoosesItsNewSize(t *testing.T) {
 	}
 }
 
+func TestPullingATextToAnotherHeightIsKeptOverItsContentsHeight(t *testing.T) {
+	placed := application.Rect{X: 100, Y: 250, Width: 600, Height: 520}
+	text, page := desktop.Shape{Need: 520}, desktop.Shape{Ratio: 0.7}
+	if !pulledTo(placed, application.Rect{X: 100, Y: 250, Width: 600, Height: 300}, text) {
+		t.Error("a text pulled shorter takes its content's height again")
+	}
+	if pulledTo(placed, application.Rect{X: 100, Y: 250, Width: 800, Height: 521}, text) {
+		t.Error("a text pulled only wider keeps a height of its own")
+	}
+	if pulledTo(placed, application.Rect{X: 100, Y: 250, Width: 300, Height: 430}, page) {
+		t.Error("a page pulled to another size loses its shape")
+	}
+}
+
 // Scaled screens turn the box the app sets into one a pixel off.
 func TestTheQuickLooksOwnPlacingChangesNothing(t *testing.T) {
 	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}

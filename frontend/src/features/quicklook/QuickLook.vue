@@ -35,12 +35,17 @@ watch(() => look.open, (open) => {
   room.value = roomNow();
   chosen.value = (prefs.quickBox as Box | undefined) ?? firstBox(room.value);
 }, { immediate: true });
-const { ratio, measure, body, need } = useShape(k, media);
-const sized = computed(() => !media.value && need.value > 0);
-const edges = computed(() => (sized.value ? EDGES.filter((e) => e !== 'n' && e !== 's') : EDGES));
+const { ratio, paged, measure, body, need, sized, song } = useShape(k, media);
+const edges = computed(() => (song.value ? EDGES.filter((e) => e === 'e' || e === 'w') : EDGES));
+// A height someone pulled the window to wins over the content's, until a file with a shape of its own comes.
+const pulled = ref(false);
+watch(ratio, (r) => { if (r) pulled.value = false; });
 
-const box = computed(() => (ratio.value ? fit(chosen.value, ratio.value, room.value) : sized.value ? grown(chosen.value, need.value, room.value) : within(chosen.value, room.value)));
-const style = computed(() => ({ left: `${box.value.x}px`, top: `${box.value.y}px`, width: `${box.value.w}px`, height: `${box.value.h}px` }));
+const box = computed(() => (ratio.value ? fit(chosen.value, ratio.value, room.value) : sized.value && !pulled.value ? grown(chosen.value, need.value, room.value) : within(chosen.value, room.value)));
+const style = computed(() => ({
+  left: `${box.value.x}px`, top: `${box.value.y}px`, width: `${box.value.w}px`, height: `${box.value.h}px`,
+  ...(paged.value && { '--ql-page': ratio.value }),
+}));
 
 // A press that travels less than this is a click, such as play on a film.
 const SLOP = 3;
@@ -59,8 +64,10 @@ function drag(e: PointerEvent, edge?: Edge) {
     const dx = ev.clientX - x0, dy = ev.clientY - y0;
     if (!going && !edge && Math.hypot(dx, dy) < SLOP) return;
     going = true;
-    if (edge) chosen.value = resized(start, edge, dx, sized.value ? 0 : dy, ratio.value, room.value);
-    else {
+    if (edge) {
+      chosen.value = resized(start, edge, dx, song.value ? 0 : dy, ratio.value, room.value);
+      if (!ratio.value && /[ns]/.test(edge)) pulled.value = true;
+    } else {
       const b = moved(start, dx, dy, room.value);
       chosen.value = { ...size, x: b.x + (b.w - size.w) / 2, y: b.y + (b.h - size.h) / 2 };
     }
@@ -91,7 +98,7 @@ onBeforeUnmount(() => removeEventListener('resize', fresh));
 </script>
 
 <template>
-  <div v-if="look.open && k && !look.windowed" class="ql" :class="{ media, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
+  <div v-if="look.open && k && !look.windowed" class="ql" :class="{ media, paged, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
     <div class="ql-head">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="look.open = false" />

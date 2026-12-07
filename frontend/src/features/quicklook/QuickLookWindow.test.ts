@@ -47,6 +47,7 @@ beforeAll(() => {
     disconnect() {}
   });
   HTMLMediaElement.prototype.play = () => Promise.resolve();
+  vi.stubGlobal('fetch', () => new Promise(() => {}));
 });
 beforeEach(async () => {
   FakeBroadcastChannel.open.clear();
@@ -82,6 +83,22 @@ describe('the quick look in a window of its own', () => {
     await show('lied.flac');
     await content(520);
     expect(shapes()).toEqual([{ ratio: 0, need: 520 }]);
+  });
+
+  it('tells the app the height in whole pixels, which is all a window has', async () => {
+    await show('lied.flac');
+    frame()!.querySelector<HTMLElement>('.ql-body')!.style.padding = '14.4px';
+    await content(520);
+    expect(shapes()).toEqual([{ ratio: 0, need: 549 }]);
+  });
+
+  it("tells the app the shape of a document's page", async () => {
+    await show('vertrag.pdf');
+    const p = frame()!.querySelector('.cv-paper')!;
+    Object.defineProperty(p, 'offsetWidth', { value: 600, configurable: true });
+    Object.defineProperty(p, 'offsetHeight', { value: 849, configurable: true });
+    await content(849);
+    expect(shapes()).toEqual([{ ratio: 600 / 849, need: 0 }]);
   });
 
   it('tells a shape once while it stays and again for the next look', async () => {
@@ -138,6 +155,14 @@ describe('the quick look in a window of its own', () => {
     await show('lied.flac');
     await content(520);
     expect(allows('n')).toBe(false);
+    expect(allows('se')).toBe(false);
     expect(allows('e')).toBe(true);
+  });
+
+  it('lets a text be pulled anywhere', async () => {
+    await show('notizen.txt');
+    await content(400);
+    expect(allows('n')).toBe(true);
+    expect(allows('se')).toBe(true);
   });
 });

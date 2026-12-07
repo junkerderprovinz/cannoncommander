@@ -29,6 +29,10 @@
 .ql.media .cv-vbar { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.6rem .9rem .55rem; border-radius: 0 0 var(--radius-card) var(--radius-card); color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .6)); }
 .ql.media .cv-vbar .muted { color: rgb(255 255 255 / .75); }
 
+/* A document shows one whole page, as large as the window lets it, in the page's shape that the window takes too. */
+.ql.paged .ql-body { overflow: hidden; display: grid; place-items: center; container-type: size; }
+.ql.paged .cv-compact { width: min(100cqw, 100cqh * var(--ql-page)); }
+
 /* The edges and corners resize it, invisible until the pointer finds them. */
 .ql-edge { position: absolute; z-index: 3; touch-action: none; }
 .ql-edge:is([data-edge="n"], [data-edge="s"]) { inset-inline: .8rem; height: .6rem; cursor: ns-resize; }
