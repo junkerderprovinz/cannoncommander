@@ -56,14 +56,15 @@ jobs:
             --state-dir=flatpak/.state --repo=flatpak/.repo \
             flatpak/.build flatpak/io.github.junkerderprovinz.cannoncommander.yml
 
-      # The gs the app finds on its PATH draws a page inside the sandbox. The
-      # page goes in and out through the pipes, which reach the sandbox
-      # whatever it may see of the files.
+      # The gs the app finds on its PATH draws a page in the app's own
+      # sandbox. The page goes in and out through the pipes, which reach the
+      # sandbox whatever it may see of the files.
       - name: Try Ghostscript
         run: |
-          flatpak-builder --run --disable-rofiles-fuse --state-dir=flatpak/.state \
-            flatpak/.build flatpak/io.github.junkerderprovinz.cannoncommander.yml \
-            gs -dSAFER -dBATCH -dNOPAUSE -dQUIET -sDEVICE=png16m -sstdout=%stderr -sOutputFile=- - \
+          flatpak remote-add --user --no-gpg-verify local flatpak/.repo
+          flatpak install --user -y --noninteractive local io.github.junkerderprovinz.cannoncommander
+          flatpak run --command=gs io.github.junkerderprovinz.cannoncommander \
+            -dSAFER -dBATCH -dNOPAUSE -dQUIET -sDEVICE=png16m -sstdout=%stderr -sOutputFile=- - \
             < desktop/modules/testdata/square.eps > square.png
           test "$(head -c 4 square.png | tail -c 3)" = PNG
 
