@@ -277,10 +277,12 @@ jobs:
           - os: ubuntu-24.04
             modules: windows/arm64
             name: windows-arm64
-          - os: ubuntu-24.04
+          # mutool and gs take glibc from the system, so they are built on
+          # the oldest Ubuntu the AppImage starts on.
+          - os: ubuntu-22.04
             modules: linux/amd64
             name: linux-amd64
-          - os: ubuntu-24.04-arm
+          - os: ubuntu-22.04-arm
             modules: linux/arm64
             name: linux-arm64
     runs-on: ${{ matrix.os }}
