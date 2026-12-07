@@ -15,6 +15,8 @@ export const pageUrl = (path: string, page: number, width: number, v?: number) =
 export interface VideoPlan { play: 'direct' | 'remux' | 'transcode' | 'none'; duration?: number }
 const yes = (on: boolean) => (on ? 'true' : undefined);
 export const videoPlan = async (path: string, hevc: boolean) => (await call<VideoPlan>('/fs/video' + q({ path, hevc: yes(hevc) }))).body!;
+// The loudest point of each of n equal stretches of a song, from 0 to 1, read by ffmpeg on the server.
+export const songPeaks = async (path: string, n: number) => (await call<{ peaks: number[] }>('/fs/peaks' + q({ path, n }))).body!.peaks;
 export const streamUrl = (path: string, start: number, hevc: boolean) =>
   BASE + '/fs/video/stream' + q({ path, t: start > 0 ? Math.round(start * 1000) / 1000 : undefined, hevc: yes(hevc) });
 

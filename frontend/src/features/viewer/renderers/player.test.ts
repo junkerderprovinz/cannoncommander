@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref } from 'vue';
 import type { FileNode } from '../kinds';
 import Audio from './Audio.vue';
-import { outline } from './peaks';
 import { usePlayer } from './player';
 
 let frames: FrameRequestCallback[] = [];
@@ -58,7 +57,7 @@ describe('the song\'s wave', () => {
     expect(document.querySelector<HTMLElement>('.cv-wave')!.style.getPropertyValue('--p')).toBe('25.25%');
   });
 
-  it('is one smooth shape, not a row of bars', async () => {
+  it('draws the wave as one path, with the played part over the same shape', async () => {
     const n: FileNode = { name: 'lied.mp3', size: 1000, time: 0 };
     mount(() => h(Audio, { n, folder: '/Musik', sibs: [n], compact: true }));
     await nextTick();
@@ -66,15 +65,5 @@ describe('the song\'s wave', () => {
     expect(wave.querySelectorAll('i')).toHaveLength(0);
     expect(wave.querySelectorAll('svg path')).toHaveLength(2);
     expect(wave.querySelector('svg.played path')!.getAttribute('d')).toBe(wave.querySelector('svg:not(.played) path')!.getAttribute('d'));
-  });
-
-  it('draws its outline as one closed curve through every peak, mirrored around the middle', () => {
-    const d = outline([0.2, 0.8, 0.5, 0.4]);
-    expect(d.match(/M/g)).toHaveLength(1);
-    expect(d.startsWith('M0 -0.2')).toBe(true);
-    expect(d).toContain('L3 -0.4');
-    expect(d).toContain('L3 0.4');
-    expect(d.endsWith('0 0.2Z')).toBe(true);
-    expect(d).toMatch(/Q/);
   });
 });

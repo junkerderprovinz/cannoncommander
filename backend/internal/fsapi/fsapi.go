@@ -37,6 +37,7 @@ func Routes(r *v1.Router) {
 	r.Handle("GET /fs/raw", h.raw)
 	r.Handle("GET /fs/video", h.video)
 	r.Handle("GET /fs/video/stream", h.videoStream)
+	r.Handle("GET /fs/peaks", h.peaks)
 	r.Handle("GET /fs/thumb", h.thumb)
 	r.Handle("GET /fs/text", h.text)
 	r.Handle("GET /fs/hex", h.hex)

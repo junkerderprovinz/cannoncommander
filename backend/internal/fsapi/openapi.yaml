@@ -249,6 +249,51 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+  /fs/peaks:
+    get:
+      operationId: fsPeaks
+      summary: The wave of a song
+      description: |
+        ffmpeg reads the first audio track of the file and gives the loudest
+        point of each of n equal stretches, from 0 to 1 for the loudest of
+        all. Needs the download right.
+      parameters:
+        - $ref: "#/components/parameters/Path"
+        - name: n
+          in: query
+          required: true
+          description: How many peaks the wave has.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 8000
+      responses:
+        "200":
+          description: The peaks.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Peaks"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: ffmpeg finds no sound in the file (code noSound).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: ffmpeg is not installed (code noFFmpeg).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /fs/thumb:
     get:
       operationId: fsThumb
@@ -847,6 +892,16 @@ components:
               description: Below /mnt/user, the disks and pools that hold the path, such as cache or disk2.
             volume:
               $ref: "#/components/schemas/Volume"
+    Peaks:
+      type: object
+      required: [peaks]
+      properties:
+        peaks:
+          type: array
+          items:
+            type: number
+            minimum: 0
+            maximum: 1
     VideoPlan:
       type: object
       required: [play]

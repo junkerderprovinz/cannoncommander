@@ -6,7 +6,7 @@ import { t } from '@/i18n';
 import { rawUrl, thumbUrl } from '../content';
 import { ext, fmtDur, hash, joinPath, rng, stem } from '../kinds';
 import { esc } from '../markdown';
-import { madeUpPeaks, outline, realPeaks } from './peaks';
+import { bars, madeUpPeaks, realPeaks } from './peaks';
 import { usePlayer } from './player';
 import type { REmits, RProps } from './types';
 
@@ -19,9 +19,9 @@ const audio = ref<HTMLAudioElement | null>(null);
 const { st, toggle, scrub, keys } = usePlayer(audio);
 const i = computed(() => props.sibs.findIndex((s) => s.name === props.n.name));
 const many = computed(() => props.sibs.length > 1);
-const count = props.compact ? 160 : 260;
+const count = props.compact ? 360 : 600;
 const wave = ref(madeUpPeaks(props.n.name, count));
-const shape = computed(() => outline(wave.value));
+const shape = computed(() => bars(wave.value));
 const ownCover = ref(true);
 
 // Without a cover in the file, a plain gradient in the folder's colour stands in for one.
@@ -59,7 +59,7 @@ defineExpose({ keys });
     </div>
     <div class="cv-atitle"><div class="t">{{ stem(n.name) }}</div><div class="muted">{{ artist }}</div></div>
     <div class="cv-scrub cv-wave" role="slider" :aria-label="t('viewer.media.position')" tabindex="0" :style="{ '--p': fraction * 100 + '%' }" @pointerdown="scrub">
-      <svg v-for="layer in ['', 'played']" :key="layer" class="cv-wave-shape" :class="layer" :viewBox="`0 -1 ${wave.length - 1} 2`" preserveAspectRatio="none" aria-hidden="true"><path :d="shape" /></svg>
+      <svg v-for="layer in ['', 'played']" :key="layer" class="cv-wave-shape" :class="layer" :viewBox="`0 -1 ${wave.length} 2`" preserveAspectRatio="none" aria-hidden="true"><path :d="shape" /></svg>
     </div>
     <div class="cv-actl">
       <span class="glim-num cv-now">{{ fmtDur(st.t) }}</span>
