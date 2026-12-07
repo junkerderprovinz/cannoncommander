@@ -61,7 +61,8 @@ jobs:
       # whatever it may see of the files.
       - name: Try Ghostscript
         run: |
-          flatpak-builder --run --state-dir=flatpak/.state flatpak/.build flatpak/io.github.junkerderprovinz.cannoncommander.yml \
+          flatpak-builder --run --disable-rofiles-fuse --state-dir=flatpak/.state \
+            flatpak/.build flatpak/io.github.junkerderprovinz.cannoncommander.yml \
             gs -dSAFER -dBATCH -dNOPAUSE -dQUIET -sDEVICE=png16m -sstdout=%stderr -sOutputFile=- - \
             < desktop/modules/testdata/square.eps > square.png
           test "$(head -c 4 square.png | tail -c 3)" = PNG
