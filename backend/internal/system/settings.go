@@ -14,6 +14,7 @@ import (
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/migrate"
+	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/settings"
 )
 
@@ -94,14 +95,10 @@ type Mounting struct {
 	CacheSize int `json:"cacheSize"`
 }
 
-// Updates says whether the Info page asks GitHub for a newer release as it
-// opens. A container is updated from outside, so nothing here installs one.
+// Updates holds the one update switch, which lets the desktop app fetch a new
+// release for its next start. The app keeps it outside this database, where
+// the update task of an all-users install can read it. A container reports it off.
 type Updates struct {
-	AutoCheck bool `json:"autoCheck"`
-	// AutoUpdate lets the desktop app put a newer release in place for its
-	// next start. The app keeps the switch itself, since the update task of
-	// a copy installed for all users reads it without this database. A
-	// container reports it off.
 	AutoUpdate bool `json:"autoUpdate"`
 }
 
@@ -114,7 +111,6 @@ func defaults() App {
 		Previews: Previews{Thumbs: !c.Server.DisablePreviews},
 		WebDAV:   !c.Http.DisableWebDAV,
 		Remotes:  Mounting{Automount: true, Cache: CacheWrites, CacheSize: 50},
-		Updates:  Updates{AutoCheck: !c.Server.DisableUpdateCheck},
 		LogLevel: "info",
 	}
 	if oo := c.Integrations.OnlyOffice; oo.Url != "" {
@@ -210,33 +206,58 @@ func (s *store) load(ctx context.Context) error {
 	if s.loaded {
 		return nil
 	}
-	app, saved, err := readApp(ctx, s.db)
+	app, saved, autoCheck, err := readApp(ctx, s.db)
 	if err != nil {
 		return err
+	}
+	if autoCheck != nil {
+		if err := s.fold(ctx, app, *autoCheck); err != nil {
+			return err
+		}
 	}
 	s.app, s.saved, s.loaded = app, saved, true
 	return nil
 }
 
-func readApp(ctx context.Context, db *sql.DB) (App, bool, error) {
+// fold merges a saved switch that only looked for updates into the one that
+// installs them. Someone who turned looking off wanted no call to GitHub, so
+// installing goes off too. Saving drops the old switch, so this runs once.
+func (s *store) fold(ctx context.Context, a App, autoCheck bool) error {
+	if app := desktop.Current(); !autoCheck && app != nil && app.AutoUpdate() {
+		if err := app.SetAutoUpdate(false); err != nil {
+			return fmt.Errorf("update switch: %w", err)
+		}
+	}
+	return s.write(ctx, a)
+}
+
+// readApp returns the saved settings and, while they still carry it, the
+// switch that only looked for updates.
+func readApp(ctx context.Context, db *sql.DB) (App, bool, *bool, error) {
 	a := defaults()
 	if db == nil {
-		return a, false, errors.New("no database")
+		return a, false, nil, errors.New("no database")
 	}
 	var raw string
 	err := db.QueryRowContext(ctx, `SELECT value FROM app_settings WHERE key = ?`, appKey).Scan(&raw)
 	if errors.Is(err, sql.ErrNoRows) {
-		return a, false, nil
+		return a, false, nil, nil
 	}
 	if err != nil {
-		return a, false, err
+		return a, false, nil, err
 	}
 	// Decoding over the defaults fills in fields a newer version added.
 	if err := json.Unmarshal([]byte(raw), &a); err != nil {
-		return a, false, fmt.Errorf("app settings: %w", err)
+		return a, false, nil, fmt.Errorf("app settings: %w", err)
 	}
+	var looked struct {
+		Updates struct {
+			AutoCheck *bool `json:"autoCheck"`
+		} `json:"updates"`
+	}
+	_ = json.Unmarshal([]byte(raw), &looked)
 	a.mark()
-	return a, true, nil
+	return a, true, looked.Updates.AutoCheck, nil
 }
 
 // update runs change on a copy of the settings and saves the result when
@@ -254,18 +275,22 @@ func (s *store) update(ctx context.Context, change func(*App) error) (App, error
 	if err := next.validate(); err != nil {
 		return App{}, v1.Errorf(http.StatusBadRequest, err.Error())
 	}
-	raw, err := json.Marshal(next)
-	if err != nil {
-		return App{}, err
-	}
-	_, err = s.db.ExecContext(ctx, `INSERT INTO app_settings (key, value, updated_at) VALUES (?, ?, ?)
-		ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
-		appKey, string(raw), time.Now().Unix())
-	if err != nil {
+	if err := s.write(ctx, next); err != nil {
 		return App{}, err
 	}
 	s.app, s.saved = next, true
 	return next, nil
+}
+
+func (s *store) write(ctx context.Context, a App) error {
+	raw, err := json.Marshal(a)
+	if err != nil {
+		return err
+	}
+	_, err = s.db.ExecContext(ctx, `INSERT INTO app_settings (key, value, updated_at) VALUES (?, ?, ?)
+		ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+		appKey, string(raw), time.Now().Unix())
+	return err
 }
 
 func storeFor(d v1.Deps) *store {

@@ -27,6 +27,7 @@ auth:
       enabled: true
       header: "X-Remote-User"
 server:
+  disableUpdateCheck: true
   database:
     quotas:
       flushIntervalSeconds: 10

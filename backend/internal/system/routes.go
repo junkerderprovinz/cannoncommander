@@ -141,8 +141,8 @@ func (s *service) putApp(w http.ResponseWriter, r *http.Request) error {
 		if err := dec.Decode(&doc); err != nil {
 			return v1.Errorf(http.StatusBadRequest, "invalid JSON body: "+err.Error())
 		}
-		if app != nil && doc.Updates.AutoUpdate != app.AutoUpdate() {
-			autoUpdate = &doc.Updates.AutoUpdate
+		if on := doc.Updates.AutoUpdate; app != nil && on != app.AutoUpdate() {
+			autoUpdate = &on
 		}
 		doc.Updates.AutoUpdate = false
 		*a = doc

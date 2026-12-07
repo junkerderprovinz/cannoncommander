@@ -12,7 +12,7 @@ import (
 // before the web server starts, so the first request already sees them.
 func ApplyStored(ctx context.Context, db *sql.DB) {
 	if db != nil {
-		a, saved, err := readApp(ctx, db)
+		a, saved, _, err := readApp(ctx, db)
 		if err != nil {
 			logger.Errorf("app settings: %v", err)
 		} else if saved {

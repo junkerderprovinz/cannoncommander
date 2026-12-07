@@ -634,12 +634,10 @@ components:
         updates:
           type: object
           properties:
-            autoCheck:
-              type: boolean
             autoUpdate:
               type: boolean
               description: |
-                Let the desktop app download a newer release once a day and
+                Let the desktop app look for a newer release once a day and
                 put it in place for its next start. A container reports it
                 off and ignores it.
         logLevel:

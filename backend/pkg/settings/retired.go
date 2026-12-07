@@ -27,6 +27,7 @@ var retiredKeys = [][]string{
 	{"server", "database", "migrateFrom"},
 	{"auth", "methods", "jwt"},
 	{"auth", "methods", "password", "signup"},
+	{"server", "disableUpdateCheck"},
 }
 
 // dropRetiredKeys removes the retired keys from a parsed config and says so

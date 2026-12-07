@@ -209,7 +209,7 @@ func TestSettingsSurviveARestart(t *testing.T) {
 	if code := f.call("jdp", "PUT", "/admin/app", `{"previews":{"thumbs":false},"remotes":{"cacheSize":200}}`, nil); code != 200 {
 		t.Fatalf("put: %d", code)
 	}
-	a, saved, err := readApp(context.Background(), f.svc.store.db)
+	a, saved, _, err := readApp(context.Background(), f.svc.store.db)
 	if err != nil || !saved {
 		t.Fatalf("read: %v %v", saved, err)
 	}
@@ -387,26 +387,16 @@ func TestWebDAVStartsOffAndTheSwitchWorksAtOnce(t *testing.T) {
 	}
 }
 
-func TestUpdateSwitchFollowsTheConfigAndNeedsNoRestart(t *testing.T) {
-	saved := settings.Config
-	t.Cleanup(func() { settings.Config = saved })
-	settings.Config.Server.DisableUpdateCheck = true
-
+func TestTheAppSettingsHoldOneUpdateSwitch(t *testing.T) {
 	f := newFixture(t)
 	var doc map[string]any
-	if code := f.call("jdp", "GET", "/admin/app", "", &doc); code != 200 || doc["updates"].(map[string]any)["autoCheck"] != false {
-		t.Fatalf("%d, %v", code, doc["updates"])
+	if code := f.call("jdp", "GET", "/admin/app", "", &doc); code != 200 {
+		t.Fatalf("%d", code)
 	}
-	for _, on := range []string{"true", "false", "true"} {
-		if code := f.call("jdp", "PUT", "/admin/app", `{"updates":{"autoCheck":`+on+`}}`, &doc); code != 200 {
-			t.Fatalf("%s: %d", on, code)
-		}
-		if doc["restartNeeded"] == true {
-			t.Fatalf("switching to %s asks for a restart", on)
-		}
+	if got, _ := json.Marshal(doc["updates"]); string(got) != `{"autoUpdate":false}` {
+		t.Fatalf("a container reports %s", got)
 	}
-	got, err := f.svc.store.get(context.Background())
-	if err != nil || !got.Updates.AutoCheck {
-		t.Fatalf("stored %+v, %v", got.Updates, err)
+	if code := f.call("jdp", "PUT", "/admin/app", `{"updates":{"autoCheck":false}}`, nil); code != http.StatusBadRequest {
+		t.Fatalf("a switch that only looks for updates is taken with %d", code)
 	}
 }

@@ -45,7 +45,7 @@ Each brings the keys that go with it, which you can change any time under **Sett
 
 ## Updates {#updates}
 
-Once a day the app looks for a new release, checks the download against the release's checksums and puts it in place for the next start. An AppImage replaces its own file. Switch that off under **Settings > Info**.
+Once a day the app looks for a new release, checks the download against the release's checksums and puts it in place for the next start. An AppImage replaces its own file. The switch **Update automatically** under **Settings > Info** turns this off, and **Check for updates** next to it still looks whenever you press it.
 
 ## Helper programs {#helpers}
 
