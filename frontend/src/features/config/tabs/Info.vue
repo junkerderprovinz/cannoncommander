@@ -51,8 +51,10 @@ async function check(quiet = false) {
   if (!got) checked.value = quiet ? { kind: 'unchecked' } : { kind: 'failed', reason: c('app.noAnswer') };
   else checked.value = got.updateAvailable ? { kind: 'available', version: plain(got.latest) } : { kind: 'current', checkedAt: new Date() };
 }
-// Once as the page opens while the switch is on, and once more when it is turned on.
+// Once as the page opens while the switch is on, and once more when it is turned on. A copy that cannot update itself
+// still looks once, so its card can say a new version is out.
 watch(autoUpdate, (on) => { if (on) void check(true); });
+watch(refused, (why, before) => { if (why && !before) void check(true); });
 
 const state = computed<UpdateState>(() => (latest.value?.ready ? { kind: 'ready', version: plain(latest.value.ready) } : checked.value));
 // The desktop app restarts into a version it has put in place. Short of that, a new version is installed the way the

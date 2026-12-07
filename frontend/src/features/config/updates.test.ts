@@ -88,6 +88,7 @@ describe('the version card', () => {
   });
 
   it('refuses the switch in a container and says why, while a check by hand still works', async () => {
+    api.checkUpdate.mockResolvedValue({ version: '1.0.0', latest: '1.0.0', updateAvailable: false, releaseUrl: RELEASE });
     api.app.mockResolvedValue(settings(false));
     await mount(Info);
     const only = switches()[0]!;
@@ -98,10 +99,17 @@ describe('the version card', () => {
     only.click();
     await nextTick();
     expect(api.saveApp).not.toHaveBeenCalled();
-    expect(api.checkUpdate).not.toHaveBeenCalled();
+    expect(api.checkUpdate).toHaveBeenCalledTimes(1);
     button(words.check)!.click();
     for (let i = 0; i < 4; i++) await nextTick();
+    expect(api.checkUpdate).toHaveBeenCalledTimes(2);
+  });
+
+  it('looks once as the page opens in a container, so it can say that a new version is out', async () => {
+    api.app.mockResolvedValue(settings(false));
+    await mount(Info);
     expect(api.checkUpdate).toHaveBeenCalledTimes(1);
+    expect(card().textContent).toContain('1.1.0');
   });
 
   it('refuses the switch in a Flatpak with the software centre as the reason', async () => {
@@ -115,8 +123,6 @@ describe('the version card', () => {
   it('puts the new version in the last row in place of the check, as plain text', async () => {
     api.app.mockResolvedValue(settings(false));
     await mount(Info);
-    button(words.check)!.click();
-    for (let i = 0; i < 4; i++) await nextTick();
     expect(card().querySelector('.glim-version-state')?.textContent).toContain(words.available('1.1.0'));
     expect(button(words.check)).toBeUndefined();
     expect([...card().querySelectorAll('a')].filter((a) => a.textContent?.includes('1.1.0'))).toEqual([]);
@@ -146,6 +152,7 @@ describe('the version card', () => {
   });
 
   it('keeps What\'s new in the button row', async () => {
+    api.checkUpdate.mockResolvedValue({ version: '1.0.0', latest: '1.0.0', updateAvailable: false, releaseUrl: RELEASE });
     api.app.mockResolvedValue(settings(false));
     await mount(Info);
     expect(buttons().map((b) => b.textContent?.trim().split(' · ')[0])).toEqual([words.whatsNew, words.check]);
