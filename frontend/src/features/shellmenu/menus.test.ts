@@ -76,14 +76,14 @@ describe('the row menu in the desktop app', () => {
   it('shows the short menu on a plain right click', () => {
     expect(rows('Brief.txt')).toEqual([
       'Ansehen', 'Bearbeiten', 'Öffnen mit', 'Öffnen', 'Ausschneiden', 'Kopieren in die Ablage', 'Umbenennen',
-      'Freigeben', 'Verpacken', 'Farbe', 'Schlagworte', 'Löschen', 'Weitere Optionen anzeigen', 'Eigenschaften und Rechte',
+      'Pfad kopieren', 'Freigeben', 'Verpacken', 'Farbe', 'Schlagworte', 'Löschen', 'Weitere Optionen anzeigen', 'Eigenschaften und Rechte',
     ]);
   });
 
   it('adds the rarer rows on Shift, each in its group', () => {
     const labels = shiftRows('Brief.txt');
-    for (const row of ['Kopieren', 'Verschieben', 'Pfad kopieren', 'Prüfsummen erstellen', 'Symbolische Verknüpfung', 'Hart verlinken', 'Verknüpfung erstellen']) expect(labels).toContain(row);
-    expect(labels.indexOf('Pfad kopieren')).toBeLessThan(labels.indexOf('Freigeben'));
+    for (const row of ['Kopieren', 'Verschieben', 'Prüfsummen erstellen', 'Symbolische Verknüpfung', 'Hart verlinken', 'Verknüpfung erstellen']) expect(labels).toContain(row);
+    expect(labels.indexOf('Verschieben')).toBeLessThan(labels.indexOf('Freigeben'));
     expect(labels.indexOf('Verknüpfung erstellen')).toBeLessThan(labels.indexOf('Farbe'));
     expect(posted).toEqual([]);
   });

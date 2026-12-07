@@ -41,7 +41,8 @@ describe('shape', () => {
 describe('when a row shows', () => {
   it('starts from the short menu with the rarer rows on Shift', () => {
     expect(whenOf('row', 'clipCut')).toBe('always');
-    expect(whenOf('row', 'copyPath')).toBe('shift');
+    expect(whenOf('row', 'copyPath')).toBe('always');
+    expect(whenOf('row', 'checksum')).toBe('shift');
     expect(whenOf('list', 'terminal')).toBe('shift');
     expect(whenOf('list', 'props')).toBe('always');
   });
@@ -49,11 +50,11 @@ describe('when a row shows', () => {
   it('keeps every choice apart for each menu', () => {
     setWhen('row', 'props', 'never');
     setWhen('row', 'delete', 'shift');
-    setWhen('row', 'copyPath', 'always');
-    expect([whenOf('row', 'props'), whenOf('row', 'delete'), whenOf('row', 'copyPath')]).toEqual(['never', 'shift', 'always']);
+    setWhen('row', 'checksum', 'always');
+    expect([whenOf('row', 'props'), whenOf('row', 'delete'), whenOf('row', 'checksum')]).toEqual(['never', 'shift', 'always']);
     expect(whenOf('list', 'props')).toBe('always');
-    expect(shape('row', ['copyPath', '-', 'props', '-', 'delete'])).toEqual(['copyPath']);
-    expect(shape('row', ['copyPath', '-', 'props', '-', 'delete'], true)).toEqual(['copyPath', '-', 'delete']);
+    expect(shape('row', ['checksum', '-', 'props', '-', 'delete'])).toEqual(['checksum']);
+    expect(shape('row', ['checksum', '-', 'props', '-', 'delete'], true)).toEqual(['checksum', '-', 'delete']);
   });
 
   it('counts a row set back to its usual state as unchanged', () => {
@@ -82,12 +83,12 @@ describe('moving and resetting', () => {
 
   it('brings back the usual split for one menu and leaves the other', () => {
     setWhen('row', 'delete', 'never');
-    setWhen('row', 'copyPath', 'always');
+    setWhen('row', 'checksum', 'always');
     setWhen('list', 'refresh', 'shift');
     move('row', 'clipCopy', -1);
     resetMenu('row');
     expect(customised('row')).toBe(false);
-    expect([whenOf('row', 'delete'), whenOf('row', 'copyPath')]).toEqual(['always', 'shift']);
+    expect([whenOf('row', 'delete'), whenOf('row', 'checksum')]).toEqual(['always', 'shift']);
     expect(whenOf('list', 'refresh')).toBe('shift');
   });
 });

@@ -7,7 +7,7 @@ A right click on a file opens a short menu with the commands you need most. Hold
 For a file it shows, group by group:
 
 - **View**, **Edit**, **Open with** and **Open**
-- **Cut**, **Copy to the clipboard** and **Rename**
+- **Cut**, **Copy to the clipboard**, **Rename** and **Copy path**
 - **Share** and **Pack**, and **Unpack** for an archive
 - **Colour** and **Tags**
 - **Delete**
@@ -22,7 +22,7 @@ A right click in the empty space next to the files offers **New**, **New folder*
 
 ++shift++ and a right click show the same menu with every entry it has. Each extra entry sits in the group it belongs to:
 
-- **Copy** and **Move** to the other panel, **Copy path**, and for a folder **Copy internal link**
+- **Copy** and **Move** to the other panel, and for a folder **Copy internal link**
 - **Into the collection**, **Download**, **Make checksums**, **Test archive** and **Compare files** for two files
 - **Symbolic link**, **Hard link** and, on Windows, **Create shortcut**
 - **Add as shortcut** for a folder, and **Rename drive** and **Eject** for a drive

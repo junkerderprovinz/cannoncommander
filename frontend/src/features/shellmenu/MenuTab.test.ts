@@ -37,8 +37,8 @@ const chosen = (row: string) => choices(row).find((c) => c.getAttribute('aria-ch
 
 describe('the tile Kontextmenü', () => {
   it('shows for each row whether it comes always, only with Shift or never', () => {
-    expect(choices('row:copyPath').map((c) => c.textContent?.trim())).toEqual(['Immer', 'Nur mit Umschalt', 'Nie']);
-    expect(chosen('row:copyPath')).toBe('Nur mit Umschalt');
+    expect(choices('row:checksum').map((c) => c.textContent?.trim())).toEqual(['Immer', 'Nur mit Umschalt', 'Nie']);
+    expect(chosen('row:checksum')).toBe('Nur mit Umschalt');
     expect(chosen('row:clipCut')).toBe('Immer');
   });
 
@@ -50,9 +50,9 @@ describe('the tile Kontextmenü', () => {
   });
 
   it('keeps the choice made', async () => {
-    choices('row:copyPath')[0]!.click();
+    choices('row:checksum')[0]!.click();
     await nextTick();
-    expect(whenOf('row', 'copyPath')).toBe('always');
+    expect(whenOf('row', 'checksum')).toBe('always');
     choices('row:clipCut')[2]!.click();
     await nextTick();
     expect(whenOf('row', 'clipCut')).toBe('never');
