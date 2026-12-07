@@ -4035,6 +4035,8 @@
     "openTab": "Öppna i ny flik",
     "chooseColumns": "Välj kolumner",
     "resetColumns": "Återställ standard",
+    "applyColumnsToAll": "Använd för alla mappar",
+    "resetFolderColumns": "Återställ kolumnerna i den här mappen",
     "internalLink": "Kopiera intern länk",
     "addBookmark": "Lägg till som genväg"
   },

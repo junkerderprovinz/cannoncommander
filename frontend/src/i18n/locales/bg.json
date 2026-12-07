@@ -4035,6 +4035,8 @@
     "openTab": "Отвори в нов раздел",
     "chooseColumns": "Избор на колони",
     "resetColumns": "Възстанови по подразбиране",
+    "applyColumnsToAll": "Приложи за всички папки",
+    "resetFolderColumns": "Нулирай колоните на тази папка",
     "internalLink": "Копирай вътрешната връзка",
     "addBookmark": "Добави като пряк път"
   },

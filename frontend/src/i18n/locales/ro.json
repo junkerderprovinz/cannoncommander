@@ -4177,6 +4177,8 @@
     "openTab": "Deschide într-o filă nouă",
     "chooseColumns": "Alege coloanele",
     "resetColumns": "Restabilește implicitele",
+    "applyColumnsToAll": "Aplică tuturor dosarelor",
+    "resetFolderColumns": "Resetează coloanele acestui dosar",
     "internalLink": "Copiază linkul intern",
     "addBookmark": "Adaugă ca scurtătură"
   },

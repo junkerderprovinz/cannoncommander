@@ -4319,6 +4319,8 @@
     "openTab": "Otwórz w nowej karcie",
     "chooseColumns": "Wybierz kolumny",
     "resetColumns": "Przywróć domyślne",
+    "applyColumnsToAll": "Zastosuj do wszystkich folderów",
+    "resetFolderColumns": "Przywróć kolumny tego folderu",
     "internalLink": "Kopiuj link wewnętrzny",
     "addBookmark": "Dodaj jako skrót"
   },

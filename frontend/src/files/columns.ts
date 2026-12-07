@@ -1,5 +1,6 @@
-// The list's columns. Which ones show and in what order is a pref. The general ones come from fs/list; the others
-// need the server to read inside the files and arrive through fs/meta for the rows on screen.
+// The list's columns. Which ones show, in what order and how wide is a pref of the folder, or the general one. The
+// general columns come from fs/list; the others need the server to read inside the files and arrive through fs/meta
+// for the rows on screen.
 import { fmtCount, fmtListDate, fmtSize } from '@/core/format';
 import { ext } from '@/core/glyphs';
 import { prefs, setPref } from '@/core/prefs';
@@ -7,7 +8,7 @@ import { byName, t } from '@/i18n';
 import { shell } from '@/shell/state';
 import { type Comparer, type Entry, isHidden, type MetaValue } from './entries';
 import { decimals, metaWord } from './metaText';
-import { split } from './paths';
+import { parent, split } from './paths';
 
 // How a value from fs/meta is written: a byte count, a time in milliseconds, seconds of play, a figure with or
 // without thousands separators, a yes or no, a code for a word, text with a decimal point, or text as it comes.
@@ -170,55 +171,89 @@ const NARROWEST = 2.5;
 export const fills = (id: string) => COL[id]!.width.includes('fr');
 const quarter = (rem: number) => Math.round(rem * 4) / 4;
 
+export interface ColumnSet { columns: string[]; widths?: Record<string, number> }
+
+// A folder without a set of its own takes that of the nearest folder above with one, as Explorer passes a folder's
+// columns on to its subfolders, and the general one where no folder above has any.
+export function columnSetOf(path: string): ColumnSet {
+  for (let p = path; ; p = parent(p)) {
+    const own = prefs.folderColumns?.[p];
+    if (own) return own;
+    if (p === '/') return { columns: prefs.columns, widths: prefs.colWidths };
+  }
+}
+
 export const Columns = {
-  // The name always leads, as in most file managers: the row's glyph, the rename field and the type-ahead hang on it.
-  shown: () => ['name', ...((prefs.columns as string[]) || DEFAULT_COLUMNS).filter((id) => id !== 'name' && COL[id])],
+  // The name is always there, wherever it stands: the row's glyph, the rename field and the type-ahead hang on it.
+  shown(path: string) {
+    const ids = (columnSetOf(path).columns || DEFAULT_COLUMNS).filter((id) => COL[id]);
+    return ids.includes('name') ? ids : ['name', ...ids];
+  },
   // A phone has room for the name and the size; the chosen columns stay as they are for wider screens.
-  visible: () => (narrow() ? Columns.shown().filter((id) => id === 'name' || id === 'size') : Columns.shown()),
-  width: (id: string) => (prefs.colWidths?.[id] && !(narrow() && fills(id)) ? `${prefs.colWidths[id]}rem` : COL[id]!.width),
+  visible: (path: string) => (narrow() ? Columns.shown(path).filter((id) => id === 'name' || id === 'size') : Columns.shown(path)),
+  widths: (path: string) => columnSetOf(path).widths ?? {},
+  width(path: string, id: string) {
+    const w = Columns.widths(path)[id];
+    return w && !(narrow() && fills(id)) ? `${w}rem` : COL[id]!.width;
+  },
   // A name with a width of its own stops filling, or dragging it narrower would change nothing, and the last column
   // takes the rest of the row from its own width up.
-  template: () => {
-    const ids = Columns.visible(), last = ids.at(-1)!;
-    const named = !Columns.width('name').includes('fr');
-    return ids.map((id) => (named && id === last ? `minmax(${Columns.width(id)}, 1fr)` : Columns.width(id))).join(' ');
+  template: (path: string) => {
+    const ids = Columns.visible(path), last = ids.at(-1)!;
+    const named = !Columns.width(path, 'name').includes('fr');
+    return ids.map((id) => (named && id === last ? `minmax(${Columns.width(path, id)}, 1fr)` : Columns.width(path, id))).join(' ');
   },
   // Every row is its own grid, so they line up only when all share one width; below it the list scrolls sideways.
-  minWidth: () => {
+  minWidth: (path: string) => {
     if (narrow()) return '0';
-    const ids = Columns.visible();
-    return `${ids.reduce((a, id) => a + (prefs.colWidths?.[id] || COL[id]!.min || parseFloat(Columns.width(id))), 0) + (ids.length - 1) + 1}rem`;
+    const ids = Columns.visible(path), widths = Columns.widths(path);
+    return `${ids.reduce((a, id) => a + (widths[id] || COL[id]!.min || parseFloat(Columns.width(path, id))), 0) + (ids.length - 1) + 1}rem`;
   },
   // Dragging the line between two columns moves just that line, from widths in rem taken when the drag began: one
   // column gains what the other gives up. The line after the name widens or narrows the name alone, since a long
   // name needs more room than its neighbour has to give.
-  lineMoved(left: string, right: string, start: Record<string, number>, by: number): Record<string, number> {
-    if (fills(left)) return { ...prefs.colWidths, [left]: quarter(Math.max(start[left]! + by, COL[left]!.min!)) };
+  lineMoved(path: string, left: string, right: string, start: Record<string, number>, by: number): Record<string, number> {
+    const widths = { ...Columns.widths(path) };
+    if (fills(left)) return { ...widths, [left]: quarter(Math.max(start[left]! + by, COL[left]!.min!)) };
     by = Math.max(by, NARROWEST - start[left]!);
     if (!fills(right)) by = Math.min(by, start[right]! - NARROWEST);
-    const widths = { ...prefs.colWidths };
     widths[left] = quarter(start[left]! + by);
     if (!fills(right)) widths[right] = quarter(start[right]! - by);
     return widths;
   },
-  // A header dragged over another takes that one's place, and the name keeps its own.
-  moved(id: string, over: string): string[] {
-    const order = Columns.shown();
-    if (id === 'name' || over === 'name') return order;
-    const to = order.indexOf(over);
-    order.splice(to, 0, order.splice(order.indexOf(id), 1)[0]!);
+  // A header dragged over another takes that one's place.
+  moved(path: string, id: string, over: string): string[] {
+    const order = Columns.shown(path);
+    order.splice(order.indexOf(over), 0, order.splice(order.indexOf(id), 1)[0]!);
     return order;
   },
   sortKey: (c: Column) => c.sort || c.id,
-  set: (ids: string[]) => setPref('columns', ['name', ...ids.filter((id) => id !== 'name')]),
-  reset() {
-    prefs.colWidths = {};
-    Columns.set(DEFAULT_COLUMNS);
+  // Any change gives the folder a set of its own, starting from the one it had. A drag changes it live and saves it
+  // once the pointer lets go.
+  put(path: string, change: Partial<ColumnSet>, save = true) {
+    prefs.folderColumns = { ...prefs.folderColumns, [path]: { columns: Columns.shown(path), widths: Columns.widths(path), ...change } };
+    if (save) setPref('folderColumns', prefs.folderColumns);
   },
-  toggle(id: string) {
-    const cur = Columns.shown();
+  own: (path: string) => !!prefs.folderColumns?.[path],
+  inherit(path: string) {
+    const { [path]: _, ...rest } = prefs.folderColumns ?? {};
+    setPref('folderColumns', rest);
+  },
+  forAll(path: string) {
+    const { columns, widths } = columnSetOf(path);
+    prefs.columns = columns;
+    prefs.colWidths = widths ?? {};
+    setPref('folderColumns', {});
+  },
+  reset() {
+    prefs.columns = [...DEFAULT_COLUMNS];
+    prefs.colWidths = {};
+    setPref('folderColumns', {});
+  },
+  toggle(path: string, id: string) {
+    const cur = Columns.shown(path);
     if (COL[id]!.fixed) return;
-    Columns.set(cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]);
+    Columns.put(path, { columns: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
   },
   // Sorting by any column: the four classic keys keep their own comparers, the rest compare numbers or text.
   comparer(sort: string): Comparer | null {
@@ -228,5 +263,5 @@ export const Columns = {
     return (a, b) => byName(String(c.value(a, '')), String(c.value(b, '')));
   },
   // The fs/meta columns the panel has to ask for: the visible ones and the one it sorts by.
-  metaWanted: (sort: string, extra: string[] = []) => [...new Set([...Columns.visible(), sort, ...extra])].filter((id) => COL[id]?.meta),
+  metaWanted: (path: string, sort: string, extra: string[] = []) => [...new Set([...Columns.visible(path), sort, ...extra])].filter((id) => COL[id]?.meta),
 };

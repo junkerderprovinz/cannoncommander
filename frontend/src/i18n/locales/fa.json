@@ -4035,6 +4035,8 @@
     "openTab": "باز کردن در زبانهٔ تازه",
     "chooseColumns": "انتخاب ستون‌ها",
     "resetColumns": "بازگرداندن پیش‌فرض",
+    "applyColumnsToAll": "اعمال برای همه پوشه‌ها",
+    "resetFolderColumns": "بازنشانی ستون‌های این پوشه",
     "internalLink": "رونوشت پیوند درونی",
     "addBookmark": "افزودن به‌عنوان میان‌بر"
   },

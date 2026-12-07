@@ -4177,6 +4177,8 @@
     "openTab": "Otvori u novoj kartici",
     "chooseColumns": "Odaberi stupce",
     "resetColumns": "Vrati zadano",
+    "applyColumnsToAll": "Primijeni na sve mape",
+    "resetFolderColumns": "Vrati stupce ove mape",
     "internalLink": "Kopiraj internu poveznicu",
     "addBookmark": "Dodaj kao prečac"
   },

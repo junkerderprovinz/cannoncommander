@@ -4319,6 +4319,8 @@
     "openTab": "Відкрити в новій вкладці",
     "chooseColumns": "Вибрати стовпці",
     "resetColumns": "Відновити типові",
+    "applyColumnsToAll": "Застосувати до всіх тек",
+    "resetFolderColumns": "Скинути стовпці цієї теки",
     "internalLink": "Копіювати внутрішнє посилання",
     "addBookmark": "Додати як ярлик"
   },

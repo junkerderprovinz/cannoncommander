@@ -4035,6 +4035,8 @@
     "openTab": "Åpne i ny fane",
     "chooseColumns": "Velg kolonner",
     "resetColumns": "Gjenopprett standard",
+    "applyColumnsToAll": "Bruk for alle mapper",
+    "resetFolderColumns": "Tilbakestill kolonnene i denne mappen",
     "internalLink": "Kopier intern lenke",
     "addBookmark": "Legg til som snarvei"
   },

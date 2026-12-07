@@ -4319,6 +4319,8 @@
     "openTab": "Открыть в новой вкладке",
     "chooseColumns": "Выбрать столбцы",
     "resetColumns": "Восстановить по умолчанию",
+    "applyColumnsToAll": "Применить ко всем папкам",
+    "resetFolderColumns": "Сбросить столбцы этой папки",
     "internalLink": "Копировать внутреннюю ссылку",
     "addBookmark": "Добавить как ярлык"
   },

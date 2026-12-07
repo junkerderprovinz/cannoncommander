@@ -1,12 +1,15 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '@/api/client';
-import { menu } from '@/core/menu';
+import { menu, type MenuItem } from '@/core/menu';
+import { prefs } from '@/core/prefs';
+import { t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
 import type { Entry } from './entries';
 import { useListing } from '@/stores/listing';
 import { endDriveName, namingDrive } from './driveNames';
-import { addListMenuItems, folderItems, listMenu, rowMenu } from './menus';
+import { Columns, DEFAULT_COLUMNS } from './columns';
+import { addListMenuItems, columnMenu, folderItems, listMenu, rowMenu } from './menus';
 
 vi.mock('@/core/menu', () => ({ menu: vi.fn() }));
 
@@ -74,5 +77,34 @@ describe('folder menu', () => {
     expect(folderItems('/D').map((k) => k.id)).not.toContain('driveRename');
     expect(folderItems('/net', 'tree').map((k) => k.id)).not.toContain('driveRename');
     endDriveName();
+  });
+});
+
+describe('column menu', () => {
+  const entry = (label: string) => {
+    columnMenu(10, 20);
+    return (vi.mocked(menu).mock.calls.at(-1)![2] as MenuItem[]).find((it) => it.label === label)!;
+  };
+
+  it("makes the columns of the active panel's folder those of every folder", () => {
+    const F = usePanels();
+    F.T().path = '/mnt/user/musik';
+    Columns.put('/mnt/user/musik', { columns: ['track', 'name'] });
+    entry(t('ctx.applyColumnsToAll')).run!();
+    expect(prefs.columns).toEqual(['track', 'name']);
+    expect(prefs.folderColumns).toEqual({});
+    Columns.reset();
+  });
+
+  it('gives the folder back the columns of the folder above, and offers that only to a folder with its own', () => {
+    const F = usePanels();
+    F.T().path = '/mnt/user/musik';
+    expect(entry(t('ctx.resetFolderColumns')).disabled).toBe(true);
+    Columns.put('/mnt/user/musik', { columns: ['track', 'name'] });
+    const reset = entry(t('ctx.resetFolderColumns'));
+    expect(reset.disabled).toBe(false);
+    reset.run!();
+    expect(Columns.shown('/mnt/user/musik')).toEqual(DEFAULT_COLUMNS);
+    Columns.reset();
   });
 });

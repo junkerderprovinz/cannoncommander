@@ -94,13 +94,19 @@ export function registerFileActions() {
     Object.assign(tab, { flat: !tab.flat, cursor: 0, marked: new Set() });
   } });
   action('columns', { label: tl('actions.columns'), g: 'IconSliders', run: () => {
-    const cur = Columns.shown(), on = reactive(new Set(cur));
+    const path = F.T().path, cur = Columns.shown(path), on = reactive(new Set(cur));
+    const picked = () => [...cur.filter((id) => on.has(id)), ...[...on].filter((id) => !cur.includes(id))];
     win({
       title: t('files.columnsTitle'), wide: true, body: ColumnsBody, props: { on },
       foot: [
         { start: t('files.columnsHint') },
         { label: t('ctx.resetColumns'), g: 'IconRefresh', run: () => Columns.reset() },
-        { label: t('files.apply'), g: 'IconApply', primary: true, run: () => Columns.set([...cur.filter((id) => on.has(id)), ...[...on].filter((id) => !cur.includes(id))]) },
+        { label: t('ctx.resetFolderColumns'), g: 'IconUndo', disabled: !Columns.own(path), run: () => Columns.inherit(path) },
+        { label: t('ctx.applyColumnsToAll'), g: 'IconApply', run: () => {
+          Columns.put(path, { columns: picked() });
+          Columns.forAll(path);
+        } },
+        { label: t('files.apply'), g: 'IconApply', primary: true, run: () => Columns.put(path, { columns: picked() }) },
       ],
     });
   } });

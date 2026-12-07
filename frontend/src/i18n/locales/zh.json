@@ -3893,6 +3893,8 @@
     "openTab": "在新标签页中打开",
     "chooseColumns": "选择列",
     "resetColumns": "恢复默认",
+    "applyColumnsToAll": "应用到所有文件夹",
+    "resetFolderColumns": "重置此文件夹的列",
     "internalLink": "复制内部链接",
     "addBookmark": "添加为书签"
   },

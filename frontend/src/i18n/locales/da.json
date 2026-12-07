@@ -4035,6 +4035,8 @@
     "openTab": "Åbn i en ny fane",
     "chooseColumns": "Vælg kolonner",
     "resetColumns": "Gendan standard",
+    "applyColumnsToAll": "Anvend på alle mapper",
+    "resetFolderColumns": "Nulstil kolonnerne i denne mappe",
     "internalLink": "Kopiér internt link",
     "addBookmark": "Tilføj som genvej"
   },

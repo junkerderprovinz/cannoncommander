@@ -4603,6 +4603,8 @@
     "openTab": "الفتح في تبويب جديد",
     "chooseColumns": "اختيار الأعمدة",
     "resetColumns": "استعادة الافتراضي",
+    "applyColumnsToAll": "تطبيق على كل المجلدات",
+    "resetFolderColumns": "إعادة تعيين أعمدة هذا المجلد",
     "internalLink": "نسخ الرابط الداخلي",
     "addBookmark": "الإضافة كاختصار"
   },

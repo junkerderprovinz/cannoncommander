@@ -4035,6 +4035,8 @@
     "openTab": "Opna í nýjum flipa",
     "chooseColumns": "Velja dálka",
     "resetColumns": "Endurheimta sjálfgefið",
+    "applyColumnsToAll": "Nota fyrir allar möppur",
+    "resetFolderColumns": "Endurstilla dálka þessarar möppu",
     "internalLink": "Afrita innri tengil",
     "addBookmark": "Bæta við sem flýtileið"
   },

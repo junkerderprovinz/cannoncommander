@@ -35,7 +35,7 @@ export default function setup() {
       p.panels.forEach((x, i) => Object.assign(F.P(i), { cur: x.cur, tabs: x.tabs.map(newTab) }));
       setPref('dual', p.dual);
       w.close();
-      Columns.set(p.columns);
+      Columns.put(F.T().path, { columns: p.columns });
       toast(t('profiles.loaded', { name: p.name }));
     };
     const drop = (p: Profile) => tools.deleteProfile(p.id).then(() => { st.list = st.list.filter((x) => x !== p); }, warn);
@@ -45,7 +45,7 @@ export default function setup() {
         const name = st.name.trim();
         if (!name) { toast(t('profiles.nameFirst'), 'warn'); return false; }
         const panels = F.panels.map((p) => ({ cur: p.cur, tabs: p.tabs.map((tab) => tab.path) }));
-        tools.saveProfile({ name, columns: Columns.shown(), dual: !!prefs.dual, panels }).then(() => toast(t('profiles.savedOne', { name })), warn);
+        tools.saveProfile({ name, columns: Columns.shown(F.T().path), dual: !!prefs.dual, panels }).then(() => toast(t('profiles.savedOne', { name })), warn);
         return true;
       } }],
     });

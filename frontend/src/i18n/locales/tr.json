@@ -4035,6 +4035,8 @@
     "openTab": "Yeni sekmede aç",
     "chooseColumns": "Sütunları seç",
     "resetColumns": "Varsayılanları geri yükle",
+    "applyColumnsToAll": "Tüm klasörlere uygula",
+    "resetFolderColumns": "Bu klasörün sütunlarını sıfırla",
     "internalLink": "İç bağlantıyı kopyala",
     "addBookmark": "Kısayol olarak ekle"
   },

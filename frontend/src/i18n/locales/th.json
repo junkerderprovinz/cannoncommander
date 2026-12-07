@@ -3893,6 +3893,8 @@
     "openTab": "เปิดในแท็บใหม่",
     "chooseColumns": "เลือกคอลัมน์",
     "resetColumns": "คืนค่าเริ่มต้น",
+    "applyColumnsToAll": "ใช้กับทุกโฟลเดอร์",
+    "resetFolderColumns": "รีเซ็ตคอลัมน์ของโฟลเดอร์นี้",
     "internalLink": "คัดลอกลิงก์ภายใน",
     "addBookmark": "เพิ่มเป็นทางลัด"
   },

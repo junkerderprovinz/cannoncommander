@@ -274,6 +274,8 @@
     "openTab": "In neuem Tab öffnen",
     "chooseColumns": "Spalten wählen",
     "resetColumns": "Standard wiederherstellen",
+    "applyColumnsToAll": "Für alle Ordner übernehmen",
+    "resetFolderColumns": "Spalten dieses Ordners zurücksetzen",
     "internalLink": "Internen Link kopieren",
     "addBookmark": "Als Verknüpfung anlegen"
   },

@@ -4177,6 +4177,8 @@
     "openTab": "Abrir en una pestaña nueva",
     "chooseColumns": "Elegir columnas",
     "resetColumns": "Restablecer valores predeterminados",
+    "applyColumnsToAll": "Aplicar a todas las carpetas",
+    "resetFolderColumns": "Restablecer las columnas de esta carpeta",
     "internalLink": "Copiar enlace interno",
     "addBookmark": "Crear acceso directo"
   },

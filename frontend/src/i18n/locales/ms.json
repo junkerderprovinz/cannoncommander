@@ -3893,6 +3893,8 @@
     "openTab": "Buka dalam tab baharu",
     "chooseColumns": "Pilih lajur",
     "resetColumns": "Pulihkan lalai",
+    "applyColumnsToAll": "Guna untuk semua folder",
+    "resetFolderColumns": "Set semula lajur folder ini",
     "internalLink": "Salin pautan dalaman",
     "addBookmark": "Tambah sebagai pintasan"
   },

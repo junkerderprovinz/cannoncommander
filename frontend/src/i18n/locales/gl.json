@@ -4035,6 +4035,8 @@
     "openTab": "Abrir nunha pestana nova",
     "chooseColumns": "Escoller columnas",
     "resetColumns": "Restablecer o predeterminado",
+    "applyColumnsToAll": "Aplicar a todos os cartafoles",
+    "resetFolderColumns": "Restablecer as columnas deste cartafol",
     "internalLink": "Copiar a ligazón interna",
     "addBookmark": "Engadir como atallo"
   },

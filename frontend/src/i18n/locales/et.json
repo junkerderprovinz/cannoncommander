@@ -4035,6 +4035,8 @@
     "openTab": "Ava uuel vahekaardil",
     "chooseColumns": "Vali veerud",
     "resetColumns": "Taasta vaikimisi",
+    "applyColumnsToAll": "Rakenda kõigile kaustadele",
+    "resetFolderColumns": "Lähtesta selle kausta veerud",
     "internalLink": "Kopeeri sisemine link",
     "addBookmark": "Lisa otseteena"
   },

@@ -274,6 +274,8 @@
     "openTab": "Open in a new tab",
     "chooseColumns": "Choose columns",
     "resetColumns": "Restore defaults",
+    "applyColumnsToAll": "Apply to all folders",
+    "resetFolderColumns": "Reset this folder's columns",
     "internalLink": "Copy internal link",
     "addBookmark": "Add as shortcut"
   },

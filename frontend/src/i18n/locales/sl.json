@@ -4319,6 +4319,8 @@
     "openTab": "Odpri v novem zavihku",
     "chooseColumns": "Izberi stolpce",
     "resetColumns": "Obnovi privzeto",
+    "applyColumnsToAll": "Uporabi za vse mape",
+    "resetFolderColumns": "Ponastavi stolpce te mape",
     "internalLink": "Kopiraj notranjo povezavo",
     "addBookmark": "Dodaj kot bližnjico"
   },

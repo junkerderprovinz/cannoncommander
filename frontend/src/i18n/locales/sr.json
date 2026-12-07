@@ -4177,6 +4177,8 @@
     "openTab": "Отвори у новој картици",
     "chooseColumns": "Изабери колоне",
     "resetColumns": "Врати подразумевано",
+    "applyColumnsToAll": "Примени на све фасцикле",
+    "resetFolderColumns": "Врати колоне ове фасцикле",
     "internalLink": "Копирај интерни линк",
     "addBookmark": "Додај као пречицу"
   },

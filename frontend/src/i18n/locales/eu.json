@@ -4026,6 +4026,8 @@
     "openTab": "Ireki fitxa berri batean",
     "chooseColumns": "Aukeratu zutabeak",
     "resetColumns": "Berrezarri lehenetsiak",
+    "applyColumnsToAll": "Aplikatu karpeta guztiei",
+    "resetFolderColumns": "Berrezarri karpeta honen zutabeak",
     "internalLink": "Kopiatu barne-esteka",
     "addBookmark": "Gehitu lasterbide gisa"
   },

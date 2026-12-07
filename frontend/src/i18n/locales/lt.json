@@ -4319,6 +4319,8 @@
     "openTab": "Atidaryti naujame skirtuke",
     "chooseColumns": "Rinktis stulpelius",
     "resetColumns": "Atkurti numatytuosius",
+    "applyColumnsToAll": "Taikyti visiems aplankams",
+    "resetFolderColumns": "Atkurti šio aplanko stulpelius",
     "internalLink": "Kopijuoti vidinę nuorodą",
     "addBookmark": "Sukurti kaip nuorodą"
   },

@@ -4035,6 +4035,8 @@
     "openTab": "In een nieuw tabblad openen",
     "chooseColumns": "Kolommen kiezen",
     "resetColumns": "Standaard herstellen",
+    "applyColumnsToAll": "Toepassen op alle mappen",
+    "resetFolderColumns": "Kolommen van deze map herstellen",
     "internalLink": "Interne link kopiëren",
     "addBookmark": "Als snelkoppeling toevoegen"
   },

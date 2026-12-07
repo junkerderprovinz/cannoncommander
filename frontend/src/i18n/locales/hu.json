@@ -4035,6 +4035,8 @@
     "openTab": "Megnyitás új lapon",
     "chooseColumns": "Oszlopok kiválasztása",
     "resetColumns": "Alapértelmezés visszaállítása",
+    "applyColumnsToAll": "Alkalmazás minden mappára",
+    "resetFolderColumns": "A mappa oszlopainak visszaállítása",
     "internalLink": "Belső hivatkozás másolása",
     "addBookmark": "Hozzáadás parancsikonként"
   },

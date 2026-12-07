@@ -4177,6 +4177,8 @@
     "openTab": "Obre en una pestanya nova",
     "chooseColumns": "Tria les columnes",
     "resetColumns": "Restaura els valors per defecte",
+    "applyColumnsToAll": "Aplica a totes les carpetes",
+    "resetFolderColumns": "Restableix les columnes d'aquesta carpeta",
     "internalLink": "Copia l'enllaç intern",
     "addBookmark": "Crea com a drecera"
   },

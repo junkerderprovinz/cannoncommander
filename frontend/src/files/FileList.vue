@@ -35,7 +35,7 @@ const v = computed(() => F.viewOf(tab.value));
 const grid = computed(() => CARD_VIEWS.includes(v.value));
 const tile = computed(() => (CARD_STEPS.some(([id]) => id === v.value) ? F.tileOf(tab.value) : undefined));
 const thumb = computed(() => thumbSize(tile.value, devicePixelRatio));
-const visible = computed(() => Columns.visible());
+const visible = computed(() => Columns.visible(tab.value.path));
 const group = computed(() => F.groupOf(tab.value));
 const heads = computed(() => groupHeads(list.value, group.value, now()));
 const groupName = (name: string) => t(`groups.${name}`);
@@ -216,7 +216,7 @@ watch(() => [tab.value.cursor, props.i === F.active] as const, async ([cursor, a
 // The rows on screen and the columns shown decide what fs/meta is asked for; sorting by such a column needs all rows.
 const metaCols = computed(() => {
   const extra = v.value === 'content' ? ['dimensions', 'duration', 'pages'] : grid.value ? ['duration'] : [];
-  return ROW_VIEWS.includes(v.value) ? Columns.metaWanted(tab.value.sort, extra) : [...new Set([...extra, tab.value.sort])].filter((id) => COL[id]?.meta);
+  return ROW_VIEWS.includes(v.value) ? Columns.metaWanted(tab.value.path, tab.value.sort, extra) : [...new Set([...extra, tab.value.sort])].filter((id) => COL[id]?.meta);
 });
 watch([() => drawn.value, metaCols], () => {
   if (!metaCols.value.length) return;
@@ -318,7 +318,7 @@ function onHeadDown(e: PointerEvent) {
     document.documentElement.classList.add('col-sizing');
   } else {
     const h = target.closest<HTMLElement>('.lh');
-    if (h && h.dataset.colid !== 'name') Object.assign(colDrag, { id: h.dataset.colid!, x: e.clientX, moved: false });
+    if (h) Object.assign(colDrag, { id: h.dataset.colid!, x: e.clientX, moved: false });
   }
   addEventListener('pointermove', onHeadMove);
   addEventListener('pointerup', onHeadUp, { once: true });
@@ -328,7 +328,8 @@ function onHeadMove(e: PointerEvent) {
     if (!colSize.moved && Math.abs(e.clientX - colSize.x) < 3) return;
     colSize.moved = true;
     const by = (e.clientX - colSize.x) * (document.documentElement.dir === 'rtl' ? -1 : 1) / REM();
-    prefs.colWidths = Columns.lineMoved(colSize.id, colSize.next, colSize.start, by);
+    const path = tab.value.path;
+    Columns.put(path, { widths: Columns.lineMoved(path, colSize.id, colSize.next, colSize.start, by) }, false);
     return;
   }
   if (!colDrag.id || (!colDrag.moved && Math.abs(e.clientX - colDrag.x) < 6)) return;
@@ -337,17 +338,17 @@ function onHeadMove(e: PointerEvent) {
     const r = h.getBoundingClientRect();
     return e.clientX >= r.left && e.clientX <= r.right;
   });
-  if (over && over.dataset.colid !== colDrag.id) prefs.columns = Columns.moved(colDrag.id, over.dataset.colid!);
+  if (over && over.dataset.colid !== colDrag.id) Columns.put(tab.value.path, { columns: Columns.moved(tab.value.path, colDrag.id, over.dataset.colid!) }, false);
 }
 function onHeadUp() {
   removeEventListener('pointermove', onHeadMove);
   if (colSize.id) {
     document.documentElement.classList.remove('col-sizing');
-    if (colSize.moved) setPref('colWidths', prefs.colWidths);
+    if (colSize.moved) setPref('folderColumns', prefs.folderColumns);
     colSize.id = '';
   }
   if (colDrag.id) {
-    if (colDrag.moved) setPref('columns', Columns.shown());
+    if (colDrag.moved) setPref('folderColumns', prefs.folderColumns);
     // The click that follows a drag must not sort.
     setTimeout(() => { colDrag.id = ''; colDrag.moved = false; }, 0);
   }
@@ -364,14 +365,15 @@ function fit(left: string, right: string) {
   const label = el.value?.querySelector<HTMLElement>(`.lh[data-colid="${id}"]`), text = label?.querySelector<HTMLElement>('.lh-t');
   const head = label && text ? label.getBoundingClientRect().width - text.clientWidth + text.scrollWidth : 0;
   const widest = Math.max(head, ...cells.map((c) => c.scrollWidth));
-  setPref('colWidths', { ...prefs.colWidths, [id]: Math.max(2.5, Math.ceil((widest / REM() + 0.3) * 4) / 4) });
+  const path = tab.value.path;
+  Columns.put(path, { widths: { ...Columns.widths(path), [id]: Math.max(2.5, Math.ceil((widest / REM() + 0.3) * 4) / 4) } });
 }
 const cutOf = (k: Entry) => !!F.clip?.cut && F.clip.from === tab.value.path && F.clip.items.includes(k.name);
 </script>
 
 <template>
   <div ref="el" class="list" :class="[`view-${v}`, { 'grid-view': grid, zoomed: tile !== undefined, marking: tab.marked.size > 0 }]" tabindex="0"
-    :style="{ '--cols': Columns.template(), '--minw': Columns.minWidth(), '--zoom-tile': shownTile(v, tile) + 'px' }"
+    :style="{ '--cols': Columns.template(tab.path), '--minw': Columns.minWidth(tab.path), '--zoom-tile': shownTile(v, tile) + 'px' }"
     @click="onClick" @contextmenu="onMenu" @scroll.passive="onScroll" @pointerdown="onDown" @dragstart.capture="onDragStart">
     <div v-if="ROW_VIEWS.includes(v)" class="lhead" data-lhead @pointerdown="onHeadDown">
       <button v-for="(id, n) in visible" :key="id" class="lh" :class="{ r: COL[id]!.r, sorted: tab.sort === Columns.sortKey(COL[id]!), moving: colDrag.moved && colDrag.id === id }"

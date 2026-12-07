@@ -4177,6 +4177,8 @@
     "openTab": "פתיחה בלשונית חדשה",
     "chooseColumns": "בחירת עמודות",
     "resetColumns": "שחזור ברירת המחדל",
+    "applyColumnsToAll": "החלה על כל התיקיות",
+    "resetFolderColumns": "איפוס העמודות של תיקייה זו",
     "internalLink": "העתקת קישור פנימי",
     "addBookmark": "הוספה כקיצור דרך"
   },

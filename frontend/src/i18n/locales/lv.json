@@ -4177,6 +4177,8 @@
     "openTab": "Atvērt jaunā cilnē",
     "chooseColumns": "Izvēlēties kolonnas",
     "resetColumns": "Atjaunot noklusējumu",
+    "applyColumnsToAll": "Lietot visām mapēm",
+    "resetFolderColumns": "Atiestatīt šīs mapes kolonnas",
     "internalLink": "Kopēt iekšējo saiti",
     "addBookmark": "Izveidot kā saīsni"
   },

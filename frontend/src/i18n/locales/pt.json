@@ -4177,6 +4177,8 @@
     "openTab": "Abrir num novo separador",
     "chooseColumns": "Escolher colunas",
     "resetColumns": "Repor predefinições",
+    "applyColumnsToAll": "Aplicar a todas as pastas",
+    "resetFolderColumns": "Repor as colunas desta pasta",
     "internalLink": "Copiar ligação interna",
     "addBookmark": "Criar como atalho"
   },

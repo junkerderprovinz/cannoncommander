@@ -3893,6 +3893,8 @@
     "openTab": "Mở trong thẻ mới",
     "chooseColumns": "Chọn cột",
     "resetColumns": "Khôi phục mặc định",
+    "applyColumnsToAll": "Áp dụng cho mọi thư mục",
+    "resetFolderColumns": "Đặt lại cột của thư mục này",
     "internalLink": "Sao chép liên kết nội bộ",
     "addBookmark": "Thêm làm lối tắt"
   },

@@ -4035,6 +4035,8 @@
     "openTab": "Avaa uudessa välilehdessä",
     "chooseColumns": "Valitse sarakkeet",
     "resetColumns": "Palauta oletukset",
+    "applyColumnsToAll": "Käytä kaikissa kansioissa",
+    "resetFolderColumns": "Palauta tämän kansion sarakkeet",
     "internalLink": "Kopioi sisäinen linkki",
     "addBookmark": "Lisää pikakuvakkeeksi"
   },

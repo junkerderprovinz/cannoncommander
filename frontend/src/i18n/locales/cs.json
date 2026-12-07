@@ -4319,6 +4319,8 @@
     "openTab": "Otevřít na nové kartě",
     "chooseColumns": "Vybrat sloupce",
     "resetColumns": "Obnovit výchozí",
+    "applyColumnsToAll": "Použít pro všechny složky",
+    "resetFolderColumns": "Obnovit sloupce této složky",
     "internalLink": "Kopírovat interní odkaz",
     "addBookmark": "Přidat jako zkratku"
   },

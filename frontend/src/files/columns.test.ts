@@ -66,13 +66,15 @@ describe('columns', () => {
   });
 });
 
+const HERE = '/mnt/user';
+
 describe('list width', () => {
   // At 1600 px with the sidebar, two panels and the preview pane, a panel's list is 424 px wide, and on a laptop
   // that shows 1536 px it is 392 px.
   it('fits the default columns beside the sidebar and the preview pane, eliding the name', () => {
     shell.width = 1536;
     Columns.reset();
-    expect(parseFloat(Columns.minWidth()) * 16).toBeLessThanOrEqual(392);
+    expect(parseFloat(Columns.minWidth(HERE)) * 16).toBeLessThanOrEqual(392);
   });
 });
 
@@ -87,31 +89,37 @@ describe('a name with a width of its own', () => {
   });
 
   it('fills the row until somebody drags it', () => {
-    expect(Columns.template()).toBe('minmax(0, 1fr) 6.5rem 7.5rem');
+    expect(Columns.template(HERE)).toBe('minmax(0, 1fr) 6.5rem 7.5rem');
   });
 
   it('keeps its width and lets the last column take the rest of the row', () => {
     prefs.colWidths = { name: 20 };
-    expect(Columns.template()).toBe('20rem 6.5rem minmax(7.5rem, 1fr)');
+    expect(Columns.template(HERE)).toBe('20rem 6.5rem minmax(7.5rem, 1fr)');
     prefs.colWidths = { name: 20, modified: 9 };
-    expect(Columns.template()).toBe('20rem 6.5rem minmax(9rem, 1fr)');
+    expect(Columns.template(HERE)).toBe('20rem 6.5rem minmax(9rem, 1fr)');
+  });
+
+  it('fills the row from its own width up when it stands last', () => {
+    prefs.columns = ['size', 'modified', 'name'];
+    prefs.colWidths = { name: 20 };
+    expect(Columns.template(HERE)).toBe('6.5rem 7.5rem minmax(20rem, 1fr)');
   });
 
   it('fills the row from its own width up when it stands alone', () => {
     prefs.columns = ['name'];
     prefs.colWidths = { name: 20 };
-    expect(Columns.template()).toBe('minmax(20rem, 1fr)');
+    expect(Columns.template(HERE)).toBe('minmax(20rem, 1fr)');
   });
 
   it('counts in full in the list width, so a wide name scrolls the list sideways', () => {
     prefs.colWidths = { name: 20 };
-    expect(Columns.minWidth()).toBe('37rem');
+    expect(Columns.minWidth(HERE)).toBe('37rem');
   });
 
   it('fills a phone again, beside the size alone', () => {
     shell.width = 500;
     prefs.colWidths = { name: 30 };
-    expect(Columns.template()).toBe('minmax(0, 1fr) 6.5rem');
+    expect(Columns.template(HERE)).toBe('minmax(0, 1fr) 6.5rem');
   });
 });
 
@@ -128,52 +136,143 @@ describe('dragging the line between two columns', () => {
   const start = { size: 6.5, modified: 7.5, type: 8.5 };
 
   it('moves just that line: one column gains what the other gives up', () => {
-    expect(Columns.lineMoved('size', 'modified', start, 1.25)).toMatchObject({ size: 7.75, modified: 6.25 });
-    expect(Columns.lineMoved('size', 'modified', start, -2)).toMatchObject({ size: 4.5, modified: 9.5 });
+    expect(Columns.lineMoved(HERE, 'size', 'modified', start, 1.25)).toMatchObject({ size: 7.75, modified: 6.25 });
+    expect(Columns.lineMoved(HERE, 'size', 'modified', start, -2)).toMatchObject({ size: 4.5, modified: 9.5 });
   });
 
   it('widens and narrows the name on its own, leaving the column beside it as it was', () => {
     const named = { ...start, name: 20 };
-    expect(Columns.lineMoved('name', 'size', named, 15)).toEqual({ name: 35 });
-    expect(Columns.lineMoved('name', 'size', named, -8)).toEqual({ name: 12 });
+    expect(Columns.lineMoved(HERE, 'name', 'size', named, 15)).toEqual({ name: 35 });
+    expect(Columns.lineMoved(HERE, 'name', 'size', named, -8)).toEqual({ name: 12 });
   });
 
   it('stops where a column would get narrower than a short label', () => {
-    expect(Columns.lineMoved('size', 'modified', start, 9)).toMatchObject({ size: 11.5, modified: 2.5 });
-    expect(Columns.lineMoved('size', 'modified', start, -9)).toMatchObject({ size: 2.5, modified: 11.5 });
-    expect(Columns.lineMoved('name', 'size', { ...start, name: 20 }, -30)).toEqual({ name: 7 });
+    expect(Columns.lineMoved(HERE, 'size', 'modified', start, 9)).toMatchObject({ size: 11.5, modified: 2.5 });
+    expect(Columns.lineMoved(HERE, 'size', 'modified', start, -9)).toMatchObject({ size: 2.5, modified: 11.5 });
+    expect(Columns.lineMoved(HERE, 'name', 'size', { ...start, name: 20 }, -30)).toEqual({ name: 7 });
   });
 
   it('keeps the widths in quarter rems', () => {
-    expect(Columns.lineMoved('size', 'modified', start, 0.3)).toMatchObject({ size: 6.75, modified: 7.25 });
+    expect(Columns.lineMoved(HERE, 'size', 'modified', start, 0.3)).toMatchObject({ size: 6.75, modified: 7.25 });
   });
 });
 
 describe('moving a column by its header', () => {
   afterEach(() => {
-    prefs.columns = [...DEFAULT_COLUMNS];
-    prefs.colWidths = {};
+    Columns.reset();
   });
 
   it('puts a column where the one it is dropped on stood', () => {
     prefs.columns = ['name', 'size', 'modified', 'type'];
-    expect(Columns.moved('modified', 'size')).toEqual(['name', 'modified', 'size', 'type']);
-    expect(Columns.moved('size', 'type')).toEqual(['name', 'modified', 'type', 'size']);
+    expect(Columns.moved(HERE, 'modified', 'size')).toEqual(['name', 'modified', 'size', 'type']);
+    expect(Columns.moved(HERE, 'size', 'type')).toEqual(['name', 'modified', 'type', 'size']);
   });
 
-  it('keeps the name first, as file managers do', () => {
-    prefs.columns = ['name', 'size', 'modified'];
-    expect(Columns.moved('modified', 'name')).toEqual(['name', 'size', 'modified']);
-    expect(Columns.moved('name', 'modified')).toEqual(['name', 'size', 'modified']);
-    prefs.columns = ['size', 'name', 'modified'];
-    expect(Columns.shown()).toEqual(['name', 'size', 'modified']);
+  it('moves the name like any other column, so the track number can stand before it', () => {
+    prefs.columns = ['name', 'track', 'title'];
+    expect(Columns.moved(HERE, 'track', 'name')).toEqual(['track', 'name', 'title']);
+    expect(Columns.moved(HERE, 'name', 'title')).toEqual(['track', 'title', 'name']);
+    prefs.columns = ['track', 'name', 'title'];
+    expect(Columns.shown(HERE)).toEqual(['track', 'name', 'title']);
+  });
+
+  it('always shows the name, even in a set without it', () => {
+    prefs.columns = ['size', 'modified'];
+    expect(Columns.shown(HERE)).toEqual(['name', 'size', 'modified']);
+    prefs.columns = ['name', 'size'];
+    Columns.toggle(HERE, 'name');
+    expect(Columns.shown(HERE)).toEqual(['name', 'size']);
   });
 
   it('gives back the default order and widths', () => {
     prefs.columns = ['name', 'modified', 'size'];
     prefs.colWidths = { size: 9, modified: 4 };
     Columns.reset();
-    expect(Columns.shown()).toEqual(DEFAULT_COLUMNS);
+    expect(Columns.shown(HERE)).toEqual(DEFAULT_COLUMNS);
     expect(prefs.colWidths).toEqual({});
+  });
+});
+
+describe('columns of a folder', () => {
+  const MUSIC = '/mnt/user/musik', ALBUM = '/mnt/user/musik/Dido/No Angel';
+  afterEach(() => {
+    Columns.reset();
+  });
+
+  it('come from the general set while no folder has its own', () => {
+    prefs.columns = ['name', 'size', 'track'];
+    prefs.colWidths = { size: 9 };
+    expect(Columns.shown(ALBUM)).toEqual(['name', 'size', 'track']);
+    expect(Columns.width(ALBUM, 'size')).toBe('9rem');
+  });
+
+  it('stay with the folder they were changed in and pass to its subfolders', () => {
+    Columns.put(MUSIC, { columns: ['track', 'name', 'title'] });
+    expect(Columns.shown(MUSIC)).toEqual(['track', 'name', 'title']);
+    expect(Columns.shown(ALBUM)).toEqual(['track', 'name', 'title']);
+    expect(Columns.shown('/mnt/user/filme')).toEqual(DEFAULT_COLUMNS);
+    expect(Columns.shown('/mnt/user')).toEqual(DEFAULT_COLUMNS);
+    expect(prefs.columns).toEqual(DEFAULT_COLUMNS);
+  });
+
+  it('come from the nearest folder above that has its own', () => {
+    Columns.put('/mnt/user', { columns: ['name', 'type'] });
+    Columns.put(MUSIC, { columns: ['track', 'name'] });
+    expect(Columns.shown(ALBUM)).toEqual(['track', 'name']);
+    expect(Columns.shown('/mnt/user/filme/Sintel (2010)')).toEqual(['name', 'type']);
+    expect(Columns.shown('/mnt')).toEqual(DEFAULT_COLUMNS);
+  });
+
+  it('start from the set the folder had, so a new width keeps the order and an order keeps the widths', () => {
+    prefs.columns = ['name', 'size', 'track'];
+    prefs.colWidths = { size: 9 };
+    Columns.put(MUSIC, { widths: { ...Columns.widths(MUSIC), track: 3 } });
+    expect(Columns.shown(ALBUM)).toEqual(['name', 'size', 'track']);
+    expect(Columns.widths(ALBUM)).toEqual({ size: 9, track: 3 });
+    Columns.put(ALBUM, { columns: Columns.moved(ALBUM, 'track', 'name') });
+    expect(Columns.shown(ALBUM)).toEqual(['track', 'name', 'size']);
+    expect(Columns.widths(ALBUM)).toEqual({ size: 9, track: 3 });
+    expect(prefs.colWidths).toEqual({ size: 9 });
+  });
+
+  it('take their widths for dragging the line from the folder', () => {
+    Columns.put(MUSIC, { widths: { name: 20 } });
+    expect(Columns.template(ALBUM)).toBe('20rem 6.5rem minmax(7.5rem, 1fr)');
+    expect(Columns.template('/mnt/user/filme')).toBe('minmax(0, 1fr) 6.5rem 7.5rem');
+    expect(Columns.lineMoved(ALBUM, 'size', 'modified', { size: 6.5, modified: 7.5 }, 1)).toEqual({ name: 20, size: 7.5, modified: 6.5 });
+  });
+
+  it('switch a column on and off in the folder alone', () => {
+    Columns.toggle(MUSIC, 'track');
+    expect(Columns.shown(ALBUM)).toEqual([...DEFAULT_COLUMNS, 'track']);
+    expect(Columns.shown('/mnt/user/filme')).toEqual(DEFAULT_COLUMNS);
+  });
+
+  it('become the set of every folder when taken for all folders', () => {
+    Columns.put('/mnt/user', { columns: ['name', 'type'] });
+    Columns.put(MUSIC, { columns: ['track', 'name'], widths: { track: 3 } });
+    Columns.forAll(ALBUM);
+    expect(prefs.columns).toEqual(['track', 'name']);
+    expect(prefs.colWidths).toEqual({ track: 3 });
+    expect(prefs.folderColumns).toEqual({});
+    expect(Columns.shown('/mnt/user/filme')).toEqual(['track', 'name']);
+  });
+
+  it('follow the folder above again once the folder drops its own', () => {
+    Columns.put('/mnt/user', { columns: ['name', 'type'] });
+    Columns.put(MUSIC, { columns: ['track', 'name'] });
+    expect(Columns.own(MUSIC)).toBe(true);
+    expect(Columns.own(ALBUM)).toBe(false);
+    Columns.inherit(MUSIC);
+    expect(Columns.own(MUSIC)).toBe(false);
+    expect(Columns.shown(ALBUM)).toEqual(['name', 'type']);
+  });
+
+  it('all go back to the defaults on a reset', () => {
+    Columns.put(MUSIC, { columns: ['track', 'name'] });
+    prefs.columns = ['name', 'type'];
+    Columns.reset();
+    expect(prefs.folderColumns).toEqual({});
+    expect(Columns.shown(ALBUM)).toEqual(DEFAULT_COLUMNS);
   });
 });

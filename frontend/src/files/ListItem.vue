@@ -70,7 +70,7 @@ const extra = computed(() => ['dimensions', 'duration', 'pages'].map((id) => COL
 <template>
   <div :class="cls" :data-idx="idx" :draggable="!renaming" :data-tip="kind === 'tile' ? k.name : undefined">
     <template v-if="kind === 'row' || kind === 'flow'">
-      <template v-for="id in kind === 'row' ? Columns.visible() : ['name']" :key="id">
+      <template v-for="id in kind === 'row' ? Columns.visible(path) : ['name']" :key="id">
         <span v-if="id === 'name'" class="name">
           <span class="glyph"><RowMark v-if="marked || boxes" :on="marked" /><EntryGlyph v-else :k="k" :folder="folder" :px="16" /></span><DriveNameField v-if="drivePath" :path="drivePath" /><RenameField v-else-if="renaming" :name="k.name" :dir="k.dir" /><span v-else class="t">{{ shownName }}</span>
           <Render v-for="(badge, n) in extend.nameBadges" :key="n" :node="badge(k, path)" />

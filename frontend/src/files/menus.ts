@@ -66,13 +66,16 @@ export const listMenu = (x: number, y: number, shift = false) => open('list', [
 export const tabMenu = (x: number, y: number) => menu(x, y, ['newTab', 'dupTab', 'lockTab', '-', 'closeTab', 'closeOtherTabs']);
 
 export function columnMenu(x: number, y: number) {
+  const path = usePanels().T().path;
   menu(x, y, [
     ...COLUMN_GROUPS.map(([gr, g]) => ({
       label: t(`columnGroups.${gr}`), g,
-      sub: COLUMNS.filter((c) => c.group === gr && !c.fixed).map((c) => ({ label: columnLabel(c.id), checked: () => Columns.shown().includes(c.id), run: () => Columns.toggle(c.id) })),
+      sub: COLUMNS.filter((c) => c.group === gr && !c.fixed).map((c) => ({ label: columnLabel(c.id), checked: () => Columns.shown(path).includes(c.id), run: () => Columns.toggle(path, c.id) })),
     })),
     '-',
     { label: t('ctx.chooseColumns'), g: 'IconSliders', run: () => run('columns') },
+    { label: t('ctx.applyColumnsToAll'), g: 'IconApply', run: () => Columns.forAll(path) },
+    { label: t('ctx.resetFolderColumns'), g: 'IconUndo', disabled: !Columns.own(path), run: () => Columns.inherit(path) },
     { label: t('ctx.resetColumns'), g: 'IconRefresh', run: () => Columns.reset() },
   ]);
 }
