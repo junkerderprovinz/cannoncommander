@@ -37,9 +37,10 @@ finish-args:
 modules:
   # The runtime has no Ghostscript, so it is built here as for the other
   # Linux builds (desktop/modules/sources.json): gs alone, its fonts and init
-  # files compiled in, and the app finds it on the PATH. The language level
-  # is the one freedesktop-sdk builds Ghostscript with, since GCC 15 would
-  # take C23.
+  # files compiled in, and the app finds it on the PATH. The app draws PNG
+  # only, but the PDF interpreter links the RC4 filter the PS devices bring.
+  # The language level is the one freedesktop-sdk builds Ghostscript with,
+  # since GCC 15 would take C23.
   - name: ghostscript
     buildsystem: simple
     build-options:
@@ -47,7 +48,7 @@ modules:
     build-commands:
       - >-
         ./configure --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig
-        --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG
+        --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG,PS
       - make -j$FLATPAK_BUILDER_N_JOBS gs
       - install -Dm755 bin/gs $FLATPAK_DEST/bin/gs
       - install -Dm644 doc/COPYING $FLATPAK_DEST/share/licenses/$FLATPAK_ID/ghostscript/COPYING

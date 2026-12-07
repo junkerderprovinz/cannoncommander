@@ -173,7 +173,7 @@
         {
           "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz",
           "sha256": "caf199e3f233f1290b27d0972d636f66c303355f2353309b7bfddf1edda06b3d",
-          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG && make -j4 gs && strip bin/gs"],
+          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG,PS && make -j4 gs && strip bin/gs"],
           "keep": {
             "ghostscript-10.08.0/bin/gs": "bin",
             "ghostscript-10.08.0/doc/COPYING": ".",
@@ -241,7 +241,7 @@
         {
           "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz",
           "sha256": "caf199e3f233f1290b27d0972d636f66c303355f2353309b7bfddf1edda06b3d",
-          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG && make -j4 gs && strip bin/gs"],
+          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG,PS && make -j4 gs && strip bin/gs"],
           "keep": {
             "ghostscript-10.08.0/bin/gs": "bin",
             "ghostscript-10.08.0/doc/COPYING": ".",
@@ -319,7 +319,7 @@
         {
           "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz",
           "sha256": "caf199e3f233f1290b27d0972d636f66c303355f2353309b7bfddf1edda06b3d",
-          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --host=x86_64-apple-darwin CC='clang -arch x86_64 -mmacosx-version-min=12.0' --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG && make -j4 gs && strip bin/gs"],
+          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --host=x86_64-apple-darwin CC='clang -arch x86_64 -mmacosx-version-min=12.0' --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG,PS && make -j4 gs && strip bin/gs"],
           "keep": {
             "ghostscript-10.08.0/bin/gs": "bin",
             "ghostscript-10.08.0/doc/COPYING": ".",
@@ -397,7 +397,7 @@
         {
           "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz",
           "sha256": "caf199e3f233f1290b27d0972d636f66c303355f2353309b7bfddf1edda06b3d",
-          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --host=aarch64-apple-darwin CC='clang -arch arm64 -mmacosx-version-min=12.0' --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG && make -j4 gs && strip bin/gs"],
+          "build": ["sh", "-c", "cd ghostscript-10.08.0 && ./configure --host=aarch64-apple-darwin CC='clang -arch arm64 -mmacosx-version-min=12.0' --without-x --disable-gtk --disable-cups --disable-dbus --disable-fontconfig --without-libidn --without-libpaper --without-libtiff --without-tesseract --with-drivers=PNG,PS && make -j4 gs && strip bin/gs"],
           "keep": {
             "ghostscript-10.08.0/bin/gs": "bin",
             "ghostscript-10.08.0/doc/COPYING": ".",
