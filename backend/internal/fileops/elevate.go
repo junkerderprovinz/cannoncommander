@@ -3,8 +3,10 @@
 package fileops
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"io"
 	"io/fs"
 	"os"
 	"path"
@@ -155,8 +157,9 @@ func planElevated(ctx context.Context, run *jobs.Run, it jobs.Item, dest ccfs.Lo
 		return op, "", false, err
 	}
 	// A target this item made before it was refused is its own work and is
-	// merged into, as a normal run that was cut off does.
-	if it.Resumed && ours(info, there) {
+	// merged into, as a normal run that was cut off does. A file it made
+	// holds the same bytes, which size and time alone do not show.
+	if it.Resumed && ours(info, there) && (!info.Mode().IsRegular() || equalFiles(src.Real, to.Real)) {
 		op.Replace = true
 		return op, target, false, nil
 	}
@@ -182,6 +185,31 @@ func planElevated(ctx context.Context, run *jobs.Run, it jobs.Item, dest ccfs.Lo
 		target, op.To = path.Join(dest.Path, free), filepath.Join(dest.Real, free)
 	}
 	return op, target, false, nil
+}
+
+// equalFiles reports whether the files at a and b hold the same bytes.
+func equalFiles(a, b string) bool {
+	fa, err := os.Open(a)
+	if err != nil {
+		return false
+	}
+	defer fa.Close()
+	fb, err := os.Open(b)
+	if err != nil {
+		return false
+	}
+	defer fb.Close()
+	ba, bb := make([]byte, 64<<10), make([]byte, 64<<10)
+	for {
+		na, ea := io.ReadFull(fa, ba)
+		nb, eb := io.ReadFull(fb, bb)
+		if !bytes.Equal(ba[:na], bb[:nb]) {
+			return false
+		}
+		if ea != nil || eb != nil {
+			return (ea == io.EOF || ea == io.ErrUnexpectedEOF) && (eb == io.EOF || eb == io.ErrUnexpectedEOF)
+		}
+	}
 }
 
 // leftBehind lists what a normal copy or move of src leaves where it is: part
