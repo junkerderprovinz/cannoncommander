@@ -99,6 +99,14 @@ describe('the quick look', () => {
     expect(frame().querySelector('img')!.getAttribute('src')).toContain('berg.jpg');
   });
 
+  it('goes back to its first size and place on a double click on its name bar', async () => {
+    expect([...place(), ...size()]).toEqual([200, 150, 400, 300]);
+    pointer(frame().querySelector('.ql-name')!, 'dblclick', 300, 160);
+    await nextTick();
+    expect(prefs.quickBox).toBeUndefined();
+    expect([...place(), ...size()]).not.toEqual([200, 150, 400, 300]);
+  });
+
   it('takes the shape of the picture it shows', async () => {
     await picture(1600, 900);
     const [w, h] = size();

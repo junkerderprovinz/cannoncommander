@@ -8,6 +8,8 @@ Four ways to see a file without opening it in another program.
 2. Press ++space++.
 3. ++arrow-left++ and ++arrow-right++ walk through the folder. ++esc++ or ++space++ closes it.
 
+Drag the quick look anywhere and pull its edges to resize it. It opens there next time. A double click on its name bar brings back the size and place it started with.
+
 ![A holiday photo at night shown large over the panels, with its size, dimensions, date, owner and permissions beside it.](../assets/screenshots/quicklook.png)
 
 ## The preview pane {#pane}

@@ -23,6 +23,9 @@ type QuickLook interface {
 	OpenQuickLook(open bool)
 	// ShapeQuickLook fits the window to what it shows.
 	ShapeQuickLook(s Shape)
+	// ResetQuickLook forgets the size and place someone gave the window, so
+	// it shows as it first did, in the middle of the main window.
+	ResetQuickLook()
 }
 
 // Shape is what the quick look fits its window to: Ratio is width over

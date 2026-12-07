@@ -137,6 +137,13 @@ describe('the quick look in a window of its own', () => {
     expect(heard.at(-1)).toEqual({ type: 'close' });
   });
 
+  it('goes back to its first size and place on a double click on its name bar', async () => {
+    await show('notizen.txt');
+    pointer(frame()!.querySelector('.ql-name')!, 'dblclick', 100, 10);
+    await settle();
+    expect(call.mock.calls.some(([path]) => path === '/window/quicklook/reset')).toBe(true);
+  });
+
   it('moves the window when a picture is dragged, and leaves a click alone', async () => {
     await show('strand.jpg');
     const img = frame()!.querySelector('img')!;

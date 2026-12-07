@@ -6438,6 +6438,22 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
       tags: [window]
+  /window/quicklook/reset:
+    post:
+      operationId: windowQuickLookReset
+      summary: Give the quick look's window its first size and place again
+      responses:
+        "204":
+          description: The window shows in the middle of the main window, at its first size.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Not the desktop app (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [window]
   /modules:
     get:
       operationId: modulesGet

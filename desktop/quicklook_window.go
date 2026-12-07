@@ -50,6 +50,8 @@ func (s *shell) OpenQuickLook(open bool) { s.look.Load().open(open) }
 
 func (s *shell) ShapeQuickLook(sh desktop.Shape) { s.look.Load().reshape(sh) }
 
+func (s *shell) ResetQuickLook() { s.look.Load().reset() }
+
 // followQuickLook gives the main window its quick look. It hides while the
 // main window waits in the tray. A hidden window still keeps a Wails app
 // running, so the app ends itself when the main window closes for good. Call
@@ -122,6 +124,20 @@ func (q *quickLook) reshape(s desktop.Shape) {
 		q.pulled = false
 	}
 	if q.wanted {
+		q.show()
+	}
+}
+
+// reset forgets the box someone chose, so lookBox places the window as it
+// first did.
+func (q *quickLook) reset() {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	if err := q.state.update(func(s *State) { s.QuickLook = Bounds{} }); err != nil {
+		log.Printf("could not forget the quick look's place: %v", err)
+	}
+	q.pulled = false
+	if q.shown {
 		q.show()
 	}
 }

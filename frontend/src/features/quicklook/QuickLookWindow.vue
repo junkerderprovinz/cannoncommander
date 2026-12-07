@@ -61,6 +61,12 @@ function press(e: PointerEvent) {
   addEventListener('pointercancel', done);
 }
 
+// A double click on the name bar gives back the size and place the window first had, as on a window's title.
+function reset(e: MouseEvent) {
+  if ((e.target as Element).closest('button')) return;
+  void call('/window/quicklook/reset', { method: 'POST' }).catch(() => {});
+}
+
 function onKey(e: KeyboardEvent) {
   if (!shown.value || typing(e.target) || !lookKey(e.key)) return;
   e.preventDefault();
@@ -83,7 +89,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-if="k" class="ql windowed" :class="{ media, paged, 'with-info': shown?.info }" :style="paged ? { '--ql-page': ratio } : undefined" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
-    <div class="ql-head">
+    <div class="ql-head" @dblclick="reset">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="say({ type: 'close' })" />
     </div>
