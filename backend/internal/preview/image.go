@@ -8,9 +8,11 @@ import (
 	"image"
 	"image/jpeg"
 	"io"
+	"os"
 
 	exif "github.com/dsoprea/go-exif/v3"
 	exifcommon "github.com/dsoprea/go-exif/v3/common"
+	"github.com/junkerderprovinz/cannoncommander/backend/pkg/indexing/iteminfo"
 	"github.com/kovidgoyal/imaging"
 	"github.com/kovidgoyal/imaging/prism/meta/autometa"
 )
@@ -38,6 +40,22 @@ func checkPixels(r io.ReadSeeker) error {
 		return ErrTooManyPixels
 	}
 	return nil
+}
+
+// Fits reports whether the picture at path may be decoded for a preview. A
+// file above LargeFileSizeThreshold qualifies when its header states no more
+// than maxPixels, because the pixels decide what decoding takes, not the bytes.
+func Fits(path string, size int64) bool {
+	if size <= iteminfo.LargeFileSizeThreshold {
+		return true
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	cfg, _, err := image.DecodeConfig(f)
+	return err == nil && int64(cfg.Width)*int64(cfg.Height) <= maxPixels
 }
 
 // firstFrame decodes the first frame of an animation and reports whether r

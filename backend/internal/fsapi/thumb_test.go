@@ -18,6 +18,7 @@ import (
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/adapters/fs/fileutils"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/preview"
+	"github.com/junkerderprovinz/cannoncommander/backend/pkg/indexing/iteminfo"
 )
 
 var startPreviews sync.Once
@@ -89,6 +90,22 @@ func TestThumbOfATIFFIsAPictureBrowsersDraw(t *testing.T) {
 		if ct := rec.Header().Get("Content-Type"); ct != "image/jpeg" && ct != "image/png" {
 			t.Errorf("%s: content type %q", name, ct)
 		}
+	}
+}
+
+// The pixels a picture states decide whether it gets drawn, not the bytes its file takes on disk.
+func TestThumbOfABigFileWithFewPixels(t *testing.T) {
+	withPreviews(t)
+	f := newFixture(t)
+	var buf bytes.Buffer
+	if err := tiff.Encode(&buf, noise(64, 48), nil); err != nil {
+		t.Fatal(err)
+	}
+	buf.Write(make([]byte, iteminfo.LargeFileSizeThreshold))
+	put(t, filepath.Join(f.share, "fotos", "kamera.tif"), buf.Bytes())
+	rec := f.get(t, "jdp", "/fs/thumb", "/mnt/user/fotos/kamera.tif", "size", "large")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("%d %s", rec.Code, rec.Body)
 	}
 }
 

@@ -187,7 +187,7 @@ func previewable(file *iteminfo.ExtendedFileInfo) bool {
 	case file.Type == "image/heic" || file.Type == "image/heif":
 		return file.Size <= iteminfo.LargeFileSizeThreshold && settings.CanConvertImage("heic")
 	case major == "image":
-		return file.Size <= iteminfo.LargeFileSizeThreshold
+		return preview.Fits(file.RealPath, file.Size)
 	case major == "video":
 		return settings.CanConvertVideo(strings.TrimPrefix(ext, "."))
 	case major == "audio":
