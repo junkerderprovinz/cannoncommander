@@ -37,11 +37,13 @@ container installs mupdf-tools from Alpine Linux. Builds with the mupdf tag
 link MuPDF through go-fitz (https://github.com/gen2brain/go-fitz). The source
 of every MuPDF release is at https://mupdf.com/releases.
 
-The desktop app for Windows brings Ghostscript (https://ghostscript.com),
-Copyright Artifex Software, Inc., licensed under the GNU Affero General Public
-License v3.0 or later. Its licence comes with it as COPYING in the ghostscript
-module. The container installs Ghostscript from Alpine Linux. The source of
-every Ghostscript release is at
+The desktop app brings Ghostscript (https://ghostscript.com), Copyright
+Artifex Software, Inc., licensed under the GNU Affero General Public License
+v3.0 or later. Its licence comes with it as COPYING in the ghostscript module,
+and in the Flatpak under share/licenses. Windows takes Artifex's own build.
+Linux, macOS and the Flatpak build gs from Artifex's source tarball. The
+container installs Ghostscript from Alpine Linux. The source of every
+Ghostscript release is at
 https://github.com/ArtifexSoftware/ghostpdl-downloads/releases, under the tag
 of the version desktop/modules/sources.json names.
 

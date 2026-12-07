@@ -49,7 +49,7 @@ Once a day the app looks for a new release, checks the download against the rele
 
 ## Helper programs {#helpers}
 
-The app brings ffmpeg for thumbnails and videos, 7-Zip for 7z archives and MuPDF for PDF pages. On Windows it also brings Ghostscript for EPS and PostScript files. On Linux and macOS it uses the Ghostscript installed on the computer, if there is one. On Windows and Linux the helper programs come as a download of their own, which the installer fetches and every update renews. A Mac has them inside the app. If one goes missing, **Settings > Info** fetches it again.
+The app brings ffmpeg for thumbnails and videos, 7-Zip for 7z archives, MuPDF for PDF pages and Ghostscript for EPS and PostScript files. The Flatpak has its own Ghostscript built in. On Windows and Linux the helper programs come as a download of their own, which the installer fetches and every update renews. A Mac has them inside the app. If one goes missing, **Settings > Info** fetches it again.
 
 To pack RAR archives the app uses WinRAR, or `rar` on Linux, when it is installed. The Windows build does not show PDF thumbnails yet.
 

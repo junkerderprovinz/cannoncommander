@@ -60,3 +60,32 @@ func TestTheWorkflowsBuildAndPublishTheModulesOfEveryPlatform(t *testing.T) {
 		t.Errorf("desktop.yml builds %d modules zips, release.yml publishes %d", len(built), len(published))
 	}
 }
+
+// The Flatpak builds Ghostscript in its manifest rather than from
+// sources.json, and should not lag behind the other Linux builds.
+func TestTheFlatpakBuildsTheGhostscriptTheLinuxModulesPin(t *testing.T) {
+	data, err := os.ReadFile("sources.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src, err := ParseSources(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join("..", "..", "flatpak", "io.github.junkerderprovinz.cannoncommander.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest := strings.ReplaceAll(string(b), "\r\n", "\n")
+	for _, platform := range []string{"linux/amd64", "linux/arm64"} {
+		gs, ok := src[platform]["ghostscript"]
+		if !ok {
+			t.Fatalf("%s has no ghostscript", platform)
+		}
+		for _, s := range gs.Sources {
+			if !strings.Contains(manifest, "url: "+s.URL+"\n") || !strings.Contains(manifest, "sha256: "+s.SHA256+"\n") {
+				t.Errorf("the Flatpak does not build %s with sha256 %s, as %s does", s.URL, s.SHA256, platform)
+			}
+		}
+	}
+}

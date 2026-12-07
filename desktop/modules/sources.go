@@ -1,6 +1,6 @@
 // Package modules brings the helper programs the desktop app runs: ffmpeg and
 // ffprobe for thumbnails, video and media details, 7-Zip for 7z archives,
-// MuPDF's mutool for PDF pages and, on Windows, Ghostscript for PostScript.
+// MuPDF's mutool for PDF pages and Ghostscript for PostScript.
 // CI puts them together per platform from the upstream builds pinned in
 // sources.json, the release carries them as one zip per platform, and the
 // app installs the zip of its own version into a modules folder next to the

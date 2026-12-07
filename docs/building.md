@@ -37,6 +37,8 @@ node scripts/desktop.mjs
 
 It needs the Wails CLI in the version `desktop/go.mod` names. Windows needs nothing else. A Mac needs the Xcode tools, and Linux gcc with the GTK 3 and WebKitGTK 4.1 headers.
 
+Every build comes with Ghostscript 10.08.0. Windows takes Artifex's own build. For Linux and macOS, `desktop/modules/sources.json` pins the source tarball from [ghostpdl-downloads](https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs10080) with its checksum, and the build compiles a lean `gs` from it, fonts included. The Flatpak manifest builds the same tarball.
+
 ## This site {#docs}
 
 ```sh

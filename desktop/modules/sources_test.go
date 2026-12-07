@@ -2,13 +2,14 @@ package modules
 
 import (
 	"os"
+	"path"
 	"strings"
 	"testing"
 
 	"github.com/junkerderprovinz/cannoncommander/desktop/update"
 )
 
-func TestSourcesJSONPinsTheThreeModulesForEveryPlatformTheAppUpdatesOn(t *testing.T) {
+func TestSourcesJSONPinsTheFourModulesForEveryPlatformTheAppUpdatesOn(t *testing.T) {
 	data, err := os.ReadFile("sources.json")
 	if err != nil {
 		t.Fatal(err)
@@ -23,7 +24,7 @@ func TestSourcesJSONPinsTheThreeModulesForEveryPlatformTheAppUpdatesOn(t *testin
 			t.Errorf("sources.json has nothing for %s", platform)
 			continue
 		}
-		for _, name := range []string{"ffmpeg", "7zip", "mupdf"} {
+		for _, name := range []string{"ffmpeg", "7zip", "mupdf", "ghostscript"} {
 			if _, ok := mods[name]; !ok {
 				t.Errorf("%s has no %s", platform, name)
 			}
@@ -42,7 +43,7 @@ func TestSourcesJSONPinsTheThreeModulesForEveryPlatformTheAppUpdatesOn(t *testin
 	}
 }
 
-func TestTheWindowsAppsBringGhostscriptAndPointCCGSAtIt(t *testing.T) {
+func TestCCGSPointsAtTheGhostscriptProgramTheModuleKeeps(t *testing.T) {
 	data, err := os.ReadFile("sources.json")
 	if err != nil {
 		t.Fatal(err)
@@ -52,24 +53,27 @@ func TestTheWindowsAppsBringGhostscriptAndPointCCGSAtIt(t *testing.T) {
 		t.Fatal(err)
 	}
 	for platform := range update.Assets {
-		if !strings.HasPrefix(platform, "windows/") {
-			continue
-		}
 		gs, ok := src[platform]["ghostscript"]
 		if !ok {
-			t.Errorf("%s has no ghostscript", platform)
 			continue
 		}
-		if gs.Env["CC_GS"] != "bin/gswin64c.exe" {
-			t.Errorf("%s: CC_GS is %q, want the console program in bin", platform, gs.Env["CC_GS"])
+		want := "bin/gs"
+		if strings.HasPrefix(platform, "windows/") {
+			want = "bin/gswin64c.exe"
+		}
+		if gs.Env["CC_GS"] != want {
+			t.Errorf("%s: CC_GS is %q, want %q", platform, gs.Env["CC_GS"], want)
 		}
 		kept := map[string]bool{}
 		for _, s := range gs.Sources {
-			for pattern := range s.Keep {
-				kept[pattern] = true
+			for pattern, dir := range s.Keep {
+				kept[dir+"/"+path.Base(pattern)] = true
 			}
 		}
-		if !kept["bin/gsdll64.dll"] {
+		if !kept[want] {
+			t.Errorf("%s: ghostscript keeps no %s", platform, want)
+		}
+		if strings.HasPrefix(platform, "windows/") && !kept["bin/gsdll64.dll"] {
 			t.Errorf("%s: ghostscript leaves out gsdll64.dll, without which gswin64c does not start", platform)
 		}
 	}

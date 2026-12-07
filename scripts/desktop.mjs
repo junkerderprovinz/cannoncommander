@@ -22,9 +22,9 @@
 // Windows builds without a C compiler, for x64 and ARM alike.
 //
 // On a Mac the bundle also gets the helper programs, which desktop/modules
-// puts together from the pinned upstream files. That builds mutool from
-// MuPDF's source, with make and clang. Windows and Linux fetch theirs from
-// the release instead; desktop.yml makes those zips.
+// puts together from the pinned upstream files. That builds mutool and
+// Ghostscript from source, with make and clang. Windows and Linux fetch
+// theirs from the release instead; desktop.yml makes those zips.
 
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -233,9 +233,9 @@ if (process.platform === 'win32') {
   rmSync(join(bin, 'CannonCommander-arm64'))
   cpSync(join(desktop, 'build', 'darwin', 'icons.icns'), join(app, 'Resources', 'icons.icns'))
   cpSync(join(desktop, 'build', 'darwin', 'Info.plist'), join(app, 'Info.plist'))
-  // The helper programs, ffmpeg, 7-Zip and mutool, for each processor. The
-  // bundle carries them, so an update of the bundle brings new ones along;
-  // the app takes the set of its own processor (desktop/modules).
+  // The helper programs, ffmpeg, 7-Zip, mutool and gs, for each processor.
+  // The bundle carries them, so an update of the bundle brings new ones
+  // along; the app takes the set of its own processor (desktop/modules).
   mkdirSync(join(app, 'Resources', 'modules'), { recursive: true })
   for (const a of ['amd64', 'arm64']) {
     const dir = join(app, 'Resources', 'modules', a)
