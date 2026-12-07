@@ -54,13 +54,11 @@
 .cv-cover { grid-row: 1 / 4; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--elevation); }
 .cv-cover svg { width: 100%; height: 100%; }
 .cv-atitle { align-self: end; } .cv-atitle .t { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
-.cv-wave { height: 5rem; display: flex; align-items: center; gap: 1px; }
+.cv-wave { height: 5rem; }
 .cv-wave::before, .cv-wave > b { display: none; }
-/* The played part is a second copy of the bars cut off at the playing position, so it fills through a bar instead of jumping bar by bar. */
-.cv-bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 1px; direction: ltr; }
-.cv-bars i { flex: 1; min-width: 1px; border-radius: var(--radius-pill); background: var(--stone-surface3); }
-.cv-bars.played { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
-.cv-bars.played i { background: var(--accent); }
+/* The played part is a second copy of the wave cut off at the playing position, which the player moves on every frame. */
+.cv-wave-shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--stone-surface3); }
+.cv-wave-shape.played { fill: var(--accent); clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 .cv-actl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .75rem; }
 .cv-actl > :last-child { justify-self: end; }
 .cv-tr { display: flex; gap: .5rem; align-items: center; }
