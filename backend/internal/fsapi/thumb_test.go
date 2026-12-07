@@ -2,6 +2,8 @@ package fsapi
 
 import (
 	"bytes"
+	"context"
+	"encoding/binary"
 	"image"
 	"image/color"
 	"image/jpeg"
@@ -9,14 +11,18 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
+	goffmpeg "github.com/gtsteffaniak/go-ffmpeg"
 	"golang.org/x/image/tiff"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/adapters/fs/fileutils"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ffmpeg"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/preview"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/indexing/iteminfo"
 )
@@ -106,6 +112,74 @@ func TestThumbOfABigFileWithFewPixels(t *testing.T) {
 	rec := f.get(t, "jdp", "/fs/thumb", "/mnt/user/fotos/kamera.tif", "size", "large")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("%d %s", rec.Code, rec.Body)
+	}
+}
+
+// cmykTIFF writes an uncompressed print TIFF, a kind Go's own decoder does not read.
+func cmykTIFF(w, h int) []byte {
+	type tag struct{ id, typ, count, value uint32 }
+	const ifd = 8
+	tags := []tag{
+		{256, 3, 1, uint32(w)},
+		{257, 3, 1, uint32(h)},
+		{258, 3, 4, 0},
+		{259, 3, 1, 1},
+		{262, 3, 1, 5},
+		{273, 4, 1, 0},
+		{277, 3, 1, 4},
+		{278, 3, 1, uint32(h)},
+		{279, 4, 1, uint32(w * h * 4)},
+		{284, 3, 1, 1},
+	}
+	bits := ifd + 2 + len(tags)*12 + 4
+	strip := bits + 8
+	tags[2].value, tags[5].value = uint32(bits), uint32(strip)
+	b := binary.LittleEndian.AppendUint32([]byte("II*\x00"), ifd)
+	b = binary.LittleEndian.AppendUint16(b, uint16(len(tags)))
+	for _, t := range tags {
+		b = binary.LittleEndian.AppendUint16(b, uint16(t.id))
+		b = binary.LittleEndian.AppendUint16(b, uint16(t.typ))
+		b = binary.LittleEndian.AppendUint32(b, t.count)
+		if t.typ == 3 && t.count == 1 {
+			b = binary.LittleEndian.AppendUint16(b, uint16(t.value))
+			b = append(b, 0, 0)
+		} else {
+			b = binary.LittleEndian.AppendUint32(b, t.value)
+		}
+	}
+	b = binary.LittleEndian.AppendUint32(b, 0)
+	for range 4 {
+		b = binary.LittleEndian.AppendUint16(b, 8)
+	}
+	r := rand.New(rand.NewPCG(3, 4))
+	for range w * h * 4 {
+		b = append(b, uint8(r.IntN(256)))
+	}
+	return b
+}
+
+func TestThumbOfATIFFOnlyFFmpegReads(t *testing.T) {
+	if _, err := exec.LookPath("ffmpeg"); err != nil {
+		t.Skip("ffmpeg not available")
+	}
+	withPreviews(t)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	if err := ffmpeg.Initialize(ctx, ffmpeg.InitOptions{
+		Concurrency: goffmpeg.Concurrency{MaxProbe: 2, MaxDecode: 2, MaxEncode: 1},
+		CacheDir:    t.TempDir(),
+		SkipHWTests: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	f := newFixture(t)
+	put(t, filepath.Join(f.share, "fotos", "druck.tif"), cmykTIFF(320, 240))
+	rec := f.get(t, "jdp", "/fs/thumb", "/mnt/user/fotos/druck.tif", "size", "large")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("%d %s", rec.Code, rec.Body)
+	}
+	if _, err := jpeg.Decode(rec.Body); err != nil {
+		t.Fatal(err)
 	}
 }
 
