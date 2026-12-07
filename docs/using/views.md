@@ -30,9 +30,20 @@ The details view has 89 columns to choose from: the usual name, size and dates, 
 
 1. Choose **View > Choose columns**.
 2. Tick the columns you want and click **Apply**.
-3. Drag a column header in the list to move it, and its right edge to change its width.
+3. Drag a column header in the list to move it, and its right edge to change its width. The name moves like any other column, so in a music folder the track number can stand before it.
 
 ![The columns window, grouped into general, storage, permissions, media, video, music, photos, documents, archives, disk images, programs and checksum.](../assets/screenshots/columns.png)
+
+### Columns for each folder {#folder-columns}
+
+Columns belong to the folder you change them in, and its subfolders show the same ones until one of them gets its own. Where no folder above has changed them, a folder shows the default columns. Each panel shows the columns of its own folder.
+
+Right-click the column header for two more choices. The columns window has them at the bottom too:
+
+- **Apply to all folders** makes this folder's columns the default for every folder and drops the columns the other folders kept.
+- **Reset this folder's columns** gives the folder the columns of the folder above it again.
+
+**Restore defaults** brings back the name, size and date columns in every folder.
 
 ## Group, sort and flat view {#group}
 
