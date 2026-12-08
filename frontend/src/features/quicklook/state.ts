@@ -34,6 +34,14 @@ export const grown = (b: Box, need: number, room: Box) => {
   return within({ ...b, y: b.y + (b.h - h) / 2, h }, room);
 };
 
+// A song's square cover takes the height chosen for the window, less what goes below it, and the window narrows to it
+// around the same middle.
+export function covered(b: Box, beside: number, below: number, room: Box): Box {
+  const side = Math.min(Math.max(MIN - beside, Math.min(b.h, room.h) - below), room.w - beside);
+  const w = side + beside, h = side + below;
+  return within({ x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w, h }, room);
+}
+
 // A ratio of 0 resizes freely. Pulled at a corner, the axis that moved further leads.
 export function resized(b: Box, edge: Edge, dx: number, dy: number, ratio: number, room: Box): Box {
   let w = b.w + (edge.includes('e') ? dx : edge.includes('w') ? -dx : 0);

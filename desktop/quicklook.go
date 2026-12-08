@@ -71,8 +71,8 @@ func screenAt(screens []*application.Screen, b application.Rect) (application.Re
 
 // shaped fits a picture or a film into the chosen box in its own shape,
 // around the same middle and with the same area, so a tall picture does not
-// shrink every wide one after it. A song or a document takes the height it
-// needs.
+// shrink every wide one after it. A song takes the chosen height and only
+// the width its cover needs, and a document the height it needs.
 func shaped(b application.Rect, s desktop.Shape, room application.Rect) application.Rect {
 	switch {
 	case s.Ratio > 0:
@@ -84,6 +84,11 @@ func shaped(b application.Rect, s desktop.Shape, room application.Rect) applicat
 			X: b.X + int(math.Round((float64(b.Width)-w)/2)), Y: b.Y + int(math.Round((float64(b.Height)-h)/2)),
 			Width: int(math.Round(w)), Height: int(math.Round(h)),
 		}, room)
+	case s.Below > 0:
+		side := max(lookMin-s.Beside, min(b.Height, room.Height)-s.Below)
+		side = min(side, room.Width-s.Beside)
+		w, h := side+s.Beside, side+s.Below
+		return onRoom(application.Rect{X: b.X + (b.Width-w)/2, Y: b.Y + (b.Height-h)/2, Width: w, Height: h}, room)
 	case s.Need > 0:
 		h := max(lookMin, s.Need)
 		return onRoom(application.Rect{X: b.X, Y: b.Y + (b.Height-h)/2, Width: b.Width, Height: h}, room)
@@ -106,10 +111,15 @@ func near(a, b int) bool { return a-b <= 2 && b-a <= 2 }
 // settled is the chosen box after the window ended at now, where the app
 // last placed it at placed. A resize chooses the new size; a move takes the
 // chosen size along, so the next picture fits into it around the new middle.
-func settled(chosen, placed, now application.Rect) (application.Rect, bool) {
+// A song's width follows from its height, so resizing one chooses only the
+// height.
+func settled(chosen, placed, now application.Rect, s desktop.Shape) (application.Rect, bool) {
 	sized := near(now.Width, placed.Width) && near(now.Height, placed.Height)
 	if sized && near(now.X, placed.X) && near(now.Y, placed.Y) {
 		return chosen, false
+	}
+	if !sized && s.Below > 0 {
+		return application.Rect{X: now.X + (now.Width-chosen.Width)/2, Y: now.Y, Width: chosen.Width, Height: now.Height}, true
 	}
 	if !sized {
 		return now, true
@@ -120,8 +130,8 @@ func settled(chosen, placed, now application.Rect) (application.Rect, bool) {
 	}, true
 }
 
-// pulledTo reports whether someone pulled a window without a shape of its own
-// to another height, which then wins over the height its content needs.
+// pulledTo reports whether someone pulled a text or the like to another
+// height, which then wins over the height its content needs.
 func pulledTo(placed, now application.Rect, s desktop.Shape) bool {
-	return s.Ratio == 0 && !near(now.Height, placed.Height)
+	return s.Ratio == 0 && s.Below == 0 && !near(now.Height, placed.Height)
 }

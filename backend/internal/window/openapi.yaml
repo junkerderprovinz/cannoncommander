@@ -193,3 +193,9 @@ components:
         need:
           type: integer
           description: The height in pixels a song or a document takes, 0 for anything else.
+        beside:
+          type: integer
+          description: The width in pixels a song takes besides its square cover, 0 for anything else.
+        below:
+          type: integer
+          description: The height in pixels a song takes besides its square cover, 0 for anything else.

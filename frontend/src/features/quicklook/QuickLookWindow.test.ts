@@ -79,17 +79,27 @@ describe('the quick look in a window of its own', () => {
     expect(shapes()).toEqual([{ ratio: 1600 / 900, need: 0 }]);
   });
 
-  it('tells the app the height a song needs', async () => {
-    await show('lied.flac');
+  it('tells the app the height a text needs', async () => {
+    await show('notizen.txt');
     await content(520);
     expect(shapes()).toEqual([{ ratio: 0, need: 520 }]);
   });
 
   it('tells the app the height in whole pixels, which is all a window has', async () => {
-    await show('lied.flac');
+    await show('notizen.txt');
     frame()!.querySelector<HTMLElement>('.ql-body')!.style.padding = '14.4px';
     await content(520);
     expect(shapes()).toEqual([{ ratio: 0, need: 549 }]);
+  });
+
+  it('tells the app what a song takes beside and below its cover', async () => {
+    await show('lied.flac');
+    frame()!.querySelector<HTMLElement>('.ql-body')!.style.padding = '14.4px';
+    const c = frame()!.querySelector('.cv-compact')!, cover = frame()!.querySelector('.cv-cover')!;
+    for (const el of [c, cover]) Object.defineProperty(el, 'offsetWidth', { value: 500, configurable: true });
+    Object.defineProperty(cover, 'offsetHeight', { value: 500, configurable: true });
+    await content(650);
+    expect(shapes()).toEqual([{ ratio: 0, need: 679, beside: 28, below: 179 }]);
   });
 
   it("tells the app the shape of a document's page", async () => {
@@ -156,14 +166,15 @@ describe('the quick look in a window of its own', () => {
     expect(drag).toHaveBeenCalledTimes(1);
   });
 
-  it('lets a song be pulled only at its sides, since it takes the height it needs', async () => {
+  it('lets a song be pulled only at its top and bottom, since its width follows its height', async () => {
     await show('strand.jpg');
-    expect(allows('n')).toBe(true);
+    expect(allows('e')).toBe(true);
     await show('lied.flac');
     await content(520);
-    expect(allows('n')).toBe(false);
+    expect(allows('n')).toBe(true);
+    expect(allows('s')).toBe(true);
+    expect(allows('e')).toBe(false);
     expect(allows('se')).toBe(false);
-    expect(allows('e')).toBe(true);
   });
 
   it('lets a text be pulled anywhere', async () => {

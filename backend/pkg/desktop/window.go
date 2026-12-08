@@ -30,8 +30,12 @@ type QuickLook interface {
 
 // Shape is what the quick look fits its window to: Ratio is width over
 // height for a picture or a film, Need the height in pixels a song or a
-// document takes, and both are 0 for anything else.
+// document takes, and both are 0 for anything else. Beside and Below are
+// the width and the height a song takes besides its square cover, which
+// grows to fill the height chosen for the window, and 0 for anything else.
 type Shape struct {
-	Ratio float64 `json:"ratio"`
-	Need  int     `json:"need"`
+	Ratio  float64 `json:"ratio"`
+	Need   int     `json:"need"`
+	Beside int     `json:"beside"`
+	Below  int     `json:"below"`
 }

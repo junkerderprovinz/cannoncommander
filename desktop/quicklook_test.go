@@ -63,7 +63,7 @@ func TestTheQuickLookTakesThePicturesShapeAtTheChosenSize(t *testing.T) {
 	}
 }
 
-func TestTheQuickLookTakesTheHeightASongNeeds(t *testing.T) {
+func TestTheQuickLookTakesTheHeightATextNeeds(t *testing.T) {
 	kept := Bounds{X: 100, Y: 300, Width: 400, Height: 300}
 	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Need: 520})
 	if box != (application.Rect{X: 100, Y: 190, Width: 400, Height: 520}) {
@@ -71,14 +71,30 @@ func TestTheQuickLookTakesTheHeightASongNeeds(t *testing.T) {
 	}
 	_, box = lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Need: 40})
 	if box.Height != lookMin {
-		t.Fatalf("a short song got %d", box.Height)
+		t.Fatalf("a short text got %d", box.Height)
+	}
+}
+
+func TestASongsWindowIsAsNarrowAsItsCoverAtTheChosenHeight(t *testing.T) {
+	kept := Bounds{X: 400, Y: 200, Width: 900, Height: 600}
+	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Need: 1100, Beside: 30, Below: 200})
+	if box != (application.Rect{X: 635, Y: 200, Width: 430, Height: 600}) {
+		t.Fatalf("got %+v", box)
+	}
+}
+
+func TestASongsWindowKeepsToTheScreen(t *testing.T) {
+	kept := Bounds{X: 400, Y: 0, Width: 900, Height: 1200}
+	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Need: 1100, Beside: 30, Below: 200})
+	if box != (application.Rect{X: 415, Y: 0, Width: 870, Height: 1040}) {
+		t.Fatalf("got %+v", box)
 	}
 }
 
 func TestMovingTheQuickLookKeepsTheSizeChosenForIt(t *testing.T) {
 	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}
 	placed := application.Rect{X: 100, Y: 250, Width: 600, Height: 300}
-	got, changed := settled(chosen, placed, application.Rect{X: 900, Y: 450, Width: 600, Height: 300})
+	got, changed := settled(chosen, placed, application.Rect{X: 900, Y: 450, Width: 600, Height: 300}, desktop.Shape{})
 	if !changed || got != (application.Rect{X: 900, Y: 300, Width: 600, Height: 600}) {
 		t.Fatalf("got %+v %v", got, changed)
 	}
@@ -88,7 +104,18 @@ func TestResizingTheQuickLookChoosesItsNewSize(t *testing.T) {
 	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}
 	placed := application.Rect{X: 100, Y: 250, Width: 600, Height: 300}
 	now := application.Rect{X: 100, Y: 250, Width: 800, Height: 400}
-	if got, changed := settled(chosen, placed, now); !changed || got != now {
+	if got, changed := settled(chosen, placed, now, desktop.Shape{}); !changed || got != now {
+		t.Fatalf("got %+v %v", got, changed)
+	}
+}
+
+// A song's width follows from its height, so the next picture keeps the width chosen for it.
+func TestPullingASongChoosesOnlyItsHeight(t *testing.T) {
+	chosen := application.Rect{X: 100, Y: 100, Width: 900, Height: 600}
+	placed := application.Rect{X: 335, Y: 100, Width: 430, Height: 600}
+	now := application.Rect{X: 335, Y: 100, Width: 430, Height: 700}
+	got, changed := settled(chosen, placed, now, desktop.Shape{Beside: 30, Below: 200})
+	if !changed || got != (application.Rect{X: 100, Y: 100, Width: 900, Height: 700}) {
 		t.Fatalf("got %+v %v", got, changed)
 	}
 }
@@ -105,13 +132,16 @@ func TestPullingATextToAnotherHeightIsKeptOverItsContentsHeight(t *testing.T) {
 	if pulledTo(placed, application.Rect{X: 100, Y: 250, Width: 300, Height: 430}, page) {
 		t.Error("a page pulled to another size loses its shape")
 	}
+	if pulledTo(placed, application.Rect{X: 100, Y: 250, Width: 420, Height: 400}, desktop.Shape{Need: 520, Beside: 30, Below: 200}) {
+		t.Error("a song pulled to another height makes the next text keep it")
+	}
 }
 
 // Scaled screens turn the box the app sets into one a pixel off.
 func TestTheQuickLooksOwnPlacingChangesNothing(t *testing.T) {
 	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}
 	placed := application.Rect{X: 100, Y: 250, Width: 600, Height: 300}
-	if got, changed := settled(chosen, placed, application.Rect{X: 101, Y: 249, Width: 601, Height: 300}); changed || got != chosen {
+	if got, changed := settled(chosen, placed, application.Rect{X: 101, Y: 249, Width: 601, Height: 300}, desktop.Shape{}); changed || got != chosen {
 		t.Fatalf("got %+v %v", got, changed)
 	}
 }

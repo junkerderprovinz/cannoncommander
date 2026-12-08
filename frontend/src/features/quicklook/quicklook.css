@@ -5,7 +5,12 @@
 .ql-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .ql-count { margin-inline-end: auto; font-weight: 500; letter-spacing: 0; opacity: .7; white-space: nowrap; }
 .ql-body { flex: 1; min-height: 0; overflow: auto; border-radius: inherit; padding: .9rem; }
-.ql .cv-audio.compact { padding-bottom: calc(var(--btn-h) + .3rem); }
+/* A song's window is as narrow as its cover, which fills it. The title keeps to one line, so the room below the cover
+   stays the same at any width and the window fits it at once. */
+.ql.song .ql-body { overflow: hidden; }
+.ql .cv-audio.compact { grid-template-columns: minmax(0, 1fr); padding-bottom: calc(var(--btn-h) + .3rem); }
+.ql .cv-audio.compact .cv-cover { width: 100%; }
+.ql .cv-audio.compact .cv-atitle > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The controls keep clear of the wave, and their fade lets a click through to it. */
 .ql .cv-audio.compact .cv-actl { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.4rem .9rem .6rem; border-radius: 0 0 var(--radius-card) var(--radius-card); background: linear-gradient(transparent, var(--surface-overlay) 45%); pointer-events: none; }
 .ql .cv-audio.compact .cv-actl > * { pointer-events: auto; }

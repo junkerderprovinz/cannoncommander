@@ -10,7 +10,7 @@ import Preview from '@/features/viewer/Preview.vue';
 import { t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
 import { useShape } from './shape';
-import { type Box, EDGES, type Edge, fit, grown, look, moved, resized, within } from './state';
+import { type Box, covered, EDGES, type Edge, fit, grown, look, moved, resized, within } from './state';
 
 const F = usePanels();
 const k = computed(() => (look.open ? F.cursorEntry() : undefined));
@@ -35,13 +35,18 @@ watch(() => look.open, (open) => {
   room.value = roomNow();
   chosen.value = (prefs.quickBox as Box | undefined) ?? firstBox(room.value);
 }, { immediate: true });
-const { ratio, paged, measure, body, need, sized, song } = useShape(k, media);
-const edges = computed(() => (song.value ? EDGES.filter((e) => e === 'e' || e === 'w') : EDGES));
+const { ratio, paged, measure, body, need, around, sized, song } = useShape(k, media);
+// A song's width follows from its height.
+const edges = computed(() => (song.value ? EDGES.filter((e) => e === 'n' || e === 's') : EDGES));
 // A height someone pulled the window to wins over the content's, until a file with a shape of its own comes.
 const pulled = ref(false);
 watch(ratio, (r) => { if (r) pulled.value = false; });
 
-const box = computed(() => (ratio.value ? fit(chosen.value, ratio.value, room.value) : sized.value && !pulled.value ? grown(chosen.value, need.value, room.value) : within(chosen.value, room.value)));
+const box = computed(() => {
+  if (ratio.value) return fit(chosen.value, ratio.value, room.value);
+  if (song.value) return covered(chosen.value, around.value.beside, around.value.below, room.value);
+  return sized.value && !pulled.value ? grown(chosen.value, need.value, room.value) : within(chosen.value, room.value);
+});
 const style = computed(() => ({
   left: `${box.value.x}px`, top: `${box.value.y}px`, width: `${box.value.w}px`, height: `${box.value.h}px`,
   ...(paged.value && { '--ql-page': ratio.value }),
@@ -65,8 +70,10 @@ function drag(e: PointerEvent, edge?: Edge) {
     if (!going && !edge && Math.hypot(dx, dy) < SLOP) return;
     going = true;
     if (edge) {
-      chosen.value = resized(start, edge, dx, song.value ? 0 : dy, ratio.value, room.value);
-      if (!ratio.value && /[ns]/.test(edge)) pulled.value = true;
+      const b = resized(start, edge, dx, dy, ratio.value, room.value);
+      // Pulling a song chooses only the height, so the next picture keeps the width chosen for it.
+      chosen.value = song.value ? { ...b, x: b.x + (b.w - size.w) / 2, w: size.w } : b;
+      if (!ratio.value && !song.value && /[ns]/.test(edge)) pulled.value = true;
     } else {
       const b = moved(start, dx, dy, room.value);
       chosen.value = { ...size, x: b.x + (b.w - size.w) / 2, y: b.y + (b.h - size.h) / 2 };
@@ -107,7 +114,7 @@ onBeforeUnmount(() => removeEventListener('resize', fresh));
 </script>
 
 <template>
-  <div v-if="look.open && k && !look.windowed" class="ql" :class="{ media, paged, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
+  <div v-if="look.open && k && !look.windowed" class="ql" :class="{ media, paged, song, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
     <div class="ql-head" @dblclick="reset">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="look.open = false" />

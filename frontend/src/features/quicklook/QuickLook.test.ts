@@ -44,6 +44,14 @@ async function content(h: number) {
   for (const o of observers) o();
   await nextTick();
 }
+// A song's cover fills the width of its content, and the rest sits below it.
+async function song(w: number, rest: number) {
+  const c = frame().querySelector('.cv-compact')!, cover = frame().querySelector('.cv-cover')!;
+  Object.defineProperty(c, 'offsetWidth', { value: w, configurable: true });
+  Object.defineProperty(cover, 'offsetWidth', { value: w, configurable: true });
+  Object.defineProperty(cover, 'offsetHeight', { value: w, configurable: true });
+  await content(w + rest);
+}
 async function page(w: number, h: number) {
   const p = frame().querySelector('.cv-paper')!;
   Object.defineProperty(p, 'offsetWidth', { value: w, configurable: true });
@@ -146,16 +154,16 @@ describe('the quick look', () => {
     expect(w2 / h2).toBeCloseTo(16 / 9);
   });
 
-  it('takes the height a song needs instead of scrolling', async () => {
-    tab.cursor = 3;
+  it('takes the height a text needs instead of scrolling', async () => {
+    tab.cursor = 5;
     await nextTick();
     await content(520);
     expect(size()).toEqual([400, 520]);
     expect(place()[1]).toBe(40);
   });
 
-  it('scrolls a song only once it is taller than the screen', async () => {
-    tab.cursor = 3;
+  it('scrolls a text only once it is taller than the screen', async () => {
+    tab.cursor = 5;
     await nextTick();
     await content(5000);
     expect(size()[1]).toBe(innerHeight);
@@ -193,12 +201,39 @@ describe('the quick look', () => {
     expect(size()).toEqual([400, 300]);
   });
 
-  it('lets a song be pulled only at its sides, since it takes the height it needs', async () => {
+  it('shows a song as narrow as its cover at the height chosen for it', async () => {
     tab.cursor = 3;
     await nextTick();
-    await content(520);
+    frame().querySelector<HTMLElement>('.ql-body')!.style.padding = '15px';
+    await song(370, 70);
+    expect(size()).toEqual([230, 300]);
+    expect(place()).toEqual([285, 150]);
+  });
+
+  it('lets a song be pulled only at its top and bottom, and its width follows', async () => {
+    tab.cursor = 3;
+    await nextTick();
+    frame().querySelector<HTMLElement>('.ql-body')!.style.padding = '15px';
+    await song(370, 70);
     const edges = [...frame().querySelectorAll<HTMLElement>('.ql-edge')].map((e) => e.dataset.edge);
-    expect(edges).toEqual(['e', 'w']);
+    expect(edges).toEqual(['n', 's']);
+    await pull('s', 0, 100);
+    expect(size()).toEqual([330, 400]);
+    expect(place()).toEqual([235, 150]);
+    expect(prefs.quickBox).toEqual({ x: 200, y: 150, w: 400, h: 400 });
+  });
+
+  it('gives the next text the height it needs after a song was pulled', async () => {
+    // A picture clears a height an earlier test pulled a text to.
+    await picture(1600, 900);
+    tab.cursor = 3;
+    await nextTick();
+    await song(370, 70);
+    await pull('s', 0, 100);
+    tab.cursor = 5;
+    await nextTick();
+    await content(500);
+    expect(size()).toEqual([400, 500]);
   });
 
   it('leaves the page empty where the desktop app shows it in a window of its own', async () => {

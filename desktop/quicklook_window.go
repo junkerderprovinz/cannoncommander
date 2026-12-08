@@ -189,7 +189,7 @@ func (q *quickLook) settle() {
 		return
 	}
 	now := q.win.Bounds()
-	chosen, changed := settled(q.chosen, q.placed, now)
+	chosen, changed := settled(q.chosen, q.placed, now, q.shape)
 	if !changed {
 		return
 	}

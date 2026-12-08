@@ -125,6 +125,10 @@ func TestTheQuickLookOpensAndTakesTheShapeOfItsFile(t *testing.T) {
 	if status, _ := call(t, srv, http.MethodPut, "/window/quicklook/shape", desktop.Shape{Ratio: 1.5}); status != http.StatusNoContent || app.shape.Ratio != 1.5 {
 		t.Fatalf("shape: %d %+v", status, app.shape)
 	}
+	song := map[string]any{"ratio": 0, "need": 640, "beside": 30, "below": 200}
+	if status, _ := call(t, srv, http.MethodPut, "/window/quicklook/shape", song); status != http.StatusNoContent || app.shape != (desktop.Shape{Need: 640, Beside: 30, Below: 200}) {
+		t.Fatalf("song: %d %+v", status, app.shape)
+	}
 	if status, _ := call(t, srv, http.MethodPut, "/window/quicklook", map[string]bool{"open": false}); status != http.StatusNoContent {
 		t.Fatalf("close: %d", status)
 	}
