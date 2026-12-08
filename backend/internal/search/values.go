@@ -346,7 +346,8 @@ func withMeta(m map[string]column) map[string]column {
 		"keywords", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance",
 		"lightsource", "exifversion", "director", "producer", "studio", "released", "bitrate", "chapters", "videotracks", "spherical",
 		"stereo3d", "categories", "company", "manager", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision",
-		"language", "template", "sender", "recipients", "cc", "sent", "received", "attachments", "importance",
+		"language", "template", "sender", "recipients", "cc", "sent", "received", "attachments", "importance", "description", "product",
+		"productversion", "origname",
 	} {
 		m[id] = metaColumn(id)
 	}
@@ -408,7 +409,8 @@ var labels = map[string]string{
 	"company": "Firma", "manager": "Vorgesetzter", "contentcreated": "Inhalt erstellt", "lastsaved": "Zuletzt gespeichert am",
 	"printed": "Zuletzt gedruckt", "edittime": "Bearbeitungszeit", "slides": "Folien", "revision": "Revision", "language": "Sprache",
 	"template": "Vorlage", "sender": "Von", "recipients": "An", "cc": "CC", "sent": "Gesendet", "received": "Empfangen",
-	"attachments": "Anhänge", "importance": "Wichtigkeit",
+	"attachments": "Anhänge", "importance": "Wichtigkeit", "description": "Beschreibung", "product": "Produktname",
+	"productversion": "Produktversion", "origname": "Ursprünglicher Dateiname",
 }
 
 // aliases are words that read better than the column names.

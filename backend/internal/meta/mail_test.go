@@ -64,10 +64,10 @@ func TestOutlookMessagesTellWhatExplorerShowsOfThem(t *testing.T) {
 		props = appendProp(props, id, 0x0003, 7)
 	}
 	msg := compoundFile(t, map[string][]byte{
-		"__substg1.0_0037001F":   utf16le("Angebot Dachboden"),
-		"__substg1.0_0C1A001F":   utf16le("Jürgen Müller"),
-		"__substg1.0_0E04001F":   utf16le("Anna; Ben"),
-		"__substg1.0_0E03001F":   utf16le("Carla"),
+		"__substg1.0_0037001F":    utf16le("Angebot Dachboden"),
+		"__substg1.0_0C1A001F":    utf16le("Jürgen Müller"),
+		"__substg1.0_0E04001F":    utf16le("Anna; Ben"),
+		"__substg1.0_0E03001F":    utf16le("Carla"),
 		"__properties_version1.0": props,
 	}, map[string]map[string][]byte{
 		"__attach_version1.0_#00000000": {"__substg1.0_3707001F": utf16le("plan.pdf")},

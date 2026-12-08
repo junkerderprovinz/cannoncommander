@@ -61,6 +61,10 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		"sender": "Jürgen Müller", "recipients": "Anna; Ben", "subject": "Rechnung", "attachments": int64(1), "importance": "high",
 		"sent": time.Date(2026, 11, 1, 10, 14, 0, 0, time.Local).UnixMilli(),
 	})
+	player := entry("vlc.exe", 40<<20, now, meta.Values{
+		"product": "VLC media player", "description": "VLC media player", "productversion": "3.0.21.0", "origname": "vlc.exe",
+		"copyright": "Copyright VideoLAN",
+	})
 	cases := []struct {
 		line string
 		r    *row
@@ -126,6 +130,11 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		{"gesendet:2026-11-01", letter, true},
 		{"wichtigkeit:high", letter, true},
 		{"wichtigkeit:low", letter, false},
+		{"produktname:vlc", player, true},
+		{"beschreibung:media", player, true},
+		{"produktversion:3.0.21", player, true},
+		{"ursprünglicherdateiname:vlc.exe", player, true},
+		{"copyright:videolan", player, true},
 		{"jahr:>2000", uhd, true},
 		{"bildrate:<24", uhd, true},
 		{"bildrate:23,976", uhd, true},

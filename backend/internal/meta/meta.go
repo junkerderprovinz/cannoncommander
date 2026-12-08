@@ -69,7 +69,7 @@ var readers = []reader{
 	{gText, textExts, []string{"lines", "words", "encoding"}, readText},
 	{gArchive, archiveExts, []string{"unpacked", "entries", "method", "archcrypt"}, readArchive},
 	{gDisk, diskExts, []string{"fs", "volume", "bootable"}, readDisk},
-	{gProgram, programExts, []string{"version", "vendor", "arch", "signed"}, readProgram},
+	{gProgram, programExts, []string{"version", "vendor", "arch", "signed", "description", "product", "productversion", "copyright", "origname"}, readProgram},
 	{gMail, mailExts, []string{"sender", "recipients", "cc", "subject", "sent", "received", "attachments", "importance"}, readMail},
 	{gSums, nil, []string{"sha256", "crc32", "md5", "sha1"}, readSums},
 }

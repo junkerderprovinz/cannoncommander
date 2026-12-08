@@ -189,23 +189,40 @@ func TestPackagesTellVersionAndVendor(t *testing.T) {
 	}
 }
 
-func TestVersionResourceStrings(t *testing.T) {
+// versionResource lays out StringFileInfo values the way compilers write
+// them: a UTF-16 key padded to four bytes, then its UTF-16 text.
+func versionResource(pairs ...[2]string) []byte {
 	var rsrc []byte
-	for _, kv := range [][2]string{{"CompanyName", "VideoLAN"}, {"ProductVersion", "3.0.21.0"}} {
+	for _, kv := range pairs {
 		rsrc = append(rsrc, make([]byte, 6)...)
-		rsrc = append(rsrc, utf16le(kv[0]+"\x00")...)
-		for len(rsrc)%4 != 0 {
-			rsrc = append(rsrc, 0)
-		}
-		rsrc = append(rsrc, utf16le(kv[1]+"\x00")...)
-		for len(rsrc)%4 != 0 {
-			rsrc = append(rsrc, 0)
+		for _, s := range kv {
+			rsrc = append(rsrc, utf16le(s+"\x00")...)
+			for len(rsrc)%4 != 0 {
+				rsrc = append(rsrc, 0)
+			}
 		}
 	}
-	got := versionStrings(rsrc)
+	return rsrc
+}
+
+func TestVersionResourceStrings(t *testing.T) {
+	got := versionStrings(versionResource([2]string{"CompanyName", "VideoLAN"}, [2]string{"ProductVersion", "3.0.21.0"}))
 	if got["CompanyName"] != "VideoLAN" || cleanVersion(got["ProductVersion"]) != "3.0.21" {
 		t.Errorf("got %v", got)
 	}
+}
+
+func TestVersionResourceNamesTheProduct(t *testing.T) {
+	rec := Record{}
+	versionColumns(versionResource(
+		[2]string{"CompanyName", "VideoLAN"}, [2]string{"FileDescription", "VLC media player"}, [2]string{"FileVersion", "3.0.21"},
+		[2]string{"LegalCopyright", "Copyright © 1996-2024 VideoLAN and VLC Authors"}, [2]string{"OriginalFilename", "vlc.exe"},
+		[2]string{"ProductName", "VLC media player"}, [2]string{"ProductVersion", "3, 0, 21, 0"},
+	), rec)
+	expect(t, Values(rec), Values{
+		"version": "3.0.21", "vendor": "VideoLAN", "description": "VLC media player", "product": "VLC media player",
+		"productversion": "3.0.21.0", "copyright": "Copyright © 1996-2024 VideoLAN and VLC Authors", "origname": "vlc.exe",
+	})
 }
 
 func TestChecksumsOfSmallFiles(t *testing.T) {
