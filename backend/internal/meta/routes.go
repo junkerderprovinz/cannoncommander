@@ -108,7 +108,7 @@ func (h handlers) file(u *users.User, p string) (File, bool) {
 
 type rateRequest struct {
 	Paths []string `json:"paths"`
-	Stars int      `json:"stars"`
+	Stars float64  `json:"stars"`
 }
 
 // rateFailure is a file that kept its rating, with a code and its params
@@ -133,8 +133,8 @@ func (h handlers) rate(w http.ResponseWriter, r *http.Request) error {
 	if len(req.Paths) == 0 || len(req.Paths) > maxRatePaths {
 		return v1.Errorf(http.StatusBadRequest, fmt.Sprintf("rate from 1 to %d paths at once", maxRatePaths))
 	}
-	if req.Stars < 0 || req.Stars > 5 {
-		return v1.Errorf(http.StatusBadRequest, "stars go from 0, which takes the rating away, to 5")
+	if !validStars(req.Stars) {
+		return v1.Errorf(http.StatusBadRequest, "stars go from 0, which takes the rating away, to 5 in half steps")
 	}
 	u := v1.UserFrom(r)
 	out := rateResponse{Rated: []string{}, Failed: []rateFailure{}}
@@ -189,6 +189,8 @@ func failure(p string, err error) rateFailure {
 		return rateFailure{Path: p, Code: "notRateable", Detail: err.Error()}
 	case errors.Is(err, ErrOggCover):
 		return rateFailure{Path: p, Code: "oggCover", Detail: err.Error()}
+	case errors.Is(err, ErrHalfStar):
+		return rateFailure{Path: p, Code: "wholeStars", Detail: err.Error()}
 	case errors.Is(err, errNoTool):
 		return rateFailure{Path: p, Code: "noFFmpeg", Detail: "ffmpeg is not installed"}
 	case errors.Is(err, errDamaged):

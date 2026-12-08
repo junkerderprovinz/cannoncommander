@@ -29,7 +29,7 @@ const wmp = "Windows Media Player 9 Series"
 // as it is.
 var mpegAudio = bytes.Repeat([]byte{0xFF, 0xFB, 0x90, 0x64, 0x00, 0x0F, 0xF0, 0x55}, 64)
 
-func give(t *testing.T, s *Service, p string, stars int) {
+func give(t *testing.T, s *Service, p string, stars float64) {
 	t.Helper()
 	if err := s.Rate(context.Background(), fileOf(t, p), stars); err != nil {
 		t.Fatal(err)
@@ -81,14 +81,32 @@ func frame4(id string, data []byte) []byte {
 func TestRatingAnMP3WritesThePopularimeterOfExplorer(t *testing.T) {
 	s := newService(t)
 	dir := t.TempDir()
-	for stars, b := range map[int]byte{1: 1, 2: 64, 3: 128, 4: 196, 5: 255} {
-		p := writeFile(t, filepath.Join(dir, fmt.Sprintf("%d.mp3", stars)), append(id3(title("a")), mpegAudio...))
+	for stars, b := range map[float64]byte{1: 1, 2: 64, 3: 128, 4: 196, 5: 255} {
+		p := writeFile(t, filepath.Join(dir, fmt.Sprintf("%g.mp3", stars)), append(id3(title("a")), mpegAudio...))
 		give(t, s, p, stars)
 		if got := contents(t, p); !bytes.Contains(got, explorerPOPM(b)) {
-			t.Errorf("%d stars: no POPM frame with %d in % x", stars, b, got[:64])
+			t.Errorf("%g stars: no POPM frame with %d in % x", stars, b, got[:64])
 		}
-		if got := ratingOf(t, s, p); got != int64(stars) {
-			t.Errorf("%d stars read back as %#v", stars, got)
+		if got := ratingOf(t, s, p); got != stars {
+			t.Errorf("%g stars read back as %#v", stars, got)
+		}
+	}
+}
+
+func TestHalfStarsOnAnMP3TakeTheValuesOfMusicBee(t *testing.T) {
+	s := newService(t)
+	dir := t.TempDir()
+	for stars, b := range map[float64]byte{0.5: 13, 1.5: 54, 2.5: 118, 3.5: 186, 4.5: 242} {
+		p := writeFile(t, filepath.Join(dir, fmt.Sprintf("%g.mp3", stars)), append(id3(title("a")), mpegAudio...))
+		give(t, s, p, stars)
+		if got := contents(t, p); !bytes.Contains(got, explorerPOPM(b)) {
+			t.Errorf("%g stars: no POPM frame with %d in % x", stars, b, got[:64])
+		}
+		if got := ratingOf(t, s, p); got != stars {
+			t.Errorf("%g stars read back as %#v", stars, got)
+		}
+		if got := ratingOf(t, s, p); got != stars {
+			t.Errorf("%g stars came out of the cache as %#v", stars, got)
 		}
 	}
 }
@@ -98,19 +116,19 @@ func TestRatingAnMP3KeepsItsOtherFramesAndTheAudio(t *testing.T) {
 	art := frame("APIC", []byte("\x00image/png\x00\x03\x00\x89PNG\r\n\x1a\nbild"))
 	comment := frame("COMM", []byte("\x00deu\x00sch\xf6n"))
 	p := writeFile(t, filepath.Join(t.TempDir(), "lied.mp3"), append(id3(title("Lied"), art, comment), mpegAudio...))
-	for _, stars := range []int{2, 5, 0} {
+	for _, stars := range []float64{2, 5, 0} {
 		give(t, s, p, stars)
 		got := contents(t, p)
 		if got[3] != 3 {
-			t.Fatalf("%d stars: the tag became version 2.%d", stars, got[3])
+			t.Fatalf("%g stars: the tag became version 2.%d", stars, got[3])
 		}
 		for _, f := range [][]byte{title("Lied"), art, comment} {
 			if !bytes.Contains(got, f) {
-				t.Errorf("%d stars: lost frame %q", stars, f[:4])
+				t.Errorf("%g stars: lost frame %q", stars, f[:4])
 			}
 		}
 		if !bytes.HasSuffix(got, mpegAudio) {
-			t.Errorf("%d stars: the audio changed", stars)
+			t.Errorf("%g stars: the audio changed", stars)
 		}
 	}
 	if bytes.Contains(contents(t, p), []byte(wmp)) {
@@ -136,7 +154,7 @@ func TestRatingAnMP3KeepsAVersion4Tag(t *testing.T) {
 	if !bytes.Contains(got, frame4("POPM", []byte(wmp+"\x00\xc4"))) {
 		t.Error("no POPM frame with a synchsafe size")
 	}
-	if v := ratingOf(t, s, p); v != int64(4) {
+	if v := ratingOf(t, s, p); v != float64(4) {
 		t.Errorf("rating = %#v", v)
 	}
 }
@@ -149,7 +167,7 @@ func TestRatingAnMP3WithoutATagGivesItOne(t *testing.T) {
 	if !bytes.HasPrefix(got, []byte("ID3\x03\x00")) || !bytes.HasSuffix(got, mpegAudio) {
 		t.Fatalf("got % x", got[:16])
 	}
-	if v := ratingOf(t, s, p); v != int64(3) {
+	if v := ratingOf(t, s, p); v != float64(3) {
 		t.Errorf("rating = %#v", v)
 	}
 }
@@ -162,7 +180,7 @@ func TestExplorersRatingOutranksOtherPlayers(t *testing.T) {
 	if !bytes.Contains(contents(t, p), other) {
 		t.Error("the other player's POPM frame changed")
 	}
-	if v := ratingOf(t, s, p); v != int64(2) {
+	if v := ratingOf(t, s, p); v != float64(2) {
 		t.Errorf("rating = %#v, want Explorer's 2", v)
 	}
 }
@@ -189,7 +207,7 @@ func TestANewRatingShowsEvenWithinTheSameSecond(t *testing.T) {
 	s := newService(t)
 	p := writeFile(t, filepath.Join(t.TempDir(), "lied.mp3"), append(id3(title("a")), mpegAudio...))
 	give(t, s, p, 3)
-	if v := ratingOf(t, s, p); v != int64(3) {
+	if v := ratingOf(t, s, p); v != float64(3) {
 		t.Fatalf("rating = %#v", v)
 	}
 	first, err := os.Stat(p)
@@ -200,7 +218,7 @@ func TestANewRatingShowsEvenWithinTheSameSecond(t *testing.T) {
 	if err := os.Chtimes(p, first.ModTime(), first.ModTime()); err != nil {
 		t.Fatal(err)
 	}
-	if v := ratingOf(t, s, p); v != int64(4) {
+	if v := ratingOf(t, s, p); v != float64(4) {
 		t.Errorf("rating = %#v, want the new 4 rather than the cached 3", v)
 	}
 }
@@ -248,20 +266,23 @@ func TestRatingAFLACWritesRatingOutOfAHundred(t *testing.T) {
 	picture := flacBlock(6, pictureData(t))
 	padding := flacBlock(1, make([]byte, 64))
 	p := writeFile(t, filepath.Join(t.TempDir(), "lied.flac"), flacFile(info, flacBlock(4, vorbisComment("TITLE=Lied", "rating=2", "FMPS_RATING=0.4")), picture, padding))
-	for stars, want := range map[int]string{1: "20", 4: "80", 5: "100"} {
-		give(t, s, p, stars)
+	for _, c := range []struct {
+		stars      float64
+		want, fmps string
+	}{{1, "20", "0.2"}, {4, "80", "0.8"}, {4.5, "90", "0.9"}, {0.5, "10", "0.1"}, {5, "100", "1"}} {
+		give(t, s, p, c.stars)
 		got := contents(t, p)
-		if !bytes.Contains(got, []byte("RATING="+want)) || bytes.Contains(got, []byte("rating=2")) {
-			t.Errorf("%d stars: comments are %q", stars, got[42:120])
+		if !bytes.Contains(got, []byte("RATING="+c.want)) || bytes.Contains(got, []byte("rating=2")) {
+			t.Errorf("%g stars: comments are %q", c.stars, got[42:120])
 		}
-		if !bytes.Contains(got, []byte(fmt.Sprintf("FMPS_RATING=%g", float64(stars)/5))) {
-			t.Errorf("%d stars: FMPS_RATING was not kept in step", stars)
+		if !bytes.Contains(got, []byte("FMPS_RATING="+c.fmps)) {
+			t.Errorf("%g stars: FMPS_RATING was not kept in step", c.stars)
 		}
 		if !bytes.HasPrefix(got, append([]byte("fLaC"), info...)) || !bytes.Contains(got, picture[1:]) || !bytes.HasSuffix(got, flacAudio) {
-			t.Errorf("%d stars: lost a block or the audio", stars)
+			t.Errorf("%g stars: lost a block or the audio", c.stars)
 		}
-		if v := ratingOf(t, s, p); v != int64(stars) {
-			t.Errorf("%d stars read back as %#v", stars, v)
+		if v := ratingOf(t, s, p); v != c.stars {
+			t.Errorf("%g stars read back as %#v", c.stars, v)
 		}
 	}
 	give(t, s, p, 0)
@@ -287,7 +308,7 @@ func TestRatingAFLACWithoutCommentsGivesItSome(t *testing.T) {
 	if !bytes.Contains(got, []byte("RATING=60")) {
 		t.Error("no RATING comment")
 	}
-	if v := ratingOf(t, s, p); v != int64(3) {
+	if v := ratingOf(t, s, p); v != float64(3) {
 		t.Errorf("rating = %#v", v)
 	}
 }
@@ -350,7 +371,7 @@ func TestRatingAJPEGAddsXMPAndLeavesExifAlone(t *testing.T) {
 	if !bytes.Contains(got, []byte("http://ns.adobe.com/xap/1.0/\x00")) {
 		t.Error("no XMP segment")
 	}
-	expect(t, valuesOf(t, s, p, "rating", "camera", "dimensions"), Values{"rating": int64(3), "camera": "X100VI", "dimensions": "64 × 48"})
+	expect(t, valuesOf(t, s, p, "rating", "camera", "dimensions"), Values{"rating": float64(3), "camera": "X100VI", "dimensions": "64 × 48"})
 }
 
 func TestRatingAJPEGChangesTheRatingExplorerWrote(t *testing.T) {
@@ -364,7 +385,7 @@ func TestRatingAJPEGChangesTheRatingExplorerWrote(t *testing.T) {
 	if bytes.Count(got, []byte("http://ns.adobe.com/xap/1.0/\x00")) != 1 {
 		t.Error("a second XMP segment appeared")
 	}
-	if v := ratingOf(t, s, p); v != int64(5) {
+	if v := ratingOf(t, s, p); v != float64(5) {
 		t.Errorf("rating = %#v", v)
 	}
 	give(t, s, p, 0)
@@ -377,11 +398,23 @@ func TestRatingAJPEGChangesTheRatingExplorerWrote(t *testing.T) {
 	}
 }
 
+func TestAPhotoTakesWholeStarsOnly(t *testing.T) {
+	s := newService(t)
+	p := writeFile(t, filepath.Join(t.TempDir(), "bild.jpg"), withXMP(photoJPEG(t), explorerXMP(4, 75)))
+	before := contents(t, p)
+	if err := s.Rate(context.Background(), fileOf(t, p), 3.5); !errors.Is(err, ErrHalfStar) {
+		t.Errorf("err = %v", err)
+	}
+	if !bytes.Equal(contents(t, p), before) {
+		t.Error("the photo changed")
+	}
+}
+
 func TestRemovingAPhotosRatingOutweighsItsExif(t *testing.T) {
 	s := newService(t)
 	orig := exifJPEG(t, short(0x4746, 4))
 	p := writeFile(t, filepath.Join(t.TempDir(), "bild.jpg"), orig)
-	if v := ratingOf(t, s, p); v != int64(4) {
+	if v := ratingOf(t, s, p); v != float64(4) {
 		t.Fatalf("rating from EXIF = %#v", v)
 	}
 	give(t, s, p, 0)
@@ -406,13 +439,13 @@ func TestPhotosTellTheirRating(t *testing.T) {
 		body []byte
 		want any
 	}{
-		{"exif.jpg", exifJPEG(t, short(0x4746, 4)), int64(4)},
-		{"attribute.jpg", withXMP(photoJPEG(t), attr), int64(2)},
-		{"xap.jpg", withXMP(photoJPEG(t), xap), int64(3)},
-		{"explorer.jpg", withXMP(exifJPEG(t, short(0x4746, 1)), explorerXMP(4, 75)), int64(4)},
+		{"exif.jpg", exifJPEG(t, short(0x4746, 4)), float64(4)},
+		{"attribute.jpg", withXMP(photoJPEG(t), attr), float64(2)},
+		{"xap.jpg", withXMP(photoJPEG(t), xap), float64(3)},
+		{"explorer.jpg", withXMP(exifJPEG(t, short(0x4746, 1)), explorerXMP(4, 75)), float64(4)},
 		{"rejected.jpg", withXMP(photoJPEG(t), rejected), nil},
 		{"unrated.jpg", photoJPEG(t), nil},
-		{"rated.tif", tiff.bytes(), int64(5)},
+		{"rated.tif", tiff.bytes(), float64(5)},
 	}
 	for _, c := range cases {
 		if got := ratingOf(t, s, writeFile(t, filepath.Join(dir, c.name), c.body)); got != c.want {
@@ -461,7 +494,7 @@ func TestRatingAnOggSongGoesThroughFFmpeg(t *testing.T) {
 			p := encoded(t, c.name, c.codec)
 			before := audioHash(t, p)
 			give(t, s, p, 4)
-			expect(t, valuesOf(t, s, p, "rating", "title"), Values{"rating": int64(4), "title": "Lied"})
+			expect(t, valuesOf(t, s, p, "rating", "title"), Values{"rating": float64(4), "title": "Lied"})
 			if audioHash(t, p) != before {
 				t.Error("the audio changed")
 			}
@@ -529,8 +562,30 @@ func TestTheRatingRouteSaysWhichFilesKeptTheirRating(t *testing.T) {
 		t.Error("the guest changed the rating")
 	}
 
-	if rec := call(t, h, "jdp", http.MethodPost, "/fs/rating", rateRequest{Paths: []string{"/mnt/user/musik/lied.mp3"}, Stars: 6}); rec.Code != http.StatusBadRequest {
-		t.Errorf("six stars: status %d", rec.Code)
+	for _, stars := range []float64{6, -0.5, 2.3} {
+		if rec := call(t, h, "jdp", http.MethodPost, "/fs/rating", rateRequest{Paths: []string{"/mnt/user/musik/lied.mp3"}, Stars: stars}); rec.Code != http.StatusBadRequest {
+			t.Errorf("%g stars: status %d", stars, rec.Code)
+		}
+	}
+}
+
+func TestTheRatingRouteTakesHalfStarsForSongsButNotForPhotos(t *testing.T) {
+	h, share := router(t)
+	song := writeFile(t, filepath.Join(share, "musik", "lied.mp3"), append(id3(title("Lied")), mpegAudio...))
+	writeFile(t, filepath.Join(share, "musik", "bild.jpg"), photoJPEG(t))
+	rec := call(t, h, "jdp", http.MethodPost, "/fs/rating", rateRequest{Paths: []string{"/mnt/user/musik/lied.mp3", "/mnt/user/musik/bild.jpg"}, Stars: 4.5})
+	var got rateResponse
+	if err := json.NewDecoder(rec.Body).Decode(&got); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(got.Rated, []string{"/mnt/user/musik/lied.mp3"}) {
+		t.Errorf("rated = %v", got.Rated)
+	}
+	if len(got.Failed) != 1 || got.Failed[0].Code != "wholeStars" {
+		t.Errorf("failed = %+v", got.Failed)
+	}
+	if !bytes.Contains(contents(t, song), explorerPOPM(242)) {
+		t.Error("the song did not get four and a half stars")
 	}
 }
 
@@ -558,7 +613,7 @@ func TestRemovingARatingClearsAnUnsynchronisedFrameOfAVersion4Tag(t *testing.T) 
 	data := []byte("no@email\x00\xFF\x00\x00\x00\x00\x05")
 	other := append([]byte{'P', 'O', 'P', 'M', 0, 0, 0, byte(len(data)), 0, 0x02}, data...)
 	p := writeFile(t, filepath.Join(t.TempDir(), "lied.mp3"), append(id3v24(frame4("TIT2", []byte("\x03Lied")), other), mpegAudio...))
-	if v := ratingOf(t, s, p); v != int64(5) {
+	if v := ratingOf(t, s, p); v != float64(5) {
 		t.Fatalf("rating before = %#v", v)
 	}
 	give(t, s, p, 0)
@@ -574,7 +629,7 @@ func TestRemovingAFLACsRatingClearsTheID3TagInFrontOfIt(t *testing.T) {
 	s := newService(t)
 	info := flacBlock(0, bytes.Repeat([]byte{7}, 34))
 	p := writeFile(t, filepath.Join(t.TempDir(), "lied.flac"), append(id3(title("vorne"), popm("no@email", 196)), flacFile(info, flacBlock(4, vorbisComment("TITLE=Lied")))...))
-	if v := ratingOf(t, s, p); v != int64(4) {
+	if v := ratingOf(t, s, p); v != float64(4) {
 		t.Fatalf("rating before = %#v", v)
 	}
 	give(t, s, p, 0)
@@ -591,7 +646,7 @@ func TestRatingAFLACWithAnID3TagInFrontReadsBack(t *testing.T) {
 	info := flacBlock(0, bytes.Repeat([]byte{7}, 34))
 	p := writeFile(t, filepath.Join(t.TempDir(), "lied.flac"), append(id3(title("vorne")), flacFile(info, flacBlock(4, vorbisComment("TITLE=Lied")))...))
 	give(t, s, p, 4)
-	if v := ratingOf(t, s, p); v != int64(4) {
+	if v := ratingOf(t, s, p); v != float64(4) {
 		t.Errorf("rating = %#v", v)
 	}
 	got := contents(t, p)
@@ -691,7 +746,7 @@ func TestAFailedCopyKeepsTheRatedSongBesideTheOriginal(t *testing.T) {
 	if err := os.Chtimes(p, first.ModTime(), first.ModTime()); err != nil {
 		t.Fatal(err)
 	}
-	if v := ratingOf(t, s, p); v == int64(2) {
+	if v := ratingOf(t, s, p); v == float64(2) {
 		t.Error("the cache still holds the rating from before")
 	}
 }
@@ -768,21 +823,30 @@ func TestADamagedTagSizeDoesNotMakeTheRatingAllocateIt(t *testing.T) {
 	}
 }
 
-func TestTheInterfaceOffersStarsForEveryFormatTheServerRates(t *testing.T) {
+// tsSet reads the extensions of a Set constant in frontend/src/files/rating.ts.
+func tsSet(t *testing.T, name string) []string {
+	t.Helper()
 	src, err := os.ReadFile("../../../frontend/src/files/rating.ts")
 	if err != nil {
 		t.Fatal(err)
 	}
-	m := regexp.MustCompile(`const RATEABLE = new Set\(\[([^\]]*)\]\)`).FindSubmatch(src)
+	m := regexp.MustCompile(`const ` + name + ` = new Set\(\[([^\]]*)\]\)`).FindSubmatch(src)
 	if m == nil {
-		t.Fatal("no RATEABLE in rating.ts")
+		t.Fatalf("no %s in rating.ts", name)
 	}
-	var shown []string
+	var out []string
 	for _, q := range regexp.MustCompile(`'([^']+)'`).FindAllSubmatch(m[1], -1) {
-		shown = append(shown, string(q[1]))
+		out = append(out, string(q[1]))
 	}
-	slices.Sort(shown)
-	if rated := slices.Sorted(maps.Keys(raters)); !slices.Equal(shown, rated) {
+	slices.Sort(out)
+	return out
+}
+
+func TestTheInterfaceOffersStarsForEveryFormatTheServerRates(t *testing.T) {
+	if shown, rated := tsSet(t, "RATEABLE"), slices.Sorted(maps.Keys(raters)); !slices.Equal(shown, rated) {
 		t.Errorf("the interface offers stars for %v, the server rates %v", shown, rated)
+	}
+	if shown, whole := tsSet(t, "WHOLE_STARS"), slices.Sorted(maps.Keys(wholeStars)); !slices.Equal(shown, whole) {
+		t.Errorf("the interface offers only whole stars for %v, the server for %v", shown, whole)
 	}
 }

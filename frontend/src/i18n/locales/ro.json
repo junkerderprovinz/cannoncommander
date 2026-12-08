@@ -4565,6 +4565,7 @@
     "noFFmpeg": "Pentru asta e nevoie de ffmpeg, care nu este instalat",
     "notRateable": "Acest format nu are loc pentru o evaluare",
     "oggCover": "În Ogg și Opus cu copertă, ffmpeg nu poate scrie o evaluare fără să piardă coperta",
+    "wholeStars": "Fotografiile primesc doar stele întregi",
     "tagsUnreadable": "Etichetele fișierului nu pot fi citite",
     "noPage": "Această pagină nu există sau nu poate fi desenată",
     "noPages": "Acest fișier nu are pagini de arătat",

@@ -68,3 +68,25 @@ func TestOlderRowsWithWordsAreReadAgain(t *testing.T) {
 		t.Errorf("kept %v, want %s", kept, want)
 	}
 }
+
+func TestTheCacheKeepsHalfStarsAndReadsWholeOnesAsStars(t *testing.T) {
+	db := cacheDB(t)
+	c := cache{db: func() *sql.DB { return db }}
+	ctx := context.Background()
+	if err := c.save(ctx, "/mnt/user/halb.mp3", entry{size: 1, mtime: 1, done: gTags, rec: Record{"rating": 4.5}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`INSERT INTO meta_cache (path, size, mtime, done, rating) VALUES ('/mnt/user/alt.mp3', 1, 1, ?, 3)`, gTags); err != nil {
+		t.Fatal(err)
+	}
+	got, err := c.load(ctx, []string{"/mnt/user/halb.mp3", "/mnt/user/alt.mp3"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if v := got["/mnt/user/halb.mp3"].rec["rating"]; v != 4.5 {
+		t.Errorf("half stars came back as %#v", v)
+	}
+	if v := got["/mnt/user/alt.mp3"].rec["rating"]; v != float64(3) {
+		t.Errorf("an older row of whole stars came back as %#v", v)
+	}
+}

@@ -4714,6 +4714,7 @@
     "noFFmpeg": "Za to je potreben ffmpeg, ki ni nameščen",
     "notRateable": "Ta oblika nima prostora za oceno",
     "oggCover": "V Ogg in Opus z ovitkom ffmpeg ne more zapisati ocene, ne da bi izgubil ovitek",
+    "wholeStars": "Fotografije dobijo samo cele zvezdice",
     "tagsUnreadable": "Oznak datoteke ni mogoče prebrati",
     "noPage": "Ta stran ne obstaja ali je ni mogoče izrisati",
     "noPages": "Ta datoteka nima strani za prikaz",

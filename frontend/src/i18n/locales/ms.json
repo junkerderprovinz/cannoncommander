@@ -4267,6 +4267,7 @@
     "noFFmpeg": "Ini memerlukan ffmpeg, yang tidak dipasang",
     "notRateable": "Format ini tiada tempat untuk penarafan",
     "oggCover": "Dalam Ogg dan Opus berkulit, ffmpeg tidak dapat menulis penarafan tanpa kehilangan kulitnya",
+    "wholeStars": "Foto hanya boleh diberi bintang penuh",
     "tagsUnreadable": "Tag fail ini tidak dapat dibaca",
     "noPage": "Halaman ini tidak wujud atau tidak dapat dilukis",
     "noPages": "Fail ini tiada halaman untuk dipaparkan",

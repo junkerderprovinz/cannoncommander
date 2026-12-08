@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Ehhez ffmpeg kell, és nincs telepítve",
     "notRateable": "Ebben a formátumban nincs hely értékelésnek",
     "oggCover": "Borítós Ogg és Opus fájlba az ffmpeg nem tud értékelést írni a borító elvesztése nélkül",
+    "wholeStars": "A fotók csak egész csillagot kaphatnak",
     "tagsUnreadable": "A fájl címkéi nem olvashatók",
     "noPage": "Ez az oldal nem létezik, vagy nem rajzolható meg",
     "noPages": "Ennek a fájlnak nincsenek megjeleníthető oldalai",

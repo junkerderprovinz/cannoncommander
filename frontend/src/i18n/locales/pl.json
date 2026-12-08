@@ -4714,6 +4714,7 @@
     "noFFmpeg": "Do tego potrzebny jest ffmpeg, a nie jest zainstalowany",
     "notRateable": "Ten format nie ma miejsca na ocenę",
     "oggCover": "W plikach Ogg i Opus z okładką ffmpeg nie zapisze oceny bez utraty okładki",
+    "wholeStars": "Zdjęcia dostają tylko pełne gwiazdki",
     "tagsUnreadable": "Nie da się odczytać tagów pliku",
     "noPage": "Ta strona nie istnieje albo nie da się jej narysować",
     "noPages": "Ten plik nie ma stron do pokazania",

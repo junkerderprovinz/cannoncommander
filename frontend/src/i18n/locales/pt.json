@@ -4565,6 +4565,7 @@
     "noFFmpeg": "É preciso o ffmpeg, que não está instalado",
     "notRateable": "Este formato não tem lugar para uma classificação",
     "oggCover": "Em Ogg e Opus com capa, o ffmpeg não consegue escrever uma classificação sem perder a capa",
+    "wholeStars": "As fotos só aceitam estrelas inteiras",
     "tagsUnreadable": "Não é possível ler as etiquetas do ficheiro",
     "noPage": "Esta página não existe ou não pode ser desenhada",
     "noPages": "Este ficheiro não tem páginas para mostrar",

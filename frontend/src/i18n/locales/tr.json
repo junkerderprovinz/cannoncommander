@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Bunun için ffmpeg gerekiyor ve kurulu değil",
     "notRateable": "Bu biçimde puan için yer yok",
     "oggCover": "Kapaklı Ogg ve Opus dosyalarına ffmpeg kapağı kaybetmeden puan yazamıyor",
+    "wholeStars": "Fotoğraflara yalnızca tam yıldız verilebilir",
     "tagsUnreadable": "Dosyanın etiketleri okunamıyor",
     "noPage": "Bu sayfa yok ya da çizilemiyor",
     "noPages": "Bu dosyanın gösterilecek sayfası yok",

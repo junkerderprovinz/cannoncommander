@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Det kræver ffmpeg, som ikke er installeret",
     "notRateable": "Dette format har ikke plads til en bedømmelse",
     "oggCover": "I Ogg og Opus med omslag kan ffmpeg ikke skrive en bedømmelse uden at miste omslaget",
+    "wholeStars": "Fotos får kun hele stjerner",
     "tagsUnreadable": "Filens tags kan ikke læses",
     "noPage": "Denne side findes ikke eller kan ikke tegnes",
     "noPages": "Denne fil har ingen sider at vise",

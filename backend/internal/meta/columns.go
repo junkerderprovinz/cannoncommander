@@ -31,7 +31,7 @@ var fields = map[string]kind{
 	"aspect": textField, "hdr": textField, "audiotracks": textField, "subtitles": textField,
 	"abitrate": textField, "samplerate": textField, "channels": textField,
 	"artist": textField, "album": textField, "title": textField, "albumartist": textField, "track": intField,
-	"year": intField, "genre": textField, "composer": textField, "rating": intField,
+	"year": intField, "genre": textField, "composer": textField, "rating": realField,
 	"disc": textField, "bpm": intField, "bitdepth": textField, "conductor": textField, "lyricist": textField, "label": textField,
 	"compilation": boolField, "comment": textField, "copyright": textField, "initialkey": textField, "mood": textField, "encodedby": textField,
 	"keywords": textField, "exposurebias": textField, "exposureprogram": textField, "metering": textField, "whitebalance": textField,

@@ -3996,7 +3996,7 @@
   "rating": {
     "menu": "評価",
     "stars": {
-      "other": "星 {n} つ"
+      "other": "星 {n}"
     },
     "remove": "削除",
     "clear": "評価を削除",
@@ -4267,6 +4267,7 @@
     "noFFmpeg": "これには ffmpeg が必要ですが、インストールされていません",
     "notRateable": "この形式には評価を入れる場所がありません",
     "oggCover": "カバー付きの Ogg と Opus には、カバーを失わずに ffmpeg で評価を書き込めません",
+    "wholeStars": "写真には半分の星を付けられません",
     "tagsUnreadable": "ファイルのタグを読み取れません",
     "noPage": "このページは存在しないか、描画できません",
     "noPages": "このファイルには表示できるページがありません",

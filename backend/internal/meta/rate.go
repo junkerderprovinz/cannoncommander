@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"path"
 	"path/filepath"
@@ -25,6 +26,10 @@ var ErrNotRateable = errors.New("this kind of file holds no rating")
 // ErrOggCover means an Ogg song carries its cover in a comment, which
 // ffmpeg would drop while it copies the song.
 var ErrOggCover = errors.New("ffmpeg can not keep the cover of an Ogg song")
+
+// ErrHalfStar means a photo was to get half a star, which Explorer and
+// Lightroom do not show.
+var ErrHalfStar = errors.New("a photo takes whole stars only")
 
 var errDamaged = errors.New("the tags of this file can not be read")
 
@@ -45,11 +50,11 @@ func (e *tornError) Unwrap() error { return e.err }
 // headFunc reads the start of a file that holds its tags and returns those
 // bytes together with what takes their place for the stars. The rest of the
 // file stays as it is.
-type headFunc func(r *bufio.Reader, stars int) (old, head []byte, err error)
+type headFunc func(r *bufio.Reader, stars float64) (old, head []byte, err error)
 
 // raters are the formats the interface offers stars for, which a test keeps
 // in step with RATEABLE in frontend/src/files/rating.ts.
-var raters = map[string]func(ctx context.Context, s *Service, real string, stars int) error{
+var raters = map[string]func(ctx context.Context, s *Service, real string, stars float64) error{
 	"mp3":  rewritten(popmHead),
 	"flac": rewritten(flacHead),
 	"jpg":  rewritten(xmpHead),
@@ -58,12 +63,29 @@ var raters = map[string]func(ctx context.Context, s *Service, real string, stars
 	"opus": rateOgg,
 }
 
-// Rate gives the file one to five stars, or takes its rating away for 0,
-// where Windows Explorer and the music players look for them.
-func (s *Service) Rate(ctx context.Context, f File, stars int) error {
-	write, ok := raters[extOf(path.Base(f.Path))]
+// wholeStars are the formats whose readers show whole stars only, as
+// Explorer and Lightroom do for photos. RATEABLE and WHOLE_STARS in
+// frontend/src/files/rating.ts follow raters and this.
+var wholeStars = map[string]bool{"jpg": true, "jpeg": true}
+
+// validStars tells whether stars is a rating Rate takes: 0, or half a star
+// to five in half steps.
+func validStars(stars float64) bool {
+	halves := stars * 2
+	return halves == math.Trunc(halves) && halves >= 0 && halves <= 10
+}
+
+// Rate gives the file the stars, which validStars allows, or takes its
+// rating away for 0, where Windows Explorer and the music players look for
+// them.
+func (s *Service) Rate(ctx context.Context, f File, stars float64) error {
+	ext := extOf(path.Base(f.Path))
+	write, ok := raters[ext]
 	if !ok {
 		return ErrNotRateable
+	}
+	if wholeStars[ext] && stars != math.Trunc(stars) {
+		return ErrHalfStar
 	}
 	err := write(ctx, s, f.Real, stars)
 	// The cache goes by size and the second of the modification time, which a
@@ -75,8 +97,8 @@ func (s *Service) Rate(ctx context.Context, f File, stars int) error {
 	return err
 }
 
-func rewritten(fn headFunc) func(context.Context, *Service, string, int) error {
-	return func(_ context.Context, _ *Service, real string, stars int) error {
+func rewritten(fn headFunc) func(context.Context, *Service, string, float64) error {
+	return func(_ context.Context, _ *Service, real string, stars float64) error {
 		f, err := os.Open(real)
 		if err != nil {
 			return err
@@ -162,16 +184,16 @@ func keepCopy(real, part string, err error) error {
 
 // vorbisRating is a rating as Vorbis comments hold it, out of a hundred as
 // MusicBee and MediaMonkey write it.
-func vorbisRating(stars int) string { return strconv.Itoa(stars * 20) }
+func vorbisRating(stars float64) string { return strconv.FormatFloat(stars*20, 'f', -1, 64) }
 
 // fmpsRating is the same as a fraction of one, for the players that read
 // FMPS_RATING.
-func fmpsRating(stars int) string { return strconv.FormatFloat(float64(stars)/5, 'f', -1, 64) }
+func fmpsRating(stars float64) string { return strconv.FormatFloat(stars/5, 'f', -1, 64) }
 
 // rateOgg has ffmpeg copy the song with new comments, since an Ogg file
 // would have to be paged anew around them. ffmpeg takes only the audio
 // along, so a file with other streams keeps its rating.
-func rateOgg(ctx context.Context, s *Service, real string, stars int) error {
+func rateOgg(ctx context.Context, s *Service, real string, stars float64) error {
 	fh, err := os.Open(real)
 	if err != nil {
 		return err

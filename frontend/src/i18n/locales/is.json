@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Til þess þarf ffmpeg, sem er ekki uppsett",
     "notRateable": "Þetta snið hefur ekkert pláss fyrir einkunn",
     "oggCover": "Í Ogg og Opus með umslagi getur ffmpeg ekki skrifað einkunn án þess að umslagið glatist",
+    "wholeStars": "Myndir fá aðeins heilar stjörnur",
     "tagsUnreadable": "Ekki er hægt að lesa merki skrárinnar",
     "noPage": "Þessi síða er ekki til eða ekki er hægt að teikna hana",
     "noPages": "Þessi skrá hefur engar síður til að sýna",

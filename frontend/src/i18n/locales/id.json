@@ -4267,6 +4267,7 @@
     "noFFmpeg": "Ini butuh ffmpeg, dan ffmpeg tidak terpasang",
     "notRateable": "Format ini tidak punya tempat untuk peringkat",
     "oggCover": "Di Ogg dan Opus bersampul, ffmpeg tidak bisa menulis peringkat tanpa kehilangan sampulnya",
+    "wholeStars": "Foto hanya bisa diberi bintang utuh",
     "tagsUnreadable": "Tag file ini tidak bisa dibaca",
     "noPage": "Halaman ini tidak ada atau tidak bisa digambar",
     "noPages": "Berkas ini tidak punya halaman untuk ditampilkan",

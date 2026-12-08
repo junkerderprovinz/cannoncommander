@@ -4565,6 +4565,7 @@
     "noFFmpeg": "Cal ffmpeg, i no està instal·lat",
     "notRateable": "Aquest format no té lloc per a una valoració",
     "oggCover": "En Ogg i Opus amb portada, ffmpeg no pot escriure una valoració sense perdre la portada",
+    "wholeStars": "Les fotos només admeten estrelles senceres",
     "tagsUnreadable": "No es poden llegir les etiquetes del fitxer",
     "noPage": "Aquesta pàgina no existeix o no es pot dibuixar",
     "noPages": "Aquest fitxer no té pàgines per mostrar",

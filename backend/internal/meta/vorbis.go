@@ -15,7 +15,7 @@ const flacComment = 4
 // picture among them, stay byte for byte. An ID3 tag in front gets the stars
 // as well, or loses its ratings for 0, since the players read that before the
 // comments.
-func flacHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
+func flacHead(r *bufio.Reader, stars float64) (old, head []byte, err error) {
 	var lead, front []byte
 	if hdr, _ := r.Peek(10); bytes.HasPrefix(hdr, []byte("ID3")) && len(hdr) == 10 {
 		t, err := readID3(r)
@@ -112,7 +112,7 @@ func flacBlocks(b []byte) ([][]byte, error) {
 // withRating rewrites a Vorbis comment with RATING set to the stars, and
 // FMPS_RATING too where the file has one, or both left out for 0 stars.
 // Each takes the place its first copy held.
-func withRating(vc []byte, stars int) ([]byte, error) {
+func withRating(vc []byte, stars float64) ([]byte, error) {
 	vendor, comments, rest, err := splitComment(vc)
 	if err != nil {
 		return nil, err

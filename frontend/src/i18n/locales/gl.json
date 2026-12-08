@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Cómpre ffmpeg e non está instalado",
     "notRateable": "Este formato non ten sitio para unha valoración",
     "oggCover": "En Ogg e Opus con portada, ffmpeg non pode escribir unha valoración sen perder a portada",
+    "wholeStars": "As fotos só admiten estrelas enteiras",
     "tagsUnreadable": "Non se poden ler as etiquetas do ficheiro",
     "noPage": "Esta páxina non existe ou non se pode debuxar",
     "noPages": "Este ficheiro non ten páxinas que amosar",

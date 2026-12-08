@@ -4267,6 +4267,7 @@
     "noFFmpeg": "ffmpeg가 필요하지만 설치되어 있지 않습니다",
     "notRateable": "이 형식에는 평점을 넣을 곳이 없습니다",
     "oggCover": "표지가 있는 Ogg와 Opus에는 ffmpeg가 표지를 잃지 않고 평점을 쓸 수 없습니다",
+    "wholeStars": "사진에는 별 반 개를 줄 수 없습니다",
     "tagsUnreadable": "파일의 태그를 읽을 수 없습니다",
     "noPage": "이 페이지가 없거나 그릴 수 없습니다",
     "noPages": "이 파일에는 보여 줄 페이지가 없습니다",

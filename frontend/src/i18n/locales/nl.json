@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Hiervoor is ffmpeg nodig, en dat is niet geïnstalleerd",
     "notRateable": "Dit formaat heeft geen plek voor een waardering",
     "oggCover": "In Ogg en Opus met hoes kan ffmpeg geen waardering schrijven zonder de hoes kwijt te raken",
+    "wholeStars": "Foto's krijgen alleen hele sterren",
     "tagsUnreadable": "De tags van het bestand zijn niet te lezen",
     "noPage": "Deze pagina bestaat niet of kan niet worden getekend",
     "noPages": "Dit bestand heeft geen pagina's om te tonen",

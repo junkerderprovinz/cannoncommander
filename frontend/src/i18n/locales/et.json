@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Selleks on vaja ffmpegi, mis pole paigaldatud",
     "notRateable": "Selles vormingus pole hinnangu jaoks kohta",
     "oggCover": "Kaanepildiga Ogg- ja Opus-failidesse ei saa ffmpeg hinnangut kirjutada kaanepilti kaotamata",
+    "wholeStars": "Fotod saavad ainult terveid tähti",
     "tagsUnreadable": "Faili silte ei saa lugeda",
     "noPage": "Seda lehekülge pole või seda ei saa joonistada",
     "noPages": "Selles failis pole näidatavaid lehekülgi",

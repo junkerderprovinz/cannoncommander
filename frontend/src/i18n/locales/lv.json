@@ -4565,6 +4565,7 @@
     "noFFmpeg": "Tam vajag ffmpeg, bet tas nav instalēts",
     "notRateable": "Šajā formātā nav vietas vērtējumam",
     "oggCover": "Ogg un Opus ar vāciņu ffmpeg nevar ierakstīt vērtējumu, nezaudējot vāciņu",
+    "wholeStars": "Fotoattēliem var piešķirt tikai veselas zvaigznes",
     "tagsUnreadable": "Faila tagus nevar nolasīt",
     "noPage": "Šādas lappuses nav, vai to nevar uzzīmēt",
     "noPages": "Šim failam nav lappušu, ko parādīt",

@@ -319,19 +319,22 @@ paths:
       operationId: fsRating
       summary: Give files stars
       description: |
-        Writes one to five stars into each file, or takes its rating away
-        for 0, where Windows Explorer and the music players look for
-        them: the POPM frame of
-        Windows Media Player in the ID3 tag of an MP3, RATING out of a
-        hundred in the comments of FLAC, Ogg and Opus (through ffmpeg),
-        and xmp:Rating in a JPEG photo. Every other part of the file stays
+        Writes half a star to five stars in half steps into each file, or
+        takes its rating away for 0, where Windows Explorer and the music
+        players look for them: the POPM frame of
+        Windows Media Player in the ID3 tag of an MP3, with MusicBee's
+        values for the half stars, RATING out of a hundred and
+        FMPS_RATING in the comments of FLAC, Ogg and Opus (through
+        ffmpeg), and xmp:Rating in a JPEG photo, which takes whole stars
+        only. Every other part of the file stays
         as it was, and a new version only takes the file's name once it is
         complete. Needs the right to change the files.
 
         Each path is rated on its own. The answer lists the files that got
         the stars and, with a code, those that kept their old rating:
         notRateable for a format without a place for stars, oggCover for
-        an Ogg song with a cover ffmpeg would lose, noFFmpeg,
+        an Ogg song with a cover ffmpeg would lose, wholeStars for half a
+        star on a photo, noFFmpeg,
         tagsUnreadable, and the codes of file system errors such as
         denied, readOnly, inUse and notFound.
       requestBody:
@@ -7959,10 +7962,11 @@ components:
           items:
             type: string
         stars:
-          type: integer
+          type: number
           minimum: 0
           maximum: 5
-          description: The new rating. 0 takes it away.
+          multipleOf: 0.5
+          description: The new rating in half steps. 0 takes it away.
       example:
         paths: [/mnt/user/musik/Dido/01 Here with Me.mp3]
         stars: 4

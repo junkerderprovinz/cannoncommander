@@ -63,7 +63,7 @@ export function fmtMeta(v: MetaValue | undefined, fmt: Fmt, id = ''): string {
     case 'duration': return mmss(v);
     case 'int': return fmtCount(v);
     case 'kbps': return `${fmtCount(v)} kBit/s`;
-    case 'stars': return '★'.repeat(v) + '☆'.repeat(5 - v);
+    case 'stars': return '★'.repeat(v) + (v % 1 ? '⯪' : '') + '☆'.repeat(5 - Math.ceil(v));
     default: return String(v);
   }
 }
@@ -126,7 +126,7 @@ const music: Def[] = [
   { id: 'artist', width: '8rem', meta: 'text' }, { id: 'album', width: '8rem', meta: 'text' }, { id: 'title', also: ['photos'], width: '9rem', meta: 'text' },
   { id: 'albumartist', width: '8rem', meta: 'text' }, { id: 'track', width: '3.5rem', r: true, meta: 'num', num: metaNum('track') },
   { id: 'year', width: '4rem', r: true, meta: 'num' }, { id: 'genre', width: '6.5rem', meta: 'text' }, { id: 'composer', width: '8rem', meta: 'text' },
-  { id: 'rating', also: ['photos'], width: '5.5rem', meta: 'stars', num: metaNum('rating') },
+  { id: 'rating', also: ['photos'], width: '6.5rem', meta: 'stars', num: metaNum('rating') },
   { id: 'abitrate', width: '6rem', r: true, meta: 'text' }, { id: 'samplerate', width: '6rem', r: true, meta: 'decimal' }, { id: 'channels', width: '5rem', meta: 'word' },
   { id: 'disc', width: '4rem', r: true, meta: 'text' }, { id: 'bpm', width: '4rem', r: true, meta: 'num', num: metaNum('bpm') },
   { id: 'bitdepth', width: '5rem', r: true, meta: 'text' }, { id: 'conductor', width: '8rem', meta: 'text' }, { id: 'lyricist', width: '8rem', meta: 'text' },

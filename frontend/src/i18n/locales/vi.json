@@ -4267,6 +4267,7 @@
     "noFFmpeg": "Cần có ffmpeg nhưng ffmpeg chưa được cài",
     "notRateable": "Định dạng này không có chỗ cho xếp hạng",
     "oggCover": "Với Ogg và Opus có ảnh bìa, ffmpeg không ghi được xếp hạng mà không làm mất ảnh bìa",
+    "wholeStars": "Ảnh chỉ nhận số sao nguyên",
     "tagsUnreadable": "Không đọc được thẻ của tệp",
     "noPage": "Trang này không tồn tại hoặc không vẽ được",
     "noPages": "Tệp này không có trang nào để hiện",

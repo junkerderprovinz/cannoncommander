@@ -14,20 +14,23 @@ import (
 // players keep frames of their own beside it.
 const explorerEmail = "Windows Media Player 9 Series"
 
-// popmBytes are the values Explorer writes for one to five stars.
-var popmBytes = [6]byte{0, 1, 64, 128, 196, 255}
+// popmBytes are the values for 0 to 5 stars in half steps: Explorer's for
+// whole stars and MusicBee's for the halves, which Explorer has none of.
+var popmBytes = [11]byte{0, 13, 1, 54, 64, 118, 128, 186, 196, 242, 255}
+
+func popmByte(stars float64) byte { return popmBytes[int(stars*2)] }
 
 // popmHead puts Explorer's POPM frame into the ID3v2 tag at the start of an
 // MP3, or for 0 stars takes out every rating a player could read there. The
 // other frames stay byte for byte, and a file without a tag gets one of
 // version 2.3, as Windows writes.
-func popmHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
+func popmHead(r *bufio.Reader, stars float64) (old, head []byte, err error) {
 	hdr, _ := r.Peek(10)
 	if !bytes.HasPrefix(hdr, []byte("ID3")) || len(hdr) < 10 {
 		if stars == 0 {
 			return nil, nil, nil
 		}
-		return nil, id3Tag(3, 0, popmFrame(3, false, explorerEmail, popmBytes[stars], nil), 0), nil
+		return nil, id3Tag(3, 0, popmFrame(3, false, explorerEmail, popmByte(stars), nil), 0), nil
 	}
 	t, err := readID3(r)
 	if err != nil {
@@ -41,7 +44,7 @@ func popmHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
 
 // rated is the tag with Explorer's POPM frame at the stars given, where an
 // earlier one of its frames stood. The play count that frame kept stays.
-func (t id3v2) rated(stars int) []byte {
+func (t id3v2) rated(stars float64) []byte {
 	frames := make([][]byte, 0, len(t.frames)+1)
 	at, counter := -1, []byte(nil)
 	for _, f := range t.frames {
@@ -60,7 +63,7 @@ func (t id3v2) rated(stars int) []byte {
 	if at < 0 {
 		at = len(frames)
 	}
-	frames = slices.Insert(frames, at, popmFrame(t.version, t.unsynced(), explorerEmail, popmBytes[stars], counter))
+	frames = slices.Insert(frames, at, popmFrame(t.version, t.unsynced(), explorerEmail, popmByte(stars), counter))
 	return id3Tag(t.version, t.flags, bytes.Join(frames, nil), t.size)
 }
 

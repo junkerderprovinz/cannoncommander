@@ -11,9 +11,13 @@ import type { Entry } from './entries';
 import { inArchive, join, split } from './paths';
 
 const RATEABLE = new Set(['mp3', 'flac', 'ogg', 'opus', 'jpg', 'jpeg']);
+// Explorer and Lightroom show a photo's rating in whole stars, so the server takes no halves for one.
+const WHOLE_STARS = new Set(['jpg', 'jpeg']);
 
 // folder is where the file lies. Files inside an archive can not be written.
 export const rateable = (k: { name: string; dir?: boolean }, folder: string) => !k.dir && !inArchive(folder) && RATEABLE.has(ext(k.name));
+
+export const halves = (k: { name: string }) => !WHOLE_STARS.has(ext(k.name));
 
 export const starsOf = (k: Entry) => (typeof k.meta?.rating === 'number' ? k.meta.rating : 0);
 
@@ -43,12 +47,14 @@ function kept(failed: FsRating['failed']) {
   return why ? t('rating.keptWhy', { kept: text, why }) : text;
 }
 
-// The row menu's Bewertung for the songs and photos among the selection.
+// The row menu's Bewertung for the songs and photos among the selection, in half stars unless a photo is among them.
 export function ratingItems(sel: Entry[], folder: string): MenuItem[] {
   const files = sel.filter((k) => rateable(k, k.at || folder));
   if (!files.length) return [];
   const paths = files.map((k) => join(k.at || folder, k.name));
   const now = files.length === 1 ? starsOf(files[0]!) : -1;
-  const sub: MenuEntry[] = [1, 2, 3, 4, 5].map((n) => ({ label: plural(n, 'rating.stars'), radio: true, checked: () => now === n, run: () => rate(paths, n) }));
+  const step = files.every(halves) ? 0.5 : 1;
+  const sub: MenuEntry[] = Array.from({ length: 5 / step }, (_, i) => (i + 1) * step)
+    .map((n) => ({ label: plural(n, 'rating.stars'), radio: true, checked: () => now === n, run: () => rate(paths, n) }));
   return [{ id: 'rating', label: t('rating.menu'), g: 'IconStar', sub: [...sub, '-', { label: t('rating.remove'), g: 'IconClose', run: () => rate(paths, 0) }] }];
 }

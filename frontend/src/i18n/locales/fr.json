@@ -4565,6 +4565,7 @@
     "noFFmpeg": "Il faut ffmpeg, qui n'est pas installé",
     "notRateable": "Ce format n'a pas de place pour une note",
     "oggCover": "Dans un Ogg ou un Opus avec pochette, ffmpeg ne peut pas écrire de note sans perdre la pochette",
+    "wholeStars": "Les photos ne prennent que des étoiles entières",
     "tagsUnreadable": "Impossible de lire les tags du fichier",
     "noPage": "Cette page n'existe pas ou ne peut pas être dessinée",
     "noPages": "Ce fichier n'a pas de pages à afficher",

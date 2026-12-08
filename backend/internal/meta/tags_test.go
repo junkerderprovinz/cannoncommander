@@ -54,16 +54,23 @@ func TestSongsTellTheirRatingInStars(t *testing.T) {
 		body []byte
 		want any
 	}{
-		{"explorer-1.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 1)), int64(1)},
-		{"explorer-2.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 64)), int64(2)},
-		{"explorer-3.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 128)), int64(3)},
-		{"explorer-4.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 196)), int64(4)},
-		{"explorer-5.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 255)), int64(5)},
-		{"mediamonkey.mp3", id3(title("a"), popm("no@email", 242)), int64(5)},
-		{"txxx.mp3", id3(title("a"), txxx("RATING", "4")), int64(4)},
-		{"stars.flac", flac("TITLE=a", "RATING=3"), int64(3)},
-		{"percent.flac", flac("TITLE=a", "RATING=80"), int64(4)},
-		{"fmps.flac", flac("TITLE=a", "FMPS_RATING=0.4"), int64(2)},
+		{"explorer-1.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 1)), float64(1)},
+		{"explorer-2.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 64)), float64(2)},
+		{"explorer-3.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 128)), float64(3)},
+		{"explorer-4.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 196)), float64(4)},
+		{"explorer-5.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 255)), float64(5)},
+		{"mediamonkey.mp3", id3(title("a"), popm("no@email", 242)), 4.5},
+		{"musicbee-half.mp3", id3(title("a"), popm("MusicBee", 13)), 0.5},
+		{"between.mp3", id3(title("a"), popm("no@email", 200)), float64(4)},
+		{"txxx.mp3", id3(title("a"), txxx("RATING", "4")), float64(4)},
+		{"stars.flac", flac("TITLE=a", "RATING=3"), float64(3)},
+		{"percent.flac", flac("TITLE=a", "RATING=80"), float64(4)},
+		{"fmps.flac", flac("TITLE=a", "FMPS_RATING=0.4"), float64(2)},
+		{"half.flac", flac("TITLE=a", "RATING=3.5"), 3.5},
+		{"half-percent.flac", flac("TITLE=a", "RATING=90"), 4.5},
+		{"near-half.flac", flac("TITLE=a", "RATING=47"), 2.5},
+		{"half-fmps.flac", flac("TITLE=a", "FMPS_RATING=0.9"), 4.5},
+		{"half-txxx.mp3", id3(title("a"), txxx("RATING", "30")), 1.5},
 	}
 	for _, c := range cases {
 		got := valuesOf(t, s, writeFile(t, filepath.Join(dir, c.name), c.body), "rating")
@@ -128,7 +135,7 @@ func TestRatingsOfTheSameRankAlwaysGiveTheSameStars(t *testing.T) {
 	want := rating(raw)
 	for range 200 {
 		if got := rating(raw); got != want {
-			t.Fatalf("rating gave %d and %d for the same tag", want, got)
+			t.Fatalf("rating gave %g and %g for the same tag", want, got)
 		}
 	}
 }

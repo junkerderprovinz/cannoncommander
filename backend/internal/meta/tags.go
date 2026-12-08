@@ -40,7 +40,7 @@ func readTags(_ context.Context, _ *Service, f File, rec Record) error {
 	}
 	raw := m.Raw()
 	if r := rating(raw); r > 0 {
-		rec["rating"] = int64(r)
+		rec["rating"] = r
 	}
 	rec["disc"] = disc(m)
 	if n, _ := strconv.Atoi(rawText(raw, "TBPM", "TBP", "bpm", "tmpo")); n > 0 {
@@ -115,16 +115,16 @@ func comment(m audiotag.Metadata) string {
 	return best
 }
 
-// rating gives a song's stars from one to five, or 0 when it has none.
-// Players write it in different places and on different scales. Where a song
-// holds several, Explorer's POPM frame wins, then the other players' frames
-// and the RATING comment, then FMPS_RATING. Between two of the same rank the
-// first by name wins, so a song always shows the same stars.
-func rating(raw map[string]any) int {
-	best, rank := 0, 0
+// rating gives a song's stars from half a star to five, or 0 when it has
+// none. Players write it in different places and on different scales. Where
+// a song holds several, Explorer's POPM frame wins, then the other players'
+// frames and the RATING comment, then FMPS_RATING. Between two of the same
+// rank the first by name wins, so a song always shows the same stars.
+func rating(raw map[string]any) float64 {
+	best, rank := 0.0, 0
 	for _, k := range slices.Sorted(maps.Keys(raw)) {
 		v := raw[k]
-		stars, at := 0, 0
+		stars, at := 0.0, 0
 		switch {
 		case k == "POPM" || strings.HasPrefix(k, "POPM_") || k == "POP" || strings.HasPrefix(k, "POP_"):
 			var explorer bool
@@ -144,7 +144,7 @@ func rating(raw map[string]any) int {
 		case k == "fmps_rating":
 			if s, ok := v.(string); ok {
 				f, _ := strconv.ParseFloat(strings.TrimSpace(s), 64)
-				stars, at = clampStars(math.Round(f*5)), 1
+				stars, at = halfStars(f*5), 1
 			}
 		}
 		if stars > 0 && at > rank {
@@ -155,9 +155,10 @@ func rating(raw map[string]any) int {
 }
 
 // popularimeter reads the byte after the e-mail address of an ID3 POPM
-// frame. Its 255 steps fall to the stars the way Windows and most players
+// frame. A value Rate writes gives its stars, halves included, and the rest
+// of the 255 steps fall to whole stars the way Windows and most players
 // split them.
-func popularimeter(v any) (stars int, explorer bool) {
+func popularimeter(v any) (stars float64, explorer bool) {
 	b, ok := v.([]byte)
 	if !ok {
 		return 0, false
@@ -166,19 +167,28 @@ func popularimeter(v any) (stars int, explorer bool) {
 	if i < 0 || i+1 >= len(b) || b[i+1] == 0 {
 		return 0, false
 	}
-	return (int(b[i+1])+32)/64 + 1, string(b[:i]) == explorerEmail
+	explorer = string(b[:i]) == explorerEmail
+	if halves := slices.Index(popmBytes[:], b[i+1]); halves > 0 {
+		return float64(halves) / 2, explorer
+	}
+	return float64((int(b[i+1])+32)/64 + 1), explorer
 }
 
 // scaled reads a rating written as stars or as a percentage.
-func scaled(s string) int {
+func scaled(s string) float64 {
 	f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
 	if err != nil || f <= 0 {
 		return 0
 	}
 	if f > 5 {
-		f = math.Round(f / 20)
+		f /= 20
 	}
-	return clampStars(f)
+	return halfStars(f)
+}
+
+// halfStars rounds f to the nearest half star from 0 to 5.
+func halfStars(f float64) float64 {
+	return min(max(math.Round(f*2)/2, 0), 5)
 }
 
 func clampStars(f float64) int {

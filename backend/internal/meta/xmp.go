@@ -27,8 +27,9 @@ var percentStars = [6]int{0, 1, 25, 50, 75, 99}
 // into MicrosoftPhoto:Rating where Windows left one. A photo without XMP gets
 // a packet of its own behind the EXIF block. EXIF and the other segments
 // stay byte for byte: an XMP rating, 0 included, outweighs the EXIF one for
-// Windows as for the reader here.
-func xmpHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
+// Windows as for the reader here. Rate lets whole stars through only.
+func xmpHead(r *bufio.Reader, rating float64) (old, head []byte, err error) {
+	stars := int(rating)
 	segs, err := jpegSegments(r)
 	if err != nil {
 		return nil, nil, err

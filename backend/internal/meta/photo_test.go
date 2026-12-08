@@ -69,7 +69,7 @@ func TestPhotosTellWhatExplorerShowsOfThem(t *testing.T) {
 	p := writeFile(t, filepath.Join(t.TempDir(), "DSCF0002.jpg"), tinyJPEG(t, exifSegment(tb)))
 	expect(t, valuesOf(t, s, p, photoDetails...), Values{
 		"title": "Sonnenuntergang", "subject": "Himmel", "author": "Anna Fotografin", "comment": "Vom Balkon",
-		"copyright": "CC BY 4.0", "keywords": "Wien; Abend", "app": "Darktable 4.8", "rating": int64(4),
+		"copyright": "CC BY 4.0", "keywords": "Wien; Abend", "app": "Darktable 4.8", "rating": float64(4),
 		"exposurebias": "-0.7 EV", "exposureprogram": "aperture", "metering": "pattern", "whitebalance": "manual",
 		"focal35": "35 mm", "lensmake": "Sigma", "maxaperture": "f/1.8", "distance": "2.5 m", "lightsource": "cloudy",
 		"exifversion": "2.32",
@@ -93,7 +93,7 @@ func TestPhotosTellTheirXMPDetails(t *testing.T) {
 	p := writeFile(t, filepath.Join(t.TempDir(), "hafen.jpg"), tinyJPEG(t, xmpSegment(packet)))
 	expect(t, valuesOf(t, s, p, photoDetails...), Values{
 		"title": "Hafen", "subject": "Boote am Morgen", "author": "Ben; Carla", "comment": "Erster Versuch",
-		"copyright": "Alle Rechte vorbehalten", "keywords": "Hafen; Boot", "app": "Adobe Lightroom", "rating": int64(5),
+		"copyright": "Alle Rechte vorbehalten", "keywords": "Hafen; Boot", "app": "Adobe Lightroom", "rating": float64(5),
 	})
 }
 

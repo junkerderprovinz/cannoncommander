@@ -4407,6 +4407,7 @@
     "noFFmpeg": "Horretarako ffmpeg behar da, eta ez dago instalatuta",
     "notRateable": "Formatu honek ez du baloraziorako lekurik",
     "oggCover": "Azaldun Ogg eta Opus fitxategietan ffmpeg-ek ezin du balorazioa idatzi azala galdu gabe",
+    "wholeStars": "Argazkiek izar osoak bakarrik onartzen dituzte",
     "tagsUnreadable": "Ezin dira fitxategiaren etiketak irakurri",
     "noPage": "Orri hau ez dago edo ezin da marraztu",
     "noPages": "Fitxategi honek ez du erakusteko orririk",

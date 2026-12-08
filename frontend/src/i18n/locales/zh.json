@@ -4267,6 +4267,7 @@
     "noFFmpeg": "这需要 ffmpeg，但它没有安装",
     "notRateable": "这种格式没有存放评分的位置",
     "oggCover": "对于带封面的 Ogg 和 Opus，ffmpeg 无法在不丢失封面的情况下写入评分",
+    "wholeStars": "照片只能评整星",
     "tagsUnreadable": "无法读取文件的标签",
     "noPage": "此页面不存在或无法绘制",
     "noPages": "此文件没有可显示的页面",

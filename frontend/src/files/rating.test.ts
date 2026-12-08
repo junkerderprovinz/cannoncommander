@@ -27,6 +27,13 @@ const mount = (k: Entry, view = 'details', path = HERE) => {
   app.mount(document.body.appendChild(document.createElement('div')));
 };
 const stars = () => [...document.querySelectorAll<HTMLButtonElement>('.row .stars button')];
+const fills = () => [...document.querySelectorAll('.row .stars > *')].map((s) => s.className);
+
+// A star of the cell drawn 20 pixels wide from x 100, pointed at or clicked with the mouse at x.
+function at(star: HTMLElement, x: number, type = 'click') {
+  vi.spyOn(star, 'getBoundingClientRect').mockReturnValue({ left: 100, right: 120, width: 20, top: 0, bottom: 20, height: 20, x: 100, y: 0, toJSON: () => ({}) });
+  star.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX: x, detail: type === 'click' ? 1 : 0 }));
+}
 
 beforeEach(() => {
   setLanguage('de');
@@ -105,6 +112,64 @@ describe('the rating cell', () => {
     await vi.waitFor(() => expect(useListing().meta.get(HERE + '/Here with Me.mp3')).toEqual({ title: 'Here with Me' }));
   });
 
+  it('gives a song half a star for a click on the left half of a star', () => {
+    mount(entry('Here with Me.mp3', 1));
+    at(stars()[3]!, 104);
+    expect(api.fsRating).toHaveBeenCalledWith([HERE + '/Here with Me.mp3'], 3.5);
+    at(stars()[3]!, 116);
+    expect(api.fsRating).toHaveBeenLastCalledWith([HERE + '/Here with Me.mp3'], 4);
+  });
+
+  it('gives a photo the whole star for a click on either half', () => {
+    mount(entry('IMG_0101.JPG'));
+    at(stars()[3]!, 104);
+    expect(api.fsRating).toHaveBeenCalledWith([HERE + '/IMG_0101.JPG'], 4);
+  });
+
+  it('takes the rating away for a click on the half star a song already has', () => {
+    mount(entry('Here with Me.mp3', 2.5));
+    at(stars()[2]!, 104);
+    expect(api.fsRating).toHaveBeenCalledWith([HERE + '/Here with Me.mp3'], 0);
+  });
+
+  it('gives the whole star from the keyboard', () => {
+    mount(entry('Here with Me.mp3', 1));
+    vi.spyOn(stars()[3]!, 'getBoundingClientRect').mockReturnValue({ left: 100, right: 120, width: 20, top: 0, bottom: 20, height: 20, x: 100, y: 0, toJSON: () => ({}) });
+    stars()[3]!.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 0, detail: 0 }));
+    expect(api.fsRating).toHaveBeenCalledWith([HERE + '/Here with Me.mp3'], 4);
+  });
+
+  it('fills half a star and says the half in the language of the interface', () => {
+    mount(entry('Here with Me.mp3', 3.5));
+    expect(fills()).toEqual(['on', 'on', 'on', 'half', '']);
+    expect(document.querySelector('.row .stars')!.getAttribute('aria-label')).toBe('3,5 Sterne');
+    app!.unmount();
+    setLanguage('en');
+    mount(entry('Here with Me.mp3', 3.5));
+    expect(document.querySelector('.row .stars')!.getAttribute('aria-label')).toBe('3.5 stars');
+  });
+
+  it('shows half a star on a file it can not rate', () => {
+    mount(entry('Here with Me.wav', 2.5));
+    expect(stars()).toHaveLength(0);
+    expect(fills()).toEqual(['on', 'on', 'half', '', '']);
+  });
+
+  it('lights the stars a click would give while the pointer is over them', () => {
+    mount(entry('Here with Me.mp3', 1));
+    at(stars()[2]!, 103, 'pointermove');
+    return nextTick().then(() => expect(fills()).toEqual(['on', 'on', 'half', '', '']));
+  });
+
+  it('says that a photo takes whole stars only', async () => {
+    const toast = vi.spyOn(toasts, 'toast').mockImplementation(() => {});
+    vi.mocked(api.fsRating).mockResolvedValue({ rated: [], failed: [{ path: HERE + '/Bild.jpg', code: 'wholeStars', detail: 'a photo takes whole stars only' }] });
+    mount(entry('Lied.mp3', 1));
+    stars()[2]!.click();
+    await vi.waitFor(() => expect(toast).toHaveBeenCalled());
+    expect(toast.mock.calls[0]![0]).toContain('ganze Sterne');
+  });
+
   it('says which files kept their old rating and why', async () => {
     const toast = vi.spyOn(toasts, 'toast').mockImplementation(() => {});
     vi.mocked(api.fsRating).mockResolvedValue({ rated: [], failed: [{ path: HERE + '/Lied.ogg', code: 'oggCover', detail: 'ffmpeg can not keep the cover of an Ogg song' }] });
@@ -138,8 +203,25 @@ describe('the row menu', () => {
     await nextTick();
   });
 
+  it('offers half stars when every selected file is a song', () => {
+    vi.spyOn(usePanels(), 'sel').mockReturnValue([entry('Lied.flac'), entry('Lied.mp3', 2)]);
+    rowMenu(10, 20);
+    const sub = rating()!.sub as MenuItem[];
+    expect(sub.map((it) => (typeof it === 'object' ? it.label : it))).toEqual([
+      '0,5 Sterne', '1 Stern', '1,5 Sterne', '2 Sterne', '2,5 Sterne', '3 Sterne', '3,5 Sterne', '4 Sterne', '4,5 Sterne', '5 Sterne', '-', 'Entfernen',
+    ]);
+    sub[8]!.run!();
+    expect(api.fsRating).toHaveBeenCalledWith([HERE + '/Lied.flac', HERE + '/Lied.mp3'], 4.5);
+  });
+
+  it('marks the half stars a single song has', () => {
+    vi.spyOn(usePanels(), 'sel').mockReturnValue([entry('Lied.mp3', 3.5)]);
+    rowMenu(10, 20);
+    expect((rating()!.sub as MenuItem[]).map((it) => typeof it === 'object' && !!it.checked?.()).indexOf(true)).toBe(6);
+  });
+
   it('marks the rating a single file has', () => {
-    vi.spyOn(usePanels(), 'sel').mockReturnValue([entry('Lied.mp3', 3)]);
+    vi.spyOn(usePanels(), 'sel').mockReturnValue([entry('Cover.jpg', 3)]);
     rowMenu(10, 20);
     expect((rating()!.sub as MenuItem[]).map((it) => typeof it === 'object' && !!it.checked?.())).toEqual([false, false, true, false, false, false, false]);
   });

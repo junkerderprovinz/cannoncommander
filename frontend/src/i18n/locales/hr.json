@@ -4565,6 +4565,7 @@
     "noFFmpeg": "Za to je potreban ffmpeg, koji nije instaliran",
     "notRateable": "Ovaj format nema mjesta za ocjenu",
     "oggCover": "U Ogg i Opus s omotom ffmpeg ne može upisati ocjenu, a da ne izgubi omot",
+    "wholeStars": "Fotografije dobivaju samo cijele zvjezdice",
     "tagsUnreadable": "Oznake datoteke ne mogu se pročitati",
     "noPage": "Ta stranica ne postoji ili se ne može iscrtati",
     "noPages": "Ova datoteka nema stranica za prikaz",

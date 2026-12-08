@@ -4416,6 +4416,7 @@
     "noFFmpeg": "Tähän tarvitaan ffmpeg, jota ei ole asennettu",
     "notRateable": "Tässä muodossa ei ole paikkaa arviolle",
     "oggCover": "Kansikuvallisiin Ogg- ja Opus-tiedostoihin ffmpeg ei voi kirjoittaa arviota menettämättä kansikuvaa",
+    "wholeStars": "Kuvat saavat vain kokonaisia tähtiä",
     "tagsUnreadable": "Tiedoston tunnisteita ei voi lukea",
     "noPage": "Tätä sivua ei ole tai sitä ei voi piirtää",
     "noPages": "Tässä tiedostossa ei ole näytettäviä sivuja",

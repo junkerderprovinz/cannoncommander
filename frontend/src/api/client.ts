@@ -125,7 +125,7 @@ export const api = {
   async fsMeta(paths: string[], columns: string[]): Promise<FsMeta['items']> {
     return (await call<FsMeta>('/fs/meta', json('POST', { paths, columns }))).body?.items ?? {};
   },
-  // Writes one to five stars into each file, or takes the rating away with 0.
+  // Writes half a star to five stars in half steps into each file, or takes the rating away with 0.
   async fsRating(paths: string[], stars: number): Promise<FsRating> {
     return (await call<FsRating>('/fs/rating', json('POST', { paths, stars }))).body!;
   },

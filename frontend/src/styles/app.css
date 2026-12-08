@@ -155,12 +155,14 @@ svg { display: block; }
 .row:hover { background: var(--hover); }
 .cell { font-size: 13px; color: var(--stone-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cell.r { text-align: end; }
-/* Pointing at a star lights it and the ones before it, the rating a click would give. */
+/* Half a star lays the filled star over the outline of the empty one and cuts it at the middle. */
 .cell.stars { display: flex; align-items: center; }
-.cell.stars button { all: unset; cursor: pointer; padding: 0 1px; color: var(--stone-text-muted); }
-.cell.stars button.on, .cell.stars:hover button { color: var(--accent-glyph); }
-.cell.stars button:hover ~ button { color: var(--stone-text-muted); }
-.cell.stars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 1px; }
+.stars > button { all: unset; cursor: pointer; }
+.stars > button, .stars > span { position: relative; padding: 0 1px; font-size: 18px; line-height: 1; color: var(--stone-text-muted); }
+.stars > .on, .stars > .half { color: var(--accent-glyph); }
+.stars > .half::before { content: '★'; position: absolute; inset: 0; padding: inherit; clip-path: inset(0 50% 0 0); }
+[dir=rtl] .stars > .half::before { clip-path: inset(0 0 0 50%); }
+.stars > button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 1px; }
 .glyph { width: 1.25rem; display: grid; place-items: center; flex: none; }
 .glyph > svg { width: 1.05rem; height: 1.05rem; color: var(--accent-glyph); }
 /* Glyphs stand on their own everywhere, without a tile behind them. */

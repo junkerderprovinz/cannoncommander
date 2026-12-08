@@ -4714,6 +4714,7 @@
     "noFFmpeg": "K tomu je potřeba ffmpeg, který není nainstalovaný",
     "notRateable": "Tento formát nemá místo pro hodnocení",
     "oggCover": "Do Ogg a Opus s obalem nedokáže ffmpeg zapsat hodnocení, aniž by obal ztratil",
+    "wholeStars": "Fotky dostávají jen celé hvězdičky",
     "tagsUnreadable": "Značky souboru nelze přečíst",
     "noPage": "Tato stránka neexistuje nebo ji nelze vykreslit",
     "noPages": "Tento soubor nemá žádné stránky k zobrazení",

@@ -54,7 +54,7 @@ func describe(head []byte, p photo, rec Record) {
 		stars = clampStars(math.Round(r))
 	}
 	if stars > 0 {
-		rec["rating"] = int64(stars)
+		rec["rating"] = float64(stars)
 	}
 }
 
