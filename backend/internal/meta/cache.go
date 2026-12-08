@@ -55,6 +55,7 @@ func init() {
 		"videotracks INTEGER", "spherical INTEGER", "stereo3d INTEGER",
 		"categories TEXT", "company TEXT", "manager TEXT", "contentcreated INTEGER", "lastsaved INTEGER", "printed INTEGER",
 		"edittime INTEGER", "slides INTEGER", "revision INTEGER", "language TEXT", "template TEXT",
+		"sender TEXT", "recipients TEXT", "cc TEXT", "sent INTEGER", "received INTEGER", "attachments INTEGER", "importance TEXT",
 	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage|gTags|gAV|gPaged|gOffice))+` != 0`)...))
 }
 

@@ -26,6 +26,7 @@ var (
 	archiveExts = set("zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "zst", "lz4", "cab")
 	diskExts    = set("iso", "img", "vhd", "vhdx", "qcow2", "vmdk", "vdi", "dmg")
 	programExts = set("exe", "dll", "msi", "appimage", "deb", "rpm", "apk", "pkg", "jar")
+	mailExts    = set("eml", "msg")
 	textExts    = set(
 		"txt", "md", "markdown", "nfo", "rst",
 		"js", "mjs", "ts", "jsx", "tsx", "py", "go", "rs", "c", "cpp", "h", "hpp", "java", "kt", "swift", "php", "rb", "lua",

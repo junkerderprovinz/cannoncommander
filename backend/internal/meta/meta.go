@@ -39,6 +39,7 @@ const (
 	gDisk
 	gProgram
 	gSums
+	gMail
 )
 
 // SumsLimit is the largest file whose checksums fs/meta works out while the
@@ -69,6 +70,7 @@ var readers = []reader{
 	{gArchive, archiveExts, []string{"unpacked", "entries", "method", "archcrypt"}, readArchive},
 	{gDisk, diskExts, []string{"fs", "volume", "bootable"}, readDisk},
 	{gProgram, programExts, []string{"version", "vendor", "arch", "signed"}, readProgram},
+	{gMail, mailExts, []string{"sender", "recipients", "cc", "subject", "sent", "received", "attachments", "importance"}, readMail},
 	{gSums, nil, []string{"sha256", "crc32", "md5", "sha1"}, readSums},
 }
 

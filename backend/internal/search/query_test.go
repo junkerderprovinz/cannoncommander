@@ -57,6 +57,10 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		"slides": int64(14), "edittime": int64(5700), "company": "Braethoria", "keywords": "Umsatz; Q3",
 		"lastsaved": time.Date(2026, 10, 2, 16, 45, 0, 0, time.Local).UnixMilli(),
 	})
+	letter := entry("Rechnung.eml", 40<<10, now, meta.Values{
+		"sender": "Jürgen Müller", "recipients": "Anna; Ben", "subject": "Rechnung", "attachments": int64(1), "importance": "high",
+		"sent": time.Date(2026, 11, 1, 10, 14, 0, 0, time.Local).UnixMilli(),
+	})
 	cases := []struct {
 		line string
 		r    *row
@@ -115,6 +119,13 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		{"stichwörter:q3", deck, true},
 		{"bearbeitungszeit:>1h", deck, true},
 		{"bearbeitungszeit:>2h", deck, false},
+		{"von:jürgen", letter, true},
+		{"an:ben", letter, true},
+		{"betreff:rechnung", letter, true},
+		{"anhänge:>0", letter, true},
+		{"gesendet:2026-11-01", letter, true},
+		{"wichtigkeit:high", letter, true},
+		{"wichtigkeit:low", letter, false},
 		{"jahr:>2000", uhd, true},
 		{"bildrate:<24", uhd, true},
 		{"bildrate:23,976", uhd, true},

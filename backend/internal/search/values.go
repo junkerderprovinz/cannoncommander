@@ -168,13 +168,13 @@ var mimes = map[string]string{
 // dateMeta, sizeMeta and spanMeta are the metadata columns that compare as
 // dates, as sizes and as spans of time.
 var (
-	dateMeta = set("accessed", "statchange", "taken", "released", "contentcreated", "lastsaved", "printed")
+	dateMeta = set("accessed", "statchange", "taken", "released", "contentcreated", "lastsaved", "printed", "sent", "received")
 	sizeMeta = set("unpacked")
 	spanMeta = set("edittime")
 )
 
 // numericMeta are the metadata columns the list sorts as numbers.
-var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "released", "bitrate", "videotracks", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
+var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "released", "bitrate", "videotracks", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision", "sent", "received", "attachments", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
 
 // metaText is a metadata value as field tests compare it: words as their
 // codes, yes and no as such and numbers plain.
@@ -346,7 +346,7 @@ func withMeta(m map[string]column) map[string]column {
 		"keywords", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance",
 		"lightsource", "exifversion", "director", "producer", "studio", "released", "bitrate", "chapters", "videotracks", "spherical",
 		"stereo3d", "categories", "company", "manager", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision",
-		"language", "template",
+		"language", "template", "sender", "recipients", "cc", "sent", "received", "attachments", "importance",
 	} {
 		m[id] = metaColumn(id)
 	}
@@ -407,7 +407,8 @@ var labels = map[string]string{
 	"chapters": "Kapitel", "videotracks": "Videospuren", "spherical": "360 Grad", "stereo3d": "3D", "categories": "Kategorien",
 	"company": "Firma", "manager": "Vorgesetzter", "contentcreated": "Inhalt erstellt", "lastsaved": "Zuletzt gespeichert am",
 	"printed": "Zuletzt gedruckt", "edittime": "Bearbeitungszeit", "slides": "Folien", "revision": "Revision", "language": "Sprache",
-	"template": "Vorlage",
+	"template": "Vorlage", "sender": "Von", "recipients": "An", "cc": "CC", "sent": "Gesendet", "received": "Empfangen",
+	"attachments": "Anhänge", "importance": "Wichtigkeit",
 }
 
 // aliases are words that read better than the column names.
