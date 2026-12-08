@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// GlimStone's Version card with its one switch, which the InfoVersionCard of GlimStone 5.0.5 cannot refuse. A copy
-// that cannot replace itself passes the reason as autoRefused, and the same switch stands refused with it.
+// GlimStone's Version card, except that its one switch shows whenever the setting exists. GlimStone shows it only on
+// the install route, and the desktop app stays on the guide route until an update is ready. A copy that cannot
+// replace itself passes the reason as autoRefused, and the same switch stands refused with it.
 import { checkButton, numberLink, openInBrowser, updateAction, updateLine, whatsNewLabel, withApp } from '@glimstone/core';
 import { Button, Card, FieldRow, Toggle, type InfoVersionCardProps } from '@glimstone/vue';
 import { computed } from 'vue';

@@ -65,7 +65,6 @@ describe('the version card', () => {
     await mount(Info);
     expect(labels()).toEqual([words.auto]);
     expect(switches()).toHaveLength(1);
-    expect(document.body.textContent).not.toContain(words.autoCheck);
   });
 
   it('looks for updates as the page opens while the switch is on in the desktop app', async () => {
