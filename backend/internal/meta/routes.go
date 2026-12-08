@@ -177,13 +177,13 @@ func (h handlers) writable(u *users.User, p string) (File, error) {
 func failure(p string, err error) rateFailure {
 	switch {
 	case errors.Is(err, ErrNotRateable):
-		return rateFailure{Path: p, Code: "unsupported", Detail: err.Error()}
+		return rateFailure{Path: p, Code: "notRateable", Detail: err.Error()}
 	case errors.Is(err, ErrOggCover):
 		return rateFailure{Path: p, Code: "oggCover", Detail: err.Error()}
 	case errors.Is(err, errNoTool):
 		return rateFailure{Path: p, Code: "noFFmpeg", Detail: "ffmpeg is not installed"}
 	case errors.Is(err, errDamaged):
-		return rateFailure{Path: p, Code: "damaged", Detail: err.Error()}
+		return rateFailure{Path: p, Code: "tagsUnreadable", Detail: err.Error()}
 	}
 	// Other errors may name the real path or a program's output, which
 	// stays on the server.

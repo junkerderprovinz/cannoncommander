@@ -506,7 +506,7 @@ func TestTheRatingRouteSaysWhichFilesKeptTheirRating(t *testing.T) {
 	for _, f := range got.Failed {
 		codes[f.Path] = f.Code
 	}
-	if codes["/mnt/user/filme/notes.txt"] != "unsupported" || codes["/mnt/user/gibts/nicht.mp3"] != "notFound" || len(codes) != 2 {
+	if codes["/mnt/user/filme/notes.txt"] != "notRateable" || codes["/mnt/user/gibts/nicht.mp3"] != "notFound" || len(codes) != 2 {
 		t.Errorf("failed = %+v", got.Failed)
 	}
 	if !bytes.Contains(contents(t, song), explorerPOPM(196)) {

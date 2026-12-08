@@ -143,10 +143,10 @@ paths:
 
         Each path is rated on its own. The answer lists the files that got
         the stars and, with a code, those that kept their old rating:
-        unsupported for a format without a place for stars, oggCover for
-        an Ogg song with a cover ffmpeg would lose, noFFmpeg, damaged for
-        tags that can not be read, and the codes of file system errors
-        such as denied, readOnly, inUse and notFound.
+        notRateable for a format without a place for stars, oggCover for
+        an Ogg song with a cover ffmpeg would lose, noFFmpeg,
+        tagsUnreadable, and the codes of file system errors such as
+        denied, readOnly, inUse and notFound.
       requestBody:
         required: true
         content:
@@ -1147,6 +1147,6 @@ components:
               code:
                 type: string
                 description: Names the reason for the interface to say in its own language.
-                example: unsupported
+                example: notRateable
               detail:
                 type: string
