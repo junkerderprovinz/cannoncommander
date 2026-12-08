@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -27,7 +28,7 @@ func cacheDB(t *testing.T) *sql.DB {
 	t.Cleanup(func() { db.Close() })
 	var mine []migrate.Migration
 	for _, m := range migrate.Registered(migrate.Index) {
-		if m.Name == "meta/001_cache" {
+		if strings.HasPrefix(m.Name, "meta/") {
 			mine = append(mine, m)
 		}
 	}

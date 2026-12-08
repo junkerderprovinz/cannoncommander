@@ -63,7 +63,7 @@ function globRe(words) {
 }
 
 // fs/meta sends figures and yes or no as such; the prototype writes everything as text, so these turn back.
-const NUMERIC = ['accessed', 'statchange', 'taken', 'duration', 'season', 'episode', 'track', 'year', 'iso', 'pages', 'words', 'lines', 'entries', 'unpacked', 'vbitrate'];
+const NUMERIC = ['accessed', 'statchange', 'taken', 'duration', 'season', 'episode', 'track', 'rating', 'year', 'iso', 'pages', 'words', 'lines', 'entries', 'unpacked', 'vbitrate'];
 const BOOLEAN = ['encrypted', 'archcrypt', 'bootable', 'signed'];
 // The server keeps words as codes and numbers with a point, where the prototype writes German.
 const WORDS = {

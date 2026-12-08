@@ -4064,6 +4064,7 @@
     "year": "Anno",
     "genre": "Genere",
     "composer": "Compositore",
+    "rating": "Valutazione",
     "abitrate": "Bitrate",
     "samplerate": "Frequenza di campionamento",
     "channels": "Canali",

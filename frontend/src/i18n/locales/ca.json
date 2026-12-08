@@ -4064,6 +4064,7 @@
     "year": "Any",
     "genre": "Gènere",
     "composer": "Compositor",
+    "rating": "Valoració",
     "abitrate": "Taxa de bits",
     "samplerate": "Freqüència de mostreig",
     "channels": "Canals",

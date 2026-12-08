@@ -11,8 +11,9 @@ import { decimals, metaWord } from './metaText';
 import { parent, split } from './paths';
 
 // How a value from fs/meta is written: a byte count, a time in milliseconds, seconds of play, a figure with or
-// without thousands separators, a yes or no, a code for a word, text with a decimal point, or text as it comes.
-export type Fmt = 'size' | 'date' | 'duration' | 'int' | 'num' | 'kbps' | 'bool' | 'word' | 'decimal' | 'text';
+// without thousands separators, stars out of five, a yes or no, a code for a word, text with a decimal point, or text
+// as it comes.
+export type Fmt = 'size' | 'date' | 'duration' | 'int' | 'num' | 'kbps' | 'stars' | 'bool' | 'word' | 'decimal' | 'text';
 
 export interface Column {
   id: string;
@@ -60,6 +61,7 @@ export function fmtMeta(v: MetaValue | undefined, fmt: Fmt, id = ''): string {
     case 'duration': return mmss(v);
     case 'int': return fmtCount(v);
     case 'kbps': return `${fmtCount(v)} kBit/s`;
+    case 'stars': return '★'.repeat(v) + '☆'.repeat(5 - v);
     default: return String(v);
   }
 }
@@ -119,6 +121,7 @@ const music: Def[] = [
   { id: 'artist', width: '8rem', meta: 'text' }, { id: 'album', width: '8rem', meta: 'text' }, { id: 'title', width: '9rem', meta: 'text' },
   { id: 'albumartist', width: '8rem', meta: 'text' }, { id: 'track', width: '3.5rem', r: true, meta: 'num', num: metaNum('track') },
   { id: 'year', width: '4rem', r: true, meta: 'num' }, { id: 'genre', width: '6.5rem', meta: 'text' }, { id: 'composer', width: '8rem', meta: 'text' },
+  { id: 'rating', width: '5.5rem', meta: 'stars', num: metaNum('rating') },
   { id: 'abitrate', width: '6rem', r: true, meta: 'text' }, { id: 'samplerate', width: '6rem', r: true, meta: 'decimal' }, { id: 'channels', width: '5rem', meta: 'word' },
 ];
 const photos: Def[] = [

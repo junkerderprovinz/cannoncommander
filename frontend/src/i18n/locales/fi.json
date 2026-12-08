@@ -3923,6 +3923,7 @@
     "year": "Vuosi",
     "genre": "Lajityyppi",
     "composer": "Säveltäjä",
+    "rating": "Arvio",
     "abitrate": "Bittinopeus",
     "samplerate": "Näytteenottotaajuus",
     "channels": "Kanavat",

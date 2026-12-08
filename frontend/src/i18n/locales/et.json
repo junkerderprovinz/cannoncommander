@@ -3923,6 +3923,7 @@
     "year": "Aasta",
     "genre": "Žanr",
     "composer": "Helilooja",
+    "rating": "Hinnang",
     "abitrate": "Bitikiirus",
     "samplerate": "Diskreetimissagedus",
     "channels": "Kanalid",

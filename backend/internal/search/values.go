@@ -173,7 +173,7 @@ var (
 )
 
 // numericMeta are the metadata columns the list sorts as numbers.
-var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
+var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
 
 // metaText is a metadata value as field tests compare it: words as their
 // codes, yes and no as such and numbers plain.
@@ -334,7 +334,7 @@ func withMeta(m map[string]column) map[string]column {
 	for _, id := range []string{
 		"accessed", "statchange", "disk", "dimensions", "duration", "artist", "album", "camera", "taken", "pages",
 		"sha256", "vcodec", "acodec", "framerate", "vbitrate", "aspect", "hdr", "audiotracks", "subtitles", "season", "episode",
-		"title", "albumartist", "track", "year", "genre", "composer", "abitrate", "samplerate", "channels", "make", "lens", "focal",
+		"title", "albumartist", "track", "year", "genre", "composer", "rating", "abitrate", "samplerate", "channels", "make", "lens", "focal",
 		"aperture", "exposure", "iso", "flash", "place", "orientation", "depth", "dpi", "author", "lastauthor", "doctitle", "subject",
 		"words", "lines", "encoding", "app", "encrypted", "unpacked", "ratio", "entries", "method", "archcrypt", "fs", "volume",
 		"bootable", "version", "vendor", "arch", "signed", "crc32", "md5", "sha1",
@@ -381,7 +381,7 @@ var labels = map[string]string{
 	"inode": "Inode", "blocks": "Blöcke", "uid": "UID", "gid": "GID", "special": "Sonderrechte", "vcodec": "Videocodec",
 	"acodec": "Audiocodec", "framerate": "Bildrate", "vbitrate": "Datenrate", "aspect": "Seitenverhältnis", "hdr": "HDR",
 	"audiotracks": "Tonspuren", "subtitles": "Untertitel", "season": "Staffel", "episode": "Folge", "title": "Titel",
-	"albumartist": "Albuminterpret", "track": "Nr.", "year": "Jahr", "genre": "Genre", "composer": "Komponist", "abitrate": "Bitrate",
+	"albumartist": "Albuminterpret", "track": "Nr.", "year": "Jahr", "genre": "Genre", "composer": "Komponist", "rating": "Bewertung", "abitrate": "Bitrate",
 	"samplerate": "Abtastrate", "channels": "Kanäle", "make": "Kamerahersteller", "lens": "Objektiv", "focal": "Brennweite",
 	"aperture": "Blende", "exposure": "Belichtungszeit", "iso": "ISO", "flash": "Blitz", "place": "Ort", "orientation": "Ausrichtung",
 	"depth": "Farbtiefe", "dpi": "Auflösung", "author": "Autor", "lastauthor": "Zuletzt gespeichert von", "doctitle": "Dokumenttitel",
@@ -395,7 +395,7 @@ var labels = map[string]string{
 var aliases = map[string]string{
 	"codec": "vcodec", "kamera": "camera", "interpret": "artist", "kuenstler": "artist", "kunstler": "artist", "jahr": "year",
 	"seiten": "pages", "typ": "type", "art": "kind", "endung": "ext", "ordner": "path", "besitzer": "owner", "titel": "title",
-	"objektiv": "lens", "blende": "aperture", "aufloesung": "dimensions", "bildrate": "framerate", "tonspuren": "audiotracks",
+	"objektiv": "lens", "blende": "aperture", "sterne": "rating", "aufloesung": "dimensions", "bildrate": "framerate", "tonspuren": "audiotracks",
 }
 
 // fields maps every name a field answers to onto its column. The special

@@ -26,7 +26,7 @@ A folder of photos in large tiles, in one wide panel (++ctrl+1++):
 
 ## Choose columns {#columns}
 
-The details view has 89 columns to choose from: the usual name, size and dates, and also Unraid's disk and share, permissions, video codec and length, artist and album, camera and lens, page count, checksums and more.
+The details view has 90 columns to choose from: the usual name, size and dates, and also Unraid's disk and share, permissions, video codec and length, artist, album and rating, camera and lens, page count, checksums and more.
 
 1. Choose **View > Choose columns**.
 2. Tick the columns you want and click **Apply**.

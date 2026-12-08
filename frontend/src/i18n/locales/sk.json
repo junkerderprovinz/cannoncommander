@@ -4205,6 +4205,7 @@
     "year": "Rok",
     "genre": "Žáner",
     "composer": "Skladateľ",
+    "rating": "Hodnotenie",
     "abitrate": "Bitová rýchlosť",
     "samplerate": "Vzorkovacia frekvencia",
     "channels": "Kanály",

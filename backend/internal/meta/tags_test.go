@@ -1,0 +1,86 @@
+package meta
+
+import (
+	"bytes"
+	"encoding/binary"
+	"path/filepath"
+	"testing"
+)
+
+// id3 is an MP3 holding nothing but an ID3v2.3 tag with the given frames.
+func id3(frames ...[]byte) []byte {
+	body := bytes.Join(frames, nil)
+	n := len(body)
+	return append([]byte{'I', 'D', '3', 3, 0, 0, byte(n >> 21 & 0x7f), byte(n >> 14 & 0x7f), byte(n >> 7 & 0x7f), byte(n & 0x7f)}, body...)
+}
+
+func frame(id string, data []byte) []byte {
+	out := []byte(id)
+	out = binary.BigEndian.AppendUint32(out, uint32(len(data)))
+	return append(append(out, 0, 0), data...)
+}
+
+func popm(email string, rating byte) []byte {
+	return frame("POPM", append([]byte(email+"\x00"), rating, 0, 0, 0, 1))
+}
+
+func txxx(desc, value string) []byte {
+	return frame("TXXX", []byte("\x00"+desc+"\x00"+value))
+}
+
+func title(s string) []byte { return frame("TIT2", []byte("\x00"+s)) }
+
+// flac is a FLAC file whose only metadata block is a Vorbis comment.
+func flac(comments ...string) []byte {
+	var vc []byte
+	vc = binary.LittleEndian.AppendUint32(vc, 3)
+	vc = append(vc, "abc"...)
+	vc = binary.LittleEndian.AppendUint32(vc, uint32(len(comments)))
+	for _, c := range comments {
+		vc = binary.LittleEndian.AppendUint32(vc, uint32(len(c)))
+		vc = append(vc, c...)
+	}
+	n := len(vc)
+	return append([]byte{'f', 'L', 'a', 'C', 0x84, byte(n >> 16), byte(n >> 8), byte(n)}, vc...)
+}
+
+func TestSongsTellTheirRatingInStars(t *testing.T) {
+	s := newService(t)
+	dir := t.TempDir()
+	cases := []struct {
+		name string
+		body []byte
+		want any
+	}{
+		{"explorer-1.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 1)), int64(1)},
+		{"explorer-2.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 64)), int64(2)},
+		{"explorer-3.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 128)), int64(3)},
+		{"explorer-4.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 196)), int64(4)},
+		{"explorer-5.mp3", id3(title("a"), popm("Windows Media Player 9 Series", 255)), int64(5)},
+		{"mediamonkey.mp3", id3(title("a"), popm("no@email", 242)), int64(5)},
+		{"txxx.mp3", id3(title("a"), txxx("RATING", "4")), int64(4)},
+		{"stars.flac", flac("TITLE=a", "RATING=3"), int64(3)},
+		{"percent.flac", flac("TITLE=a", "RATING=80"), int64(4)},
+		{"fmps.flac", flac("TITLE=a", "FMPS_RATING=0.4"), int64(2)},
+	}
+	for _, c := range cases {
+		got := valuesOf(t, s, writeFile(t, filepath.Join(dir, c.name), c.body), "rating")
+		if got["rating"] != c.want {
+			t.Errorf("%s: rating = %#v, want %#v", c.name, got["rating"], c.want)
+		}
+	}
+}
+
+func TestAnUnratedSongHasNoRating(t *testing.T) {
+	s := newService(t)
+	dir := t.TempDir()
+	for name, body := range map[string][]byte{
+		"none.mp3":  id3(title("a")),
+		"zero.mp3":  id3(title("a"), popm("Windows Media Player 9 Series", 0)),
+		"none.flac": flac("TITLE=a"),
+	} {
+		if v, ok := valuesOf(t, s, writeFile(t, filepath.Join(dir, name), body), "rating")["rating"]; ok && v != nil {
+			t.Errorf("%s: rating = %#v, want none", name, v)
+		}
+	}
+}

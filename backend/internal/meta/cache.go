@@ -39,6 +39,11 @@ func init() {
 	migrate.Register(migrate.Index, migrate.SQL("meta/002_words_as_codes",
 		`DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage|gAV|gArchive|gProgram))+` != 0`,
 	))
+	// Songs read before the rating column are read again to fill it.
+	migrate.Register(migrate.Index, migrate.SQL("meta/003_rating",
+		`ALTER TABLE meta_cache ADD COLUMN rating INTEGER`,
+		`DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gTags))+` != 0`,
+	))
 }
 
 // fieldNames is the order of the field columns in every query.

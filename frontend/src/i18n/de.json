@@ -162,6 +162,7 @@
     "year": "Jahr",
     "genre": "Genre",
     "composer": "Komponist",
+    "rating": "Bewertung",
     "abitrate": "Bitrate",
     "samplerate": "Abtastrate",
     "channels": "Kanäle",

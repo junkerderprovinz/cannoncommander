@@ -4064,6 +4064,7 @@
     "year": "Année",
     "genre": "Genre",
     "composer": "Compositeur",
+    "rating": "Note",
     "abitrate": "Débit audio",
     "samplerate": "Fréquence d'échantillonnage",
     "channels": "Canaux",

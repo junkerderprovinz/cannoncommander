@@ -31,7 +31,7 @@ var fields = map[string]kind{
 	"aspect": textField, "hdr": textField, "audiotracks": textField, "subtitles": textField,
 	"abitrate": textField, "samplerate": textField, "channels": textField,
 	"artist": textField, "album": textField, "title": textField, "albumartist": textField, "track": intField,
-	"year": intField, "genre": textField, "composer": textField,
+	"year": intField, "genre": textField, "composer": textField, "rating": intField,
 	"pages": intField, "author": textField, "lastauthor": textField, "doctitle": textField, "subject": textField,
 	"app": textField, "encrypted": boolField, "words": intField, "lines": intField, "encoding": textField,
 	"unpacked": intField, "entries": intField, "method": textField, "archcrypt": boolField,
