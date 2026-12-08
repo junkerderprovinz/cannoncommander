@@ -4,7 +4,7 @@ import { Checkbox, EmptyState, SubCard, TextField } from '@glimstone/vue';
 import { computed, ref } from 'vue';
 import { glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
-import { COLUMN_GROUPS, COLUMNS, columnLabel } from './columns';
+import { COLUMN_GROUPS, columnLabel, columnsOf } from './columns';
 
 const props = defineProps<{ on: Set<string> }>();
 const q = ref('');
@@ -13,7 +13,7 @@ const groups = computed(() => {
   return COLUMN_GROUPS.map(([id]) => {
     const name = t(`columnGroups.${id}`);
     const hit = name.toLowerCase().includes(needle);
-    return { id, name, cols: COLUMNS.filter((c) => c.group === id && (!needle || hit || columnLabel(c.id).toLowerCase().includes(needle))) };
+    return { id, name, cols: columnsOf(id).filter((c) => !needle || hit || columnLabel(c.id).toLowerCase().includes(needle)) };
   }).filter((g) => g.cols.length);
 });
 const flip = (id: string) => (props.on.has(id) ? props.on.delete(id) : props.on.add(id));

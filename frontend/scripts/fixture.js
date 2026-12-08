@@ -63,8 +63,12 @@ function globRe(words) {
 }
 
 // fs/meta sends figures and yes or no as such; the prototype writes everything as text, so these turn back.
-const NUMERIC = ['accessed', 'statchange', 'taken', 'duration', 'season', 'episode', 'track', 'rating', 'year', 'iso', 'pages', 'words', 'lines', 'entries', 'unpacked', 'vbitrate'];
-const BOOLEAN = ['encrypted', 'archcrypt', 'bootable', 'signed'];
+const NUMERIC = [
+  'accessed', 'statchange', 'taken', 'duration', 'season', 'episode', 'track', 'rating', 'year', 'iso', 'pages', 'words', 'lines', 'entries', 'unpacked',
+  'vbitrate', 'bpm', 'released', 'bitrate', 'videotracks', 'contentcreated', 'lastsaved', 'printed', 'edittime', 'slides', 'revision', 'sent',
+  'received', 'attachments',
+];
+const BOOLEAN = ['encrypted', 'archcrypt', 'bootable', 'signed', 'compilation', 'chapters', 'spherical', 'stereo3d'];
 // The server keeps words as codes and numbers with a point, where the prototype writes German.
 const WORDS = {
   orientation: { Querformat: 'landscape', Hochformat: 'portrait', Quadratisch: 'square' },
@@ -72,8 +76,19 @@ const WORDS = {
   channels: { Mono: 'mono', Stereo: 'stereo' },
   method: { Ohne: 'none' },
   arch: { Alle: 'all' },
+  exposureprogram: {
+    Manuell: 'manual', Normal: 'normal', 'Blendenpriorität': 'aperture', 'Verschlusspriorität': 'shutter', Kreativprogramm: 'creative',
+    Actionprogramm: 'action', 'Porträt': 'portrait', Landschaft: 'landscape',
+  },
+  metering: { Durchschnitt: 'average', Mittenbetont: 'center', Spot: 'spot', Mehrfachspot: 'multispot', Matrix: 'pattern', Selektiv: 'partial' },
+  whitebalance: { Automatisch: 'auto', Manuell: 'manual' },
+  lightsource: {
+    Tageslicht: 'daylight', Leuchtstofflampe: 'fluorescent', 'Glühlampe': 'tungsten', Blitz: 'flash', 'Schönes Wetter': 'fine', 'Bewölkt': 'cloudy',
+    Schatten: 'shade', Normlicht: 'standard', Andere: 'other',
+  },
+  importance: { Hoch: 'high', Normal: 'normal', Niedrig: 'low' },
 };
-const DECIMAL = ['framerate', 'samplerate', 'focal', 'aperture', 'exposure', 'aspect'];
+const DECIMAL = ['framerate', 'samplerate', 'focal', 'aperture', 'exposure', 'aspect', 'exposurebias', 'focal35', 'maxaperture', 'distance'];
 const germanName = new Intl.DisplayNames(['de'], { type: 'language' });
 const LANGUAGE_CODES = Object.fromEntries(['de', 'en', 'fr', 'es', 'it', 'nl', 'pl', 'ru', 'ja'].map((c) => [germanName.of(c), c]));
 function serverValue(id, text) {

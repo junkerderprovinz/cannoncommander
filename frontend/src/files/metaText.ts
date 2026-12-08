@@ -8,6 +8,11 @@ export const META_WORDS: Record<string, string[]> = {
   channels: ['mono', 'stereo'],
   method: ['none'],
   arch: ['all'],
+  exposureprogram: ['manual', 'normal', 'aperture', 'shutter', 'creative', 'action', 'portrait', 'landscape'],
+  metering: ['average', 'center', 'spot', 'multispot', 'pattern', 'partial'],
+  whitebalance: ['auto', 'manual'],
+  lightsource: ['daylight', 'fluorescent', 'tungsten', 'flash', 'fine', 'cloudy', 'shade', 'standard', 'other'],
+  importance: ['high', 'normal', 'low'],
 };
 export const LANGUAGE_COLUMNS = ['audiotracks', 'subtitles'];
 

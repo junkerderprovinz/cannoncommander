@@ -10,6 +10,10 @@ const when = (test, fn) => (k, path) => test(k) ? fn(k, path) : '';
 const photo = (k) => k.kind === 'img' && /^(IMG|DSC)/.test(k.name);
 const doc = (k) => ['pdf', 'office'].includes(k.kind);
 const prog = (k) => ['exe', 'msi', 'apk', 'deb', 'rpm', 'appimage', 'dmg'].includes(FS.ext(k.name));
+const office = (k) => k.kind === 'office';
+const mail = (k) => ['eml', 'msg'].includes(FS.ext(k.name));
+const kbps = (n) => `${n.toLocaleString('de')} kBit/s`;
+const yes = (test, k, salt, every) => test(k) ? (h(k, salt) % every === 0 ? 'Ja' : 'Nein') : '';
 // Season and episode as the release names write them: S01E02 or 1x02.
 const episodeOf = (k) => {
   const m = k.kind === 'video' && k.name.match(/s(\d{1,2})e(\d{1,3})|\b(\d{1,2})x(\d{2,3})\b/i);
@@ -47,7 +51,7 @@ const COLUMNS = [
   { id: 'rights', label: 'Rechte', group: 'Rechte', width: '7rem', mono: true, value: (k) => (k.dir ? 'd' : '-') + RIGHTS(k.mode) },
   { id: 'octal', label: 'Oktal', group: 'Rechte', width: '4.5rem', mono: true, value: (k) => (k.mode || '0664').slice(-3) },
   { id: 'dimensions', label: 'Abmessungen', group: 'Medien', width: '7.5rem', r: true, value: (k) => k.kind === 'img' ? pick(k, ['4032 × 3024', '3024 × 4032', '6000 × 4000', '1920 × 1080']) : k.kind === 'video' ? pick(k, ['1920 × 1080', '3840 × 2160', '1280 × 720']) : '' },
-  { id: 'duration', label: 'Dauer', group: 'Medien', width: '5.5rem', r: true, num: (k) => ['video', 'audio'].includes(k.kind) ? hashOf(k.name) % (k.kind === 'video' ? 7200 : 420) + 60 : -1, value: (k) => ['video', 'audio'].includes(k.kind) ? mmss(hashOf(k.name) % (k.kind === 'video' ? 7200 : 420) + 60) : '' },
+  { id: 'duration', label: 'Länge', group: 'Video', also: ['Musik'], width: '5.5rem', r: true, num: (k) => ['video', 'audio'].includes(k.kind) ? hashOf(k.name) % (k.kind === 'video' ? 7200 : 420) + 60 : -1, value: (k) => ['video', 'audio'].includes(k.kind) ? mmss(hashOf(k.name) % (k.kind === 'video' ? 7200 : 420) + 60) : '' },
   { id: 'artist', label: 'Interpret', group: 'Musik', width: '8rem', value: (k) => k.kind === 'audio' ? pick(k, ['Kevin MacLeod', 'Josh Woodward', 'Chris Zabriskie']) : '' },
   { id: 'album', label: 'Album', group: 'Musik', width: '8rem', value: (k) => k.kind === 'audio' ? pick(k, ['Calming', 'Comedy', 'Electronica']) : '' },
   { id: 'camera', label: 'Kameramodell', group: 'Fotos', width: '8rem', value: (k) => k.kind === 'img' && /^(IMG|DSC)/.test(k.name) ? pick(k, ['Pixel 9', 'iPhone 16', 'Sony A7 IV', 'Fujifilm X-T5']) : '' },
@@ -77,16 +81,37 @@ const COLUMNS = [
   { id: 'subtitles', label: 'Untertitel', group: 'Video', width: '7rem', value: when(k => k.kind === 'video', k => pick(k, ['', 'Deutsch', 'Deutsch, Englisch', 'Englisch'])) },
   { id: 'season', label: 'Staffel', group: 'Video', width: '4.5rem', r: true, num: (k) => +(episodeOf(k)[0] || -1), value: (k) => episodeOf(k)[0] || '' },
   { id: 'episode', label: 'Folge', group: 'Video', width: '4.5rem', r: true, num: (k) => +(episodeOf(k)[1] || -1), value: (k) => episodeOf(k)[1] || '' },
-  { id: 'title', label: 'Titel', group: 'Musik', width: '9rem', value: when(k => k.kind === 'audio', k => stem(k).replace(/^\d+[\s._-]*/, '')) },
+  { id: 'director', label: 'Regie', group: 'Video', width: '8rem', value: when(k => k.kind === 'video', k => pick(k, ['Colin Levy', 'Ian Hubert', ''])) },
+  { id: 'producer', label: 'Produktion', group: 'Video', width: '8rem', value: when(k => k.kind === 'video', k => pick(k, ['Ton Roosendaal', ''])) },
+  { id: 'studio', label: 'Studio', group: 'Video', width: '8rem', value: when(k => k.kind === 'video', k => pick(k, ['Blender Studio', '', 'Netflix'])) },
+  { id: 'released', label: 'Erscheinungsdatum', group: 'Video', width: '7.5rem', r: true, num: (k) => k.kind === 'video' ? k.time - (h(k, 'rel') % 3000 + 30) * DAY : -1, value: when(k => k.kind === 'video', k => fmtListDate(k.time - (h(k, 'rel') % 3000 + 30) * DAY)) },
+  { id: 'bitrate', label: 'Gesamtbitrate', group: 'Video', width: '7rem', r: true, num: (k) => k.kind === 'video' ? h(k, 'v') % 18000 + 2640 : -1, value: when(k => k.kind === 'video', k => kbps(h(k, 'v') % 18000 + 2640)) },
+  { id: 'chapters', label: 'Kapitel', group: 'Video', width: '5rem', value: (k) => yes(k => k.kind === 'video', k, 'ch', 2) },
+  { id: 'videotracks', label: 'Videospuren', group: 'Video', width: '5.5rem', r: true, num: (k) => k.kind === 'video' ? 1 + (h(k, 'vt') % 7 === 0) : -1, value: when(k => k.kind === 'video', k => String(1 + (h(k, 'vt') % 7 === 0))) },
+  { id: 'spherical', label: '360 Grad', group: 'Video', width: '5rem', value: (k) => yes(k => k.kind === 'video', k, 'sp', 9) },
+  { id: 'stereo3d', label: '3D', group: 'Video', width: '4rem', value: (k) => yes(k => k.kind === 'video', k, '3d', 11) },
+  { id: 'title', label: 'Titel', group: 'Musik', also: ['Fotos'], width: '9rem', value: when(k => k.kind === 'audio', k => stem(k).replace(/^\d+[\s._-]*/, '')) },
   { id: 'albumartist', label: 'Albuminterpret', group: 'Musik', width: '8rem', value: when(k => k.kind === 'audio', k => pick(k, ['Kevin MacLeod', 'Josh Woodward', 'Verschiedene'])) },
   { id: 'track', label: 'Nr.', group: 'Musik', width: '3.5rem', r: true, num: (k) => k.kind === 'audio' ? h(k, 't') % 14 + 1 : -1, value: when(k => k.kind === 'audio', k => String(h(k, 't') % 14 + 1)) },
   { id: 'year', label: 'Jahr', group: 'Musik', width: '4rem', r: true, value: when(k => ['audio', 'video'].includes(k.kind), k => String(1975 + h(k, 'y') % 51)) },
   { id: 'genre', label: 'Genre', group: 'Musik', width: '6.5rem', value: when(k => k.kind === 'audio', k => pick(k, ['Ambient', 'Jazz', 'Rock', 'Klassik', 'Elektronisch'])) },
   { id: 'composer', label: 'Komponist', group: 'Musik', width: '8rem', value: when(k => k.kind === 'audio', k => pick(k, ['Kevin MacLeod', 'Josh Woodward', ''])) },
-  { id: 'rating', label: 'Bewertung', group: 'Musik', width: '5.5rem', num: (k) => k.kind === 'audio' ? h(k, 'r') % 6 || -1 : -1, value: when(k => k.kind === 'audio' && h(k, 'r') % 6 > 0, k => '★'.repeat(h(k, 'r') % 6) + '☆'.repeat(5 - h(k, 'r') % 6)) },
+  { id: 'rating', label: 'Bewertung', group: 'Musik', also: ['Fotos'], width: '5.5rem', num: (k) => k.kind === 'audio' ? h(k, 'r') % 6 || -1 : -1, value: when(k => k.kind === 'audio' && h(k, 'r') % 6 > 0, k => '★'.repeat(h(k, 'r') % 6) + '☆'.repeat(5 - h(k, 'r') % 6)) },
   { id: 'abitrate', label: 'Bitrate', group: 'Musik', width: '6rem', r: true, value: when(k => k.kind === 'audio', k => FS.ext(k.name) === 'flac' ? `${900 + h(k, 'b') % 500} kBit/s` : pick(k, ['192 kBit/s', '256 kBit/s', '320 kBit/s'])) },
   { id: 'samplerate', label: 'Abtastrate', group: 'Musik', width: '6rem', r: true, value: when(k => ['audio', 'video'].includes(k.kind), k => pick(k, ['44,1 kHz', '48 kHz', '96 kHz'])) },
   { id: 'channels', label: 'Kanäle', group: 'Musik', width: '5rem', value: when(k => ['audio', 'video'].includes(k.kind), k => k.kind === 'video' ? pick(k, ['Stereo', '5.1', '7.1']) : pick(k, ['Stereo', 'Stereo', 'Mono'])) },
+  { id: 'disc', label: 'Disc', group: 'Musik', width: '4rem', r: true, value: when(k => k.kind === 'audio', k => `${h(k, 'dn') % 2 + 1}/2`) },
+  { id: 'bpm', label: 'BPM', group: 'Musik', width: '4rem', r: true, num: (k) => k.kind === 'audio' ? h(k, 'bpm') % 90 + 70 : -1, value: when(k => k.kind === 'audio', k => String(h(k, 'bpm') % 90 + 70)) },
+  { id: 'bitdepth', label: 'Bittiefe', group: 'Musik', width: '5rem', r: true, value: when(k => k.kind === 'audio' && FS.ext(k.name) === 'flac', k => pick(k, ['16 Bit', '24 Bit'])) },
+  { id: 'conductor', label: 'Dirigent', group: 'Musik', width: '8rem', value: when(k => k.kind === 'audio', k => pick(k, ['', 'Herbert von Karajan', ''])) },
+  { id: 'lyricist', label: 'Texter', group: 'Musik', width: '8rem', value: when(k => k.kind === 'audio', k => pick(k, ['', 'Bernie Taupin'])) },
+  { id: 'label', label: 'Label', group: 'Musik', width: '7rem', value: when(k => k.kind === 'audio', k => pick(k, ['Ninja Tune', 'Warp', 'Rough Trade'])) },
+  { id: 'compilation', label: 'Kompilation', group: 'Musik', width: '6rem', value: (k) => yes(k => k.kind === 'audio', k, 'cp', 4) },
+  { id: 'comment', label: 'Kommentar', group: 'Musik', also: ['Fotos', 'Dokumente'], width: '9rem', value: (k) => k.kind === 'audio' ? pick(k, ['', 'Vinyl-Rip']) : photo(k) ? pick(k, ['', 'Vom Balkon', '']) : doc(k) ? pick(k, ['', 'Entwurf']) : '' },
+  { id: 'copyright', label: 'Copyright', group: 'Musik', also: ['Fotos', 'Programme'], width: '9rem', value: (k) => k.kind === 'audio' ? pick(k, ['', 'CC BY 4.0']) : photo(k) ? pick(k, ['', '© jdp']) : prog(k) ? `© ${COL.vendor.value(k)}` : '' },
+  { id: 'initialkey', label: 'Tonart', group: 'Musik', width: '4.5rem', value: when(k => k.kind === 'audio', k => pick(k, ['Am', 'C', 'F#m', 'Eb'])) },
+  { id: 'mood', label: 'Stimmung', group: 'Musik', width: '6rem', value: when(k => k.kind === 'audio', k => pick(k, ['', 'Ruhig', 'Fröhlich'])) },
+  { id: 'encodedby', label: 'Codiert von', group: 'Musik', width: '7rem', value: when(k => k.kind === 'audio', k => pick(k, ['', 'jdp'])) },
   { id: 'make', label: 'Kamerahersteller', group: 'Fotos', width: '7rem', value: when(photo, k => CAMERA_MAKER[COL.camera.value(k)]) },
   { id: 'lens', label: 'Objektiv', group: 'Fotos', width: '9rem', value: when(photo, k => pick(k, ['24-70 mm F2.8', '35 mm F1.4', 'Weitwinkel 6,7 mm', 'Hauptkamera 6,9 mm'])) },
   { id: 'focal', label: 'Brennweite', group: 'Fotos', width: '5.5rem', r: true, value: when(photo, k => `${[24, 28, 35, 50, 85][h(k, 'f') % 5]} mm`) },
@@ -98,15 +123,44 @@ const COLUMNS = [
   { id: 'orientation', label: 'Ausrichtung', group: 'Fotos', width: '6rem', value: (k) => k.kind === 'img' ? (COL.dimensions.value(k).startsWith('3024') ? 'Hochformat' : 'Querformat') : '' },
   { id: 'depth', label: 'Farbtiefe', group: 'Fotos', width: '5rem', r: true, value: when(k => k.kind === 'img', k => FS.ext(k.name) === 'png' ? '32 Bit' : '24 Bit') },
   { id: 'dpi', label: 'Auflösung', group: 'Fotos', width: '5.5rem', r: true, value: when(k => k.kind === 'img', k => ['72 dpi', '96 dpi', '300 dpi'][h(k, 'd') % 3]) },
-  { id: 'author', label: 'Autor', group: 'Dokumente', width: '7rem', value: when(doc, k => pick(k, ['jdp', 'Buchhaltung', 'Verwaltung'])) },
+  { id: 'keywords', label: 'Stichwörter', group: 'Fotos', also: ['Dokumente'], width: '9rem', value: (k) => photo(k) ? pick(k, ['Urlaub; Wien', '', 'Familie']) : doc(k) ? pick(k, ['', 'Rechnung; 2026']) : '' },
+  { id: 'exposurebias', label: 'Lichtwert', group: 'Fotos', width: '5.5rem', r: true, value: when(photo, k => ['0 EV', '+0,3 EV', '-0,7 EV'][h(k, 'eb') % 3]) },
+  { id: 'exposureprogram', label: 'Belichtungsprogramm', group: 'Fotos', width: '8rem', value: when(photo, k => ['Normal', 'Blendenpriorität', 'Manuell'][h(k, 'ep') % 3]) },
+  { id: 'metering', label: 'Messmethode', group: 'Fotos', width: '7rem', value: when(photo, k => ['Matrix', 'Mittenbetont', 'Spot'][h(k, 'mm') % 3]) },
+  { id: 'whitebalance', label: 'Weißabgleich', group: 'Fotos', width: '6.5rem', value: when(photo, k => ['Automatisch', 'Automatisch', 'Manuell'][h(k, 'wb') % 3]) },
+  { id: 'focal35', label: 'Brennweite (35 mm)', group: 'Fotos', width: '6rem', r: true, value: when(photo, k => `${[26, 35, 50, 85][h(k, 'f35') % 4]} mm`) },
+  { id: 'lensmake', label: 'Objektivhersteller', group: 'Fotos', width: '7rem', value: when(photo, k => COL.make.value(k)) },
+  { id: 'maxaperture', label: 'Größte Blende', group: 'Fotos', width: '5.5rem', r: true, value: when(photo, k => ['f/1,8', 'f/2,8', 'f/1,4'][h(k, 'ma') % 3]) },
+  { id: 'distance', label: 'Motivabstand', group: 'Fotos', width: '6rem', r: true, value: when(photo, k => ['1,5 m', '3 m', '12 m', ''][h(k, 'md') % 4]) },
+  { id: 'lightsource', label: 'Lichtquelle', group: 'Fotos', width: '7rem', value: when(photo, k => ['Tageslicht', 'Bewölkt', 'Glühlampe', ''][h(k, 'ls') % 4]) },
+  { id: 'exifversion', label: 'EXIF-Version', group: 'Fotos', width: '5rem', r: true, value: when(photo, k => ['2.32', '2.31', '2.3'][h(k, 'ev') % 3]) },
+  { id: 'author', label: 'Autor', group: 'Dokumente', also: ['Fotos'], width: '7rem', value: when(doc, k => pick(k, ['jdp', 'Buchhaltung', 'Verwaltung'])) },
   { id: 'lastauthor', label: 'Zuletzt gespeichert von', group: 'Dokumente', width: '8rem', value: when(doc, k => ['jdp', 'Buchhaltung'][h(k, 'l') % 2]) },
   { id: 'doctitle', label: 'Dokumenttitel', group: 'Dokumente', width: '9rem', value: when(doc, k => stem(k).replace(/[-_]/g, ' ')) },
-  { id: 'subject', label: 'Betreff', group: 'Dokumente', width: '8rem', value: when(doc, k => ['', 'Rechnung', 'Vertrag', 'Angebot'][h(k, 's') % 4]) },
+  { id: 'subject', label: 'Betreff', group: 'Dokumente', also: ['Fotos', 'Mails'], width: '8rem', value: when(doc, k => ['', 'Rechnung', 'Vertrag', 'Angebot'][h(k, 's') % 4]) },
   { id: 'words', label: 'Wörter', group: 'Dokumente', width: '5rem', r: true, num: (k) => doc(k) ? h(k, 'w') % 12000 + 80 : -1, value: when(doc, k => (h(k, 'w') % 12000 + 80).toLocaleString('de')) },
   { id: 'lines', label: 'Zeilen', group: 'Dokumente', width: '5rem', r: true, num: (k) => ['text', 'code'].includes(k.kind) ? h(k, 'n') % 3000 + 1 : -1, value: when(k => ['text', 'code'].includes(k.kind), k => (h(k, 'n') % 3000 + 1).toLocaleString('de')) },
   { id: 'encoding', label: 'Kodierung', group: 'Dokumente', width: '6.5rem', value: when(k => ['text', 'code'].includes(k.kind), k => ['UTF-8', 'UTF-8', 'ASCII', 'UTF-8 mit BOM'][h(k, 'k') % 4]) },
-  { id: 'app', label: 'Programm', group: 'Dokumente', width: '8rem', value: when(doc, k => k.kind === 'pdf' ? ['LibreOffice', 'Microsoft Word', 'Scanner'][h(k, 'p') % 3] : ['LibreOffice', 'Microsoft Office'][h(k, 'p') % 2]) },
+  { id: 'app', label: 'Programm', group: 'Dokumente', also: ['Fotos'], width: '8rem', value: when(doc, k => k.kind === 'pdf' ? ['LibreOffice', 'Microsoft Word', 'Scanner'][h(k, 'p') % 3] : ['LibreOffice', 'Microsoft Office'][h(k, 'p') % 2]) },
   { id: 'encrypted', label: 'Verschlüsselt', group: 'Dokumente', width: '5.5rem', value: when(doc, k => h(k, 'x') % 6 === 0 ? 'Ja' : 'Nein') },
+  { id: 'categories', label: 'Kategorien', group: 'Dokumente', width: '7rem', value: when(office, k => pick(k, ['', 'Berichte', 'Verträge'])) },
+  { id: 'company', label: 'Firma', group: 'Dokumente', width: '7rem', value: when(office, k => pick(k, ['', 'Braethoria'])) },
+  { id: 'manager', label: 'Vorgesetzter', group: 'Dokumente', width: '7rem', value: when(office, k => pick(k, ['', 'Carla'])) },
+  { id: 'contentcreated', label: 'Inhalt erstellt', group: 'Dokumente', width: '7.5rem', r: true, num: (k) => doc(k) ? k.time - (h(k, 'cc') % 200 + 1) * DAY : -1, value: when(doc, k => fmtListDate(k.time - (h(k, 'cc') % 200 + 1) * DAY)) },
+  { id: 'lastsaved', label: 'Zuletzt gespeichert am', group: 'Dokumente', width: '7.5rem', r: true, num: (k) => doc(k) ? k.time : -1, value: when(doc, k => fmtListDate(k.time)) },
+  { id: 'printed', label: 'Zuletzt gedruckt', group: 'Dokumente', width: '7.5rem', r: true, num: (k) => office(k) && h(k, 'pr') % 3 === 0 ? k.time - 3 * DAY : -1, value: when(k => office(k) && h(k, 'pr') % 3 === 0, k => fmtListDate(k.time - 3 * DAY)) },
+  { id: 'edittime', label: 'Bearbeitungszeit', group: 'Dokumente', width: '6rem', r: true, num: (k) => office(k) ? (h(k, 'et') % 300 + 5) * 60 : -1, value: when(office, k => mmss((h(k, 'et') % 300 + 5) * 60)) },
+  { id: 'slides', label: 'Folien', group: 'Dokumente', width: '4.5rem', r: true, num: (k) => FS.ext(k.name) === 'pptx' ? h(k, 'sl') % 40 + 5 : -1, value: when(k => FS.ext(k.name) === 'pptx', k => String(h(k, 'sl') % 40 + 5)) },
+  { id: 'revision', label: 'Revision', group: 'Dokumente', width: '4.5rem', r: true, num: (k) => office(k) ? h(k, 'rv') % 20 + 1 : -1, value: when(office, k => String(h(k, 'rv') % 20 + 1)) },
+  { id: 'language', label: 'Sprache', group: 'Dokumente', width: '5.5rem', value: when(doc, k => pick(k, ['de-DE', 'de-AT', 'en-US'])) },
+  { id: 'template', label: 'Vorlage', group: 'Dokumente', width: '8rem', value: when(office, k => pick(k, ['Normal.dotm', '', 'Firmenvorlage.dotx'])) },
+  { id: 'sender', label: 'Von', group: 'Mails', width: '9rem', value: when(mail, k => pick(k, ['Anna Muster', 'Unraid', 'jdp'])) },
+  { id: 'recipients', label: 'An', group: 'Mails', width: '9rem', value: when(mail, k => pick(k, ['jdp', 'Anna Muster; Ben'])) },
+  { id: 'cc', label: 'CC', group: 'Mails', width: '8rem', value: when(mail, k => pick(k, ['', 'Carla'])) },
+  { id: 'sent', label: 'Gesendet', group: 'Mails', width: '7.5rem', r: true, num: (k) => mail(k) ? k.time - DAY : -1, value: when(mail, k => fmtListDate(k.time - DAY)) },
+  { id: 'received', label: 'Empfangen', group: 'Mails', width: '7.5rem', r: true, num: (k) => mail(k) ? k.time : -1, value: when(mail, k => fmtListDate(k.time)) },
+  { id: 'attachments', label: 'Anhänge', group: 'Mails', width: '5rem', r: true, num: (k) => mail(k) ? h(k, 'at') % 4 : -1, value: when(mail, k => String(h(k, 'at') % 4)) },
+  { id: 'importance', label: 'Wichtigkeit', group: 'Mails', width: '6rem', value: when(mail, k => ['Normal', 'Normal', 'Hoch', 'Niedrig'][h(k, 'im') % 4]) },
   { id: 'unpacked', label: 'Entpackte Größe', group: 'Archive', width: '7rem', r: true, num: (k) => k.kind === 'arch' ? unpacked(k) : -1, value: when(k => k.kind === 'arch', k => fmtSize(unpacked(k))) },
   { id: 'ratio', label: 'Kompressionsrate', group: 'Archive', width: '6rem', r: true, value: when(k => k.kind === 'arch', k => `${Math.round(100 - 100 * (k.size || 0) / unpacked(k))} %`) },
   { id: 'entries', label: 'Dateien im Archiv', group: 'Archive', width: '6rem', r: true, num: (k) => k.kind === 'arch' ? (k.zip ? k.zip.length : h(k, 'z') % 400 + 2) : -1, value: when(k => k.kind === 'arch', k => String(k.zip ? k.zip.length : h(k, 'z') % 400 + 2)) },
@@ -119,14 +173,21 @@ const COLUMNS = [
   { id: 'vendor', label: 'Hersteller', group: 'Programme', width: '8rem', value: when(prog, k => pick(k, ['Debian', 'Mozilla', 'VideoLAN', 'Lime Technology'])) },
   { id: 'arch', label: 'Architektur', group: 'Programme', width: '6rem', value: when(prog, k => ['x86-64', 'x86-64', 'ARM64'][h(k, 'r') % 3]) },
   { id: 'signed', label: 'Signiert', group: 'Programme', width: '5rem', value: when(prog, k => h(k, 'g') % 3 ? 'Ja' : 'Nein') },
+  { id: 'description', label: 'Beschreibung', group: 'Programme', width: '9rem', value: when(prog, k => pick(k, ['VLC media player', 'Firefox', 'Unraid Connect'])) },
+  { id: 'product', label: 'Produktname', group: 'Programme', width: '9rem', value: when(prog, k => pick(k, ['VLC media player', 'Mozilla Firefox', 'Unraid Connect'])) },
+  { id: 'productversion', label: 'Produktversion', group: 'Programme', width: '6.5rem', r: true, value: when(prog, k => `${COL.version.value(k)}.0`) },
+  { id: 'origname', label: 'Ursprünglicher Dateiname', group: 'Programme', width: '9rem', value: when(k => FS.ext(k.name) === 'exe', k => k.name) },
   { id: 'crc32', label: 'CRC32', group: 'Prüfsumme', width: '6rem', mono: true, value: (k) => k.dir ? '' : hex(k, 'c', 8) },
   { id: 'md5', label: 'MD5', group: 'Prüfsumme', width: '9rem', mono: true, value: (k) => k.dir ? '' : hex(k, 'm', 12) },
   { id: 'sha1', label: 'SHA-1', group: 'Prüfsumme', width: '9rem', mono: true, value: (k) => k.dir ? '' : hex(k, 's', 12) },
 ];
 const COL = Object.fromEntries(COLUMNS.map(c => [c.id, c]));
+// A group lists its own columns first and then those it shares with other groups, as Explorer shows a song's length
+// with the songs and the films.
+const groupColumns = (gr) => [...COLUMNS.filter(c => c.group === gr), ...COLUMNS.filter(c => c.also?.includes(gr))];
 const DEFAULT_COLUMNS = ['name', 'size', 'modified'];
-const COLUMN_GROUPS = ['Allgemein', 'Speicher', 'Rechte', 'Medien', 'Video', 'Musik', 'Fotos', 'Dokumente', 'Archive', 'Abbilder', 'Programme', 'Prüfsumme'];
-const GROUP_GLYPH = { Allgemein: 'IconFile', Speicher: 'IconDatabase', Rechte: 'IconKey', Medien: 'IconFileImage', Video: 'IconFileVideo', Musik: 'IconFileAudio', Fotos: 'IconFileRaw', Dokumente: 'IconFileDoc', Archive: 'IconArchive', Abbilder: 'IconDisc', Programme: 'IconFileProgram', 'Prüfsumme': 'IconHash' };
+const COLUMN_GROUPS = ['Allgemein', 'Speicher', 'Rechte', 'Medien', 'Video', 'Musik', 'Fotos', 'Dokumente', 'Mails', 'Archive', 'Abbilder', 'Programme', 'Prüfsumme'];
+const GROUP_GLYPH = { Allgemein: 'IconFile', Speicher: 'IconDatabase', Rechte: 'IconKey', Medien: 'IconFileImage', Video: 'IconFileVideo', Musik: 'IconFileAudio', Fotos: 'IconFileRaw', Dokumente: 'IconFileDoc', Mails: 'IconMail', Archive: 'IconArchive', Abbilder: 'IconDisc', Programme: 'IconFileProgram', 'Prüfsumme': 'IconHash' };
 
 const Columns = {
   shown: () => (CC.prefs.columns || DEFAULT_COLUMNS).filter(id => COL[id]),
@@ -162,7 +223,7 @@ const Columns = {
     menu(x, y, [
       ...COLUMN_GROUPS.map(gr => ({
         label: gr, g: GROUP_GLYPH[gr],
-        sub: COLUMNS.filter(c => c.group === gr && !c.fixed).map(c => ({ label: c.label, checked: () => cur.includes(c.id), run: () => Columns.toggle(c.id) })),
+        sub: groupColumns(gr).filter(c => !c.fixed).map(c => ({ label: c.label, checked: () => cur.includes(c.id), run: () => Columns.toggle(c.id) })),
       })),
       '-', { label: 'Spalten wählen', g: 'IconSliders', run: () => CC.run('columns') }, { label: 'Standard wiederherstellen', g: 'IconRefresh', run: () => Columns.reset() },
     ]);
@@ -174,7 +235,7 @@ CC.action('columns', { label: 'Spalten wählen', g: 'IconSliders', run: () => {
   const box = (c) => `<button class="col-check" type="button" role="checkbox" aria-checked="${cur.includes(c.id)}" data-col="${c.id}" ${c.fixed ? 'disabled' : ''}><span class="cbox ${cur.includes(c.id) ? 'on' : ''}">${g('IconCheck')}</span>${esc(c.label)}</button>`;
   const w = win({ title: 'Spalten', wide: true,
     body: `<input class="field grow" id="col-q" type="search" placeholder="Spalte suchen, etwa Codec oder ISO" autocomplete="off">
-      <div class="well"><div class="col-cols">${COLUMN_GROUPS.map(gr => `<section class="col-group" data-colgroup><div class="eyebrow">${esc(gr)}</div>${COLUMNS.filter(c => c.group === gr).map(box).join('')}</section>`).join('')}</div>
+      <div class="well"><div class="col-cols">${COLUMN_GROUPS.map(gr => `<section class="col-group" data-colgroup><div class="eyebrow">${esc(gr)}</div>${groupColumns(gr).map(box).join('')}</section>`).join('')}</div>
       <div class="empty" id="col-none" hidden>${g('IconSearch')}<div>Keine Spalte passt</div></div></div>`,
     foot: [{ start: 'Im Spaltenkopf verschiebst du Spalten mit der Maus, am rechten Rand ziehst du die Breite' }, { label: 'Standard wiederherstellen', g: 'IconRefresh', run: () => Columns.reset() }, { label: 'Übernehmen', g: 'IconApply', primary: true, run: (w) => {
       const on = $$('[data-col][aria-checked="true"]', w).map(b => b.dataset.col);
@@ -185,8 +246,10 @@ CC.action('columns', { label: 'Spalten wählen', g: 'IconSliders', run: () => {
     const b = e.target.closest('.col-check');
     if (!b || b.disabled) return;
     const on = b.getAttribute('aria-checked') !== 'true';
-    b.setAttribute('aria-checked', on);
-    b.querySelector('.cbox').classList.toggle('on', on);
+    $$(`.col-check[data-col="${b.dataset.col}"]`, w).forEach(x => {
+      x.setAttribute('aria-checked', on);
+      x.querySelector('.cbox').classList.toggle('on', on);
+    });
   });
   $('#col-q', w).addEventListener('input', e => {
     const q = e.target.value.trim().toLowerCase();

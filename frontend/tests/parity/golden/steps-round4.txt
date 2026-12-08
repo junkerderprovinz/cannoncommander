@@ -1,5 +1,5 @@
 dots on files: 0
-columns: 90 problems: none
+columns: 144 problems: none
 header menu items: 0
 rows for "codec": 0
 rows for "fotos": 0
