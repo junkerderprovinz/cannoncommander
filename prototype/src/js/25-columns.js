@@ -7,6 +7,8 @@ const h = (k, salt) => hashOf(k.name + salt);
 const hex = (k, salt, n) => (h(k, salt).toString(16) + h(k, salt + salt).toString(16) + h(k, salt + '_').toString(16)).padEnd(n, '0').slice(0, n);
 const stem = (k) => k.name.replace(/\.[^.]+$/, '');
 const when = (test, fn) => (k, path) => test(k) ? fn(k, path) : '';
+// Songs carry half stars as well.
+const songStars = (k) => (h(k, 'r') % 11) / 2;
 const photo = (k) => k.kind === 'img' && /^(IMG|DSC)/.test(k.name);
 const doc = (k) => ['pdf', 'office'].includes(k.kind);
 const prog = (k) => ['exe', 'msi', 'apk', 'deb', 'rpm', 'appimage', 'dmg'].includes(FS.ext(k.name));
@@ -96,7 +98,7 @@ const COLUMNS = [
   { id: 'year', label: 'Jahr', group: 'Musik', width: '4rem', r: true, value: when(k => ['audio', 'video'].includes(k.kind), k => String(1975 + h(k, 'y') % 51)) },
   { id: 'genre', label: 'Genre', group: 'Musik', width: '6.5rem', value: when(k => k.kind === 'audio', k => pick(k, ['Ambient', 'Jazz', 'Rock', 'Klassik', 'Elektronisch'])) },
   { id: 'composer', label: 'Komponist', group: 'Musik', width: '8rem', value: when(k => k.kind === 'audio', k => pick(k, ['Kevin MacLeod', 'Josh Woodward', ''])) },
-  { id: 'rating', label: 'Bewertung', group: 'Musik', also: ['Fotos'], width: '5.5rem', num: (k) => k.kind === 'audio' ? h(k, 'r') % 6 || -1 : -1, value: when(k => k.kind === 'audio' && h(k, 'r') % 6 > 0, k => '★'.repeat(h(k, 'r') % 6) + '☆'.repeat(5 - h(k, 'r') % 6)) },
+  { id: 'rating', label: 'Bewertung', group: 'Musik', also: ['Fotos'], width: '6.5rem', num: (k) => k.kind === 'audio' ? songStars(k) || -1 : -1, value: when(k => k.kind === 'audio' && songStars(k) > 0, k => '★'.repeat(songStars(k)) + (songStars(k) % 1 ? '⯪' : '') + '☆'.repeat(5 - Math.ceil(songStars(k)))) },
   { id: 'abitrate', label: 'Bitrate', group: 'Musik', width: '6rem', r: true, value: when(k => k.kind === 'audio', k => FS.ext(k.name) === 'flac' ? `${900 + h(k, 'b') % 500} kBit/s` : pick(k, ['192 kBit/s', '256 kBit/s', '320 kBit/s'])) },
   { id: 'samplerate', label: 'Abtastrate', group: 'Musik', width: '6rem', r: true, value: when(k => ['audio', 'video'].includes(k.kind), k => pick(k, ['44,1 kHz', '48 kHz', '96 kHz'])) },
   { id: 'channels', label: 'Kanäle', group: 'Musik', width: '5rem', value: when(k => ['audio', 'video'].includes(k.kind), k => k.kind === 'video' ? pick(k, ['Stereo', '5.1', '7.1']) : pick(k, ['Stereo', 'Stereo', 'Mono'])) },
