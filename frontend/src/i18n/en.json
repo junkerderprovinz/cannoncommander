@@ -281,6 +281,14 @@
     "internalLink": "Copy internal link",
     "addBookmark": "Add as shortcut"
   },
+  "rating": {
+    "menu": "Rating",
+    "stars": { "one": "{n} star", "other": "{n} stars" },
+    "remove": "Remove",
+    "clear": "Remove rating",
+    "kept": { "one": "{names} keeps its old rating", "other": "{n} files keep their old rating: {names}" },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Shortcuts",
     "tree": "Folder tree",
@@ -529,6 +537,10 @@
     "noLink": "There is no such link",
     "noMupdf": "Pages cannot be drawn because MuPDF is missing",
     "noOffice": "No office server is set up",
+    "noFFmpeg": "This needs ffmpeg, which is not installed",
+    "notRateable": "This format has no place for a rating",
+    "oggCover": "Writing a rating with ffmpeg would drop the cover of an Ogg or Opus file",
+    "tagsUnreadable": "The tags of this file cannot be read",
     "noPage": "This page does not exist or cannot be drawn",
     "noPages": "This file has no pages to show",
     "noPasskey": "There is no such passkey",

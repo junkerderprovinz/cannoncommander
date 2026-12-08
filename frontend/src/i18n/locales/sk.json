@@ -4326,6 +4326,24 @@
     "internalLink": "Kopírovať interný odkaz",
     "addBookmark": "Pridať ako skratku"
   },
+  "rating": {
+    "menu": "Hodnotenie",
+    "stars": {
+      "one": "{n} hviezdička",
+      "few": "{n} hviezdičky",
+      "many": "{n} hviezdičky",
+      "other": "{n} hviezdičiek"
+    },
+    "remove": "Odstrániť",
+    "clear": "Odstrániť hodnotenie",
+    "kept": {
+      "one": "{names} si ponecháva staré hodnotenie",
+      "few": "{n} súbory si ponechávajú staré hodnotenie: {names}",
+      "many": "{n} súboru si ponecháva staré hodnotenie: {names}",
+      "other": "{n} súborov si ponecháva staré hodnotenie: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Skratky",
     "tree": "Strom priečinkov",
@@ -4599,6 +4617,10 @@
     "noLink": "Tento odkaz neexistuje",
     "noMupdf": "Strany sa nedajú vykresliť, pretože chýba MuPDF",
     "noOffice": "Nie je nastavený žiadny server Office",
+    "noFFmpeg": "Na to treba ffmpeg, ktorý nie je nainštalovaný",
+    "notRateable": "Tento formát nemá miesto na hodnotenie",
+    "oggCover": "Do Ogg a Opus s obalom nedokáže ffmpeg zapísať hodnotenie bez straty obalu",
+    "tagsUnreadable": "Značky súboru sa nedajú prečítať",
     "noPage": "Táto strana neexistuje alebo sa nedá vykresliť",
     "noPages": "Tento súbor nemá žiadne strany na zobrazenie",
     "noPasskey": "Tento prístupový kľúč neexistuje",

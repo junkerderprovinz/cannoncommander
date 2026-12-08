@@ -44,6 +44,10 @@ func init() {
 		`ALTER TABLE meta_cache ADD COLUMN rating INTEGER`,
 		`DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gTags))+` != 0`,
 	))
+	// Photos read before they told their rating are read again for it.
+	migrate.Register(migrate.Index, migrate.SQL("meta/004_photo_rating",
+		`DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage))+` != 0`,
+	))
 }
 
 // fieldNames is the order of the field columns in every query.
@@ -191,6 +195,16 @@ func (c cache) save(ctx context.Context, p string, e entry) error {
 	}
 	marks := strings.TrimSuffix(strings.Repeat("?,", len(args)), ",")
 	_, err := db.ExecContext(ctx, `INSERT OR REPLACE INTO meta_cache (path, size, mtime, done, `+quoted(fieldNames)+`) VALUES (`+marks+`)`, args...)
+	return err
+}
+
+// drop forgets the entry of p.
+func (c cache) drop(ctx context.Context, p string) error {
+	db := c.handle()
+	if db == nil {
+		return nil
+	}
+	_, err := db.ExecContext(ctx, `DELETE FROM meta_cache WHERE path = ?`, p)
 	return err
 }
 

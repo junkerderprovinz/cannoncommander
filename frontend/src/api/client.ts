@@ -1,7 +1,7 @@
 // Every call to /api/v1 goes through here, so the rest of the app never sees a URL, a header or the wire format.
 import { serverQuery } from '@/files/fields';
 import { serverText } from '@/i18n';
-import type { Bookmark, FsItem, Shortcut, FsList, FsMeta, FsText, FsTree, Me, Problem, SearchResult, Volume } from './types';
+import type { Bookmark, FsItem, Shortcut, FsList, FsMeta, FsRating, FsText, FsTree, Me, Problem, SearchResult, Volume } from './types';
 
 export const BASE = '/api/v1';
 
@@ -124,6 +124,10 @@ export const api = {
   },
   async fsMeta(paths: string[], columns: string[]): Promise<FsMeta['items']> {
     return (await call<FsMeta>('/fs/meta', json('POST', { paths, columns }))).body?.items ?? {};
+  },
+  // Writes one to five stars into each file, or takes the rating away with 0.
+  async fsRating(paths: string[], stars: number): Promise<FsRating> {
+    return (await call<FsRating>('/fs/rating', json('POST', { paths, stars }))).body!;
   },
   // The first lines of a text file, read from its first few kilobytes only.
   async fsText(path: string, lines: number): Promise<string> {

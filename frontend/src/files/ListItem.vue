@@ -9,7 +9,7 @@ import { G, glyphOf } from '@/core/glyphs';
 import { windowsPaths } from '@/core/host';
 import { prefs } from '@/core/prefs';
 import { Render } from '@/core/Render';
-import { t } from '@/i18n';
+import { plural, t } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import type { RowMark as Mark } from '@/stores/panels';
 import { COL, Columns } from './columns';
@@ -19,6 +19,7 @@ import EntryGlyph from './EntryGlyph.vue';
 import { driveGlyph as kindGlyph } from './drives';
 import { type Entry, isHidden } from './entries';
 import { join, nativePath } from './paths';
+import { rate, rateable, starsOf } from './rating';
 import RenameField from './RenameField.vue';
 import SizeText from './SizeText.vue';
 import Thumb from './Thumb.vue';
@@ -65,6 +66,8 @@ const driveName = computed(() => {
   return vol.value?.label ? `${vol.value.label} (${props.k.name})` : props.k.name;
 });
 const extra = computed(() => ['dimensions', 'duration', 'pages'].map((id) => COL[id]!.value(props.k, props.path)).find(Boolean));
+// A click on the star the file already has takes the rating away, as in the music players.
+const rateTo = (n: number) => rate([join(folder.value, props.k.name)], n === starsOf(props.k) ? 0 : n);
 </script>
 
 <template>
@@ -81,6 +84,7 @@ const extra = computed(() => ['dimensions', 'duration', 'pages'].map((id) => COL
         </span>
         <span v-else-if="id === 'size' && volume" class="cell r glim-num vcell"><Meter class="vmeter" size="small" :value="1 - volume.free / volume.total" :label="driveName" :value-text="t('files.freeOf', { free: fmtSize(volume.free), total: fmtSize(volume.total) })" />{{ t('files.free', { size: fmtSize(volume.free) }) }}</span>
         <span v-else-if="id === 'size' && k.sizeUnknown && prefs.folderSizes" class="cell r glim-num"><SizeText :k="k" /></span>
+        <span v-else-if="id === 'rating' && rateable(k)" class="cell stars"><button v-for="n in 5" :key="n" type="button" :class="{ on: n <= starsOf(k) }" :aria-label="n === starsOf(k) ? t('rating.clear') : plural(n, 'rating.stars')" @click.stop="rateTo(n)">{{ n <= starsOf(k) ? '★' : '☆' }}</button></span>
         <span v-else class="cell glim-num" :class="{ r: COL[id]!.r, mono: COL[id]!.mono }">{{ COL[id]!.value(k, path) }}</span>
       </template>
     </template>

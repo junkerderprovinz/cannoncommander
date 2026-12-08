@@ -4042,6 +4042,20 @@
     "internalLink": "Copiar a ligazón interna",
     "addBookmark": "Engadir como atallo"
   },
+  "rating": {
+    "menu": "Valoración",
+    "stars": {
+      "one": "{n} estrela",
+      "other": "{n} estrelas"
+    },
+    "remove": "Quitar",
+    "clear": "Quitar a valoración",
+    "kept": {
+      "one": "{names} conserva a valoración anterior",
+      "other": "{n} ficheiros conservan a valoración anterior: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Atallos",
     "tree": "Árbore de cartafoles",
@@ -4305,6 +4319,10 @@
     "noLink": "Esa ligazón non existe",
     "noMupdf": "Non se poden debuxar as páxinas porque falta MuPDF",
     "noOffice": "Non hai ningún servidor de Office configurado",
+    "noFFmpeg": "Cómpre ffmpeg e non está instalado",
+    "notRateable": "Este formato non ten sitio para unha valoración",
+    "oggCover": "En Ogg e Opus con portada, ffmpeg non pode escribir unha valoración sen perder a portada",
+    "tagsUnreadable": "Non se poden ler as etiquetas do ficheiro",
     "noPage": "Esta páxina non existe ou non se pode debuxar",
     "noPages": "Este ficheiro non ten páxinas que amosar",
     "noPasskey": "Esa chave de acceso non existe",

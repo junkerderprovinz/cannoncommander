@@ -127,6 +127,43 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+  /fs/rating:
+    post:
+      operationId: fsRating
+      summary: Give files stars
+      description: |
+        Writes one to five stars into each file, or takes its rating away
+        for 0, where Windows Explorer and the music players look for
+        them: the POPM frame of
+        Windows Media Player in the ID3 tag of an MP3, RATING out of a
+        hundred in the comments of FLAC, Ogg and Opus (through ffmpeg),
+        and xmp:Rating in a JPEG photo. Every other part of the file stays
+        as it was, and a new version only takes the file's name once it is
+        complete. Needs the right to change the files.
+
+        Each path is rated on its own. The answer lists the files that got
+        the stars and, with a code, those that kept their old rating:
+        notRateable for a format without a place for stars, oggCover for
+        an Ogg song with a cover ffmpeg would lose, noFFmpeg,
+        tagsUnreadable, and the codes of file system errors such as
+        denied, readOnly, inUse and notFound.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FsRatingRequest"
+      responses:
+        "200":
+          description: What became of each path.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FsRating"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
   /fs/raw:
     get:
       operationId: fsRaw
@@ -1028,7 +1065,8 @@ components:
             orientation, depth, dpi. Film and music: duration, vcodec,
             acodec, framerate, vbitrate, aspect, hdr, audiotracks,
             subtitles, season, episode, artist, album, title, albumartist,
-            track, year, genre, composer, abitrate, samplerate, channels.
+            track, year, genre, composer, rating, abitrate, samplerate,
+            channels. A photo's rating comes as rating too.
             Documents: pages, author, lastauthor, doctitle, subject, words,
             lines, encoding, app, encrypted. Archives: unpacked, ratio,
             entries, method, archcrypt. Disk images: fs, volume, bootable.
@@ -1070,3 +1108,45 @@ components:
               camera: Pixel 9
               taken: 1767434400000
               place: Wien
+    FsRatingRequest:
+      type: object
+      required: [paths, stars]
+      properties:
+        paths:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: string
+        stars:
+          type: integer
+          minimum: 0
+          maximum: 5
+          description: The new rating. 0 takes it away.
+      example:
+        paths: [/mnt/user/musik/Dido/01 Here with Me.mp3]
+        stars: 4
+    FsRating:
+      type: object
+      required: [rated, failed]
+      properties:
+        rated:
+          type: array
+          description: The paths that got the stars, as asked.
+          items:
+            type: string
+        failed:
+          type: array
+          description: The paths that kept their old rating.
+          items:
+            type: object
+            required: [path, detail]
+            properties:
+              path:
+                type: string
+              code:
+                type: string
+                description: Names the reason for the interface to say in its own language.
+                example: notRateable
+              detail:
+                type: string

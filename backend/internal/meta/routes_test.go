@@ -24,8 +24,9 @@ func router(t *testing.T) (http.Handler, string) {
 		t.Fatal(err)
 	}
 	all := users.SourceFilePermissions{View: true, Download: true}
+	edit := users.SourceFilePermissions{View: true, Download: true, Modify: true}
 	people := map[string]*users.User{
-		"jdp":  {Username: "jdp", BackendScopes: []users.BackendScope{{Path: share, Scope: "/", Permissions: all}}},
+		"jdp":  {Username: "jdp", BackendScopes: []users.BackendScope{{Path: share, Scope: "/", Permissions: edit}}},
 		"anna": {Username: "anna", BackendScopes: []users.BackendScope{{Path: share, Scope: "/fotos", Permissions: all}}},
 		"gast": {Username: "gast", BackendScopes: []users.BackendScope{{Path: share, Scope: "/", Permissions: users.SourceFilePermissions{View: true}}}},
 	}
@@ -40,6 +41,7 @@ func router(t *testing.T) (http.Handler, string) {
 paths:
   /fs/meta: {post: {operationId: fsMeta}}
   /fs/page: {get: {operationId: fsPage}}
+  /fs/rating: {post: {operationId: fsRating}}
 `))
 	s := newService(t)
 	Routes(r, s)

@@ -4326,6 +4326,24 @@
     "internalLink": "Kopiuj link wewnętrzny",
     "addBookmark": "Dodaj jako skrót"
   },
+  "rating": {
+    "menu": "Ocena",
+    "stars": {
+      "one": "{n} gwiazdka",
+      "few": "{n} gwiazdki",
+      "many": "{n} gwiazdek",
+      "other": "{n} gwiazdki"
+    },
+    "remove": "Usuń",
+    "clear": "Usuń ocenę",
+    "kept": {
+      "one": "{names} zachowuje dawną ocenę",
+      "few": "{n} pliki zachowują dawną ocenę: {names}",
+      "many": "{n} plików zachowuje dawną ocenę: {names}",
+      "other": "{n} pliku zachowuje dawną ocenę: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Skróty",
     "tree": "Drzewo folderów",
@@ -4599,6 +4617,10 @@
     "noLink": "Ten link nie istnieje",
     "noMupdf": "Nie da się rysować stron, bo brakuje MuPDF",
     "noOffice": "Nie skonfigurowano serwera Office",
+    "noFFmpeg": "Do tego potrzebny jest ffmpeg, a nie jest zainstalowany",
+    "notRateable": "Ten format nie ma miejsca na ocenę",
+    "oggCover": "W plikach Ogg i Opus z okładką ffmpeg nie zapisze oceny bez utraty okładki",
+    "tagsUnreadable": "Nie da się odczytać tagów pliku",
     "noPage": "Ta strona nie istnieje albo nie da się jej narysować",
     "noPages": "Ten plik nie ma stron do pokazania",
     "noPasskey": "Ten klucz dostępu nie istnieje",

@@ -4042,6 +4042,20 @@
     "internalLink": "Kopioi sisäinen linkki",
     "addBookmark": "Lisää pikakuvakkeeksi"
   },
+  "rating": {
+    "menu": "Arvio",
+    "stars": {
+      "one": "{n} tähti",
+      "other": "{n} tähteä"
+    },
+    "remove": "Poista",
+    "clear": "Poista arvio",
+    "kept": {
+      "one": "{names} säilyttää vanhan arvionsa",
+      "other": "{n} tiedostoa säilyttää vanhan arvionsa: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Pikakuvakkeet",
     "tree": "Kansiopuu",
@@ -4305,6 +4319,10 @@
     "noLink": "Tätä linkkiä ei ole olemassa",
     "noMupdf": "Sivuja ei voi piirtää, koska MuPDF puuttuu",
     "noOffice": "Office-palvelinta ei ole määritetty",
+    "noFFmpeg": "Tähän tarvitaan ffmpeg, jota ei ole asennettu",
+    "notRateable": "Tässä muodossa ei ole paikkaa arviolle",
+    "oggCover": "Kansikuvallisiin Ogg- ja Opus-tiedostoihin ffmpeg ei voi kirjoittaa arviota menettämättä kansikuvaa",
+    "tagsUnreadable": "Tiedoston tunnisteita ei voi lukea",
     "noPage": "Tätä sivua ei ole tai sitä ei voi piirtää",
     "noPages": "Tässä tiedostossa ei ole näytettäviä sivuja",
     "noPasskey": "Tätä pääsyavainta ei ole olemassa",

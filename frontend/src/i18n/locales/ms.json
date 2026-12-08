@@ -3900,6 +3900,18 @@
     "internalLink": "Salin pautan dalaman",
     "addBookmark": "Tambah sebagai pintasan"
   },
+  "rating": {
+    "menu": "Penarafan",
+    "stars": {
+      "other": "{n} bintang"
+    },
+    "remove": "Buang",
+    "clear": "Buang penarafan",
+    "kept": {
+      "other": "{n} fail kekal dengan penarafan lama: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Pintasan",
     "tree": "Pepohon folder",
@@ -4158,6 +4170,10 @@
     "noLink": "Pautan ini tidak wujud",
     "noMupdf": "Halaman tidak dapat dilukis kerana MuPDF tiada",
     "noOffice": "Tiada pelayan Office yang disediakan",
+    "noFFmpeg": "Ini memerlukan ffmpeg, yang tidak dipasang",
+    "notRateable": "Format ini tiada tempat untuk penarafan",
+    "oggCover": "Dalam Ogg dan Opus berkulit, ffmpeg tidak dapat menulis penarafan tanpa kehilangan kulitnya",
+    "tagsUnreadable": "Tag fail ini tidak dapat dibaca",
     "noPage": "Halaman ini tidak wujud atau tidak dapat dilukis",
     "noPages": "Fail ini tiada halaman untuk dipaparkan",
     "noPasskey": "Kunci laluan ini tidak wujud",

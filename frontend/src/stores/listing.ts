@@ -185,6 +185,16 @@ export const useListing = defineStore('listing', () => {
   }
   const metaOf = (folder: string, name: string) => meta.get(join(folder, name));
 
+  // Reads columns again that the app itself just changed in the files, such as a rating. A column the answer leaves out
+  // is cleared.
+  async function remeta(paths: string[], cols: string[]) {
+    const got = await api.fsMeta(paths, cols);
+    for (const p of paths) {
+      const kept = Object.fromEntries(Object.entries(meta.get(p) ?? {}).filter(([k]) => !cols.includes(k)));
+      meta.set(p, { ...kept, ...got[p] });
+    }
+  }
+
   // Search hits by folder and query; a newer query for the same folder stops the one still running.
   const running = new Map<string, AbortController>();
   function search(path: string, query: string, hidden: boolean): Hits {
@@ -226,5 +236,5 @@ export const useListing = defineStore('listing', () => {
   }
   const placeOf = (path: string) => trees.get(parent(path))?.find((x) => x.path === path);
 
-  return { lists, trees, meta, hits, missing, load, tree, invalidate, changed, setGate, setShown, wantMeta, metaOf, search, text, placeLabel, placeOf };
+  return { lists, trees, meta, hits, missing, load, tree, invalidate, changed, setGate, setShown, wantMeta, metaOf, remeta, search, text, placeLabel, placeOf };
 });

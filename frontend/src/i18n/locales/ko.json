@@ -3900,6 +3900,18 @@
     "internalLink": "내부 링크 복사",
     "addBookmark": "즐겨찾기에 추가"
   },
+  "rating": {
+    "menu": "평점",
+    "stars": {
+      "other": "별 {n}개"
+    },
+    "remove": "제거",
+    "clear": "평점 제거",
+    "kept": {
+      "other": "파일 {n}개는 이전 평점을 유지합니다: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "즐겨찾기",
     "tree": "폴더 트리",
@@ -4158,6 +4170,10 @@
     "noLink": "이 링크가 없습니다",
     "noMupdf": "MuPDF가 없어 페이지를 그릴 수 없습니다",
     "noOffice": "Office 서버가 설정되어 있지 않습니다",
+    "noFFmpeg": "ffmpeg가 필요하지만 설치되어 있지 않습니다",
+    "notRateable": "이 형식에는 평점을 넣을 곳이 없습니다",
+    "oggCover": "표지가 있는 Ogg와 Opus에는 ffmpeg가 표지를 잃지 않고 평점을 쓸 수 없습니다",
+    "tagsUnreadable": "파일의 태그를 읽을 수 없습니다",
     "noPage": "이 페이지가 없거나 그릴 수 없습니다",
     "noPages": "이 파일에는 보여 줄 페이지가 없습니다",
     "noPasskey": "이 패스키가 없습니다",

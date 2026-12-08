@@ -4042,6 +4042,20 @@
     "internalLink": "Kopeeri sisemine link",
     "addBookmark": "Lisa otseteena"
   },
+  "rating": {
+    "menu": "Hinnang",
+    "stars": {
+      "one": "{n} täht",
+      "other": "{n} tähte"
+    },
+    "remove": "Eemalda",
+    "clear": "Eemalda hinnang",
+    "kept": {
+      "one": "{names} jääb vana hinnanguga",
+      "other": "{n} faili jäävad vana hinnanguga: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Otseteed",
     "tree": "Kaustapuu",
@@ -4305,6 +4319,10 @@
     "noLink": "Sellist linki pole",
     "noMupdf": "Lehekülgi ei saa joonistada, sest MuPDF puudub",
     "noOffice": "Office'i serverit pole seadistatud",
+    "noFFmpeg": "Selleks on vaja ffmpegi, mis pole paigaldatud",
+    "notRateable": "Selles vormingus pole hinnangu jaoks kohta",
+    "oggCover": "Kaanepildiga Ogg- ja Opus-failidesse ei saa ffmpeg hinnangut kirjutada kaanepilti kaotamata",
+    "tagsUnreadable": "Faili silte ei saa lugeda",
     "noPage": "Seda lehekülge pole või seda ei saa joonistada",
     "noPages": "Selles failis pole näidatavaid lehekülgi",
     "noPasskey": "Sellist pääsuvõtit pole",

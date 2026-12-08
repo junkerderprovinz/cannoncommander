@@ -109,6 +109,9 @@ func readImage(_ context.Context, _ *Service, f File, rec Record) error {
 	if dpi > 0 {
 		rec["dpi"] = fmt.Sprintf("%d dpi", int(math.Round(dpi)))
 	}
+	if stars := photoRating(fh, ext); stars > 0 {
+		rec["rating"] = int64(stars)
+	}
 	return nil
 }
 

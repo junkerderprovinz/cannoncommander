@@ -4033,6 +4033,20 @@
     "internalLink": "Kopiatu barne-esteka",
     "addBookmark": "Gehitu lasterbide gisa"
   },
+  "rating": {
+    "menu": "Balorazioa",
+    "stars": {
+      "one": "Izar {n}",
+      "other": "{n} izar"
+    },
+    "remove": "Kendu",
+    "clear": "Kendu balorazioa",
+    "kept": {
+      "one": "{names} fitxategiak balorazio zaharra gordetzen du",
+      "other": "{n} fitxategik balorazio zaharra gordetzen dute: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Lasterbideak",
     "tree": "Karpeta-zuhaitza",
@@ -4296,6 +4310,10 @@
     "noLink": "Esteka hori ez dago",
     "noMupdf": "Ezin dira orriak marraztu MuPDF falta delako",
     "noOffice": "Ez dago Office zerbitzaririk konfiguratuta",
+    "noFFmpeg": "Horretarako ffmpeg behar da, eta ez dago instalatuta",
+    "notRateable": "Formatu honek ez du baloraziorako lekurik",
+    "oggCover": "Azaldun Ogg eta Opus fitxategietan ffmpeg-ek ezin du balorazioa idatzi azala galdu gabe",
+    "tagsUnreadable": "Ezin dira fitxategiaren etiketak irakurri",
     "noPage": "Orri hau ez dago edo ezin da marraztu",
     "noPages": "Fitxategi honek ez du erakusteko orririk",
     "noPasskey": "Sarbide-gako hori ez dago",

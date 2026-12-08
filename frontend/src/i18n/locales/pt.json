@@ -4184,6 +4184,22 @@
     "internalLink": "Copiar ligação interna",
     "addBookmark": "Criar como atalho"
   },
+  "rating": {
+    "menu": "Classificação",
+    "stars": {
+      "one": "{n} estrela",
+      "many": "{n} estrelas",
+      "other": "{n} estrelas"
+    },
+    "remove": "Remover",
+    "clear": "Remover classificação",
+    "kept": {
+      "one": "{names} mantém a classificação antiga",
+      "many": "{n} ficheiros mantêm a classificação antiga: {names}",
+      "other": "{n} ficheiros mantêm a classificação antiga: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Atalhos",
     "tree": "Árvore de pastas",
@@ -4452,6 +4468,10 @@
     "noLink": "Essa ligação não existe",
     "noMupdf": "Não é possível desenhar as páginas porque falta o MuPDF",
     "noOffice": "Não há nenhum servidor Office configurado",
+    "noFFmpeg": "É preciso o ffmpeg, que não está instalado",
+    "notRateable": "Este formato não tem lugar para uma classificação",
+    "oggCover": "Em Ogg e Opus com capa, o ffmpeg não consegue escrever uma classificação sem perder a capa",
+    "tagsUnreadable": "Não é possível ler as etiquetas do ficheiro",
     "noPage": "Esta página não existe ou não pode ser desenhada",
     "noPages": "Este ficheiro não tem páginas para mostrar",
     "noPasskey": "Essa chave de acesso não existe",

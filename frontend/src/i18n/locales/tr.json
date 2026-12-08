@@ -4042,6 +4042,20 @@
     "internalLink": "İç bağlantıyı kopyala",
     "addBookmark": "Kısayol olarak ekle"
   },
+  "rating": {
+    "menu": "Puan",
+    "stars": {
+      "one": "{n} yıldız",
+      "other": "{n} yıldız"
+    },
+    "remove": "Kaldır",
+    "clear": "Puanı kaldır",
+    "kept": {
+      "one": "{names} eski puanını koruyor",
+      "other": "{n} dosya eski puanını koruyor: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Kısayollar",
     "tree": "Klasör ağacı",
@@ -4305,6 +4319,10 @@
     "noLink": "Böyle bir bağlantı yok",
     "noMupdf": "MuPDF eksik olduğu için sayfalar çizilemiyor",
     "noOffice": "Kurulu bir Office sunucusu yok",
+    "noFFmpeg": "Bunun için ffmpeg gerekiyor ve kurulu değil",
+    "notRateable": "Bu biçimde puan için yer yok",
+    "oggCover": "Kapaklı Ogg ve Opus dosyalarına ffmpeg kapağı kaybetmeden puan yazamıyor",
+    "tagsUnreadable": "Dosyanın etiketleri okunamıyor",
     "noPage": "Bu sayfa yok ya da çizilemiyor",
     "noPages": "Bu dosyanın gösterilecek sayfası yok",
     "noPasskey": "Böyle bir geçiş anahtarı yok",

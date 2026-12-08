@@ -1,6 +1,7 @@
 package meta
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -13,6 +14,7 @@ import (
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/users"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/fschange"
 )
 
 // Limits of one fs/meta request. The list asks for the rows on screen, a
@@ -21,14 +23,16 @@ const (
 	maxMetaPaths   = 5000
 	maxMetaColumns = 100
 	metaBudget     = 25 * time.Second
+	maxRatePaths   = 1000
 )
 
-// Routes binds fs/meta and fs/page, whose contract is part of the fs
-// package.
+// Routes binds fs/meta, fs/page and fs/rating, whose contract is part of
+// the fs package.
 func Routes(r *v1.Router, s *Service) {
 	h := handlers{fs: r.Deps().FS, s: s}
 	r.Handle("POST /fs/meta", h.meta)
 	r.Handle("GET /fs/page", h.page)
+	r.Handle("POST /fs/rating", h.rate)
 }
 
 type handlers struct {
@@ -100,6 +104,94 @@ func (h handlers) file(u *users.User, p string) (File, bool) {
 		return File{}, false
 	}
 	return File{Path: loc.Path, Real: loc.Real, Size: info.Size(), MTime: info.ModTime(), Dir: info.IsDir()}, true
+}
+
+type rateRequest struct {
+	Paths []string `json:"paths"`
+	Stars int      `json:"stars"`
+}
+
+// rateFailure is a file that kept its rating, with a code for the interface
+// to say why in its own language.
+type rateFailure struct {
+	Path   string `json:"path"`
+	Code   string `json:"code,omitempty"`
+	Detail string `json:"detail"`
+}
+
+type rateResponse struct {
+	Rated  []string      `json:"rated"`
+	Failed []rateFailure `json:"failed"`
+}
+
+func (h handlers) rate(w http.ResponseWriter, r *http.Request) error {
+	var req rateRequest
+	if err := v1.DecodeJSON(r, &req); err != nil {
+		return err
+	}
+	if len(req.Paths) == 0 || len(req.Paths) > maxRatePaths {
+		return v1.Errorf(http.StatusBadRequest, fmt.Sprintf("rate from 1 to %d paths at once", maxRatePaths))
+	}
+	if req.Stars < 0 || req.Stars > 5 {
+		return v1.Errorf(http.StatusBadRequest, "stars go from 0, which takes the rating away, to 5")
+	}
+	u := v1.UserFrom(r)
+	out := rateResponse{Rated: []string{}, Failed: []rateFailure{}}
+	for _, p := range req.Paths {
+		f, err := h.writable(u, p)
+		if err == nil {
+			err = h.s.Rate(r.Context(), f, req.Stars)
+		}
+		if err != nil {
+			out.Failed = append(out.Failed, failure(p, err))
+			continue
+		}
+		fschange.Created(f.Path)
+		out.Rated = append(out.Rated, p)
+	}
+	return v1.WriteJSON(w, r, http.StatusOK, out)
+}
+
+// writable looks a path up for fs/rating, which changes the file.
+func (h handlers) writable(u *users.User, p string) (File, error) {
+	loc, err := h.fs.Check(u, p, ccfs.Modify)
+	if err != nil {
+		return File{}, err
+	}
+	if loc.Virtual() || loc.InArchive() {
+		return File{}, ErrNotRateable
+	}
+	if err := h.fs.Follows(u, loc, ccfs.Modify); err != nil {
+		return File{}, err
+	}
+	info, err := os.Stat(loc.Real)
+	if err != nil {
+		return File{}, err
+	}
+	if !info.Mode().IsRegular() {
+		return File{}, ErrNotRateable
+	}
+	return File{Path: loc.Path, Real: loc.Real, Size: info.Size(), MTime: info.ModTime()}, nil
+}
+
+func failure(p string, err error) rateFailure {
+	switch {
+	case errors.Is(err, ErrNotRateable):
+		return rateFailure{Path: p, Code: "notRateable", Detail: err.Error()}
+	case errors.Is(err, ErrOggCover):
+		return rateFailure{Path: p, Code: "oggCover", Detail: err.Error()}
+	case errors.Is(err, errNoTool):
+		return rateFailure{Path: p, Code: "noFFmpeg", Detail: "ffmpeg is not installed"}
+	case errors.Is(err, errDamaged):
+		return rateFailure{Path: p, Code: "tagsUnreadable", Detail: err.Error()}
+	}
+	// Other errors may name the real path or a program's output, which
+	// stays on the server.
+	pr := v1.ProblemFor(err)
+	if pr.Code == "" {
+		pr.Code, _ = v1.CodeOf(err)
+	}
+	return rateFailure{Path: p, Code: pr.Code, Detail: cmp.Or(pr.Detail, "the rating could not be written")}
 }
 
 func (h handlers) page(w http.ResponseWriter, r *http.Request) error {
