@@ -62,7 +62,7 @@ type reader struct {
 var readers = []reader{
 	{gImage, imageExts, []string{"width", "height", "camera", "make", "lens", "focal", "aperture", "exposure", "iso", "flash", "taken", "lat", "lon", "orientation", "depth", "dpi", "title", "subject", "author", "comment", "copyright", "keywords", "app", "rating", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance", "lightsource", "exifversion"}, readImage},
 	{gTags, taggedExts, []string{"artist", "album", "title", "albumartist", "track", "year", "genre", "composer", "rating", "disc", "bpm", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby"}, readTags},
-	{gAV, union(videoExts, audioExts), []string{"width", "height", "duration", "vcodec", "acodec", "framerate", "vbitrate", "aspect", "hdr", "audiotracks", "subtitles", "abitrate", "samplerate", "channels", "bitdepth", "title", "year", "artist", "album"}, readAV},
+	{gAV, union(videoExts, audioExts), []string{"width", "height", "duration", "vcodec", "acodec", "framerate", "vbitrate", "aspect", "hdr", "audiotracks", "subtitles", "abitrate", "samplerate", "channels", "bitdepth", "title", "year", "artist", "album", "director", "producer", "studio", "released", "bitrate", "chapters", "videotracks", "spherical", "stereo3d"}, readAV},
 	{gPaged, pagedExts, []string{"pages", "author", "doctitle", "subject", "app", "encrypted"}, readPaged},
 	{gOffice, officeExts, []string{"pages", "words", "author", "lastauthor", "doctitle", "subject", "app", "encrypted"}, readOffice},
 	{gText, textExts, []string{"lines", "words", "encoding"}, readText},

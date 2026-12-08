@@ -42,6 +42,8 @@ func TestNameWordsFollowTheListFilter(t *testing.T) {
 func TestFieldsCompareLikeThePrototype(t *testing.T) {
 	uhd := entry("Film.mkv", 30<<30, now.Add(-3*day), meta.Values{
 		"dimensions": "3840 × 2160", "vcodec": "HEVC", "duration": int64(7200), "year": int64(2010), "framerate": "23.976 fps",
+		"released": time.Date(2010, 9, 27, 0, 0, 0, 0, time.Local).UnixMilli(), "bitrate": int64(18250), "chapters": true,
+		"videotracks": int64(2), "director": "Colin Levy",
 	})
 	song := entry("Queen - Bohemian.flac", 40<<20, now.Add(-400*day), meta.Values{
 		"artist": "Queen", "duration": int64(355), "rating": int64(4), "bpm": int64(72), "compilation": false, "bitdepth": "24 Bit",
@@ -96,6 +98,12 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		{"lichtquelle:cloudy", photo, true},
 		{"lichtwert:-0,7", photo, true},
 		{"bewertung:5", photo, true},
+		{"erscheinungsdatum:2010-09", uhd, true},
+		{"erscheinungsdatum:<1y", uhd, false},
+		{"gesamtbitrate:>18000", uhd, true},
+		{"kapitel:yes", uhd, true},
+		{"videospuren:>1", uhd, true},
+		{"regie:levy", uhd, true},
 		{"jahr:>2000", uhd, true},
 		{"bildrate:<24", uhd, true},
 		{"bildrate:23,976", uhd, true},

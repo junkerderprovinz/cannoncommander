@@ -7,6 +7,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"time"
 )
 
 type sideData struct {
@@ -36,7 +37,8 @@ type probe struct {
 		Tags          map[string]string `json:"tags"`
 		SideData      []sideData        `json:"side_data_list"`
 	} `json:"streams"`
-	Format struct {
+	Chapters []json.RawMessage `json:"chapters"`
+	Format   struct {
 		Duration string            `json:"duration"`
 		BitRate  string            `json:"bit_rate"`
 		Tags     map[string]string `json:"tags"`
@@ -48,7 +50,7 @@ func readAV(ctx context.Context, s *Service, f File, rec Record) error {
 	if !ok {
 		return errNoTool
 	}
-	out, err := run(ctx, ffprobe, "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "--", f.Real)
+	out, err := run(ctx, ffprobe, "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "-show_chapters", "--", f.Real)
 	if err != nil && len(out) == 0 {
 		return err
 	}
@@ -62,13 +64,25 @@ func readAV(ctx context.Context, s *Service, f File, rec Record) error {
 
 func fillAV(p *probe, rec Record) {
 	duration := number(p.Format.Duration)
-	var audioRates int64
+	var audioRates, videoTracks int64
 	var audio, subs []string
-	videoSeen, audioSeen := false, false
+	videoSeen, audioSeen, spherical, stereo := false, false, false, false
 	for _, st := range p.Streams {
 		switch st.CodecType {
 		case "video":
-			if videoSeen || st.Disposition["attached_pic"] == 1 || st.Width == 0 {
+			if st.Disposition["attached_pic"] == 1 || st.Width == 0 {
+				continue
+			}
+			videoTracks++
+			for _, sd := range st.SideData {
+				spherical = spherical || sd.Type == "Spherical Mapping"
+				stereo = stereo || sd.Type == "Stereo 3D"
+			}
+			// Matroska names the layout of a 3D film in a tag instead.
+			if m := tag(st.Tags, "stereo_mode"); m != "" && m != "mono" {
+				stereo = true
+			}
+			if videoSeen {
 				continue
 			}
 			videoSeen = true
@@ -140,6 +154,18 @@ func fillAV(p *probe, rec Record) {
 	if videoSeen {
 		rec["audiotracks"] = joinUnique(audio)
 		rec["subtitles"] = joinUnique(subs)
+		rec["videotracks"] = videoTracks
+		rec["chapters"] = len(p.Chapters) > 0
+		rec["spherical"], rec["stereo3d"] = spherical, stereo
+		if br := number(p.Format.BitRate); br > 0 {
+			rec["bitrate"] = int64(math.Round(br / 1000))
+		}
+		rec["director"] = tag(p.Format.Tags, "director")
+		rec["producer"] = tag(p.Format.Tags, "producer")
+		rec["studio"] = firstOf(tag(p.Format.Tags, "studio"), tag(p.Format.Tags, "production_studio"), tag(p.Format.Tags, "publisher"))
+		if d := dayOf(firstOf(tag(p.Format.Tags, "date_released"), tag(p.Format.Tags, "release_date"), tag(p.Format.Tags, "date"))); d != 0 {
+			rec["released"] = d
+		}
 	}
 	rec["title"] = tag(p.Format.Tags, "title")
 	rec["artist"] = tag(p.Format.Tags, "artist")
@@ -198,6 +224,19 @@ func streamRate(s string, tags map[string]string) float64 {
 		}
 	}
 	return 0
+}
+
+// dayOf reads a date that names its day, such as 2010-09-27, as local
+// midnight in milliseconds. A year alone is no release date.
+func dayOf(s string) int64 {
+	if len(s) < 10 {
+		return 0
+	}
+	t, err := time.ParseInLocation(time.DateOnly, s[:10], time.Local)
+	if err != nil {
+		return 0
+	}
+	return t.UnixMilli()
 }
 
 func yearOf(s string) int64 {

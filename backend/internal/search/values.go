@@ -168,12 +168,12 @@ var mimes = map[string]string{
 // dateMeta and sizeMeta are the metadata columns that compare as dates and
 // as sizes.
 var (
-	dateMeta = set("accessed", "statchange", "taken")
+	dateMeta = set("accessed", "statchange", "taken", "released")
 	sizeMeta = set("unpacked")
 )
 
 // numericMeta are the metadata columns the list sorts as numbers.
-var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
+var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "released", "bitrate", "videotracks", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
 
 // metaText is a metadata value as field tests compare it: words as their
 // codes, yes and no as such and numbers plain.
@@ -340,7 +340,8 @@ func withMeta(m map[string]column) map[string]column {
 		"bootable", "version", "vendor", "arch", "signed", "crc32", "md5", "sha1",
 		"disc", "bpm", "bitdepth", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby",
 		"keywords", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance",
-		"lightsource", "exifversion",
+		"lightsource", "exifversion", "director", "producer", "studio", "released", "bitrate", "chapters", "videotracks", "spherical",
+		"stereo3d",
 	} {
 		m[id] = metaColumn(id)
 	}
@@ -397,6 +398,8 @@ var labels = map[string]string{
 	"encodedby": "Codiert von", "keywords": "Stichwörter", "exposurebias": "Lichtwert", "exposureprogram": "Belichtungsprogramm",
 	"metering": "Messmethode", "whitebalance": "Weißabgleich", "focal35": "Brennweite (35 mm)", "lensmake": "Objektivhersteller",
 	"maxaperture": "Größte Blende", "distance": "Motivabstand", "lightsource": "Lichtquelle", "exifversion": "EXIF-Version",
+	"director": "Regie", "producer": "Produktion", "studio": "Studio", "released": "Erscheinungsdatum", "bitrate": "Gesamtbitrate",
+	"chapters": "Kapitel", "videotracks": "Videospuren", "spherical": "360 Grad", "stereo3d": "3D",
 }
 
 // aliases are words that read better than the column names.

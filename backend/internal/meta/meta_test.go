@@ -321,16 +321,17 @@ func TestMediaThroughFFprobe(t *testing.T) {
 	film := filepath.Join(dir, "Testfilm (2026).mkv")
 	ffmpeg(t, "-f", "lavfi", "-i", "testsrc=size=320x240:rate=25", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000",
 		"-t", "2", "-c:v", "mpeg4", "-c:a", "aac", "-ac", "2", "-metadata:s:a:0", "language=deu", film)
-	expect(t, valuesOf(t, s, film, "duration", "dimensions", "vcodec", "framerate", "acodec", "audiotracks", "hdr", "aspect", "channels", "samplerate"), Values{
+	expect(t, valuesOf(t, s, film, "duration", "dimensions", "vcodec", "framerate", "acodec", "audiotracks", "hdr", "aspect", "channels", "samplerate", "videotracks", "chapters", "stereo3d"), Values{
 		"duration": int64(2), "dimensions": "320 × 240", "vcodec": "MPEG-4", "framerate": "25 fps", "acodec": "AAC",
 		"audiotracks": "de", "hdr": "SDR", "aspect": "4:3", "channels": "stereo", "samplerate": "48 kHz",
+		"videotracks": int64(1), "chapters": false, "stereo3d": false,
 	})
 	song := filepath.Join(dir, "01 Lied.flac")
 	ffmpeg(t, "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100", "-t", "3", "-ac", "1",
 		"-metadata", "artist=Kevin MacLeod", "-metadata", "title=Calming", "-metadata", "album=Ruhe", "-metadata", "track=4", "-metadata", "date=2019", song)
-	expect(t, valuesOf(t, s, song, "duration", "artist", "title", "album", "track", "year", "acodec", "samplerate", "channels"), Values{
+	expect(t, valuesOf(t, s, song, "duration", "artist", "title", "album", "track", "year", "acodec", "samplerate", "channels", "bitdepth"), Values{
 		"duration": int64(3), "artist": "Kevin MacLeod", "title": "Calming", "album": "Ruhe", "track": int64(4), "year": int64(2019),
-		"acodec": "FLAC", "samplerate": "44.1 kHz", "channels": "mono",
+		"acodec": "FLAC", "samplerate": "44.1 kHz", "channels": "mono", "bitdepth": "16 Bit",
 	})
 }
 

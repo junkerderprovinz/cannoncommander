@@ -51,6 +51,8 @@ func init() {
 		"comment TEXT", "copyright TEXT", "initialkey TEXT", "mood TEXT", "encodedby TEXT",
 		"keywords TEXT", "exposurebias TEXT", "exposureprogram TEXT", "metering TEXT", "whitebalance TEXT", "focal35 TEXT",
 		"lensmake TEXT", "maxaperture TEXT", "distance TEXT", "lightsource TEXT", "exifversion TEXT",
+		"director TEXT", "producer TEXT", "studio TEXT", "released INTEGER", "bitrate INTEGER", "chapters INTEGER",
+		"videotracks INTEGER", "spherical INTEGER", "stereo3d INTEGER",
 	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage|gTags|gAV))+` != 0`)...))
 }
 
