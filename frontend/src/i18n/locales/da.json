@@ -4036,6 +4036,7 @@
     "chooseColumns": "Vælg kolonner",
     "resetColumns": "Gendan standard",
     "applyColumnsToAll": "Anvend på alle mapper",
+    "applyColumnsToTree": "Anvend på denne mappe og undermapper",
     "resetFolderColumns": "Nulstil kolonnerne i denne mappe",
     "internalLink": "Kopiér internt link",
     "addBookmark": "Tilføj som genvej"

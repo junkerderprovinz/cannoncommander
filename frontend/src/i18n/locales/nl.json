@@ -4036,6 +4036,7 @@
     "chooseColumns": "Kolommen kiezen",
     "resetColumns": "Standaard herstellen",
     "applyColumnsToAll": "Toepassen op alle mappen",
+    "applyColumnsToTree": "Toepassen op deze map en submappen",
     "resetFolderColumns": "Kolommen van deze map herstellen",
     "internalLink": "Interne link kopiëren",
     "addBookmark": "Als snelkoppeling toevoegen"

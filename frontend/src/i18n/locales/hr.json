@@ -4178,6 +4178,7 @@
     "chooseColumns": "Odaberi stupce",
     "resetColumns": "Vrati zadano",
     "applyColumnsToAll": "Primijeni na sve mape",
+    "applyColumnsToTree": "Primijeni na ovu mapu i podmape",
     "resetFolderColumns": "Vrati stupce ove mape",
     "internalLink": "Kopiraj internu poveznicu",
     "addBookmark": "Dodaj kao prečac"

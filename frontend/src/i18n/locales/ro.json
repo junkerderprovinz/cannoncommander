@@ -4178,6 +4178,7 @@
     "chooseColumns": "Alege coloanele",
     "resetColumns": "Restabilește implicitele",
     "applyColumnsToAll": "Aplică tuturor dosarelor",
+    "applyColumnsToTree": "Aplică acestui dosar și subdosarelor",
     "resetFolderColumns": "Resetează coloanele acestui dosar",
     "internalLink": "Copiază linkul intern",
     "addBookmark": "Adaugă ca scurtătură"

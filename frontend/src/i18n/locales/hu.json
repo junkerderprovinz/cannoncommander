@@ -4036,6 +4036,7 @@
     "chooseColumns": "Oszlopok kiválasztása",
     "resetColumns": "Alapértelmezés visszaállítása",
     "applyColumnsToAll": "Alkalmazás minden mappára",
+    "applyColumnsToTree": "Alkalmazás erre a mappára és almappáira",
     "resetFolderColumns": "A mappa oszlopainak visszaállítása",
     "internalLink": "Belső hivatkozás másolása",
     "addBookmark": "Hozzáadás parancsikonként"

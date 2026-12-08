@@ -4178,6 +4178,7 @@
     "chooseColumns": "בחירת עמודות",
     "resetColumns": "שחזור ברירת המחדל",
     "applyColumnsToAll": "החלה על כל התיקיות",
+    "applyColumnsToTree": "החל על תיקייה זו ותיקיות המשנה",
     "resetFolderColumns": "איפוס העמודות של תיקייה זו",
     "internalLink": "העתקת קישור פנימי",
     "addBookmark": "הוספה כקיצור דרך"

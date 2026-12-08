@@ -4320,6 +4320,7 @@
     "chooseColumns": "Rinktis stulpelius",
     "resetColumns": "Atkurti numatytuosius",
     "applyColumnsToAll": "Taikyti visiems aplankams",
+    "applyColumnsToTree": "Taikyti šiam aplankui ir poaplankiams",
     "resetFolderColumns": "Atkurti šio aplanko stulpelius",
     "internalLink": "Kopijuoti vidinę nuorodą",
     "addBookmark": "Sukurti kaip nuorodą"

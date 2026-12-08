@@ -3894,6 +3894,7 @@
     "chooseColumns": "เลือกคอลัมน์",
     "resetColumns": "คืนค่าเริ่มต้น",
     "applyColumnsToAll": "ใช้กับทุกโฟลเดอร์",
+    "applyColumnsToTree": "ใช้กับโฟลเดอร์นี้และโฟลเดอร์ย่อย",
     "resetFolderColumns": "รีเซ็ตคอลัมน์ของโฟลเดอร์นี้",
     "internalLink": "คัดลอกลิงก์ภายใน",
     "addBookmark": "เพิ่มเป็นทางลัด"

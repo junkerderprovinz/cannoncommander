@@ -239,6 +239,13 @@ export const Columns = {
     const { [path]: _, ...rest } = prefs.folderColumns ?? {};
     setPref('folderColumns', rest);
   },
+  // The folder keeps its set and every folder below gives up its own, so all of them show the same columns.
+  forTree(path: string) {
+    const below = path === '/' ? '/' : `${path}/`;
+    const kept = Object.entries(prefs.folderColumns ?? {}).filter(([p]) => !p.startsWith(below));
+    prefs.folderColumns = { ...Object.fromEntries(kept), [path]: columnSetOf(path) };
+    setPref('folderColumns', prefs.folderColumns);
+  },
   forAll(path: string) {
     const { columns, widths } = columnSetOf(path);
     prefs.columns = columns;

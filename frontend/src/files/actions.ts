@@ -102,6 +102,10 @@ export function registerFileActions() {
         { start: t('files.columnsHint') },
         { label: t('ctx.resetColumns'), g: 'IconRefresh', run: () => Columns.reset() },
         { label: t('ctx.resetFolderColumns'), g: 'IconUndo', disabled: !Columns.own(path), run: () => Columns.inherit(path) },
+        { label: t('ctx.applyColumnsToTree'), g: 'IconFolder', run: () => {
+          Columns.put(path, { columns: picked() });
+          Columns.forTree(path);
+        } },
         { label: t('ctx.applyColumnsToAll'), g: 'IconApply', run: () => {
           Columns.put(path, { columns: picked() });
           Columns.forAll(path);

@@ -4178,6 +4178,7 @@
     "chooseColumns": "Tria les columnes",
     "resetColumns": "Restaura els valors per defecte",
     "applyColumnsToAll": "Aplica a totes les carpetes",
+    "applyColumnsToTree": "Aplica a aquesta carpeta i subcarpetes",
     "resetFolderColumns": "Restableix les columnes d'aquesta carpeta",
     "internalLink": "Copia l'enllaç intern",
     "addBookmark": "Crea com a drecera"

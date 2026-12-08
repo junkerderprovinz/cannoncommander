@@ -4036,6 +4036,7 @@
     "chooseColumns": "انتخاب ستون‌ها",
     "resetColumns": "بازگرداندن پیش‌فرض",
     "applyColumnsToAll": "اعمال برای همه پوشه‌ها",
+    "applyColumnsToTree": "اعمال روی این پوشه و زیرپوشه‌ها",
     "resetFolderColumns": "بازنشانی ستون‌های این پوشه",
     "internalLink": "رونوشت پیوند درونی",
     "addBookmark": "افزودن به‌عنوان میان‌بر"

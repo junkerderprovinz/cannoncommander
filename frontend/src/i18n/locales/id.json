@@ -3894,6 +3894,7 @@
     "chooseColumns": "Pilih kolom",
     "resetColumns": "Kembalikan bawaan",
     "applyColumnsToAll": "Terapkan ke semua folder",
+    "applyColumnsToTree": "Terapkan ke folder ini dan subfolder",
     "resetFolderColumns": "Atur ulang kolom folder ini",
     "internalLink": "Salin tautan internal",
     "addBookmark": "Tambahkan sebagai pintasan"

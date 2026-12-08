@@ -3894,6 +3894,7 @@
     "chooseColumns": "열 선택",
     "resetColumns": "기본값 복원",
     "applyColumnsToAll": "모든 폴더에 적용",
+    "applyColumnsToTree": "이 폴더와 하위 폴더에 적용",
     "resetFolderColumns": "이 폴더의 열 초기화",
     "internalLink": "내부 링크 복사",
     "addBookmark": "즐겨찾기에 추가"

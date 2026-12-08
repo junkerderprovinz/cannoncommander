@@ -96,6 +96,16 @@ describe('column menu', () => {
     Columns.reset();
   });
 
+  it("gives the columns of the active panel's folder to all its subfolders", () => {
+    const F = usePanels();
+    F.T().path = '/mnt/user/musik';
+    Columns.put('/mnt/user/musik/Album', { columns: ['name', 'size'] });
+    Columns.put('/mnt/user/musik', { columns: ['track', 'name'] });
+    entry(t('ctx.applyColumnsToTree')).run!();
+    expect(Columns.shown('/mnt/user/musik/Album')).toEqual(['track', 'name']);
+    Columns.reset();
+  });
+
   it('gives the folder back the columns of the folder above, and offers that only to a folder with its own', () => {
     const F = usePanels();
     F.T().path = '/mnt/user/musik';

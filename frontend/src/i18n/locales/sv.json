@@ -4036,6 +4036,7 @@
     "chooseColumns": "Välj kolumner",
     "resetColumns": "Återställ standard",
     "applyColumnsToAll": "Använd för alla mappar",
+    "applyColumnsToTree": "Använd för den här mappen och undermappar",
     "resetFolderColumns": "Återställ kolumnerna i den här mappen",
     "internalLink": "Kopiera intern länk",
     "addBookmark": "Lägg till som genväg"

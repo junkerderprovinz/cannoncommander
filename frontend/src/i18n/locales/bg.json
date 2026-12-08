@@ -4036,6 +4036,7 @@
     "chooseColumns": "Избор на колони",
     "resetColumns": "Възстанови по подразбиране",
     "applyColumnsToAll": "Приложи за всички папки",
+    "applyColumnsToTree": "Прилагане към тази папка и подпапките",
     "resetFolderColumns": "Нулирай колоните на тази папка",
     "internalLink": "Копирай вътрешната връзка",
     "addBookmark": "Добави като пряк път"

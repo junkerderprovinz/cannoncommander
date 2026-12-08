@@ -4320,6 +4320,7 @@
     "chooseColumns": "Izberi stolpce",
     "resetColumns": "Obnovi privzeto",
     "applyColumnsToAll": "Uporabi za vse mape",
+    "applyColumnsToTree": "Uporabi za to mapo in podmape",
     "resetFolderColumns": "Ponastavi stolpce te mape",
     "internalLink": "Kopiraj notranjo povezavo",
     "addBookmark": "Dodaj kot bližnjico"

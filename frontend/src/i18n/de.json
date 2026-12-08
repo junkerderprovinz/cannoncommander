@@ -275,6 +275,7 @@
     "chooseColumns": "Spalten wählen",
     "resetColumns": "Standard wiederherstellen",
     "applyColumnsToAll": "Für alle Ordner übernehmen",
+    "applyColumnsToTree": "Für diesen Ordner und Unterordner übernehmen",
     "resetFolderColumns": "Spalten dieses Ordners zurücksetzen",
     "internalLink": "Internen Link kopieren",
     "addBookmark": "Als Verknüpfung anlegen"

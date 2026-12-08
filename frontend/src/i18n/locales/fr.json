@@ -4178,6 +4178,7 @@
     "chooseColumns": "Choisir les colonnes",
     "resetColumns": "Rétablir les colonnes par défaut",
     "applyColumnsToAll": "Appliquer à tous les dossiers",
+    "applyColumnsToTree": "Appliquer à ce dossier et ses sous-dossiers",
     "resetFolderColumns": "Réinitialiser les colonnes de ce dossier",
     "internalLink": "Copier le lien interne",
     "addBookmark": "Créer un raccourci"

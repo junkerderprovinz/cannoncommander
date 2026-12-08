@@ -4036,6 +4036,7 @@
     "chooseColumns": "Velja dálka",
     "resetColumns": "Endurheimta sjálfgefið",
     "applyColumnsToAll": "Nota fyrir allar möppur",
+    "applyColumnsToTree": "Nota fyrir þessa möppu og undirmöppur",
     "resetFolderColumns": "Endurstilla dálka þessarar möppu",
     "internalLink": "Afrita innri tengil",
     "addBookmark": "Bæta við sem flýtileið"

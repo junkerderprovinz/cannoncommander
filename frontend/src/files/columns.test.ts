@@ -258,6 +258,19 @@ describe('columns of a folder', () => {
     expect(Columns.shown('/mnt/user/filme')).toEqual(['track', 'name']);
   });
 
+  it('pass to every folder below when taken for the folder and its subfolders', () => {
+    Columns.put('/mnt/user', { columns: ['name', 'type'] });
+    Columns.put(ALBUM, { columns: ['name', 'size'] });
+    Columns.put('/mnt/user/musikalisch', { columns: ['name', 'modified'] });
+    Columns.put(MUSIC, { columns: ['track', 'name'] });
+    Columns.forTree(MUSIC);
+    expect(Columns.own(MUSIC)).toBe(true);
+    expect(Columns.own(ALBUM)).toBe(false);
+    expect(Columns.shown(ALBUM)).toEqual(['track', 'name']);
+    expect(Columns.shown('/mnt/user/musikalisch')).toEqual(['name', 'modified']);
+    expect(Columns.shown('/mnt/user/filme')).toEqual(['name', 'type']);
+  });
+
   it('follow the folder above again once the folder drops its own', () => {
     Columns.put('/mnt/user', { columns: ['name', 'type'] });
     Columns.put(MUSIC, { columns: ['track', 'name'] });

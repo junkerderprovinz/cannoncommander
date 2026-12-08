@@ -4036,6 +4036,7 @@
     "chooseColumns": "कॉलम चुनें",
     "resetColumns": "डिफ़ॉल्ट वापस लाएँ",
     "applyColumnsToAll": "सभी फ़ोल्डरों पर लागू करें",
+    "applyColumnsToTree": "इस फ़ोल्डर और सबफ़ोल्डरों पर लागू करें",
     "resetFolderColumns": "इस फ़ोल्डर के कॉलम रीसेट करें",
     "internalLink": "आंतरिक लिंक कॉपी करें",
     "addBookmark": "शॉर्टकट के रूप में जोड़ें"

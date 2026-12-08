@@ -4036,6 +4036,7 @@
     "chooseColumns": "Vali veerud",
     "resetColumns": "Taasta vaikimisi",
     "applyColumnsToAll": "Rakenda kõigile kaustadele",
+    "applyColumnsToTree": "Rakenda sellele kaustale ja alamkaustadele",
     "resetFolderColumns": "Lähtesta selle kausta veerud",
     "internalLink": "Kopeeri sisemine link",
     "addBookmark": "Lisa otseteena"

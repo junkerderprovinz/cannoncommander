@@ -4036,6 +4036,7 @@
     "chooseColumns": "Sütunları seç",
     "resetColumns": "Varsayılanları geri yükle",
     "applyColumnsToAll": "Tüm klasörlere uygula",
+    "applyColumnsToTree": "Bu klasöre ve alt klasörlere uygula",
     "resetFolderColumns": "Bu klasörün sütunlarını sıfırla",
     "internalLink": "İç bağlantıyı kopyala",
     "addBookmark": "Kısayol olarak ekle"

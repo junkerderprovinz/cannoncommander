@@ -4320,6 +4320,7 @@
     "chooseColumns": "Выбрать столбцы",
     "resetColumns": "Восстановить по умолчанию",
     "applyColumnsToAll": "Применить ко всем папкам",
+    "applyColumnsToTree": "Применить к этой папке и вложенным",
     "resetFolderColumns": "Сбросить столбцы этой папки",
     "internalLink": "Копировать внутреннюю ссылку",
     "addBookmark": "Добавить как ярлык"

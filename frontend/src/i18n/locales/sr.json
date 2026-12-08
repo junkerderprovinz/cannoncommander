@@ -4178,6 +4178,7 @@
     "chooseColumns": "Изабери колоне",
     "resetColumns": "Врати подразумевано",
     "applyColumnsToAll": "Примени на све фасцикле",
+    "applyColumnsToTree": "Примени на ову фасциклу и потфасцикле",
     "resetFolderColumns": "Врати колоне ове фасцикле",
     "internalLink": "Копирај интерни линк",
     "addBookmark": "Додај као пречицу"

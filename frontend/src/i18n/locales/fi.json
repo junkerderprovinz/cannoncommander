@@ -4036,6 +4036,7 @@
     "chooseColumns": "Valitse sarakkeet",
     "resetColumns": "Palauta oletukset",
     "applyColumnsToAll": "Käytä kaikissa kansioissa",
+    "applyColumnsToTree": "Käytä tähän kansioon ja alikansioihin",
     "resetFolderColumns": "Palauta tämän kansion sarakkeet",
     "internalLink": "Kopioi sisäinen linkki",
     "addBookmark": "Lisää pikakuvakkeeksi"

@@ -3894,6 +3894,7 @@
     "chooseColumns": "列を選択",
     "resetColumns": "初期状態に戻す",
     "applyColumnsToAll": "すべてのフォルダーに適用",
+    "applyColumnsToTree": "このフォルダーとサブフォルダーに適用",
     "resetFolderColumns": "このフォルダーの列をリセット",
     "internalLink": "内部リンクをコピー",
     "addBookmark": "ブックマークに追加"

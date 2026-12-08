@@ -4320,6 +4320,7 @@
     "chooseColumns": "Vybrat sloupce",
     "resetColumns": "Obnovit výchozí",
     "applyColumnsToAll": "Použít pro všechny složky",
+    "applyColumnsToTree": "Použít pro tuto složku a podsložky",
     "resetFolderColumns": "Obnovit sloupce této složky",
     "internalLink": "Kopírovat interní odkaz",
     "addBookmark": "Přidat jako zkratku"

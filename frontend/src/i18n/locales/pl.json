@@ -4320,6 +4320,7 @@
     "chooseColumns": "Wybierz kolumny",
     "resetColumns": "Przywróć domyślne",
     "applyColumnsToAll": "Zastosuj do wszystkich folderów",
+    "applyColumnsToTree": "Zastosuj do tego folderu i podfolderów",
     "resetFolderColumns": "Przywróć kolumny tego folderu",
     "internalLink": "Kopiuj link wewnętrzny",
     "addBookmark": "Dodaj jako skrót"

@@ -4320,6 +4320,7 @@
     "chooseColumns": "Вибрати стовпці",
     "resetColumns": "Відновити типові",
     "applyColumnsToAll": "Застосувати до всіх тек",
+    "applyColumnsToTree": "Застосувати до цієї теки та вкладених",
     "resetFolderColumns": "Скинути стовпці цієї теки",
     "internalLink": "Копіювати внутрішнє посилання",
     "addBookmark": "Додати як ярлик"

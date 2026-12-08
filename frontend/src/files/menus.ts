@@ -74,6 +74,7 @@ export function columnMenu(x: number, y: number) {
     })),
     '-',
     { label: t('ctx.chooseColumns'), g: 'IconSliders', run: () => run('columns') },
+    { label: t('ctx.applyColumnsToTree'), g: 'IconFolder', run: () => Columns.forTree(path) },
     { label: t('ctx.applyColumnsToAll'), g: 'IconApply', run: () => Columns.forAll(path) },
     { label: t('ctx.resetFolderColumns'), g: 'IconUndo', disabled: !Columns.own(path), run: () => Columns.inherit(path) },
     { label: t('ctx.resetColumns'), g: 'IconRefresh', run: () => Columns.reset() },

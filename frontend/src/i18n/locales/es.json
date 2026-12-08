@@ -4178,6 +4178,7 @@
     "chooseColumns": "Elegir columnas",
     "resetColumns": "Restablecer valores predeterminados",
     "applyColumnsToAll": "Aplicar a todas las carpetas",
+    "applyColumnsToTree": "Aplicar a esta carpeta y subcarpetas",
     "resetFolderColumns": "Restablecer las columnas de esta carpeta",
     "internalLink": "Copiar enlace interno",
     "addBookmark": "Crear acceso directo"

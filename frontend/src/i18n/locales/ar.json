@@ -4604,6 +4604,7 @@
     "chooseColumns": "اختيار الأعمدة",
     "resetColumns": "استعادة الافتراضي",
     "applyColumnsToAll": "تطبيق على كل المجلدات",
+    "applyColumnsToTree": "تطبيق على هذا المجلد ومجلداته الفرعية",
     "resetFolderColumns": "إعادة تعيين أعمدة هذا المجلد",
     "internalLink": "نسخ الرابط الداخلي",
     "addBookmark": "الإضافة كاختصار"

@@ -38,8 +38,9 @@ The details view has 89 columns to choose from: the usual name, size and dates, 
 
 Columns belong to the folder you change them in, and its subfolders show the same ones until one of them gets its own. Where no folder above has changed them, a folder shows the default columns. Each panel shows the columns of its own folder.
 
-Right-click the column header for two more choices. The columns window has them at the bottom too:
+Right-click the column header for three more choices. The columns window has them at the bottom too:
 
+- **Apply to this folder and subfolders** gives every folder below this one the same columns, including those that had their own.
 - **Apply to all folders** makes this folder's columns the default for every folder and drops the columns the other folders kept.
 - **Reset this folder's columns** gives the folder the columns of the folder above it again.
 

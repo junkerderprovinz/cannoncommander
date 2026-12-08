@@ -4178,6 +4178,7 @@
     "chooseColumns": "Escolher colunas",
     "resetColumns": "Repor predefinições",
     "applyColumnsToAll": "Aplicar a todas as pastas",
+    "applyColumnsToTree": "Aplicar a esta pasta e subpastas",
     "resetFolderColumns": "Repor as colunas desta pasta",
     "internalLink": "Copiar ligação interna",
     "addBookmark": "Criar como atalho"

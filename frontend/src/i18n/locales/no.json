@@ -4036,6 +4036,7 @@
     "chooseColumns": "Velg kolonner",
     "resetColumns": "Gjenopprett standard",
     "applyColumnsToAll": "Bruk for alle mapper",
+    "applyColumnsToTree": "Bruk på denne mappen og undermapper",
     "resetFolderColumns": "Tilbakestill kolonnene i denne mappen",
     "internalLink": "Kopier intern lenke",
     "addBookmark": "Legg til som snarvei"

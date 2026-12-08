@@ -4036,6 +4036,7 @@
     "chooseColumns": "Escoller columnas",
     "resetColumns": "Restablecer o predeterminado",
     "applyColumnsToAll": "Aplicar a todos os cartafoles",
+    "applyColumnsToTree": "Aplicar a este cartafol e subcartafoles",
     "resetFolderColumns": "Restablecer as columnas deste cartafol",
     "internalLink": "Copiar a ligazón interna",
     "addBookmark": "Engadir como atallo"

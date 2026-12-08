@@ -4320,6 +4320,7 @@
     "chooseColumns": "Vybrať stĺpce",
     "resetColumns": "Obnoviť predvolené",
     "applyColumnsToAll": "Použiť pre všetky priečinky",
+    "applyColumnsToTree": "Použiť pre tento priečinok a podpriečinky",
     "resetFolderColumns": "Obnoviť stĺpce tohto priečinka",
     "internalLink": "Kopírovať interný odkaz",
     "addBookmark": "Pridať ako skratku"
