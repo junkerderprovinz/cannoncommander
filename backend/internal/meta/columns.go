@@ -38,6 +38,8 @@ var fields = map[string]kind{
 	"focal35": textField, "lensmake": textField, "maxaperture": textField, "distance": textField, "lightsource": textField, "exifversion": textField,
 	"director": textField, "producer": textField, "studio": textField, "released": intField, "bitrate": intField, "chapters": boolField,
 	"videotracks": intField, "spherical": boolField, "stereo3d": boolField,
+	"categories": textField, "company": textField, "manager": textField, "contentcreated": intField, "lastsaved": intField,
+	"printed": intField, "edittime": intField, "slides": intField, "revision": intField, "language": textField, "template": textField,
 	"pages": intField, "author": textField, "lastauthor": textField, "doctitle": textField, "subject": textField,
 	"app": textField, "encrypted": boolField, "words": intField, "lines": intField, "encoding": textField,
 	"unpacked": intField, "entries": intField, "method": textField, "archcrypt": boolField,

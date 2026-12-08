@@ -6,8 +6,10 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
+	"time"
 )
 
 // infoScript asks MuPDF for the page count and the document information.
@@ -23,6 +25,9 @@ if (!out.locked) {
 	out.subject = doc.getMetaData("info:Subject");
 	out.creator = doc.getMetaData("info:Creator");
 	out.producer = doc.getMetaData("info:Producer");
+	out.keywords = doc.getMetaData("info:Keywords");
+	out.created = doc.getMetaData("info:CreationDate");
+	out.modified = doc.getMetaData("info:ModDate");
 	out.encryption = doc.getMetaData("encryption");
 }
 print(JSON.stringify(out));
@@ -45,6 +50,9 @@ type docInfo struct {
 	Subject    string `json:"subject"`
 	Creator    string `json:"creator"`
 	Producer   string `json:"producer"`
+	Keywords   string `json:"keywords"`
+	Created    string `json:"created"`
+	Modified   string `json:"modified"`
 	Encryption string `json:"encryption"`
 }
 
@@ -89,5 +97,39 @@ func readPaged(ctx context.Context, s *Service, f File, rec Record) error {
 	if rec["app"] == "" {
 		rec["app"] = strings.TrimSpace(d.Producer)
 	}
+	rec["keywords"] = strings.TrimSpace(d.Keywords)
+	if ms := pdfDate(d.Created); ms != 0 {
+		rec["contentcreated"] = ms
+	}
+	if ms := pdfDate(d.Modified); ms != 0 {
+		rec["lastsaved"] = ms
+	}
 	return nil
+}
+
+// pdfDate reads a date of a PDF's information dictionary, D:YYYYMMDDHHmmSS
+// followed by Z or an offset such as +01'00', where everything after the
+// year may be left out. Without an offset it is the local time.
+func pdfDate(s string) int64 {
+	const layout = "20060102150405"
+	s = strings.TrimPrefix(strings.TrimSpace(s), "D:")
+	digits := len(s) - len(strings.TrimLeft(s, "0123456789"))
+	if digits < 4 || digits > len(layout) || digits%2 != 0 {
+		return 0
+	}
+	loc := time.Local
+	if rest := strings.ReplaceAll(s[digits:], "'", ""); rest != "" && strings.ContainsRune("Z+-", rune(rest[0])) {
+		hh, _ := strconv.Atoi(rest[min(1, len(rest)):min(3, len(rest))])
+		mm, _ := strconv.Atoi(rest[min(3, len(rest)):min(5, len(rest))])
+		offset := hh*3600 + mm*60
+		if rest[0] == '-' {
+			offset = -offset
+		}
+		loc = time.FixedZone("", offset)
+	}
+	t, err := time.ParseInLocation(layout[:digits], s[:digits], loc)
+	if err != nil {
+		return 0
+	}
+	return t.UnixMilli()
 }

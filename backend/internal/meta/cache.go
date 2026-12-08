@@ -53,7 +53,9 @@ func init() {
 		"lensmake TEXT", "maxaperture TEXT", "distance TEXT", "lightsource TEXT", "exifversion TEXT",
 		"director TEXT", "producer TEXT", "studio TEXT", "released INTEGER", "bitrate INTEGER", "chapters INTEGER",
 		"videotracks INTEGER", "spherical INTEGER", "stereo3d INTEGER",
-	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage|gTags|gAV))+` != 0`)...))
+		"categories TEXT", "company TEXT", "manager TEXT", "contentcreated INTEGER", "lastsaved INTEGER", "printed INTEGER",
+		"edittime INTEGER", "slides INTEGER", "revision INTEGER", "language TEXT", "template TEXT",
+	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage|gTags|gAV|gPaged|gOffice))+` != 0`)...))
 }
 
 func addColumns(defs ...string) []string {

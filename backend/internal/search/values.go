@@ -165,15 +165,16 @@ var mimes = map[string]string{
 	"sh": "application/x-sh", "js": "text/javascript", "ts": "text/typescript", "go": "text/x-go",
 }
 
-// dateMeta and sizeMeta are the metadata columns that compare as dates and
-// as sizes.
+// dateMeta, sizeMeta and spanMeta are the metadata columns that compare as
+// dates, as sizes and as spans of time.
 var (
-	dateMeta = set("accessed", "statchange", "taken", "released")
+	dateMeta = set("accessed", "statchange", "taken", "released", "contentcreated", "lastsaved", "printed")
 	sizeMeta = set("unpacked")
+	spanMeta = set("edittime")
 )
 
 // numericMeta are the metadata columns the list sorts as numbers.
-var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "released", "bitrate", "videotracks", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
+var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "released", "bitrate", "videotracks", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
 
 // metaText is a metadata value as field tests compare it: words as their
 // codes, yes and no as such and numbers plain.
@@ -203,6 +204,9 @@ func metaColumn(id string) column {
 	}
 	if sizeMeta[id] {
 		c.unit = Bytes
+	}
+	if spanMeta[id] {
+		c.unit = secs
 	}
 	return c
 }
@@ -341,7 +345,8 @@ func withMeta(m map[string]column) map[string]column {
 		"disc", "bpm", "bitdepth", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby",
 		"keywords", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance",
 		"lightsource", "exifversion", "director", "producer", "studio", "released", "bitrate", "chapters", "videotracks", "spherical",
-		"stereo3d",
+		"stereo3d", "categories", "company", "manager", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision",
+		"language", "template",
 	} {
 		m[id] = metaColumn(id)
 	}
@@ -399,7 +404,10 @@ var labels = map[string]string{
 	"metering": "Messmethode", "whitebalance": "Weißabgleich", "focal35": "Brennweite (35 mm)", "lensmake": "Objektivhersteller",
 	"maxaperture": "Größte Blende", "distance": "Motivabstand", "lightsource": "Lichtquelle", "exifversion": "EXIF-Version",
 	"director": "Regie", "producer": "Produktion", "studio": "Studio", "released": "Erscheinungsdatum", "bitrate": "Gesamtbitrate",
-	"chapters": "Kapitel", "videotracks": "Videospuren", "spherical": "360 Grad", "stereo3d": "3D",
+	"chapters": "Kapitel", "videotracks": "Videospuren", "spherical": "360 Grad", "stereo3d": "3D", "categories": "Kategorien",
+	"company": "Firma", "manager": "Vorgesetzter", "contentcreated": "Inhalt erstellt", "lastsaved": "Zuletzt gespeichert am",
+	"printed": "Zuletzt gedruckt", "edittime": "Bearbeitungszeit", "slides": "Folien", "revision": "Revision", "language": "Sprache",
+	"template": "Vorlage",
 }
 
 // aliases are words that read better than the column names.

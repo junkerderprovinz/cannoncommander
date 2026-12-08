@@ -53,6 +53,10 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		"camera": "X100VI", "aperture": "f/2.8", "taken": time.Date(2026, 6, 21, 18, 30, 0, 0, time.Local).UnixMilli(), "place": "Wien",
 		"keywords": "Wien; Abend", "lightsource": "cloudy", "exposurebias": "-0.7 EV", "rating": int64(5),
 	})
+	deck := entry("Quartal.pptx", 2<<20, now, meta.Values{
+		"slides": int64(14), "edittime": int64(5700), "company": "Braethoria", "keywords": "Umsatz; Q3",
+		"lastsaved": time.Date(2026, 10, 2, 16, 45, 0, 0, time.Local).UnixMilli(),
+	})
 	cases := []struct {
 		line string
 		r    *row
@@ -104,6 +108,13 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		{"kapitel:yes", uhd, true},
 		{"videospuren:>1", uhd, true},
 		{"regie:levy", uhd, true},
+		{"folien:>10", deck, true},
+		{"firma:braethoria", deck, true},
+		{"zuletztgespeichertam:2026-10", deck, true},
+		{"zuletztgespeichertam:<7d", deck, false},
+		{"stichwörter:q3", deck, true},
+		{"bearbeitungszeit:>1h", deck, true},
+		{"bearbeitungszeit:>2h", deck, false},
 		{"jahr:>2000", uhd, true},
 		{"bildrate:<24", uhd, true},
 		{"bildrate:23,976", uhd, true},
