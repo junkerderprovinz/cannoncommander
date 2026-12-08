@@ -46,6 +46,9 @@ func showQuiet(w, owner *application.WebviewWindow) {
 		corner := dwmwcpRound
 		w32.DwmSetWindowAttribute(hwnd, dwmwaWindowCornerPreference, unsafe.Pointer(&corner), unsafe.Sizeof(corner))
 		w32.ShowWindow(hwnd, w32.SW_SHOWNOACTIVATE)
+		// A new owner does not lift the window, which was made before the main
+		// window came up and so lies below it until the owner is activated again.
+		w32.SetWindowPos(w32.HWND(hwnd), w32.HWND_TOP, 0, 0, 0, 0, w32.SWP_NOMOVE|w32.SWP_NOSIZE|w32.SWP_NOACTIVATE)
 	})
 	// Wails also shows its web view. Its own ShowWindow would activate the
 	// window, but does nothing to one that shows already.

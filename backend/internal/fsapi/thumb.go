@@ -161,7 +161,7 @@ func (previewThumbs) thumb(ctx context.Context, real string, info os.FileInfo, s
 	file.Name, file.Size, file.ModTime = info.Name(), info.Size(), info.ModTime()
 	file.DetectType(real, false)
 	// The desktop app may still be looking for ffmpeg, which these need.
-	if strings.HasPrefix(file.Type, "video/") || file.Type == "image/heic" || file.Type == "image/heif" {
+	if strings.HasPrefix(file.Type, "video/") || file.Type == "image/heic" || file.Type == "image/heif" || file.Type == "image/tiff" {
 		ffmpeg.Wait(ctx)
 	}
 	file.HasPreview = previewable(&file)

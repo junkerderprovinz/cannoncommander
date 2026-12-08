@@ -418,10 +418,10 @@ func handleJPEGFallback(ctx context.Context, s *Service, file iteminfo.ExtendedF
 	return imageBytes, nil
 }
 
-// tiffWithFFmpeg draws the TIFFs Go cannot read, such as print files in CMYK
-// and scans with fax or JPEG compression.
+// tiffWithFFmpeg draws the TIFFs Go cannot read, such as print files in CMYK,
+// scans with fax or JPEG compression and panoramas too large for Go to decode.
 func tiffWithFFmpeg(ctx context.Context, s *Service, file iteminfo.ExtendedFileInfo, previewSize string, decodeErr error) ([]byte, error) {
-	if errors.Is(decodeErr, ErrTooManyPixels) || ffmpeg.Get() == nil {
+	if ffmpeg.Get() == nil {
 		return nil, fmt.Errorf("failed to create image preview: %w", decodeErr)
 	}
 	imageBytes, err := s.convertImageWithFFmpeg(ctx, file.RealPath, previewSize)

@@ -12,6 +12,7 @@ import (
 
 	exif "github.com/dsoprea/go-exif/v3"
 	exifcommon "github.com/dsoprea/go-exif/v3/common"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ffmpeg"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/indexing/iteminfo"
 	"github.com/kovidgoyal/imaging"
 	"github.com/kovidgoyal/imaging/prism/meta/autometa"
@@ -42,9 +43,15 @@ func checkPixels(r io.ReadSeeker) error {
 	return nil
 }
 
+// maxTIFFPixels is the largest TIFF ffmpeg draws, above the 218 megapixels of
+// a stitched panorama. ffmpeg decodes it in its own process, so the app never
+// holds those pixels.
+const maxTIFFPixels = 260_000_000
+
 // Fits reports whether the picture at path may be decoded for a preview. A
 // file above LargeFileSizeThreshold qualifies when its header states no more
-// than maxPixels, because the pixels decide what decoding takes, not the bytes.
+// than maxPixels, or maxTIFFPixels for a TIFF ffmpeg can draw, because the
+// pixels decide what decoding takes, not the bytes.
 func Fits(path string, size int64) bool {
 	if size <= iteminfo.LargeFileSizeThreshold {
 		return true
@@ -54,8 +61,15 @@ func Fits(path string, size int64) bool {
 		return false
 	}
 	defer f.Close()
-	cfg, _, err := image.DecodeConfig(f)
-	return err == nil && int64(cfg.Width)*int64(cfg.Height) <= maxPixels
+	cfg, format, err := image.DecodeConfig(f)
+	if err != nil {
+		return false
+	}
+	limit := int64(maxPixels)
+	if format == "tiff" && ffmpeg.Get() != nil {
+		limit = maxTIFFPixels
+	}
+	return int64(cfg.Width)*int64(cfg.Height) <= limit
 }
 
 // firstFrame decodes the first frame of an animation and reports whether r
