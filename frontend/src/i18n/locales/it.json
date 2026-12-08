@@ -4184,6 +4184,22 @@
     "internalLink": "Copia link interno",
     "addBookmark": "Crea come collegamento"
   },
+  "rating": {
+    "menu": "Valutazione",
+    "stars": {
+      "one": "{n} stella",
+      "many": "{n} stelle",
+      "other": "{n} stelle"
+    },
+    "remove": "Rimuovi",
+    "clear": "Rimuovi valutazione",
+    "kept": {
+      "one": "{names} mantiene la valutazione precedente",
+      "many": "{n} file mantengono la valutazione precedente: {names}",
+      "other": "{n} file mantengono la valutazione precedente: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Collegamenti",
     "tree": "Albero delle cartelle",
@@ -4452,6 +4468,10 @@
     "noLink": "Questo link non esiste",
     "noMupdf": "Impossibile disegnare le pagine perché manca MuPDF",
     "noOffice": "Non è configurato nessun server Office",
+    "noFFmpeg": "Serve ffmpeg, che non è installato",
+    "notRateable": "Questo formato non ha spazio per una valutazione",
+    "oggCover": "Negli Ogg e Opus con copertina ffmpeg non può scrivere una valutazione senza perdere la copertina",
+    "tagsUnreadable": "Impossibile leggere i tag del file",
     "noPage": "Questa pagina non esiste o non si può disegnare",
     "noPages": "Questo file non ha pagine da mostrare",
     "noPasskey": "Questa passkey non esiste",

@@ -3900,6 +3900,18 @@
     "internalLink": "复制内部链接",
     "addBookmark": "添加为书签"
   },
+  "rating": {
+    "menu": "评分",
+    "stars": {
+      "other": "{n} 星"
+    },
+    "remove": "移除",
+    "clear": "移除评分",
+    "kept": {
+      "other": "{n} 个文件保留了原来的评分：{names}"
+    },
+    "keptWhy": "{kept}。{why}"
+  },
   "side": {
     "bookmarks": "书签",
     "tree": "文件夹树",
@@ -4158,6 +4170,10 @@
     "noLink": "此链接不存在",
     "noMupdf": "缺少 MuPDF，无法绘制页面",
     "noOffice": "尚未设置 Office 服务器",
+    "noFFmpeg": "这需要 ffmpeg，但它没有安装",
+    "notRateable": "这种格式没有存放评分的位置",
+    "oggCover": "对于带封面的 Ogg 和 Opus，ffmpeg 无法在不丢失封面的情况下写入评分",
+    "tagsUnreadable": "无法读取文件的标签",
     "noPage": "此页面不存在或无法绘制",
     "noPages": "此文件没有可显示的页面",
     "noPasskey": "此通行密钥不存在",

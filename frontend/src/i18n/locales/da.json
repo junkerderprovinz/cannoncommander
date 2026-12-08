@@ -4042,6 +4042,20 @@
     "internalLink": "Kopiér internt link",
     "addBookmark": "Tilføj som genvej"
   },
+  "rating": {
+    "menu": "Bedømmelse",
+    "stars": {
+      "one": "{n} stjerne",
+      "other": "{n} stjerner"
+    },
+    "remove": "Fjern",
+    "clear": "Fjern bedømmelse",
+    "kept": {
+      "one": "{names} beholder sin gamle bedømmelse",
+      "other": "{n} filer beholder deres gamle bedømmelse: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Genveje",
     "tree": "Mappetræ",
@@ -4305,6 +4319,10 @@
     "noLink": "Dette link findes ikke",
     "noMupdf": "Sider kan ikke tegnes, fordi MuPDF mangler",
     "noOffice": "Der er ikke sat nogen Office-server op",
+    "noFFmpeg": "Det kræver ffmpeg, som ikke er installeret",
+    "notRateable": "Dette format har ikke plads til en bedømmelse",
+    "oggCover": "I Ogg og Opus med omslag kan ffmpeg ikke skrive en bedømmelse uden at miste omslaget",
+    "tagsUnreadable": "Filens tags kan ikke læses",
     "noPage": "Denne side findes ikke eller kan ikke tegnes",
     "noPages": "Denne fil har ingen sider at vise",
     "noPasskey": "Denne adgangsnøgle findes ikke",

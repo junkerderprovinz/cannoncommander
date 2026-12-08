@@ -4184,6 +4184,22 @@
     "internalLink": "Copiar enlace interno",
     "addBookmark": "Crear acceso directo"
   },
+  "rating": {
+    "menu": "Valoración",
+    "stars": {
+      "one": "{n} estrella",
+      "many": "{n} estrellas",
+      "other": "{n} estrellas"
+    },
+    "remove": "Quitar",
+    "clear": "Quitar la valoración",
+    "kept": {
+      "one": "{names} conserva la valoración anterior",
+      "many": "{n} archivos conservan la valoración anterior: {names}",
+      "other": "{n} archivos conservan la valoración anterior: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Accesos directos",
     "tree": "Árbol de carpetas",
@@ -4452,6 +4468,10 @@
     "noLink": "Ese enlace no existe",
     "noMupdf": "No se pueden dibujar las páginas porque falta MuPDF",
     "noOffice": "No hay ningún servidor de Office configurado",
+    "noFFmpeg": "Hace falta ffmpeg y no está instalado",
+    "notRateable": "Este formato no tiene sitio para una valoración",
+    "oggCover": "En Ogg y Opus con carátula, ffmpeg no puede escribir una valoración sin perder la carátula",
+    "tagsUnreadable": "No se pueden leer las etiquetas del archivo",
     "noPage": "Esta página no existe o no se puede dibujar",
     "noPages": "Este archivo no tiene páginas que mostrar",
     "noPasskey": "Esa llave de acceso no existe",

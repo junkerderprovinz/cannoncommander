@@ -3900,6 +3900,18 @@
     "internalLink": "Salin tautan internal",
     "addBookmark": "Tambahkan sebagai pintasan"
   },
+  "rating": {
+    "menu": "Peringkat",
+    "stars": {
+      "other": "{n} bintang"
+    },
+    "remove": "Hapus",
+    "clear": "Hapus peringkat",
+    "kept": {
+      "other": "{n} file tetap dengan peringkat lama: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Pintasan",
     "tree": "Pohon folder",
@@ -4158,6 +4170,10 @@
     "noLink": "Tautan ini tidak ada",
     "noMupdf": "Halaman tidak bisa digambar karena MuPDF tidak ada",
     "noOffice": "Belum ada server Office yang diatur",
+    "noFFmpeg": "Ini butuh ffmpeg, dan ffmpeg tidak terpasang",
+    "notRateable": "Format ini tidak punya tempat untuk peringkat",
+    "oggCover": "Di Ogg dan Opus bersampul, ffmpeg tidak bisa menulis peringkat tanpa kehilangan sampulnya",
+    "tagsUnreadable": "Tag file ini tidak bisa dibaca",
     "noPage": "Halaman ini tidak ada atau tidak bisa digambar",
     "noPages": "Berkas ini tidak punya halaman untuk ditampilkan",
     "noPasskey": "Passkey ini tidak ada",

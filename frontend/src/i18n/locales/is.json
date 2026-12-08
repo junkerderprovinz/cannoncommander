@@ -4042,6 +4042,20 @@
     "internalLink": "Afrita innri tengil",
     "addBookmark": "Bæta við sem flýtileið"
   },
+  "rating": {
+    "menu": "Einkunn",
+    "stars": {
+      "one": "{n} stjarna",
+      "other": "{n} stjörnur"
+    },
+    "remove": "Fjarlægja",
+    "clear": "Fjarlægja einkunn",
+    "kept": {
+      "one": "{n} skrá heldur gömlu einkunninni: {names}",
+      "other": "{n} skrár halda gömlu einkunninni: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Flýtileiðir",
     "tree": "Möppuskipan",
@@ -4305,6 +4319,10 @@
     "noLink": "Þessi tengill er ekki til",
     "noMupdf": "Ekki er hægt að teikna síður því MuPDF vantar",
     "noOffice": "Enginn Office-þjónn er uppsettur",
+    "noFFmpeg": "Til þess þarf ffmpeg, sem er ekki uppsett",
+    "notRateable": "Þetta snið hefur ekkert pláss fyrir einkunn",
+    "oggCover": "Í Ogg og Opus með umslagi getur ffmpeg ekki skrifað einkunn án þess að umslagið glatist",
+    "tagsUnreadable": "Ekki er hægt að lesa merki skrárinnar",
     "noPage": "Þessi síða er ekki til eða ekki er hægt að teikna hana",
     "noPages": "Þessi skrá hefur engar síður til að sýna",
     "noPasskey": "Þessi aðgangslykill er ekki til",

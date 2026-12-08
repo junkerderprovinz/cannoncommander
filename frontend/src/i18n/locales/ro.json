@@ -4184,6 +4184,22 @@
     "internalLink": "Copiază linkul intern",
     "addBookmark": "Adaugă ca scurtătură"
   },
+  "rating": {
+    "menu": "Evaluare",
+    "stars": {
+      "one": "{n} stea",
+      "few": "{n} stele",
+      "other": "{n} de stele"
+    },
+    "remove": "Elimină",
+    "clear": "Elimină evaluarea",
+    "kept": {
+      "one": "{names} își păstrează evaluarea veche",
+      "few": "{n} fișiere își păstrează evaluarea veche: {names}",
+      "other": "{n} de fișiere își păstrează evaluarea veche: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Scurtături",
     "tree": "Arborele de dosare",
@@ -4452,6 +4468,10 @@
     "noLink": "Acest link nu există",
     "noMupdf": "Paginile nu pot fi desenate pentru că lipsește MuPDF",
     "noOffice": "Nu este configurat niciun server Office",
+    "noFFmpeg": "Pentru asta e nevoie de ffmpeg, care nu este instalat",
+    "notRateable": "Acest format nu are loc pentru o evaluare",
+    "oggCover": "În Ogg și Opus cu copertă, ffmpeg nu poate scrie o evaluare fără să piardă coperta",
+    "tagsUnreadable": "Etichetele fișierului nu pot fi citite",
     "noPage": "Această pagină nu există sau nu poate fi desenată",
     "noPages": "Acest fișier nu are pagini de arătat",
     "noPasskey": "Această cheie de acces nu există",

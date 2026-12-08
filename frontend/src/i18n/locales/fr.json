@@ -4184,6 +4184,22 @@
     "internalLink": "Copier le lien interne",
     "addBookmark": "Créer un raccourci"
   },
+  "rating": {
+    "menu": "Note",
+    "stars": {
+      "one": "{n} étoile",
+      "many": "{n} étoiles",
+      "other": "{n} étoiles"
+    },
+    "remove": "Retirer",
+    "clear": "Retirer la note",
+    "kept": {
+      "one": "{n} fichier garde son ancienne note : {names}",
+      "many": "{n} fichiers gardent leur ancienne note : {names}",
+      "other": "{n} fichiers gardent leur ancienne note : {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Raccourcis",
     "tree": "Arborescence",
@@ -4452,6 +4468,10 @@
     "noLink": "Ce lien n'existe pas",
     "noMupdf": "Impossible de dessiner les pages, car MuPDF manque",
     "noOffice": "Aucun serveur Office n'est configuré",
+    "noFFmpeg": "Il faut ffmpeg, qui n'est pas installé",
+    "notRateable": "Ce format n'a pas de place pour une note",
+    "oggCover": "Dans un Ogg ou un Opus avec pochette, ffmpeg ne peut pas écrire de note sans perdre la pochette",
+    "tagsUnreadable": "Impossible de lire les tags du fichier",
     "noPage": "Cette page n'existe pas ou ne peut pas être dessinée",
     "noPages": "Ce fichier n'a pas de pages à afficher",
     "noPasskey": "Cette clé d'accès n'existe pas",

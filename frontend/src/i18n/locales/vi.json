@@ -3900,6 +3900,18 @@
     "internalLink": "Sao chép liên kết nội bộ",
     "addBookmark": "Thêm làm lối tắt"
   },
+  "rating": {
+    "menu": "Xếp hạng",
+    "stars": {
+      "other": "{n} sao"
+    },
+    "remove": "Gỡ",
+    "clear": "Gỡ xếp hạng",
+    "kept": {
+      "other": "{n} tệp vẫn giữ xếp hạng cũ: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Lối tắt",
     "tree": "Cây thư mục",
@@ -4158,6 +4170,10 @@
     "noLink": "Không có liên kết này",
     "noMupdf": "Không vẽ được trang vì thiếu MuPDF",
     "noOffice": "Chưa thiết lập máy chủ Office nào",
+    "noFFmpeg": "Cần có ffmpeg nhưng ffmpeg chưa được cài",
+    "notRateable": "Định dạng này không có chỗ cho xếp hạng",
+    "oggCover": "Với Ogg và Opus có ảnh bìa, ffmpeg không ghi được xếp hạng mà không làm mất ảnh bìa",
+    "tagsUnreadable": "Không đọc được thẻ của tệp",
     "noPage": "Trang này không tồn tại hoặc không vẽ được",
     "noPages": "Tệp này không có trang nào để hiện",
     "noPasskey": "Không có passkey này",

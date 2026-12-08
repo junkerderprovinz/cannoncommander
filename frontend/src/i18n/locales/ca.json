@@ -4184,6 +4184,22 @@
     "internalLink": "Copia l'enllaç intern",
     "addBookmark": "Crea com a drecera"
   },
+  "rating": {
+    "menu": "Valoració",
+    "stars": {
+      "one": "{n} estrella",
+      "many": "{n} estrelles",
+      "other": "{n} estrelles"
+    },
+    "remove": "Elimina",
+    "clear": "Elimina la valoració",
+    "kept": {
+      "one": "{names} conserva la valoració antiga",
+      "many": "{n} fitxers conserven la valoració antiga: {names}",
+      "other": "{n} fitxers conserven la valoració antiga: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Dreceres",
     "tree": "Arbre de carpetes",
@@ -4452,6 +4468,10 @@
     "noLink": "Aquest enllaç no existeix",
     "noMupdf": "No es poden dibuixar les pàgines perquè falta el MuPDF",
     "noOffice": "No hi ha cap servidor Office configurat",
+    "noFFmpeg": "Cal ffmpeg, i no està instal·lat",
+    "notRateable": "Aquest format no té lloc per a una valoració",
+    "oggCover": "En Ogg i Opus amb portada, ffmpeg no pot escriure una valoració sense perdre la portada",
+    "tagsUnreadable": "No es poden llegir les etiquetes del fitxer",
     "noPage": "Aquesta pàgina no existeix o no es pot dibuixar",
     "noPages": "Aquest fitxer no té pàgines per mostrar",
     "noPasskey": "Aquesta clau d'accés no existeix",

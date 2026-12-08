@@ -4326,6 +4326,24 @@
     "internalLink": "Kopijuoti vidinę nuorodą",
     "addBookmark": "Sukurti kaip nuorodą"
   },
+  "rating": {
+    "menu": "Įvertinimas",
+    "stars": {
+      "one": "{n} žvaigždutė",
+      "few": "{n} žvaigždutės",
+      "many": "{n} žvaigždutės",
+      "other": "{n} žvaigždučių"
+    },
+    "remove": "Pašalinti",
+    "clear": "Pašalinti įvertinimą",
+    "kept": {
+      "one": "{n} failas išlaiko seną įvertinimą: {names}",
+      "few": "{n} failai išlaiko seną įvertinimą: {names}",
+      "many": "{n} failo išlaiko seną įvertinimą: {names}",
+      "other": "{n} failų išlaiko seną įvertinimą: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Nuorodos",
     "tree": "Aplankų medis",
@@ -4599,6 +4617,10 @@
     "noLink": "Tokios nuorodos nėra",
     "noMupdf": "Puslapių nupiešti negalima, nes trūksta MuPDF",
     "noOffice": "Office serveris nesukonfigūruotas",
+    "noFFmpeg": "Tam reikia ffmpeg, o jis neįdiegtas",
+    "notRateable": "Šiame formate nėra vietos įvertinimui",
+    "oggCover": "Į Ogg ir Opus su viršeliu ffmpeg negali įrašyti įvertinimo neprarasdamas viršelio",
+    "tagsUnreadable": "Nepavyksta perskaityti failo žymų",
     "noPage": "Tokio puslapio nėra arba jo nupiešti negalima",
     "noPages": "Šis failas neturi puslapių, kuriuos būtų galima parodyti",
     "noPasskey": "Tokio slaptaraktio nėra",

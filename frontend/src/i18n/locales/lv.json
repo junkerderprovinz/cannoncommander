@@ -4184,6 +4184,22 @@
     "internalLink": "Kopēt iekšējo saiti",
     "addBookmark": "Izveidot kā saīsni"
   },
+  "rating": {
+    "menu": "Vērtējums",
+    "stars": {
+      "zero": "{n} zvaigžņu",
+      "one": "{n} zvaigzne",
+      "other": "{n} zvaigznes"
+    },
+    "remove": "Noņemt",
+    "clear": "Noņemt vērtējumu",
+    "kept": {
+      "zero": "{n} failu saglabā veco vērtējumu: {names}",
+      "one": "{n} fails saglabā veco vērtējumu: {names}",
+      "other": "{n} faili saglabā veco vērtējumu: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Saīsnes",
     "tree": "Mapju koks",
@@ -4452,6 +4468,10 @@
     "noLink": "Šādas saites nav",
     "noMupdf": "Lappuses nevar uzzīmēt, jo trūkst MuPDF",
     "noOffice": "Office serveris nav iestatīts",
+    "noFFmpeg": "Tam vajag ffmpeg, bet tas nav instalēts",
+    "notRateable": "Šajā formātā nav vietas vērtējumam",
+    "oggCover": "Ogg un Opus ar vāciņu ffmpeg nevar ierakstīt vērtējumu, nezaudējot vāciņu",
+    "tagsUnreadable": "Faila tagus nevar nolasīt",
     "noPage": "Šādas lappuses nav, vai to nevar uzzīmēt",
     "noPages": "Šim failam nav lappušu, ko parādīt",
     "noPasskey": "Šādas piekļuves atslēgas nav",

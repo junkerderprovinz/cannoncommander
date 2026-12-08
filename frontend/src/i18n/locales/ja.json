@@ -3900,6 +3900,18 @@
     "internalLink": "内部リンクをコピー",
     "addBookmark": "ブックマークに追加"
   },
+  "rating": {
+    "menu": "評価",
+    "stars": {
+      "other": "星 {n} つ"
+    },
+    "remove": "削除",
+    "clear": "評価を削除",
+    "kept": {
+      "other": "{n} 件のファイルは元の評価のままです：{names}"
+    },
+    "keptWhy": "{kept}。{why}"
+  },
   "side": {
     "bookmarks": "ブックマーク",
     "tree": "フォルダーツリー",
@@ -4158,6 +4170,10 @@
     "noLink": "このリンクは存在しません",
     "noMupdf": "MuPDF がないため、ページを描画できません",
     "noOffice": "Office サーバーが設定されていません",
+    "noFFmpeg": "これには ffmpeg が必要ですが、インストールされていません",
+    "notRateable": "この形式には評価を入れる場所がありません",
+    "oggCover": "カバー付きの Ogg と Opus には、カバーを失わずに ffmpeg で評価を書き込めません",
+    "tagsUnreadable": "ファイルのタグを読み取れません",
     "noPage": "このページは存在しないか、描画できません",
     "noPages": "このファイルには表示できるページがありません",
     "noPasskey": "このパスキーは存在しません",

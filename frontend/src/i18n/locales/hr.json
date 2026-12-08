@@ -4184,6 +4184,22 @@
     "internalLink": "Kopiraj internu poveznicu",
     "addBookmark": "Dodaj kao prečac"
   },
+  "rating": {
+    "menu": "Ocjena",
+    "stars": {
+      "one": "{n} zvjezdica",
+      "few": "{n} zvjezdice",
+      "other": "{n} zvjezdica"
+    },
+    "remove": "Ukloni",
+    "clear": "Ukloni ocjenu",
+    "kept": {
+      "one": "{n} datoteka zadržava staru ocjenu: {names}",
+      "few": "{n} datoteke zadržavaju staru ocjenu: {names}",
+      "other": "{n} datoteka zadržava staru ocjenu: {names}"
+    },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Prečaci",
     "tree": "Stablo mapa",
@@ -4452,6 +4468,10 @@
     "noLink": "Ta poveznica ne postoji",
     "noMupdf": "Stranice se ne mogu iscrtati jer nedostaje MuPDF",
     "noOffice": "Nije postavljen Office poslužitelj",
+    "noFFmpeg": "Za to je potreban ffmpeg, koji nije instaliran",
+    "notRateable": "Ovaj format nema mjesta za ocjenu",
+    "oggCover": "U Ogg i Opus s omotom ffmpeg ne može upisati ocjenu, a da ne izgubi omot",
+    "tagsUnreadable": "Oznake datoteke ne mogu se pročitati",
     "noPage": "Ta stranica ne postoji ili se ne može iscrtati",
     "noPages": "Ova datoteka nema stranica za prikaz",
     "noPasskey": "Taj pristupni ključ ne postoji",
