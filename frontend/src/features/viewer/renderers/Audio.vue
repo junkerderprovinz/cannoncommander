@@ -58,7 +58,7 @@ defineExpose({ keys });
       <span v-else v-html="cover"></span>
     </div>
     <div class="cv-atitle"><div class="t">{{ stem(n.name) }}</div><div class="muted">{{ artist }}</div></div>
-    <div class="cv-scrub cv-wave" role="slider" :aria-label="t('viewer.media.position')" tabindex="0" :style="{ '--p': fraction * 100 + '%' }" @pointerdown="scrub">
+    <div class="cv-scrub cv-wave" role="slider" :aria-label="t('viewer.media.position')" tabindex="0" :style="{ '--p': fraction * 100 + '%' }" @pointerdown="scrub" @mousedown.prevent>
       <svg v-for="layer in ['', 'played']" :key="layer" class="cv-wave-shape" :class="layer" :viewBox="`0 -1 ${wave.length} 2`" preserveAspectRatio="none" aria-hidden="true"><path :d="shape" /></svg>
     </div>
     <div class="cv-actl">

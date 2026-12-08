@@ -151,7 +151,7 @@ defineExpose({ keys: (e: KeyboardEvent, combo: string) => (props.compact && !pro
       <IconButton :tip="st.playing ? t('viewer.media.pauseTip') : t('viewer.media.playTip')" :glyph="glyphComponent(st.playing ? 'IconPause' : 'IconPlay')" data-play data-pi @click="toggle" />
       <span class="glim-num cv-now">{{ fmtDur(st.t) }}</span>
       <div class="cv-scrub" role="slider" :aria-label="t('viewer.media.position')" :aria-valuenow="Math.round(st.t)" :aria-valuemax="Math.round(st.dur)" tabindex="0"
-        :style="{ '--p': st.dur ? (st.t / st.dur * 100).toFixed(2) + '%' : '0%' }" @pointerdown="scrub"><i></i><b></b></div>
+        :style="{ '--p': st.dur ? (st.t / st.dur * 100).toFixed(2) + '%' : '0%' }" @pointerdown="scrub" @mousedown.prevent><i></i><b></b></div>
       <span class="glim-num muted">{{ fmtDur(st.dur) }}</span>
       <Button :label="subLabel" label-key="IconFileSubtitles" keep-label data-pick="sub" :title="t('viewer.media.subs')" @click="openPick($event, 'sub')" />
       <Button v-if="audios.length > 1" :label="audios[pick.audio]?.label || t('viewer.media.track', { n: pick.audio + 1 })" label-key="IconFileAudio" keep-label data-pick="audio" :title="t('viewer.media.audio')" @click="openPick($event, 'audio')" />

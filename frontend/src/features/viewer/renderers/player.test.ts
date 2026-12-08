@@ -57,6 +57,17 @@ describe('the song\'s wave', () => {
     expect(document.querySelector<HTMLElement>('.cv-wave')!.style.getPropertyValue('--p')).toBe('25.25%');
   });
 
+  it('takes the focus from the keyboard but not from a click', async () => {
+    const n: FileNode = { name: 'lied.mp3', size: 1000, time: 0 };
+    mount(() => h(Audio, { n, folder: '/Musik', sibs: [n], compact: true }));
+    await nextTick();
+    const wave = document.querySelector<HTMLElement>('.cv-wave')!;
+    const press = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
+    wave.dispatchEvent(press);
+    expect(press.defaultPrevented).toBe(true);
+    expect(wave.tabIndex).toBe(0);
+  });
+
   it('draws the wave as one path, with the played part over the same shape', async () => {
     const n: FileNode = { name: 'lied.mp3', size: 1000, time: 0 };
     mount(() => h(Audio, { n, folder: '/Musik', sibs: [n], compact: true }));

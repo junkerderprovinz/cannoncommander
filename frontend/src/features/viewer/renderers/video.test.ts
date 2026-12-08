@@ -99,6 +99,16 @@ describe('the video', () => {
     expect(src().searchParams.get('t')).toBe('150');
   });
 
+  it('lets the scrub bar take the focus from the keyboard but not from a click', async () => {
+    answer({ play: 'direct' });
+    await mount();
+    const bar = document.querySelector<HTMLElement>('.cv-ctrl .cv-scrub')!;
+    const press = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
+    bar.dispatchEvent(press);
+    expect(press.defaultPrevented).toBe(true);
+    expect(bar.tabIndex).toBe(0);
+  });
+
   it('plays the file as it is when the server cannot say', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })));
     await mount();
