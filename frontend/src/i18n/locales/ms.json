@@ -4003,7 +4003,8 @@
     "kept": {
       "other": "{n} fail kekal dengan penarafan lama: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} mungkin rosak. Salinan yang utuh dengan penarafan baharu ada di {copy}"
   },
   "side": {
     "bookmarks": "Pintasan",

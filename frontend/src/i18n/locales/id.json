@@ -4003,7 +4003,8 @@
     "kept": {
       "other": "{n} file tetap dengan peringkat lama: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} mungkin rusak. Salinan utuh dengan peringkat baru ada di {copy}"
   },
   "side": {
     "bookmarks": "Pintasan",

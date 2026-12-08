@@ -4147,7 +4147,8 @@
       "one": "{names} beholder sin gamle bedømmelse",
       "other": "{n} filer beholder deres gamle bedømmelse: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} kan være beskadiget. En hel kopi med den nye bedømmelse ligger i {copy}"
   },
   "side": {
     "bookmarks": "Genveje",

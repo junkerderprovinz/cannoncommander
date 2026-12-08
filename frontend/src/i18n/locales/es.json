@@ -4291,7 +4291,8 @@
       "many": "{n} archivos conservan la valoración anterior: {names}",
       "other": "{n} archivos conservan la valoración anterior: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} puede estar dañado. Hay una copia intacta con la nueva valoración en {copy}"
   },
   "side": {
     "bookmarks": "Accesos directos",

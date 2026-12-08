@@ -4147,7 +4147,8 @@
       "one": "{names} houdt de oude waardering",
       "other": "{n} bestanden houden de oude waardering: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} is misschien beschadigd. Een intacte kopie met de nieuwe waardering staat in {copy}"
   },
   "side": {
     "bookmarks": "Snelkoppelingen",

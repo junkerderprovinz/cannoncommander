@@ -26,7 +26,12 @@ export async function rate(paths: string[], stars: number) {
     return;
   }
   if (got.rated.length) await useListing().remeta(got.rated, ['rating']).catch(() => {});
-  if (got.failed.length) toast(kept(got.failed), 'warn');
+  // A copy over the file that broke off leaves the rated song beside it under a name of its own.
+  for (const f of got.failed.filter((f) => f.code === 'mayBeDamaged')) {
+    toast(t('rating.damaged', { name: split(f.path).pop()!, copy: String(f.params?.copy ?? '') }), 'fault');
+  }
+  const rest = got.failed.filter((f) => f.code !== 'mayBeDamaged');
+  if (rest.length) toast(kept(rest), 'warn');
 }
 
 // kept names the first few files that kept their rating, and the reason where they all share one.

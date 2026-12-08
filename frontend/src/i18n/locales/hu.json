@@ -4147,7 +4147,8 @@
       "one": "{names} megtartja a régi értékelését",
       "other": "{n} fájl megtartja a régi értékelését: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "Lehet, hogy a(z) {name} megsérült. Egy ép másolat az új értékeléssel itt van: {copy}"
   },
   "side": {
     "bookmarks": "Parancsikonok",

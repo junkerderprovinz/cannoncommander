@@ -4003,7 +4003,8 @@
     "kept": {
       "other": "{n} 个文件保留了原来的评分：{names}"
     },
-    "keptWhy": "{kept}。{why}"
+    "keptWhy": "{kept}。{why}",
+    "damaged": "{name} 可能已损坏。带有新评分的完整副本位于 {copy}"
   },
   "side": {
     "bookmarks": "书签",

@@ -4147,7 +4147,8 @@
       "one": "{names} eski puanını koruyor",
       "other": "{n} dosya eski puanını koruyor: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} hasar görmüş olabilir. Yeni puanı taşıyan sağlam bir kopya şurada: {copy}"
   },
   "side": {
     "bookmarks": "Kısayollar",

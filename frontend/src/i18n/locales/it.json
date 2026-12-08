@@ -4291,7 +4291,8 @@
       "many": "{n} file mantengono la valutazione precedente: {names}",
       "other": "{n} file mantengono la valutazione precedente: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} potrebbe essere danneggiato. Una copia integra con la nuova valutazione si trova in {copy}"
   },
   "side": {
     "bookmarks": "Collegamenti",

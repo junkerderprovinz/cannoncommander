@@ -4147,7 +4147,8 @@
       "one": "{names} conserva a valoración anterior",
       "other": "{n} ficheiros conservan a valoración anterior: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} pode estar danado. Hai unha copia intacta coa nova valoración en {copy}"
   },
   "side": {
     "bookmarks": "Atallos",

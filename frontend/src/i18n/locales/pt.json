@@ -4291,7 +4291,8 @@
       "many": "{n} ficheiros mantêm a classificação antiga: {names}",
       "other": "{n} ficheiros mantêm a classificação antiga: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} pode estar danificado. Há uma cópia intacta com a nova classificação em {copy}"
   },
   "side": {
     "bookmarks": "Atalhos",

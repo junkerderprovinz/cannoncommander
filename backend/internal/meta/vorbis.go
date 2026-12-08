@@ -12,15 +12,19 @@ const flacComment = 4
 
 // flacHead writes the stars into the Vorbis comment block of a FLAC file and
 // gives the file such a block where it has none. The other blocks, the
-// picture among them, stay byte for byte.
+// picture among them, stay byte for byte. For 0 stars an ID3 tag in front
+// loses its ratings too, since the players read that before the comments.
 func flacHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
-	var lead []byte
+	var lead, front []byte
 	if hdr, _ := r.Peek(10); bytes.HasPrefix(hdr, []byte("ID3")) && len(hdr) == 10 {
 		t, err := readID3(r)
 		if err != nil {
 			return nil, nil, err
 		}
-		lead = t.raw
+		lead, front = t.raw, t.raw
+		if stars == 0 {
+			front = t.unrated()
+		}
 	}
 	magic := make([]byte, 4)
 	if _, err := io.ReadFull(r, magic); err != nil || string(magic) != "fLaC" {
@@ -40,7 +44,7 @@ func flacHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
 	}
 	if at < 0 {
 		if stars == 0 {
-			return old, old, nil
+			return old, append(append([]byte{}, front...), old[len(lead):]...), nil
 		}
 		blocks = append(blocks[:1], append([][]byte{{flacComment, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}, blocks[1:]...)...)
 		at = 1
@@ -54,7 +58,7 @@ func flacHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
 		return nil, nil, errDamaged
 	}
 	blocks[at] = append([]byte{flacComment, byte(n >> 16), byte(n >> 8), byte(n)}, vc...)
-	head = append(append([]byte{}, lead...), magic...)
+	head = append(append([]byte{}, front...), magic...)
 	for i, b := range blocks {
 		b[0] &^= 0x80
 		if i == len(blocks)-1 {

@@ -4291,7 +4291,8 @@
       "many": "{n} fitxers conserven la valoració antiga: {names}",
       "other": "{n} fitxers conserven la valoració antiga: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} pot estar malmès. Hi ha una còpia intacta amb la nova valoració a {copy}"
   },
   "side": {
     "bookmarks": "Dreceres",

@@ -111,12 +111,13 @@ type rateRequest struct {
 	Stars int      `json:"stars"`
 }
 
-// rateFailure is a file that kept its rating, with a code for the interface
-// to say why in its own language.
+// rateFailure is a file that kept its rating, with a code and its params
+// for the interface to say why in its own language.
 type rateFailure struct {
-	Path   string `json:"path"`
-	Code   string `json:"code,omitempty"`
-	Detail string `json:"detail"`
+	Path   string         `json:"path"`
+	Code   string         `json:"code,omitempty"`
+	Detail string         `json:"detail"`
+	Params map[string]any `json:"params,omitempty"`
 }
 
 type rateResponse struct {
@@ -143,7 +144,11 @@ func (h handlers) rate(w http.ResponseWriter, r *http.Request) error {
 			err = h.s.Rate(r.Context(), f, req.Stars)
 		}
 		if err != nil {
-			out.Failed = append(out.Failed, failure(p, err))
+			fail := failure(p, err)
+			if c, ok := fail.Params["copy"].(string); ok {
+				fschange.Created(c)
+			}
+			out.Failed = append(out.Failed, fail)
 			continue
 		}
 		fschange.Created(f.Path)
@@ -175,7 +180,11 @@ func (h handlers) writable(u *users.User, p string) (File, error) {
 }
 
 func failure(p string, err error) rateFailure {
+	var torn *tornError
 	switch {
+	case errors.As(err, &torn):
+		at := path.Join(path.Dir(p), torn.copy)
+		return rateFailure{Path: p, Code: "mayBeDamaged", Detail: "the file may be damaged, a whole copy with the new rating is " + at, Params: map[string]any{"copy": at}}
 	case errors.Is(err, ErrNotRateable):
 		return rateFailure{Path: p, Code: "notRateable", Detail: err.Error()}
 	case errors.Is(err, ErrOggCover):

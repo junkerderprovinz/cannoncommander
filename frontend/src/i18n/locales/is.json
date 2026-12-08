@@ -4147,7 +4147,8 @@
       "one": "{n} skrá heldur gömlu einkunninni: {names}",
       "other": "{n} skrár halda gömlu einkunninni: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} gæti verið skemmd. Heilt afrit með nýju einkunninni er í {copy}"
   },
   "side": {
     "bookmarks": "Flýtileiðir",

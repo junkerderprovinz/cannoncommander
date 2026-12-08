@@ -1,6 +1,7 @@
 package meta
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/base64"
@@ -8,13 +9,18 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"runtime"
 	"slices"
 	"testing"
 	"time"
+
+	audiotag "github.com/dhowden/tag"
 )
 
 const wmp = "Windows Media Player 9 Series"
@@ -206,11 +212,6 @@ func TestOnlySongsAndJPEGPhotosTakeARating(t *testing.T) {
 		p := writeFile(t, filepath.Join(dir, name), []byte("data"))
 		if err := s.Rate(context.Background(), fileOf(t, p), 3); !errors.Is(err, ErrNotRateable) {
 			t.Errorf("%s: err = %v", name, err)
-		}
-	}
-	for _, name := range []string{"a.mp3", "a.FLAC", "a.ogg", "a.opus", "a.jpg", "a.jpeg"} {
-		if !Rateable(name) {
-			t.Errorf("%s is not rateable", name)
 		}
 	}
 }
@@ -527,5 +528,244 @@ func TestTheRatingRouteSaysWhichFilesKeptTheirRating(t *testing.T) {
 
 	if rec := call(t, h, "jdp", http.MethodPost, "/fs/rating", rateRequest{Paths: []string{"/mnt/user/musik/lied.mp3"}, Stars: 6}); rec.Code != http.StatusBadRequest {
 		t.Errorf("six stars: status %d", rec.Code)
+	}
+}
+
+func TestRemovingAnMP3sRatingClearsWhatEveryPlayerWrote(t *testing.T) {
+	s := newService(t)
+	p := writeFile(t, filepath.Join(t.TempDir(), "lied.mp3"), append(id3(title("Lied"), explorerPOPM(196), popm("no@email", 242), txxx("RATING", "80"), txxx("FMPS_Rating", "0.8")), mpegAudio...))
+	give(t, s, p, 0)
+	if v := ratingOf(t, s, p); v != nil {
+		t.Errorf("rating after removing = %#v", v)
+	}
+	got := contents(t, p)
+	if !bytes.Contains(got, popm("no@email", 0)) {
+		t.Error("the other player's POPM frame did not keep its address and play count")
+	}
+	if bytes.Contains(got, []byte(wmp)) || bytes.Contains(bytes.ToUpper(got), []byte("RATING")) {
+		t.Error("a rating was left behind")
+	}
+	if !bytes.Contains(got, title("Lied")) || !bytes.HasSuffix(got, mpegAudio) {
+		t.Error("lost the title or the audio")
+	}
+}
+
+func TestRemovingARatingClearsAnUnsynchronisedFrameOfAVersion4Tag(t *testing.T) {
+	s := newService(t)
+	data := []byte("no@email\x00\xFF\x00\x00\x00\x00\x05")
+	other := append([]byte{'P', 'O', 'P', 'M', 0, 0, 0, byte(len(data)), 0, 0x02}, data...)
+	p := writeFile(t, filepath.Join(t.TempDir(), "lied.mp3"), append(id3v24(frame4("TIT2", []byte("\x03Lied")), other), mpegAudio...))
+	if v := ratingOf(t, s, p); v != int64(5) {
+		t.Fatalf("rating before = %#v", v)
+	}
+	give(t, s, p, 0)
+	if v := ratingOf(t, s, p); v != nil {
+		t.Errorf("rating after removing = %#v", v)
+	}
+	if got := contents(t, p); !bytes.Contains(got, []byte("no@email\x00\x00\x00\x00\x00\x05")) {
+		t.Error("the play count of the other player changed")
+	}
+}
+
+func TestRemovingAFLACsRatingClearsTheID3TagInFrontOfIt(t *testing.T) {
+	s := newService(t)
+	info := flacBlock(0, bytes.Repeat([]byte{7}, 34))
+	p := writeFile(t, filepath.Join(t.TempDir(), "lied.flac"), append(id3(title("vorne"), popm("no@email", 196)), flacFile(info, flacBlock(4, vorbisComment("TITLE=Lied")))...))
+	if v := ratingOf(t, s, p); v != int64(4) {
+		t.Fatalf("rating before = %#v", v)
+	}
+	give(t, s, p, 0)
+	if v := ratingOf(t, s, p); v != nil {
+		t.Errorf("rating after removing = %#v", v)
+	}
+	if got := contents(t, p); !bytes.Contains(got, title("vorne")) || !bytes.HasSuffix(got, flacAudio) {
+		t.Error("lost the title or the audio")
+	}
+}
+
+// statOpen tells which file a path names now. Windows looks up the file of an
+// os.Stat result only once it is compared.
+func statOpen(t *testing.T, p string) os.FileInfo {
+	t.Helper()
+	f, err := os.Open(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return info
+}
+
+func TestRatingAHardLinkedSongKeepsTheLink(t *testing.T) {
+	s := newService(t)
+	dir := t.TempDir()
+	p := writeFile(t, filepath.Join(dir, "lied.mp3"), append(id3(title("a")), mpegAudio...))
+	twin := filepath.Join(dir, "auch.mp3")
+	if err := os.Link(p, twin); err != nil {
+		t.Skip(err)
+	}
+	before := statOpen(t, p)
+	give(t, s, p, 4)
+	if !os.SameFile(before, statOpen(t, p)) {
+		t.Error("the song became a new file")
+	}
+	if !bytes.Contains(contents(t, twin), explorerPOPM(196)) {
+		t.Error("the other name of the song did not get the rating")
+	}
+}
+
+func TestRatingThroughASymlinkRatesTheSongItPointsTo(t *testing.T) {
+	s := newService(t)
+	dir := t.TempDir()
+	p := writeFile(t, filepath.Join(dir, "lied.mp3"), append(id3(title("a")), mpegAudio...))
+	link := filepath.Join(dir, "link.mp3")
+	if err := os.Symlink(p, link); err != nil {
+		t.Skip(err)
+	}
+	give(t, s, link, 3)
+	if info, err := os.Lstat(link); err != nil || info.Mode()&os.ModeSymlink == 0 {
+		t.Errorf("the link became a file of its own: %v", err)
+	}
+	if !bytes.Contains(contents(t, p), explorerPOPM(128)) {
+		t.Error("the song the link points to has no rating")
+	}
+}
+
+// failHalfway stands in for a copy over the song that stops after a few
+// bytes.
+func failHalfway(t *testing.T) {
+	t.Helper()
+	was := overwrite
+	overwrite = func(dst, _ *os.File) error {
+		_, _ = dst.Write([]byte("kaputt"))
+		return errors.New("the disk went away")
+	}
+	t.Cleanup(func() { overwrite = was })
+}
+
+func TestAFailedCopyKeepsTheRatedSongBesideTheOriginal(t *testing.T) {
+	s := newService(t)
+	dir := t.TempDir()
+	p := writeFile(t, filepath.Join(dir, "lied.mp3"), append(id3(title("a")), mpegAudio...))
+	give(t, s, p, 2)
+	first, err := os.Stat(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	failHalfway(t)
+	err = s.Rate(context.Background(), fileOf(t, p), 4)
+	var torn *tornError
+	if !errors.As(err, &torn) {
+		t.Fatalf("err = %v", err)
+	}
+	if torn.copy != "lied (1).mp3" {
+		t.Errorf("copy = %q", torn.copy)
+	}
+	saved := contents(t, filepath.Join(dir, torn.copy))
+	if !bytes.Contains(saved, explorerPOPM(196)) || !bytes.HasSuffix(saved, mpegAudio) {
+		t.Error("the copy is not the whole rated song")
+	}
+	if entries, _ := os.ReadDir(dir); len(entries) != 2 {
+		t.Errorf("left behind: %v", entries)
+	}
+	if err := os.Chtimes(p, first.ModTime(), first.ModTime()); err != nil {
+		t.Fatal(err)
+	}
+	if v := ratingOf(t, s, p); v == int64(2) {
+		t.Error("the cache still holds the rating from before")
+	}
+}
+
+func TestTheRatingRouteSaysWhereTheRatedCopyIsAfterAFailedCopy(t *testing.T) {
+	h, share := router(t)
+	writeFile(t, filepath.Join(share, "musik", "lied.mp3"), append(id3(title("Lied")), mpegAudio...))
+	failHalfway(t)
+	rec := call(t, h, "jdp", http.MethodPost, "/fs/rating", rateRequest{Paths: []string{"/mnt/user/musik/lied.mp3"}, Stars: 4})
+	var got rateResponse
+	if err := json.NewDecoder(rec.Body).Decode(&got); err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Failed) != 1 || got.Failed[0].Code != "mayBeDamaged" || got.Failed[0].Params["copy"] != "/mnt/user/musik/lied (1).mp3" {
+		t.Errorf("failed = %+v", got.Failed)
+	}
+}
+
+func TestRemovingTheRatingOfAnUnratedOggSongLeavesItAlone(t *testing.T) {
+	s := newService(t)
+	p := encoded(t, "lied.ogg", "libvorbis")
+	before := contents(t, p)
+	give(t, s, p, 0)
+	if !bytes.Equal(contents(t, p), before) {
+		t.Error("the file was written")
+	}
+}
+
+func TestRatingAnOggSongKeepsItsEncoder(t *testing.T) {
+	s := newService(t)
+	p := encoded(t, "lied.ogg", "libvorbis", "-metadata:s:a", "ENCODER=Eigenbau 1.0")
+	give(t, s, p, 3)
+	fh, err := os.Open(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer fh.Close()
+	m, err := audiotag.ReadFrom(fh)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := m.Raw()["encoder"]; got != "Eigenbau 1.0" {
+		t.Errorf("encoder = %#v", got)
+	}
+}
+
+func TestAnOggFileWithVideoKeepsItsRating(t *testing.T) {
+	s := newService(t)
+	ff := withFFmpeg(t)
+	p := filepath.Join(t.TempDir(), "film.ogg")
+	if out, err := exec.Command(ff, "-v", "error", "-nostdin", "-f", "lavfi", "-i", "sine=d=0.5", "-f", "lavfi", "-i", "testsrc=d=0.5:s=64x48", "-c:a", "libvorbis", "-c:v", "libtheora", p).CombinedOutput(); err != nil {
+		t.Skipf("ffmpeg can not encode Theora: %s", out)
+	}
+	before := contents(t, p)
+	if err := s.Rate(context.Background(), fileOf(t, p), 3); !errors.Is(err, ErrNotRateable) {
+		t.Errorf("err = %v", err)
+	}
+	if !bytes.Equal(contents(t, p), before) {
+		t.Error("the file changed")
+	}
+}
+
+func TestADamagedTagSizeDoesNotMakeTheRatingAllocateIt(t *testing.T) {
+	body := append([]byte{'I', 'D', '3', 3, 0, 0, 0x7f, 0x7f, 0x7f, 0x7f}, mpegAudio...)
+	var before, after runtime.MemStats
+	runtime.ReadMemStats(&before)
+	_, _, err := popmHead(bufio.NewReader(bytes.NewReader(body)), 3)
+	runtime.ReadMemStats(&after)
+	if err == nil {
+		t.Error("a tag longer than the file was taken")
+	}
+	if n := after.TotalAlloc - before.TotalAlloc; n > 1<<20 {
+		t.Errorf("allocated %d bytes for a file of %d", n, len(body))
+	}
+}
+
+func TestTheInterfaceOffersStarsForEveryFormatTheServerRates(t *testing.T) {
+	src, err := os.ReadFile("../../../frontend/src/files/rating.ts")
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := regexp.MustCompile(`const RATEABLE = new Set\(\[([^\]]*)\]\)`).FindSubmatch(src)
+	if m == nil {
+		t.Fatal("no RATEABLE in rating.ts")
+	}
+	var shown []string
+	for _, q := range regexp.MustCompile(`'([^']+)'`).FindAllSubmatch(m[1], -1) {
+		shown = append(shown, string(q[1]))
+	}
+	slices.Sort(shown)
+	if rated := slices.Sorted(maps.Keys(raters)); !slices.Equal(shown, rated) {
+		t.Errorf("the interface offers stars for %v, the server rates %v", shown, rated)
 	}
 }

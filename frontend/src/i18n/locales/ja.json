@@ -4003,7 +4003,8 @@
     "kept": {
       "other": "{n} 件のファイルは元の評価のままです：{names}"
     },
-    "keptWhy": "{kept}。{why}"
+    "keptWhy": "{kept}。{why}",
+    "damaged": "{name} が壊れている可能性があります。新しい評価の付いた無傷のコピーは {copy} にあります"
   },
   "side": {
     "bookmarks": "ブックマーク",

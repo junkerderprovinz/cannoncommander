@@ -4291,7 +4291,8 @@
       "few": "{n} datoteke zadržavaju staru ocjenu: {names}",
       "other": "{n} datoteka zadržava staru ocjenu: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} možda je oštećen. Neoštećena kopija s novom ocjenom nalazi se u {copy}"
   },
   "side": {
     "bookmarks": "Prečaci",

@@ -4291,7 +4291,8 @@
       "one": "{n} fails saglabā veco vērtējumu: {names}",
       "other": "{n} faili saglabā veco vērtējumu: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} var būt bojāts. Vesela kopija ar jauno vērtējumu atrodas {copy}"
   },
   "side": {
     "bookmarks": "Saīsnes",

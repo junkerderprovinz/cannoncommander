@@ -4147,7 +4147,8 @@
       "one": "{names} säilyttää vanhan arvionsa",
       "other": "{n} tiedostoa säilyttää vanhan arvionsa: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} voi olla vioittunut. Ehjä kopio uudella arviolla on kohteessa {copy}"
   },
   "side": {
     "bookmarks": "Pikakuvakkeet",

@@ -4003,7 +4003,8 @@
     "kept": {
       "other": "{n} tệp vẫn giữ xếp hạng cũ: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} có thể đã bị hỏng. Bản sao nguyên vẹn với xếp hạng mới nằm tại {copy}"
   },
   "side": {
     "bookmarks": "Lối tắt",

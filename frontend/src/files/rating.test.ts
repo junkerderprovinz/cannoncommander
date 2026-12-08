@@ -77,6 +77,18 @@ describe('the rating cell', () => {
     expect(document.querySelector('.row')!.textContent).toContain('★★★★☆');
   });
 
+  it('says where the rated copy lies when the song may be damaged', async () => {
+    const toast = vi.spyOn(toasts, 'toast').mockImplementation(() => {});
+    vi.mocked(api.fsRating).mockResolvedValue({ rated: [], failed: [{ path: HERE + '/Lied.mp3', code: 'mayBeDamaged', detail: 'damaged', params: { copy: HERE + '/Lied (1).mp3' } }] });
+    mount(entry('Lied.mp3', 1));
+    stars()[2]!.click();
+    await vi.waitFor(() => expect(toast).toHaveBeenCalled());
+    const [text, kind] = toast.mock.calls[0]!;
+    expect(text).toContain('Lied.mp3');
+    expect(text).toContain(HERE + '/Lied (1).mp3');
+    expect(kind).toBe('fault');
+  });
+
   it('shows the new rating once the server has written it', async () => {
     vi.mocked(api.fsMeta).mockResolvedValue({ [HERE + '/Here with Me.mp3']: { rating: 4 } });
     useListing().meta.set(HERE + '/Here with Me.mp3', { rating: 1, title: 'Here with Me' });

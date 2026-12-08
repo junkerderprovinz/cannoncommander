@@ -380,7 +380,8 @@
     "remove": "Entfernen",
     "clear": "Bewertung entfernen",
     "kept": { "one": "{names} behält die alte Bewertung", "other": "{n} Dateien behalten die alte Bewertung: {names}" },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} ist vielleicht beschädigt. Eine heile Kopie mit der neuen Bewertung liegt unter {copy}"
   },
   "side": {
     "bookmarks": "Verknüpfungen",

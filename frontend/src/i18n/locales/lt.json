@@ -4435,7 +4435,8 @@
       "many": "{n} failo išlaiko seną įvertinimą: {names}",
       "other": "{n} failų išlaiko seną įvertinimą: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} gali būti sugadintas. Nepažeista kopija su nauju įvertinimu yra {copy}"
   },
   "side": {
     "bookmarks": "Nuorodos",

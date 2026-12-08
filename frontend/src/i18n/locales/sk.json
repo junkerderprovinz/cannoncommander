@@ -4435,7 +4435,8 @@
       "many": "{n} súboru si ponecháva staré hodnotenie: {names}",
       "other": "{n} súborov si ponecháva staré hodnotenie: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} môže byť poškodený. Neporušená kópia s novým hodnotením je v {copy}"
   },
   "side": {
     "bookmarks": "Skratky",

@@ -4291,7 +4291,8 @@
       "few": "{n} fișiere își păstrează evaluarea veche: {names}",
       "other": "{n} de fișiere își păstrează evaluarea veche: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} poate fi deteriorat. O copie intactă cu noua evaluare se află în {copy}"
   },
   "side": {
     "bookmarks": "Scurtături",

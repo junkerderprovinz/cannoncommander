@@ -4435,7 +4435,8 @@
       "few": "{n} datoteke obdržijo staro oceno: {names}",
       "other": "{n} datotek obdrži staro oceno: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} je morda poškodovan. Nepoškodovana kopija z novo oceno je v {copy}"
   },
   "side": {
     "bookmarks": "Bližnjice",

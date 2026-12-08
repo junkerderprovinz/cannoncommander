@@ -4147,7 +4147,8 @@
       "one": "{names} behåller sitt gamla betyg",
       "other": "{n} filer behåller sina gamla betyg: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} kan vara skadad. En hel kopia med det nya betyget finns i {copy}"
   },
   "side": {
     "bookmarks": "Genvägar",

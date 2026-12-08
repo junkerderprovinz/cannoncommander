@@ -4147,7 +4147,8 @@
       "one": "{names} jääb vana hinnanguga",
       "other": "{n} faili jäävad vana hinnanguga: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} võib olla rikutud. Terve koopia uue hinnanguga on asukohas {copy}"
   },
   "side": {
     "bookmarks": "Otseteed",

@@ -4435,7 +4435,8 @@
       "many": "{n} plików zachowuje dawną ocenę: {names}",
       "other": "{n} pliku zachowuje dawną ocenę: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} może być uszkodzony. Nienaruszona kopia z nową oceną jest w {copy}"
   },
   "side": {
     "bookmarks": "Skróty",

@@ -4147,7 +4147,8 @@
       "one": "{names} beholder den gamle vurderingen",
       "other": "{n} filer beholder den gamle vurderingen: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} kan være skadet. En hel kopi med den nye vurderingen ligger i {copy}"
   },
   "side": {
     "bookmarks": "Snarveier",

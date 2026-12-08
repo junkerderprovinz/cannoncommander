@@ -4291,7 +4291,8 @@
       "many": "{n} fichiers gardent leur ancienne note : {names}",
       "other": "{n} fichiers gardent leur ancienne note : {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} est peut-être endommagé. Une copie intacte avec la nouvelle note se trouve dans {copy}"
   },
   "side": {
     "bookmarks": "Raccourcis",

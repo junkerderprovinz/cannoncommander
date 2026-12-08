@@ -4138,7 +4138,8 @@
       "one": "{names} fitxategiak balorazio zaharra gordetzen du",
       "other": "{n} fitxategik balorazio zaharra gordetzen dute: {names}"
     },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "Baliteke {name} hondatuta egotea. Balorazio berria duen kopia osoa hemen dago: {copy}"
   },
   "side": {
     "bookmarks": "Lasterbideak",

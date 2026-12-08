@@ -380,7 +380,8 @@
     "remove": "Remove",
     "clear": "Remove rating",
     "kept": { "one": "{names} keeps its old rating", "other": "{n} files keep their old rating: {names}" },
-    "keptWhy": "{kept}. {why}"
+    "keptWhy": "{kept}. {why}",
+    "damaged": "{name} may be damaged. An intact copy with the new rating is at {copy}"
   },
   "side": {
     "bookmarks": "Shortcuts",
