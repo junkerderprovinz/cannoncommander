@@ -36,6 +36,12 @@ func popmHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
 	if stars == 0 {
 		return t.raw, t.unrated(), nil
 	}
+	return t.raw, t.rated(stars), nil
+}
+
+// rated is the tag with Explorer's POPM frame at the stars given, where an
+// earlier one of its frames stood. The play count that frame kept stays.
+func (t id3v2) rated(stars int) []byte {
 	frames := make([][]byte, 0, len(t.frames)+1)
 	at, counter := -1, []byte(nil)
 	for _, f := range t.frames {
@@ -55,7 +61,7 @@ func popmHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
 		at = len(frames)
 	}
 	frames = slices.Insert(frames, at, popmFrame(t.version, t.unsynced(), explorerEmail, popmBytes[stars], counter))
-	return t.raw, id3Tag(t.version, t.flags, bytes.Join(frames, nil), t.size), nil
+	return id3Tag(t.version, t.flags, bytes.Join(frames, nil), t.size)
 }
 
 // unrated is the tag without a rating any player could read from it.

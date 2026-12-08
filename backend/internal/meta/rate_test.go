@@ -281,11 +281,14 @@ func TestRatingAFLACWithoutCommentsGivesItSome(t *testing.T) {
 	p := writeFile(t, filepath.Join(t.TempDir(), "lied.flac"), append(slices.Clone(tag), flacFile(info)...))
 	give(t, s, p, 3)
 	got := contents(t, p)
-	if !bytes.HasPrefix(got, append(slices.Clone(tag), "fLaC"...)) || !bytes.HasSuffix(got, flacAudio) {
+	if !bytes.HasPrefix(got, []byte("ID3")) || !bytes.Contains(got, title("vorne")) || !bytes.HasSuffix(got, flacAudio) {
 		t.Fatalf("got %q", got[:40])
 	}
 	if !bytes.Contains(got, []byte("RATING=60")) {
 		t.Error("no RATING comment")
+	}
+	if v := ratingOf(t, s, p); v != int64(3) {
+		t.Errorf("rating = %#v", v)
 	}
 }
 
@@ -580,6 +583,20 @@ func TestRemovingAFLACsRatingClearsTheID3TagInFrontOfIt(t *testing.T) {
 	}
 	if got := contents(t, p); !bytes.Contains(got, title("vorne")) || !bytes.HasSuffix(got, flacAudio) {
 		t.Error("lost the title or the audio")
+	}
+}
+
+func TestRatingAFLACWithAnID3TagInFrontReadsBack(t *testing.T) {
+	s := newService(t)
+	info := flacBlock(0, bytes.Repeat([]byte{7}, 34))
+	p := writeFile(t, filepath.Join(t.TempDir(), "lied.flac"), append(id3(title("vorne")), flacFile(info, flacBlock(4, vorbisComment("TITLE=Lied")))...))
+	give(t, s, p, 4)
+	if v := ratingOf(t, s, p); v != int64(4) {
+		t.Errorf("rating = %#v", v)
+	}
+	got := contents(t, p)
+	if !bytes.Contains(got, title("vorne")) || !bytes.Contains(got, []byte("RATING=80")) || !bytes.HasSuffix(got, flacAudio) {
+		t.Error("lost the title, the comment or the audio")
 	}
 }
 

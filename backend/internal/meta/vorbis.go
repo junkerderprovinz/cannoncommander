@@ -12,8 +12,9 @@ const flacComment = 4
 
 // flacHead writes the stars into the Vorbis comment block of a FLAC file and
 // gives the file such a block where it has none. The other blocks, the
-// picture among them, stay byte for byte. For 0 stars an ID3 tag in front
-// loses its ratings too, since the players read that before the comments.
+// picture among them, stay byte for byte. An ID3 tag in front gets the stars
+// as well, or loses its ratings for 0, since the players read that before the
+// comments.
 func flacHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
 	var lead, front []byte
 	if hdr, _ := r.Peek(10); bytes.HasPrefix(hdr, []byte("ID3")) && len(hdr) == 10 {
@@ -21,8 +22,10 @@ func flacHead(r *bufio.Reader, stars int) (old, head []byte, err error) {
 		if err != nil {
 			return nil, nil, err
 		}
-		lead, front = t.raw, t.raw
-		if stars == 0 {
+		lead = t.raw
+		if stars > 0 {
+			front = t.rated(stars)
+		} else {
 			front = t.unrated()
 		}
 	}
