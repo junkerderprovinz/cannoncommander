@@ -85,17 +85,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.15.mod",
-        "sha256": "0cab443e389cef98e63828bd7ce82224bf192732a18795581314766eb14ea275",
+        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.16.mod",
+        "sha256": "e99008dd0bae685399bc916f456195c69595d8fdf937fd7932a6d89aaac2bfe9",
         "dest": "gomod/github.com/coder/websocket/@v",
-        "dest-filename": "v1.8.15.mod"
+        "dest-filename": "v1.8.16.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.15.zip",
-        "sha256": "4f1d890bc5131f335737bbb6241e3958758c8774b3e6d1c905f713f604af6209",
+        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.16.zip",
+        "sha256": "af6a5a5c7078900d39c629e5a9c00ffd457d8ca2dec06c2c87e2d9a24550fdb2",
         "dest": "gomod/github.com/coder/websocket/@v",
-        "dest-filename": "v1.8.15.zip"
+        "dest-filename": "v1.8.16.zip"
     },
     {
         "type": "file",
@@ -421,17 +421,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/golang/geo/@v/v0.0.0-20261106073233-5e8d6967632a.mod",
+        "url": "https://proxy.golang.org/github.com/golang/geo/@v/v0.0.0-20261207155529-70a3a4f75d71.mod",
         "sha256": "fcee63f74d5d1777bab443ed00b027980b602f51f0a4fe26f64e535c4218046a",
         "dest": "gomod/github.com/golang/geo/@v",
-        "dest-filename": "v0.0.0-20261106073233-5e8d6967632a.mod"
+        "dest-filename": "v0.0.0-20261207155529-70a3a4f75d71.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/golang/geo/@v/v0.0.0-20261106073233-5e8d6967632a.zip",
-        "sha256": "c09c09c1abf56b792a0217b0e2b8e6e12c079d2ca72664a388979cbbd11b299c",
+        "url": "https://proxy.golang.org/github.com/golang/geo/@v/v0.0.0-20261207155529-70a3a4f75d71.zip",
+        "sha256": "88eb734719f89a730a969973c8bce02a472cc7d1a57ce8e4feac01966f426c93",
         "dest": "gomod/github.com/golang/geo/@v",
-        "dest-filename": "v0.0.0-20261106073233-5e8d6967632a.zip"
+        "dest-filename": "v0.0.0-20261207155529-70a3a4f75d71.zip"
     },
     {
         "type": "file",
@@ -533,17 +533,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.4.9.mod",
+        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.5.0.mod",
         "sha256": "004579c9065f672e1042d0316fd5e24381cd4d61b63d2393a30dbdf1fdf167e3",
         "dest": "gomod/github.com/junkerderprovinz/parleyport/@v",
-        "dest-filename": "v1.4.9.mod"
+        "dest-filename": "v1.5.0.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.4.9.zip",
-        "sha256": "b422f40f8c477b713105751df70e5252bad23c9aff867b7bcb0757b18e5ada32",
+        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.5.0.zip",
+        "sha256": "5e0487ad294ba6a7049f51ad88bdd48dad5f2b7a757fd3201a60086d12fa2592",
         "dest": "gomod/github.com/junkerderprovinz/parleyport/@v",
-        "dest-filename": "v1.4.9.zip"
+        "dest-filename": "v1.5.0.zip"
     },
     {
         "type": "file",
@@ -631,17 +631,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.9.0.mod",
+        "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.9.1.mod",
         "sha256": "8679c6a4a8447d6d2d7e3ac99e922161ba1a0eaa881d7666d503cc473cdbc8a3",
         "dest": "gomod/github.com/modelcontextprotocol/go-sdk/@v",
-        "dest-filename": "v1.9.0.mod"
+        "dest-filename": "v1.9.1.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.9.0.zip",
-        "sha256": "078908b76ec07cd821784b0b58dd99710db34c81572210368e1dd94a098d070d",
+        "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.9.1.zip",
+        "sha256": "3c5281ca6c411c6fb20de8784f5fbe22005f5c8372f5c1f5b9983c00e0a7a972",
         "dest": "gomod/github.com/modelcontextprotocol/go-sdk/@v",
-        "dest-filename": "v1.9.0.zip"
+        "dest-filename": "v1.9.1.zip"
     },
     {
         "type": "file",
