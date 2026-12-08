@@ -84,3 +84,36 @@ func TestAnUnratedSongHasNoRating(t *testing.T) {
 		}
 	}
 }
+
+func text(id, s string) []byte { return frame(id, []byte("\x00"+s)) }
+
+func comm(desc, s string) []byte { return frame("COMM", []byte("\x00eng"+desc+"\x00"+s)) }
+
+var songDetails = []string{"disc", "bpm", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby"}
+
+func TestSongsTellWhatExplorerShowsOfThem(t *testing.T) {
+	s := newService(t)
+	dir := t.TempDir()
+	mp3 := id3(title("Candle"), text("TPOS", "1/2"), text("TBPM", "128"), text("TPE3", "Herbert von Karajan"),
+		text("TEXT", "Bernie Taupin"), text("TPUB", "Rocket"), text("TCMP", "1"), comm("iTunNORM", " 00000A1B 00000B2C"),
+		comm("", "Live in Wien"), text("TCOP", "1973 Rocket Records"), text("TKEY", "Am"), text("TMOO", "Ruhig"), text("TENC", "jdp"))
+	expect(t, valuesOf(t, s, writeFile(t, filepath.Join(dir, "candle.mp3"), mp3), songDetails...), Values{
+		"disc": "1/2", "bpm": int64(128), "conductor": "Herbert von Karajan", "lyricist": "Bernie Taupin", "label": "Rocket",
+		"compilation": true, "comment": "Live in Wien", "copyright": "1973 Rocket Records", "initialkey": "Am", "mood": "Ruhig",
+		"encodedby": "jdp",
+	})
+	vorbis := flac("TITLE=a", "DISCNUMBER=2", "DISCTOTAL=3", "BPM=90", "CONDUCTOR=Anna", "LYRICIST=Ben", "LABEL=Ninja Tune",
+		"COMPILATION=0", "COMMENT=Vinyl rip", "COPYRIGHT=CC BY", "INITIALKEY=F#m", "MOOD=Dark", "ENCODEDBY=Carla")
+	expect(t, valuesOf(t, s, writeFile(t, filepath.Join(dir, "tune.flac"), vorbis), songDetails...), Values{
+		"disc": "2/3", "bpm": int64(90), "conductor": "Anna", "lyricist": "Ben", "label": "Ninja Tune", "compilation": false,
+		"comment": "Vinyl rip", "copyright": "CC BY", "initialkey": "F#m", "mood": "Dark", "encodedby": "Carla",
+	})
+}
+
+func TestASongWithoutTheseTagsLeavesTheColumnsEmpty(t *testing.T) {
+	s := newService(t)
+	got := valuesOf(t, s, writeFile(t, filepath.Join(t.TempDir(), "plain.mp3"), id3(title("a"), comm("iTunNORM", " 0000"))), songDetails...)
+	if len(got) != 0 {
+		t.Errorf("got %v", got)
+	}
+}

@@ -43,7 +43,10 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 	uhd := entry("Film.mkv", 30<<30, now.Add(-3*day), meta.Values{
 		"dimensions": "3840 × 2160", "vcodec": "HEVC", "duration": int64(7200), "year": int64(2010), "framerate": "23.976 fps",
 	})
-	song := entry("Queen - Bohemian.flac", 40<<20, now.Add(-400*day), meta.Values{"artist": "Queen", "duration": int64(355), "rating": int64(4)})
+	song := entry("Queen - Bohemian.flac", 40<<20, now.Add(-400*day), meta.Values{
+		"artist": "Queen", "duration": int64(355), "rating": int64(4), "bpm": int64(72), "compilation": false, "bitdepth": "24 Bit",
+		"initialkey": "Bb", "conductor": "Freddie",
+	})
 	photo := entry("IMG_0001.jpg", 5<<20, now, meta.Values{
 		"camera": "X100VI", "aperture": "f/2.8", "taken": time.Date(2026, 6, 21, 18, 30, 0, 0, time.Local).UnixMilli(), "place": "Wien",
 	})
@@ -80,6 +83,14 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		{"bewertung:>=4", song, true},
 		{"sterne:5", song, false},
 		{"rating:<3", song, false},
+		{"bpm:>70", song, true},
+		{"bpm:>100", song, false},
+		{"kompilation:nein", song, false},
+		{"kompilation:no", song, true},
+		{"bittiefe:24", song, true},
+		{"tonart:bb", song, true},
+		{"dirigent:freddie", song, true},
+		{"länge:<6min", song, true},
 		{"jahr:>2000", uhd, true},
 		{"bildrate:<24", uhd, true},
 		{"bildrate:23,976", uhd, true},

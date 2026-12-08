@@ -173,7 +173,7 @@ var (
 )
 
 // numericMeta are the metadata columns the list sorts as numbers.
-var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
+var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
 
 // metaText is a metadata value as field tests compare it: words as their
 // codes, yes and no as such and numbers plain.
@@ -338,6 +338,7 @@ func withMeta(m map[string]column) map[string]column {
 		"aperture", "exposure", "iso", "flash", "place", "orientation", "depth", "dpi", "author", "lastauthor", "doctitle", "subject",
 		"words", "lines", "encoding", "app", "encrypted", "unpacked", "ratio", "entries", "method", "archcrypt", "fs", "volume",
 		"bootable", "version", "vendor", "arch", "signed", "crc32", "md5", "sha1",
+		"disc", "bpm", "bitdepth", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby",
 	} {
 		m[id] = metaColumn(id)
 	}
@@ -375,7 +376,7 @@ func (r *row) count() int {
 var labels = map[string]string{
 	"size": "Größe", "modified": "Geändert", "created": "Erstellt", "accessed": "Letzter Zugriff", "type": "Typ", "ext": "Endung",
 	"items": "Elemente", "path": "Ordner", "link": "Verknüpfungsziel", "owner": "Besitzer", "group": "Gruppe", "rights": "Rechte",
-	"octal": "Oktal", "dimensions": "Abmessungen", "duration": "Dauer", "artist": "Interpret", "album": "Album", "camera": "Kameramodell",
+	"octal": "Oktal", "dimensions": "Abmessungen", "duration": "Länge", "artist": "Interpret", "album": "Album", "camera": "Kameramodell",
 	"taken": "Aufgenommen", "pages": "Seiten", "sha256": "SHA-256", "disksize": "Größe auf Datenträger", "kind": "Art", "mime": "MIME-Typ",
 	"attributes": "Attribute", "statchange": "Statusänderung", "disk": "Laufwerk", "share": "Freigabe", "hardlinks": "Harte Links",
 	"inode": "Inode", "blocks": "Blöcke", "uid": "UID", "gid": "GID", "special": "Sonderrechte", "vcodec": "Videocodec",
@@ -389,6 +390,9 @@ var labels = map[string]string{
 	"unpacked": "Entpackte Größe", "ratio": "Kompressionsrate", "entries": "Dateien im Archiv", "method": "Packverfahren",
 	"archcrypt": "Passwortschutz", "fs": "Dateisystem", "volume": "Bezeichnung", "bootable": "Startfähig", "version": "Version",
 	"vendor": "Hersteller", "arch": "Architektur", "signed": "Signiert", "crc32": "CRC32", "md5": "MD5", "sha1": "SHA-1",
+	"disc": "Disc", "bpm": "BPM", "bitdepth": "Bittiefe", "conductor": "Dirigent", "lyricist": "Texter", "label": "Label",
+	"compilation": "Kompilation", "comment": "Kommentar", "copyright": "Copyright", "initialkey": "Tonart", "mood": "Stimmung",
+	"encodedby": "Codiert von",
 }
 
 // aliases are words that read better than the column names.

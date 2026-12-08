@@ -44,6 +44,20 @@ func init() {
 		`ALTER TABLE meta_cache ADD COLUMN rating INTEGER`,
 		`DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gTags))+` != 0`,
 	))
+	// The columns Explorer offers beyond the first ones. Files of the
+	// readers that fill them are read again.
+	migrate.Register(migrate.Index, migrate.SQL("meta/004_explorer_columns", append(addColumns(
+		"disc TEXT", "bpm INTEGER", "bitdepth TEXT", "conductor TEXT", "lyricist TEXT", "label TEXT", "compilation INTEGER",
+		"comment TEXT", "copyright TEXT", "initialkey TEXT", "mood TEXT", "encodedby TEXT",
+	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gTags|gAV))+` != 0`)...))
+}
+
+func addColumns(defs ...string) []string {
+	out := make([]string, len(defs))
+	for i, d := range defs {
+		out[i] = `ALTER TABLE meta_cache ADD COLUMN ` + d
+	}
+	return out
 }
 
 // fieldNames is the order of the field columns in every query.

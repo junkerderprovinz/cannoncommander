@@ -27,6 +27,8 @@ type probe struct {
 		BitRate       string            `json:"bit_rate"`
 		SampleRate    string            `json:"sample_rate"`
 		Channels      int               `json:"channels"`
+		RawBits       string            `json:"bits_per_raw_sample"`
+		Bits          int               `json:"bits_per_sample"`
 		ChannelLayout string            `json:"channel_layout"`
 		ColorTransfer string            `json:"color_transfer"`
 		Duration      string            `json:"duration"`
@@ -116,6 +118,9 @@ func fillAV(p *probe, rec Record) {
 			}
 			if c := channels(st.Channels, st.ChannelLayout); c != "" {
 				rec["channels"] = c
+			}
+			if b := max(int(number(st.RawBits)), st.Bits); b > 0 {
+				rec["bitdepth"] = fmt.Sprintf("%d Bit", b)
 			}
 			if duration == 0 {
 				duration = number(st.Duration)
