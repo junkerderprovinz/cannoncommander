@@ -15,14 +15,15 @@ import { rowMenu } from './menus';
 vi.mock('@/core/menu', () => ({ menu: vi.fn() }));
 
 const HERE = '/mnt/user/musik';
+const ZIP = HERE + '/alben.zip::/cd1';
 const entry = (name: string, rating?: number): Entry => ({
   ...toEntry(toItem({ name, dir: false, size: 3000, mtime: '2026-11-08T10:00:00Z', mode: '644' })),
   ...(rating ? { meta: { rating } } : {}),
 });
 
 let app: ReturnType<typeof createApp> | undefined;
-const mount = (k: Entry, view = 'details') => {
-  app = createApp({ render: () => h(ListItem, { k, idx: 0, view, path: HERE, marked: false, cursor: false }) });
+const mount = (k: Entry, view = 'details', path = HERE) => {
+  app = createApp({ render: () => h(ListItem, { k, idx: 0, view, path, marked: false, cursor: false }) });
   app.mount(document.body.appendChild(document.createElement('div')));
 };
 const stars = () => [...document.querySelectorAll<HTMLButtonElement>('.row .stars button')];
@@ -31,6 +32,7 @@ beforeEach(() => {
   setLanguage('de');
   setActivePinia(createPinia());
   Columns.put(HERE, { columns: ['name', 'rating'] });
+  Columns.put(ZIP, { columns: ['name', 'rating'] });
   vi.spyOn(api, 'fsRating').mockImplementation(async (paths) => ({ rated: paths, failed: [] }));
   vi.spyOn(api, 'fsMeta').mockResolvedValue({});
 });
@@ -65,6 +67,12 @@ describe('the rating cell', () => {
 
   it('leaves the click to the row for a file that holds no rating', () => {
     mount(entry('Here with Me.wav', 4));
+    expect(stars()).toHaveLength(0);
+    expect(document.querySelector('.row')!.textContent).toContain('★★★★☆');
+  });
+
+  it('offers no stars for a song inside an archive', () => {
+    mount(entry('Here with Me.mp3', 4), 'details', ZIP);
     expect(stars()).toHaveLength(0);
     expect(document.querySelector('.row')!.textContent).toContain('★★★★☆');
   });
@@ -122,6 +130,13 @@ describe('the row menu', () => {
     vi.spyOn(usePanels(), 'sel').mockReturnValue([entry('Lied.mp3', 3)]);
     rowMenu(10, 20);
     expect((rating()!.sub as MenuItem[]).map((it) => typeof it === 'object' && !!it.checked?.())).toEqual([false, false, true, false, false, false, false]);
+  });
+
+  it('has no Bewertung for songs inside an archive', () => {
+    usePanels().T().path = ZIP;
+    vi.spyOn(usePanels(), 'sel').mockReturnValue([entry('Lied.mp3', 3)]);
+    rowMenu(10, 20);
+    expect(rating()).toBeUndefined();
   });
 
   it('has no Bewertung for files that hold no rating', () => {

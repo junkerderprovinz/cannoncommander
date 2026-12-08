@@ -8,11 +8,12 @@ import { toast } from '@/core/toast';
 import { plural, serverText, t } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import type { Entry } from './entries';
-import { join, split } from './paths';
+import { inArchive, join, split } from './paths';
 
 const RATEABLE = new Set(['mp3', 'flac', 'ogg', 'opus', 'jpg', 'jpeg']);
 
-export const rateable = (k: { name: string; dir?: boolean }) => !k.dir && RATEABLE.has(ext(k.name));
+// folder is where the file lies. Files inside an archive can not be written.
+export const rateable = (k: { name: string; dir?: boolean }, folder: string) => !k.dir && !inArchive(folder) && RATEABLE.has(ext(k.name));
 
 export const starsOf = (k: Entry) => (typeof k.meta?.rating === 'number' ? k.meta.rating : 0);
 
@@ -39,7 +40,7 @@ function kept(failed: FsRating['failed']) {
 
 // The row menu's Bewertung for the songs and photos among the selection.
 export function ratingItems(sel: Entry[], folder: string): MenuItem[] {
-  const files = sel.filter(rateable);
+  const files = sel.filter((k) => rateable(k, k.at || folder));
   if (!files.length) return [];
   const paths = files.map((k) => join(k.at || folder, k.name));
   const now = files.length === 1 ? starsOf(files[0]!) : -1;

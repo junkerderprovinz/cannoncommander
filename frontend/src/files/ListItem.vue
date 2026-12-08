@@ -84,7 +84,7 @@ const rateTo = (n: number) => rate([join(folder.value, props.k.name)], n === sta
         </span>
         <span v-else-if="id === 'size' && volume" class="cell r glim-num vcell"><Meter class="vmeter" size="small" :value="1 - volume.free / volume.total" :label="driveName" :value-text="t('files.freeOf', { free: fmtSize(volume.free), total: fmtSize(volume.total) })" />{{ t('files.free', { size: fmtSize(volume.free) }) }}</span>
         <span v-else-if="id === 'size' && k.sizeUnknown && prefs.folderSizes" class="cell r glim-num"><SizeText :k="k" /></span>
-        <span v-else-if="id === 'rating' && rateable(k)" class="cell stars"><button v-for="n in 5" :key="n" type="button" :class="{ on: n <= starsOf(k) }" :aria-label="n === starsOf(k) ? t('rating.clear') : plural(n, 'rating.stars')" @click.stop="rateTo(n)">{{ n <= starsOf(k) ? '★' : '☆' }}</button></span>
+        <span v-else-if="id === 'rating' && rateable(k, folder)" class="cell stars"><button v-for="n in 5" :key="n" type="button" :class="{ on: n <= starsOf(k) }" :aria-label="n === starsOf(k) ? t('rating.clear') : plural(n, 'rating.stars')" @click.stop="rateTo(n)">{{ n <= starsOf(k) ? '★' : '☆' }}</button></span>
         <span v-else class="cell glim-num" :class="{ r: COL[id]!.r, mono: COL[id]!.mono }">{{ COL[id]!.value(k, path) }}</span>
       </template>
     </template>
