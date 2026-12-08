@@ -4,6 +4,61 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.0 (2026-12-08)
+
+The app starts and opens folders sooner, the right-click menu is short with the rest on Shift, the quick look can leave the window, and the preview plays every video and shows Office and Adobe files.
+
+## ✨ Added
+
+- **Drop folders on the shortcuts card.** Drag one or more folders onto the card and they become shortcuts. Drop them on the upper or lower edge of a shortcut to put them right there. A thin line shows the place.
+- **Drives get names of their own.** Rename a drive or a network drive from the folder tree, the drives card, This PC or with F2 and type the new name in place. The drive then appears as "Data (D:)". The path stays the same, so shortcuts, tabs and links keep working. An empty name brings the usual one back.
+- **A short right-click menu, with the rest on Shift.** A right click shows the commands you use most. Hold Shift for Copy to, checksums, links and the other rarer ones. Under Settings › Context menu you decide for each entry whether it shows always, only with Shift or never. "Show more options" still opens the Windows menu, and Shift+F10 opens it straight away.
+- **Every shortcut can leave the sidebar.** Home, Desktop, Downloads, the trash and the other fixed rows can be unpinned like your own shortcuts, and the plus button beside the heading brings them back. In the desktop app the section is called Shortcuts, like the card.
+- **The quick look leaves the window.** In the desktop app on Windows and Linux it opens in a window of its own, so you can drag it anywhere on the screen or onto a second monitor.
+- **Every video plays.** Videos the built-in browser cannot play, such as old AVI, WMV or MPEG-2 files, are converted by ffmpeg while they play. If even that fails, the preview offers to open the file in your video player.
+- **Office files of every kind in the preview.** Besides docx, xlsx and pptx the preview reads doc, xls, ppt and rtf from Office 97 to 2003, the OpenDocument files odt, ods and odp, and the templates and macro files of Word, Excel and PowerPoint. In the browser build too.
+- **Adobe files in the preview.** PDF, Illustrator, EPS, PostScript, Photoshop (psd and psb), InDesign (indd and idml) and XD files show their pages or their own preview picture. Ghostscript, which now comes with the app on Windows, macOS and Linux and in the Flatpak, draws EPS and PostScript files that carry no preview.
+- **Saved mails read like mails.** An eml or Outlook msg file shows its sender, recipients, time, attachments and text. Pictures from the web stay out, so no sender learns that you opened the mail.
+- **Columns for each folder.** The name moves like any other column, so in a music folder the track number can stand before it. Columns you change in a folder stay with it and pass on to its subfolders, as in Explorer. A right click on the header gives them to this folder and all its subfolders, to every folder, or resets the folder's own.
+- **Ratings for music.** A rating column in the music group shows a song's stars. It reads the stars Explorer, MusicBee, MediaMonkey or foobar2000 wrote into the file, and the search finds them with `rating:>=4`.
+- **Donations the way every app of mine takes them.** Coffee, PayPal and crypto open the same windows as in my other apps. The crypto window offers Lightning under Bitcoin and shows a QR code for every address, and PayPal's buttons appear inside the app.
+
+## ⚡ Improved
+
+- **Jobs stay in view.** Copy, move, delete, pack, unpack, split, combine, fetch and sync run in a window that shows the progress until you press "In the background". A paste or a drop opens such a window as well. A click beside it no longer puts it away. The corner only reports how a job went once its window is gone.
+- **A freer quick look.** The preview takes the shape of the picture or film and shows it without a frame. Drag it anywhere on the screen and pull any edge or corner to resize it. The app remembers its size and place on each device. A double click on its name bar brings back the size and place it started with. While it is open, a click on another file shows that file.
+- **Songs and documents fit.** A PDF, a Word file, a slide show or an Adobe file opens at the size of one whole page. A song opens without a scrollbar, and a text keeps the height you pull it to.
+- **The real wave of every song.** ffmpeg reads the whole song, so the waveform shows how loud it really is from start to end, for large files too. The played part glides along with the music.
+- **Folders open at once.** Only the first folder after the start brings its rows in one by one. Every folder opened later shows up straight away, small ones on slower computers included.
+- **A quicker start on Windows.** At startup the app skips network drives when it looks for its own data folder. With a cold network cache that search held the window back for up to 50 seconds.
+- **A slow start says why.** If the server is not ready after ten seconds, the log records what it is waiting for.
+- **One update switch.** The version card has a single switch, Update automatically. The Docker image still looks for a new version when you open Info and shows it there.
+- **Built on GlimStone 5.0.5.**
+
+## 🎨 Design
+
+- **Large symbols on cards.** In the card view a folder or file without a picture shows its symbol large, with no tile behind it.
+- **A quieter pin.** Files kept on the device get a small grey pin, which draws less attention than the green one.
+- **Unpack sits right below Pack** in the context menu, and Properties is always the last entry.
+- **The Info page as in my other apps.** Version, Components, Help and About are GlimStone's cards. Version numbers read as plain text and only light up under the pointer.
+- **A quick look without a frame.** Its name bar and the controls of songs and films only show while the pointer is over it.
+- **A song's quick look is as narrow as its cover.** The cover fills the window, and the waveform below it is just as wide. Pull the top or bottom edge to make it larger, and the width follows.
+- **Wide, low pack and unpack windows.** One line at the top shows what is packed or unpacked and where it lands, with the options in two columns below and no section labels.
+
+## 🐛 Fixed
+
+- **The play button of a song reads at once.** Its symbol stayed pale until the pointer came over it.
+- **Office add-ins start in files opened from the app.** PowerPoint and the other Office programs inherited settings from the app's own window that kept their add-ins from starting.
+- **SVG files show their drawing on the card** instead of a picture symbol.
+- **Administrator rights for folders you cannot open.** Copying or moving a folder with a sub-folder that only an administrator may list kept offering administrator rights without Windows ever asking. The app asks Windows once and copies the folder. If administrator rights cannot reach a file either, it says so.
+- **Folders another program holds open.** When a program keeps something inside a folder open, as the NVIDIA app does with a folder in Videos, deleting the folder used to ask for administrator rights that could not help. The app now says that another program has it open.
+- **Office and Adobe files that cannot be shown** get a short note instead of the hex view, and the preview knows again how many pages a document has.
+- **TIFF files show in the preview** again, in the quick look window too. Camera pictures of 100 MB and more get a preview and a thumbnail as well, because the app now goes by the number of pixels, not the file size. Print files in CMYK, scans with fax or JPEG compression and stitched panoramas of up to 260 megapixels are drawn by ffmpeg.
+- **The quick look window keeps the size you give it.** Pulling its edge no longer makes it jump back.
+- **The first quick look after a start shows in front.** It opened behind the main window until that was clicked.
+- **Ctrl+click keeps the first file.** Clicking one file and then Ctrl+clicking another now marks both.
+- **PDF previews on older Linux systems.** The mutool that comes with the AppImage was built on too new a system and did not start on Ubuntu 22.04 and other systems of its age. It is now built there.
+
 ## v1.4.12 (2026-12-06)
 
 CannonCommander moves to ParleyPort 1.4.9, and the Flatpak builds against its own copy of the GNOME SDK.
