@@ -5,6 +5,8 @@ import (
 	"encoding/binary"
 	"path/filepath"
 	"testing"
+
+	audiotag "github.com/dhowden/tag"
 )
 
 // id3 is an MP3 holding nothing but an ID3v2.3 tag with the given frames.
@@ -115,5 +117,18 @@ func TestASongWithoutTheseTagsLeavesTheColumnsEmpty(t *testing.T) {
 	got := valuesOf(t, s, writeFile(t, filepath.Join(t.TempDir(), "plain.mp3"), id3(title("a"), comm("iTunNORM", " 0000"))), songDetails...)
 	if len(got) != 0 {
 		t.Errorf("got %v", got)
+	}
+}
+
+func TestRatingsOfTheSameRankAlwaysGiveTheSameStars(t *testing.T) {
+	raw := map[string]any{
+		"POPM_no@email": []byte("no@email\x00\xc4\x00\x00\x00\x01"),
+		"TXXX":          &audiotag.Comm{Description: "RATING", Text: "40"},
+	}
+	want := rating(raw)
+	for range 200 {
+		if got := rating(raw); got != want {
+			t.Fatalf("rating gave %d and %d for the same tag", want, got)
+		}
 	}
 }

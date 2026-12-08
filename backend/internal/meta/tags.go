@@ -3,8 +3,10 @@ package meta
 import (
 	"bytes"
 	"context"
+	"maps"
 	"math"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -116,10 +118,12 @@ func comment(m audiotag.Metadata) string {
 // rating gives a song's stars from one to five, or 0 when it has none.
 // Players write it in different places and on different scales. Where a song
 // holds several, Explorer's POPM frame wins, then the other players' frames
-// and the RATING comment, then FMPS_RATING.
+// and the RATING comment, then FMPS_RATING. Between two of the same rank the
+// first by name wins, so a song always shows the same stars.
 func rating(raw map[string]any) int {
 	best, rank := 0, 0
-	for k, v := range raw {
+	for _, k := range slices.Sorted(maps.Keys(raw)) {
+		v := raw[k]
 		stars, at := 0, 0
 		switch {
 		case k == "POPM" || strings.HasPrefix(k, "POPM_") || k == "POP" || strings.HasPrefix(k, "POP_"):
