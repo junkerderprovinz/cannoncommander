@@ -42,10 +42,28 @@ func TestNameWordsFollowTheListFilter(t *testing.T) {
 func TestFieldsCompareLikeThePrototype(t *testing.T) {
 	uhd := entry("Film.mkv", 30<<30, now.Add(-3*day), meta.Values{
 		"dimensions": "3840 × 2160", "vcodec": "HEVC", "duration": int64(7200), "year": int64(2010), "framerate": "23.976 fps",
+		"released": time.Date(2010, 9, 27, 0, 0, 0, 0, time.Local).UnixMilli(), "bitrate": int64(18250), "chapters": true,
+		"videotracks": int64(2), "director": "Colin Levy",
 	})
-	song := entry("Queen - Bohemian.flac", 40<<20, now.Add(-400*day), meta.Values{"artist": "Queen", "duration": int64(355), "rating": int64(4)})
+	song := entry("Queen - Bohemian.flac", 40<<20, now.Add(-400*day), meta.Values{
+		"artist": "Queen", "duration": int64(355), "rating": int64(4), "bpm": int64(72), "compilation": false, "bitdepth": "24 Bit",
+		"initialkey": "Bb", "conductor": "Freddie",
+	})
 	photo := entry("IMG_0001.jpg", 5<<20, now, meta.Values{
 		"camera": "X100VI", "aperture": "f/2.8", "taken": time.Date(2026, 6, 21, 18, 30, 0, 0, time.Local).UnixMilli(), "place": "Wien",
+		"keywords": "Wien; Abend", "lightsource": "cloudy", "exposurebias": "-0.7 EV", "rating": int64(5),
+	})
+	deck := entry("Quartal.pptx", 2<<20, now, meta.Values{
+		"slides": int64(14), "edittime": int64(5700), "company": "Braethoria", "keywords": "Umsatz; Q3",
+		"lastsaved": time.Date(2026, 10, 2, 16, 45, 0, 0, time.Local).UnixMilli(),
+	})
+	letter := entry("Rechnung.eml", 40<<10, now, meta.Values{
+		"sender": "Jürgen Müller", "recipients": "Anna; Ben", "subject": "Rechnung", "attachments": int64(1), "importance": "high",
+		"sent": time.Date(2026, 11, 1, 10, 14, 0, 0, time.Local).UnixMilli(),
+	})
+	player := entry("vlc.exe", 40<<20, now, meta.Values{
+		"product": "VLC media player", "description": "VLC media player", "productversion": "3.0.21.0", "origname": "vlc.exe",
+		"copyright": "Copyright VideoLAN",
 	})
 	cases := []struct {
 		line string
@@ -80,6 +98,43 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		{"bewertung:>=4", song, true},
 		{"sterne:5", song, false},
 		{"rating:<3", song, false},
+		{"bpm:>70", song, true},
+		{"bpm:>100", song, false},
+		{"kompilation:nein", song, false},
+		{"kompilation:no", song, true},
+		{"bittiefe:24", song, true},
+		{"tonart:bb", song, true},
+		{"dirigent:freddie", song, true},
+		{"länge:<6min", song, true},
+		{"stichwörter:abend", photo, true},
+		{"lichtquelle:cloudy", photo, true},
+		{"lichtwert:-0,7", photo, true},
+		{"bewertung:5", photo, true},
+		{"erscheinungsdatum:2010-09", uhd, true},
+		{"erscheinungsdatum:<1y", uhd, false},
+		{"gesamtbitrate:>18000", uhd, true},
+		{"kapitel:yes", uhd, true},
+		{"videospuren:>1", uhd, true},
+		{"regie:levy", uhd, true},
+		{"folien:>10", deck, true},
+		{"firma:braethoria", deck, true},
+		{"zuletztgespeichertam:2026-10", deck, true},
+		{"zuletztgespeichertam:<7d", deck, false},
+		{"stichwörter:q3", deck, true},
+		{"bearbeitungszeit:>1h", deck, true},
+		{"bearbeitungszeit:>2h", deck, false},
+		{"von:jürgen", letter, true},
+		{"an:ben", letter, true},
+		{"betreff:rechnung", letter, true},
+		{"anhänge:>0", letter, true},
+		{"gesendet:2026-11-01", letter, true},
+		{"wichtigkeit:high", letter, true},
+		{"wichtigkeit:low", letter, false},
+		{"produktname:vlc", player, true},
+		{"beschreibung:media", player, true},
+		{"produktversion:3.0.21", player, true},
+		{"ursprünglicherdateiname:vlc.exe", player, true},
+		{"copyright:videolan", player, true},
 		{"jahr:>2000", uhd, true},
 		{"bildrate:<24", uhd, true},
 		{"bildrate:23,976", uhd, true},

@@ -52,6 +52,26 @@ func readExif(r io.ReadSeeker, ext string) photo {
 		fired := ex.ExifIFD.Flash.Fired()
 		p.flash = &fired
 	}
+	if eb := ex.ExifIFD.ExposureBias; eb != 0 || p.model != "" {
+		b := 0.0
+		if d := uint8(eb); eb>>8 != 0 && d != 0 {
+			b = float64(int16(eb)>>8) / float64(d)
+		}
+		p.bias = &b
+	}
+	if p.model != "" {
+		wb := ex.ExifIFD.WhiteBalance
+		p.whiteBalance = &wb
+	}
+	p.program = uint16(ex.ExifIFD.ExposureProgram)
+	p.metering = uint16(ex.ExifIFD.MeteringMode)
+	p.light = ex.ExifIFD.LightSource
+	p.focal35 = float64(ex.ExifIFD.FocalLengthIn35mmFormat)
+	p.maxAperture = float64(ex.ExifIFD.MaxApertureValue)
+	p.distance = ex.ExifIFD.SubjectDistance
+	p.lensMake = ex.ExifIFD.LensMake
+	p.exifVersion = ex.ExifIFD.ExifVersion.String()
+	p.userComment = ex.ExifIFD.UserComment
 	p.taken = ex.ExifIFD.DateTimeOriginal
 	if p.taken.IsZero() {
 		p.taken = ex.ExifIFD.CreateDate

@@ -18,6 +18,8 @@ export type Fmt = 'size' | 'date' | 'duration' | 'int' | 'num' | 'kbps' | 'stars
 export interface Column {
   id: string;
   group: string;
+  // Further groups the column picker lists it under, as Explorer shows a song's length with the songs and the films.
+  also?: string[];
   width: string;
   min?: number;
   r?: boolean;
@@ -32,8 +34,8 @@ export interface Column {
 
 export const COLUMN_GROUPS: [id: string, glyph: string][] = [
   ['general', 'IconFile'], ['storage', 'IconDatabase'], ['rights', 'IconKey'], ['media', 'IconFileImage'], ['video', 'IconFileVideo'],
-  ['music', 'IconFileAudio'], ['photos', 'IconFileRaw'], ['documents', 'IconFileDoc'], ['archives', 'IconArchive'], ['images', 'IconDisc'],
-  ['programs', 'IconFileProgram'], ['checksum', 'IconHash'],
+  ['music', 'IconFileAudio'], ['photos', 'IconFileRaw'], ['documents', 'IconFileDoc'], ['mails', 'IconMail'], ['archives', 'IconArchive'],
+  ['images', 'IconDisc'], ['programs', 'IconFileProgram'], ['checksum', 'IconHash'],
 ];
 
 const RIGHTS = (mode = '0664') => [...mode.slice(-3)].map((d) => ['---', '--x', '-w-', '-wx', 'r--', 'r-x', 'rw-', 'rwx'][+d]).join('');
@@ -106,23 +108,32 @@ const rights: Def[] = [
   { id: 'gid', width: '4rem', r: true, mono: true, value: (k) => (k.gid == null ? '' : String(k.gid)) },
   { id: 'special', width: '6.5rem', value: (k) => specialOf(k.mode) },
 ];
-const media: Def[] = [
-  { id: 'dimensions', width: '7.5rem', r: true, meta: 'text' },
-  { id: 'duration', width: '5.5rem', r: true, meta: 'duration', num: metaNum('duration') },
-];
+const media: Def[] = [{ id: 'dimensions', width: '7.5rem', r: true, meta: 'text' }];
 const video: Def[] = [
+  { id: 'duration', also: ['music'], width: '5.5rem', r: true, meta: 'duration', num: metaNum('duration') },
   { id: 'vcodec', width: '6rem', meta: 'text' }, { id: 'acodec', width: '6rem', meta: 'text' },
   { id: 'framerate', width: '5.5rem', r: true, meta: 'decimal' }, { id: 'vbitrate', width: '6.5rem', r: true, meta: 'kbps', num: metaNum('vbitrate') },
   { id: 'aspect', width: '6rem', r: true, meta: 'decimal' }, { id: 'hdr', width: '5.5rem', meta: 'text' },
   { id: 'audiotracks', width: '8rem', meta: 'word' }, { id: 'subtitles', width: '7rem', meta: 'word' },
   { id: 'season', width: '4.5rem', r: true, meta: 'num', num: metaNum('season') }, { id: 'episode', width: '4.5rem', r: true, meta: 'num', num: metaNum('episode') },
+  { id: 'director', width: '8rem', meta: 'text' }, { id: 'producer', width: '8rem', meta: 'text' }, { id: 'studio', width: '8rem', meta: 'text' },
+  { id: 'released', width: '7.5rem', r: true, meta: 'date', num: metaNum('released') },
+  { id: 'bitrate', width: '7rem', r: true, meta: 'kbps', num: metaNum('bitrate') }, { id: 'chapters', width: '5rem', meta: 'bool' },
+  { id: 'videotracks', width: '5.5rem', r: true, meta: 'num', num: metaNum('videotracks') },
+  { id: 'spherical', width: '5rem', meta: 'bool' }, { id: 'stereo3d', width: '4rem', meta: 'bool' },
 ];
 const music: Def[] = [
-  { id: 'artist', width: '8rem', meta: 'text' }, { id: 'album', width: '8rem', meta: 'text' }, { id: 'title', width: '9rem', meta: 'text' },
+  { id: 'artist', width: '8rem', meta: 'text' }, { id: 'album', width: '8rem', meta: 'text' }, { id: 'title', also: ['photos'], width: '9rem', meta: 'text' },
   { id: 'albumartist', width: '8rem', meta: 'text' }, { id: 'track', width: '3.5rem', r: true, meta: 'num', num: metaNum('track') },
   { id: 'year', width: '4rem', r: true, meta: 'num' }, { id: 'genre', width: '6.5rem', meta: 'text' }, { id: 'composer', width: '8rem', meta: 'text' },
-  { id: 'rating', width: '5.5rem', meta: 'stars', num: metaNum('rating') },
+  { id: 'rating', also: ['photos'], width: '5.5rem', meta: 'stars', num: metaNum('rating') },
   { id: 'abitrate', width: '6rem', r: true, meta: 'text' }, { id: 'samplerate', width: '6rem', r: true, meta: 'decimal' }, { id: 'channels', width: '5rem', meta: 'word' },
+  { id: 'disc', width: '4rem', r: true, meta: 'text' }, { id: 'bpm', width: '4rem', r: true, meta: 'num', num: metaNum('bpm') },
+  { id: 'bitdepth', width: '5rem', r: true, meta: 'text' }, { id: 'conductor', width: '8rem', meta: 'text' }, { id: 'lyricist', width: '8rem', meta: 'text' },
+  { id: 'label', width: '7rem', meta: 'text' }, { id: 'compilation', width: '6rem', meta: 'bool' },
+  { id: 'comment', also: ['photos', 'documents'], width: '9rem', meta: 'text' },
+  { id: 'copyright', also: ['photos', 'programs'], width: '9rem', meta: 'text' },
+  { id: 'initialkey', width: '4.5rem', meta: 'text' }, { id: 'mood', width: '6rem', meta: 'text' }, { id: 'encodedby', width: '7rem', meta: 'text' },
 ];
 const photos: Def[] = [
   { id: 'camera', width: '8rem', meta: 'text' }, { id: 'taken', width: '7.5rem', r: true, meta: 'date', num: metaNum('taken') },
@@ -130,13 +141,30 @@ const photos: Def[] = [
   { id: 'aperture', width: '4.5rem', r: true, meta: 'decimal' }, { id: 'exposure', width: '6rem', r: true, meta: 'decimal' },
   { id: 'iso', width: '4.5rem', r: true, meta: 'num', num: metaNum('iso') }, { id: 'flash', width: '6rem', meta: 'word' }, { id: 'place', width: '8rem', meta: 'text' },
   { id: 'orientation', width: '6rem', meta: 'word' }, { id: 'depth', width: '5rem', r: true, meta: 'text' }, { id: 'dpi', width: '5.5rem', r: true, meta: 'text' },
+  { id: 'keywords', also: ['documents'], width: '9rem', meta: 'text' }, { id: 'exposurebias', width: '5.5rem', r: true, meta: 'decimal' },
+  { id: 'exposureprogram', width: '8rem', meta: 'word' }, { id: 'metering', width: '7rem', meta: 'word' }, { id: 'whitebalance', width: '6.5rem', meta: 'word' },
+  { id: 'focal35', width: '6rem', r: true, meta: 'decimal' }, { id: 'lensmake', width: '7rem', meta: 'text' },
+  { id: 'maxaperture', width: '5.5rem', r: true, meta: 'decimal' }, { id: 'distance', width: '6rem', r: true, meta: 'decimal' },
+  { id: 'lightsource', width: '7rem', meta: 'word' }, { id: 'exifversion', width: '5rem', r: true, meta: 'text' },
 ];
 const documents: Def[] = [
   { id: 'pages', width: '4.5rem', r: true, meta: 'num', num: metaNum('pages') },
-  { id: 'author', width: '7rem', meta: 'text' }, { id: 'lastauthor', width: '8rem', meta: 'text' }, { id: 'doctitle', width: '9rem', meta: 'text' },
-  { id: 'subject', width: '8rem', meta: 'text' }, { id: 'words', width: '5rem', r: true, meta: 'int', num: metaNum('words') },
+  { id: 'author', also: ['photos'], width: '7rem', meta: 'text' }, { id: 'lastauthor', width: '8rem', meta: 'text' }, { id: 'doctitle', width: '9rem', meta: 'text' },
+  { id: 'subject', also: ['photos', 'mails'], width: '8rem', meta: 'text' }, { id: 'words', width: '5rem', r: true, meta: 'int', num: metaNum('words') },
   { id: 'lines', width: '5rem', r: true, meta: 'int', num: metaNum('lines') }, { id: 'encoding', width: '6.5rem', meta: 'text' },
-  { id: 'app', width: '8rem', meta: 'text' }, { id: 'encrypted', width: '5.5rem', meta: 'bool' },
+  { id: 'app', also: ['photos'], width: '8rem', meta: 'text' }, { id: 'encrypted', width: '5.5rem', meta: 'bool' },
+  { id: 'categories', width: '7rem', meta: 'text' }, { id: 'company', width: '7rem', meta: 'text' }, { id: 'manager', width: '7rem', meta: 'text' },
+  { id: 'contentcreated', width: '7.5rem', r: true, meta: 'date', num: metaNum('contentcreated') },
+  { id: 'lastsaved', width: '7.5rem', r: true, meta: 'date', num: metaNum('lastsaved') },
+  { id: 'printed', width: '7.5rem', r: true, meta: 'date', num: metaNum('printed') },
+  { id: 'edittime', width: '6rem', r: true, meta: 'duration', num: metaNum('edittime') },
+  { id: 'slides', width: '4.5rem', r: true, meta: 'num', num: metaNum('slides') }, { id: 'revision', width: '4.5rem', r: true, meta: 'num', num: metaNum('revision') },
+  { id: 'language', width: '5.5rem', meta: 'text' }, { id: 'template', width: '8rem', meta: 'text' },
+];
+const mails: Def[] = [
+  { id: 'sender', width: '9rem', meta: 'text' }, { id: 'recipients', width: '9rem', meta: 'text' }, { id: 'cc', width: '8rem', meta: 'text' },
+  { id: 'sent', width: '7.5rem', r: true, meta: 'date', num: metaNum('sent') }, { id: 'received', width: '7.5rem', r: true, meta: 'date', num: metaNum('received') },
+  { id: 'attachments', width: '5rem', r: true, meta: 'num', num: metaNum('attachments') }, { id: 'importance', width: '6rem', meta: 'word' },
 ];
 const archives: Def[] = [
   { id: 'unpacked', width: '7rem', r: true, meta: 'size', num: metaNum('unpacked') }, { id: 'ratio', width: '6rem', r: true, meta: 'text' },
@@ -147,6 +175,8 @@ const images: Def[] = [{ id: 'fs', width: '6rem', meta: 'text' }, { id: 'volume'
 const programs: Def[] = [
   { id: 'version', width: '5.5rem', r: true, meta: 'text' }, { id: 'vendor', width: '8rem', meta: 'text' },
   { id: 'arch', width: '6rem', meta: 'word' }, { id: 'signed', width: '5rem', meta: 'bool' },
+  { id: 'description', width: '9rem', meta: 'text' }, { id: 'product', width: '9rem', meta: 'text' },
+  { id: 'productversion', width: '6.5rem', r: true, meta: 'text' }, { id: 'origname', width: '9rem', meta: 'text' },
 ];
 const checksum: Def[] = [
   { id: 'sha256', width: '9rem', mono: true, meta: 'text' }, { id: 'crc32', width: '6rem', mono: true, meta: 'text' },
@@ -159,13 +189,15 @@ function specialOf(mode = '0664') {
   return [bits & 1 ? 'Sticky' : '', bits & 2 ? 'SGID' : '', bits & 4 ? 'SUID' : ''].filter(Boolean).join(', ');
 }
 
-const byGroup: Record<string, Def[]> = { general, storage, rights, media, video, music, photos, documents, archives, images, programs, checksum };
+const byGroup: Record<string, Def[]> = { general, storage, rights, media, video, music, photos, documents, mails, archives, images, programs, checksum };
 export const COLUMNS: Column[] = Object.entries(byGroup).flatMap(([group, defs]) => defs.map((d) => ({
   ...d,
   group,
   value: d.value ?? ((k: Entry) => fmtMeta(meta(k, d.id), d.meta!, d.id)),
 })));
 export const COL: Record<string, Column> = Object.fromEntries(COLUMNS.map((c) => [c.id, c]));
+// A group lists its own columns first and then those it shares with other groups.
+export const columnsOf = (group: string) => [...COLUMNS.filter((c) => c.group === group), ...COLUMNS.filter((c) => c.also?.includes(group))];
 export const DEFAULT_COLUMNS = ['name', 'size', 'modified'];
 export const columnLabel = (id: string) => t(`columns.${id}`);
 

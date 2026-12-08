@@ -107,6 +107,24 @@ func TestMetaLeavesOutWhatTheUserMayNotSee(t *testing.T) {
 	}
 }
 
+func TestMetaTakesEveryColumnAtOnce(t *testing.T) {
+	h, _ := router(t)
+	var cols []string
+	for c := range fields {
+		cols = append(cols, c)
+	}
+	for c := range derived {
+		cols = append(cols, c)
+	}
+	for c := range live {
+		cols = append(cols, c)
+	}
+	rec := call(t, h, "jdp", http.MethodPost, "/fs/meta", metaRequest{Paths: []string{"/mnt/user/fotos/DSCF0001.jpg"}, Columns: cols})
+	if rec.Code != http.StatusOK {
+		t.Errorf("status %d: %s", rec.Code, rec.Body)
+	}
+}
+
 func TestMetaRejectsHugeRequests(t *testing.T) {
 	h, _ := router(t)
 	rec := call(t, h, "jdp", http.MethodPost, "/fs/meta", metaRequest{Paths: make([]string, maxMetaPaths+1), Columns: []string{"camera"}})

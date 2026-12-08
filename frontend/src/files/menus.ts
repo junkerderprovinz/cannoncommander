@@ -6,7 +6,7 @@ import { t } from '@/i18n';
 import { newTab, usePanels } from '@/stores/panels';
 import { useUser } from '@/stores/user';
 import { addBookmark, copyInternalLink, unpin } from './bookmarks';
-import { COLUMN_GROUPS, COLUMNS, columnLabel, Columns } from './columns';
+import { COLUMN_GROUPS, columnLabel, Columns, columnsOf } from './columns';
 import { isDrive, panelPlace, renameDrive } from './driveNames';
 import { inArchive, join } from './paths';
 import { ratingItems } from './rating';
@@ -71,7 +71,7 @@ export function columnMenu(x: number, y: number) {
   menu(x, y, [
     ...COLUMN_GROUPS.map(([gr, g]) => ({
       label: t(`columnGroups.${gr}`), g,
-      sub: COLUMNS.filter((c) => c.group === gr && !c.fixed).map((c) => ({ label: columnLabel(c.id), checked: () => Columns.shown(path).includes(c.id), run: () => Columns.toggle(path, c.id) })),
+      sub: columnsOf(gr).filter((c) => !c.fixed).map((c) => ({ label: columnLabel(c.id), checked: () => Columns.shown(path).includes(c.id), run: () => Columns.toggle(path, c.id) })),
     })),
     '-',
     { label: t('ctx.chooseColumns'), g: 'IconSliders', run: () => run('columns') },

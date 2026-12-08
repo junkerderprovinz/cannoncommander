@@ -165,15 +165,16 @@ var mimes = map[string]string{
 	"sh": "application/x-sh", "js": "text/javascript", "ts": "text/typescript", "go": "text/x-go",
 }
 
-// dateMeta and sizeMeta are the metadata columns that compare as dates and
-// as sizes.
+// dateMeta, sizeMeta and spanMeta are the metadata columns that compare as
+// dates, as sizes and as spans of time.
 var (
-	dateMeta = set("accessed", "statchange", "taken")
+	dateMeta = set("accessed", "statchange", "taken", "released", "contentcreated", "lastsaved", "printed", "sent", "received")
 	sizeMeta = set("unpacked")
+	spanMeta = set("edittime")
 )
 
 // numericMeta are the metadata columns the list sorts as numbers.
-var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
+var numericMeta = set("accessed", "statchange", "duration", "vbitrate", "season", "episode", "track", "rating", "bpm", "released", "bitrate", "videotracks", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision", "sent", "received", "attachments", "taken", "iso", "pages", "words", "lines", "unpacked", "entries")
 
 // metaText is a metadata value as field tests compare it: words as their
 // codes, yes and no as such and numbers plain.
@@ -203,6 +204,9 @@ func metaColumn(id string) column {
 	}
 	if sizeMeta[id] {
 		c.unit = Bytes
+	}
+	if spanMeta[id] {
+		c.unit = secs
 	}
 	return c
 }
@@ -338,6 +342,12 @@ func withMeta(m map[string]column) map[string]column {
 		"aperture", "exposure", "iso", "flash", "place", "orientation", "depth", "dpi", "author", "lastauthor", "doctitle", "subject",
 		"words", "lines", "encoding", "app", "encrypted", "unpacked", "ratio", "entries", "method", "archcrypt", "fs", "volume",
 		"bootable", "version", "vendor", "arch", "signed", "crc32", "md5", "sha1",
+		"disc", "bpm", "bitdepth", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby",
+		"keywords", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance",
+		"lightsource", "exifversion", "director", "producer", "studio", "released", "bitrate", "chapters", "videotracks", "spherical",
+		"stereo3d", "categories", "company", "manager", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision",
+		"language", "template", "sender", "recipients", "cc", "sent", "received", "attachments", "importance", "description", "product",
+		"productversion", "origname",
 	} {
 		m[id] = metaColumn(id)
 	}
@@ -375,7 +385,7 @@ func (r *row) count() int {
 var labels = map[string]string{
 	"size": "Größe", "modified": "Geändert", "created": "Erstellt", "accessed": "Letzter Zugriff", "type": "Typ", "ext": "Endung",
 	"items": "Elemente", "path": "Ordner", "link": "Verknüpfungsziel", "owner": "Besitzer", "group": "Gruppe", "rights": "Rechte",
-	"octal": "Oktal", "dimensions": "Abmessungen", "duration": "Dauer", "artist": "Interpret", "album": "Album", "camera": "Kameramodell",
+	"octal": "Oktal", "dimensions": "Abmessungen", "duration": "Länge", "artist": "Interpret", "album": "Album", "camera": "Kameramodell",
 	"taken": "Aufgenommen", "pages": "Seiten", "sha256": "SHA-256", "disksize": "Größe auf Datenträger", "kind": "Art", "mime": "MIME-Typ",
 	"attributes": "Attribute", "statchange": "Statusänderung", "disk": "Laufwerk", "share": "Freigabe", "hardlinks": "Harte Links",
 	"inode": "Inode", "blocks": "Blöcke", "uid": "UID", "gid": "GID", "special": "Sonderrechte", "vcodec": "Videocodec",
@@ -389,6 +399,18 @@ var labels = map[string]string{
 	"unpacked": "Entpackte Größe", "ratio": "Kompressionsrate", "entries": "Dateien im Archiv", "method": "Packverfahren",
 	"archcrypt": "Passwortschutz", "fs": "Dateisystem", "volume": "Bezeichnung", "bootable": "Startfähig", "version": "Version",
 	"vendor": "Hersteller", "arch": "Architektur", "signed": "Signiert", "crc32": "CRC32", "md5": "MD5", "sha1": "SHA-1",
+	"disc": "Disc", "bpm": "BPM", "bitdepth": "Bittiefe", "conductor": "Dirigent", "lyricist": "Texter", "label": "Label",
+	"compilation": "Kompilation", "comment": "Kommentar", "copyright": "Copyright", "initialkey": "Tonart", "mood": "Stimmung",
+	"encodedby": "Codiert von", "keywords": "Stichwörter", "exposurebias": "Lichtwert", "exposureprogram": "Belichtungsprogramm",
+	"metering": "Messmethode", "whitebalance": "Weißabgleich", "focal35": "Brennweite (35 mm)", "lensmake": "Objektivhersteller",
+	"maxaperture": "Größte Blende", "distance": "Motivabstand", "lightsource": "Lichtquelle", "exifversion": "EXIF-Version",
+	"director": "Regie", "producer": "Produktion", "studio": "Studio", "released": "Erscheinungsdatum", "bitrate": "Gesamtbitrate",
+	"chapters": "Kapitel", "videotracks": "Videospuren", "spherical": "360 Grad", "stereo3d": "3D", "categories": "Kategorien",
+	"company": "Firma", "manager": "Vorgesetzter", "contentcreated": "Inhalt erstellt", "lastsaved": "Zuletzt gespeichert am",
+	"printed": "Zuletzt gedruckt", "edittime": "Bearbeitungszeit", "slides": "Folien", "revision": "Revision", "language": "Sprache",
+	"template": "Vorlage", "sender": "Von", "recipients": "An", "cc": "CC", "sent": "Gesendet", "received": "Empfangen",
+	"attachments": "Anhänge", "importance": "Wichtigkeit", "description": "Beschreibung", "product": "Produktname",
+	"productversion": "Produktversion", "origname": "Ursprünglicher Dateiname",
 }
 
 // aliases are words that read better than the column names.

@@ -4,7 +4,7 @@ import { prefs } from '@/core/prefs';
 import { t } from '@/i18n';
 import { shell } from '@/shell/state';
 import { createFixture, loadPrototype } from '../../scripts/fixture.js';
-import { COL, COLUMN_GROUPS, COLUMNS, Columns, columnLabel, DEFAULT_COLUMNS } from './columns';
+import { COL, COLUMN_GROUPS, COLUMNS, Columns, columnLabel, columnsOf, DEFAULT_COLUMNS } from './columns';
 import { toEntry } from './entries';
 import { join } from './paths';
 
@@ -33,8 +33,10 @@ const protoNode = (path: string, name: string) => {
 describe('columns', () => {
   it('has every column of the prototype, in its group and order', () => {
     expect(COLUMNS.length).toBe(protoColumns.length);
-    const order = (cols: { id: string; group: string }[], group: string) => cols.filter((c) => c.group === group).map((c) => c.id);
-    COLUMN_GROUPS.forEach(([id], i) => expect(order(COLUMNS, id)).toEqual(order(protoColumns, GROUP_NAMES[i]!)));
+    COLUMN_GROUPS.forEach(([id], i) => {
+      const proto = P.run<string[]>(`groupColumns(${JSON.stringify(GROUP_NAMES[i])}).map((c) => c.id)`);
+      expect(columnsOf(id).map((c) => c.id), id).toEqual(proto);
+    });
   });
 
   it.each(protoColumns.map((c) => [c.id, c] as const))('lays out %s like the prototype', (id, c) => {
@@ -43,6 +45,7 @@ describe('columns', () => {
     expect({ width: mine.width, min: mine.min, r: !!mine.r, mono: !!mine.mono, fixed: !!mine.fixed, sort: mine.sort, sortable: !!mine.num })
       .toEqual({ width: c.width, min: c.min, r: !!c.r, mono: !!c.mono, fixed: !!c.fixed, sort: c.sort, sortable: !!c.num });
     expect(t(`columnGroups.${mine.group}`)).toBe(c.group);
+    expect((mine.also ?? []).map((g) => t(`columnGroups.${g}`))).toEqual(c.also ?? []);
   });
 
   // The exported tree carries what the prototype showed after all its features; the column functions fill in the rest.

@@ -48,6 +48,28 @@ func init() {
 	migrate.Register(migrate.Index, migrate.SQL("meta/004_photo_rating",
 		`DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage))+` != 0`,
 	))
+	// The columns Explorer offers beyond the first ones. Files of the
+	// readers that fill them are read again.
+	migrate.Register(migrate.Index, migrate.SQL("meta/005_explorer_columns", append(addColumns(
+		"disc TEXT", "bpm INTEGER", "bitdepth TEXT", "conductor TEXT", "lyricist TEXT", "label TEXT", "compilation INTEGER",
+		"comment TEXT", "copyright TEXT", "initialkey TEXT", "mood TEXT", "encodedby TEXT",
+		"keywords TEXT", "exposurebias TEXT", "exposureprogram TEXT", "metering TEXT", "whitebalance TEXT", "focal35 TEXT",
+		"lensmake TEXT", "maxaperture TEXT", "distance TEXT", "lightsource TEXT", "exifversion TEXT",
+		"director TEXT", "producer TEXT", "studio TEXT", "released INTEGER", "bitrate INTEGER", "chapters INTEGER",
+		"videotracks INTEGER", "spherical INTEGER", "stereo3d INTEGER",
+		"categories TEXT", "company TEXT", "manager TEXT", "contentcreated INTEGER", "lastsaved INTEGER", "printed INTEGER",
+		"edittime INTEGER", "slides INTEGER", "revision INTEGER", "language TEXT", "template TEXT",
+		"sender TEXT", "recipients TEXT", "cc TEXT", "sent INTEGER", "received INTEGER", "attachments INTEGER", "importance TEXT",
+		"description TEXT", "product TEXT", "productversion TEXT", "origname TEXT",
+	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage|gTags|gAV|gPaged|gOffice|gProgram))+` != 0`)...))
+}
+
+func addColumns(defs ...string) []string {
+	out := make([]string, len(defs))
+	for i, d := range defs {
+		out[i] = `ALTER TABLE meta_cache ADD COLUMN ` + d
+	}
+	return out
 }
 
 // fieldNames is the order of the field columns in every query.

@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"os"
 	"regexp"
 	"strconv"
 )
@@ -229,28 +228,4 @@ func tiffStars(r io.ReaderAt) (stars int, ok bool) {
 		}
 	}
 	return exif, found
-}
-
-// photoRating reads the stars of a JPEG or a TIFF based picture. XMP comes
-// before EXIF, as in Windows.
-func photoRating(f *os.File, ext string) int {
-	if _, err := f.Seek(0, io.SeekStart); err != nil {
-		return 0
-	}
-	if ext != "jpg" && ext != "jpeg" {
-		stars, _ := tiffStars(f)
-		return stars
-	}
-	segs, err := jpegSegments(bufio.NewReader(f))
-	if err != nil {
-		return 0
-	}
-	for _, s := range segs {
-		if p, ok := xmpPacket(s); ok {
-			if stars, ok := xmpStars(p); ok {
-				return stars
-			}
-		}
-	}
-	return exifStars(segs)
 }

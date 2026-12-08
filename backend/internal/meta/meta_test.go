@@ -189,23 +189,40 @@ func TestPackagesTellVersionAndVendor(t *testing.T) {
 	}
 }
 
-func TestVersionResourceStrings(t *testing.T) {
+// versionResource lays out StringFileInfo values the way compilers write
+// them: a UTF-16 key padded to four bytes, then its UTF-16 text.
+func versionResource(pairs ...[2]string) []byte {
 	var rsrc []byte
-	for _, kv := range [][2]string{{"CompanyName", "VideoLAN"}, {"ProductVersion", "3.0.21.0"}} {
+	for _, kv := range pairs {
 		rsrc = append(rsrc, make([]byte, 6)...)
-		rsrc = append(rsrc, utf16le(kv[0]+"\x00")...)
-		for len(rsrc)%4 != 0 {
-			rsrc = append(rsrc, 0)
-		}
-		rsrc = append(rsrc, utf16le(kv[1]+"\x00")...)
-		for len(rsrc)%4 != 0 {
-			rsrc = append(rsrc, 0)
+		for _, s := range kv {
+			rsrc = append(rsrc, utf16le(s+"\x00")...)
+			for len(rsrc)%4 != 0 {
+				rsrc = append(rsrc, 0)
+			}
 		}
 	}
-	got := versionStrings(rsrc)
+	return rsrc
+}
+
+func TestVersionResourceStrings(t *testing.T) {
+	got := versionStrings(versionResource([2]string{"CompanyName", "VideoLAN"}, [2]string{"ProductVersion", "3.0.21.0"}))
 	if got["CompanyName"] != "VideoLAN" || cleanVersion(got["ProductVersion"]) != "3.0.21" {
 		t.Errorf("got %v", got)
 	}
+}
+
+func TestVersionResourceNamesTheProduct(t *testing.T) {
+	rec := Record{}
+	versionColumns(versionResource(
+		[2]string{"CompanyName", "VideoLAN"}, [2]string{"FileDescription", "VLC media player"}, [2]string{"FileVersion", "3.0.21"},
+		[2]string{"LegalCopyright", "Copyright © 1996-2024 VideoLAN and VLC Authors"}, [2]string{"OriginalFilename", "vlc.exe"},
+		[2]string{"ProductName", "VLC media player"}, [2]string{"ProductVersion", "3, 0, 21, 0"},
+	), rec)
+	expect(t, Values(rec), Values{
+		"version": "3.0.21", "vendor": "VideoLAN", "description": "VLC media player", "product": "VLC media player",
+		"productversion": "3.0.21.0", "copyright": "Copyright © 1996-2024 VideoLAN and VLC Authors", "origname": "vlc.exe",
+	})
 }
 
 func TestChecksumsOfSmallFiles(t *testing.T) {
@@ -321,16 +338,17 @@ func TestMediaThroughFFprobe(t *testing.T) {
 	film := filepath.Join(dir, "Testfilm (2026).mkv")
 	ffmpeg(t, "-f", "lavfi", "-i", "testsrc=size=320x240:rate=25", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000",
 		"-t", "2", "-c:v", "mpeg4", "-c:a", "aac", "-ac", "2", "-metadata:s:a:0", "language=deu", film)
-	expect(t, valuesOf(t, s, film, "duration", "dimensions", "vcodec", "framerate", "acodec", "audiotracks", "hdr", "aspect", "channels", "samplerate"), Values{
+	expect(t, valuesOf(t, s, film, "duration", "dimensions", "vcodec", "framerate", "acodec", "audiotracks", "hdr", "aspect", "channels", "samplerate", "videotracks", "chapters", "stereo3d"), Values{
 		"duration": int64(2), "dimensions": "320 × 240", "vcodec": "MPEG-4", "framerate": "25 fps", "acodec": "AAC",
 		"audiotracks": "de", "hdr": "SDR", "aspect": "4:3", "channels": "stereo", "samplerate": "48 kHz",
+		"videotracks": int64(1), "chapters": false, "stereo3d": false,
 	})
 	song := filepath.Join(dir, "01 Lied.flac")
 	ffmpeg(t, "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100", "-t", "3", "-ac", "1",
 		"-metadata", "artist=Kevin MacLeod", "-metadata", "title=Calming", "-metadata", "album=Ruhe", "-metadata", "track=4", "-metadata", "date=2019", song)
-	expect(t, valuesOf(t, s, song, "duration", "artist", "title", "album", "track", "year", "acodec", "samplerate", "channels"), Values{
+	expect(t, valuesOf(t, s, song, "duration", "artist", "title", "album", "track", "year", "acodec", "samplerate", "channels", "bitdepth"), Values{
 		"duration": int64(3), "artist": "Kevin MacLeod", "title": "Calming", "album": "Ruhe", "track": int64(4), "year": int64(2019),
-		"acodec": "FLAC", "samplerate": "44.1 kHz", "channels": "mono",
+		"acodec": "FLAC", "samplerate": "44.1 kHz", "channels": "mono", "bitdepth": "16 Bit",
 	})
 }
 

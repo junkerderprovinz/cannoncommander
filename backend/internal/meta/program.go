@@ -58,12 +58,21 @@ func readPE(p string, rec Record) error {
 	rec["signed"] = len(dirs) > pe.IMAGE_DIRECTORY_ENTRY_SECURITY && dirs[pe.IMAGE_DIRECTORY_ENTRY_SECURITY].Size > 0
 	if s := pf.Section(".rsrc"); s != nil {
 		if data, err := s.Data(); err == nil {
-			info := versionStrings(data)
-			rec["version"] = cleanVersion(firstOf(info["ProductVersion"], info["FileVersion"]))
-			rec["vendor"] = info["CompanyName"]
+			versionColumns(data, rec)
 		}
 	}
 	return nil
+}
+
+func versionColumns(rsrc []byte, rec Record) {
+	info := versionStrings(rsrc)
+	rec["version"] = cleanVersion(firstOf(info["ProductVersion"], info["FileVersion"]))
+	rec["vendor"] = info["CompanyName"]
+	rec["description"] = info["FileDescription"]
+	rec["product"] = info["ProductName"]
+	rec["productversion"] = strings.ReplaceAll(strings.ReplaceAll(info["ProductVersion"], ", ", "."), ",", ".")
+	rec["copyright"] = info["LegalCopyright"]
+	rec["origname"] = info["OriginalFilename"]
 }
 
 func firstOf(s ...string) string {
@@ -90,7 +99,7 @@ func cleanVersion(v string) string {
 // followed by its UTF-16 text, which is how every compiler writes them.
 func versionStrings(rsrc []byte) map[string]string {
 	out := map[string]string{}
-	for _, key := range []string{"CompanyName", "ProductVersion", "FileVersion"} {
+	for _, key := range []string{"CompanyName", "ProductVersion", "FileVersion", "FileDescription", "ProductName", "LegalCopyright", "OriginalFilename"} {
 		needle := utf16le(key + "\x00")
 		i := bytes.Index(rsrc, needle)
 		if i < 0 {

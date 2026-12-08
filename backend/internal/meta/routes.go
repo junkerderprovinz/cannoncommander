@@ -21,7 +21,7 @@ import (
 // sort by a metadata column for the whole folder.
 const (
 	maxMetaPaths   = 5000
-	maxMetaColumns = 100
+	maxMetaColumns = 200
 	metaBudget     = 25 * time.Second
 	maxRatePaths   = 1000
 )

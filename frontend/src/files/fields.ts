@@ -12,7 +12,7 @@ export const FIELD_IDS = [...new Set([...Object.keys(de.columns), ...Object.keys
 // German words the server also takes for its fields.
 const ALIASES: Record<string, string> = {
   kamera: 'camera', interpret: 'artist', kunstler: 'artist', kuenstler: 'artist', datum: 'modified', geaendert: 'modified',
-  lange: 'duration', laenge: 'duration', groesse: 'size', hoehe: 'height',
+  lange: 'duration', laenge: 'duration', dauer: 'duration', groesse: 'size', hoehe: 'height',
 };
 
 // The codes of the columns that show words, each with the key of its word.
@@ -21,12 +21,14 @@ export const WORDS: Record<string, Record<string, string>> = {
   type: { folder: 'kinds.folder', link: 'kinds.link', ...codes(Object.keys(de.types), (c) => `types.${c}`) },
   kind: codes(['folder', 'image', 'video', 'music', 'archive', 'disk', 'document', 'text', 'code', 'other'], (c) => `groups.${c}`),
   ...Object.fromEntries(Object.entries(META_WORDS).map(([id, list]) => [id, codes(list, (c) => `metaValues.${id}.${c}`)])),
-  ...Object.fromEntries(['encrypted', 'archcrypt', 'bootable', 'signed'].map((id) => [id, { yes: 'files.yes', no: 'files.no' }])),
+  ...Object.fromEntries(['encrypted', 'archcrypt', 'bootable', 'signed', 'compilation', 'chapters', 'spherical', 'stereo3d']
+    .map((id) => [id, { yes: 'files.yes', no: 'files.no' }])),
 };
-const DATES = new Set(['modified', 'created', 'accessed', 'statchange', 'taken']);
+const DATES = new Set(['modified', 'created', 'accessed', 'statchange', 'taken', 'released', 'contentcreated', 'lastsaved', 'printed', 'sent', 'received']);
 const SIZES = new Set(['size', 'disksize', 'unpacked']);
 const NUMBERS = new Set(['width', 'height', 'duration', 'year', 'season', 'episode', 'track', 'iso', 'pages', 'words', 'lines',
-  'entries', 'items', 'hardlinks', 'inode', 'blocks', 'uid', 'gid', 'vbitrate']);
+  'entries', 'items', 'hardlinks', 'inode', 'blocks', 'uid', 'gid', 'vbitrate', 'bpm', 'bitrate', 'videotracks', 'edittime', 'slides',
+  'revision', 'attachments']);
 const COMPARE = new Set(['<', '>', '<=', '>=']);
 const UNITS: [string, string][] = [['byte', 'B'], ['kilobyte', 'KB'], ['megabyte', 'MB'], ['gigabyte', 'GB'], ['terabyte', 'TB']];
 const DAY = 86400000;

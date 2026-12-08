@@ -39,6 +39,7 @@ const (
 	gDisk
 	gProgram
 	gSums
+	gMail
 )
 
 // SumsLimit is the largest file whose checksums fs/meta works out while the
@@ -60,15 +61,16 @@ type reader struct {
 // readers in the order their values win: tags before the stream reader,
 // so a song's title comes from its tags rather than from the container.
 var readers = []reader{
-	{gImage, imageExts, []string{"width", "height", "camera", "make", "lens", "focal", "aperture", "exposure", "iso", "flash", "taken", "lat", "lon", "orientation", "depth", "dpi", "rating"}, readImage},
-	{gTags, taggedExts, []string{"artist", "album", "title", "albumartist", "track", "year", "genre", "composer", "rating"}, readTags},
-	{gAV, union(videoExts, audioExts), []string{"width", "height", "duration", "vcodec", "acodec", "framerate", "vbitrate", "aspect", "hdr", "audiotracks", "subtitles", "abitrate", "samplerate", "channels", "title", "year", "artist", "album"}, readAV},
-	{gPaged, pagedExts, []string{"pages", "author", "doctitle", "subject", "app", "encrypted"}, readPaged},
-	{gOffice, officeExts, []string{"pages", "words", "author", "lastauthor", "doctitle", "subject", "app", "encrypted"}, readOffice},
+	{gImage, imageExts, []string{"width", "height", "camera", "make", "lens", "focal", "aperture", "exposure", "iso", "flash", "taken", "lat", "lon", "orientation", "depth", "dpi", "title", "subject", "author", "comment", "copyright", "keywords", "app", "rating", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance", "lightsource", "exifversion"}, readImage},
+	{gTags, taggedExts, []string{"artist", "album", "title", "albumartist", "track", "year", "genre", "composer", "rating", "disc", "bpm", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby"}, readTags},
+	{gAV, union(videoExts, audioExts), []string{"width", "height", "duration", "vcodec", "acodec", "framerate", "vbitrate", "aspect", "hdr", "audiotracks", "subtitles", "abitrate", "samplerate", "channels", "bitdepth", "title", "year", "artist", "album", "director", "producer", "studio", "released", "bitrate", "chapters", "videotracks", "spherical", "stereo3d"}, readAV},
+	{gPaged, pagedExts, []string{"pages", "author", "doctitle", "subject", "app", "encrypted", "keywords", "contentcreated", "lastsaved"}, readPaged},
+	{gOffice, officeExts, []string{"pages", "words", "author", "lastauthor", "doctitle", "subject", "app", "encrypted", "categories", "keywords", "comment", "company", "manager", "contentcreated", "lastsaved", "printed", "edittime", "slides", "revision", "language", "template"}, readOffice},
 	{gText, textExts, []string{"lines", "words", "encoding"}, readText},
 	{gArchive, archiveExts, []string{"unpacked", "entries", "method", "archcrypt"}, readArchive},
 	{gDisk, diskExts, []string{"fs", "volume", "bootable"}, readDisk},
-	{gProgram, programExts, []string{"version", "vendor", "arch", "signed"}, readProgram},
+	{gProgram, programExts, []string{"version", "vendor", "arch", "signed", "description", "product", "productversion", "copyright", "origname"}, readProgram},
+	{gMail, mailExts, []string{"sender", "recipients", "cc", "subject", "sent", "received", "attachments", "importance"}, readMail},
 	{gSums, nil, []string{"sha256", "crc32", "md5", "sha1"}, readSums},
 }
 

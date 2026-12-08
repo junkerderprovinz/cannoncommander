@@ -1058,21 +1058,31 @@ components:
             type: string
         columns:
           type: array
-          maxItems: 100
+          maxItems: 200
           description: |
             Column ids of the list. Photos: dimensions, camera, make, lens,
             focal, aperture, exposure, iso, flash, taken, place,
-            orientation, depth, dpi. Film and music: duration, vcodec,
-            acodec, framerate, vbitrate, aspect, hdr, audiotracks,
-            subtitles, season, episode, artist, album, title, albumartist,
-            track, year, genre, composer, rating, abitrate, samplerate,
-            channels. A photo's rating comes as rating too.
-            Documents: pages, author, lastauthor, doctitle, subject, words,
-            lines, encoding, app, encrypted. Archives: unpacked, ratio,
-            entries, method, archcrypt. Disk images: fs, volume, bootable.
-            Programs: version, vendor, arch, signed. Checksums: sha256,
-            crc32, md5, sha1. From the file system: accessed, statchange,
-            disk.
+            orientation, depth, dpi, title, subject, author, comment,
+            copyright, keywords, app, rating, exposurebias,
+            exposureprogram, metering, whitebalance, focal35, lensmake,
+            maxaperture, distance, lightsource, exifversion. Film and
+            music: duration, vcodec, acodec, framerate, vbitrate, aspect,
+            hdr, audiotracks, subtitles, season, episode, director,
+            producer, studio, released, bitrate, chapters, videotracks,
+            spherical, stereo3d, artist, album, title, albumartist, track,
+            year, genre, composer, abitrate, samplerate, channels, disc,
+            bpm, bitdepth, conductor, lyricist, label, compilation,
+            comment, copyright, initialkey, mood, encodedby. Documents:
+            pages, author, lastauthor, doctitle, subject, words, lines,
+            encoding, app, encrypted, keywords, comment, categories,
+            company, manager, contentcreated, lastsaved, printed, edittime,
+            slides, revision, language, template. Mails: sender,
+            recipients, cc, subject, sent, received, attachments,
+            importance. Archives: unpacked, ratio, entries, method,
+            archcrypt. Disk images: fs, volume, bootable. Programs:
+            version, vendor, arch, signed, description, product,
+            productversion, copyright, origname. Checksums: sha256, crc32,
+            md5, sha1. From the file system: accessed, statchange, disk.
           items:
             type: string
           example: [dimensions, camera, taken, place]
@@ -1084,14 +1094,21 @@ components:
           type: object
           description: |
             Per path as asked, the columns that have a value. Numbers are
-            bytes for unpacked, milliseconds since 1970 for taken, accessed
-            and statchange, whole seconds for duration, kBit/s for vbitrate
-            and plain figures for the rest. Booleans answer yes or no
-            columns. Words are codes for the client to name in its language:
-            orientation is landscape, portrait or square, flash fired or off,
-            channels mono, stereo, a layout such as 5.1 or a count, method
-            none for stored entries or a number for an unknown zip method,
-            arch all for packages that run anywhere. audiotracks and
+            bytes for unpacked, milliseconds since 1970 for taken, accessed,
+            statchange, released, contentcreated, lastsaved, printed, sent
+            and received, whole seconds for duration and edittime, kBit/s
+            for vbitrate and bitrate and plain figures for the rest.
+            Booleans answer yes or no columns. Words are codes for the
+            client to name in its language: orientation is landscape,
+            portrait or square, flash fired or off, channels mono, stereo,
+            a layout such as 5.1 or a count, method none for stored entries
+            or a number for an unknown zip method, arch all for packages
+            that run anywhere, exposureprogram manual, normal, aperture,
+            shutter, creative, action, portrait or landscape, metering
+            average, center, spot, multispot, pattern or partial,
+            whitebalance auto or manual, lightsource daylight, fluorescent,
+            tungsten, flash, fine, cloudy, shade, standard or other,
+            importance high, normal or low. audiotracks and
             subtitles list two letter language codes where there is one,
             und for a track that names none. Numbers inside text, such as
             23.976 fps or f/2.8, have a decimal point.
