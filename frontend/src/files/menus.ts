@@ -9,6 +9,7 @@ import { addBookmark, copyInternalLink, unpin } from './bookmarks';
 import { COLUMN_GROUPS, COLUMNS, columnLabel, Columns } from './columns';
 import { isDrive, panelPlace, renameDrive } from './driveNames';
 import { inArchive, join } from './paths';
+import { ratingItems } from './rating';
 
 // A drive is offered for renaming only where its name can be typed, at the place given.
 export function folderItems(path: string, at = ''): MenuItem[] {
@@ -50,7 +51,7 @@ export function rowMenu(x: number, y: number, shift = false) {
     'clipCut', 'clipCopy', 'copy', 'move', 'rename', 'copyPath', ...folder.filter((it) => it.id === 'folderLink'), '-',
     'share', 'collect', 'download', 'pack', ...(file?.archive || sel[0]?.kind === 'arch' ? ['unpack', 'testArchive'] : []), 'checksum',
     ...(sel.length === 2 && sel.every((k) => !k.dir) ? ['diff'] : []), 'symlink', 'hardlink', 'createShortcut', '-',
-    ...rowExtras.flatMap((fn) => fn(sel, tab.path)), '-', 'fixPerms', '-', 'delete', '-', 'props',
+    ...rowExtras.flatMap((fn) => fn(sel, tab.path)), ...ratingItems(sel, tab.path), '-', 'fixPerms', '-', 'delete', '-', 'props',
   ];
   open('row', items, { x, y, shift });
 }

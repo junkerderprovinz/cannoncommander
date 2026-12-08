@@ -281,6 +281,14 @@
     "internalLink": "Internen Link kopieren",
     "addBookmark": "Als Verknüpfung anlegen"
   },
+  "rating": {
+    "menu": "Bewertung",
+    "stars": { "one": "{n} Stern", "other": "{n} Sterne" },
+    "remove": "Entfernen",
+    "clear": "Bewertung entfernen",
+    "kept": { "one": "{names} behält die alte Bewertung", "other": "{n} Dateien behalten die alte Bewertung: {names}" },
+    "keptWhy": "{kept}. {why}"
+  },
   "side": {
     "bookmarks": "Verknüpfungen",
     "tree": "Ordnerbaum",
@@ -529,6 +537,10 @@
     "noLink": "Diesen Link gibt es nicht",
     "noMupdf": "Seiten lassen sich nicht zeichnen, weil MuPDF fehlt",
     "noOffice": "Es ist kein Office-Server eingerichtet",
+    "noFFmpeg": "Dafür braucht es ffmpeg, und das ist nicht installiert",
+    "notRateable": "Dieses Format hat keinen Platz für eine Bewertung",
+    "oggCover": "In Ogg und Opus mit Cover kann ffmpeg keine Bewertung schreiben, ohne das Cover zu verlieren",
+    "tagsUnreadable": "Die Tags der Datei lassen sich nicht lesen",
     "noPage": "Diese Seite gibt es nicht, oder sie lässt sich nicht zeichnen",
     "noPages": "Diese Datei hat keine Seiten zum Zeigen",
     "noPasskey": "Diesen Passkey gibt es nicht",

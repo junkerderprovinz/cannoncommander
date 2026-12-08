@@ -45,6 +45,8 @@ export interface FsTree { path: string; items: TreeItem[] }
 // figures as the column says; booleans are yes or no; text arrives ready to show.
 export interface FsMetaRequest { paths: string[]; columns: string[] }
 export interface FsMeta { items: Record<string, Record<string, string | number | boolean | null>> }
+// fs/rating answers with the files that got the stars and, with a code, those that kept their old rating.
+export interface FsRating { rated: string[]; failed: { path: string; code?: string; detail: string }[] }
 export interface FsText { text: string; encoding?: string }
 // A hit carries the folder it was found in.
 export interface SearchHit extends FsItem { at: string }
