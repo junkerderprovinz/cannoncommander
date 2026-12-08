@@ -43,45 +43,55 @@ func readTags(_ context.Context, _ *Service, f File, rec Record) error {
 }
 
 // rating gives a song's stars from one to five, or 0 when it has none.
-// Players write it in different places and on different scales.
+// Players write it in different places and on different scales. Where a song
+// holds several, Explorer's POPM frame wins, then the other players' frames
+// and the RATING comment, then FMPS_RATING.
 func rating(raw map[string]any) int {
+	best, rank := 0, 0
 	for k, v := range raw {
+		stars, at := 0, 0
 		switch {
 		case k == "POPM" || strings.HasPrefix(k, "POPM_") || k == "POP" || strings.HasPrefix(k, "POP_"):
-			if r := popularimeter(v); r > 0 {
-				return r
+			var explorer bool
+			stars, explorer = popularimeter(v)
+			at = 2
+			if explorer {
+				at = 3
 			}
 		case k == "TXXX" || strings.HasPrefix(k, "TXXX_"):
 			if c, ok := v.(*audiotag.Comm); ok && strings.EqualFold(c.Description, "RATING") {
-				return scaled(c.Text)
+				stars, at = scaled(c.Text), 2
 			}
 		case k == "rating":
 			if s, ok := v.(string); ok {
-				return scaled(s)
+				stars, at = scaled(s), 2
 			}
 		case k == "fmps_rating":
 			if s, ok := v.(string); ok {
 				f, _ := strconv.ParseFloat(strings.TrimSpace(s), 64)
-				return clampStars(math.Round(f * 5))
+				stars, at = clampStars(math.Round(f*5)), 1
 			}
 		}
+		if stars > 0 && at > rank {
+			best, rank = stars, at
+		}
 	}
-	return 0
+	return best
 }
 
 // popularimeter reads the byte after the e-mail address of an ID3 POPM
 // frame. Its 255 steps fall to the stars the way Windows and most players
 // split them.
-func popularimeter(v any) int {
+func popularimeter(v any) (stars int, explorer bool) {
 	b, ok := v.([]byte)
 	if !ok {
-		return 0
+		return 0, false
 	}
 	i := bytes.IndexByte(b, 0)
 	if i < 0 || i+1 >= len(b) || b[i+1] == 0 {
-		return 0
+		return 0, false
 	}
-	return (int(b[i+1])+32)/64 + 1
+	return (int(b[i+1])+32)/64 + 1, string(b[:i]) == explorerEmail
 }
 
 // scaled reads a rating written as stars or as a percentage.
