@@ -6,7 +6,7 @@ Every release is written by hand. The full notes for each release are in
 
 ## v1.5.0 (2026-12-08)
 
-The app starts and opens folders sooner, the right-click menu is short with the rest on Shift, the quick look can leave the window, and the preview plays every video and shows Office and Adobe files.
+The app starts and opens folders sooner, the right-click menu is short with the rest on Shift, the quick look can leave the window, the preview plays every video and shows Office and Adobe files, and CannonCommander finds the office servers running next to it.
 
 ## ✨ Added
 
@@ -17,11 +17,35 @@ The app starts and opens folders sooner, the right-click menu is short with the 
 - **The quick look leaves the window.** In the desktop app on Windows and Linux it opens in a window of its own, so you can drag it anywhere on the screen or onto a second monitor.
 - **Every video plays.** Videos the built-in browser cannot play, such as old AVI, WMV or MPEG-2 files, are converted by ffmpeg while they play. If even that fails, the preview offers to open the file in your video player.
 - **Office files of every kind in the preview.** Besides docx, xlsx and pptx the preview reads doc, xls, ppt and rtf from Office 97 to 2003, the OpenDocument files odt, ods and odp, and the templates and macro files of Word, Excel and PowerPoint. In the browser build too.
-- **Adobe files in the preview.** PDF, Illustrator, EPS, PostScript, Photoshop (psd and psb), InDesign (indd and idml) and XD files show their pages or their own preview picture. Ghostscript, which now comes with the app on Windows, macOS and Linux and in the Flatpak, draws EPS and PostScript files that carry no preview.
+- **Adobe files in the preview.** PDF, Illustrator, EPS, PostScript, Photoshop (psd and psb), InDesign (indd and idml) and XD files show their pages or their own preview picture. Ghostscript, which comes with the app on Windows, macOS and Linux and in the Flatpak, draws EPS and PostScript files that carry no preview.
 - **Saved mails read like mails.** An eml or Outlook msg file shows its sender, recipients, time, attachments and text. Pictures from the web stay out, so no sender learns that you opened the mail.
 - **Columns for each folder.** The name moves like any other column, so in a music folder the track number can stand before it. Columns you change in a folder stay with it and pass on to its subfolders, as in Explorer. A right click on the header gives them to this folder and all its subfolders, to every folder, or resets the folder's own.
 - **Ratings for music.** A rating column in the music group shows a song's stars. It reads the stars Explorer, MusicBee, MediaMonkey or foobar2000 wrote into the file, and the search finds them with `rating:>=4`.
+- **CannonCommander finds your office server.** The Office card under Settings › Integrations lists the OnlyOffice, Euro-Office and Collabora containers it finds through the Docker socket, and Connect takes over the address and, for OnlyOffice and Euro-Office, the JWT secret, tests the connection and saves it. Without the socket, as in the desktop app, in a Proxmox container or on umbrelOS, Look for an office server asks the one machine you name on the ports office servers usually use. The [office guide](https://github.com/junkerderprovinz/cannoncommander/blob/main/docs/integrations/office.md) explains which address it picks and what to do for Collabora.
+- **A saved search runs below the folder you open it in.** Save `*.mkv` once and it lists the videos below whichever folder the panel shows, with its own hits for each folder. Opened from another view or inside an archive, it goes to the folder it was saved in.
+- **Moving files offers Replace first when a name is taken.** What you move usually comes to take the place of what is there. Copying still offers Keep both first.
+- **Light, Icons and Layout under Settings › Appearance.** Light picks how light falls on cards and buttons (Off, Edge or Glow), Icons draws every icon filled or as lines, and Layout shows the settings on cards or lays the groups flat on the page. CannonCommander saves them with your other settings.
+- **The README covers Synology, QNAP and UGREEN.** It explains where compose.yaml goes in Container Manager, Container Station and the UGOS Docker app, which folders to hand over, which user IDs to set, and what to drop if your NAS refuses the lines for remote storage.
 - **Donations the way every app of mine takes them.** Coffee, PayPal and crypto open the same windows as in my other apps. The crypto window offers Lightning under Bitcoin and shows a QR code for every address, and PayPal's buttons appear inside the app.
+
+## 🎨 Design
+
+- **GlimStone 5.0.5.** The ground, the cards and the text take stone tones with a hint of your accent colour, cards, fields and menus lose their frames, and buttons in a state colour are soft washes. The warnings in the copy and permission windows sit on the same orange wash, and a disabled control dims its words instead of fading out.
+- **The typeface ships with the app.** CannonCommander uses IBM Plex Sans, with Noto Sans for Arabic, Hebrew and Thai, and loads no font from Google.
+- **The settings stand in four groups: Personal, Files, Access and System.** With cards (Settings › Appearance › Layout) the pages stay a column of tiles that you drag into your own order, or move with Alt and the arrow keys. Without cards they are a list under the group titles, and on a phone the list and the page take turns. The column and the page scroll on their own, so the last tiles stay in reach on a long page. Only the open tile carries the accent colour, and the others keep a grey icon until you point at them.
+- **Every row in a settings list shows one action and a More button.** Sources, shares, users, groups, access rules and the MCP keys keep the action you come for, such as Edit or Copy link, in view and put the rest under More actions. Under the pointer both stand off the row, with Sunflower and the other light accents too.
+- **The Security tab looks like your connections.** Tokens, passkeys, sessions and sign-in services show the service's logo or the kind's glyph on a tile, the name over a quiet line, and the buttons at the end. A long name wraps instead of being cut off. The password question is a switch in the password card, and a sign-in service's switch sits at the end of its name's line.
+- **Empty cards look like an empty list.** Without a password, the password card says "No password yet" over Set a password, and two-factor that is off says "Not set up yet" over Set up.
+- **The open place in the sidebar and the folder tree takes the accent colour.** Marked files keep their soft wash, since a list often has dozens of them.
+- **Large symbols on cards.** In the card view a folder or file without a picture shows its symbol large, with no tile behind it.
+- **A quieter pin.** Files kept on the device get a small grey pin, which draws less attention than the green one.
+- **Unpack sits right below Pack** in the context menu, and Properties is always the last entry.
+- **The Info page as in my other apps.** Version, Components, Help and About are GlimStone's cards. Version numbers read as plain text and only light up under the pointer.
+- **A quick look without a frame.** Its name bar and the controls of songs and films only show while the pointer is over it.
+- **A song's quick look is as narrow as its cover.** The cover fills the window, and the waveform below it is just as wide. Pull the top or bottom edge to make it larger, and the width follows.
+- **Wide, low pack and unpack windows.** One line at the top shows what is packed or unpacked and where it lands, with the options in two columns below and no section labels.
+- **The More button in the text editor stands on a fill like the buttons beside it.** On a narrow window it shrinks to the symbol, as Find does.
+- **The installer follows PommelPorter 1.3.1.** Its window takes GlimStone 5.0.5, with the same stone and typeface as the app, and a folder with spaces after `/D=` installs where it should.
 
 ## ⚡ Improved
 
@@ -33,17 +57,13 @@ The app starts and opens folders sooner, the right-click menu is short with the 
 - **A quicker start on Windows.** At startup the app skips network drives when it looks for its own data folder. With a cold network cache that search held the window back for up to 50 seconds.
 - **A slow start says why.** If the server is not ready after ten seconds, the log records what it is waiting for.
 - **One update switch.** The version card has a single switch, Update automatically. The Docker image still looks for a new version when you open Info and shows it there.
-- **Built on GlimStone 5.0.5.**
-
-## 🎨 Design
-
-- **Large symbols on cards.** In the card view a folder or file without a picture shows its symbol large, with no tile behind it.
-- **A quieter pin.** Files kept on the device get a small grey pin, which draws less attention than the green one.
-- **Unpack sits right below Pack** in the context menu, and Properties is always the last entry.
-- **The Info page as in my other apps.** Version, Components, Help and About are GlimStone's cards. Version numbers read as plain text and only light up under the pointer.
-- **A quick look without a frame.** Its name bar and the controls of songs and films only show while the pointer is over it.
-- **A song's quick look is as narrow as its cover.** The cover fills the window, and the waveform below it is just as wide. Pull the top or bottom edge to make it larger, and the width follows.
-- **Wide, low pack and unpack windows.** One line at the top shows what is packed or unpacked and where it lands, with the options in two columns below and no section labels.
+- **The file index needs much less memory.** After a full scan each indexed folder takes about a third of the memory it used to, and the index stops growing while the scans work through the shares. On a server with three million folders that frees several hundred megabytes.
+- **Full scans leave unchanged files closed.** A file whose size and time haven't changed since the last scan keeps the type the index already knows, so a full scan doesn't read its first bytes again. On a share of millions of Storj pieces, whose ending CannonCommander doesn't recognise, that reading made a full pass take longer than a day.
+- **The cache of resolved paths has a limit.** CannonCommander remembers up to 10,000 real paths and lets the one it used least recently go first, so a client that walks a whole share can't make it grow without end.
+- **The office probe stays on the host it was given.** A test or a search that an office server answers with a redirect to another machine counts as no answer, so the JWT secret never travels to a host you didn't name.
+- **The sign-in comes from ParleyPort 1.4.9.** The kit has no version of its own, so CannonCommander follows ParleyPort's releases. It carries go-jose 4.1.9, the fix ParleyPort asks sign-in services to take.
+- **A steadier Flatpak build.** The build installs the GNOME SDK for its own user instead of updating the copy in the build image, where the update could fail with "Invalid cross-device link".
+- **Fresh building blocks.** The image moves to Alpine 3.25, golang.org/x/crypto to 0.60.0, go-oidc to 3.22.0, modernc.org/sqlite to 1.64.0, afero to 1.16.1 and go-systemd to 22.8.0, with minor updates for the web interface.
 
 ## 🐛 Fixed
 
@@ -53,176 +73,28 @@ The app starts and opens folders sooner, the right-click menu is short with the 
 - **Administrator rights for folders you cannot open.** Copying or moving a folder with a sub-folder that only an administrator may list kept offering administrator rights without Windows ever asking. The app asks Windows once and copies the folder. If administrator rights cannot reach a file either, it says so.
 - **Folders another program holds open.** When a program keeps something inside a folder open, as the NVIDIA app does with a folder in Videos, deleting the folder used to ask for administrator rights that could not help. The app now says that another program has it open.
 - **Office and Adobe files that cannot be shown** get a short note instead of the hex view, and the preview knows again how many pages a document has.
-- **TIFF files show in the preview** again, in the quick look window too. Camera pictures of 100 MB and more get a preview and a thumbnail as well, because the app now goes by the number of pixels, not the file size. Print files in CMYK, scans with fax or JPEG compression and stitched panoramas of up to 260 megapixels are drawn by ffmpeg.
+- **TIFF files show in the preview** again, in the quick look window too. Camera pictures of 100 MB and more get a preview and a thumbnail as well, because the app goes by the number of pixels, not the file size. Print files in CMYK, scans with fax or JPEG compression and stitched panoramas of up to 260 megapixels are drawn by ffmpeg.
 - **The quick look window keeps the size you give it.** Pulling its edge no longer makes it jump back.
 - **The first quick look after a start shows in front.** It opened behind the main window until that was clicked.
-- **Ctrl+click keeps the first file.** Clicking one file and then Ctrl+clicking another now marks both.
+- **Ctrl+click keeps the first file.** Clicking one file and then Ctrl+clicking another marks both.
 - **PDF previews on older Linux systems.** The mutool that comes with the AppImage was built on too new a system and did not start on Ubuntu 22.04 and other systems of its age. It is now built there.
-
-## v1.4.12 (2026-12-06)
-
-CannonCommander moves to ParleyPort 1.4.9, and the Flatpak builds against its own copy of the GNOME SDK.
-
-## ⚡ Improved
-
-- **The sign-in comes from ParleyPort 1.4.9.** Its one fix is for the fortress, which CannonCommander does not use, so signing in works just as before.
-- **A steadier Flatpak build.** The build installs the GNOME SDK for its own user instead of updating the copy in the build image, where the update could fail with "Invalid cross-device link".
-- **The installer follows PommelPorter 1.3.1.** Its window takes GlimStone 5.0.5 and looks just as before.
-- **Fresh building blocks.** The image moves to Alpine 3.25 and golang.org/x/crypto to 0.60.0.
-
-## v1.4.11 (2026-12-05)
-
-CannonCommander moves to ParleyPort 1.4.7, and signing in works just as before.
-
-## ⚡ Improved
-
-- **The sign-in comes from ParleyPort 1.4.7.** ParleyPort's sign-in code is the same as in 1.4.1, so nothing changes when you sign in.
-- **Updated dependencies:** go-oidc 3.22.0, modernc.org/sqlite 1.64.0, afero 1.16.1, go-systemd 22.8.0 and minor updates for the web interface.
-
-## v1.4.10 (2026-12-04)
-
-CannonCommander moves to ParleyPort 1.4.1, and signing in works just as before.
-
-## ⚡ Improved
-
-- **The sign-in comes from ParleyPort 1.4.1.** CannonCommander uses only ParleyPort's sign-in, and that code has not changed. CannonCommander already carries go-jose 4.1.9, the fix ParleyPort asks sign-in services to take.
-
-## v1.4.9 (2026-12-04)
-
-The folder tree calls the remotes Remotes in English.
-
-## 🐛 Fixed
-
-- **The remotes show up as Remotes in the folder tree** ([#90](https://github.com/junkerderprovinz/cannoncommander/issues/90)). The config that comes with the container named that source in German, so English users saw "Fernziele" at the bottom of the folder tree. New installs get Remotes, and an existing config that still says Fernziele reads as Remotes too. A name you gave the source yourself under Settings, Sources stays as it is.
-
-Thanks to @JGrantman for the report.
-
-## v1.4.8 (2026-12-02)
-
-A search finds the files in folders that the index kept empty across a restart.
-
-## 🐛 Fixed
-
-- **A search finds files in a folder the index kept empty across a restart.** When the quick scan read a folder, it listed the new folders inside without reading them, and after a restart those came back as known but empty. No quick scan looked into them again, so a saved search for `*.mkv` in a series folder found nothing until the next full scan. The first quick scan after a start reads every folder the index holds empty.
-
-## v1.4.7 (2026-12-02)
-
-A search finds files in folders that another program made, a saved search runs in whatever folder you open it in, and the README explains how to set CannonCommander up on a Synology, QNAP or UGREEN NAS.
-
-## ✨ New
-
-- **A saved search runs below the folder you open it in.** Save `*.mkv` once and it lists the videos below whichever folder the panel shows, with its own hits for each folder. Opened from another view or inside an archive, it goes to the folder it was saved in.
-- **Moving files offers Replace first when a name is taken.** What you move usually comes to take the place of what is there. Copying still offers Keep both first.
-- **The README covers Synology, QNAP and UGREEN.** It explains where compose.yaml goes in Container Manager, Container Station and the UGOS Docker app, which folders to hand over, which user IDs to set, and what to drop if your NAS refuses the lines for remote storage.
-
-## 🎨 Design
-
-- **The More button in the text editor stands on a fill like the buttons beside it.** As a bare symbol it hardly read as a button. On a narrow window it shrinks to the symbol, as Find does.
-- **The installer follows PommelPorter 1.3.0.** Its window takes GlimStone 5.0.4, and a folder with spaces after `/D=` installs where it should.
-
-## 🐛 Fixed
-
-- **A search finds files in a folder that another program made.** The regular quick scan looks only into folders the index already knows, so a folder that a downloader created, such as a new season folder, stayed empty in the index until the next full scan, and a search for `*.mkv` found nothing in it. The folder's listing always showed the files. The quick scan now reads such a folder with everything inside.
+- **Office documents close when the sign-in behind them ends.** A document open in OnlyOffice, Euro-Office or Collabora could still be read and saved through its link for up to a day after its account was blocked or signed out. The link ends with the session it was opened from, so signing out, signing out everywhere, a new password or a block closes the document right away. Opening one takes a sign-in in the browser, so an API token can't.
+- **A search finds files in folders that another program made.** The quick scan looked only into folders the index already knew, so a folder that a downloader created, such as a new season folder, stayed empty in the index until the next full scan, and a saved search for `*.mkv` found nothing in it. The same happened to folders the index held empty across a restart. The quick scan reads such folders with everything inside, and the first one after a start reads every folder the index holds empty.
 - **A search shows a file at its own size.** With sizes counted as the space files take on disk, which is the default, a search listed a 1000-byte file as 4 KB while its folder showed 1000 bytes. Folders still add up the space on disk.
+- **Disk usage counts folders kept out of the index.** A folder that a source's rules keep out of the index but leave open to view, such as appdata, was missing from the disk usage of the folder above it, so a share like that came out empty. Disk usage reads such folders from the disk. Search still looks only at the index.
+- **Copying works over plain http.** Browsers hand out their clipboard only to pages opened over https, and CannonCommander is mostly opened by its address on the local network. There the terminal's Ctrl+C copied nothing, and Copy internal link said the link was copied when it wasn't. Both copy the way the other copy buttons do, and the message about the link only shows when the copy worked.
+- **The name column can be dragged wider and narrower.** Every other column could be resized, but the name only filled what the others left. A dragged name keeps its own width, the last column fills the rest of the row, and a name wider than the panel scrolls the list sideways. Thanks to @lcostianis for the report ([#75](https://github.com/junkerderprovinz/cannoncommander/issues/75)).
+- **The remotes show up as Remotes in the folder tree** ([#90](https://github.com/junkerderprovinz/cannoncommander/issues/90)). The config that comes with the container named that source in German, so English users saw "Fernziele" at the bottom of the folder tree. New installs get Remotes, and an existing config that still says Fernziele reads as Remotes too. A name you gave the source yourself under Settings › Sources stays as it is. Thanks to @JGrantman for the report.
+- **CannonCommander starts in an unprivileged LXC on Proxmox.** With /config on a Proxmox volume, the start halted at the volume's own lost+found folder, which belongs to the host. And the server, running as PUID, wasn't allowed to open port 80, because an LXC keeps ports below 1024 for root. The lost+found folder is left alone, and the server keeps the one right it needs for port 80.
 - **Remote storage mounts on a host that keeps `/dev/fuse` for root.** On a QNAP, for one, a remote did not mount once `PUID` was set, because the user CannonCommander runs as could not open the device.
 - **Remote storage mounts on a host with Ubuntu 24.04.** Ubuntu's AppArmor profile for `fusermount3` lets FUSE mount only below a few folders, and the remotes lay outside them, so not a single remote mounted. Inside the container they live below `/media/remotes`, and `/remotes` points there, so your sources stay as they are.
-
-## v1.4.6 (2026-12-01)
-
-CannonCommander moves to GlimStone 5.0.4, which keeps disabled buttons grey and shows the busy ring in a Windows contrast theme.
-
-## 🎨 Design
-
-- **A list row's action and More button stand off the row under the pointer.** With a few accents, Sunflower among them, their fill was hardly lighter or darker than the row they rest on. The fill now moves just far enough to read as a step of its own, and the accent looks as before everywhere else.
-
-## 🐛 Fixed
-
-- **A disabled button stays grey under the pointer.** A disabled accent button took the accent's hover and looked as if it could be pressed.
-- **In a Windows contrast theme a disabled accent button stays grey, and the busy ring shows.** The ring that turns while CannonCommander looks for an Office server was drawn with gradients, which a contrast theme drops, so it vanished.
-
-## v1.4.5 (2026-12-01)
-
-The settings stand in four groups on GlimStone's settings navigation, every settings list row shows one action and a More button, and the open place in the sidebar takes your accent colour.
-
-## 🎨 Design
-
-- **The settings stand in four groups: Personal, Files, Access and System.** With cards (Settings > Appearance > Layout) the pages stay a column of tiles that you drag into your own order, or move with Alt and the arrow keys. Without cards they are a list under the group titles, and on a phone the list and the page take turns. The column and the page scroll on their own, so the last tiles stay in reach on a long page.
-- **Every row in a settings list shows one action and a More button.** Sources, shares, users, groups, access rules and the MCP keys keep the action you come for, such as Edit or Copy link, in view and put the rest under More actions.
-- **The open place in the sidebar and the folder tree takes the accent colour.** Marked files keep their soft wash, since a list often has dozens of them.
-- **The installer follows PommelPorter 1.2.9.** Its window takes GlimStone 5.0.3, with the same stone and typeface as the app.
-
-## v1.4.4 (2026-12-01)
-
-CannonCommander moves to GlimStone 5.0.3, with calmer stone colours, the Plex typeface and three new settings for light, icons and layout.
-
-## ✨ Added
-
-- **Light, Icons and Layout under Settings > Appearance.** Light picks how light falls on cards and buttons (Off, Edge or Glow), Icons draws every icon filled or as lines, and Layout shows the settings on cards or lays the groups flat on the page. CannonCommander saves them with your other settings.
-
-## 🎨 Design
-
-- **GlimStone 5.0.3.** The ground, the cards and the text take stone tones with a hint of your accent colour, cards, fields and menus lose their frames, and buttons in a state colour are soft washes. The warnings in the copy and permission windows sit on the same orange wash, and a disabled control dims its words instead of fading out.
-- **The typeface ships with the app.** CannonCommander uses IBM Plex Sans, with Noto Sans for Arabic, Hebrew and Thai, and no longer loads a font from Google.
-- **The settings tiles catch the light.** Only the open tile carries the accent colour, and the others keep a grey icon until you point at them.
-
-## 🐛 Fixed
-
-- **The version numbers under Settings > Info are readable in the light theme.** With a light accent such as the default yellow they stood at 1.6:1 on white.
-
-## v1.4.3 (2026-11-29)
-
-Copying to the clipboard works over plain http, and disk usage counts the folders kept out of the index.
-
-## 🎨 Design
-
-- **The installer follows PommelPorter 1.2.8.** Its window takes GlimStone 4.9.2 and looks just as before.
-
-## 🐛 Fixed
-
-- **Copying works over plain http.** Browsers hand out their clipboard only to pages opened over https, and CannonCommander is mostly opened by its address on the local network. There the terminal's Ctrl+C copied nothing, and Copy internal link said the link was copied when it wasn't. Both copy the way the other copy buttons do, and the message about the link only shows when the copy worked.
-- **Disk usage counts folders kept out of the index.** A folder that a source's rules keep out of the index but leave open to view, such as appdata, was missing from the disk usage of the folder above it, so a share like that came out empty. Disk usage reads such folders from the disk. Search still looks only at the index.
-
-## v1.4.2 (2026-11-25)
-
-CannonCommander finds the office servers running next to it, needs much less memory for its file index, starts on Proxmox VE and lets you drag the name column wider.
-
-## ✨ Added
-
-- **CannonCommander finds your office server.** The Office card under Settings › Integrations lists the OnlyOffice, Euro-Office and Collabora containers it finds through the Docker socket, and Connect takes over the address and, for OnlyOffice and Euro-Office, the JWT secret, tests the connection and saves it. Without the socket, as on the desktop app, in a Proxmox container or on umbrelOS, Look for an office server asks the one machine you name on the ports office servers usually use. The [office guide](https://github.com/junkerderprovinz/cannoncommander/blob/main/docs/integrations/office.md) explains which address it picks and what to do for Collabora.
-
-## 🎨 Design
-
-- **The Security tab takes GlimStone 4.9.2.** Tokens, passkeys, sessions and sign-in services stand in the same rows as your connections: the service's logo or the kind's glyph on a tile, the name over a quiet line, and the buttons at the end. A long name wraps instead of being cut off.
-- **The password question sits in the password card,** as a switch under the password, and a sign-in service's switch sits at the end of its name's line with no On badge repeating it.
-- **Empty cards look like an empty list.** Without a password, the password card says "No password yet" over Set a password, and two-factor that is off says "Not set up yet" over Set up.
-
-## ⚡ Improved
-
-- **The file index needs much less memory.** After a full scan each indexed folder takes about a third of the memory it used to, and the index no longer grows while the scans work through the shares. On a server with three million folders that frees several hundred megabytes.
-- **Full scans leave unchanged files closed.** A file whose size and time haven't changed since the last scan keeps the type the index already knows, so a full scan doesn't read its first bytes again. On a share of millions of Storj pieces, whose ending CannonCommander doesn't recognise, that reading made a full pass take longer than a day.
-- **The cache of resolved paths has a limit.** CannonCommander remembers up to 10,000 real paths and lets the one it used least recently go first, so a client that walks a whole share can't make it grow without end.
-- **The office probe stays on the host it was given.** A test or a search that an office server answers with a redirect to another machine counts as no answer, so the JWT secret never travels to a host you didn't name.
-
-## 🐛 Fixed
-
-- **The name column can be dragged wider and narrower.** Every other column could be resized, but the name only filled what the others left. A dragged name now keeps its own width, the last column fills the rest of the row, and a name wider than the panel scrolls the list sideways. Thanks to @lcostianis for the report ([#75](https://github.com/junkerderprovinz/cannoncommander/issues/75)).
-- **CannonCommander starts in an unprivileged LXC on Proxmox.** With /config on a Proxmox volume, the start halted at the volume's own lost+found folder, which belongs to the host. And the server, running as PUID, wasn't allowed to open port 80, because an LXC keeps ports below 1024 for root. The lost+found folder is now left alone, and the server keeps the one right it needs for port 80.
+- **The version numbers under Settings › Info are readable in the light theme.** With a light accent such as the default yellow they stood at 1.6:1 on white.
+- **A disabled button stays grey.** A disabled accent button took the accent's hover and looked as if it could be pressed, and in a Windows contrast theme it lost its grey.
+- **The busy ring shows in a Windows contrast theme.** The ring that turns while CannonCommander looks for an office server was drawn with gradients, which a contrast theme drops, so it vanished.
 
 ## 🌐 Translations
 
 - **The office finder and the empty password and two-factor cards** in English and German.
-
-## v1.4.1 (2026-11-24)
-
-Office documents close as soon as the sign-in behind them ends, and the sign-in comes from ParleyPort.
-
-## ⚡ Improved
-
-- **The sign-in comes from ParleyPort.** The kit no longer has a version of its own, so CannonCommander follows ParleyPort's releases from here on.
-
-## 🐛 Fixed
-
-- **Office documents close when the sign-in behind them ends.** A document open in OnlyOffice, Euro-Office or Collabora could still be read and saved through its link for up to a day after its account was blocked or signed out. The link ends with the session it was opened from, so signing out, signing out everywhere, a new password or a block closes the document right away. Opening one takes a sign-in in the browser, so an API token can't.
 
 ## v1.4.0 (2026-11-23)
 
