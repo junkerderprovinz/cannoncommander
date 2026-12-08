@@ -80,6 +80,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.5.1" date="2026-12-08">
+      <description>
+        <p>Songs and photos take stars right in the list, and the details view offers the columns Windows Explorer shows for music, photos, video, documents, mails and programs.</p>
+      </description>
+      <url type="details">https://github.com/junkerderprovinz/cannoncommander/releases/tag/v1.5.1</url>
+    </release>
     <release version="1.5.0" date="2026-12-08">
       <description>
         <p>The app starts and opens folders sooner, the right-click menu is short with the rest on Shift, the quick look can leave the window, the preview plays every video and shows Office and Adobe files, and CannonCommander finds the office servers running next to it.</p>

@@ -4,6 +4,24 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.1 (2026-12-08)
+
+Songs and photos take stars right in the list, and the details view offers the columns Windows Explorer shows for music, photos, video, documents, mails and programs.
+
+## ✨ Added
+
+- **Rate songs and photos.** Click a star in the Rating column, or pick Rating from the row menu for every selected file. MP3, FLAC, Ogg, Opus and JPEG keep the stars where Windows Explorer and the music players read them, and the file stays the same file, with its owner, rights and links.
+- **Half stars for songs.** The left half of a star gives half a star, which MusicBee and MediaMonkey read and Explorer rounds up. Photos keep whole stars, the only kind Explorer and Lightroom show for them. The stars in the list are larger too.
+- **Ratings of photos.** Stars a photo carries in its XMP, from Lightroom or Explorer, show in the Rating column.
+- **Explorer's columns.** Music adds disc, BPM, bit depth, conductor, lyricist, label, compilation, comment, copyright, key, mood and encoded by. Photos add title, subject, author, keywords, program and the camera settings Explorer lists. Video adds director, producer, studio, release date, total bitrate, chapters, video streams, 360 degrees and 3D. Documents add categories, keywords, company, manager, dates, editing time, slides, revision, language and template. Programs add description, product name, product version, copyright and original file name.
+- **Mails as a group of their own.** Saved .eml and .msg mails show sender, recipients, CC, subject, sent and received dates, number of attachments and importance.
+
+## ⚡ Improved
+
+- **Length for music and video.** The length column stands in both groups and stays one column, so switching it on in one turns it on in the other.
+- **Every column in one request.** The details view fetches all metadata columns of a folder at once, however many are switched on.
+- **The Flatpak builds on dependency updates.** A pull request that changes the lockfile or a go.mod builds the Flatpak, so stale offline sources show before a release.
+
 ## v1.5.0 (2026-12-08)
 
 The app starts and opens folders sooner, the right-click menu is short with the rest on Shift, the quick look can leave the window, the preview plays every video and shows Office and Adobe files, and CannonCommander finds the office servers running next to it.
