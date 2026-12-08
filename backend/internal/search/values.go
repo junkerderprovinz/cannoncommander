@@ -339,6 +339,8 @@ func withMeta(m map[string]column) map[string]column {
 		"words", "lines", "encoding", "app", "encrypted", "unpacked", "ratio", "entries", "method", "archcrypt", "fs", "volume",
 		"bootable", "version", "vendor", "arch", "signed", "crc32", "md5", "sha1",
 		"disc", "bpm", "bitdepth", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby",
+		"keywords", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance",
+		"lightsource", "exifversion",
 	} {
 		m[id] = metaColumn(id)
 	}
@@ -392,7 +394,9 @@ var labels = map[string]string{
 	"vendor": "Hersteller", "arch": "Architektur", "signed": "Signiert", "crc32": "CRC32", "md5": "MD5", "sha1": "SHA-1",
 	"disc": "Disc", "bpm": "BPM", "bitdepth": "Bittiefe", "conductor": "Dirigent", "lyricist": "Texter", "label": "Label",
 	"compilation": "Kompilation", "comment": "Kommentar", "copyright": "Copyright", "initialkey": "Tonart", "mood": "Stimmung",
-	"encodedby": "Codiert von",
+	"encodedby": "Codiert von", "keywords": "Stichwörter", "exposurebias": "Lichtwert", "exposureprogram": "Belichtungsprogramm",
+	"metering": "Messmethode", "whitebalance": "Weißabgleich", "focal35": "Brennweite (35 mm)", "lensmake": "Objektivhersteller",
+	"maxaperture": "Größte Blende", "distance": "Motivabstand", "lightsource": "Lichtquelle", "exifversion": "EXIF-Version",
 }
 
 // aliases are words that read better than the column names.

@@ -35,6 +35,13 @@ type photo struct {
 	lat, lon      float64
 	rotated       bool
 	dpi           float64
+	// bias is nil where the picture does not say, which a zero would
+	// otherwise claim.
+	bias                               *float64
+	program, metering, light           uint16
+	whiteBalance                       *uint16
+	focal35, maxAperture, distance     float64
+	lensMake, exifVersion, userComment string
 }
 
 func readImage(_ context.Context, _ *Service, f File, rec Record) error {
@@ -109,7 +116,69 @@ func readImage(_ context.Context, _ *Service, f File, rec Record) error {
 	if dpi > 0 {
 		rec["dpi"] = fmt.Sprintf("%d dpi", int(math.Round(dpi)))
 	}
+	settings(p, rec)
+	if _, err := fh.Seek(0, io.SeekStart); err == nil {
+		head := make([]byte, photoHead)
+		n, _ := io.ReadFull(fh, head)
+		describe(head[:n], p, rec)
+	}
 	return nil
+}
+
+func settings(p photo, rec Record) {
+	if p.bias != nil {
+		b := decimal(*p.bias, 1)
+		if *p.bias > 0 {
+			b = "+" + b
+		}
+		rec["exposurebias"] = b + " EV"
+	}
+	rec["exposureprogram"] = exposurePrograms[p.program]
+	rec["metering"] = meterings[p.metering]
+	rec["lightsource"] = lightSourceOf(p.light)
+	if p.whiteBalance != nil {
+		rec["whitebalance"] = map[uint16]string{0: "auto", 1: "manual"}[*p.whiteBalance]
+	}
+	if p.focal35 > 0 {
+		rec["focal35"] = decimal(p.focal35, 0) + " mm"
+	}
+	rec["lensmake"] = maker(p.lensMake)
+	if p.maxAperture > 0 {
+		rec["maxaperture"] = "f/" + decimal(p.maxAperture, 1)
+	}
+	// Cameras write the largest number the field holds for infinity.
+	if p.distance > 0 && p.distance < 1e6 {
+		rec["distance"] = decimal(p.distance, 2) + " m"
+	}
+	rec["exifversion"] = exifVersion(p.exifVersion)
+}
+
+var exposurePrograms = map[uint16]string{
+	1: "manual", 2: "normal", 3: "aperture", 4: "shutter", 5: "creative", 6: "action", 7: "portrait", 8: "landscape",
+}
+
+var meterings = map[uint16]string{1: "average", 2: "center", 3: "spot", 4: "multispot", 5: "pattern", 6: "partial"}
+
+func lightSourceOf(v uint16) string {
+	switch {
+	case v >= 12 && v <= 16:
+		return "fluorescent"
+	case v >= 17 && v <= 23:
+		return "standard"
+	}
+	return map[uint16]string{1: "daylight", 2: "fluorescent", 3: "tungsten", 4: "flash", 9: "fine", 10: "cloudy", 11: "shade", 24: "tungsten", 255: "other"}[v]
+}
+
+// exifVersion writes the four digits EXIF keeps, such as 0232, as 2.32.
+func exifVersion(v string) string {
+	if len(v) != 4 || strings.Trim(v, "0123456789") != "" {
+		return ""
+	}
+	minor := strings.TrimRight(v[2:], "0")
+	if minor == "" {
+		minor = "0"
+	}
+	return strings.TrimLeft(v[:2], "0") + "." + minor
 }
 
 // depthOf returns the bits per pixel of a colour model.

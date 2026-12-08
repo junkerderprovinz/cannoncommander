@@ -49,7 +49,9 @@ func init() {
 	migrate.Register(migrate.Index, migrate.SQL("meta/004_explorer_columns", append(addColumns(
 		"disc TEXT", "bpm INTEGER", "bitdepth TEXT", "conductor TEXT", "lyricist TEXT", "label TEXT", "compilation INTEGER",
 		"comment TEXT", "copyright TEXT", "initialkey TEXT", "mood TEXT", "encodedby TEXT",
-	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gTags|gAV))+` != 0`)...))
+		"keywords TEXT", "exposurebias TEXT", "exposureprogram TEXT", "metering TEXT", "whitebalance TEXT", "focal35 TEXT",
+		"lensmake TEXT", "maxaperture TEXT", "distance TEXT", "lightsource TEXT", "exifversion TEXT",
+	), `DELETE FROM meta_cache WHERE done & `+strconv.Itoa(int(gImage|gTags|gAV))+` != 0`)...))
 }
 
 func addColumns(defs ...string) []string {

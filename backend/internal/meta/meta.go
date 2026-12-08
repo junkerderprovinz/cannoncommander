@@ -60,7 +60,7 @@ type reader struct {
 // readers in the order their values win: tags before the stream reader,
 // so a song's title comes from its tags rather than from the container.
 var readers = []reader{
-	{gImage, imageExts, []string{"width", "height", "camera", "make", "lens", "focal", "aperture", "exposure", "iso", "flash", "taken", "lat", "lon", "orientation", "depth", "dpi"}, readImage},
+	{gImage, imageExts, []string{"width", "height", "camera", "make", "lens", "focal", "aperture", "exposure", "iso", "flash", "taken", "lat", "lon", "orientation", "depth", "dpi", "title", "subject", "author", "comment", "copyright", "keywords", "app", "rating", "exposurebias", "exposureprogram", "metering", "whitebalance", "focal35", "lensmake", "maxaperture", "distance", "lightsource", "exifversion"}, readImage},
 	{gTags, taggedExts, []string{"artist", "album", "title", "albumartist", "track", "year", "genre", "composer", "rating", "disc", "bpm", "conductor", "lyricist", "label", "compilation", "comment", "copyright", "initialkey", "mood", "encodedby"}, readTags},
 	{gAV, union(videoExts, audioExts), []string{"width", "height", "duration", "vcodec", "acodec", "framerate", "vbitrate", "aspect", "hdr", "audiotracks", "subtitles", "abitrate", "samplerate", "channels", "bitdepth", "title", "year", "artist", "album"}, readAV},
 	{gPaged, pagedExts, []string{"pages", "author", "doctitle", "subject", "app", "encrypted"}, readPaged},

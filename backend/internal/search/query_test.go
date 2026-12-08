@@ -49,6 +49,7 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 	})
 	photo := entry("IMG_0001.jpg", 5<<20, now, meta.Values{
 		"camera": "X100VI", "aperture": "f/2.8", "taken": time.Date(2026, 6, 21, 18, 30, 0, 0, time.Local).UnixMilli(), "place": "Wien",
+		"keywords": "Wien; Abend", "lightsource": "cloudy", "exposurebias": "-0.7 EV", "rating": int64(5),
 	})
 	cases := []struct {
 		line string
@@ -91,6 +92,10 @@ func TestFieldsCompareLikeThePrototype(t *testing.T) {
 		{"tonart:bb", song, true},
 		{"dirigent:freddie", song, true},
 		{"länge:<6min", song, true},
+		{"stichwörter:abend", photo, true},
+		{"lichtquelle:cloudy", photo, true},
+		{"lichtwert:-0,7", photo, true},
+		{"bewertung:5", photo, true},
 		{"jahr:>2000", uhd, true},
 		{"bildrate:<24", uhd, true},
 		{"bildrate:23,976", uhd, true},
