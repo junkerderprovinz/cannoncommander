@@ -522,6 +522,9 @@
     "look": {
       "display": "Görüntü",
       "language": "Dil",
+      "region": "Bölge",
+      "regionTip": "Tarih, saat ve sayıların nasıl yazıldığı.",
+      "regionAuto": "Otomatik ({region})",
       "theme": "Tema",
       "themeTip": "Sistem, cihazının ayarını izler.",
       "dark": "Koyu",

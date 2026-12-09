@@ -586,6 +586,9 @@
     "look": {
       "display": "Rodymas",
       "language": "Kalba",
+      "region": "Regionas",
+      "regionTip": "Kaip rašomos datos, laikas ir skaičiai.",
+      "regionAuto": "Automatiškai ({region})",
       "theme": "Tema",
       "themeTip": "Sistema seka tavo įrenginio nustatymą.",
       "dark": "Tamsi",

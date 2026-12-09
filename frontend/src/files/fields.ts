@@ -64,10 +64,10 @@ interface Lookup {
   values: Map<string, Map<string, string>>;
   units: Map<string, string>;
 }
-let built: { lang: string; lookup: Lookup } | undefined;
+let built: { key: string; lookup: Lookup } | undefined;
 
 function lookup(): Lookup {
-  if (built?.lang === language()) return built.lookup;
+  if (built?.key === language() + locale()) return built.lookup;
   const loc = locale();
   const add = <K, V>(m: Map<K, V>, k: K, v: V) => { if (k !== '' && !m.has(k)) m.set(k, v); };
   const fields = new Map<string, string>();
@@ -106,7 +106,7 @@ function lookup(): Lookup {
     }
   }
   const decimal = new Intl.NumberFormat(loc).formatToParts(1.5).find((p) => p.type === 'decimal')?.value ?? '.';
-  built = { lang: language(), lookup: { loc, decimal, fields, names, values, units } };
+  built = { key: language() + loc, lookup: { loc, decimal, fields, names, values, units } };
   return built.lookup;
 }
 

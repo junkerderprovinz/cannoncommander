@@ -522,6 +522,9 @@
     "look": {
       "display": "Visning",
       "language": "Språk",
+      "region": "Region",
+      "regionTip": "Hur datum, tider och tal skrivs.",
+      "regionAuto": "Automatiskt ({region})",
       "theme": "Tema",
       "themeTip": "System följer inställningen på din enhet.",
       "dark": "Mörkt",

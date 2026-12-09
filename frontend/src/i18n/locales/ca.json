@@ -554,6 +554,9 @@
     "look": {
       "display": "Visualització",
       "language": "Llengua",
+      "region": "Regió",
+      "regionTip": "Com s’escriuen les dates, les hores i els nombres.",
+      "regionAuto": "Automàtic ({region})",
       "theme": "Tema",
       "themeTip": "Sistema segueix la configuració del vostre dispositiu.",
       "dark": "Fosc",

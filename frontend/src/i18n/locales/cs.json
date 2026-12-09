@@ -586,6 +586,9 @@
     "look": {
       "display": "Zobrazení",
       "language": "Jazyk",
+      "region": "Oblast",
+      "regionTip": "Jak se píše datum, čas a čísla.",
+      "regionAuto": "Automaticky ({region})",
       "theme": "Motiv",
       "themeTip": "Systém se řídí nastavením vašeho zařízení.",
       "dark": "Tmavý",

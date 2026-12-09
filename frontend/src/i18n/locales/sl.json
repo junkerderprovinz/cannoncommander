@@ -586,6 +586,9 @@
     "look": {
       "display": "Prikaz",
       "language": "Jezik",
+      "region": "Regija",
+      "regionTip": "Kako se pišejo datumi, čas in števila.",
+      "regionAuto": "Samodejno ({region})",
       "theme": "Tema",
       "themeTip": "Sistem sledi nastavitvi vaše naprave.",
       "dark": "Temna",

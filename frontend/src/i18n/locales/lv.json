@@ -554,6 +554,9 @@
     "look": {
       "display": "Attēlojums",
       "language": "Valoda",
+      "region": "Reģions",
+      "regionTip": "Kā tiek rakstīti datumi, laiks un skaitļi.",
+      "regionAuto": "Automātiski ({region})",
       "theme": "Motīvs",
       "themeTip": "Sistēma seko tavas ierīces iestatījumam.",
       "dark": "Tumšs",

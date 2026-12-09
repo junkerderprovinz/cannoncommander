@@ -522,6 +522,9 @@
     "look": {
       "display": "Kuva",
       "language": "Keel",
+      "region": "Piirkond",
+      "regionTip": "Kuidas kuupäevi, kellaaegu ja numbreid kirjutatakse.",
+      "regionAuto": "Automaatne ({region})",
       "theme": "Teema",
       "themeTip": "Süsteem järgib sinu seadme seadet.",
       "dark": "Tume",

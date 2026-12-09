@@ -522,6 +522,9 @@
     "look": {
       "display": "Visualización",
       "language": "Idioma",
+      "region": "Rexión",
+      "regionTip": "Como se escriben as datas, as horas e os números.",
+      "regionAuto": "Automática ({region})",
       "theme": "Tema",
       "themeTip": "Sistema segue o axuste do teu dispositivo.",
       "dark": "Escuro",
