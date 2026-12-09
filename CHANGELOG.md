@@ -4,6 +4,19 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.3 (2026-12-09)
+
+GlimStone 5.0.9 comes along: menus and lists light in the accent, and the status pills lose their dot.
+
+## 🎨 Design
+
+- **Menus and lists light in the accent.** The entry under the pointer in a menu, and the highlighted option of a list such as Language or Region, take the accent colour. A second click on the button that opened one closes it again.
+- **Status pills without a dot.** Warnings and errors in the pack, unpack and checksum windows show by their colour alone.
+
+## ⚡ Improved
+
+- **GlimStone 5.0.9,** the interface library CannonCommander shares with its sibling apps, up from 5.0.6.
+
 ## v1.5.2 (2026-12-09)
 
 Dates, times and numbers follow your region, so a reader in the US sees December 9 as 12/09/2026.
