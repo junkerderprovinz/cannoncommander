@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApp, nextTick } from 'vue';
 import { prefs } from '@/core/prefs';
 import { addMessages, locale, setLanguage, setRegion } from '@/i18n';
+import { COUNTRIES } from '@/i18n/countries';
+import { SRC } from '@/testing/motionCss';
 import en from './en.json';
 import RegionPicker from './RegionPicker.vue';
 
@@ -36,6 +40,15 @@ describe('the region picker', () => {
     await nextTick();
     const auto = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((o) => o.textContent?.trim().startsWith('Automatic'));
     expect(auto?.querySelector('.fi')?.className).toMatch(/\bfi-[a-z]{2}\b/);
+  });
+
+  it('has a flag to draw for every country', () => {
+    const css = readFileSync(join(SRC, 'i18n', 'flags.css'), 'utf8');
+    for (const code of COUNTRIES) expect(css, code).toContain(`.fi-${code.toLowerCase()} {`);
+  });
+
+  it('leaves the drawings out of the flag stylesheet, so all of them cost nothing until one is shown', () => {
+    expect(readFileSync(join(SRC, 'i18n', 'flags.css'), 'utf8').length).toBeLessThan(50_000);
   });
 
   it('formats for a picked country and saves it', async () => {
