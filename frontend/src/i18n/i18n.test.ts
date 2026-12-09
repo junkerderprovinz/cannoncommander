@@ -1,12 +1,15 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import '@/ui/texts';
-import { browserLanguage, byName, language, plural, serverText, setLanguage, t, useLocales } from '.';
+import { browserLanguage, byName, language, locale, plural, regionLocale, serverText, setLanguage, setRegion, t, useLocales } from '.';
 
 useLocales({
   './locales/ru.json': async () => ({ ui: { files: { one: '{n} файл', few: '{n} файла', many: '{n} файлов', other: '{n} файла' } } }),
   './locales/sv.json': async () => ({}),
 });
-afterAll(() => setLanguage('de'));
+afterAll(() => {
+  setRegion('');
+  return setLanguage('de');
+});
 
 describe('the texts', () => {
   it('pick the plural form the language asks for', async () => {
@@ -42,6 +45,33 @@ describe('the texts', () => {
     expect(browserLanguage(['pt-BR'])).toBe('pt');
     expect(browserLanguage(['tlh', 'de-AT'])).toBe('de');
     expect(browserLanguage(['tlh'])).toBe('en');
+  });
+
+  it('format for the region the browser names in the same language', () => {
+    expect(regionLocale('en', '', ['en-US', 'de-AT'])).toBe('en-US');
+    expect(regionLocale('en', '', ['de-AT', 'en-AU'])).toBe('en-AU');
+    expect(regionLocale('de', '', ['en-US', 'de-CH'])).toBe('de-CH');
+    expect(regionLocale('no', '', ['nb-NO'])).toBe('nb-NO');
+  });
+
+  it('keep their own country where the browser names none in that language', () => {
+    expect(regionLocale('en', '', ['en', 'de-DE'])).toBe('en-GB');
+    expect(regionLocale('pt', '', ['fr-FR'])).toBe('pt-PT');
+    expect(regionLocale('fr', '', [])).toBe('fr');
+  });
+
+  it('take a picked region over the browser', () => {
+    expect(regionLocale('en', 'US', ['en-GB'])).toBe('en-US');
+    expect(regionLocale('de', 'DE', ['de-AT'])).toBe('de-DE');
+    expect(regionLocale('no', 'NO', [])).toBe('nb-NO');
+  });
+
+  it('write an American date as month first once the region is the US', async () => {
+    await setLanguage('en');
+    setRegion('US');
+    expect(locale()).toBe('en-US');
+    expect(new Date(Date.UTC(2026, 11, 9, 12)).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' })).toBe('12/09/2026');
+    setRegion('');
   });
 
   it('use the browser language until one is picked', async () => {

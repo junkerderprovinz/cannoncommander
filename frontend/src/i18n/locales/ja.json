@@ -490,6 +490,9 @@
     "look": {
       "display": "表示",
       "language": "言語",
+      "region": "地域",
+      "regionTip": "日付、時刻、数値の書き方です。",
+      "regionAuto": "自動 ({region})",
       "theme": "テーマ",
       "themeTip": "「システム」はお使いの端末の設定に従います。",
       "dark": "ダーク",

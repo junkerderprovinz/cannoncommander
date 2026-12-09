@@ -490,6 +490,9 @@
     "look": {
       "display": "显示",
       "language": "语言",
+      "region": "地区",
+      "regionTip": "日期、时间和数字的写法。",
+      "regionAuto": "自动（{region}）",
       "theme": "主题",
       "themeTip": "“系统”跟随你设备的设置。",
       "dark": "深色",

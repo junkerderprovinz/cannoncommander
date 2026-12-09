@@ -522,6 +522,9 @@
     "look": {
       "display": "Birting",
       "language": "Tungumál",
+      "region": "Svæði",
+      "regionTip": "Hvernig dagsetningar, tímar og tölur eru skrifaðar.",
+      "regionAuto": "Sjálfvirkt ({region})",
       "theme": "Þema",
       "themeTip": "Kerfi fylgir stillingu tækisins þíns.",
       "dark": "Dökkt",

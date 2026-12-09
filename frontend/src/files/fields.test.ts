@@ -1,8 +1,11 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { setLanguage } from '@/i18n';
+import { setLanguage, setRegion } from '@/i18n';
 import { localQuery, serverQuery, serverSize } from './fields';
 
-afterAll(() => setLanguage('de'));
+afterAll(() => {
+  setRegion('');
+  return setLanguage('de');
+});
 
 describe('the search line on its way to the server', () => {
   it('names columns by their ids in any of the languages', async () => {
@@ -41,7 +44,11 @@ describe('the search line on its way to the server', () => {
     await setLanguage('de');
     expect(serverQuery('geändert:>01.05.2026 aufgenommen:6.11.2026')).toBe('modified:>2026-05-01 taken:2026-11-06');
     await setLanguage('en');
+    setRegion('GB');
     expect(serverQuery('modified:<1/5/2026 created:2026-05 taken:<7d')).toBe('modified:<2026-05-01 created:2026-05 taken:<7d');
+    setRegion('US');
+    expect(serverQuery('modified:<5/1/2026')).toBe('modified:<2026-05-01');
+    setRegion('');
     await setLanguage('fr');
     expect(serverQuery('modified:06/11/2026 accessed:5.11.2026')).toBe('modified:2026-11-06 accessed:2026-11-05');
     await setLanguage('ja');
@@ -93,7 +100,11 @@ describe('a saved line shown in the interface', () => {
     await setLanguage('de');
     expect(localQuery(line)).toBe('typ:Bild breite:>=3840 geändert:>01.05.2026 größe:>2,5GB verschlüsselt:Ja codec:hevc tonspuren:Deutsch *.mkv');
     await setLanguage('en');
+    setRegion('GB');
     expect(localQuery(line)).toBe('type:Image width:>=3840 modified:>01/05/2026 size:>2.5GB encrypted:Yes codec:hevc audiotracks:German *.mkv');
+    setRegion('US');
+    expect(localQuery('modified:>2026-05-01')).toBe('modified:>05/01/2026');
+    setRegion('');
   });
 
   it('quotes a word with a space', async () => {

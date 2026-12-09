@@ -522,6 +522,9 @@
     "look": {
       "display": "Megjelenítés",
       "language": "Nyelv",
+      "region": "Régió",
+      "regionTip": "Hogyan íródnak a dátumok, időpontok és számok.",
+      "regionAuto": "Automatikus ({region})",
       "theme": "Téma",
       "themeTip": "A Rendszer az eszköze beállítását követi.",
       "dark": "Sötét",

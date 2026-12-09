@@ -2,7 +2,7 @@ module github.com/junkerderprovinz/cannoncommander/desktop
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 // The server is the module next door rather than a published dependency, so
 // the window and the container always run the same server.
@@ -14,7 +14,7 @@ require (
 	github.com/junkerderprovinz/cannoncommander/backend v0.0.0
 	github.com/wailsapp/wails/v3 v3.1.0
 	golang.org/x/image v0.48.0
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
@@ -48,12 +48,12 @@ require (
 	github.com/go-webauthn/x v0.4.1 // indirect
 	github.com/goccy/go-yaml v1.19.2 // indirect
 	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
-	github.com/golang/geo v0.0.0-20261207155529-70a3a4f75d71 // indirect
+	github.com/golang/geo v0.0.0-20261209081950-c75c431eaa28 // indirect
 	github.com/google/go-tpm v0.9.8 // indirect
-	github.com/google/jsonschema-go v0.4.3 // indirect
+	github.com/google/jsonschema-go v0.4.4 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/gtsteffaniak/go-cache v1.1.0 // indirect
-	github.com/gtsteffaniak/go-ffmpeg v1.7.1 // indirect
+	github.com/gtsteffaniak/go-ffmpeg v1.8.0 // indirect
 	github.com/gtsteffaniak/go-logger v1.1.0 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/junkerderprovinz/parleyport v1.5.0 // indirect
@@ -86,12 +86,12 @@ require (
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	go4.org v0.0.0-20261028031214-ed6929a230fe // indirect
 	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/mod v0.44.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/term v0.48.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	golang.org/x/tools v0.53.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect

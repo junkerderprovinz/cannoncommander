@@ -24,7 +24,7 @@ import { registerFileActions } from '@/files/actions';
 import FilesView from '@/files/FilesView.vue';
 import { installDragDrop } from '@/files/dnd';
 import { filesKey, installJumpReset, typingClaims } from '@/files/keys';
-import { setLanguage, useLocales } from '@/i18n';
+import { setLanguage, setRegion, useLocales } from '@/i18n';
 import { onQuickLookPage } from '@/features/quicklook/bridge';
 import { keepConsentQuery, onConsentPage } from '@/pages/consent';
 import SettingsPage from '@/pages/SettingsPage.vue';
@@ -41,6 +41,8 @@ applyOled(storedOled());
 useLocales(import.meta.glob('./i18n/locales/*.json', { import: 'default' }));
 setLanguage(prefs.language);
 watch(() => prefs.language, setLanguage);
+setRegion(prefs.region);
+watch(() => prefs.region, setRegion);
 installTips();
 
 // Nobody signed in sees only the sign in, so the file manager starts with a session or not at all.

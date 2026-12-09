@@ -5,7 +5,7 @@ import { prefs, setPref } from '@/core/prefs';
 import { language as current, languages } from '@/i18n';
 import { twice } from '@/core/lazy';
 
-// The flags weigh half a megabyte, so they load with the first list that shows them and not with the app.
+// The flags load with the first list that shows them and not with the app.
 // Without the flags the names still say which language is which.
 onMounted(() => twice(() => import('@/i18n/flags.css'))().catch(() => {}));
 

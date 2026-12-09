@@ -490,6 +490,9 @@
     "look": {
       "display": "Hiển thị",
       "language": "Ngôn ngữ",
+      "region": "Khu vực",
+      "regionTip": "Cách viết ngày, giờ và số.",
+      "regionAuto": "Tự động ({region})",
       "theme": "Chủ đề",
       "themeTip": "Hệ thống sẽ theo cài đặt trên thiết bị của bạn.",
       "dark": "Tối",

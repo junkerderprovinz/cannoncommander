@@ -586,6 +586,9 @@
     "look": {
       "display": "Wyświetlanie",
       "language": "Język",
+      "region": "Region",
+      "regionTip": "Jak zapisywane są daty, godziny i liczby.",
+      "regionAuto": "Automatycznie ({region})",
       "theme": "Motyw",
       "themeTip": "System dostosowuje się do ustawienia urządzenia.",
       "dark": "Ciemny",

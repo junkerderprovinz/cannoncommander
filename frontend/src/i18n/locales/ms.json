@@ -490,6 +490,9 @@
     "look": {
       "display": "Paparan",
       "language": "Bahasa",
+      "region": "Wilayah",
+      "regionTip": "Cara tarikh, masa dan nombor ditulis.",
+      "regionAuto": "Automatik ({region})",
       "theme": "Tema",
       "themeTip": "Sistem mengikut tetapan peranti anda.",
       "dark": "Gelap",

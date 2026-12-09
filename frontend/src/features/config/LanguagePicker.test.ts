@@ -43,9 +43,15 @@ describe('the language picker', () => {
     for (const l of LANGUAGES) expect(css, l.flag).toContain(`.fi-${l.flag} {`);
   });
 
-  it('is a field of one width whatever language is picked, as in BombVault', () => {
+  it('takes the width GlimStone gives a field, so it ends flush right like the region below it', () => {
     const css = readFileSync(join(SRC, 'features', 'config', 'config.css'), 'utf8');
-    expect(css).toMatch(/\.a-lang \.glim-select-trigger \{[^}]*width: 12rem/);
+    expect(css).not.toMatch(/\.a-(lang|region)[^{]*\.glim-select-trigger \{[^}]*width/);
+  });
+
+  it('draws the flags of languages and regions at their own width', () => {
+    const css = readFileSync(join(SRC, 'features', 'config', 'config.css'), 'utf8');
+    const rule = css.match(/:is\(([^)]*)\) \.glim-select-glyph \{[^}]*width: auto/)?.[1] ?? '';
+    expect(rule.split(',').map((s) => s.trim()).sort()).toEqual(['#a-langs', '#a-regions', '.a-lang', '.a-region']);
   });
 
   it('switches to the language picked from the list', async () => {

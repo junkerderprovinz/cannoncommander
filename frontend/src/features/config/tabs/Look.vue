@@ -12,6 +12,7 @@ import { found, lightPressed, motionPressed, rainbowSwitched, shapePressed } fro
 import { c, P } from '@/features/config/shared';
 import { pickerWords, segItems } from '@/ui/kit';
 import LanguagePicker from '../LanguagePicker.vue';
+import RegionPicker from '../RegionPicker.vue';
 import ListCard from './ListCard.vue';
 import { settingsGroups } from '@/pages/settingsGroups';
 
@@ -90,6 +91,7 @@ function resetOrder() {
 <template>
   <Card :title="c('look.display')">
     <FieldRow :label="c('look.language')"><LanguagePicker /></FieldRow>
+    <FieldRow :label="c('look.region')" :hint="c('look.regionTip')"><RegionPicker /></FieldRow>
     <FieldRow :label="c('look.theme')" :hint="c('look.themeTip')"><Selector v-model="P.theme" :items="segItems([['dark', c('look.dark'), 'IconMoon'], ['light', c('look.light'), 'IconSun'], ['system', c('look.system'), 'IconThemeSystem']])" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('look.oled')" :hint="c('look.oledTip')"><Toggle id="a-oled" :model-value="oled" :refused="oledRefused" @update:model-value="setOled" /></FieldRow>
     <FieldRow :label="c('look.corners')" :hint="c('look.cornersTip')"><Selector id="a-shape" :model-value="prefs.shape" :items="segItems(shapes)" size="sm" activation="manual" inline button-height @press="(v) => setPref('shape', shapePressed(v, prefs.shape))" /></FieldRow>

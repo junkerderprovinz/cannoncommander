@@ -998,6 +998,9 @@
     "look": {
       "display": "Bistaratzea",
       "language": "Hizkuntza",
+      "region": "Eskualdea",
+      "regionTip": "Nola idazten diren datak, orduak eta zenbakiak.",
+      "regionAuto": "Automatikoa ({region})",
       "theme": "Gaia",
       "themeTip": "Sistema aukerak zure gailuaren ezarpena jarraitzen du.",
       "dark": "Iluna",

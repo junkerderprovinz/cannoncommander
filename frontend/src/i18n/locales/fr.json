@@ -554,6 +554,9 @@
     "look": {
       "display": "Affichage",
       "language": "Langue",
+      "region": "Région",
+      "regionTip": "La façon d’écrire les dates, les heures et les nombres.",
+      "regionAuto": "Automatique ({region})",
       "theme": "Thème",
       "themeTip": "Système suit le réglage de votre appareil.",
       "dark": "Sombre",

@@ -4,6 +4,22 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.2 (2026-12-09)
+
+Dates, times and numbers follow your region, so a reader in the US sees December 9 as 12/09/2026.
+
+## ✨ Added
+
+- **A Region setting.** Settings › Appearance › Region picks the country whose way of writing dates, times and numbers CannonCommander uses, with every country listed by flag and name. Automatic takes the region from the browser or Windows when its language matches the app's, and shows which one it found.
+
+## 🐛 Fixed
+
+- **English dates follow the reader's region** ([#103](https://github.com/junkerderprovinz/cannoncommander/issues/103)). English always wrote dates the British way, so a reader in the US saw 09/12/2026 for December 9. The list and the details now write 12/09/2026 there, and the search reads a typed date such as `modified:>12/01/2026` in the same order. Thanks to omarahmed786 for the report.
+
+## 🌐 Translations
+
+- **The Region setting in all 42 languages.**
+
 ## v1.5.1 (2026-12-08)
 
 Songs and photos take stars right in the list, and the details view offers the columns Windows Explorer shows for music, photos, video, documents, mails and programs.

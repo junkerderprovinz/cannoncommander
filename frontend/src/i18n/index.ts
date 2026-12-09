@@ -11,7 +11,7 @@ export type Loader = () => Promise<Table>;
 export { LANGUAGES, type LanguageInfo };
 
 const tables: Record<string, Table> = { de: structuredClone(de), en: structuredClone(en) };
-const state = reactive({ lang: 'de' });
+const state = reactive({ lang: 'de', region: '' });
 let loaders: Record<string, Loader> = {};
 let asked = 0;
 
@@ -25,12 +25,17 @@ export function useLocales(files: Record<string, () => Promise<unknown>>) {
   loaders = Object.fromEntries(Object.entries(files).map(([path, load]) => [path.match(/([\w-]+)\.json/)![1]!, load as Loader]));
 }
 
+const browserTags = (): readonly string[] => (typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language]);
+const alias: Record<string, string> = { nb: 'no', nn: 'no' };
+const codeOf = (tag: string) => {
+  const base = tag.toLowerCase().split('-')[0]!;
+  return alias[base] ?? base;
+};
+
 // The first language of the browser that the app has, matched on the language alone, and English when there is none.
-export function browserLanguage(wanted: readonly string[] = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language]): string {
-  const alias: Record<string, string> = { nb: 'no', nn: 'no' };
+export function browserLanguage(wanted: readonly string[] = browserTags()): string {
   for (const tag of wanted) {
-    const base = tag.toLowerCase().split('-')[0]!;
-    const code = alias[base] ?? base;
+    const code = codeOf(tag);
     if (LANGUAGES.some((l) => l.code === code)) return code;
   }
   return 'en';
@@ -51,7 +56,19 @@ export async function setLanguage(code: string) {
   }
 }
 export const language = () => state.lang;
-export const locale = () => infoOf(state.lang)?.locale ?? state.lang;
+export const setRegion = (region: string) => {
+  state.region = region;
+};
+
+// Dates and numbers follow a picked region, else the first browser tag in the app's language that names one,
+// so English reads 12/09/2026 in the US and 09/12/2026 in Britain.
+export function regionLocale(lang: string, region: string, wanted: readonly string[] = browserTags()): string {
+  const own = infoOf(lang)?.locale ?? lang;
+  const base = own.split('-')[0]!;
+  const country = region || wanted.map((tag) => new Intl.Locale(tag)).find((l) => codeOf(l.language) === lang && l.region)?.region;
+  return country ? `${base}-${country}` : own;
+}
+export const locale = () => (isPseudo(state.lang) ? state.lang : regionLocale(state.lang, state.region));
 
 export function addMessages(namespace: string, texts: Partial<Record<'de' | 'en', Table>>) {
   for (const lang of ['de', 'en'] as const) {
