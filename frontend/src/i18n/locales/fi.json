@@ -3686,6 +3686,10 @@
       "info": "3D-malli, {format}",
       "hint": "Vedä kääntääksesi mallia, vieritä tuodaksesi sen lähemmäs"
     },
+    "web": {
+      "open": "Avaa selaimessa",
+      "unreachable": "Sivua ei voi ladata juuri nyt."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Asetukset",

@@ -3936,6 +3936,10 @@
       "info": "3D model, {format}",
       "hint": "Ťahaním model otočíte, kolieskom myši ho priblížite"
     },
+    "web": {
+      "open": "Otvoriť v prehliadači",
+      "unreachable": "Stránku sa teraz nedá načítať."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfigurácia",

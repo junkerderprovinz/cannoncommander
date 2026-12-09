@@ -3561,6 +3561,10 @@
       "info": "Mô hình 3D, {format}",
       "hint": "Kéo để xoay mô hình, cuộn chuột để kéo lại gần"
     },
+    "web": {
+      "open": "Mở trong trình duyệt",
+      "unreachable": "Hiện không thể tải trang."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Cấu hình",

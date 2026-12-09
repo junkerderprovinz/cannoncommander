@@ -3936,6 +3936,10 @@
       "info": "3D modelis, {format}",
       "hint": "Tempiant modelis sukasi, pelės ratukas jį priartina"
     },
+    "web": {
+      "open": "Atidaryti naršyklėje",
+      "unreachable": "Šiuo metu puslapio įkelti nepavyksta."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfigūracija",

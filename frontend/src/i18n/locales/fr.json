@@ -3811,6 +3811,10 @@
       "info": "Modèle 3D, {format}",
       "hint": "Faites glisser pour tourner le modèle, la molette le rapproche"
     },
+    "web": {
+      "open": "Ouvrir dans le navigateur",
+      "unreachable": "Impossible de charger la page pour le moment."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Configuration",

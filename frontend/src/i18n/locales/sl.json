@@ -3936,6 +3936,10 @@
       "info": "3D-model, {format}",
       "hint": "Vlečenje vrti model, kolesce miške ga približa"
     },
+    "web": {
+      "open": "Odpri v brskalniku",
+      "unreachable": "Strani trenutno ni mogoče naložiti."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfiguracija",

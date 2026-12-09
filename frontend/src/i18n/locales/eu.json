@@ -637,6 +637,10 @@
       "info": "3D eredua, {format}",
       "hint": "Arrastatu eredua biratzeko, saguaren gurpilarekin hurbiltzen da"
     },
+    "web": {
+      "open": "Ireki nabigatzailean",
+      "unreachable": "Orria ezin da kargatu une honetan."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfigurazioa",

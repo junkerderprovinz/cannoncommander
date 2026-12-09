@@ -3811,6 +3811,10 @@
       "info": "3D model, {format}",
       "hint": "Povlačenje okreće model, kotačić miša ga približava"
     },
+    "web": {
+      "open": "Otvori u pregledniku",
+      "unreachable": "Stranicu trenutačno nije moguće učitati."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfiguracija",

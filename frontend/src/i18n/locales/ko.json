@@ -3561,6 +3561,10 @@
       "info": "3D 모델, {format}",
       "hint": "끌어서 모델을 돌리고, 스크롤해서 가까이 봅니다"
     },
+    "web": {
+      "open": "브라우저에서 열기",
+      "unreachable": "지금은 페이지를 불러올 수 없습니다."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "구성",

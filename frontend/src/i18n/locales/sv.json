@@ -3686,6 +3686,10 @@
       "info": "3D-modell, {format}",
       "hint": "Dra för att vrida modellen, scrolla för att komma närmare"
     },
+    "web": {
+      "open": "Öppna i webbläsaren",
+      "unreachable": "Sidan kan inte läsas in just nu."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfiguration",

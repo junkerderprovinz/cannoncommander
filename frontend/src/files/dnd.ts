@@ -17,6 +17,7 @@ import { useUser } from '@/stores/user';
 import { pinFolders } from './bookmarks';
 import type { Entry } from './entries';
 import { inArchive, join, nativePath } from './paths';
+import { carriesLink, linkIn, saveLink } from './weblink';
 
 // A target with pin takes the drag as shortcuts at that place in the list, and line marks the row it goes beside.
 interface Target { el: Element; dest: string; pin?: number; line?: [Element, 'pin-before' | 'pin-after'] }
@@ -176,12 +177,13 @@ export function installDragDrop() {
       list.classList.add('dragover');
       return;
     }
+    const outside = !drag && (files || carriesLink(e.dataTransfer));
     const tgt = dropTarget(e.target as Element, drag, e.clientY);
-    hover(drag || files ? tgt : null);
-    if (!tgt || (!drag && !files)) return hideOp();
+    hover(drag || outside ? tgt : null);
+    if (!tgt || (!drag && !outside)) return hideOp();
     e.preventDefault();
     // Files from another program are always taken as a copy there, so it never deletes them after a move: the app
-    // moves them itself where it should.
+    // moves them itself where it should. A link from a web page becomes a shortcut, which is a copy as well.
     if (!drag) {
       e.dataTransfer!.dropEffect = 'copy';
       return;
@@ -212,6 +214,13 @@ export function installDragDrop() {
       e.preventDefault();
       F.active = panelOf(list.closest('.panel[data-panel]'));
       run('uploadFiles', [...files], F.T().path);
+      return;
+    }
+    const link = !drag && !files?.length ? linkIn(e.dataTransfer) : null;
+    if (link) {
+      e.preventDefault();
+      const tgt = dropTarget(e.target as Element, null, e.clientY);
+      if (tgt) void saveLink(link, tgt.dest);
       return;
     }
     if (!drag) return;

@@ -3561,6 +3561,10 @@
       "info": "Model 3D, {format}",
       "hint": "Seret untuk memusingkan model, tatal untuk mendekatkannya"
     },
+    "web": {
+      "open": "Buka dalam pelayar",
+      "unreachable": "Halaman tidak dapat dimuatkan sekarang."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfigurasi",

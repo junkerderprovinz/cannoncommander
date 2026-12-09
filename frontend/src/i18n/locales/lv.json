@@ -3811,6 +3811,10 @@
       "info": "3D modelis, {format}",
       "hint": "Velkot modelis griežas, peles ritenītis to pietuvina"
     },
+    "web": {
+      "open": "Atvērt pārlūkā",
+      "unreachable": "Lapu pašlaik nevar ielādēt."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfigurācija",

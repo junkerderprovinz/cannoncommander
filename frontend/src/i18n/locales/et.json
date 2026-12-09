@@ -3686,6 +3686,10 @@
       "info": "3D-mudel, {format}",
       "hint": "Lohista mudeli pööramiseks, keri selle lähemale toomiseks"
     },
+    "web": {
+      "open": "Ava brauseris",
+      "unreachable": "Lehte ei saa praegu laadida."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfiguratsioon",

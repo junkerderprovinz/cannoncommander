@@ -3561,6 +3561,10 @@
       "info": "3D モデル、{format}",
       "hint": "ドラッグで回転、ホイールで拡大"
     },
+    "web": {
+      "open": "ブラウザーで開く",
+      "unreachable": "現在このページを読み込めません。"
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "設定ファイル",

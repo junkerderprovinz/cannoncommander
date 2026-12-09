@@ -99,6 +99,7 @@
   "mail": { "info": "E-Mail", "from": "Von", "to": "An", "cc": "Cc", "date": "Gesendet", "files": "Anhänge" },
   "epub": { "book": "E-Book", "prev": "Vorherige Seite", "next": "Nächste Seite" },
   "model": { "info": "3D-Modell, {format}", "hint": "Ziehen dreht das Modell, das Mausrad holt es näher" },
+  "web": { "open": "Im Browser öffnen", "unreachable": "Die Seite lässt sich gerade nicht laden." },
   "lang": { "nginx": "Nginx", "config": "Konfiguration", "log": "Log", "subtitle": "Untertitel", "checksum": "Prüfsumme", "text": "Text" },
   "n": {
     "lines": { "one": "{n} Zeile", "other": "{n} Zeilen" },

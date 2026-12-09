@@ -1,10 +1,11 @@
 // Which renderer a file gets, and the small helpers every renderer shares.
+import type { Shortcut } from '@/api/types';
 import formats from '@/core/formats.json';
 import { nameTellsNothing, textInside } from '@/files/sniff';
 import { plural as count, t } from '@/i18n';
 
 export type ViewKind = 'dir' | 'img' | 'video' | 'audio' | 'pdf' | 'office' | 'design' | 'mail' | 'md' | 'text' | 'code' | 'arch' | 'disk' | 'epub' | 'model'
-  | 'file';
+  | 'html' | 'web' | 'file';
 
 export interface FileNode {
   name: string;
@@ -16,6 +17,7 @@ export interface FileNode {
   owner?: string;
   group?: string;
   link?: string;
+  shortcut?: Shortcut;
   hidden?: boolean;
   at?: string;
   items?: number;
@@ -31,9 +33,11 @@ export const ext = (name: string) => (name.includes('.') ? name.split('.').pop()
 export const formatOf = (name: string) => FORMAT[ext(name)] || '';
 export const stem = (name: string) => name.replace(/\.[^.]+$/, '');
 
-export function viewKind(n: { name: string; dir?: boolean }): ViewKind {
+export function viewKind(n: { name: string; dir?: boolean; shortcut?: Shortcut }): ViewKind {
   if (n.dir) return 'dir';
+  if (/^https?:\/\//i.test(n.shortcut?.target || '')) return 'web';
   const e = ext(n.name);
+  if (e === 'html' || e === 'htm') return 'html';
   if (CODE_NAMES.includes(n.name)) return 'code';
   // Rotated logs such as syslog.1 or engine.log.2 are still logs.
   if (/\.log\.\d+$/.test(n.name) || /^\d$/.test(e)) return 'text';
@@ -54,7 +58,7 @@ export function viewKind(n: { name: string; dir?: boolean }): ViewKind {
   return 'file';
 }
 
-export const EDITED: ViewKind[] = ['text', 'code', 'md'];
+export const EDITED: ViewKind[] = ['text', 'code', 'md', 'html'];
 export const editable = (n: { name: string; dir?: boolean }) => !n.dir && EDITED.includes(viewKind(n));
 
 // A file whose name tells nothing shows as text when it holds text, and in the hex view otherwise. A public key and a

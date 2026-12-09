@@ -3686,6 +3686,10 @@
       "info": "3B model, {format}",
       "hint": "Sürükleyerek modeli döndür, fare tekerleğiyle yaklaştır"
     },
+    "web": {
+      "open": "Tarayıcıda aç",
+      "unreachable": "Sayfa şu anda yüklenemiyor."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Yapılandırma",

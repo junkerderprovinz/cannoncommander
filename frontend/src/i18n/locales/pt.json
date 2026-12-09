@@ -3811,6 +3811,10 @@
       "info": "Modelo 3D, {format}",
       "hint": "Arraste para rodar o modelo, a roda do rato aproxima-o"
     },
+    "web": {
+      "open": "Abrir no navegador",
+      "unreachable": "Não é possível carregar a página agora."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Configuração",

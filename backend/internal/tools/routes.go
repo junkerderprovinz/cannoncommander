@@ -51,4 +51,5 @@ func bind(r *v1.Router, h handlers) {
 	r.Handle("GET /tools/archives", h.formats)
 	r.Handle("GET /tools/archive", h.archiveInfo)
 	r.Handle("POST /tools/arrowloop", h.arrowLoop)
+	r.Handle("GET /tools/webpage", h.webPage)
 }

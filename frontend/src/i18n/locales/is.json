@@ -3686,6 +3686,10 @@
       "info": "Þrívíddarlíkan, {format}",
       "hint": "Dragðu til að snúa líkaninu, skrunaðu til að færa það nær"
     },
+    "web": {
+      "open": "Opna í vafra",
+      "unreachable": "Ekki er hægt að hlaða síðunni núna."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Stillingar",

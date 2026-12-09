@@ -3686,6 +3686,10 @@
       "info": "3D-model, {format}",
       "hint": "Træk for at dreje modellen, musehjulet bringer den tættere på"
     },
+    "web": {
+      "open": "Åbn i browseren",
+      "unreachable": "Siden kan ikke indlæses lige nu."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfiguration",

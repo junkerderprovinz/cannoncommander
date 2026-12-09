@@ -99,6 +99,7 @@
   "mail": { "info": "Mail", "from": "From", "to": "To", "cc": "Cc", "date": "Sent", "files": "Attachments" },
   "epub": { "book": "E-book", "prev": "Previous page", "next": "Next page" },
   "model": { "info": "3D model, {format}", "hint": "Drag to turn the model, scroll to bring it closer" },
+  "web": { "open": "Open in browser", "unreachable": "The page can't be loaded right now." },
   "lang": { "nginx": "Nginx", "config": "Configuration", "log": "Log", "subtitle": "Subtitles", "checksum": "Checksum", "text": "Text" },
   "n": {
     "lines": { "one": "{n} line", "other": "{n} lines" },

@@ -28,14 +28,49 @@ function serve(routes: Record<string, BodyInit | number>) {
   }));
 }
 
-async function show(name: string, compact = false) {
-  app = createApp({ render: () => h(Stage, { n: { name, size: 10, time: 1 }, folder: '/mnt/user/docs', sibs: [], compact }) });
+async function show(name: string, compact = false, more: object = {}) {
+  app = createApp({ render: () => h(Stage, { n: { name, size: 10, time: 1, ...more }, folder: '/mnt/user/docs', sibs: [], compact }) });
   app.mount(document.body.appendChild(document.createElement('div')));
   for (let i = 0; i < 20; i++) {
     await new Promise((r) => setTimeout(r, 0));
     await nextTick();
   }
 }
+
+describe('web pages and links to them', () => {
+  const link = (target: string) => ({ shortcut: { kind: 'url', target } });
+
+  it('draws an HTML file as a page that runs no script', async () => {
+    serve({});
+    await show('seite.html');
+    const frame = document.querySelector('iframe')!;
+    expect(frame.getAttribute('src')).toContain('/fs/raw?path=%2Fmnt%2Fuser%2Fdocs%2Fseite.html');
+    expect(frame.getAttribute('sandbox')).toBe('');
+  });
+
+  it('plays the video of the page a link leads to', async () => {
+    serve({ '/tools/webpage': JSON.stringify({ url: 'https://youtu.be/dQw4w9WgXcQ', title: 'Sonnenaufgang', site: 'YouTube', player: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ' }) });
+    await show('Sonnenaufgang.url', true, link('https://youtu.be/dQw4w9WgXcQ'));
+    const frame = document.querySelector('iframe')!;
+    expect(frame.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
+    expect(frame.getAttribute('referrerpolicy')).toBe('strict-origin-when-cross-origin');
+    expect(document.body.textContent).toContain('Sonnenaufgang');
+  });
+
+  it('shows the title and picture of a page without a video', async () => {
+    serve({ '/tools/webpage': JSON.stringify({ url: 'https://wetter.example/', title: 'Das Wetter', description: 'Sonne am Nachmittag.', image: 'data:image/png;base64,iVBORw==' }) });
+    await show('Wetter.url', false, link('https://wetter.example/'));
+    expect(document.querySelector('iframe')).toBeNull();
+    expect(document.querySelector('img')!.getAttribute('src')).toBe('data:image/png;base64,iVBORw==');
+    expect(document.body.textContent).toContain('Sonne am Nachmittag.');
+  });
+
+  it('still names the address when the page cannot be loaded', async () => {
+    serve({ '/tools/webpage': 502 });
+    await show('Wetter.url', false, link('https://wetter.example/heute'));
+    expect(document.body.textContent).toContain('wetter.example');
+  });
+});
 
 describe('files the server draws', () => {
   it('shows a short note for a design file without any picture', async () => {

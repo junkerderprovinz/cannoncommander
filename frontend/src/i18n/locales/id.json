@@ -3561,6 +3561,10 @@
       "info": "Model 3D, {format}",
       "hint": "Seret untuk memutar model, gulir untuk mendekatkannya"
     },
+    "web": {
+      "open": "Buka di peramban",
+      "unreachable": "Halaman tidak dapat dimuat saat ini."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfigurasi",

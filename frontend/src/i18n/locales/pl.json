@@ -3936,6 +3936,10 @@
       "info": "Model 3D, {format}",
       "hint": "Przeciąganie obraca model, kółko myszy go przybliża"
     },
+    "web": {
+      "open": "Otwórz w przeglądarce",
+      "unreachable": "Nie można teraz wczytać strony."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfiguracja",

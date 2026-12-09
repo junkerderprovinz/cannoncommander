@@ -3811,6 +3811,10 @@
       "info": "Modello 3D, {format}",
       "hint": "Trascina per ruotare il modello, la rotellina lo avvicina"
     },
+    "web": {
+      "open": "Apri nel browser",
+      "unreachable": "Al momento non è possibile caricare la pagina."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Configurazione",

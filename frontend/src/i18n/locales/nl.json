@@ -3686,6 +3686,10 @@
       "info": "3D-model, {format}",
       "hint": "Slepen draait het model, het muiswiel haalt het dichterbij"
     },
+    "web": {
+      "open": "Openen in browser",
+      "unreachable": "De pagina kan nu niet worden geladen."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Configuratie",

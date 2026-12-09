@@ -72,6 +72,14 @@ describe('which renderer a file gets', () => {
     expect([viewKind({ name: 'rechnung.eml' }), viewKind({ name: 'rechnung.msg' }), viewKind({ name: 'archiv.mbox' })]).toEqual(['mail', 'mail', 'text']);
   });
 
+  it('shows a link to the web as the page and an HTML file as the page it draws', () => {
+    expect(viewKind({ name: 'Wetter.url', shortcut: { kind: 'url', target: 'https://wetter.example/' } })).toBe('web');
+    expect(viewKind({ name: 'Musik.desktop', shortcut: { kind: 'desktop', target: 'file:///home/anna/Musik' } })).not.toBe('web');
+    expect(viewKind({ name: 'kaputt.url' })).toBe('text');
+    expect([viewKind({ name: 'seite.html' }), viewKind({ name: 'alt.htm' })]).toEqual(['html', 'html']);
+    expect(editable({ name: 'seite.html' })).toBe(true);
+  });
+
   it('reads rotated logs as text', () => {
     expect(viewKind({ name: 'syslog.1' })).toBe('text');
     expect(viewKind({ name: 'engine.log.2' })).toBe('text');

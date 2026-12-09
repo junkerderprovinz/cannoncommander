@@ -246,3 +246,16 @@ i.k { font-style: normal; color: var(--accent-ink); }
 
 /* GlimStone centres the backdrop's content as flex, which leaves the scrim's grid track only as wide as the
    window's content; a full window needs the whole track to reach its 80rem. */
+
+.cv-html { background: #fff; }
+.cv-html iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cv-paper.cv-html.flow { min-height: 0; aspect-ratio: auto; flex: 1; width: 100%; }
+.cv-web { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .9rem; overflow: auto; }
+.cv-web-screen { width: 100%; aspect-ratio: 16 / 9; flex: none; border-radius: var(--radius-card); overflow: hidden; background: #000; }
+.cv-web-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cv-web-pic { width: 100%; max-height: 60cqh; object-fit: cover; border-radius: var(--radius-card); flex: none; }
+.cv-web-text { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.cv-web-title { font-size: 1.15rem; font-weight: 600; color: var(--stone-text); overflow-wrap: anywhere; }
+.cv-web.compact .cv-web-title { font-size: 1rem; }
+.cv-web-desc { margin: 0; color: var(--stone-text-muted); overflow-wrap: anywhere; }
+.cv-web-url { font-size: 12px; color: var(--stone-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

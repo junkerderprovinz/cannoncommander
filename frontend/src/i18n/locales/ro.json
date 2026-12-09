@@ -3811,6 +3811,10 @@
       "info": "Model 3D, {format}",
       "hint": "Trage ca să rotești modelul, rotița mouse-ului îl aduce mai aproape"
     },
+    "web": {
+      "open": "Deschide în browser",
+      "unreachable": "Pagina nu poate fi încărcată acum."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Configurație",

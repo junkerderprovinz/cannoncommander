@@ -3561,6 +3561,10 @@
       "info": "3D 模型，{format}",
       "hint": "拖动可旋转模型，滚动鼠标滚轮可拉近"
     },
+    "web": {
+      "open": "在浏览器中打开",
+      "unreachable": "目前无法加载此页面。"
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "配置",

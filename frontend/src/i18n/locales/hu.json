@@ -3686,6 +3686,10 @@
       "info": "3D-modell, {format}",
       "hint": "Húzással forgatja a modellt, az egérgörgővel közelebb hozza"
     },
+    "web": {
+      "open": "Megnyitás böngészőben",
+      "unreachable": "Az oldal most nem tölthető be."
+    },
     "lang": {
       "nginx": "Nginx",
       "config": "Konfiguráció",

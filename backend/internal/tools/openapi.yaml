@@ -414,6 +414,44 @@ paths:
           $ref: "#/components/responses/ToolFailed"
         "503":
           $ref: "#/components/responses/ToolFailed"
+  /tools/webpage:
+    get:
+      operationId: toolsWebPage
+      summary: What a web page shows
+      description: The title, picture and video player of a web page, for the preview of a link. The picture comes as a data URL. Addresses in the local network are refused.
+      parameters:
+        - name: url
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The page's title, picture and player.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url]
+                properties:
+                  url:
+                    type: string
+                  title:
+                    type: string
+                  site:
+                    type: string
+                  description:
+                    type: string
+                  image:
+                    type: string
+                  player:
+                    type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "502":
+          $ref: "#/components/responses/ToolFailed"
 components:
   responses:
     ToolFailed:

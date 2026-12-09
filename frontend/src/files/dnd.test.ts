@@ -24,6 +24,7 @@ let dropped: unknown[][] = [];
 let moved: Transfer[] = [];
 let invoked: string[] = [];
 let dragged: unknown[] = [];
+let uploaded: { files: File[]; path: string }[] = [];
 
 // A panel with a folder row and the list around it, the way the files view lays them out.
 function panel() {
@@ -36,6 +37,7 @@ beforeAll(() => {
   usePanels();
   action('dropIn', { label: 'drop', run: (...args: unknown[]) => { dropped.push(args); } });
   action('dragOut', { label: 'drag', run: (paths: unknown) => { dragged.push(paths); } });
+  action('uploadFiles', { label: 'upload', run: ((files: File[], path: string) => { uploaded.push({ files, path }); }) as never });
   action('transfer', { label: 'transfer', run: ((job: Transfer) => { moved.push(job); }) as never });
   (window as unknown as { _wails: Partial<Hooks> })._wails = { invoke: (m: string) => invoked.push(m) };
   installDragDrop();
@@ -50,6 +52,7 @@ beforeEach(() => {
   dropped = [];
   moved = [];
   dragged = [];
+  uploaded = [];
   vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 304 })));
 });
 
@@ -122,6 +125,42 @@ describe('the keys held during a drag', () => {
 
   it('copy instead of linking where a link cannot go', () => {
     expect(dragOp(keys({ altKey: true }), false, false)).toBe('copy');
+  });
+});
+
+describe('a link dragged from a web page', () => {
+  const ev = (type: string, data: Record<string, string>) => Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+    dataTransfer: { types: Object.keys(data), files: [], dropEffect: '', getData: (k: string) => data[k] ?? '' }, clientX: 40, clientY: 40,
+  });
+  const settle = async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0)); };
+  beforeEach(() => Object.assign(host, { desktop: false, os: 'windows' }));
+
+  it('becomes an internet shortcut named after the link in the folder it lands on', async () => {
+    const { folder } = panel();
+    const data = { 'text/uri-list': 'https://youtu.be/dQw4w9WgXcQ', 'text/x-moz-url': 'https://youtu.be/dQw4w9WgXcQ\nSonnenaufgang: über dem Tal?' };
+    const over = ev('dragover', data);
+    folder.dispatchEvent(over);
+    expect([over.defaultPrevented, over.dataTransfer.dropEffect]).toEqual([true, 'copy']);
+    folder.dispatchEvent(ev('drop', data));
+    await settle();
+    expect(uploaded.map((u) => [u.path, u.files.map((f) => f.name)])).toEqual([[HERE + '/Bilder', ['Sonnenaufgang über dem Tal.url']]]);
+    expect(await uploaded[0]!.files[0]!.text()).toBe('[InternetShortcut]\r\nURL=https://youtu.be/dQw4w9WgXcQ\r\n');
+  });
+
+  it('takes the title of the page when the link brings no text of its own', async () => {
+    const { list } = panel();
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ url: 'https://wetter.example/', title: 'Das Wetter' })));
+    list.dispatchEvent(ev('drop', { 'text/uri-list': '# from the page\r\nhttps://wetter.example/' }));
+    await settle();
+    expect(uploaded.map((u) => [u.path, u.files.map((f) => f.name)])).toEqual([[HERE, ['Das Wetter.url']]]);
+  });
+
+  it('leaves text that is no web address alone', async () => {
+    const { list } = panel();
+    const drop = ev('drop', { 'text/plain': 'javascript:alert(1)' });
+    list.dispatchEvent(drop);
+    await settle();
+    expect([drop.defaultPrevented, uploaded]).toEqual([false, []]);
   });
 });
 
