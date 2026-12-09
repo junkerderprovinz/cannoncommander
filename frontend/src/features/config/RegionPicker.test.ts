@@ -42,6 +42,11 @@ describe('the region picker', () => {
     expect(auto?.querySelector('.fi')?.className).toMatch(/\bfi-[a-z]{2}\b/);
   });
 
+  it('offers all 249 countries ISO 3166 lists, and Kosovo', () => {
+    expect(new Set(COUNTRIES).size).toBe(250);
+    for (const code of ['AQ', 'BV', 'GS', 'HM', 'SJ', 'TF', 'XK']) expect(COUNTRIES, code).toContain(code);
+  });
+
   it('has a flag to draw for every country', () => {
     const css = readFileSync(join(SRC, 'i18n', 'flags.css'), 'utf8');
     for (const code of COUNTRIES) expect(css, code).toContain(`.fi-${code.toLowerCase()} {`);
