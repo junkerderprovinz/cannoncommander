@@ -28,7 +28,8 @@ const options = computed(() => {
   const found = new Intl.Locale(regionLocale(language(), '')).maximize().region ?? '';
   const countries = COUNTRIES.map((code) => ({ value: code, label: names.of(code) ?? code, glyph: flag(code) }));
   countries.sort((a, b) => a.label.localeCompare(b.label, language()));
-  return [{ value: '', label: c('look.regionAuto', { region: names.of(found) ?? found }) }, ...countries];
+  const auto = { value: '', label: c('look.regionAuto', { region: names.of(found) ?? found }), glyph: found ? flag(found) : undefined };
+  return [auto, ...countries];
 });
 </script>
 

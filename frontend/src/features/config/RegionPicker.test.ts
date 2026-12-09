@@ -30,6 +30,14 @@ describe('the region picker', () => {
     expect(trigger().querySelector('.glim-select-value > :not(.glim-select-ghost)')?.textContent).toMatch(/^Automatic \(.+\)$/);
   });
 
+  it('shows the flag of the region it found beside automatic', async () => {
+    expect(trigger().querySelector('.glim-select-glyph .fi')?.className).toMatch(/\bfi-[a-z]{2}\b/);
+    trigger().click();
+    await nextTick();
+    const auto = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((o) => o.textContent?.trim().startsWith('Automatic'));
+    expect(auto?.querySelector('.fi')?.className).toMatch(/\bfi-[a-z]{2}\b/);
+  });
+
   it('formats for a picked country and saves it', async () => {
     trigger().click();
     await nextTick();
