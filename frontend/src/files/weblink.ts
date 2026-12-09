@@ -26,6 +26,12 @@ export function linkIn(d: Data | null | undefined): DroppedLink | null {
 
 export const shortcutText = (url: string) => `[InternetShortcut]\r\nURL=${url}\r\n`;
 
+// The web address in a .url or a .desktop link, both written like an INI file, or in the XML of a Mac .webloc.
+export function addressIn(text: string) {
+  const m = /^\s*URL\s*=\s*(\S+)\s*$/im.exec(text) || /<key>URL<\/key>\s*<string>\s*([^<\s]+)\s*<\/string>/i.exec(text);
+  return web(m?.[1] || '');
+}
+
 // Characters Windows refuses in a name become spaces, so the shortcut can be copied anywhere.
 export function shortcutName(title: string, url: string) {
   const clean = title.replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120).trim();

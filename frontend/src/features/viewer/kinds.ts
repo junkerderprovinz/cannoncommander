@@ -27,6 +27,7 @@ const FORMAT: Record<string, string> = Object.fromEntries((formats as { id: stri
 const TEXTY = new Set(['text', 'config', 'log', 'subtitle', 'playlist', 'checksum', 'key', 'calendar', 'mail', 'weblink']);
 // A few files without an extension are scripts or config all the same.
 const CODE_NAMES = ['go', 'ident', 'Dockerfile', 'Makefile'];
+const LINK_FILES = ['url', 'webloc', 'desktop'];
 const MODELS = ['stl', 'obj', '3mf', 'gltf', 'glb', 'ply', 'fbx'];
 
 export const ext = (name: string) => (name.includes('.') ? name.split('.').pop()!.toLowerCase() : '');
@@ -35,8 +36,9 @@ export const stem = (name: string) => name.replace(/\.[^.]+$/, '');
 
 export function viewKind(n: { name: string; dir?: boolean; shortcut?: Shortcut }): ViewKind {
   if (n.dir) return 'dir';
-  if (/^https?:\/\//i.test(n.shortcut?.target || '')) return 'web';
   const e = ext(n.name);
+  // The desktop app's listing says where a shortcut leads; elsewhere the preview reads the address from the file.
+  if (n.shortcut ? /^https?:\/\//i.test(n.shortcut.target || '') : LINK_FILES.includes(e)) return 'web';
   if (e === 'html' || e === 'htm') return 'html';
   if (CODE_NAMES.includes(n.name)) return 'code';
   // Rotated logs such as syslog.1 or engine.log.2 are still logs.
@@ -58,7 +60,7 @@ export function viewKind(n: { name: string; dir?: boolean; shortcut?: Shortcut }
   return 'file';
 }
 
-export const EDITED: ViewKind[] = ['text', 'code', 'md', 'html'];
+export const EDITED: ViewKind[] = ['text', 'code', 'md', 'html', 'web'];
 export const editable = (n: { name: string; dir?: boolean }) => !n.dir && EDITED.includes(viewKind(n));
 
 // A file whose name tells nothing shows as text when it holds text, and in the hex view otherwise. A public key and a

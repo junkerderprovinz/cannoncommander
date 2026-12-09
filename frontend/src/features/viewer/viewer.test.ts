@@ -74,8 +74,8 @@ describe('which renderer a file gets', () => {
 
   it('shows a link to the web as the page and an HTML file as the page it draws', () => {
     expect(viewKind({ name: 'Wetter.url', shortcut: { kind: 'url', target: 'https://wetter.example/' } })).toBe('web');
-    expect(viewKind({ name: 'Musik.desktop', shortcut: { kind: 'desktop', target: 'file:///home/anna/Musik' } })).not.toBe('web');
-    expect(viewKind({ name: 'kaputt.url' })).toBe('text');
+    expect(viewKind({ name: 'Musik.desktop', shortcut: { kind: 'desktop', target: 'file:///home/anna/Musik' } })).toBe('text');
+    expect([viewKind({ name: 'Wetter.url' }), viewKind({ name: 'Wetter.webloc' })]).toEqual(['web', 'web']);
     expect([viewKind({ name: 'seite.html' }), viewKind({ name: 'alt.htm' })]).toEqual(['html', 'html']);
     expect(editable({ name: 'seite.html' })).toBe(true);
   });

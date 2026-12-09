@@ -65,6 +65,34 @@ describe('web pages and links to them', () => {
     expect(document.body.textContent).toContain('Sonne am Nachmittag.');
   });
 
+  it('reads the address from the file where the listing does not name it', async () => {
+    serve({
+      '/fs/text': JSON.stringify({ path: '/mnt/user/docs/Clip.url', size: 60, mtime: '', encoding: 'utf-8', text: '[InternetShortcut]\r\nURL=https://vimeo.com/76979871\r\n' }),
+      '/tools/webpage': JSON.stringify({ url: 'https://vimeo.com/76979871', title: 'Clip', player: 'https://player.vimeo.com/video/76979871' }),
+    });
+    await show('Clip.url', true);
+    const asked = vi.mocked(fetch).mock.calls.map(([u]) => new URL(String(u), 'http://cc').searchParams.get('url'));
+    expect(asked).toContain('https://vimeo.com/76979871');
+    expect(document.querySelector('iframe')!.getAttribute('src')).toBe('https://player.vimeo.com/video/76979871');
+  });
+
+  it('reads the address of a Mac link file', async () => {
+    serve({
+      '/fs/text': JSON.stringify({ path: '/mnt/user/docs/Clip.webloc', size: 200, mtime: '', encoding: 'utf-8',
+        text: '<?xml version="1.0"?><plist version="1.0"><dict><key>URL</key><string>https://wetter.example/heute</string></dict></plist>' }),
+      '/tools/webpage': 502,
+    });
+    await show('Clip.webloc');
+    expect(document.body.textContent).toContain('https://wetter.example/heute');
+  });
+
+  it('shows a link file without a web address as its text', async () => {
+    serve({ '/fs/text': JSON.stringify({ path: '/mnt/user/docs/Start.desktop', size: 40, mtime: '', encoding: 'utf-8', text: '[Desktop Entry]\nType=Application\nExec=gedit' }) });
+    await show('Start.desktop');
+    expect(document.querySelector('iframe')).toBeNull();
+    expect(document.body.textContent).toContain('Exec=gedit');
+  });
+
   it('still names the address when the page cannot be loaded', async () => {
     serve({ '/tools/webpage': 502 });
     await show('Wetter.url', false, link('https://wetter.example/heute'));

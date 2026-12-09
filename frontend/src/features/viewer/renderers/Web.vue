@@ -1,39 +1,52 @@
 <script setup lang="ts">
 // The page an internet shortcut leads to: its video in the site's own player, or its picture, with the title and a
 // button to the browser. The server reads the page, so the picture arrives without the app loading anything from the web.
+// A link file without a web address in it, such as a launcher, shows as its text.
 import { Button } from '@glimstone/vue';
 import { computed, onMounted, ref } from 'vue';
 import { call } from '@/api/client';
 import { actions, run } from '@/core/actions';
+import { addressIn } from '@/files/weblink';
 import { t } from '@/i18n';
+import { fsText } from '../content';
 import { joinPath } from '../kinds';
+import Text from './Text.vue';
 import type { REmits, RProps } from './types';
 
 interface WebPage { url: string; title?: string; site?: string; description?: string; image?: string; player?: string }
 
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
-const target = props.n.shortcut!.target!;
+const target = ref(props.n.shortcut?.target || '');
+const plain = ref(false);
 const page = ref<WebPage | null>(null);
-const host = computed(() => new URL(target).hostname.replace(/^www\./, ''));
+const host = computed(() => (target.value ? new URL(target.value).hostname.replace(/^www\./, '') : ''));
 
 onMounted(async () => {
+  if (!target.value) {
+    target.value = await fsText(joinPath(props.folder, props.n.name), 64 * 1024).then((f) => addressIn(f.text), () => '');
+    if (!target.value) {
+      plain.value = true;
+      return;
+    }
+  }
   try {
-    page.value = (await call<WebPage>('/tools/webpage?url=' + encodeURIComponent(target))).body!;
+    page.value = (await call<WebPage>('/tools/webpage?url=' + encodeURIComponent(target.value))).body!;
   } catch {
-    page.value = { url: target };
+    page.value = { url: target.value };
   }
   emit('info', page.value.site || host.value);
 });
 
 function open() {
   if (actions.launch) run('launch', joinPath(props.folder, props.n.name));
-  else window.open(target, '_blank', 'noopener');
+  else window.open(target.value, '_blank', 'noopener');
 }
 </script>
 
 <template>
-  <div class="cv-web" :class="{ compact }">
+  <Text v-if="plain" v-bind="props" @info="emit('info', $event)" />
+  <div v-else class="cv-web" :class="{ compact }">
     <div v-if="page?.player" class="cv-web-screen">
       <iframe :src="page.player" :title="page.title || host" referrerpolicy="strict-origin-when-cross-origin"
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
