@@ -13,8 +13,9 @@ const rules = readdirSync(SRC, { recursive: true, encoding: 'utf8' })
 const grounds = rules.filter((r) => /\.u-cache\b|\.glim-pill\.tag\b/.test(r.selector) && /background/.test(r.body));
 
 const tokens = readFileSync(join(SRC, '..', 'node_modules', '@glimstone', 'core', 'tokens.css'), 'utf8');
-// Each stone step is a lightness with a capped share of the accent's chroma, one for the light and one for the dark ramp.
-const STEP = String.raw`oklch\(from var\(--accent\) ([\d.]+) min\(calc\(c \* ([\d.]+)\), ([\d.]+)\) h\)`;
+// Each stone step is a lightness with a capped share of the tone's chroma, one for the light and one for the dark ramp.
+// CannonCommander sets no tone, so the tone is the accent at strength 1.
+const STEP = String.raw`oklch\(from var\(--tone\) ([\d.]+) calc\(min\(calc\(c \* ([\d.]+)\), ([\d.]+)\) \* var\(--tone-strength\)\) h\)`;
 const steps = (token: string) => [...tokens.matchAll(new RegExp(String.raw`${token}: light-dark\(${STEP}, ${STEP}\)`, 'g'))]
   .map((m) => [m.slice(1, 4).map(Number), m.slice(4, 7).map(Number)] as const);
 const paint = (accent: string, [l, share, cap]: number[]) => stoneOf(accent, l!, share!, cap!);

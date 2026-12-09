@@ -13,7 +13,9 @@ afterEach(() => {
 });
 
 // A flex row lays its children out by their order and then as they stand in the markup.
-const laidOut = (row: Element) => [...row.children]
+// A wrapper drawn as display: contents hands its children to the row.
+const items = (el: Element): Element[] => [...el.children].flatMap((c) => (getComputedStyle(c).display === 'contents' ? items(c) : [c]));
+const laidOut = (row: Element) => items(row)
   .map((el, at) => ({ el, at, order: Number(getComputedStyle(el).order) || 0 }))
   .sort((a, b) => a.order - b.order || a.at - b.at)
   .map(({ el }) => el.className.replace(/^glim-list-row-(\w+).*$/, '$1'));
