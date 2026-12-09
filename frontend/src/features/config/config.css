@@ -13,9 +13,8 @@
 .a-text p + p { margin-top: .6rem; }
 @media (max-width: 760px) {
 }
-/* The language field keeps one width whatever is picked, and a flag is wider than the square a glyph gets. */
-.a-lang .glim-select-trigger { width: 12rem; }
-:is(.a-lang, #a-langs) .glim-select-glyph { width: auto; height: auto; }
+/* A flag is wider than the square a glyph gets. */
+:is(.a-lang, #a-langs, .a-region, #a-regions) .glim-select-glyph { width: auto; height: auto; }
 #a-langs .glim-select-item { gap: .625rem; }
 .a-swatches { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
 /* A 28px disc in a 2px ring is 32px, the size of the reset badge beside it. */
