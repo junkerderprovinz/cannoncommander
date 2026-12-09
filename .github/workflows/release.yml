@@ -47,9 +47,12 @@ jobs:
   # the release is out.
   container:
     needs: notes
+    # container.yml reads pull requests to check the release state on main,
+    # and a caller has to grant that even where the check is skipped.
     permissions:
       contents: read
       packages: write
+      pull-requests: read
     uses: ./.github/workflows/container.yml
     # The Docker Hub token, for the copy the Unraid template pulls.
     secrets: inherit
