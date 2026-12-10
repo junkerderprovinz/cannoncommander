@@ -40,8 +40,8 @@
 /* The page behind a web link shows its player or picture edge to edge, with its title and address below. */
 .ql.web:has(.cv-web-screen, .cv-web-pic) .ql-head { color: #fff; background: linear-gradient(rgb(0 0 0 / .55), transparent); }
 .ql.web:has(.cv-web-screen, .cv-web-pic) .ql-head .glim-icon-btn { color: inherit; }
-.ql.web:has(.cv-web-screen, .cv-web-pic) .ql-body { padding: 0; }
-.ql.web .cv-web:has(.cv-web-screen, .cv-web-pic) { gap: 0; }
+.ql.web:has(.cv-web-screen, .cv-web-pic) .ql-body { overflow: hidden; padding: 0; }
+.ql.web .cv-web:has(.cv-web-screen, .cv-web-pic) { gap: 0; overflow: hidden; }
 .ql.web :is(.cv-web-screen, .cv-web-pic) { border-radius: var(--radius-card) var(--radius-card) 0 0; }
 .ql.web :is(.cv-web-screen, .cv-web-pic) + .cv-web-text { padding: .55rem .9rem .7rem; }
 .ql.windowed.web :is(.cv-web-screen, .cv-web-pic) { border-radius: 0; }

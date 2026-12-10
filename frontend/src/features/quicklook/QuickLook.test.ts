@@ -40,8 +40,11 @@ async function picture(w: number, h: number) {
 
 // The window learns its content's height from a ResizeObserver, which the test calls by hand.
 const observers: (() => void)[] = [];
-async function content(h: number) {
-  Object.defineProperty(frame().querySelector('.cv-compact')!, 'offsetHeight', { value: h, configurable: true });
+// offsetHeight rounds to whole pixels, while the layout box keeps the fraction a player's height often has.
+async function content(h: number, exact = h) {
+  const c = frame().querySelector('.cv-compact')!;
+  Object.defineProperty(c, 'offsetHeight', { value: h, configurable: true });
+  c.getBoundingClientRect = () => ({ height: exact }) as DOMRect;
   for (const o of observers) o();
   await nextTick();
 }

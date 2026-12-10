@@ -17,9 +17,10 @@ export function useShape(k: Ref<FileNode | undefined>, media: Ref<boolean>) {
   const ratio = computed(() => (media.value ? frame.value : page.value));
   const paged = computed(() => !media.value && page.value > 0);
 
-  // The height everything else needs: its content and the room the padding takes, in whole pixels, as a window has
-  // them. A song's cover fills the width, so what it takes beside and below the cover stays the same at any size, and
-  // rounding the room beside it down keeps the cover from coming out larger than the window has room for.
+  // The height everything else needs: its content and the room the padding takes, rounded up to the whole pixels a
+  // window has, since a player's height often ends in a fraction that would otherwise scroll. A song's cover fills
+  // the width, so what it takes beside and below the cover stays the same at any size, and rounding the room beside it
+  // down keeps the cover from coming out larger than the window has room for.
   const body = ref<HTMLElement | null>(null);
   const need = ref(0);
   const around = ref({ beside: 0, below: 0 });
@@ -28,7 +29,7 @@ export function useShape(k: Ref<FileNode | undefined>, media: Ref<boolean>) {
     if (!b || !c) return;
     const s = getComputedStyle(b);
     const padW = parseFloat(s.paddingLeft) + parseFloat(s.paddingRight), padH = parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
-    need.value = Math.ceil(c.offsetHeight + padH);
+    need.value = Math.ceil(c.getBoundingClientRect().height + padH);
     const p = c.querySelector<HTMLElement>('.cv-paper, .cv-slide');
     page.value = p?.offsetHeight ? p.offsetWidth / p.offsetHeight : 0;
     const cover = c.querySelector<HTMLElement>('.cv-cover');

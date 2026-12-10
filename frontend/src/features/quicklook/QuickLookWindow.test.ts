@@ -33,8 +33,11 @@ async function picture(w: number, h: number) {
   img.dispatchEvent(new Event('load'));
   await nextTick();
 }
-async function content(h: number) {
-  Object.defineProperty(frame()!.querySelector('.cv-compact')!, 'offsetHeight', { value: h, configurable: true });
+// offsetHeight rounds to whole pixels, while the layout box keeps the fraction a player's height often has.
+async function content(h: number, exact = h) {
+  const c = frame()!.querySelector('.cv-compact')!;
+  Object.defineProperty(c, 'offsetHeight', { value: h, configurable: true });
+  c.getBoundingClientRect = () => ({ height: exact }) as DOMRect;
   for (const o of observers) o();
   await nextTick();
 }
@@ -90,6 +93,12 @@ describe('the quick look in a window of its own', () => {
     frame()!.querySelector<HTMLElement>('.ql-body')!.style.padding = '14.4px';
     await content(520);
     expect(shapes()).toEqual([{ ratio: 0, need: 549 }]);
+  });
+
+  it('counts the fraction of a pixel in the height, so the content never scrolls by it', async () => {
+    await show('notizen.txt');
+    await content(562, 562.16);
+    expect(shapes()).toEqual([{ ratio: 0, need: 563 }]);
   });
 
   it('tells the app what a song takes beside and below its cover', async () => {
