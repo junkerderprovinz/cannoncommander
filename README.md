@@ -178,7 +178,7 @@ The folders, files and keys in these pictures are made up. The [documentation](h
 - **Jobs in the background.** Copies, moves and deletes run on the server with speed, time left, pause and a speed limit, and pick up again after a restart.
 - **A trash and an undo**, so a wrong F8 costs nothing.
 - **Unraid in view.** Cache and array, sleeping disks, the parity check, hard links and Unraid's own permissions.
-- **Nine views**, 89 columns, quick look on the space bar and a preview pane.
+- **Nine views**, 89 columns, quick look on the space bar and a preview pane that plays the video behind a web link.
 - **Tools for the whole collection.** Search by name, field or content, folder compare and sync, duplicates, disk usage, batch rename, archives, checksums.
 - **Remote storage** through rclone, **share links** with password and expiry, a **WebDAV** server.
 - **People and rules.** Users, groups, access rules, two-factor authentication, passkeys, API tokens and sign-in services over OIDC.

@@ -22,6 +22,14 @@ Drag the quick look anywhere and pull its edges to resize it. It opens there nex
 
 ++ctrl+q++ turns the other panel into a preview. Move the cursor and the preview follows. ++ctrl+q++ again brings the folder back.
 
+## Web links and HTML files {#web}
+
+A `.url`, `.webloc` or `.desktop` link shows the page it leads to, with its title, picture and description. When the page has a video, it plays in the site's own player right in the preview. A click on the address under it opens the page in your browser. The server fetches the page and its picture, so only the player itself comes from the site.
+
+To keep a page, drag its address or a link on it from the browser onto a folder. CannonCommander saves it there as a `.url` shortcut named after the page.
+
+An HTML file opens as the page it draws. No script runs in it, and pictures or styles from other servers stay out.
+
 ## The viewer {#viewer}
 
 ++f3++ opens the file in the viewer: pictures, video, audio, PDF, EPS and PostScript, Markdown, text and code, Office files, e-books, 3D models and archives.
