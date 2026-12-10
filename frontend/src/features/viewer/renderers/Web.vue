@@ -1,11 +1,11 @@
 <script setup lang="ts">
-// The page an internet shortcut leads to: its video in the site's own player, or its picture, with the title and a
-// button to the browser. The server reads the page, so the picture arrives without the app loading anything from the web.
+// The page an internet shortcut leads to: its video in the site's own player, or its picture, with the title and the
+// address that opens it in the browser. The server reads the page, so the picture arrives without the app loading anything from the web.
 // A link file without a web address in it, such as a launcher, shows as its text.
-import { Button } from '@glimstone/vue';
 import { computed, onMounted, ref } from 'vue';
 import { call } from '@/api/client';
 import { actions, run } from '@/core/actions';
+import { G } from '@/core/glyphs';
 import { addressIn } from '@/files/weblink';
 import { t } from '@/i18n';
 import { fsText } from '../content';
@@ -53,12 +53,10 @@ function open() {
     </div>
     <img v-else-if="page?.image" class="cv-web-pic" :src="page.image" alt="" />
     <div class="cv-web-text">
-      <div class="glim-eyebrow">{{ page?.site || host }}</div>
       <div class="cv-web-title">{{ page?.title || host }}</div>
-      <p v-if="page?.description" class="cv-web-desc">{{ page.description }}</p>
+      <p v-if="page && !page.player && page.description" class="cv-web-desc">{{ page.description }}</p>
       <p v-else-if="page && !page.title" class="cv-web-desc">{{ t('viewer.web.unreachable') }}</p>
-      <div class="cv-web-url">{{ target }}</div>
+      <a class="cv-web-url" :href="target" :title="t('viewer.web.open')" @click.prevent="open"><G n="IconExternalLink" /><span>{{ target }}</span></a>
     </div>
-    <div v-if="!compact"><Button :label="t('viewer.web.open')" label-key="IconExternalLink" @click="open" /></div>
   </div>
 </template>

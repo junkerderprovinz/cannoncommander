@@ -250,12 +250,16 @@ i.k { font-style: normal; color: var(--accent-ink); }
 .cv-html { background: #fff; }
 .cv-html iframe { display: block; width: 100%; height: 100%; border: 0; }
 .cv-paper.cv-html.flow { min-height: 0; aspect-ratio: auto; flex: 1; width: 100%; }
-.cv-web { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .9rem; overflow: auto; }
+.cv-web { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .6rem; overflow: auto; }
 .cv-web-screen { width: 100%; aspect-ratio: 16 / 9; flex: none; border-radius: var(--radius-card); overflow: hidden; background: #000; }
 .cv-web-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
 .cv-web-pic { width: 100%; max-height: 60cqh; object-fit: cover; border-radius: var(--radius-card); flex: none; }
-.cv-web-text { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
-.cv-web-title { font-size: 1.15rem; font-weight: 600; color: var(--stone-text); overflow-wrap: anywhere; }
-.cv-web.compact .cv-web-title { font-size: 1rem; }
-.cv-web-desc { margin: 0; color: var(--stone-text-muted); overflow-wrap: anywhere; }
-.cv-web-url { font-size: 12px; color: var(--stone-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-web-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.cv-web-title { font-weight: 600; color: var(--stone-text); line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.cv-web-desc { margin: 0; font-size: 13px; color: var(--stone-text-muted); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow-wrap: anywhere; }
+.cv-web-url { display: flex; align-items: center; gap: .35rem; min-width: 0; align-self: flex-start; max-width: 100%; font-size: 12px; color: var(--stone-text-muted); text-decoration: none; border-radius: 4px; }
+.cv-web-url svg { width: 13px; height: 13px; flex: none; }
+.cv-web-url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-web-url:is(:hover, :focus-visible) { color: var(--accent); }
+.cv-web-url:hover span { text-decoration: underline; text-underline-offset: 2px; }
+.cv-web-url:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

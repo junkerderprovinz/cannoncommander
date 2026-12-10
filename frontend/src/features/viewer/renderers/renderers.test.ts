@@ -57,6 +57,24 @@ describe('web pages and links to them', () => {
     expect(document.body.textContent).toContain('Sonnenaufgang');
   });
 
+  it('keeps the line under a video to its title and address', async () => {
+    serve({ '/tools/webpage': JSON.stringify({ url: 'https://video.example/7', title: 'Sonnenaufgang', site: 'Beispielvideo', description: 'Zwei Minuten über dem Tal.', player: 'https://video.example/embed/7' }) });
+    await show('Sonnenaufgang.url', false, link('https://video.example/7'));
+    expect(document.body.textContent).not.toContain('Zwei Minuten über dem Tal.');
+    expect(document.querySelector('button')).toBeNull();
+  });
+
+  it('opens the page from its address', async () => {
+    const opened = vi.spyOn(window, 'open').mockReturnValue(null);
+    serve({ '/tools/webpage': JSON.stringify({ url: 'https://wetter.example/heute', title: 'Das Wetter' }) });
+    await show('Wetter.url', false, link('https://wetter.example/heute'));
+    const a = document.querySelector<HTMLAnchorElement>('a.cv-web-url')!;
+    expect(a.getAttribute('href')).toBe('https://wetter.example/heute');
+    a.click();
+    expect(opened).toHaveBeenCalledWith('https://wetter.example/heute', '_blank', 'noopener');
+    opened.mockRestore();
+  });
+
   it('shows the title and picture of a page without a video', async () => {
     serve({ '/tools/webpage': JSON.stringify({ url: 'https://wetter.example/', title: 'Das Wetter', description: 'Sonne am Nachmittag.', image: 'data:image/png;base64,iVBORw==' }) });
     await show('Wetter.url', false, link('https://wetter.example/'));
