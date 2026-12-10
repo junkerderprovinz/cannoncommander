@@ -44,12 +44,13 @@ const (
 var (
 	youTubeID = regexp.MustCompile(`^[A-Za-z0-9_-]{11}$`)
 	vimeoID   = regexp.MustCompile(`^\d+$`)
+	tubeID    = regexp.MustCompile(`^[A-Za-z0-9]+$`)
 	startTime = regexp.MustCompile(`^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$`)
 )
 
-// knownPlayer is the embedded player of a video on YouTube, Vimeo or
-// Dailymotion, whose pages load their video by script and say little to a
-// reader without one. YouTube plays without cookies until someone presses play.
+// knownPlayer is the embedded player of a video on a site whose pages load
+// their video by script, name no player for a reader without one, or turn a
+// server away. YouTube plays without cookies until someone presses play.
 func knownPlayer(u *url.URL) string {
 	host := strings.TrimPrefix(strings.ToLower(u.Hostname()), "www.")
 	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
@@ -87,6 +88,30 @@ func knownPlayer(u *url.URL) string {
 			return "https://www.dailymotion.com/embed/video/" + url.PathEscape(id)
 		}
 	}
+	site := host
+	if i := strings.LastIndex(host, "."); i > 0 {
+		site = host[strings.LastIndex(host[:i], ".")+1:]
+	}
+	switch site {
+	case "pornhub.com":
+		if k := u.Query().Get("viewkey"); parts[0] == "view_video.php" && tubeID.MatchString(k) {
+			return "https://www.pornhub.com/embed/" + k
+		}
+	case "xvideos.com", "xnxx.com":
+		if id := strings.TrimLeft(strings.TrimPrefix(parts[0], "video"), ".-"); len(parts) > 1 && id != parts[0] && tubeID.MatchString(id) {
+			return "https://www." + site + "/embedframe/" + id
+		}
+	case "xhamster.com":
+		if len(parts) == 2 && parts[0] == "videos" {
+			if id := parts[1][strings.LastIndex(parts[1], "-")+1:]; tubeID.MatchString(id) {
+				return "https://xhamster.com/embed/" + id
+			}
+		}
+	case "spankbang.com":
+		if len(parts) > 1 && parts[1] == "video" && tubeID.MatchString(parts[0]) {
+			return "https://spankbang.com/" + parts[0] + "/embed/"
+		}
+	}
 	return ""
 }
 
@@ -117,20 +142,32 @@ func oEmbedOf(u *url.URL) string {
 	return ""
 }
 
-// readPage reads the head of a page for the Open Graph and Twitter card
-// values. A player has to be on https, which a page served over https may frame.
+// readPage reads a page's Open Graph and Twitter card values, and failing a
+// player there, the one its schema.org data names. A player has to be on
+// https, which a page served over https may frame.
 func readPage(r io.Reader, base *url.URL) pageFacts {
-	var p pageFacts
-	meta := map[string]string{}
 	z := html.NewTokenizer(io.LimitReader(r, pageLimit))
+	title, meta, embed := readHead(z)
+	p := finish(title, meta, base)
+	if p.Player == "" && embed == "" {
+		embed = embedURL(z)
+	}
+	if p.Player == "" {
+		p.Player = resolve(base, embed, true)
+	}
+	return p
+}
+
+func readHead(z *html.Tokenizer) (title string, meta map[string]string, embed string) {
+	meta = map[string]string{}
 	inTitle := false
 	for {
 		switch z.Next() {
 		case html.ErrorToken:
-			return finish(p, meta, base)
+			return
 		case html.TextToken:
-			if inTitle && p.Title == "" {
-				p.Title = strings.TrimSpace(string(z.Text()))
+			if inTitle && title == "" {
+				title = strings.TrimSpace(string(z.Text()))
 			}
 		case html.EndTagToken:
 			name, _ := z.TagName()
@@ -138,15 +175,19 @@ func readPage(r io.Reader, base *url.URL) pageFacts {
 			case atom.Title:
 				inTitle = false
 			case atom.Head:
-				return finish(p, meta, base)
+				return
 			}
 		case html.StartTagToken, html.SelfClosingTagToken:
 			name, more := z.TagName()
 			switch atom.Lookup(name) {
 			case atom.Body:
-				return finish(p, meta, base)
+				return
 			case atom.Title:
 				inTitle = true
+			case atom.Script:
+				if s := ldEmbed(z, more); embed == "" {
+					embed = s
+				}
 			case atom.Meta:
 				var key, val string
 				for more {
@@ -167,7 +208,9 @@ func readPage(r io.Reader, base *url.URL) pageFacts {
 	}
 }
 
-func finish(p pageFacts, m map[string]string, base *url.URL) pageFacts {
+// finish prefers a site's embedded player to its bare video file, which tube
+// sites hand out with a token that only the server's own fetch may use.
+func finish(title string, m map[string]string, base *url.URL) pageFacts {
 	first := func(keys ...string) string {
 		for _, k := range keys {
 			if m[k] != "" {
@@ -176,19 +219,71 @@ func finish(p pageFacts, m map[string]string, base *url.URL) pageFacts {
 		}
 		return ""
 	}
+	p := pageFacts{Title: title}
 	if t := first("og:title", "twitter:title"); t != "" {
 		p.Title = t
 	}
 	p.Site = first("og:site_name")
 	p.Description = first("og:description", "twitter:description", "description")
 	p.Image = resolve(base, first("og:image:secure_url", "og:image", "og:image:url", "twitter:image"), false)
-	if t := m["og:video:type"]; t == "" || t == "text/html" || strings.HasPrefix(t, "video/") {
+	p.Player = resolve(base, first("twitter:player"), true)
+	if t := m["og:video:type"]; p.Player == "" && (t == "" || t == "text/html" || strings.HasPrefix(t, "video/")) {
 		p.Player = resolve(base, first("og:video:secure_url", "og:video:url", "og:video"), true)
 	}
-	if p.Player == "" {
-		p.Player = resolve(base, first("twitter:player"), true)
-	}
 	return p
+}
+
+// embedURL reads the rest of the page for the player a schema.org VideoObject
+// names, which some sites give in place of a card.
+func embedURL(z *html.Tokenizer) string {
+	for {
+		switch z.Next() {
+		case html.ErrorToken:
+			return ""
+		case html.StartTagToken:
+			if name, more := z.TagName(); atom.Lookup(name) == atom.Script {
+				if s := ldEmbed(z, more); s != "" {
+					return s
+				}
+			}
+		}
+	}
+}
+
+// ldEmbed is the embedUrl of the script element the tokenizer stands on, when
+// that script holds JSON-LD.
+func ldEmbed(z *html.Tokenizer, more bool) string {
+	ld := false
+	for more {
+		var k, v []byte
+		k, v, more = z.TagAttr()
+		ld = ld || string(k) == "type" && strings.EqualFold(strings.TrimSpace(string(v)), "application/ld+json")
+	}
+	var data any
+	if !ld || z.Next() != html.TextToken || json.Unmarshal(z.Text(), &data) != nil {
+		return ""
+	}
+	return embedIn(data)
+}
+
+func embedIn(v any) string {
+	switch v := v.(type) {
+	case []any:
+		for _, w := range v {
+			if s := embedIn(w); s != "" {
+				return s
+			}
+		}
+	case map[string]any:
+		if s, ok := v["embedUrl"].(string); ok && s != "" {
+			return s
+		}
+		if s := embedIn(v["@graph"]); s != "" {
+			return s
+		}
+		return embedIn(v["video"])
+	}
+	return ""
 }
 
 func resolve(base *url.URL, ref string, httpsOnly bool) string {
@@ -216,7 +311,7 @@ func (h handlers) webPage(w http.ResponseWriter, r *http.Request) error {
 	} else {
 		facts, err = readURL(ctx, addr)
 	}
-	if err != nil {
+	if err != nil && out.Player == "" {
 		if errors.Is(err, errPrivate) {
 			return v1.Errorf(http.StatusBadRequest, errPrivate.Error())
 		}
