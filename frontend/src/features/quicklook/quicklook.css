@@ -37,6 +37,15 @@
 .ql.media .cv-vbar { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.6rem .9rem .55rem; border-radius: 0 0 var(--radius-card) var(--radius-card); color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .6)); }
 .ql.media .cv-vbar .muted { color: rgb(255 255 255 / .75); }
 
+/* The page behind a web link shows its player or picture edge to edge, with its title and address below. */
+.ql.web:has(.cv-web-screen, .cv-web-pic) .ql-head { color: #fff; background: linear-gradient(rgb(0 0 0 / .55), transparent); }
+.ql.web:has(.cv-web-screen, .cv-web-pic) .ql-head .glim-icon-btn { color: inherit; }
+.ql.web:has(.cv-web-screen, .cv-web-pic) .ql-body { padding: 0; }
+.ql.web .cv-web:has(.cv-web-screen, .cv-web-pic) { gap: 0; }
+.ql.web :is(.cv-web-screen, .cv-web-pic) { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.ql.web :is(.cv-web-screen, .cv-web-pic) + .cv-web-text { padding: .55rem .9rem .7rem; }
+.ql.windowed.web :is(.cv-web-screen, .cv-web-pic) { border-radius: 0; }
+
 /* A document shows one whole page, as large as the window lets it, in the page's shape that the window takes too. */
 .ql.paged .ql-body { overflow: hidden; display: grid; place-items: center; container-type: size; }
 .ql.paged .cv-compact { width: min(100cqw, 100cqh * var(--ql-page)); }

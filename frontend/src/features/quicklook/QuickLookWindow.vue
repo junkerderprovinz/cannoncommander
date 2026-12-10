@@ -20,6 +20,7 @@ const k = computed(() => shown.value?.file);
 const count = computed(() => shown.value && t('quicklook.of', { i: shown.value.i, n: shown.value.n }));
 const kind = computed(() => k.value && viewKind(k.value));
 const media = computed(() => kind.value === 'img' || kind.value === 'video');
+const web = computed(() => kind.value === 'web');
 const { ratio, paged, measure, body, need, around, song } = useShape(k, media);
 
 const channel = openChannel();
@@ -88,7 +89,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="k" class="ql windowed" :class="{ media, paged, song, 'with-info': shown?.info }" :style="paged ? { '--ql-page': ratio } : undefined" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
+  <div v-if="k" class="ql windowed" :class="{ media, web, paged, song, 'with-info': shown?.info }" :style="paged ? { '--ql-page': ratio } : undefined" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
     <div class="ql-head" @dblclick="reset">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="say({ type: 'close' })" />

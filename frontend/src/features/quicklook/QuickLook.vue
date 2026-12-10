@@ -18,6 +18,7 @@ const folder = computed(() => k.value?.at || F.T().path);
 const count = computed(() => t('quicklook.of', { i: F.T().cursor + 1, n: F.entries().length }));
 const kind = computed(() => k.value && viewKind(k.value));
 const media = computed(() => kind.value === 'img' || kind.value === 'video');
+const web = computed(() => kind.value === 'web');
 
 function roomNow(): Box {
   const top = document.querySelector('.glim-window-bar')?.getBoundingClientRect().bottom ?? 0;
@@ -114,7 +115,7 @@ onBeforeUnmount(() => removeEventListener('resize', fresh));
 </script>
 
 <template>
-  <div v-if="look.open && k && !look.windowed" class="ql" :class="{ media, paged, song, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
+  <div v-if="look.open && k && !look.windowed" class="ql" :class="{ media, web, paged, song, 'with-info': !!prefs.quickInfo }" :style="style" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="drag($event)" @click.capture="afterDrag">
     <div class="ql-head" @dblclick="reset">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
       <IconButton :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="look.open = false" />

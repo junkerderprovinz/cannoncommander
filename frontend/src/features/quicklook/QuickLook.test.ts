@@ -14,6 +14,7 @@ const entries = [
   { name: 'lied.flac', size: 1, time: 0 },
   { name: 'vertrag.pdf', size: 1, time: 0 },
   { name: 'notizen.txt', size: 1, time: 0 },
+  { name: 'Wetter.url', size: 1, time: 0 },
 ];
 const panels = { active: 0, T: () => tab, entries: () => entries, cursorEntry: () => entries[tab.cursor], open: vi.fn() };
 vi.mock('@/stores/panels', () => ({ usePanels: () => panels }));
@@ -152,6 +153,15 @@ describe('the quick look', () => {
     const [w2, h2] = size();
     expect(w2).toBeCloseTo(w + 40);
     expect(w2 / h2).toBeCloseTo(16 / 9);
+  });
+
+  it('shows the page behind a web link edge to edge, as it does a film', async () => {
+    tab.cursor = 6;
+    await nextTick();
+    expect(frame().classList.contains('web')).toBe(true);
+    tab.cursor = 5;
+    await nextTick();
+    expect(frame().classList.contains('web')).toBe(false);
   });
 
   it('takes the height a text needs instead of scrolling', async () => {
