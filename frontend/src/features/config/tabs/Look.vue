@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button, Card, ColorPicker, FieldRow, Selector, Toggle } from '@glimstone/vue';
-import { ACCENTS, applyAccent, applyOled, COLOR_NAMES_DE, DEFAULT_ACCENT, oledRefusal, RAINBOW, settingsNavReordered, storedOled } from '@glimstone/core';
+import { AccentChoice, Button, Card, ColorPicker, FieldRow, Selector, Toggle, ToneChoice } from '@glimstone/vue';
+import { applyOled, COLOR_NAMES_DE, componentText, DEFAULT_ACCENT, oledRefusal, RAINBOW, settingsNavReordered, storedOled } from '@glimstone/core';
 import { computed, ref } from 'vue';
 import { lazyComponent } from '@/core/lazy';
 import { G } from '@/core/glyphs';
@@ -18,10 +18,9 @@ import { settingsGroups } from '@/pages/settingsGroups';
 
 const SandboxRow = import.meta.env.DESKTOP ? lazyComponent(() => import('@/features/shellmenu/SandboxRow.vue')) : null;
 
-const PRESETS = ACCENTS.map((a) => a.hex);
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x.toLowerCase() === b[i]!.toLowerCase());
 const valid = (list: unknown): list is string[] => Array.isArray(list) && list.length === 8 && list.every((h) => /^#[0-9a-f]{6}$/i.test(h));
-const presets = computed(() => (valid(prefs.accentPresets) ? prefs.accentPresets : PRESETS));
+const words = computed(() => componentText(current()));
 const palette = computed(() => (valid(prefs.palette) ? prefs.palette : RAINBOW));
 const seed = () => (prefs.rotate ? prefs.rotateSeed || 0 : 0);
 
@@ -33,6 +32,7 @@ const lights = computed(() => [['off', c('look.lightOff'), 'IconLightOff'], ['ed
   ...(prefs.light === 'stone' || found.stone ? [['stone', c('look.stone'), 'IconLightStone']] : [])] as [string, string, string][]);
 const glyphStyles = computed(() => [['filled', c('look.filled'), 'IconGlyphsFilled'], ['line', c('look.line'), 'IconGlyphsLine']] as [string, string, string][]);
 const layouts = computed(() => [['cards', c('look.cards'), 'IconLayoutCards'], ['flat', c('look.flat'), 'IconLayoutFlat']] as [string, string, string][]);
+const strengths = computed(() => [['neutral', words.value.tone.neutral, 'IconToneNeutral'], ['soft', words.value.tone.soft, 'IconToneSoft'], ['strong', words.value.tone.strong, 'IconToneStrong']] as [string, string, string][]);
 const labelModes = computed(() => [['text', c('look.text'), 'IconLabelText'], ['textGlyph', c('look.textGlyph'), 'IconLabelTextGlyph'], ['glyph', c('look.glyph'), 'IconLabelGlyph'], ['reactive', c('look.reactive'), 'IconLabelReactive']] as [string, string, string][]);
 
 const rainbow = computed({ get: () => prefs.rainbow, set: (on: boolean) => { rainbowSwitched(on); setPref('rainbow', on); } });
@@ -44,11 +44,10 @@ const oled = ref(storedOled());
 const setOled = (on: boolean) => { oled.value = on; applyOled(on); };
 const oledRefused = computed(() => oledRefusal(prefs.theme, { sentence: c('look.oledLight'), dark: c('look.dark'), system: c('look.system'), light: c('look.light') }));
 
-const accentDefault = computed(() => prefs.accent.toLowerCase() === DEFAULT_ACCENT.toLowerCase() && same(presets.value, PRESETS));
 const ordered = computed(() => settingsNavReordered(settingsGroups(), prefs.tabOrder));
 
-// The picker floats beside the swatch it belongs to and paints the page live while it is dragged. What it shows when
-// it closes is saved, however it was closed.
+// The picker floats beside the palette swatch it belongs to and paints the page live while it is dragged. What it
+// shows when it closes is saved, however it was closed.
 const pop = ref<{ anchor: HTMLElement; hex: string; live: (hex: string) => void; done: (hex: string) => void } | null>(null);
 let shown = '';
 function live(hex: string) {
@@ -61,15 +60,6 @@ function closed() {
   pop.value = null;
 }
 
-function preset(e: MouseEvent, i: number) {
-  const el = e.currentTarget as HTMLElement;
-  setPref('accent', presets.value[i]);
-  pop.value = {
-    anchor: el, hex: presets.value[i]!,
-    live: (hex) => { el.style.setProperty('--c', hex); applyAccent(hex); },
-    done: (hex) => { const next = [...presets.value]; next[i] = hex; prefs.accentPresets = next; setPref('accent', hex); },
-  };
-}
 function slot(e: MouseEvent, i: number) {
   const el = e.currentTarget as HTMLElement;
   pop.value = {
@@ -77,10 +67,6 @@ function slot(e: MouseEvent, i: number) {
     live: (hex) => { el.style.setProperty('--c', hex); document.documentElement.style.setProperty(`--rb-${(i - seed() + 8) % 8}`, hex); },
     done: (hex) => { const next = [...palette.value]; next[i] = hex; setPref('palette', next); },
   };
-}
-function resetAccent() {
-  prefs.accentPresets = [...PRESETS];
-  setPref('accent', DEFAULT_ACCENT);
 }
 function resetOrder() {
   setPref('tabOrder', []);
@@ -115,11 +101,10 @@ function resetOrder() {
     <!-- While the rainbow owns the colours the accent row stays visible but dimmed, and its bubble says how to get it back. -->
     <FieldRow class="a-accent" :class="{ dim: prefs.rainbow }" :label="c('look.accent')" :hint="prefs.rainbow ? c('look.accentDimTip') : undefined">
       <template #label><span class="a-dimmable">{{ c('look.accent') }}</span></template>
-      <div class="a-swatches a-dimmable">
-        <button v-for="(hex, i) in presets" :key="i" class="a-swatch" :style="{ '--c': hex }" :data-preset="i" :aria-pressed="hex.toLowerCase() === prefs.accent.toLowerCase()" :disabled="prefs.rainbow" :data-tip="c('look.preset', { n: i + 1 })" :aria-label="c('look.preset', { n: i + 1 })" @click="preset($event, i)"></button>
-        <button id="a-accent-reset" class="a-reset" :data-tip="c('look.accentReset')" :aria-label="c('look.accentReset')" :disabled="accentDefault || prefs.rainbow" @click="resetAccent"><G n="IconResetArrow" /></button>
-      </div>
+      <div class="a-dimmable" :inert="prefs.rainbow"><AccentChoice id="a-accent" :label="c('look.accent')" :text="words.accentChoice" :model-value="prefs.accent" @update:model-value="(v) => setPref('accent', v ?? DEFAULT_ACCENT)" /></div>
     </FieldRow>
+    <FieldRow :label="words.tone.label" :hint="words.tone.hint"><ToneChoice id="a-tone" :label="words.tone.label" :text="words.toneChoice" :model-value="prefs.tone || undefined" @update:model-value="(v) => setPref('tone', v ?? '')" /></FieldRow>
+    <FieldRow :label="words.tone.strength"><Selector id="a-tone-strength" :model-value="prefs.toneStrength" :items="segItems(strengths)" size="sm" activation="manual" inline button-height @press="(v) => setPref('toneStrength', v)" /></FieldRow>
     <FieldRow :label="c('look.rainbow')" :hint="c('look.rainbowTip')"><Toggle id="a-rainbow" v-model="rainbow" /></FieldRow>
     <!-- Everything under the rainbow only shows while it is on: a palette editor under a rainbow that is not running offers edits with no effect. -->
     <template v-if="prefs.rainbow">
@@ -132,5 +117,5 @@ function resetOrder() {
       </div></FieldRow>
     </template>
   </Card>
-  <ColorPicker v-if="pop" :key="pop.anchor.dataset.preset ?? 'p' + pop.anchor.dataset.palette" :model-value="pop.hex" :anchor="pop.anchor" :names="current() === 'de' ? COLOR_NAMES_DE : false" :text="pickerWords()" @input="live" @close="closed" />
+  <ColorPicker v-if="pop" :key="pop.anchor.dataset.palette" :model-value="pop.hex" :anchor="pop.anchor" :names="current() === 'de' ? COLOR_NAMES_DE : false" :text="pickerWords()" @input="live" @close="closed" />
 </template>

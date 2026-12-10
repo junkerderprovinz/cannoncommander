@@ -44,7 +44,6 @@
     "sidebar": "Seitenleiste", "tabs": "Tabs", "tabsTip": "Die Kacheln der Einstellungen und alle Wähler.", "bottombar": "Untere Leiste", "bottombarTip": "Nur auf dem Handy.",
     "text": "Text", "textGlyph": "Text und Symbol", "glyph": "Symbol", "reactive": "Reaktiv",
     "colours": "Farben", "accent": "Akzentfarbe", "accentDimTip": "Der Regenbogen-Modus ist an. Schalte ihn aus, um wieder eine Akzentfarbe zu wählen.",
-    "preset": "Voreinstellung {n}", "accentReset": "Akzentfarbe und Voreinstellungen zurücksetzen",
     "rainbow": "Regenbogen-Modus", "rainbowTip": "Jede Zeile in einer Liste bekommt eine eigene Farbe aus einer festen Auswahl von acht, statt dass alles dieselbe Akzentfarbe hat. Das macht lange Listen auf einen Blick leichter unterscheidbar.",
     "disco": "Disco-Modus", "discoTip": "Jede farbige Zeile und jedes farbige Element gleitet langsam zur nächsten Farbe der Palette, solange der Regenbogen-Modus aktiv ist.",
     "reactiveMode": "Reaktiver Modus", "reactiveTip": "Wenn aktiv, bleiben farbige Zeilen und Elemente neutral, bis du sie mit der Maus berührst oder sie gerade laufen oder ausgewählt sind. Die Farbe erscheint also nur bei Bedarf. Wenn deaktiviert, zeigen alle farbigen Zeilen und Elemente ihre Farbe durchgehend.",

@@ -47,7 +47,7 @@ const WINDOWS: [string, string, (p: Page) => Promise<void>][] = [
   ['rules', 'rule', (p) => p.getByRole('button', { name: 'Regel anlegen' }).click()],
   ['security', 'token', (p) => p.getByRole('button', { name: 'Token erstellen' }).click()],
   ['info', 'keys', (p) => p.keyboard.press('F1')],
-  ['look', 'accent', (p) => p.locator('[data-preset="1"]').click()],
+  ['look', 'accent', (p) => p.locator('#a-accent .glim-hue-disc--own').click()],
 ];
 const shoot = async (page: Page, file: string) => { await page.mouse.move(1590, 940); await page.waitForTimeout(250); await page.screenshot({ path: file }); };
 const rows: string[][] = [];

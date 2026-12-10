@@ -580,8 +580,6 @@
       "colours": "Farger",
       "accent": "Aksentfarge",
       "accentDimTip": "Regnbuemodus er på. Slå den av for å velge en aksentfarge igjen.",
-      "preset": "Forhåndsvalg {n}",
-      "accentReset": "Tilbakestill aksentfargen og forhåndsvalgene",
       "rainbow": "Regnbuemodus",
       "rainbowTip": "Hver rad i en liste får sin egen farge fra et fast utvalg på åtte, i stedet for at alt har samme aksentfarge. Lange lister blir lettere å skille fra hverandre med et blikk.",
       "disco": "Diskomodus",

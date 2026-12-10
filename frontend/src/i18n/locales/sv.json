@@ -580,8 +580,6 @@
       "colours": "Färger",
       "accent": "Accentfärg",
       "accentDimTip": "Regnbågsläget är på. Stäng av det för att välja en accentfärg igen.",
-      "preset": "Förinställning {n}",
-      "accentReset": "Återställ accentfärgen och förinställningarna",
       "rainbow": "Regnbågsläge",
       "rainbowTip": "Varje rad i en lista får en egen färg ur en fast uppsättning av åtta, i stället för att allt har samma accentfärg. Långa listor blir lättare att skilja åt med en blick.",
       "disco": "Discoläge",

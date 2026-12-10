@@ -612,8 +612,6 @@
       "colours": "Colors",
       "accent": "Color d'èmfasi",
       "accentDimTip": "El mode arc de Sant Martí està activat. Desactiveu-lo per tornar a triar un color d'èmfasi.",
-      "preset": "Predefinit {n}",
-      "accentReset": "Restableix el color d'èmfasi i els predefinits",
       "rainbow": "Mode arc de Sant Martí",
       "rainbowTip": "Cada fila d'una llista rep un color propi d'un joc fix de vuit, en lloc que tot porti el mateix color d'èmfasi. Així les llistes llargues es distingeixen millor d'un cop d'ull.",
       "disco": "Mode discoteca",

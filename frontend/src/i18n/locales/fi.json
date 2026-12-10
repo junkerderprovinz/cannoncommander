@@ -580,8 +580,6 @@
       "colours": "Värit",
       "accent": "Korostusväri",
       "accentDimTip": "Sateenkaaritila on käytössä. Poista se käytöstä valitaksesi taas korostusvärin.",
-      "preset": "Esiasetus {n}",
-      "accentReset": "Palauta korostusväri ja esiasetukset",
       "rainbow": "Sateenkaaritila",
       "rainbowTip": "Jokainen listan rivi saa oman värinsä kahdeksan värin kiinteästä valikoimasta sen sijaan, että kaikki olisivat samaa korostusväriä. Pitkät listat on helpompi erottaa yhdellä silmäyksellä.",
       "disco": "Diskotila",

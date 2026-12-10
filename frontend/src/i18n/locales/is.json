@@ -580,8 +580,6 @@
       "colours": "Litir",
       "accent": "Áherslulitur",
       "accentDimTip": "Regnbogahamur er virkur. Slökktu á honum til að velja áherslulit aftur.",
-      "preset": "Forstilling {n}",
-      "accentReset": "Endurstilla áherslulit og forstillingar",
       "rainbow": "Regnbogahamur",
       "rainbowTip": "Hver lína í lista fær sinn eigin lit úr föstu úrvali átta lita, í stað þess að allt beri sama áherslulit. Langir listar verða auðveldari að greina í sundur í fljótu bragði.",
       "disco": "Diskóhamur",

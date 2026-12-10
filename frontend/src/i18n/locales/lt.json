@@ -644,8 +644,6 @@
       "colours": "Spalvos",
       "accent": "Akcento spalva",
       "accentDimTip": "Įjungtas vaivorykštės režimas. Išjunk jį, kad vėl galėtum rinktis akcento spalvą.",
-      "preset": "Šablonas {n}",
-      "accentReset": "Atkurti akcento spalvą ir šablonus",
       "rainbow": "Vaivorykštės režimas",
       "rainbowTip": "Kiekviena sąrašo eilutė gauna savo spalvą iš fiksuoto aštuonių spalvų rinkinio, užuot viskam turėjus tą pačią akcento spalvą. Ilgus sąrašus taip lengviau atskirti vienu žvilgsniu.",
       "disco": "Disko režimas",

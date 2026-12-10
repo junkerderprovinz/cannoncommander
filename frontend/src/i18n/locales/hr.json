@@ -612,8 +612,6 @@
       "colours": "Boje",
       "accent": "Boja isticanja",
       "accentDimTip": "Način duge je uključen. Isključite ga da biste ponovno odabrali boju isticanja.",
-      "preset": "Predložak {n}",
-      "accentReset": "Vrati boju isticanja i predloške na zadano",
       "rainbow": "Način duge",
       "rainbowTip": "Svaki redak na popisu dobiva vlastitu boju iz stalnog skupa od osam, umjesto da sve ima istu boju isticanja. Tako se dugi popisi lakše razlikuju na prvi pogled.",
       "disco": "Disko način",

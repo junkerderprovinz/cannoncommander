@@ -612,8 +612,6 @@
       "colours": "Couleurs",
       "accent": "Couleur d'accent",
       "accentDimTip": "Le mode arc-en-ciel est activé. Désactivez-le pour choisir de nouveau une couleur d'accent.",
-      "preset": "Préréglage {n}",
-      "accentReset": "Réinitialiser la couleur d'accent et les préréglages",
       "rainbow": "Mode arc-en-ciel",
       "rainbowTip": "Chaque ligne d'une liste reçoit sa propre couleur parmi un jeu fixe de huit, au lieu que tout porte la même couleur d'accent. Les longues listes se distinguent ainsi plus facilement d'un coup d'œil.",
       "disco": "Mode disco",

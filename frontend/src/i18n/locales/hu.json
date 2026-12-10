@@ -580,8 +580,6 @@
       "colours": "Színek",
       "accent": "Kiemelőszín",
       "accentDimTip": "A szivárvány mód be van kapcsolva. Kapcsolja ki, ha újra kiemelőszínt szeretne választani.",
-      "preset": "{n}. előbeállítás",
-      "accentReset": "Kiemelőszín és előbeállítások visszaállítása",
       "rainbow": "Szivárvány mód",
       "rainbowTip": "A lista minden sora saját színt kap egy nyolc színből álló, rögzített készletből, ahelyett hogy minden ugyanazt a kiemelőszínt viselné. Így a hosszú listák egy pillantással könnyebben áttekinthetők.",
       "disco": "Diszkó mód",

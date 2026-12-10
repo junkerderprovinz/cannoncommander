@@ -580,8 +580,6 @@
       "colours": "Kleuren",
       "accent": "Accentkleur",
       "accentDimTip": "De regenboogmodus staat aan. Zet die uit om weer een accentkleur te kiezen.",
-      "preset": "Voorinstelling {n}",
-      "accentReset": "Accentkleur en voorinstellingen herstellen",
       "rainbow": "Regenboogmodus",
       "rainbowTip": "Elke regel in een lijst krijgt een eigen kleur uit een vaste set van acht, in plaats van dat alles dezelfde accentkleur heeft. Lange lijsten zijn zo in één oogopslag makkelijker uit elkaar te houden.",
       "disco": "Discomodus",

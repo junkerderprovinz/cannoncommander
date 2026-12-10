@@ -644,8 +644,6 @@
       "colours": "Kolory",
       "accent": "Kolor akcentu",
       "accentDimTip": "Tryb tęczy jest włączony. Wyłącz go, żeby znów wybrać kolor akcentu.",
-      "preset": "Ustawienie wstępne {n}",
-      "accentReset": "Resetuj kolor akcentu i ustawienia wstępne",
       "rainbow": "Tryb tęczy",
       "rainbowTip": "Każdy wiersz listy dostaje własny kolor ze stałego zestawu ośmiu, zamiast wszystkiego w tym samym kolorze akcentu. Długie listy łatwiej wtedy rozróżnić na pierwszy rzut oka.",
       "disco": "Tryb disco",

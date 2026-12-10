@@ -612,8 +612,6 @@
       "colours": "Colori",
       "accent": "Colore principale",
       "accentDimTip": "La modalità arcobaleno è attiva. Disattivala per scegliere di nuovo un colore principale.",
-      "preset": "Preimpostazione {n}",
-      "accentReset": "Ripristina il colore principale e le preimpostazioni",
       "rainbow": "Modalità arcobaleno",
       "rainbowTip": "Ogni riga di un elenco riceve un colore proprio da una serie fissa di otto, invece di avere tutto lo stesso colore principale. Così gli elenchi lunghi si distinguono meglio a colpo d'occhio.",
       "disco": "Modalità disco",

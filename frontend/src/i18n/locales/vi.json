@@ -548,8 +548,6 @@
       "colours": "Màu sắc",
       "accent": "Màu nhấn",
       "accentDimTip": "Chế độ cầu vồng đang bật. Tắt nó đi để chọn lại màu nhấn.",
-      "preset": "Mẫu sẵn {n}",
-      "accentReset": "Đặt lại màu nhấn và các mẫu sẵn",
       "rainbow": "Chế độ cầu vồng",
       "rainbowTip": "Mỗi dòng trong danh sách có một màu riêng từ bộ tám màu cố định, thay vì mọi thứ cùng một màu nhấn. Danh sách dài nhờ vậy dễ phân biệt hơn chỉ trong một cái nhìn.",
       "disco": "Chế độ disco",

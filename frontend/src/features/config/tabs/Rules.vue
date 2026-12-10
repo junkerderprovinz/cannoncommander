@@ -89,7 +89,7 @@ const probeState = { who: 'anna', path: '/mnt/user/backups' };
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconShieldOn')" :title="c('rules.none')" />
-    <div class="a-foot"><Button data-add :label="c('rules.add')" label-key="IconAdd" @click="edit(null)" /></div>
+    <div :class="rules.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('rules.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('rules.probe')">
     <FieldRowGroup>

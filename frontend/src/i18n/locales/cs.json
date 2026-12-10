@@ -644,8 +644,6 @@
       "colours": "Barvy",
       "accent": "Barva zvýraznění",
       "accentDimTip": "Režim duhy je zapnutý. Vypněte ho, abyste mohli znovu vybrat barvu zvýraznění.",
-      "preset": "Předvolba {n}",
-      "accentReset": "Obnovit barvu zvýraznění a předvolby",
       "rainbow": "Režim duhy",
       "rainbowTip": "Každý řádek v seznamu dostane vlastní barvu z pevné sady osmi, místo aby všechno mělo stejnou barvu zvýraznění. Dlouhé seznamy se tak dají na první pohled snáz rozlišit.",
       "disco": "Režim disco",

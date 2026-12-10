@@ -580,8 +580,6 @@
       "colours": "Värvid",
       "accent": "Rõhuvärv",
       "accentDimTip": "Vikerkaarerežiim on sees. Lülita see välja, et taas rõhuvärvi valida.",
-      "preset": "Eelseade {n}",
-      "accentReset": "Lähtesta rõhuvärv ja eelseaded",
       "rainbow": "Vikerkaarerežiim",
       "rainbowTip": "Iga loendi rida saab kaheksast kindlast värvist oma värvi, selle asemel et kõik kannaksid sama rõhuvärvi. Pikki loendeid on nii ühe pilguga lihtsam eristada.",
       "disco": "Diskorežiim",

@@ -644,8 +644,6 @@
       "colours": "Barve",
       "accent": "Barva poudarka",
       "accentDimTip": "Mavrični način je vklopljen. Izklopite ga, če želite spet izbrati barvo poudarka.",
-      "preset": "Prednastavitev {n}",
-      "accentReset": "Ponastavi barvo poudarka in prednastavitve",
       "rainbow": "Mavrični način",
       "rainbowTip": "Vsaka vrstica na seznamu dobi svojo barvo iz stalnega nabora osmih, namesto da bi vse imelo isto barvo poudarka. Dolge sezname je tako na prvi pogled laže ločiti.",
       "disco": "Disko način",

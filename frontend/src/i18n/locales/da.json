@@ -580,8 +580,6 @@
       "colours": "Farver",
       "accent": "Accentfarve",
       "accentDimTip": "Regnbuetilstand er slået til. Slå den fra for at vælge en accentfarve igen.",
-      "preset": "Forudindstilling {n}",
-      "accentReset": "Nulstil accentfarven og forudindstillingerne",
       "rainbow": "Regnbuetilstand",
       "rainbowTip": "Hver række i en liste får sin egen farve fra et fast sæt på otte, i stedet for at alt har den samme accentfarve. Så er lange lister lettere at skelne med et blik.",
       "disco": "Diskotilstand",

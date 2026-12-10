@@ -44,7 +44,6 @@
     "sidebar": "Sidebar", "tabs": "Tabs", "tabsTip": "The settings tiles and every selector.", "bottombar": "Bottom bar", "bottombarTip": "Only on the phone.",
     "text": "Text", "textGlyph": "Text and symbol", "glyph": "Symbol", "reactive": "Reactive",
     "colours": "Colours", "accent": "Accent colour", "accentDimTip": "Rainbow mode is on. Turn it off to pick an accent colour again.",
-    "preset": "Preset {n}", "accentReset": "Reset the accent colour and the presets",
     "rainbow": "Rainbow mode", "rainbowTip": "Every row in a list gets a colour of its own from a fixed set of eight, instead of everything wearing the same accent. Long lists become easier to tell apart at a glance.",
     "disco": "Disco mode", "discoTip": "Every coloured row and element glides slowly on to the next colour of the palette while rainbow mode is on.",
     "reactiveMode": "Reactive mode", "reactiveTip": "When on, coloured rows and elements stay neutral until you touch them with the mouse or they are running or selected. So the colour only shows when it is needed. When off, every coloured row and element shows its colour all the time.",

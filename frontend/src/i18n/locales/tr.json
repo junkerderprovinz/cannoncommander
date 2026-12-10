@@ -580,8 +580,6 @@
       "colours": "Renkler",
       "accent": "Vurgu rengi",
       "accentDimTip": "Gökkuşağı modu açık. Yeniden bir vurgu rengi seçmek için onu kapat.",
-      "preset": "Hazır ayar {n}",
-      "accentReset": "Vurgu rengini ve hazır ayarları sıfırla",
       "rainbow": "Gökkuşağı modu",
       "rainbowTip": "Bir listedeki her satır, her şeyin aynı vurgu rengini taşıması yerine sabit sekiz renklik bir kümeden kendi rengini alır. Uzun listeler bir bakışta daha kolay ayırt edilir.",
       "disco": "Disko modu",

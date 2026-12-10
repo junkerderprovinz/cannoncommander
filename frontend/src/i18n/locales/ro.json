@@ -612,8 +612,6 @@
       "colours": "Culori",
       "accent": "Culoare de accent",
       "accentDimTip": "Modul curcubeu este pornit. Oprește-l ca să alegi din nou o culoare de accent.",
-      "preset": "Presetarea {n}",
-      "accentReset": "Resetează culoarea de accent și presetările",
       "rainbow": "Mod curcubeu",
       "rainbowTip": "Fiecare rând dintr-o listă primește propria culoare dintr-un set fix de opt, în loc ca totul să aibă aceeași culoare de accent. Listele lungi se deosebesc astfel mai ușor dintr-o privire.",
       "disco": "Mod disco",

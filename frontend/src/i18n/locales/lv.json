@@ -612,8 +612,6 @@
       "colours": "Krāsas",
       "accent": "Akcenta krāsa",
       "accentDimTip": "Varavīksnes režīms ir ieslēgts. Izslēdz to, lai atkal izvēlētos akcenta krāsu.",
-      "preset": "Sagatave {n}",
-      "accentReset": "Atiestatīt akcenta krāsu un sagataves",
       "rainbow": "Varavīksnes režīms",
       "rainbowTip": "Katra saraksta rinda saņem savu krāsu no fiksētas astoņu krāsu kopas, nevis viss ir vienā akcenta krāsā. Garus sarakstus tā vieglāk atšķirt ar vienu skatienu.",
       "disco": "Disko režīms",

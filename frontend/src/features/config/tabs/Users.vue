@@ -64,7 +64,7 @@ function removeGroup(g: Group) {
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconAccounts')" :title="c('users.nobody')" />
-    <div class="a-foot"><Button data-uadd :label="c('users.add')" label-key="IconAdd" @click="editUser(null)" /></div>
+    <div :class="users.length ? 'a-foot' : 'glim-empty-foot'"><Button data-uadd :label="c('users.add')" label-key="IconAdd" @click="editUser(null)" /></div>
   </Card>
   <Card :title="c('users.groups')">
     <div v-if="groups.length" class="a-rows">
@@ -74,6 +74,6 @@ function removeGroup(g: Group) {
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="glyphComponent('IconAccounts')" :title="c('users.noGroups')" />
-    <div class="a-foot"><Button data-gadd :label="c('users.addGroup')" label-key="IconAdd" @click="editGroup(null)" /></div>
+    <div :class="groups.length ? 'a-foot' : 'glim-empty-foot'"><Button data-gadd :label="c('users.addGroup')" label-key="IconAdd" @click="editGroup(null)" /></div>
   </Card>
 </template>

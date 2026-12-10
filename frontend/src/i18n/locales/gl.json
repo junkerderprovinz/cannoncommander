@@ -580,8 +580,6 @@
       "colours": "Cores",
       "accent": "Cor de acento",
       "accentDimTip": "O modo arco da vella está activado. Desactívao para volver escoller unha cor de acento.",
-      "preset": "Predefinido {n}",
-      "accentReset": "Restablecer a cor de acento e os predefinidos",
       "rainbow": "Modo arco da vella",
       "rainbowTip": "Cada fila dunha lista leva a súa propia cor dun conxunto fixo de oito, en vez de que todo teña a mesma cor de acento. Así as listas longas distínguense mellor dunha ollada.",
       "disco": "Modo disco",

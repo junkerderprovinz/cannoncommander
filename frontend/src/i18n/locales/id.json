@@ -548,8 +548,6 @@
       "colours": "Warna",
       "accent": "Warna aksen",
       "accentDimTip": "Mode pelangi sedang aktif. Matikan untuk memilih warna aksen lagi.",
-      "preset": "Prasetel {n}",
-      "accentReset": "Atur ulang warna aksen dan prasetel",
       "rainbow": "Mode pelangi",
       "rainbowTip": "Setiap baris dalam daftar mendapat warnanya sendiri dari delapan warna tetap, alih-alih semuanya memakai aksen yang sama. Daftar panjang jadi lebih mudah dibedakan sekilas.",
       "disco": "Mode disko",

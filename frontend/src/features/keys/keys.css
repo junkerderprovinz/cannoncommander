@@ -15,7 +15,7 @@
 /* Under the pointer and the keyboard's focus the key caps light up in the accent, without a frame around them. The
    glow is the focus mark too, so a key without caps keeps the usual ring. */
 .kb-key:focus-visible:has(.glim-kbd) { outline: none; }
-.kb-key:is(:hover, :focus-visible) .glim-kbd { background: var(--accent); color: var(--accent-contrast); box-shadow: 0 0 .6rem color-mix(in srgb, var(--accent) 60%, transparent); }
+.kb-key:is(:hover, :focus-visible) .glim-kbd { background: var(--accent-raised); color: var(--accent-contrast); box-shadow: 0 0 .6rem color-mix(in srgb, var(--accent) 60%, transparent); }
 .kb-key:is(:hover, :focus-visible) .muted { color: var(--accent-ink); }
 @media (prefers-reduced-motion: no-preference) {
   .kb-key .glim-kbd { transition: background-color var(--motion-control-dur) ease, color var(--motion-control-dur) ease, box-shadow var(--motion-control-dur) ease; }

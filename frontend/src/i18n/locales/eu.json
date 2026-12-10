@@ -1060,8 +1060,6 @@
       "colours": "Koloreak",
       "accent": "Nabarmentze-kolorea",
       "accentDimTip": "Ortzadar modua aktibatuta dago. Desaktibatu berriro nabarmentze-kolore bat aukeratzeko.",
-      "preset": "{n}. aurrezarpena",
-      "accentReset": "Berrezarri nabarmentze-kolorea eta aurrezarpenak",
       "rainbow": "Ortzadar modua",
       "rainbowTip": "Zerrenda bateko errenkada bakoitzak bere kolorea jasotzen du zortziko multzo finko batetik, dena nabarmentze-kolore berarekin egon beharrean. Horrela, zerrenda luzeak errazago bereizten dira begirada batean.",
       "disco": "Disko modua",

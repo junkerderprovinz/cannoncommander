@@ -612,8 +612,6 @@
       "colours": "Cores",
       "accent": "Cor de destaque",
       "accentDimTip": "O modo arco-íris está ligado. Desligue-o para voltar a escolher uma cor de destaque.",
-      "preset": "Predefinição {n}",
-      "accentReset": "Repor a cor de destaque e as predefinições",
       "rainbow": "Modo arco-íris",
       "rainbowTip": "Cada linha de uma lista recebe uma cor própria de um conjunto fixo de oito, em vez de tudo ter a mesma cor de destaque. Assim, as listas longas distinguem-se melhor num relance.",
       "disco": "Modo disco",

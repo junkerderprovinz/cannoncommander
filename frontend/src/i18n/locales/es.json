@@ -612,8 +612,6 @@
       "colours": "Colores",
       "accent": "Color de acento",
       "accentDimTip": "El modo arcoíris está activado. Desactívalo para volver a elegir un color de acento.",
-      "preset": "Preajuste {n}",
-      "accentReset": "Restablecer el color de acento y los preajustes",
       "rainbow": "Modo arcoíris",
       "rainbowTip": "Cada fila de una lista recibe un color propio de un juego fijo de ocho, en vez de llevar todo el mismo color de acento. Así las listas largas se distinguen mejor de un vistazo.",
       "disco": "Modo disco",
