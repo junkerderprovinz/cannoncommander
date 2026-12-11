@@ -84,6 +84,8 @@ func run() error {
 	sh := &shell{state: state}
 	sh.folders = newFolderHandler()
 
+	useAppImageLoaders()
+
 	// WebKit's DMA-BUF renderer fails on NVIDIA with Wayland's error 71. Wails
 	// turns it off there itself, but cannot see the driver from inside a Flatpak.
 	if flatpak.ID() != "" && os.Getenv("WEBKIT_DISABLE_DMABUF_RENDERER") == "" && flatpak.NVIDIARenders("/sys", os.Getenv) {
