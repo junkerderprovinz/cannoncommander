@@ -4,7 +4,7 @@ go 1.27.0
 
 toolchain go1.27.5
 
-require github.com/junkerderprovinz/pommelporter v1.3.1
+require github.com/junkerderprovinz/pommelporter v1.3.2
 
 require (
 	github.com/coder/websocket v1.8.14 // indirect
