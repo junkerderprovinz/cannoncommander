@@ -32,11 +32,12 @@ An HTML file opens as the page it draws. No script runs in it, and pictures or s
 
 ## The viewer {#viewer}
 
-++f3++ opens the file in the viewer: pictures, video, audio, PDF, EPS and PostScript, Markdown, text and code, Office files, e-books, 3D models and archives.
+++f3++ opens the file in the viewer: pictures, video, audio, PDF, EPS and PostScript, Markdown, text and code, Office files, e-books, 3D models, fonts and archives.
 
 ![The viewer with a holiday photo, its size and date, and a strip of the other pictures in the folder.](../assets/screenshots/viewer.png)
 
 - Videos the browser cannot play, such as MKV, are converted while they play when **Play videos in the browser** is on under **Settings > Integrations**.
 - Office files show in a built-in preview. With an [office server](../integrations/office.md) they open for editing.
 - Markdown switches between **Rendered** and **Source**.
+- A font shows its name, the alphabet, the digits and a sample sentence from 12 to 72 pixels.
 - In a folder of pictures the arrow keys step through them.

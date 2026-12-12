@@ -3809,6 +3809,12 @@
       "info": "3D modelis, {format}",
       "hint": "Velkot modelis griežas, peles ritenītis to pietuvina"
     },
+    "font": {
+      "sample": "Glāžšķūņa rūķīši dzērumā čiepj Baha koncertflīģeļu vākus",
+      "truetype": "TrueType fonts",
+      "opentype": "OpenType fonts",
+      "web": "Tīmekļa fonts"
+    },
     "web": {
       "open": "Atvērt pārlūkā",
       "unreachable": "Lapu pašlaik nevar ielādēt."

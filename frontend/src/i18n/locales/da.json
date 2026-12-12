@@ -3684,6 +3684,12 @@
       "info": "3D-model, {format}",
       "hint": "Træk for at dreje modellen, musehjulet bringer den tættere på"
     },
+    "font": {
+      "sample": "Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon",
+      "truetype": "TrueType-skrifttype",
+      "opentype": "OpenType-skrifttype",
+      "web": "Webskrifttype"
+    },
     "web": {
       "open": "Åbn i browseren",
       "unreachable": "Siden kan ikke indlæses lige nu."

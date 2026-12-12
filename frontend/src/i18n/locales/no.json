@@ -3684,6 +3684,12 @@
       "info": "3D-modell, {format}",
       "hint": "Dra for å snu modellen, rull for å komme nærmere"
     },
+    "font": {
+      "sample": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi",
+      "truetype": "TrueType-skrift",
+      "opentype": "OpenType-skrift",
+      "web": "Nettskrift"
+    },
     "web": {
       "open": "Åpne i nettleseren",
       "unreachable": "Siden kan ikke lastes inn akkurat nå."

@@ -3684,6 +3684,12 @@
       "info": "3D-malli, {format}",
       "hint": "Vedä kääntääksesi mallia, vieritä tuodaksesi sen lähemmäs"
     },
+    "font": {
+      "sample": "Vikkelä ruskea kettu hyppää laiskan koiran yli",
+      "truetype": "TrueType-fontti",
+      "opentype": "OpenType-fontti",
+      "web": "Verkkofontti"
+    },
     "web": {
       "open": "Avaa selaimessa",
       "unreachable": "Sivua ei voi ladata juuri nyt."

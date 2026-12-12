@@ -3934,6 +3934,12 @@
       "info": "3D modelis, {format}",
       "hint": "Tempiant modelis sukasi, pelės ratukas jį priartina"
     },
+    "font": {
+      "sample": "Įlinkdama fechtuotojo špaga sublykčiojusi pragręžė apvalų arbūzą",
+      "truetype": "TrueType šriftas",
+      "opentype": "OpenType šriftas",
+      "web": "Žiniatinklio šriftas"
+    },
     "web": {
       "open": "Atidaryti naršyklėje",
       "unreachable": "Šiuo metu puslapio įkelti nepavyksta."

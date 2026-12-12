@@ -5,7 +5,7 @@ import { nameTellsNothing, textInside } from '@/files/sniff';
 import { plural as count, t } from '@/i18n';
 
 export type ViewKind = 'dir' | 'img' | 'video' | 'audio' | 'pdf' | 'office' | 'design' | 'mail' | 'md' | 'text' | 'code' | 'arch' | 'disk' | 'epub' | 'model'
-  | 'html' | 'web' | 'file';
+  | 'html' | 'web' | 'font' | 'file';
 
 export interface FileNode {
   name: string;
@@ -49,6 +49,7 @@ export function viewKind(n: { name: string; dir?: boolean; shortcut?: Shortcut }
   if (f === 'video' || f === 'audio' || f === 'pdf') return f;
   if (f === 'doc' || f === 'sheet' || f === 'slides') return 'office';
   if (f === 'design') return 'design';
+  if (f === 'font') return 'font';
   if (e === 'eml' || e === 'msg') return 'mail';
   if (f === 'archive') return 'arch';
   if (f === 'diskimage') return 'disk';

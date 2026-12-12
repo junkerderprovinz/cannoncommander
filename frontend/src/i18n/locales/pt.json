@@ -3809,6 +3809,12 @@
       "info": "Modelo 3D, {format}",
       "hint": "Arraste para rodar o modelo, a roda do rato aproxima-o"
     },
+    "font": {
+      "sample": "Zebras caolhas de Java querem passar fax para moças gigantes de New York",
+      "truetype": "Fonte TrueType",
+      "opentype": "Fonte OpenType",
+      "web": "Fonte web"
+    },
     "web": {
       "open": "Abrir no navegador",
       "unreachable": "Não é possível carregar a página agora."

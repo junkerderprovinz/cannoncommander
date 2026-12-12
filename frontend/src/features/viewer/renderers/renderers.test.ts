@@ -1,9 +1,10 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref } from 'vue';
 import { addMessages, setLanguage } from '@/i18n';
 import de from '../de.json';
 import en from '../en.json';
 import Stage from '../Stage.vue';
+import { font } from '../../../../../testing/generate/font.mjs';
 import { office } from '../../../../../testing/generate/formats.mjs';
 import { odf, pptShow, wordDoc, xlsBook } from '../../../../../testing/generate/legacy.mjs';
 
@@ -284,5 +285,54 @@ describe('a file that changes on disk', () => {
     const before = reads();
     await replace();
     expect(reads()).toBeGreaterThan(before);
+  });
+});
+
+describe('fonts', () => {
+  const faces: { family: string; source: ArrayBuffer }[] = [];
+  const dropped: unknown[] = [];
+  let broken = false;
+
+  beforeEach(() => {
+    faces.length = 0;
+    dropped.length = 0;
+    broken = false;
+    vi.stubGlobal('FontFace', class {
+      constructor(public family: string, public source: ArrayBuffer) { faces.push(this); }
+      load() { return broken ? Promise.reject(new Error('no font')) : Promise.resolve(this); }
+    });
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { add: () => {}, delete: (f: unknown) => dropped.push(f) } });
+  });
+
+  it('shows a font in its own letters', async () => {
+    serve({ '/fs/raw': font({ family: 'Hausschrift', style: 'Kursiv' }) as BodyInit });
+    await show('hausschrift.ttf');
+    expect(document.querySelector('.cv-font h2')?.textContent).toBe('Hausschrift Kursiv');
+    const lines = [...document.querySelectorAll<HTMLElement>('.cv-font p')];
+    expect(lines.length).toBeGreaterThan(3);
+    expect(lines.every((l) => l.style.fontFamily.includes(faces[0].family))).toBe(true);
+    expect(document.body.textContent).toContain(en.font.sample);
+  });
+
+  it('names a WOFF font by its file when it says nothing of itself', async () => {
+    serve({ '/fs/raw': font({}, { woff: true }) as BodyInit });
+    await show('icons.woff');
+    expect(document.querySelector('.cv-font h2')?.textContent).toBe('icons');
+  });
+
+  it('lets go of the font once the preview moves on', async () => {
+    serve({ '/fs/raw': font({ family: 'Hausschrift' }) as BodyInit });
+    await show('hausschrift.otf');
+    app!.unmount();
+    app = undefined;
+    expect(dropped).toEqual([faces[0]]);
+  });
+
+  it('shows a file that is no font in the hex view', async () => {
+    broken = true;
+    serve({ '/fs/raw': 'kein Font', '/fs/hex': JSON.stringify({ size: 9, offset: 0, data: btoa('kein Font') }) });
+    await show('kaputt.ttf', true);
+    expect(document.querySelector('.cv-hex .hx')?.textContent).toContain('kein Font');
+    expect(document.querySelector('.cv-font')).toBeNull();
   });
 });

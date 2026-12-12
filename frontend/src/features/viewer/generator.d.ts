@@ -3,6 +3,9 @@ declare module '*/testing/generate/formats.mjs' {
   interface Layout { length: number; chunks: { offset: number; buf: Uint8Array }[] }
   export function office(ext: string, o: { title: string; lines: string[]; rows?: (string | number)[][]; thumbnail?: Uint8Array | null; time: number; size: number }): Layout;
 }
+declare module '*/testing/generate/font.mjs' {
+  export function font(names: { family?: string; style?: string; version?: string }, o?: { otf?: boolean; woff?: boolean }): Uint8Array;
+}
 declare module '*/testing/generate/legacy.mjs' {
   export function cfb(streams: Record<string, Uint8Array | string>): Uint8Array;
   export function msg(o: { subject: string; from: string; email: string; to: string; cc?: string; body: string; html?: string; date: Date; files?: string[] }): Uint8Array;

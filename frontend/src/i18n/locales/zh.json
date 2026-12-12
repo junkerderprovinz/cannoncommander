@@ -3559,6 +3559,12 @@
       "info": "3D 模型，{format}",
       "hint": "拖动可旋转模型，滚动鼠标滚轮可拉近"
     },
+    "font": {
+      "sample": "敏捷的棕色狐狸跳过了那只懒狗",
+      "truetype": "TrueType 字体",
+      "opentype": "OpenType 字体",
+      "web": "网页字体"
+    },
     "web": {
       "open": "在浏览器中打开",
       "unreachable": "目前无法加载此页面。"

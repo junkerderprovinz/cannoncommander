@@ -3559,6 +3559,12 @@
       "info": "3D モデル、{format}",
       "hint": "ドラッグで回転、ホイールで拡大"
     },
+    "font": {
+      "sample": "いろはにほへと ちりぬるを わかよたれそ つねならむ",
+      "truetype": "TrueType フォント",
+      "opentype": "OpenType フォント",
+      "web": "Web フォント"
+    },
     "web": {
       "open": "ブラウザーで開く",
       "unreachable": "現在このページを読み込めません。"

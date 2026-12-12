@@ -3809,6 +3809,12 @@
       "info": "3D model, {format}",
       "hint": "Povlačenje okreće model, kotačić miša ga približava"
     },
+    "font": {
+      "sample": "Gojazni đačić s biciklom drži hmelj i finu vatu u džepu nošnje",
+      "truetype": "TrueType font",
+      "opentype": "OpenType font",
+      "web": "Web font"
+    },
     "web": {
       "open": "Otvori u pregledniku",
       "unreachable": "Stranicu trenutačno nije moguće učitati."

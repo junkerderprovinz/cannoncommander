@@ -3684,6 +3684,12 @@
       "info": "3B model, {format}",
       "hint": "Sürükleyerek modeli döndür, fare tekerleğiyle yaklaştır"
     },
+    "font": {
+      "sample": "Pijamalı hasta yağız şoföre çabucak güvendi",
+      "truetype": "TrueType yazı tipi",
+      "opentype": "OpenType yazı tipi",
+      "web": "Web yazı tipi"
+    },
     "web": {
       "open": "Tarayıcıda aç",
       "unreachable": "Sayfa şu anda yüklenemiyor."

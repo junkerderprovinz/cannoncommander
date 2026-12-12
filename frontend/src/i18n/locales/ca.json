@@ -3809,6 +3809,12 @@
       "info": "Model 3D, {format}",
       "hint": "Arrossegueu per girar el model, la roda del ratolí l'apropa"
     },
+    "font": {
+      "sample": "Jove xef, porti whisky amb quinze glaçons d'hidrogen",
+      "truetype": "Tipus de lletra TrueType",
+      "opentype": "Tipus de lletra OpenType",
+      "web": "Tipus de lletra web"
+    },
     "web": {
       "open": "Obre al navegador",
       "unreachable": "Ara mateix no es pot carregar la pàgina."

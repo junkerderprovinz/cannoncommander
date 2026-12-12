@@ -3809,6 +3809,12 @@
       "info": "Modèle 3D, {format}",
       "hint": "Faites glisser pour tourner le modèle, la molette le rapproche"
     },
+    "font": {
+      "sample": "Portez ce vieux whisky au juge blond qui fume",
+      "truetype": "Police TrueType",
+      "opentype": "Police OpenType",
+      "web": "Police web"
+    },
     "web": {
       "open": "Ouvrir dans le navigateur",
       "unreachable": "Impossible de charger la page pour le moment."

@@ -3684,6 +3684,12 @@
       "info": "3D-model, {format}",
       "hint": "Slepen draait het model, het muiswiel haalt het dichterbij"
     },
+    "font": {
+      "sample": "Pa's wijze lynx bezag vroom het fikse aquaduct",
+      "truetype": "TrueType-lettertype",
+      "opentype": "OpenType-lettertype",
+      "web": "Weblettertype"
+    },
     "web": {
       "open": "Openen in browser",
       "unreachable": "De pagina kan nu niet worden geladen."

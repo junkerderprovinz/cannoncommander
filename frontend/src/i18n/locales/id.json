@@ -3559,6 +3559,12 @@
       "info": "Model 3D, {format}",
       "hint": "Seret untuk memutar model, gulir untuk mendekatkannya"
     },
+    "font": {
+      "sample": "Rubah cokelat yang gesit melompati anjing yang malas",
+      "truetype": "Fon TrueType",
+      "opentype": "Fon OpenType",
+      "web": "Fon web"
+    },
     "web": {
       "open": "Buka di peramban",
       "unreachable": "Halaman tidak dapat dimuat saat ini."

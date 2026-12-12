@@ -3934,6 +3934,12 @@
       "info": "3D model, {format}",
       "hint": "Ťahaním model otočíte, kolieskom myši ho priblížite"
     },
+    "font": {
+      "sample": "Kŕdeľ šťastných ďatľov učí pri ústí Váhu mĺkveho koňa obhrýzať kôru a žrať čerstvé mäso",
+      "truetype": "Písmo TrueType",
+      "opentype": "Písmo OpenType",
+      "web": "Webové písmo"
+    },
     "web": {
       "open": "Otvoriť v prehliadači",
       "unreachable": "Stránku sa teraz nedá načítať."

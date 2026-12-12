@@ -3934,6 +3934,12 @@
       "info": "3D-model, {format}",
       "hint": "Vlečenje vrti model, kolesce miške ga približa"
     },
+    "font": {
+      "sample": "Šerif bo za vajo spet kuhal domače žgance",
+      "truetype": "Pisava TrueType",
+      "opentype": "Pisava OpenType",
+      "web": "Spletna pisava"
+    },
     "web": {
       "open": "Odpri v brskalniku",
       "unreachable": "Strani trenutno ni mogoče naložiti."

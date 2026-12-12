@@ -3684,6 +3684,12 @@
       "info": "Þrívíddarlíkan, {format}",
       "hint": "Dragðu til að snúa líkaninu, skrunaðu til að færa það nær"
     },
+    "font": {
+      "sample": "Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa",
+      "truetype": "TrueType-letur",
+      "opentype": "OpenType-letur",
+      "web": "Vefletur"
+    },
     "web": {
       "open": "Opna í vafra",
       "unreachable": "Ekki er hægt að hlaða síðunni núna."

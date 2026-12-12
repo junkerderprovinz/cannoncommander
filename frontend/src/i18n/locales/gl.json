@@ -3684,6 +3684,12 @@
       "info": "Modelo 3D, {format}",
       "hint": "Arrastra para xirar o modelo, a roda do rato achégao"
     },
+    "font": {
+      "sample": "O raposo marrón rápido salta sobre o can preguiceiro",
+      "truetype": "Tipo de letra TrueType",
+      "opentype": "Tipo de letra OpenType",
+      "web": "Tipo de letra web"
+    },
     "web": {
       "open": "Abrir no navegador",
       "unreachable": "Agora mesmo non se pode cargar a páxina."

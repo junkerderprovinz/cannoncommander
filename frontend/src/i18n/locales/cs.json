@@ -3934,6 +3934,12 @@
       "info": "3D model, {format}",
       "hint": "Tažením model otočíte, kolečkem myši ho přiblížíte"
     },
+    "font": {
+      "sample": "Příliš žluťoučký kůň úpěl ďábelské ódy",
+      "truetype": "Písmo TrueType",
+      "opentype": "Písmo OpenType",
+      "web": "Webové písmo"
+    },
     "web": {
       "open": "Otevřít v prohlížeči",
       "unreachable": "Stránku teď nelze načíst."

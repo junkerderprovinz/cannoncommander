@@ -3809,6 +3809,12 @@
       "info": "Model 3D, {format}",
       "hint": "Trage ca să rotești modelul, rotița mouse-ului îl aduce mai aproape"
     },
+    "font": {
+      "sample": "Fumegând hipnotic sașiul azvârle mreje în bălți",
+      "truetype": "Font TrueType",
+      "opentype": "Font OpenType",
+      "web": "Font web"
+    },
     "web": {
       "open": "Deschide în browser",
       "unreachable": "Pagina nu poate fi încărcată acum."

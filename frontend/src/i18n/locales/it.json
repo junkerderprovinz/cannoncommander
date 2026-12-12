@@ -3809,6 +3809,12 @@
       "info": "Modello 3D, {format}",
       "hint": "Trascina per ruotare il modello, la rotellina lo avvicina"
     },
+    "font": {
+      "sample": "Quel vituperabile xenofobo zelante assaggia il whisky ed esclama: alleluja!",
+      "truetype": "Font TrueType",
+      "opentype": "Font OpenType",
+      "web": "Font web"
+    },
     "web": {
       "open": "Apri nel browser",
       "unreachable": "Al momento non è possibile caricare la pagina."

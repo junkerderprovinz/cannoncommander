@@ -44,6 +44,10 @@ describe('which renderer a file gets', () => {
     expect(viewKind({ name: 'teil.7z.001' })).toBe('file');
   });
 
+  it('shows fonts as fonts', () => {
+    expect(['Bree.ttf', 'Bree.OTF', 'icons.woff', 'icons.woff2'].map((name) => viewKind({ name }))).toEqual(['font', 'font', 'font', 'font']);
+  });
+
   it('opens text, code and markdown for editing and nothing else', () => {
     expect(editable({ name: 'notizen.txt' })).toBe(true);
     expect(editable({ name: 'server.go' })).toBe(true);
