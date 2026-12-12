@@ -278,7 +278,7 @@ describe('a file that changes on disk', () => {
   });
 
   it('reads a document again once it is saved again', async () => {
-    serve({ '/fs/raw': office.docx });
+    serve({ '/fs/raw': bytes(office('docx', { title: 'Brief', lines: ['Liebe Anna'], time: T, size: 0 })) as BodyInit });
     const replace = await showChanging('brief.docx');
     const reads = () => vi.mocked(fetch).mock.calls.filter(([u]) => String(u).includes('/fs/raw')).length;
     const before = reads();
