@@ -4,6 +4,22 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.5 (2026-12-12)
+
+The preview keeps up with files that change on disk, and two new buttons sit beside the back arrow.
+
+## ✨ Added
+
+- **Up and refresh beside the back arrow.** The arrow pointing up takes the panel to the folder above, as Backspace does, so a folder you opened through a shortcut leads back up its real path. The round arrow reads the folder again, as Ctrl+R does.
+
+## 🐛 Fixed
+
+- **The preview shows a file that was replaced.** When a picture, page, video or document changed on disk while it was open in the preview or the quick look, the preview kept the old copy. It loads the file again as soon as the folder notices the change.
+
+## 🌐 Translations
+
+- The tips of the two new buttons in all 42 languages.
+
 ## v1.5.4 (2026-12-11)
 
 Links to web pages show the page in the preview, and a video plays right there. GlimStone 5.1.2 comes along with a ground tone for the whole app.
