@@ -27,7 +27,7 @@ defineExpose({ keys: (e: KeyboardEvent, combo: string) => inner.value?.keys?.(e,
 </script>
 
 <template>
-  <iframe v-if="failed && ext(n.name) === 'pdf'" class="cv-pdf" :src="rawUrl(joinPath(folder, n.name))" :title="n.name"></iframe>
-  <component :is="renderer" v-else-if="renderer" ref="inner" :key="n.name + failed" :n="n" :folder="folder" :sibs="sibs" :compact="compact" :autoplay="autoplay"
+  <iframe v-if="failed && ext(n.name) === 'pdf'" class="cv-pdf" :src="rawUrl(joinPath(folder, n.name), false, n.time)" :title="n.name"></iframe>
+  <component :is="renderer" v-else-if="renderer" ref="inner" :key="`${n.name} ${n.time} ${failed}`" :n="n" :folder="folder" :sibs="sibs" :compact="compact" :autoplay="autoplay"
     @info="emit('info', $event)" @go="(to: FileNode, play?: boolean) => emit('go', to, play)" @failed="failed = true" />
 </template>

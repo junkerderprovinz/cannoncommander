@@ -13,6 +13,6 @@ onMounted(() => emit('info', langOf(props.n)));
 
 <template>
   <div class="cv-paper cv-html" :class="{ flow: !compact }">
-    <iframe :src="rawUrl(joinPath(folder, n.name))" sandbox="" :title="n.name"></iframe>
+    <iframe :src="rawUrl(joinPath(folder, n.name), false, n.time)" sandbox="" :title="n.name"></iframe>
   </div>
 </template>

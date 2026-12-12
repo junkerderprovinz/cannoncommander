@@ -36,7 +36,7 @@ const video = ref<HTMLVideoElement | null>(null);
 const plan = ref<VideoPlan | null>(null);
 const start = ref(0);
 const stream = computed(() => plan.value?.play === 'remux' || plan.value?.play === 'transcode');
-const src = computed(() => plan.value && (stream.value ? streamUrl(path.value, start.value, hevc) : rawUrl(path.value)));
+const src = computed(() => plan.value && (stream.value ? streamUrl(path.value, start.value, hevc) : rawUrl(path.value, false, props.n.time)));
 async function jump(to: number, play: boolean) {
   start.value = to;
   await nextTick();

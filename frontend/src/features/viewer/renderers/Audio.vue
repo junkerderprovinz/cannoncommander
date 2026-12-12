@@ -52,7 +52,7 @@ defineExpose({ keys });
 
 <template>
   <div class="cv-audio" :class="{ compact, playing: st.playing }">
-    <audio ref="audio" :src="rawUrl(path)" preload="metadata"></audio>
+    <audio ref="audio" :src="rawUrl(path, false, n.time)" preload="metadata"></audio>
     <div class="cv-cover">
       <img v-if="ownCover" :src="thumbUrl(path, 'large', n.time)" alt="" @error="ownCover = false">
       <span v-else v-html="cover"></span>

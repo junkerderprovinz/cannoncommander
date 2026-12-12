@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { createApp, h, nextTick, ref } from 'vue';
 import { addMessages, setLanguage } from '@/i18n';
 import de from '../de.json';
 import en from '../en.json';
@@ -242,5 +242,47 @@ describe('the Office formats before 2007', () => {
     serve({ '/fs/raw': pptShow([{ title: 'Rückblick', lines: ['Umsatz'] }]) as BodyInit });
     await show('rueckblick.pps');
     expect(document.querySelector('.cv-slide h2')?.textContent).toBe('Rückblick');
+  });
+});
+
+describe('a file that changes on disk', () => {
+  async function settle() {
+    for (let i = 0; i < 20; i++) {
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+    }
+  }
+
+  async function showChanging(name: string) {
+    const n = ref({ name, size: 10, time: 1 });
+    app = createApp({ render: () => h(Stage, { n: n.value, folder: '/mnt/user/docs', sibs: [], compact: true }) });
+    app.mount(document.body.appendChild(document.createElement('div')));
+    await settle();
+    return async () => { n.value = { ...n.value, time: 2 }; await settle(); };
+  }
+
+  it('shows the new picture once the file is replaced', async () => {
+    serve({});
+    const replace = await showChanging('urlaub.jpg');
+    const before = document.querySelector('img')!.getAttribute('src');
+    await replace();
+    expect(document.querySelector('img')!.getAttribute('src')).not.toBe(before);
+  });
+
+  it('shows the new page once an HTML file is saved again', async () => {
+    serve({});
+    const replace = await showChanging('bericht.html');
+    const before = document.querySelector('iframe')!.getAttribute('src');
+    await replace();
+    expect(document.querySelector('iframe')!.getAttribute('src')).not.toBe(before);
+  });
+
+  it('reads a document again once it is saved again', async () => {
+    serve({ '/fs/raw': office.docx });
+    const replace = await showChanging('brief.docx');
+    const reads = () => vi.mocked(fetch).mock.calls.filter(([u]) => String(u).includes('/fs/raw')).length;
+    const before = reads();
+    await replace();
+    expect(reads()).toBeGreaterThan(before);
   });
 });

@@ -19,7 +19,7 @@ const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
 
 const path = computed(() => joinPath(props.folder, props.n.name));
-const src = computed(() => (browserDraws(props.n.name) ? rawUrl(path.value) : thumbUrl(path.value, 'large', props.n.time)));
+const src = computed(() => (browserDraws(props.n.name) ? rawUrl(path.value, false, props.n.time) : thumbUrl(path.value, 'large', props.n.time)));
 const dims = vref<[number, number] | null>(null);
 const i = computed(() => props.sibs.findIndex((s) => s.name === props.n.name));
 const many = computed(() => !props.compact && props.sibs.length > 1);

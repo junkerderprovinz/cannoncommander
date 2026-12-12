@@ -5,8 +5,9 @@ import { ApiError, BASE, call } from '@/api/client';
 const q = (params: Record<string, string | number | undefined>) =>
   '?' + new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)])).toString();
 
-export const rawUrl = (path: string, download = false) => BASE + '/fs/raw' + q({ path, download: download ? 'true' : undefined });
-// The file's time in v lets the browser keep a thumbnail for good and still notice a new version.
+// The file's time in v makes a picture or page in the viewer load again once the file changes, and lets the browser
+// keep a thumbnail for good.
+export const rawUrl = (path: string, download = false, v?: number) => BASE + '/fs/raw' + q({ path, download: download ? 'true' : undefined, v });
 export const thumbUrl = (path: string, size: 'small' | 'large' = 'small', v?: number) => BASE + '/fs/thumb' + q({ path, size, v });
 export const pageUrl = (path: string, page: number, width: number, v?: number) => BASE + '/fs/page' + q({ path, page, width, v });
 
