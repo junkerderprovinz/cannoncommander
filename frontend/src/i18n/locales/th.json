@@ -4090,6 +4090,8 @@
     "closeTab": "ปิดแท็บ (Ctrl+W)",
     "newTab": "แท็บใหม่ (Ctrl+T)",
     "backTip": "ย้อนกลับ (Alt+ซ้าย)",
+    "upTip": "ขึ้นไปหนึ่งระดับ (Backspace)",
+    "refreshTip": "รีเฟรช (Ctrl+R)",
     "path": "พาธ",
     "pathTip": "คลิกที่บรรทัดเพื่อพิมพ์พาธ (Ctrl+L)",
     "pathMore": "แสดงพาธทั้งหมด",

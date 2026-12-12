@@ -4384,6 +4384,8 @@
     "closeTab": "Tanca la pestanya (Ctrl+W)",
     "newTab": "Pestanya nova (Ctrl+T)",
     "backTip": "Enrere (Alt+Esquerra)",
+    "upTip": "Puja un nivell (Retrocés)",
+    "refreshTip": "Actualitza (Ctrl+R)",
     "path": "Camí",
     "pathTip": "Feu clic a la línia per escriure un camí (Ctrl+L)",
     "pathMore": "Mostra el camí sencer",

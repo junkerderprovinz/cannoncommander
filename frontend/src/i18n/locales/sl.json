@@ -4531,6 +4531,8 @@
     "closeTab": "Zapri zavihek (Ctrl+W)",
     "newTab": "Nov zavihek (Ctrl+T)",
     "backTip": "Nazaj (Alt+Levo)",
+    "upTip": "Raven višje (Backspace)",
+    "refreshTip": "Osveži (Ctrl+R)",
     "path": "Pot",
     "pathTip": "Kliknite v vrstico, da vtipkate pot (Ctrl+L)",
     "pathMore": "Pokaži celo pot",

@@ -4237,6 +4237,8 @@
     "closeTab": "Tabblad sluiten (Ctrl+W)",
     "newTab": "Nieuw tabblad (Ctrl+T)",
     "backTip": "Terug (Alt+Links)",
+    "upTip": "Eén niveau omhoog (Backspace)",
+    "refreshTip": "Vernieuwen (Ctrl+R)",
     "path": "Pad",
     "pathTip": "Klik in de regel om het pad te typen (Ctrl+L)",
     "pathMore": "Hele pad tonen",

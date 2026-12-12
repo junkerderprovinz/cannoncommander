@@ -456,6 +456,8 @@
     "closeTab": "Close tab (Ctrl+W)",
     "newTab": "New tab (Ctrl+T)",
     "backTip": "Back (Alt+Left)",
+    "upTip": "Up one level (Backspace)",
+    "refreshTip": "Refresh (Ctrl+R)",
     "path": "Path",
     "pathTip": "Click the line to type a path (Ctrl+L)",
     "pathMore": "Show the whole path",

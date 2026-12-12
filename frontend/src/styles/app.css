@@ -121,6 +121,8 @@ svg { display: block; }
 
 .crumbs { display: flex; align-items: center; gap: .3rem; padding: 0 .25rem .55rem; min-width: 0; }
 .crumbs { --btn-h: 1.9rem; }
+/* Up is the back arrow turned, so the arrows beside the path read as one set, as in Explorer. */
+.crumbs > [data-run="up"] svg { rotate: 90deg; }
 .crumbs .tools { margin-inline-start: auto; display: flex; gap: .3rem; flex: 0 1 auto; min-width: 0; }
 /* The path is one line that reads like a field: each folder can be clicked, the empty space edits the whole path. */
 .pathbar { flex: 1; min-width: 0; height: 1.9rem; display: flex; align-items: center; gap: 1px; padding: 0 .35rem; border-radius: var(--radius-control); background: var(--stone-surface2); overflow: hidden; cursor: text; border: 0; outline: none; }

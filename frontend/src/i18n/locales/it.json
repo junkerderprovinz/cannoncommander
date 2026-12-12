@@ -4384,6 +4384,8 @@
     "closeTab": "Chiudi scheda (Ctrl+W)",
     "newTab": "Nuova scheda (Ctrl+T)",
     "backTip": "Indietro (Alt+Sinistra)",
+    "upTip": "Livello superiore (Backspace)",
+    "refreshTip": "Aggiorna (Ctrl+R)",
     "path": "Percorso",
     "pathTip": "Fai clic sulla riga per digitare un percorso (Ctrl+L)",
     "pathMore": "Mostra il percorso completo",

@@ -4531,6 +4531,8 @@
     "closeTab": "Zamknij kartę (Ctrl+W)",
     "newTab": "Nowa karta (Ctrl+T)",
     "backTip": "Wstecz (Alt+Lewo)",
+    "upTip": "Poziom wyżej (Backspace)",
+    "refreshTip": "Odśwież (Ctrl+R)",
     "path": "Ścieżka",
     "pathTip": "Kliknij w wiersz, żeby wpisać ścieżkę (Ctrl+L)",
     "pathMore": "Pokaż całą ścieżkę",

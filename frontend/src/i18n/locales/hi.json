@@ -4237,6 +4237,8 @@
     "closeTab": "टैब बंद करें (Ctrl+W)",
     "newTab": "नया टैब (Ctrl+T)",
     "backTip": "पीछे (Alt+बायाँ)",
+    "upTip": "एक स्तर ऊपर (Backspace)",
+    "refreshTip": "रीफ़्रेश करें (Ctrl+R)",
     "path": "पथ",
     "pathTip": "पथ लिखने के लिए पंक्ति पर क्लिक करें (Ctrl+L)",
     "pathMore": "पूरा पथ दिखाएँ",

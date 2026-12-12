@@ -4237,6 +4237,8 @@
     "closeTab": "Lap bezárása (Ctrl+W)",
     "newTab": "Új lap (Ctrl+T)",
     "backTip": "Vissza (Alt+Balra)",
+    "upTip": "Egy szinttel feljebb (Backspace)",
+    "refreshTip": "Frissítés (Ctrl+R)",
     "path": "Útvonal",
     "pathTip": "Kattintson a sorba az útvonal beírásához (Ctrl+L)",
     "pathMore": "Teljes útvonal megjelenítése",

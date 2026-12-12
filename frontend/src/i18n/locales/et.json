@@ -4237,6 +4237,8 @@
     "closeTab": "Sulge vahekaart (Ctrl+W)",
     "newTab": "Uus vahekaart (Ctrl+T)",
     "backTip": "Tagasi (Alt+Vasak)",
+    "upTip": "Üks tase üles (Backspace)",
+    "refreshTip": "Värskenda (Ctrl+R)",
     "path": "Tee",
     "pathTip": "Klõpsa real, et tee sisestada (Ctrl+L)",
     "pathMore": "Näita kogu teed",

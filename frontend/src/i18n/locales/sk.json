@@ -4531,6 +4531,8 @@
     "closeTab": "Zavrieť kartu (Ctrl+W)",
     "newTab": "Nová karta (Ctrl+T)",
     "backTip": "Späť (Alt+Vľavo)",
+    "upTip": "O úroveň vyššie (Backspace)",
+    "refreshTip": "Obnoviť (Ctrl+R)",
     "path": "Cesta",
     "pathTip": "Kliknite do riadka a napíšte cestu (Ctrl+L)",
     "pathMore": "Ukázať celú cestu",

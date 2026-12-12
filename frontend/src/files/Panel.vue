@@ -107,6 +107,8 @@ const count = computed(() => {
     </div>
     <div class="crumbs">
       <IconButton :tip="t('files.backTip')" :glyph="glyphComponent('IconBack')" data-run="back" @click="F.active = i; run('back')" />
+      <IconButton :tip="t('files.upTip')" :glyph="glyphComponent('IconBack')" data-run="up" @click="F.active = i; run('up')" />
+      <IconButton :tip="t('files.refreshTip')" :glyph="glyphComponent('IconRefresh')" data-run="refresh" @click="F.active = i; run('refresh')" />
       <PathBar :i="i" />
       <span class="tools">
         <GlyphField v-if="tab.qf" :id="`qf-${i}`" ref="qf" class="qfilter" :glyph="glyphComponent('IconSearch')" :label="t('files.filterLabel')" :model-value="tab.filter" :placeholder="t('files.filterPlaceholder')" spellcheck="false" autocomplete="off" @input="onFilter" @keydown="filterKey">

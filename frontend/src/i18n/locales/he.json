@@ -4384,6 +4384,8 @@
     "closeTab": "סגירת הלשונית (Ctrl+W)",
     "newTab": "לשונית חדשה (Ctrl+T)",
     "backTip": "אחורה (Alt+חץ שמאלה)",
+    "upTip": "רמה אחת למעלה (Backspace)",
+    "refreshTip": "רענון (Ctrl+R)",
     "path": "נתיב",
     "pathTip": "לחיצה על השורה כדי להקליד נתיב (Ctrl+L)",
     "pathMore": "הצגת הנתיב המלא",

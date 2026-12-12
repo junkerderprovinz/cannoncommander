@@ -4237,6 +4237,8 @@
     "closeTab": "Затвори раздела (Ctrl+W)",
     "newTab": "Нов раздел (Ctrl+T)",
     "backTip": "Назад (Alt+Наляво)",
+    "upTip": "Едно ниво нагоре (Backspace)",
+    "refreshTip": "Опресни (Ctrl+R)",
     "path": "Път",
     "pathTip": "Щракнете в реда, за да въведете път (Ctrl+L)",
     "pathMore": "Покажи целия път",

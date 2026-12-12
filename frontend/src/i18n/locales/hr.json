@@ -4384,6 +4384,8 @@
     "closeTab": "Zatvori karticu (Ctrl+W)",
     "newTab": "Nova kartica (Ctrl+T)",
     "backTip": "Natrag (Alt+Lijevo)",
+    "upTip": "Razina gore (Backspace)",
+    "refreshTip": "Osvježi (Ctrl+R)",
     "path": "Putanja",
     "pathTip": "Kliknite u redak da biste upisali putanju (Ctrl+L)",
     "pathMore": "Prikaži cijelu putanju",

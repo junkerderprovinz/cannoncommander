@@ -4384,6 +4384,8 @@
     "closeTab": "Cerrar pestaña (Ctrl+W)",
     "newTab": "Pestaña nueva (Ctrl+T)",
     "backTip": "Atrás (Alt+Izquierda)",
+    "upTip": "Subir un nivel (Retroceso)",
+    "refreshTip": "Actualizar (Ctrl+R)",
     "path": "Ruta",
     "pathTip": "Haz clic en la línea para escribir una ruta (Ctrl+L)",
     "pathMore": "Mostrar la ruta completa",

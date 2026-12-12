@@ -4384,6 +4384,8 @@
     "closeTab": "Fermer l'onglet (Ctrl+W)",
     "newTab": "Nouvel onglet (Ctrl+T)",
     "backTip": "Précédent (Alt+Gauche)",
+    "upTip": "Remonter d'un niveau (Retour arrière)",
+    "refreshTip": "Actualiser (Ctrl+R)",
     "path": "Chemin",
     "pathTip": "Cliquez dans la ligne pour saisir un chemin (Ctrl+L)",
     "pathMore": "Afficher le chemin complet",

@@ -4237,6 +4237,8 @@
     "closeTab": "Loka flipa (Ctrl+W)",
     "newTab": "Nýr flipi (Ctrl+T)",
     "backTip": "Til baka (Alt+Vinstri)",
+    "upTip": "Upp um eitt stig (Backspace)",
+    "refreshTip": "Uppfæra (Ctrl+R)",
     "path": "Slóð",
     "pathTip": "Smelltu í línuna til að slá inn slóð (Ctrl+L)",
     "pathMore": "Sýna alla slóðina",

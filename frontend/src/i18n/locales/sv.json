@@ -4237,6 +4237,8 @@
     "closeTab": "Stäng flik (Ctrl+W)",
     "newTab": "Ny flik (Ctrl+T)",
     "backTip": "Bakåt (Alt+Vänster)",
+    "upTip": "En nivå upp (Backsteg)",
+    "refreshTip": "Uppdatera (Ctrl+R)",
     "path": "Sökväg",
     "pathTip": "Klicka på raden för att skriva en sökväg (Ctrl+L)",
     "pathMore": "Visa hela sökvägen",

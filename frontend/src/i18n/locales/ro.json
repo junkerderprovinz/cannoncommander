@@ -4384,6 +4384,8 @@
     "closeTab": "Închide fila (Ctrl+W)",
     "newTab": "Filă nouă (Ctrl+T)",
     "backTip": "Înapoi (Alt+Stânga)",
+    "upTip": "Un nivel mai sus (Backspace)",
+    "refreshTip": "Reîmprospătează (Ctrl+R)",
     "path": "Cale",
     "pathTip": "Fă clic pe rând ca să scrii calea (Ctrl+L)",
     "pathMore": "Arată toată calea",

@@ -4384,6 +4384,8 @@
     "closeTab": "Fechar separador (Ctrl+W)",
     "newTab": "Novo separador (Ctrl+T)",
     "backTip": "Voltar (Alt+Esquerda)",
+    "upTip": "Subir um nível (Retrocesso)",
+    "refreshTip": "Atualizar (Ctrl+R)",
     "path": "Caminho",
     "pathTip": "Clique na linha para escrever um caminho (Ctrl+L)",
     "pathMore": "Mostrar o caminho completo",

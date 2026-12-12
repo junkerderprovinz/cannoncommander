@@ -4237,6 +4237,8 @@
     "closeTab": "Sekmeyi kapat (Ctrl+W)",
     "newTab": "Yeni sekme (Ctrl+T)",
     "backTip": "Geri (Alt+Sol)",
+    "upTip": "Bir üst düzey (Backspace)",
+    "refreshTip": "Yenile (Ctrl+R)",
     "path": "Yol",
     "pathTip": "Yol yazmak için satıra tıkla (Ctrl+L)",
     "pathMore": "Tüm yolu göster",

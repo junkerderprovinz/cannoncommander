@@ -4237,6 +4237,8 @@
     "closeTab": "Luk fane (Ctrl+W)",
     "newTab": "Ny fane (Ctrl+T)",
     "backTip": "Tilbage (Alt+Venstre)",
+    "upTip": "Et niveau op (Tilbage)",
+    "refreshTip": "Opdater (Ctrl+R)",
     "path": "Sti",
     "pathTip": "Klik på linjen for at skrive stien (Ctrl+L)",
     "pathMore": "Vis hele stien",

@@ -4384,6 +4384,8 @@
     "closeTab": "Aizvērt cilni (Ctrl+W)",
     "newTab": "Jauna cilne (Ctrl+T)",
     "backTip": "Atpakaļ (Alt+Pa kreisi)",
+    "upTip": "Līmeni augstāk (Backspace)",
+    "refreshTip": "Atsvaidzināt (Ctrl+R)",
     "path": "Ceļš",
     "pathTip": "Noklikšķini rindā, lai ierakstītu ceļu (Ctrl+L)",
     "pathMore": "Rādīt visu ceļu",

@@ -4531,6 +4531,8 @@
     "closeTab": "Uždaryti skirtuką (Ctrl+W)",
     "newTab": "Naujas skirtukas (Ctrl+T)",
     "backTip": "Atgal (Alt+Kairėn)",
+    "upTip": "Lygiu aukštyn (Backspace)",
+    "refreshTip": "Atnaujinti (Ctrl+R)",
     "path": "Kelias",
     "pathTip": "Spustelėk eilutę, kad įvestum kelią (Ctrl+L)",
     "pathMore": "Rodyti visą kelią",

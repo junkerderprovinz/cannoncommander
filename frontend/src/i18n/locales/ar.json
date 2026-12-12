@@ -4825,6 +4825,8 @@
     "closeTab": "إغلاق التبويب (Ctrl+W)",
     "newTab": "تبويب جديد (Ctrl+T)",
     "backTip": "رجوع (Alt+يسار)",
+    "upTip": "مستوى للأعلى (Backspace)",
+    "refreshTip": "تحديث (Ctrl+R)",
     "path": "المسار",
     "pathTip": "انقر السطر لكتابة مسار (Ctrl+L)",
     "pathMore": "إظهار المسار كاملًا",

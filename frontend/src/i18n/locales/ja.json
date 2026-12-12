@@ -4090,6 +4090,8 @@
     "closeTab": "タブを閉じる (Ctrl+W)",
     "newTab": "新しいタブ (Ctrl+T)",
     "backTip": "戻る (Alt+←)",
+    "upTip": "1つ上の階層へ (Backspace)",
+    "refreshTip": "更新 (Ctrl+R)",
     "path": "パス",
     "pathTip": "この行をクリックしてパスを入力 (Ctrl+L)",
     "pathMore": "パス全体を表示",

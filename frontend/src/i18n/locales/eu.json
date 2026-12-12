@@ -4228,6 +4228,8 @@
     "closeTab": "Itxi fitxa (Ctrl+W)",
     "newTab": "Fitxa berria (Ctrl+T)",
     "backTip": "Atzera (Alt+Ezkerra)",
+    "upTip": "Maila bat gora (Atzera-tekla)",
+    "refreshTip": "Freskatu (Ctrl+R)",
     "path": "Bidea",
     "pathTip": "Egin klik lerroan bidea idazteko (Ctrl+L)",
     "pathMore": "Erakutsi bide osoa",

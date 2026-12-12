@@ -4237,6 +4237,8 @@
     "closeTab": "Lukk fane (Ctrl+W)",
     "newTab": "Ny fane (Ctrl+T)",
     "backTip": "Tilbake (Alt+Venstre)",
+    "upTip": "Ett nivå opp (Tilbake)",
+    "refreshTip": "Oppdater (Ctrl+R)",
     "path": "Sti",
     "pathTip": "Klikk på linjen for å skrive en sti (Ctrl+L)",
     "pathMore": "Vis hele stien",

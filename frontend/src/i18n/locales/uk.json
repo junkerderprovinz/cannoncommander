@@ -4531,6 +4531,8 @@
     "closeTab": "Закрити вкладку (Ctrl+W)",
     "newTab": "Нова вкладка (Ctrl+T)",
     "backTip": "Назад (Alt+Ліворуч)",
+    "upTip": "На рівень вище (Backspace)",
+    "refreshTip": "Оновити (Ctrl+R)",
     "path": "Шлях",
     "pathTip": "Клацніть по рядку, щоб ввести шлях (Ctrl+L)",
     "pathMore": "Показати весь шлях",

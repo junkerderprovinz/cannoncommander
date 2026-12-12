@@ -4237,6 +4237,8 @@
     "closeTab": "بستن زبانه (Ctrl+W)",
     "newTab": "زبانهٔ تازه (Ctrl+T)",
     "backTip": "عقب (Alt+چپ)",
+    "upTip": "یک سطح بالاتر (Backspace)",
+    "refreshTip": "تازه‌سازی (Ctrl+R)",
     "path": "مسیر",
     "pathTip": "برای نوشتن مسیر روی خط کلیک کنید (Ctrl+L)",
     "pathMore": "نمایش کل مسیر",

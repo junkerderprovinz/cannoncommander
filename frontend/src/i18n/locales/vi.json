@@ -4090,6 +4090,8 @@
     "closeTab": "Đóng thẻ (Ctrl+W)",
     "newTab": "Thẻ mới (Ctrl+T)",
     "backTip": "Lùi (Alt+Trái)",
+    "upTip": "Lên một cấp (Backspace)",
+    "refreshTip": "Làm mới (Ctrl+R)",
     "path": "Đường dẫn",
     "pathTip": "Nhấp vào dòng để gõ đường dẫn (Ctrl+L)",
     "pathMore": "Hiện toàn bộ đường dẫn",

@@ -4090,6 +4090,8 @@
     "closeTab": "关闭标签页（Ctrl+W）",
     "newTab": "新建标签页（Ctrl+T）",
     "backTip": "后退（Alt+←）",
+    "upTip": "上一级 (Backspace)",
+    "refreshTip": "刷新 (Ctrl+R)",
     "path": "路径",
     "pathTip": "点击此行可输入路径（Ctrl+L）",
     "pathMore": "显示完整路径",

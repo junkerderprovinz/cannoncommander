@@ -4090,6 +4090,8 @@
     "closeTab": "탭 닫기 (Ctrl+W)",
     "newTab": "새 탭 (Ctrl+T)",
     "backTip": "뒤로 (Alt+←)",
+    "upTip": "한 단계 위로 (Backspace)",
+    "refreshTip": "새로 고침 (Ctrl+R)",
     "path": "경로",
     "pathTip": "이 줄을 클릭해 경로를 입력하세요 (Ctrl+L)",
     "pathMore": "전체 경로 보기",

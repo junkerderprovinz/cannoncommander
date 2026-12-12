@@ -456,6 +456,8 @@
     "closeTab": "Tab schließen (Strg+W)",
     "newTab": "Neuer Tab (Strg+T)",
     "backTip": "Zurück (Alt+Links)",
+    "upTip": "Eine Ebene hoch (Rücktaste)",
+    "refreshTip": "Aktualisieren (Strg+R)",
     "path": "Pfad",
     "pathTip": "Klick in die Zeile, um den Pfad zu tippen (Strg+L)",
     "pathMore": "Ganzen Pfad zeigen",

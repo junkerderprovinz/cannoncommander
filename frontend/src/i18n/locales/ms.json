@@ -4090,6 +4090,8 @@
     "closeTab": "Tutup tab (Ctrl+W)",
     "newTab": "Tab baharu (Ctrl+T)",
     "backTip": "Kembali (Alt+Kiri)",
+    "upTip": "Naik satu aras (Backspace)",
+    "refreshTip": "Segar semula (Ctrl+R)",
     "path": "Laluan",
     "pathTip": "Klik baris ini untuk menaip laluan (Ctrl+L)",
     "pathMore": "Tunjukkan laluan penuh",
