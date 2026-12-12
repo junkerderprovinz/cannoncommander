@@ -4,6 +4,18 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.6 (2026-12-12)
+
+Fonts get a preview of their own.
+
+## ✨ Added
+
+- **A preview for fonts.** A TrueType, OpenType or WOFF font shows its name, the alphabet, the digits and a sample sentence in sizes from 12 to 72 pixels, all drawn in the font itself. A field above the sizes takes your own text, which stays while you step through a folder of fonts. A file that only carries a font's name shows its bytes instead.
+
+## 🌐 Translations
+
+- The sample sentence, the text field and the font types in all 42 languages. Where a language has a well-known sentence that uses every letter, the preview shows that one.
+
 ## v1.5.5 (2026-12-12)
 
 The preview keeps up with files that change on disk, and two new buttons sit beside the back arrow.
