@@ -3811,6 +3811,7 @@
     },
     "font": {
       "sample": "El veloz murciélago hindú comía feliz cardillo y kiwi",
+      "own": "Escribe tu propio texto",
       "truetype": "Fuente TrueType",
       "opentype": "Fuente OpenType",
       "web": "Fuente web"

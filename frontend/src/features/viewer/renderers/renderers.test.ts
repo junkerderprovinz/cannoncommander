@@ -314,6 +314,41 @@ describe('fonts', () => {
     expect(document.body.textContent).toContain(en.font.sample);
   });
 
+  async function type(text: string) {
+    const field = document.querySelector<HTMLInputElement>('.cv-font input')!;
+    field.value = text;
+    field.dispatchEvent(new Event('input'));
+    await nextTick();
+  }
+  const samples = () => [...document.querySelectorAll('.cv-font .at')].map((p) => p.lastChild?.textContent);
+
+  it('shows your own text in every size', async () => {
+    serve({ '/fs/raw': font({ family: 'Hausschrift' }) as BodyInit });
+    await show('hausschrift.ttf');
+    await type('Grüß Gott');
+    expect(samples().length).toBeGreaterThan(3);
+    expect(samples().every((s) => s === 'Grüß Gott')).toBe(true);
+  });
+
+  it('keeps your own text for the next font', async () => {
+    serve({ '/fs/raw': font({ family: 'Hausschrift' }) as BodyInit });
+    await show('hausschrift.ttf', true);
+    await type('Servus');
+    app!.unmount();
+    await show('andere.otf', true);
+    expect(document.querySelector<HTMLInputElement>('.cv-font input')?.value).toBe('Servus');
+    expect(samples().every((s) => s === 'Servus')).toBe(true);
+    await type('');
+    expect(samples().every((s) => s === en.font.sample)).toBe(true);
+  });
+
+  it('shows every letter and five sizes in the quick look', async () => {
+    serve({ '/fs/raw': font({ family: 'Hausschrift' }) as BodyInit });
+    await show('hausschrift.ttf', true);
+    expect(document.querySelectorAll('.cv-font .abc')).toHaveLength(3);
+    expect(samples()).toHaveLength(5);
+  });
+
   it('names a WOFF font by its file when it says nothing of itself', async () => {
     serve({ '/fs/raw': font({}, { woff: true }) as BodyInit });
     await show('icons.woff');

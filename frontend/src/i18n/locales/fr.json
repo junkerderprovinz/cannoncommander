@@ -3811,6 +3811,7 @@
     },
     "font": {
       "sample": "Portez ce vieux whisky au juge blond qui fume",
+      "own": "Saisissez votre propre texte",
       "truetype": "Police TrueType",
       "opentype": "Police OpenType",
       "web": "Police web"

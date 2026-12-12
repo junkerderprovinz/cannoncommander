@@ -3686,6 +3686,7 @@
     },
     "font": {
       "sample": "Árvíztűrő tükörfúrógép",
+      "own": "Írja be a saját szövegét",
       "truetype": "TrueType betűtípus",
       "opentype": "OpenType betűtípus",
       "web": "Webes betűtípus"

@@ -3561,6 +3561,7 @@
     },
     "font": {
       "sample": "敏捷的棕色狐狸跳过了那只懒狗",
+      "own": "输入自己的文字",
       "truetype": "TrueType 字体",
       "opentype": "OpenType 字体",
       "web": "网页字体"

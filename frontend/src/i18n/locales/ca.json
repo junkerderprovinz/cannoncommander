@@ -3811,6 +3811,7 @@
     },
     "font": {
       "sample": "Jove xef, porti whisky amb quinze glaçons d'hidrogen",
+      "own": "Escriu el teu propi text",
       "truetype": "Tipus de lletra TrueType",
       "opentype": "Tipus de lletra OpenType",
       "web": "Tipus de lletra web"

@@ -3686,6 +3686,7 @@
     },
     "font": {
       "sample": "Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa",
+      "own": "Sláðu inn eigin texta",
       "truetype": "TrueType-letur",
       "opentype": "OpenType-letur",
       "web": "Vefletur"

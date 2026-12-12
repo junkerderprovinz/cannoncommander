@@ -3936,6 +3936,7 @@
     },
     "font": {
       "sample": "Šerif bo za vajo spet kuhal domače žgance",
+      "own": "Vnesite svoje besedilo",
       "truetype": "Pisava TrueType",
       "opentype": "Pisava OpenType",
       "web": "Spletna pisava"

@@ -3936,6 +3936,7 @@
     },
     "font": {
       "sample": "Kŕdeľ šťastných ďatľov učí pri ústí Váhu mĺkveho koňa obhrýzať kôru a žrať čerstvé mäso",
+      "own": "Napíšte vlastný text",
       "truetype": "Písmo TrueType",
       "opentype": "Písmo OpenType",
       "web": "Webové písmo"

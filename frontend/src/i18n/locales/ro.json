@@ -3811,6 +3811,7 @@
     },
     "font": {
       "sample": "Fumegând hipnotic sașiul azvârle mreje în bălți",
+      "own": "Scrieți propriul text",
       "truetype": "Font TrueType",
       "opentype": "Font OpenType",
       "web": "Font web"

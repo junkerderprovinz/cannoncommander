@@ -3686,6 +3686,7 @@
     },
     "font": {
       "sample": "Flygande bäckasiner söka hwila på mjuka tuvor",
+      "own": "Skriv din egen text",
       "truetype": "TrueType-teckensnitt",
       "opentype": "OpenType-teckensnitt",
       "web": "Webbteckensnitt"

@@ -3811,6 +3811,7 @@
     },
     "font": {
       "sample": "Gojazni đačić s biciklom drži hmelj i finu vatu u džepu nošnje",
+      "own": "Upišite vlastiti tekst",
       "truetype": "TrueType font",
       "opentype": "OpenType font",
       "web": "Web font"

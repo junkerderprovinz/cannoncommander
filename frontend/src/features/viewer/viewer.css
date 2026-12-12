@@ -251,6 +251,7 @@ i.k { font-style: normal; color: var(--accent-ink); }
 .cv-font.compact { padding: 0 .25rem; }
 .cv-font h2 { margin: 0 0 .75rem; font-size: 2rem; font-weight: normal; line-height: 1.2; overflow-wrap: anywhere; }
 .cv-font .abc { margin: 0 0 .15rem; font-size: 1.3rem; overflow-wrap: anywhere; }
+.cv-font .cv-font-own { display: block; width: min(100%, 32rem); margin: 1rem 0 .4rem; }
 .cv-font .at { margin: .6rem 0 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* The size label stays in the app's own type, so it reads the same beside every font. */
 .cv-font .pt { display: inline-block; min-width: 2.5rem; font: 11px/1 var(--font-sans); color: var(--stone-text-muted); }

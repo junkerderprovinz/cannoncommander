@@ -3686,6 +3686,7 @@
     },
     "font": {
       "sample": "O raposo marrón rápido salta sobre o can preguiceiro",
+      "own": "Escribe o teu propio texto",
       "truetype": "Tipo de letra TrueType",
       "opentype": "Tipo de letra OpenType",
       "web": "Tipo de letra web"
