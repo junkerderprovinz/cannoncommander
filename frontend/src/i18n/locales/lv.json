@@ -3812,6 +3812,7 @@
     "font": {
       "sample": "Glāžšķūņa rūķīši dzērumā čiepj Baha koncertflīģeļu vākus",
       "own": "Ierakstiet savu tekstu",
+      "reset": "Atpakaļ uz parauga teikumu",
       "truetype": "TrueType fonts",
       "opentype": "OpenType fonts",
       "web": "Tīmekļa fonts"

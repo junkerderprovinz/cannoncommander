@@ -3562,6 +3562,7 @@
     "font": {
       "sample": "Rubah perang yang pantas melompat atas anjing yang malas",
       "own": "Taip teks anda sendiri",
+      "reset": "Kembali ke ayat contoh",
       "truetype": "Fon TrueType",
       "opentype": "Fon OpenType",
       "web": "Fon web"

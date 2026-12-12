@@ -3937,6 +3937,7 @@
     "font": {
       "sample": "Příliš žluťoučký kůň úpěl ďábelské ódy",
       "own": "Napište vlastní text",
+      "reset": "Zpět na ukázkovou větu",
       "truetype": "Písmo TrueType",
       "opentype": "Písmo OpenType",
       "web": "Webové písmo"

@@ -9,8 +9,9 @@ const own = ref('');
 // A font in its own letters, as a font viewer shows it: its name, the alphabet, the digits and a sentence, or one typed
 // in, in growing sizes. The face lives only as long as the preview, so stepping through a folder of fonts leaves none
 // behind.
-import { TextField } from '@glimstone/vue';
+import { IconButton, TextField } from '@glimstone/vue';
 import { onBeforeUnmount, onMounted } from 'vue';
+import { glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { rawUrl } from '../content';
 import { fontName } from '../font';
@@ -23,7 +24,7 @@ const emit = defineEmits<REmits & { (e: 'failed'): void }>();
 const family = `cc-font-${Math.random().toString(36).slice(2)}`;
 const KIND: Record<string, string> = { ttf: 'truetype', otf: 'opentype', woff: 'web', woff2: 'web' };
 const LETTERS = ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', '0123456789 .:,;(*!?\'")'];
-const SIZES = props.compact ? [14, 20, 28, 40, 56] : [12, 18, 24, 36, 48, 60, 72];
+const SIZES = props.compact ? [14, 20, 28, 40, 56, 72] : [12, 18, 24, 36, 48, 60, 72];
 const title = ref('');
 let face: FontFace | null = null;
 
@@ -49,7 +50,10 @@ onBeforeUnmount(() => { if (face) document.fonts.delete(face); });
     <div class="cv-font" :class="{ compact }">
       <h2 :style="{ fontFamily: family }">{{ title }}</h2>
       <p v-for="l in LETTERS" :key="l" class="abc" :style="{ fontFamily: family }">{{ l }}</p>
-      <TextField v-model="own" class="cv-font-own" :label="t('viewer.font.own')" :placeholder="t('viewer.font.own')" spellcheck="false" autocomplete="off" />
+      <div class="cv-font-try">
+        <TextField v-model="own" class="cv-font-own" :label="t('viewer.font.own')" :placeholder="t('viewer.font.own')" spellcheck="false" autocomplete="off" />
+        <IconButton v-if="own" class="cv-font-reset" :tip="t('viewer.font.reset')" :glyph="glyphComponent('IconResetArrow')" @click="own = ''" />
+      </div>
       <p v-for="s in SIZES" :key="s" class="at" :style="{ fontFamily: family, fontSize: `${s}px` }"><span class="pt">{{ s }}</span>{{ own || t('viewer.font.sample') }}</p>
     </div>
   </div>

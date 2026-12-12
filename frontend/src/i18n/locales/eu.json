@@ -640,6 +640,7 @@
     "font": {
       "sample": "Azeri marroi azkarrak txakur alferraren gainetik jauzi egiten du",
       "own": "Idatzi zure testua",
+      "reset": "Itzuli adibide-esaldira",
       "truetype": "TrueType letra-tipoa",
       "opentype": "OpenType letra-tipoa",
       "web": "Web letra-tipoa"

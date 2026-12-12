@@ -3687,6 +3687,7 @@
     "font": {
       "sample": "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi",
       "own": "Skriv din egen tekst",
+      "reset": "Tilbake til eksempelsetningen",
       "truetype": "TrueType-skrift",
       "opentype": "OpenType-skrift",
       "web": "Nettskrift"

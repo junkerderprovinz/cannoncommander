@@ -3562,6 +3562,7 @@
     "font": {
       "sample": "いろはにほへと ちりぬるを わかよたれそ つねならむ",
       "own": "自分のテキストを入力",
+      "reset": "見本の文に戻す",
       "truetype": "TrueType フォント",
       "opentype": "OpenType フォント",
       "web": "Web フォント"

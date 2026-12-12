@@ -3812,6 +3812,7 @@
     "font": {
       "sample": "Zebras caolhas de Java querem passar fax para moças gigantes de New York",
       "own": "Escreva o seu próprio texto",
+      "reset": "Voltar à frase de exemplo",
       "truetype": "Fonte TrueType",
       "opentype": "Fonte OpenType",
       "web": "Fonte web"

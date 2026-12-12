@@ -3687,6 +3687,7 @@
     "font": {
       "sample": "Pa's wijze lynx bezag vroom het fikse aquaduct",
       "own": "Typ je eigen tekst",
+      "reset": "Terug naar de voorbeeldzin",
       "truetype": "TrueType-lettertype",
       "opentype": "OpenType-lettertype",
       "web": "Weblettertype"

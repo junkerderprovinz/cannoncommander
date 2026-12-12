@@ -3812,6 +3812,7 @@
     "font": {
       "sample": "Quel vituperabile xenofobo zelante assaggia il whisky ed esclama: alleluja!",
       "own": "Scrivi un testo tuo",
+      "reset": "Torna alla frase di esempio",
       "truetype": "Font TrueType",
       "opentype": "Font OpenType",
       "web": "Font web"

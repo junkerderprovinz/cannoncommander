@@ -3687,6 +3687,7 @@
     "font": {
       "sample": "Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon",
       "own": "Skriv din egen tekst",
+      "reset": "Tilbage til eksempelsætningen",
       "truetype": "TrueType-skrifttype",
       "opentype": "OpenType-skrifttype",
       "web": "Webskrifttype"

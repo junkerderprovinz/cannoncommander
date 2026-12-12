@@ -3937,6 +3937,7 @@
     "font": {
       "sample": "Pchnąć w tę łódź jeża lub ośm skrzyń fig",
       "own": "Wpisz własny tekst",
+      "reset": "Wróć do zdania przykładowego",
       "truetype": "Czcionka TrueType",
       "opentype": "Czcionka OpenType",
       "web": "Czcionka internetowa"

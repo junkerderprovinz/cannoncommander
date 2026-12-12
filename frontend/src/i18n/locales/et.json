@@ -3687,6 +3687,7 @@
     "font": {
       "sample": "Põdur Zagrebi tšellomängija-följetonist Ciqo külmetas kehvas garaažis",
       "own": "Sisesta oma tekst",
+      "reset": "Tagasi näidislause juurde",
       "truetype": "TrueType-font",
       "opentype": "OpenType-font",
       "web": "Veebifont"

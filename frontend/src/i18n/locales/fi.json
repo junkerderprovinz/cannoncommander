@@ -3687,6 +3687,7 @@
     "font": {
       "sample": "Vikkelä ruskea kettu hyppää laiskan koiran yli",
       "own": "Kirjoita oma tekstisi",
+      "reset": "Takaisin esimerkkilauseeseen",
       "truetype": "TrueType-fontti",
       "opentype": "OpenType-fontti",
       "web": "Verkkofontti"

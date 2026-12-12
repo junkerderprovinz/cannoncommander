@@ -99,7 +99,7 @@
   "mail": { "info": "E-Mail", "from": "Von", "to": "An", "cc": "Cc", "date": "Gesendet", "files": "Anhänge" },
   "epub": { "book": "E-Book", "prev": "Vorherige Seite", "next": "Nächste Seite" },
   "model": { "info": "3D-Modell, {format}", "hint": "Ziehen dreht das Modell, das Mausrad holt es näher" },
-  "font": {"sample": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern", "own": "Eigenen Text eintippen", "truetype": "TrueType-Schrift", "opentype": "OpenType-Schrift", "web": "Webschrift"},
+  "font": {"sample": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern", "own": "Eigenen Text eintippen", "reset": "Zurück zum Mustersatz", "truetype": "TrueType-Schrift", "opentype": "OpenType-Schrift", "web": "Webschrift"},
   "web": { "open": "Im Browser öffnen", "unreachable": "Die Seite lässt sich gerade nicht laden." },
   "lang": { "nginx": "Nginx", "config": "Konfiguration", "log": "Log", "subtitle": "Untertitel", "checksum": "Prüfsumme", "text": "Text" },
   "n": {

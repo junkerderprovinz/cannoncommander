@@ -3562,6 +3562,7 @@
     "font": {
       "sample": "다람쥐 헌 쳇바퀴에 타고파",
       "own": "직접 텍스트 입력",
+      "reset": "예시 문장으로 되돌리기",
       "truetype": "TrueType 글꼴",
       "opentype": "OpenType 글꼴",
       "web": "웹 글꼴"

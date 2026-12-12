@@ -3687,6 +3687,7 @@
     "font": {
       "sample": "Pijamalı hasta yağız şoföre çabucak güvendi",
       "own": "Kendi metninizi yazın",
+      "reset": "Örnek cümleye dön",
       "truetype": "TrueType yazı tipi",
       "opentype": "OpenType yazı tipi",
       "web": "Web yazı tipi"

@@ -3562,6 +3562,7 @@
     "font": {
       "sample": "Rubah cokelat yang gesit melompati anjing yang malas",
       "own": "Ketik teks Anda sendiri",
+      "reset": "Kembali ke kalimat contoh",
       "truetype": "Fon TrueType",
       "opentype": "Fon OpenType",
       "web": "Fon web"
