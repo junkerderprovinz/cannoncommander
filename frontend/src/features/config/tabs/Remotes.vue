@@ -9,6 +9,7 @@ import { attempt, c, confirmWin } from '@/features/config/shared';
 import { reloadRemotes } from '@/features/remotes/store';
 import { loadCatalog, markOf, remoteKind, testVerdict } from '../remotes';
 import RemoteWin from '../wins/RemoteWin.vue';
+import { emptyArt } from '@/ui/art/empty';
 
 type Mounting = AppSettings['remotes'];
 const remotes = ref<Remote[]>([]);
@@ -95,8 +96,8 @@ function remove(r: Remote) {
         <p class="a-conn-path mono">{{ r.mount }}</p>
       </ConnectionRow>
     </div>
-    <EmptyState v-else-if="rclone && !rclone.installed" nested :glyph="glyphComponent('IconCloud')" :title="c('remotes.noRclone')" :hint="c('remotes.noRcloneHint')" />
-    <EmptyState v-else nested :glyph="glyphComponent('IconCloud')" :title="c('remotes.none')" />
+    <EmptyState v-else-if="rclone && !rclone.installed" nested :glyph="emptyArt('cloud')" :title="c('remotes.noRclone')" :hint="c('remotes.noRcloneHint')" />
+    <EmptyState v-else nested :glyph="emptyArt('cloud')" :title="c('remotes.none')" />
     <div :class="remotes.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('remotes.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('remotes.mounting')">

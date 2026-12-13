@@ -28,6 +28,7 @@ import DrivesView from './DrivesView.vue';
 import { ended } from './ended';
 import StoreroomView from './StoreroomView.vue';
 import { outermost, pct } from './treemap';
+import { emptyArt } from '@/ui/art/empty';
 
 type View = 'tree' | 'map' | 'types' | 'largest' | 'drives' | 'storeroom';
 type SortKey = 'name' | 'size' | 'share' | 'files' | 'dirs' | 'time';
@@ -324,7 +325,7 @@ const role = computed(() => ({ tree: 'tree', largest: 'listbox', types: 'list', 
             <span class="glim-num r muted">{{ r.time ? fmtDate(r.time) : '' }}</span>
           </div>
         </template>
-        <EmptyState v-else-if="here" nested :glyph="glyphComponent('IconFolder')" :title="t('diskusage.emptyFolder')" />
+        <EmptyState v-else-if="here" nested :glyph="emptyArt('folder')" :title="t('diskusage.emptyFolder')" />
       </template>
       <template v-else-if="mode === 'largest'">
         <div v-if="kind" class="du-kind"><G :n="kind.glyph" /><span>{{ t('diskusage.only', { name: kind.name }) }}</span><IconButton :tip="t('diskusage.allKinds')" :glyph="glyphComponent('IconClose')" data-du-allkinds /></div>
@@ -336,7 +337,7 @@ const role = computed(() => ({ tree: 'tree', largest: 'listbox', types: 'list', 
             <span class="glim-num r muted">{{ r.time ? fmtDate(r.time) : '' }}</span>
           </div>
         </template>
-        <EmptyState v-else-if="here" nested :glyph="glyphComponent('IconFile')" :title="t('diskusage.noFiles')" />
+        <EmptyState v-else-if="here" nested :glyph="emptyArt('files')" :title="t('diskusage.noFiles')" />
       </template>
       <template v-else-if="mode === 'types'">
         <template v-if="types.list.length">
@@ -347,11 +348,11 @@ const role = computed(() => ({ tree: 'tree', largest: 'listbox', types: 'list', 
             <span class="glim-num r">{{ fmtSize(x.size) || '0 B' }}</span><span class="du-share"><Meter quiet :threshold="2" :value="share(x.size, types.whole).n / 100" :label="x.name" /><span class="glim-num">{{ share(x.size, types.whole).n }} %</span></span>
           </button>
         </template>
-        <EmptyState v-else-if="here" nested :glyph="glyphComponent('IconFile')" :title="t('diskusage.noFiles')" />
+        <EmptyState v-else-if="here" nested :glyph="emptyArt('files')" :title="t('diskusage.noFiles')" />
       </template>
       <template v-else-if="mode === 'map'">
         <ColourMap v-if="mapItems.length && box.w" :items="mapItems" :path="cur" :mode="colour" :hl="hl" :picked="new Set(sel.keys())" :w="box.w" :h="box.h" @go="go" @pick="pickAt" />
-        <EmptyState v-else-if="here" nested :glyph="glyphComponent('IconFolder')" :title="t('diskusage.nothingBig')" />
+        <EmptyState v-else-if="here" nested :glyph="emptyArt('folder')" :title="t('diskusage.nothingBig')" />
       </template>
     </div>
   </SubCard>

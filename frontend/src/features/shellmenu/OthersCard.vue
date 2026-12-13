@@ -2,9 +2,10 @@
 // The rows other programs put into the system's menu, to hide those that are never wanted.
 import { Button, Card, EmptyState, FieldRow, ListRow, TextField, Toggle } from '@glimstone/vue';
 import { computed, onMounted, ref } from 'vue';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { hideEntries, loadEntries, shell, type ShellEntry, warn } from './shell';
+import { emptyArt } from '@/ui/art/empty';
 
 const others = ref<ShellEntry[] | null>(null);
 const filter = ref('');
@@ -46,8 +47,8 @@ const flip = (entry: ShellEntry, shown: boolean) => hideOthers((others.value ?? 
         <template #actions><Toggle :model-value="!e.hidden" :label="t('shellmenu.show', { name: e.label })" hide-label @update:model-value="(on: boolean) => flip(e, on)" /></template>
       </ListRow>
     </div>
-    <EmptyState v-else-if="others && !others.length" nested :glyph="glyphComponent('IconMore')" :title="t('shellmenu.noneSeen')" :hint="t('shellmenu.noneSeenTip')" />
-    <EmptyState v-else-if="others" nested :glyph="glyphComponent('IconSearch')" :title="t('shellmenu.noMatch')" />
+    <EmptyState v-else-if="others && !others.length" nested :glyph="emptyArt('apps')" :title="t('shellmenu.noneSeen')" />
+    <EmptyState v-else-if="others" nested :glyph="emptyArt('search')" :title="t('shellmenu.noMatch')" />
     <FieldRow :label="t('shellmenu.showAll')" :hint="t('shellmenu.showAllTip')"><Button :label="t('shellmenu.showAllButton')" label-key="IconEye" :disabled="!anyHidden" @click="hideOthers([])" /></FieldRow>
   </Card>
 </template>

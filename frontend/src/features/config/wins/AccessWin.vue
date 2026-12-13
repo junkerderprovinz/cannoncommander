@@ -5,11 +5,12 @@ import { Badge, Button, EmptyState, ListRow, SubCard } from '@glimstone/vue';
 import { computed, onMounted, ref } from 'vue';
 import { admin, type Passkey, type Session, type Token, type User } from '@/api/admin';
 import { fmtDate } from '@/core/format';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { attempt, ago, c, confirmWin } from '@/features/config/shared';
 import { rowAction } from '@/ui/kit';
 import { device } from '../sessions';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ user: User; changed: () => void }>();
 const who = props.user.full || props.user.name;
@@ -58,7 +59,7 @@ const tokenTip = (t: Token) => c('security.tokenCreated', { date: fmtDate(t.crea
         <template #tile><G :n="device(s.userAgent).g" /></template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconBrowser')" :title="c('access.noSessions')" />
+    <EmptyState v-else nested :glyph="emptyArt('browser')" :title="c('access.noSessions')" />
   </SubCard>
   <SubCard :title="c('security.tokens')">
     <div v-if="tokens.length" class="a-rows">
@@ -68,7 +69,7 @@ const tokenTip = (t: Token) => c('security.tokenCreated', { date: fmtDate(t.crea
         <template #badges><Badge size="small">{{ t.rights === 'rw' ? c('security.readWrite') : c('security.read') }}</Badge></template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconKey')" :title="c('access.noTokens')" />
+    <EmptyState v-else nested :glyph="emptyArt('key')" :title="c('access.noTokens')" />
   </SubCard>
   <SubCard :title="c('security.passkeys')">
     <div v-if="passkeys.length" class="a-rows">
@@ -77,7 +78,7 @@ const tokenTip = (t: Token) => c('security.tokenCreated', { date: fmtDate(t.crea
         <template #tile><G n="IconKey" /></template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconKey')" :title="c('access.noPasskeys')" />
+    <EmptyState v-else nested :glyph="emptyArt('key')" :title="c('access.noPasskeys')" />
   </SubCard>
   <div v-if="any" class="a-foot"><Button data-acc-all :label="c('access.endAll')" label-key="IconKeyRevoke" @click="endAll" /></div>
 </template>

@@ -7,9 +7,10 @@ import { EmptyState, FieldRow, FieldRowGroup, Meter, PathField, Pill, Selector, 
 import { computed } from 'vue';
 import type { GatherPlan } from '@/api/ops';
 import { fmtSize } from '@/core/format';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { plural, t } from '@/i18n';
 import { diskName } from '@/features/jobs/label';
+import { emptyArt } from '@/ui/art/empty';
 
 export interface GatherState { path: string; mode: 'gather' | 'scatter'; disk: string; plan: GatherPlan | null; valid: boolean; text: string }
 const props = defineProps<{ st: GatherState }>();
@@ -36,7 +37,7 @@ const options = computed(() => (props.st.plan?.options ?? []).map((o) => [o.disk
   <SubCard>
     <div class="bk-tools"><span id="g-sum" class="glim-eyebrow">{{ st.plan && st.valid ? t('gather.sum', { files: files(st.plan.files), size: fmtSize(st.plan.size) || '0 B' }) : t('gather.spread') }}</span></div>
     <div id="g-bars" class="u-dist">
-      <EmptyState v-if="!st.valid" nested :glyph="glyphComponent('IconFolder')" :title="t('gather.pickUser')" />
+      <EmptyState v-if="!st.valid" nested :glyph="emptyArt('pick')" :title="t('gather.pickUser')" />
       <template v-else>
         <span></span><span></span><span class="u-dh r">{{ t('gather.now') }}</span><span class="u-dh r">{{ t('gather.after') }}</span><span class="u-dh r">{{ t('gather.free') }}</span>
         <template v-for="d in devices" :key="d.device">

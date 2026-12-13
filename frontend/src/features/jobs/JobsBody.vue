@@ -11,6 +11,7 @@ import { isOpen, useJobs } from '@/stores/jobs';
 import { useReorder } from '@/ui/reorder';
 import { factsOf, jobLabel, pctOf } from './label';
 import { answer, limitMenu } from './steps';
+import { emptyArt } from '@/ui/art/empty';
 
 const jobs = useJobs();
 const mode = computed({ get: () => (prefs.jobMode === 'parallel' ? 'parallel' : 'serial'), set: (v) => setPref('jobMode', v) });
@@ -79,6 +80,6 @@ function press(j: Job, e: PointerEvent) {
         </span>
       </div>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconQueued')" :title="t('jobs.empty')" />
+    <EmptyState v-else nested :glyph="emptyArt('jobs')" :title="t('jobs.empty')" />
   </SubCard>
 </template>

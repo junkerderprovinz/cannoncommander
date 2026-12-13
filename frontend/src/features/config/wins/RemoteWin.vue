@@ -16,6 +16,7 @@ import { pathField } from '@/ui/picker';
 import { copyWords, shake } from '@/ui/kit';
 import { loadCatalog, nameAndKind, optionLabel, productName, providerHint, providerName, providerPicker, questionLabel, splitOptions, suggestName, testVerdict } from '../remotes';
 import RemoteField from './RemoteField.vue';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ remote: Remote | null; all: Remote[] }>();
 const emit = defineEmits<{ saved: []; close: [] }>();
@@ -212,9 +213,9 @@ onMounted(() => {
 <template>
   <component :is="host" v-bind="hostProps" @pick="pick" @back="back" @close="emit('close')">
     <template v-if="host === Window || typeId" #default>
-      <EmptyState v-if="broken" nested :glyph="glyphComponent('IconCloud')" :title="c('remotes.noCatalog')" :hint="broken" />
+      <EmptyState v-if="broken" nested :glyph="emptyArt('broken')" :title="c('remotes.noCatalog')" :hint="broken" />
       <EmptyState v-else-if="!cat" nested :title="c('remotes.loading')" />
-      <EmptyState v-else-if="!type" nested :title="c('remotes.unknownType', { type: typeId })" />
+      <EmptyState v-else-if="!type" nested :glyph="emptyArt('broken')" :title="c('remotes.unknownType', { type: typeId })" />
       <div v-else ref="form">
         <SubCard :title="who" :hint="provider ? providerHint(provider.id) : undefined">
           <FieldRow v-if="type.oauth" :label="c('remotes.account')" :hint="c('remotes.accountTip')">

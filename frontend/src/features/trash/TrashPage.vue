@@ -15,6 +15,7 @@ import { useTrash } from '@/stores/trash';
 import { objects } from '@/features/jobs/label';
 import { binName, purge, restore } from './trash';
 import { pick, type SortKey } from './pick';
+import { emptyArt } from '@/ui/art/empty';
 
 const trash = useTrash();
 const COLS: SortKey[] = ['name', 'from', 'size', 'deleted'];
@@ -83,7 +84,7 @@ onBeforeUnmount(() => removeEventListener('keydown', keys, true));
 <template>
   <div v-if="!list.length" class="page-inner ct">
     <Card :title="t('trash.title')">
-      <EmptyState class="ct-empty" nested :glyph="glyphComponent('IconTrash')" :title="t('trash.emptyTitle')" :hint="trash.system ? t('trash.emptyTextSystem', { bin: binName() }) : t('trash.emptyText', { days: trash.days })"><Button :label="t('trash.toFiles')" label-key="IconFiles" data-go-view="files" @click="go('files')" /></EmptyState>
+      <EmptyState class="ct-empty" nested :glyph="emptyArt('trash')" :title="t('trash.emptyTitle')"><Button :label="t('trash.toFiles')" label-key="IconFiles" data-go-view="files" @click="go('files')" /></EmptyState>
     </Card>
   </div>
   <div v-else class="page-inner ct">

@@ -13,6 +13,7 @@ import keysEn from '@/features/keys/en.json';
 import de from './de.json';
 import en from './en.json';
 import setup, { openWelcome } from '.';
+import raw from '@/assets/brand/cannoncommander.svg?raw';
 import { welcomeDue, welcomeLogo, welcomeOnLoad } from './welcome';
 import WelcomeBody from './WelcomeBody.vue';
 
@@ -146,6 +147,22 @@ describe('the cards', () => {
   });
 });
 
+describe('the sketches', () => {
+  it('come together from their depths: the window at the back, the panels and rows, and the pointer nearest', async () => {
+    await show();
+    const layers = (way: string) => [...card(way).querySelectorAll('svg.wl-sketch [data-part]')].map((el) => `${el.getAttribute('data-part')} ${el.getAttribute('class')}`);
+    expect(card('single').querySelector('svg.wl-sketch')!.classList.contains('glim-art-scene')).toBe(true);
+    expect(layers('single')).toEqual(['frame glim-art-l1', 'bar glim-art-l2', 'side glim-art-l2', 'panels glim-art-l3', 'rows glim-art-l4', 'pointer glim-art-l6']);
+    expect(layers('dual')).toEqual(['frame glim-art-l1', 'bar glim-art-l2', 'side glim-art-l2', 'panels glim-art-l3', 'rows glim-art-l4', 'file glim-art-l5', 'pointer glim-art-l6']);
+    for (const way of ['single', 'dual']) expect(card(way).querySelectorAll('[data-part] [data-part]')).toHaveLength(0);
+  });
+
+  it('paint in the picture palette only', async () => {
+    await show();
+    expect(document.querySelectorAll('.wl-sketch [fill^="#"], .wl-sketch [stroke^="#"]')).toHaveLength(0);
+  });
+});
+
 describe('the welcome window', () => {
   it('greets a first visit until it has been closed once', () => {
     expect(firstVisit()).toBe(true);
@@ -184,5 +201,39 @@ describe('the welcome window', () => {
     expect(svg.querySelectorAll('.wl-puff')).toHaveLength(2);
     expect(svg.querySelector('style, [id]')).toBeNull();
     expect(svg.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('keeps every shape of the master logo as it is drawn, in its colour and in its order', () => {
+    const master = new DOMParser().parseFromString(raw, 'image/svg+xml');
+    const fills = new Map([...master.querySelector('style')!.textContent!.matchAll(/\.([\w-]+)\s*\{\s*fill:\s*([^;}\s]+)/g)].map((m) => [m[1], m[2]]));
+    const shape = (el: Element) => [el.tagName.toLowerCase(), el.getAttribute('d') ?? el.getAttribute('points') ?? el.getAttribute('r')];
+    const drawn = [...master.querySelectorAll('path, polygon, rect, circle')].map((el) => [...shape(el), fills.get(el.getAttribute('class')!)]);
+    const svg = new DOMParser().parseFromString(welcomeLogo(), 'text/html').querySelector('svg')!;
+    const kept = [...svg.querySelectorAll('path, polygon, rect, circle')].filter((el) => !el.closest('.wl-puff, [data-part="flash"]'));
+    expect(kept.map((el) => [...shape(el), el.getAttribute('fill')])).toEqual(drawn);
+  });
+
+  it('brings the logo together from its depths, the frame at the back and the balls nearest, standing free', () => {
+    const svg = new DOMParser().parseFromString(welcomeLogo(), 'text/html').querySelector('svg')!;
+    expect(svg.getAttribute('class')).toBe('glim-art glim-art-scene');
+    const layers = [...svg.querySelectorAll('[data-part]')].map((p) => `${p.getAttribute('data-part')} ${p.getAttribute('class')}`);
+    expect(layers).toEqual([
+      'frame glim-art-l1', 'barrel glim-art-l2', 'bands glim-art-l3', 'ball glim-art-l4',
+      'barrel glim-art-l2', 'bands glim-art-l3', 'ball glim-art-l4', 'flash glim-art-l5', 'flash glim-art-l5',
+    ]);
+    expect(svg.querySelectorAll('[data-part] [data-part]')).toHaveLength(0);
+    expect(svg.querySelectorAll('[data-part="bands"] > .glim-art-pop')).toHaveLength(8);
+    expect(svg.querySelectorAll('[data-part="ball"] > .glim-art-pop')).toHaveLength(2);
+    expect(svg.querySelectorAll('[data-part="flash"] > .glim-art-burst > .glim-art-fill-accent')).toHaveLength(2);
+  });
+
+  it('kicks each cannon back on its own, leaving the balls where they flew', () => {
+    const svg = new DOMParser().parseFromString(welcomeLogo(), 'text/html').querySelector('svg')!;
+    const cannons = [...svg.querySelectorAll('.wl-cannon')];
+    expect(cannons).toHaveLength(2);
+    for (const c of cannons) {
+      expect(c.querySelector('.wl-cannon, [data-part="ball"]')).toBeNull();
+      expect(c.querySelectorAll('[data-part="barrel"]')).toHaveLength(1);
+    }
   });
 });

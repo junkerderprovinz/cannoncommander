@@ -13,6 +13,7 @@ import { t } from '@/i18n';
 import { assign, changed, check, combosOf, heldBack, keyLabel, type KeyMap, mainCombo, reservedBy, reset, restore, swap } from './keys';
 import KeyField from './KeyField.vue';
 import { declaredKeys } from './state';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ map: KeyMap; base: KeyMap; query: string; cards?: boolean }>();
 const emit = defineEmits<{ 'update:map': [map: KeyMap] }>();
@@ -120,5 +121,5 @@ const clear = (id: string) => set(Object.fromEntries(Object.entries(props.map).f
       </div>
     </div>
   </component>
-  <component :is="cards ? Card : 'div'" v-if="!shown.length"><EmptyState nested :glyph="glyphComponent('IconSearch')" :title="t('keys.noMatch')" /></component>
+  <component :is="cards ? Card : 'div'" v-if="!shown.length"><EmptyState nested :glyph="emptyArt('search')" :title="t('keys.noMatch')" /></component>
 </template>

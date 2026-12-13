@@ -3,13 +3,13 @@
 // drawn by the viewer's preview, with the details the metadata adds below it.
 import { Card, EmptyState, FieldRow, SubCard } from '@glimstone/vue';
 import { computed, watch } from 'vue';
-import { glyphComponent } from '@/core/glyphs';
 import Preview from '@/features/viewer/Preview.vue';
 import { t } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
 import { COL, columnLabel } from './columns';
 import { join } from './paths';
+import { emptyArt } from '@/ui/art/empty';
 
 // The preview names size, format, date and rights already; these are what a file may add.
 const MORE = ['dimensions', 'duration', 'pages', 'title', 'artist', 'album', 'camera', 'taken', 'place', 'author', 'words'];
@@ -27,7 +27,7 @@ const more = computed(() => (k.value && !k.value.dir ? MORE.map((id) => [columnL
 <template>
   <Card class="sidepane glim-card" :title="t('actions.sidePane')">
     <div class="quickview">
-      <EmptyState v-if="!k || k.up" nested :glyph="glyphComponent('IconEye')" :title="t('files.sidePaneEmpty')" />
+      <EmptyState v-if="!k || k.up" nested :glyph="emptyArt('preview')" :title="t('files.sidePaneEmpty')" />
       <template v-else>
         <Preview :key="folder + '/' + k.name" :n="k" :folder="folder" />
         <SubCard v-if="more.length" class="cv-details">

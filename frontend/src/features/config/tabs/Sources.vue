@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { admin, type Device, type IndexState, type Source } from '@/api/admin';
 import { run } from '@/core/actions';
 import { fmtSize } from '@/core/format';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { go } from '@/core/views';
@@ -15,6 +15,7 @@ import { namingDrive, renameDrive, sourceDrive } from '@/files/driveNames';
 import { t } from '@/i18n';
 import { rowAction, rowMenu } from '@/ui/kit';
 import SourceWin from '../wins/SourceWin.vue';
+import { emptyArt } from '@/ui/art/empty';
 
 const sources = ref<Source[]>([]);
 const devices = ref<Device[]>([]);
@@ -115,7 +116,7 @@ function remove(s: Source) {
         </template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconDatabase')" :title="c('sources.none')" />
+    <EmptyState v-else nested :glyph="emptyArt('database')" :title="c('sources.none')" />
     <FieldRow v-if="restartNeeded" :label="c('sources.restart')" :hint="c('sources.restartTip')">
       <Pill tone="warn">{{ c('sources.restartPill') }}</Pill><Button :label="c('sources.toRestart')" label-key="IconRefresh" @click="go('settings', 'system')" />
     </FieldRow>

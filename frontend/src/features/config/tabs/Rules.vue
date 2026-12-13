@@ -5,12 +5,13 @@ import { Select } from '@glimstone/vue/Select';
 import { Button, Card, EmptyState, FieldRow, FieldRowGroup, InfoBubble, ListRow, PathField, Pill, type PillTone } from '@glimstone/vue';
 import { onMounted, reactive, ref, watch } from 'vue';
 import { admin, type Rule, type User, type Verdict } from '@/api/admin';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { c } from '@/features/config/shared';
 import { ruleGlyph, ruleName, whoName } from '../roles';
 import RuleWin from '../wins/RuleWin.vue';
+import { emptyArt } from '@/ui/art/empty';
 
 const rules = ref<Rule[]>([]), users = ref<User[]>([]);
 // The probe outlives a visit to another tab, as somebody checking a rule goes back and forth.
@@ -88,7 +89,7 @@ const probeState = { who: 'anna', path: '/mnt/user/backups' };
         <template #badges><Pill>{{ whoName(r.who, users) }}</Pill><Pill tone="state">{{ ruleName(r.rule) }}</Pill></template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconShieldOn')" :title="c('rules.none')" />
+    <EmptyState v-else nested :glyph="emptyArt('shield')" :title="c('rules.none')" />
     <div :class="rules.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('rules.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('rules.probe')">

@@ -14,6 +14,7 @@ import { split } from '@/files/paths';
 import { t } from '@/i18n';
 import { plural, segItems } from '@/ui/kit';
 import { startSync } from './sync';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ left: string; right: string; win: WinEntry; close: () => void }>();
 const o = reactive({ dir: 'right' as SyncDirection, by: 'time' as 'time' | 'content', mirror: false, recursive: true });
@@ -88,7 +89,7 @@ onBeforeUnmount(() => { asked++; });
           <Pill class="glim-num">{{ fmtSize(s.size) || '0 B' }}</Pill>
         </div>
       </template>
-      <EmptyState v-else nested :glyph="glyphComponent('IconCheck')" :title="t('compare.nothing')" />
+      <EmptyState v-else nested :glyph="emptyArt('synced')" :title="t('compare.nothing')" />
     </div>
   </SubCard>
 </template>

@@ -3,9 +3,10 @@
 import { EmptyState, ListRow, TextField } from '@glimstone/vue';
 import { computed, onMounted, ref } from 'vue';
 import { call, q } from '@/api/client';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { type App, type Apps, openWith, warn } from './apps';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ path: string; close: () => void }>();
 const apps = ref<App[] | null>(null);
@@ -38,7 +39,7 @@ function pick(app: App) {
         <template #tile><img v-if="a.icon" :src="a.icon" alt="" class="glyph-picture" /><G v-else n="IconApp" /></template>
       </ListRow>
     </div>
-    <EmptyState v-else-if="apps" nested :glyph="glyphComponent('IconApp')" :title="t('openwith.none')" />
+    <EmptyState v-else-if="apps" nested :glyph="emptyArt('apps')" :title="t('openwith.none')" />
   </div>
 </template>
 

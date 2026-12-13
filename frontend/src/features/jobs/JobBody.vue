@@ -40,7 +40,7 @@ const line = computed(() => {
     <div v-if="ended" class="jf-result glim-num">{{ factsOf(j) }}</div>
     <div class="jf-xp" :class="{ shut: open }" :aria-hidden="open">
       <div class="jf-small">
-        <Flight v-if="!ended && from && !gone" :from="placeName(from)" :to="to" :to-glyph="trash ? 'IconTrash' : undefined" :file="j.current" :moving="j.state === 'running'" :paused="j.state === 'paused'" />
+        <Flight v-if="(!ended || j.state === 'done') && from && !gone" :from="placeName(from)" :to="to" :trash="trash" :moving="j.state === 'running'" :paused="j.state === 'paused'" :done="j.state === 'done'" />
         <ProgressBar :value="pctOf(j) / 100" :label="jobLabel(j)" :paused="j.state === 'paused'" :failed="j.state === 'failed'" />
       </div>
     </div>

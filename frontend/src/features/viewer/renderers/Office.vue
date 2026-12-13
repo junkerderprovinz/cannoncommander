@@ -12,6 +12,7 @@ import Pages from './Pages.vue';
 import Sheet from './Sheet.vue';
 import Slides from './Slides.vue';
 import type { REmits, RProps } from './types';
+import { emptyArt } from '@/ui/art/empty';
 
 // Stage listens for failed, which the inner renderers emit on the way to this one's own fallbacks.
 defineOptions({ inheritAttrs: false });
@@ -40,5 +41,5 @@ defineExpose({ keys: (e: KeyboardEvent, c: string) => inner.value?.keys?.(e, c) 
   <OfficeFrame v-if="how === 'suite'" :path="joinPath(folder, n.name)" @failed="fallback" />
   <component :is="own" v-else-if="how === 'own'" ref="inner" v-bind="props" @info="emit('info', $event)" @failed="how = 'pages'" />
   <Pages v-else-if="how === 'pages'" ref="inner" v-bind="props" @info="emit('info', $event)" @failed="fallback" />
-  <EmptyState v-else-if="how === 'none'" nested :title="t('viewer.office.none')" />
+  <EmptyState v-else-if="how === 'none'" nested :glyph="emptyArt('unseen')" :title="t('viewer.office.none')" />
 </template>

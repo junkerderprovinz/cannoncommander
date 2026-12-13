@@ -16,6 +16,7 @@ import { undoAct } from '@/features/undo/act';
 import { useJobs } from '@/stores/jobs';
 import { useListing } from '@/stores/listing';
 import { plural, setFoot, segItems } from '@/ui/kit';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ root: string; win: WinEntry; close: () => void }>();
 const jobs = useJobs();
@@ -138,7 +139,7 @@ onBeforeUnmount(() => { clearTimeout(typing); stopJob(); });
       <Button :label="t('duplicates.keepAll')" label-key="IconClearSelection" data-bk-keep="none" :disabled="!res?.groups.length" @click="keep('none')" />
     </div>
     <div id="u-list" class="bk-list">
-      <EmptyState v-if="missing" nested :glyph="glyphComponent('IconFolder')" :title="t('duplicates.noFolder')" />
+      <EmptyState v-if="missing" nested :glyph="emptyArt('pick')" :title="t('duplicates.noFolder')" />
       <div v-else-if="!res" class="bk-scan"><div>{{ t('duplicates.scanning', { path: root }) }}</div><ProgressBar id="u-bar" class="bar" :value="pct / 100" :label="t('duplicates.scanning', { path: root })" /><div id="u-n" class="glim-num">{{ plural(seen, 'duplicates.files') }}</div></div>
       <template v-else-if="res.groups.length">
         <section v-for="(g, gi) in res.groups" :key="g.sha256 + gi" class="bk-group">
@@ -151,7 +152,7 @@ onBeforeUnmount(() => { clearTimeout(typing); stopJob(); });
           </div>
         </section>
       </template>
-      <EmptyState v-else nested :glyph="glyphComponent('IconCheck')" :title="t('duplicates.none')" :hint="plural(res.files, 'duplicates.scanned')" />
+      <EmptyState v-else nested :glyph="emptyArt('clean')" :title="t('duplicates.none')" :hint="plural(res.files, 'duplicates.scanned')" />
     </div>
   </SubCard>
 </template>

@@ -4,9 +4,9 @@ import { EmptyState, SubCard } from '@glimstone/vue';
 import { onMounted, ref } from 'vue';
 import { mcp, type McpEvent, type McpKey } from '@/api/mcp';
 import { fmtTime } from '@/core/format';
-import { glyphComponent } from '@/core/glyphs';
 import { closeBtn, type WinEntry } from '@/core/windows';
 import { c, cn, stepFoot } from '@/features/config/shared';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ win: WinEntry; k: McpKey }>();
 const events = ref<McpEvent[] | null>(null), failed = ref(false);
@@ -33,7 +33,7 @@ onMounted(() => {
         </div>
       </div>
     </template>
-    <EmptyState v-else-if="failed" nested :glyph="glyphComponent('IconWarning')" :title="c('notSaved')" />
-    <EmptyState v-else-if="events" nested :glyph="glyphComponent('IconLog')" :title="c('mcp.logEmpty')" />
+    <EmptyState v-else-if="failed" nested :glyph="emptyArt('broken')" :title="c('notSaved')" />
+    <EmptyState v-else-if="events" nested :glyph="emptyArt('log')" :title="c('mcp.logEmpty')" />
   </SubCard>
 </template>

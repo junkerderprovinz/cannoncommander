@@ -3,6 +3,7 @@
 // itself away when its animation ends, so a quick level and a slow one leave the page the same.
 import { glyphBoth } from '@/core/glyphs';
 import { dial } from '@/core/motion';
+import { disc, dot, glint, kit, mark } from '@/ui/art/art';
 import { type Blast, type Burst, burst, type Picture, splinters } from './burst';
 
 type Vars = Record<string, string | number>;
@@ -29,12 +30,16 @@ const svg = (name: string) => {
   return `<svg viewBox="${g.viewBox}" fill="currentColor">${g.svg}</svg>`;
 };
 
-// A tumbleweed and a cannonball have no glyph in GlimStone, so they are drawn here in its manner: filled shapes on
-// the 14 unit grid, inked by the colour they stand in. The tumbleweed is a ring around three crossed loops of twig.
+// The pieces are drawn as GlimStone draws its pictures, flat from the front with a lit and a shaded half in the picture
+// palette: a cannonball with its glint, a cloud of smoke, a four-pointed spark, and a tumbleweed, a ring around three
+// crossed loops of twig.
 const TWIG = 'M1.8 7a5.2 2.5 0 1 0 10.4 0a5.2 2.5 0 1 0-10.4 0ZM3 7a4 1.35 0 1 0 8 0a4 1.35 0 1 0-8 0Z';
-const WEED = `<svg viewBox="0 0 14 14" fill="currentColor" fill-rule="evenodd"><path d="M0.5 7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0ZM1.7 7a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0-10.6 0Z"/>${
-  [0, 60, 120].map((a) => `<path d="${TWIG}" transform="rotate(${a} 7 7)"/>`).join('')}</svg>`;
-const BALL = `<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="currentColor"/><circle class="fx-shine" cx="4.9" cy="4.9" r="1.5"/></svg>`;
+const RING = `M0.5 7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0ZM1.7 7a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0-10.6 0Z`;
+const WEED = () => mark([0, 0, 14, 14], `<g fill-rule="evenodd" class="glim-art-fill-accent-shade"><path d="${RING}"/>${
+  [0, 60, 120].map((a) => `<path d="${TWIG}" transform="rotate(${a} 7 7)"/>`).join('')}</g>`);
+const BALL = () => mark([0, 0, 14, 14], disc(7, 7, 6) + dot(4.9, 4.9, 1.4, 'cut'));
+const CLOUD = () => mark([16, 14, 304, 200], kit('cloud', 168, 114, 304, ['cloud-body']));
+const SPARK = () => mark([-10, -10, 20, 20], glint(0, 0, 9));
 
 function piece(cls: string, vars: Vars, html: string | Node = '', into: Element = host()) {
   const el = document.createElement('div');
@@ -73,11 +78,11 @@ export function trace(from: Element, to: Element) {
 }
 
 const puff = (at: Point, delay: string) =>
-  [-1, 0, 1].map((side, i) => piece('fx-puff', { left: at.x, top: at.y, '--fx-side': String(side), '--fx-i': String(i), '--fx-delay': delay }, svg('IconCloud')));
+  [-1, 0, 1].map((side, i) => piece('fx-puff', { left: at.x, top: at.y, '--fx-side': String(side), '--fx-i': String(i), '--fx-delay': delay }, CLOUD()));
 
 export function cannon(from: Element, to: Element) {
   const a = centre(from), b = centre(to);
-  piece('fx-cannon', { left: b.x, top: b.y, '--fx-dx': b.x - a.x, '--fx-dy': b.y - a.y }, `<div class="fx-ball">${BALL}</div>`);
+  piece('fx-cannon', { left: b.x, top: b.y, '--fx-dx': b.x - a.x, '--fx-dy': b.y - a.y }, `<div class="fx-ball">${BALL()}</div>`);
   puff(b, 'var(--motion-cannon-dur)');
 }
 
@@ -95,12 +100,12 @@ export function drop(rows: { el: Element; glyph: string; name: string }[], bin?:
 
 export function smoke(from: Element) {
   const r = from.getBoundingClientRect();
-  [0, 1, 2].forEach((i) => piece('fx-smoke', { left: r.left + r.width / 2, top: r.top, '--fx-i': String(i) }, svg('IconCloud')));
+  [0, 1, 2].forEach((i) => piece('fx-smoke', { left: r.left + r.width / 2, top: r.top, '--fx-i': String(i) }, CLOUD()));
 }
 
 export function salute(bar: Element) {
   const r = bar.getBoundingClientRect(), n = Math.round(dial('--motion-salute-count'));
-  for (let i = 0; i < n; i++) piece('fx-salute', { left: r.left + (r.width * (i + 0.5)) / n, top: r.top + r.height / 2, '--fx-i': String(i) }, svg('IconStar'));
+  for (let i = 0; i < n; i++) piece('fx-salute', { left: r.left + (r.width * (i + 0.5)) / n, top: r.top + r.height / 2, '--fx-i': String(i) }, SPARK());
 }
 
 // Sparks thrown out from the middle of an element, evenly round with a little scatter, so no two fly the same way.
@@ -108,13 +113,13 @@ export function sparks(from: Element, rand = Math.random) {
   const at = centre(from), n = Math.round(dial('--motion-spark-count'));
   return Array.from({ length: n }, (_, i) => {
     const angle = ((i + rand() * 0.6) / n) * 2 * Math.PI, reach = 0.6 + rand() * 0.4;
-    return piece('fx-spark', { left: at.x, top: at.y, '--fx-sx': (Math.cos(angle) * reach).toFixed(3), '--fx-sy': (Math.sin(angle) * reach).toFixed(3) }, svg('IconStar'));
+    return piece('fx-spark', { left: at.x, top: at.y, '--fx-sx': (Math.cos(angle) * reach).toFixed(3), '--fx-sy': (Math.sin(angle) * reach).toFixed(3) }, SPARK());
   });
 }
 
 export function tumble(box: Element) {
   const r = box.getBoundingClientRect();
-  return piece('fx-tumble', { left: r.left, top: r.top, width: r.width, height: r.height }, `<div class="fx-tumble-run"><div class="fx-weed">${WEED}</div></div>`);
+  return piece('fx-tumble', { left: r.left, top: r.top, width: r.width, height: r.height }, `<div class="fx-tumble-run"><div class="fx-weed">${WEED()}</div></div>`);
 }
 
 // The burst in front of the muzzle as the header's cannon fires, pointing the way the ball goes.

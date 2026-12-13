@@ -2,9 +2,9 @@
 // The column window: every column under its group, a search over them, and the choice applied together.
 import { Checkbox, EmptyState, SubCard, TextField } from '@glimstone/vue';
 import { computed, ref } from 'vue';
-import { glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { COLUMN_GROUPS, columnLabel, columnsOf } from './columns';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ on: Set<string> }>();
 const q = ref('');
@@ -28,6 +28,6 @@ const flip = (id: string) => (props.on.has(id) ? props.on.delete(id) : props.on.
         <Checkbox v-for="c in gr.cols" :key="c.id" class="col-check" :data-col="c.id" :label="columnLabel(c.id)" :disabled="c.fixed" :model-value="on.has(c.id)" @update:model-value="flip(c.id)" />
       </section>
     </div>
-    <EmptyState v-if="!groups.length" id="col-none" nested :glyph="glyphComponent('IconSearch')" :title="t('files.columnsNone')" />
+    <EmptyState v-if="!groups.length" id="col-none" nested :glyph="emptyArt('search')" :title="t('files.columnsNone')" />
   </SubCard>
 </template>

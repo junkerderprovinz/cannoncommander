@@ -8,6 +8,7 @@ import { fmtSize } from '@/core/format';
 import { G, glyphOf, glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { previewKind } from './preview';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ item: PublicItem; src: string; download: string; text: () => Promise<string>; many: boolean }>();
 const emit = defineEmits<{ close: []; step: [by: number] }>();
@@ -56,7 +57,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey));
         <audio v-else-if="previewKind(item.name) === 'audio'" :src="src" controls></audio>
         <iframe v-else-if="previewKind(item.name) === 'pdf'" :src="src" :title="item.name"></iframe>
         <pre v-else-if="words !== null" class="mono">{{ words }}</pre>
-        <EmptyState v-else nested :glyph="glyphComponent(glyphOf(item))" :title="s('noPreview')" />
+        <EmptyState v-else nested :glyph="emptyArt('unseen')" :title="s('noPreview')" />
       </div>
     </div>
   </div>

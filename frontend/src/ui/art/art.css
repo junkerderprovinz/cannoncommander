@@ -1,0 +1,12 @@
+/* The app's own pictures stand on cards, where the stone of a body nearly meets the card's own surface in the dark.
+   Their stone leans toward the text colour, lighter on a dark card and darker on a light one. */
+.own-art {
+  --art-stone: color-mix(in oklab, var(--stone-surface3), var(--stone-text) 20%);
+  --art-stone-shade: color-mix(in oklab, var(--art-stone) 62%, var(--art-deep));
+}
+/* An empty state's picture stands at a fraction of its drawing's size, so its accents drift further in the drawing's
+   units to move as much on screen as GlimStone's own. */
+.glim-empty-art .glim-art-idle {
+  --art-idle-x: 20px;
+  --art-idle-y: -22px;
+}

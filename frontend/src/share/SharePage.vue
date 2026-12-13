@@ -14,6 +14,7 @@ import { eyeWords } from '@/ui/kit';
 import { canPreview } from './preview';
 import SharePreview from './SharePreview.vue';
 import ShareUpload from './ShareUpload.vue';
+import { emptyArt } from '@/ui/art/empty';
 
 const s = (key: string, params?: Record<string, string | number>) => t('visit.' + key, params);
 // The clock time a throttled visitor may try again, to the second, since the wait backs off from one second up to a minute.
@@ -159,7 +160,7 @@ async function uploaded() {
             <button type="button" class="sp-crumb" :class="{ cur: path === '/' }" @click="browse('/')">{{ s('root') }}</button>
             <template v-for="c in crumbs" :key="c.path"><span class="muted">/</span><button type="button" class="sp-crumb" :class="{ cur: c.path === path }" @click="browse(c.path)">{{ c.name }}</button></template>
           </nav>
-          <EmptyState v-if="!items.length" nested :glyph="glyphComponent('IconEmpty')" :title="s('empty')" />
+          <EmptyState v-if="!items.length" nested :glyph="emptyArt('folder')" :title="s('empty')" />
           <div v-else class="sp-list" role="list">
             <div class="sp-lhead muted"><span>{{ s('name') }}</span><span>{{ s('size') }}</span><span>{{ s('changed') }}</span><span></span></div>
             <div v-for="k in items" :key="k.name" class="sp-row" role="listitem">

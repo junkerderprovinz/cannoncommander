@@ -3,11 +3,11 @@
 // and the other client last.
 import { EmptyState, InfoBubble, ReadmeButton, TextField } from '@glimstone/vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { glyphComponent } from '@/core/glyphs';
 import { closeBtn, type WinEntry } from '@/core/windows';
 import { c, keysFirst, stepFoot } from '@/features/config/shared';
 import ClientMark from './ClientMark.vue';
 import { CLOUD_CLIENTS, LOCAL_CLIENTS, type McpClient, OTHER_CLIENT } from './clients';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ win: WinEntry; cloud: boolean; pick: (client: McpClient) => void }>();
 const query = ref('');
@@ -53,5 +53,5 @@ onBeforeUnmount(() => stopKeys());
   <div v-if="other" class="mcp-pick" :class="{ 'mcp-alone': groups.length }">
     <ReadmeButton brand="house" :parts="parts(OTHER_CLIENT)" data-client="other"><template #mark><ClientMark :client="OTHER_CLIENT" /></template></ReadmeButton>
   </div>
-  <EmptyState v-if="!groups.length && !other" nested :glyph="glyphComponent('IconSearch')" :title="c('mcp.noMatch')" />
+  <EmptyState v-if="!groups.length && !other" nested :glyph="emptyArt('search')" :title="c('mcp.noMatch')" />
 </template>

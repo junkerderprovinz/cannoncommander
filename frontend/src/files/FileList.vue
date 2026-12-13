@@ -3,7 +3,7 @@
 // with spacers for the rest, so ten thousand files scroll like twenty.
 import { EmptyState } from '@glimstone/vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { now } from '@/core/format';
 import { host } from '@/core/host';
 import { dialMs, moving } from '@/core/motion';
@@ -24,6 +24,7 @@ import Miller from './Miller.vue';
 import { join } from './paths';
 import { CARD_VIEWS, ROW_VIEWS } from './views';
 import { CARD_STEPS, shownTile, thumbSize, wheelZoom, type Zoom } from './zoom';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<{ i: number }>();
 const F = usePanels();
@@ -390,6 +391,6 @@ const cutOf = (k: Entry) => !!F.clip?.cut && F.clip.from === tab.value.path && F
       <div v-if="virtual && range.after" class="vpad" aria-hidden="true" :style="{ height: pad(range.after) }"></div>
     </template>
     <div v-if="band.frame.on" class="band" aria-hidden="true" :style="{ left: band.frame.x + 'px', top: band.frame.y + 'px', width: band.frame.w + 'px', height: band.frame.h + 'px' }"></div>
-    <EmptyState v-if="!list.length && F.loaded(i)" nested :glyph="glyphComponent(tab.filter ? 'IconSearch' : 'IconFolder')" :title="tab.filter ? t('files.nothingFound', { q: tab.filter }) : t('files.empty')" :hint="tab.filter ? (tab.deep === false ? t('files.searchedHere') : t('files.searchedDeep')) : t(host.desktop ? 'files.emptyHintDesktop' : 'files.emptyHint')" />
+    <EmptyState v-if="!list.length && F.loaded(i)" nested :glyph="emptyArt(tab.filter ? 'search' : 'folder')" :title="tab.filter ? t('files.nothingFound', { q: tab.filter }) : t('files.empty')" :hint="tab.filter ? (tab.deep === false ? t('files.searchedHere') : t('files.searchedDeep')) : undefined" />
   </div>
 </template>

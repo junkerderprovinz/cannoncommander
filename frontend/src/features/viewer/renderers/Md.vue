@@ -13,6 +13,7 @@ import { fsText } from '../content';
 import { joinPath, plural } from '../kinds';
 import { md } from '../markdown';
 import type { REmits, RProps } from './types';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
@@ -31,7 +32,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <EmptyState v-if="failed" nested :title="t('viewer.failed')" />
+  <EmptyState v-if="failed" nested :glyph="emptyArt('broken')" :title="t('viewer.failed')" />
   <article v-else-if="compact" class="cv-md compact" v-html="md(text ?? '')"></article>
   <template v-else>
     <div class="cv-bar"><span class="grow"></span><Selector id="cv-mdv" v-model="mode" :items="segItems([['md', t('viewer.md.rendered')], ['src', t('viewer.md.source')]])" size="sm" activation="manual" inline button-height /></div>

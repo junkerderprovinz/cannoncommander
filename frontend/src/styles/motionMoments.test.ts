@@ -18,7 +18,7 @@ const isTime = (v: string) => /^-?[\d.]+m?s$/.test(v);
 const num = (v: string) => parseFloat(v);
 
 // Durations that set a pace: a shorter turn of the spinner or run of the dashes is the livelier one.
-const PACE = ['--motion-spinner-dur', '--motion-hue-dur', '--motion-fly-dur', '--motion-trail-flicker', '--motion-dropzone-dur'];
+const PACE = ['--motion-record-spin-dur', '--motion-spinner-dur', '--motion-hue-dur', '--motion-fly-dur', '--motion-trail-flicker', '--motion-dropzone-dur'];
 // A step must grow the movement by at least this much, measured from the still value at off.
 const APART = 4 / 3;
 
@@ -43,9 +43,11 @@ const MOMENTS: [string, RegExp, string[]][] = [
   ['the head kicking back', /\.fx-recoil\b/, ['recoil-dur', 'recoil-dist']],
   ['the tumbleweed', /\.fx-weed\b/, ['tumble-dur', 'tumble-hop']],
   ['the welcome window coming in', /\.wl-way\b/, ['welcome-dur', 'welcome-step', 'welcome-dist']],
-  ['the cannons of the welcome logo kicking back', /\.wl-cannon\b/, ['welcome-dur', 'welcome-kick']],
+  ['the cannons of the welcome logo kicking back', /\.wl-cannon\b/, ['welcome-dur', 'welcome-kick', 'welcome-shot']],
   ['the smoke at their muzzles', /\.wl-puff\b/, ['welcome-dur', 'welcome-swell']],
   ['the sketches on the welcome cards at work', /\.wl-sk-/, ['sketch-dur', 'sketch-slide', 'sketch-press', 'sketch-ring']],
+  ['the record sliding out of its sleeve', /\.cv-rec-slide\b/, ['record-out-dur']],
+  ['the record turning while its song plays', /\.cv-rec-disc\b/, ['record-spin-dur']],
 ];
 
 const frames = new Map(all.flatMap((s) => keyframes(s.css).map((k) => [k.name, k.body] as const)));

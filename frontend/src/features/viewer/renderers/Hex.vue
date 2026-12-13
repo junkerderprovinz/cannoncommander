@@ -7,6 +7,7 @@ import { fsHex } from '../content';
 import { joinPath } from '../kinds';
 import { hexRows, kindOfBytes } from '../hex';
 import type { REmits, RProps } from './types';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
@@ -29,7 +30,7 @@ onMounted(async () => {
     <Pill>{{ plural(bytes?.length ?? 0, 'viewer.hex.first') }}</Pill>
     <InfoBubble :tip="t('viewer.hex.tip')" />
   </div>
-  <EmptyState v-if="failed" nested :title="t('viewer.failed')" />
+  <EmptyState v-if="failed" nested :glyph="emptyArt('broken')" :title="t('viewer.failed')" />
   <div v-else class="cv-scroll cv-hex mono">
     <div v-for="r in rows" :key="r.o" class="hx"><span class="o">{{ r.o }}</span><span class="h">{{ r.h }}</span><span class="a">{{ r.a }}</span></div>
   </div>

@@ -18,39 +18,38 @@
   width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--accent); color: var(--accent-contrast);
 }
 .wl-tick svg { width: .75rem; height: .75rem; }
-.wl-sketch { display: block; width: 100%; height: auto; margin-bottom: .375rem; }
-.wl-sketch-frame { fill: var(--stone-ground); }
-.wl-sketch-bar { fill: var(--stone-surface3); }
-.wl-sk-crumb { fill: var(--stone-text-muted); opacity: .45; transform-box: fill-box; transform-origin: left center; }
-.wl-sketch-panel { fill: var(--stone-surface); }
-.wl-sketch-row { fill: var(--stone-text-muted); opacity: .4; }
+.wl-sketch { display: block; width: 100%; height: auto; margin-bottom: .375rem; overflow: visible; }
+/* The window is a body in the picture palette: openings in the ground, rows in the detail colour, each with a yellow
+   mark for its file, and the cursor a lit bar of stone. */
+.wl-sketch-bar, .wl-sketch-panel { fill: var(--art-deep); }
+.wl-sk-crumb { fill: var(--art-accent); transform-box: fill-box; transform-origin: left center; }
+.wl-sk-mark { fill: var(--art-accent-shade); }
+.wl-sketch-row { fill: var(--art-detail); }
 .wl-sk-row { transform-box: fill-box; transform-origin: left center; }
-.wl-sk-cursor { fill: var(--accent); opacity: .35; }
+.wl-sk-cursor { fill: var(--art-stone); }
 /* The file on its way across, the row it becomes, the highlights and rows a fade uses for reduced motion: hidden
    while the sketch stands still. */
-.wl-sk-chip, .wl-sk-glow { fill: var(--accent); opacity: 0; }
-.wl-sk-alt { fill: var(--stone-text-muted); opacity: 0; }
-/* The pointer in the text colour with an outline of the window's ground, so it reads on every theme. */
-.wl-sk-arrow { fill: var(--stone-text); stroke: var(--stone-ground); stroke-width: .9; stroke-linejoin: round; paint-order: stroke; transform-box: fill-box; transform-origin: 0 0; }
-.wl-sk-ring { fill: none; stroke: var(--accent); stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.wl-sk-chip { fill: var(--art-accent); opacity: 0; }
+.wl-sk-glow { fill: var(--art-stone); opacity: 0; }
+.wl-sk-alt { fill: var(--art-detail); opacity: 0; }
+/* The pointer in the brightest colour with an outline of the window's ground, so it reads on every theme. */
+.wl-sk-arrow { fill: var(--art-cut); stroke: var(--art-deep); stroke-width: .9; stroke-linejoin: round; paint-order: stroke; transform-box: fill-box; transform-origin: 0 0; }
+.wl-sk-ring { fill: none; stroke: var(--art-accent); stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .wl-sk-ptr-at { opacity: 0; }
-.wl-sk-new { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: left center; }
+.wl-sk-new { fill: var(--art-accent); opacity: 0; transform-box: fill-box; transform-origin: left center; }
 .wl-name { padding-inline: .25rem; font-size: var(--text-title); font-weight: 600; }
 .wl-how { padding-inline: .25rem; color: var(--stone-text-sub); font-size: var(--text-subline); line-height: 1.45; }
 .wl-hint { margin: 1.25rem 0 0; color: var(--stone-text-muted); font-size: var(--text-subline); text-wrap: balance; }
-.wl-puff { fill: color-mix(in srgb, var(--stone-text-muted) 55%, transparent); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.wl-puff { fill: color-mix(in srgb, var(--art-detail) 55%, transparent); opacity: 0; transform-box: fill-box; transform-origin: center; }
 .wl-puff--high { --wl-drift: 1; }
 .wl-puff--low { --wl-drift: -1; }
 .wl-cannon { transform-box: fill-box; }
 .wl-cannon--high { --wl-dir: -1; }
 .wl-cannon--low { --wl-dir: 1; }
 
-/* The logo lands, both cannons kick back from their shot, and the greeting and the cards follow one after another.
-   The smoke at the muzzles belongs to the livelier levels only. */
-@keyframes wl-arrive {
-  from { opacity: 0; transform: translateY(var(--motion-welcome-dist, 0px)) scale(calc(1.06 - var(--motion-welcome-swell, 1) * .06)); }
-  to { opacity: 1; transform: none; }
-}
+/* The logo comes together from its depths, then both cannons kick back from their shot as the flashes go off at the
+   muzzles, and the greeting and the cards follow one after another. The smoke at the muzzles belongs to the livelier
+   levels only. */
 @keyframes wl-rise {
   from { opacity: 0; transform: translateY(var(--motion-welcome-dist, 0px)); }
   to { opacity: 1; transform: none; }
@@ -77,13 +76,13 @@
   92%, 100% { transform: none; }
 }
 @keyframes wl-sk-open {
-  0%, 50% { opacity: .4; transform: none; }
+  0%, 50% { opacity: 1; transform: none; }
   53% { opacity: 0; transform: translateX(calc(var(--motion-sketch-slide, 0px) * -1)); }
   54% { opacity: 0; transform: translateX(var(--motion-sketch-slide, 0px)) scaleX(var(--wl-wide, 1)); }
-  62%, 88% { opacity: .4; transform: scaleX(var(--wl-wide, 1)); }
+  62%, 88% { opacity: 1; transform: scaleX(var(--wl-wide, 1)); }
   91% { opacity: 0; transform: translateX(var(--motion-sketch-slide, 0px)) scaleX(var(--wl-wide, 1)); }
   92% { opacity: 0; transform: translateX(calc(var(--motion-sketch-slide, 0px) * -1)); }
-  98%, 100% { opacity: .4; transform: none; }
+  98%, 100% { opacity: 1; transform: none; }
 }
 @keyframes wl-sk-path {
   0%, 52% { transform: none; }
@@ -98,14 +97,14 @@
 }
 @keyframes wl-sk-send {
   0%, 28% { opacity: 0; transform: none; }
-  32% { opacity: .6; transform: none; }
-  50% { opacity: .6; transform: translate(58px, 32px); }
+  32% { opacity: 1; transform: none; }
+  50% { opacity: 1; transform: translate(58px, 32px); }
   54% { opacity: 0; transform: translate(58px, 32px); }
   55%, 100% { opacity: 0; transform: none; }
 }
 @keyframes wl-sk-land {
   0%, 50% { opacity: 0; transform: scaleX(.2); }
-  56%, 88% { opacity: .5; transform: none; }
+  56%, 88% { opacity: 1; transform: none; }
   94%, 100% { opacity: 0; transform: none; }
 }
 /* The pointer that drives the sketches: it travels between the stops WelcomeBody.vue names, presses for each click
@@ -196,8 +195,7 @@
   100% { opacity: 0; transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .wl-logo { animation: wl-arrive var(--motion-welcome-dur, 0s) var(--motion-welcome-ease, ease-out) both; }
-  .wl-cannon { animation: wl-kick calc(var(--motion-welcome-dur, 0s) * 1.4) linear calc(var(--motion-welcome-step, 0ms) * 4) both; }
+  .wl-cannon { animation: wl-kick calc(var(--motion-welcome-dur, 0s) * 1.4) linear var(--motion-welcome-shot, 0s) both; }
   .wl-lead { animation: wl-rise var(--motion-welcome-dur, 0s) var(--motion-welcome-ease, ease-out) calc(var(--motion-welcome-step, 0ms) * 2) both; }
   .wl-way { animation: wl-rise var(--motion-welcome-dur, 0s) var(--motion-welcome-ease, ease-out) calc(var(--motion-welcome-step, 0ms) * (3 + var(--wl-i, 0))) both; }
   .wl-hint { animation: wl-rise var(--motion-welcome-dur, 0s) var(--motion-welcome-ease, ease-out) calc(var(--motion-welcome-step, 0ms) * 5) both; }
@@ -216,7 +214,7 @@
   :root:not([data-motion="off"]) [data-way="single"] .wl-sk-ring { animation: wl-sk-ring-one var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
   :root:not([data-motion="off"]) [data-way="dual"] .wl-sk-ring { animation: wl-sk-ring-two var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
   :root:not([data-motion="subtle"]):not([data-motion="off"]) .wl-puff {
-    animation: wl-puff calc(var(--motion-welcome-dur, 0s) * 1.4) ease-out calc(var(--motion-welcome-step, 0ms) * 4) both;
+    animation: wl-puff calc(var(--motion-welcome-dur, 0s) * 1.4) ease-out var(--motion-welcome-shot, 0s) both;
   }
 }
 
@@ -224,17 +222,17 @@
    to row, the opened folder fades in with other names, and the file appears in the right panel. */
 @keyframes wl-sk-glow {
   0% { opacity: 0; }
-  4%, 22% { opacity: .35; }
+  4%, 22% { opacity: 1; }
   28%, 100% { opacity: 0; }
 }
 @keyframes wl-sk-fade-out {
-  0%, 48% { opacity: .4; }
+  0%, 48% { opacity: 1; }
   54%, 88% { opacity: 0; }
-  94%, 100% { opacity: .4; }
+  94%, 100% { opacity: 1; }
 }
 @keyframes wl-sk-fade-in {
   0%, 48% { opacity: 0; }
-  54%, 88% { opacity: .4; }
+  54%, 88% { opacity: 1; }
   94%, 100% { opacity: 0; }
 }
 @keyframes wl-sk-ptr-fade {
@@ -244,7 +242,7 @@
 }
 @keyframes wl-sk-arrive {
   0%, 46% { opacity: 0; }
-  56%, 86% { opacity: .5; }
+  56%, 86% { opacity: 1; }
   94%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -7,7 +7,6 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { mcp, type McpKey, type McpKeys, type McpOAuth } from '@/api/mcp';
 import { on } from '@/api/sse';
 import { fmtDate } from '@/core/format';
-import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { ago, attempt, c, cn, confirmWin } from '@/features/config/shared';
@@ -22,6 +21,7 @@ import OAuthRows from './OAuthRows.vue';
 import PickWin from './PickWin.vue';
 import ProofWin from './ProofWin.vue';
 import { mcpUrl } from './snippets';
+import { emptyArt } from '@/ui/art/empty';
 
 const user = useUser();
 const data = ref<McpKeys | null>(null), every = ref<McpKeys | null>(null);
@@ -144,7 +144,7 @@ watch(admin, (yes) => { if (yes) void load(); });
           </template>
         </ListRow>
       </div>
-      <EmptyState v-else nested :glyph="glyphComponent('IconKey')" :title="c('mcp.noKeys')" />
+      <EmptyState v-else nested :glyph="emptyArt('key')" :title="c('mcp.noKeys')" />
       <template v-if="revoked.length">
         <div class="a-foot"><Button :label="cn(revoked.length, 'mcp.revokedList')" :label-key="showRevoked ? 'IconCollapse' : 'IconExpand'" data-mcp="revoked" @click="showRevoked = !showRevoked" /></div>
         <div v-if="showRevoked" class="a-list">
@@ -170,6 +170,6 @@ watch(admin, (yes) => { if (yes) void load(); });
         </template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconAccounts')" :title="c('mcp.noOthers')" />
+    <EmptyState v-else nested :glyph="emptyArt('people')" :title="c('mcp.noOthers')" />
   </Card>
 </template>

@@ -11,6 +11,7 @@ import { useListing } from '@/stores/listing';
 import { thumbUrl } from '../content';
 import { joinPath, plural, viewKind } from '../kinds';
 import type { REmits, RProps } from './types';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
@@ -32,7 +33,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <EmptyState v-if="!kids.length" nested :glyph="glyphComponent('IconFolder')" :title="t('viewer.dir.empty')" />
+  <EmptyState v-if="!kids.length" nested :glyph="emptyArt('folder')" :title="t('viewer.dir.empty')" />
   <template v-else-if="pics.length >= kids.length / 2">
     <div class="cv-grid"><div v-for="k in pics.slice(0, 12)" :key="k.name" class="cv-cell"><img :src="thumbUrl(joinPath(path, k.name), 'small', k.time)" alt="" loading="lazy"></div></div>
     <div v-if="pics.length > 12" class="muted cv-more">{{ t('viewer.and', { rest: plural(pics.length - 12, 'morePictures') }) }}</div>

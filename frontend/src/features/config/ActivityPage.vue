@@ -9,6 +9,7 @@ import { menu } from '@/core/menu';
 import { go } from '@/core/views';
 import { usePanels } from '@/stores/panels';
 import { ago, c } from '@/features/config/shared';
+import { emptyArt } from '@/ui/art/empty';
 
 // The server's event types and their glyphs. A type it adds later shows with its own name and the log glyph.
 const KINDS: Record<string, string> = {
@@ -79,7 +80,7 @@ function open(a: Activity) {
             <Pill>{{ full(a.who) }}</Pill><Pill>{{ kind(a.what) }}</Pill><Pill class="glim-num">{{ ago(a.t) }}</Pill>
           </div>
         </template>
-        <EmptyState v-else nested :glyph="glyphComponent('IconFilter')" :title="c('activity.nothing')" />
+        <EmptyState v-else nested :glyph="emptyArt('filter')" :title="c('activity.nothing')" />
       </div>
     </Card>
   </div>

@@ -11,6 +11,7 @@ import { plural as count, t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
 import { ext, joinPath, plural } from '../kinds';
 import type { REmits, RProps } from './types';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
@@ -54,7 +55,7 @@ function browse() {
 
 <template>
   <div v-if="!compact && !inArchive(folder)" class="cv-bar"><span class="grow"></span><Button id="cv-browse" :label="t('viewer.arch.browse')" label-key="IconFolderOpen" @click="browse" /></div>
-  <EmptyState v-if="failed" nested :glyph="glyphComponent('IconArchive')" :title="t('viewer.arch.unreadable')" />
+  <EmptyState v-if="failed" nested :glyph="emptyArt('zip')" :title="t('viewer.arch.unreadable')" />
   <div v-else class="cv-scroll">
     <div class="cv-mini">
       <div v-for="x in shown" :key="x.path" class="cv-mrow" :class="{ dir: x.dir }">

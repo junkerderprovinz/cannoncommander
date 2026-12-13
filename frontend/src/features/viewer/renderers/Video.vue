@@ -20,6 +20,7 @@ import { filmOf, filmTitle, fmtDur, joinPath } from '../kinds';
 import { usePlayer } from './player';
 import { type Cue, cueAt, parseCues, subsFor } from './subs';
 import type { REmits, RProps } from './types';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
@@ -123,7 +124,7 @@ defineExpose({ keys: (e: KeyboardEvent, combo: string) => (props.compact && !pro
   <button v-if="compact && !autoplay" class="cv-screen compact" data-run="view" :data-tip="t('viewer.media.playBig')" @click="run('view')">
     <img v-if="!noPoster" class="cv-poster" :src="poster" alt="" @error="noPoster = true"><span class="cv-big"><G n="IconPlay" /></span>
   </button>
-  <EmptyState v-else-if="unplayable" nested :glyph="glyphComponent('IconFileVideo')" :title="t('viewer.media.noPlay')" :hint="t(launch ? 'viewer.media.noPlayOpen' : 'viewer.media.noPlayDownload')">
+  <EmptyState v-else-if="unplayable" nested :glyph="emptyArt('unplayable')" :title="t('viewer.media.noPlay')" :hint="t(launch ? 'viewer.media.noPlayOpen' : 'viewer.media.noPlayDownload')">
     <Button v-if="launch" :label="labelOf(launch)" label-key="IconExternalLink" data-run="launch" @click="run('launch', path)" />
     <Button v-else :label="t('viewer.download')" label-key="IconDownload" :href="rawUrl(path, true)" :download="n.name" />
   </EmptyState>

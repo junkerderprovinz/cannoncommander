@@ -114,6 +114,12 @@
        graph and its ring, and how long the window takes to open up. */
     --motion-fly-dur: 1.6s;
     --motion-fly-gap: 1s;
+    /* One turn of the record that stands in for a song's cover, while the song plays. */
+    --motion-record-spin-dur: 1.8s;
+    /* How long the record takes to slide out of its sleeve once the sleeve is in. */
+    --motion-record-out-dur: 760ms;
+    /* When the cannons of the welcome logo fire: once the logo has come together, as its flashes go off. */
+    --motion-welcome-shot: 1.26s;
     --motion-fly-lift: 12px;
     --motion-graph-point-dur: 420ms;
     --motion-graph-ring-dur: 2s;
@@ -199,6 +205,9 @@
     --motion-dropzone-glow: 12%;
     --motion-fly-dur: 2.2s;
     --motion-fly-gap: 1.6s;
+    --motion-record-spin-dur: 3s;
+    --motion-record-out-dur: 520ms;
+    --motion-welcome-shot: .86s;
     --motion-fly-lift: 6px;
     --motion-graph-point-dur: 600ms;
     --motion-graph-ring-dur: 2.8s;
@@ -286,6 +295,9 @@
     --motion-dropzone-glow: 0%;
     --motion-fly-dur: 60s;
     --motion-fly-gap: 0s;
+    --motion-record-spin-dur: 60s;
+    --motion-record-out-dur: 0s;
+    --motion-welcome-shot: 0s;
     --motion-fly-lift: 0px;
     --motion-graph-point-dur: 0s;
     --motion-graph-ring-dur: 60s;
@@ -371,6 +383,9 @@
     --motion-dropzone-glow: 34%;
     --motion-fly-dur: 1.1s;
     --motion-fly-gap: .6s;
+    --motion-record-spin-dur: 1s;
+    --motion-record-out-dur: 1100ms;
+    --motion-welcome-shot: 1.81s;
     --motion-fly-lift: 20px;
     --motion-graph-point-dur: 300ms;
     --motion-graph-ring-dur: 1.3s;

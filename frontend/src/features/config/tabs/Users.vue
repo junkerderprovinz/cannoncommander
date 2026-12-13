@@ -2,7 +2,7 @@
 import { Badge, Button, Card, EmptyState, ListRow } from '@glimstone/vue';
 import { onMounted, ref } from 'vue';
 import { admin, type Group, type Share, type User } from '@/api/admin';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { useUser } from '@/stores/user';
@@ -11,6 +11,7 @@ import { rowAction, rowMenu } from '@/ui/kit';
 import { roleName } from '../roles';
 import GroupWin from '../wins/GroupWin.vue';
 import UserWin from '../wins/UserWin.vue';
+import { emptyArt } from '@/ui/art/empty';
 
 const users = ref<User[]>([]), groups = ref<Group[]>([]), shares = ref<Share[]>([]);
 const myName = () => useUser().me.name;
@@ -63,7 +64,7 @@ function removeGroup(g: Group) {
         </template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconAccounts')" :title="c('users.nobody')" />
+    <EmptyState v-else nested :glyph="emptyArt('people')" :title="c('users.nobody')" />
     <div :class="users.length ? 'a-foot' : 'glim-empty-foot'"><Button data-uadd :label="c('users.add')" label-key="IconAdd" @click="editUser(null)" /></div>
   </Card>
   <Card :title="c('users.groups')">
@@ -73,7 +74,7 @@ function removeGroup(g: Group) {
         <template #tile><G n="IconAccounts" /></template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconAccounts')" :title="c('users.noGroups')" />
+    <EmptyState v-else nested :glyph="emptyArt('people')" :title="c('users.noGroups')" />
     <div :class="groups.length ? 'a-foot' : 'glim-empty-foot'"><Button data-gadd :label="c('users.addGroup')" label-key="IconAdd" @click="editGroup(null)" /></div>
   </Card>
 </template>

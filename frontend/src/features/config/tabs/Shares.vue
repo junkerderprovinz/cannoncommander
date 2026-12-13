@@ -3,13 +3,14 @@ import { Card, EmptyState, ListRow, Pill } from '@glimstone/vue';
 import { onMounted, ref } from 'vue';
 import { admin, type Share } from '@/api/admin';
 import { DAY, now } from '@/core/format';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { useUser } from '@/stores/user';
 import { ago, c, cn } from '@/features/config/shared';
 import { copyText, rowAction, rowMenu } from '@/ui/kit';
 import ShareWin from '../wins/ShareWin.vue';
+import { emptyArt } from '@/ui/art/empty';
 
 const shares = ref<Share[]>([]);
 const load = async () => { shares.value = await admin.shares(useUser().admin()); };
@@ -46,6 +47,6 @@ const edit = (s: Share) => win({ title: c('shares.share'), body: ShareWin, props
         </template>
       </ListRow>
     </div>
-    <EmptyState v-else nested :glyph="glyphComponent('IconLink')" :title="c('shares.none')" />
+    <EmptyState v-else nested :glyph="emptyArt('link')" :title="c('shares.none')" />
   </Card>
 </template>

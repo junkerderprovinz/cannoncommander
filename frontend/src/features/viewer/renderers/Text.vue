@@ -12,6 +12,7 @@ import { fsText } from '../content';
 import { ext, joinPath, langOf, plural, viewKind } from '../kinds';
 import { highlight } from '../markdown';
 import type { REmits, RProps } from './types';
+import { emptyArt } from '@/ui/art/empty';
 
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits>();
@@ -39,7 +40,7 @@ onMounted(async () => {
     <Pill v-if="truncated">{{ t('viewer.text.truncated') }}</Pill><span class="grow"></span>
     <span class="cv-swl">{{ t('viewer.text.wrap') }} <Toggle id="cv-wrap" v-model="wrap" /></span>
   </div>
-  <EmptyState v-if="failed" nested :title="t('viewer.failed')" />
+  <EmptyState v-if="failed" nested :glyph="emptyArt('broken')" :title="t('viewer.failed')" />
   <div v-else class="cv-code" :class="{ wrap: wrap || compact }">
     <div class="cv-lines"><div v-for="(l, k) in shown" :key="k" class="ln" v-html="highlight(l, kind, e) || ' '"></div></div>
   </div>

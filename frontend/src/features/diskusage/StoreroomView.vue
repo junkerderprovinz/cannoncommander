@@ -5,11 +5,12 @@ import { Button, Checkbox, EmptyState, InfoBubble, Pill, SubCard } from '@glimst
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { type StoreroomOp, type StoreroomRef, type StoreroomScan, storeroom } from '@/api/storeroom';
 import { fmtDate, fmtSize } from '@/core/format';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { plural, t } from '@/i18n';
 import { askSteps } from './askSteps';
 import { keyOf, nameOf, SECTIONS, sections, stepLine } from './storeroom';
+import { emptyArt } from '@/ui/art/empty';
 
 const emit = defineEmits<{ summary: [text: string] }>();
 const scan = ref<StoreroomScan | null>(null);
@@ -66,7 +67,7 @@ async function act(op: StoreroomOp, refs: StoreroomRef[]) {
 <template>
   <div class="du-room">
     <p class="du-room-about">{{ t('diskusage.storeroom.about') }}</p>
-    <EmptyState v-if="failed" nested :glyph="glyphComponent('IconWarning')" :title="failed" />
+    <EmptyState v-if="failed" nested :glyph="emptyArt('broken')" :title="failed" />
     <template v-else-if="scan">
       <p v-if="!scan.docker" class="du-room-note">{{ t('diskusage.storeroom.noDocker') }}</p>
       <p v-else-if="!scan.write" class="du-room-note">{{ t('diskusage.storeroom.readOnly') }}</p>
@@ -81,7 +82,7 @@ async function act(op: StoreroomOp, refs: StoreroomRef[]) {
           <Button :label="gr.id === 'image' ? t('diskusage.storeroom.discard') : t('diskusage.storeroom.store')" :label-key="gr.id === 'image' ? 'IconTrash' : 'IconArchive'" :disabled="!canWrite" :data-store="gr.id" @click="act('store', pickedFinds.filter((r) => (r.kind === 'cache' ? 'image' : r.kind) === gr.id))" />
         </div>
       </SubCard>
-      <EmptyState v-if="scan.docker && !groups.length" nested :glyph="glyphComponent('IconCheck')" :title="t('diskusage.storeroom.nothing')" />
+      <EmptyState v-if="scan.docker && !groups.length" nested :glyph="emptyArt('clean')" :title="t('diskusage.storeroom.nothing')" />
       <SubCard :title="t('diskusage.storeroom.room')" data-section="room">
         <template v-if="room.length">
           <div v-for="e in room" :key="e.id" class="du-room-row" :class="{ on: picked.has(keyOf({ kind: 'room', id: e.id })) }" :data-entry="e.id">

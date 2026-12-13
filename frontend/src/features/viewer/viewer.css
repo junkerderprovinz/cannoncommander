@@ -217,6 +217,29 @@ i.k { font-style: normal; color: var(--accent-ink); }
 .cv-screen > video.seen { opacity: 1; }
 .cv-screen.compact { padding: 0; }
 .cv-cover > img, .cv-cover > span, .cv-cover > span > svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The record standing in for a cover is a picture on the cover's own ground, so it casts no square's shadow. */
+.cv-cover:has(> .cv-rec) { box-shadow: none; background: var(--stone-surface2); }
+.cv-rec svg { overflow: visible; }
+.cv-rec-disc { transform-box: fill-box; transform-origin: center; }
+/* A record is dark on either theme: the ground where that is dark, the text colour sunk into it where it is light. */
+.cv-rec-vinyl { fill: light-dark(color-mix(in oklab, var(--art-cut) 82%, var(--art-deep)), var(--art-deep)); }
+/* Once the sleeve is in, the record slides out from behind it. While the song plays the disc turns with its shine and
+   stands where it was on a pause. */
+@keyframes cv-rec-out {
+  from { transform: translateX(-70px); rotate: 1deg; }
+  to { transform: none; rotate: none; }
+}
+@keyframes cv-rec-spin {
+  from { transform: rotate(-360deg); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .cv-rec-slide {
+    animation: cv-rec-out var(--motion-record-out-dur, 0s) cubic-bezier(.16, 1, .3, 1) var(--motion-record-out-dur, 0s) both;
+  }
+  :root:not([data-motion="off"]) .cv-rec-disc { animation: cv-rec-spin var(--motion-record-spin-dur, 0s) linear infinite paused; }
+  :root:not([data-motion="off"]) .playing .cv-rec-disc { animation-play-state: running; }
+}
 .cv-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cv-paper.img { aspect-ratio: auto; }
 .cv-paper.img img { display: block; width: 100%; height: 100%; object-fit: contain; }

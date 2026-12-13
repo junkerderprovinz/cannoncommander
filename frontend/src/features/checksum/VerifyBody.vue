@@ -7,6 +7,7 @@ import type { Algo } from '@/api/tools';
 import { glyphComponent, glyphOf } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { plural, segItems } from '@/ui/kit';
+import { emptyArt } from '@/ui/art/empty';
 
 export interface VerifyRow { name: string; state: 'wait' | 'ok' | 'mismatch' | 'missing' | 'bad'; bad?: boolean; algo?: Algo; found?: boolean }
 export interface VerifyState { mode: 'file' | 'paste'; file: string; text: string; dir: string; rows: VerifyRow[] | null; empty: 'pick' | 'noFile' | 'noSums'; seen: number }
@@ -16,7 +17,7 @@ const modes = computed(() => [['file', t('checksum.fromFile')], ['paste', t('che
 const fileField = ref<InstanceType<typeof TextField> | null>(null), textField = ref<InstanceType<typeof TextArea> | null>(null);
 watch(() => props.st.mode, async (m) => { await nextTick(); (m === 'file' ? fileField.value?.input : textField.value?.input)?.focus(); });
 
-const EMPTY = { pick: ['IconShieldOn', 'checksum.pick'], noFile: ['IconFile', 'checksum.noFile'], noSums: ['IconShieldOn', 'checksum.noSums'] } as const;
+const EMPTY = { pick: ['pick', 'checksum.pick'], noFile: ['files', 'checksum.noFile'], noSums: ['shield', 'checksum.noSums'] } as const;
 const count = computed(() => {
   const rows = props.st.rows;
   if (!rows) return t('checksum.result');
@@ -38,7 +39,7 @@ const width = (r: VerifyRow, i: number) => (r.state !== 'wait' || i < props.st.s
   </SubCard>
   <SubCard class="bk-fill"><div class="bk-tools"><span id="v-count" class="glim-eyebrow">{{ count }}</span></div>
     <div id="v-list" class="bk-list">
-      <EmptyState v-if="!st.rows" nested :glyph="glyphComponent(EMPTY[st.empty][0])" :title="t(EMPTY[st.empty][1])" />
+      <EmptyState v-if="!st.rows" nested :glyph="emptyArt(EMPTY[st.empty][0])" :title="t(EMPTY[st.empty][1])" />
       <template v-else><div v-for="(r, i) in st.rows" :id="`v-row-${i}`" :key="i" class="bk-sum">
         <GlyphTile v-if="r.found !== false && !r.bad" :glyph="glyphComponent(glyphOf({ name: r.name }))" ground quiet /><GlyphTile v-else :glyph="glyphComponent('IconFile')" ground quiet />
         <span class="bk-name mono">{{ r.name }}</span>

@@ -6,10 +6,11 @@ import { computed } from 'vue';
 import type { CleanupFind, CleanupScan } from '@/api/tools';
 import { fmtSize } from '@/core/format';
 import { Checkbox } from '@glimstone/vue';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { plural } from '@/ui/kit';
 import { GROUPS, keyOf } from './groups';
+import { emptyArt } from '@/ui/art/empty';
 
 export interface CleanState { path: string; root: string; scan: CleanupScan | null; missing: boolean; picked: Set<string> }
 const props = defineProps<{ st: CleanState }>();
@@ -40,7 +41,7 @@ const all = (group: string, rows: CleanupFind[]) => rows.every((f) => props.st.p
   <SubCard class="bk-fill bk-cleanwell">
     <div class="bk-tools"><span id="cl-sum" class="glim-eyebrow">{{ st.scan && total ? t('cleanup.findsIn', { finds: plural(total, 'cleanup.findWord'), objects: plural(st.scan.scanned, 'cleanup.objectsIn') }) : t('cleanup.finds') }}</span><InfoBubble v-if="st.scan?.capped" :tip="t('cleanup.capped')" /></div>
     <div id="cl-list" class="bk-list">
-      <EmptyState v-if="st.missing" nested :glyph="glyphComponent('IconFolder')" :title="t('ui.noFolder')" />
+      <EmptyState v-if="st.missing" nested :glyph="emptyArt('pick')" :title="t('ui.noFolder')" />
       <template v-else-if="st.scan">
         <section v-for="gr in groups" :key="gr.id" class="bk-group">
           <div class="cl-head">
@@ -54,7 +55,7 @@ const all = (group: string, rows: CleanupFind[]) => rows.every((f) => props.st.p
             <span v-if="f.to" class="cl-to mono"><G n="IconForward" />{{ f.to.split('/').pop() }}</span><Pill>{{ noteOf(gr.id, f) }}</Pill>
           </div>
         </section>
-        <EmptyState v-if="!groups.length" nested :glyph="glyphComponent('IconCheck')" :title="t('cleanup.clean')" :hint="t('cleanup.scanned', { objects: plural(st.scan.scanned, 'ui.objects') })" />
+        <EmptyState v-if="!groups.length" nested :glyph="emptyArt('clean')" :title="t('cleanup.clean')" :hint="t('cleanup.scanned', { objects: plural(st.scan.scanned, 'ui.objects') })" />
       </template>
     </div>
   </SubCard>
