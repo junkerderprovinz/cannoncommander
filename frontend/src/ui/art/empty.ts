@@ -60,7 +60,7 @@ function torn() {
 }
 
 const DRAW: Record<EmptyKind, () => string> = {
-  folder: () => part('folder', 1, kit('folder', 100, 80, 124, ['folder-back', 'folder-front'])) + motes([150, 30], [168, 52]),
+  folder: () => part('folder', 1, kit('folder', 100, 80, 124, ['folder-back', 'folder-front'])) + motes([172, 24], [184, 48]),
   files: () => part('back', 1, sheet(88, 72, 72)) + part('front', 2, sheet(110, 82, 72)) + motes([158, 26], [174, 48]),
   pick: () => part('folder', 1, kit('folder', 92, 78, 120, ['folder-back', 'folder-front']))
     + part('pointer', 5, pop(kit('pointer', 142, 112, 34), 'idle')),

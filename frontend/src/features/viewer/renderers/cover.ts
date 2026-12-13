@@ -2,7 +2,7 @@ import { body, disc, dot, glint, part, picture, pop, shape, uid } from '@/ui/art
 import { rng } from '../kinds';
 
 // A song without a cover of its own gets a record in its folder's colour: a sleeve with the record sliding out of it,
-// a note that drifts on beside it and two glints that twinkle. While the song plays the disc turns with its shine.
+// a drifting note beside it and two twinkling glints. While the song plays the disc turns with its shine.
 export function standInCover(folder: string): string {
   const hue = Math.floor(rng(folder)() * 360);
   const grooves = [24, 33, 42, 50].map((r) => `<circle cx="140" cy="100" r="${r}" fill="none" stroke-width="2" class="glim-art-stroke-stone-shade"/>`).join('');
