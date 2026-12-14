@@ -139,7 +139,7 @@ check('the archive unpacks into a folder of its own', await until('Files.entries
 // Archiv testen marks the damaged backup in the list.
 await at('/mnt/user/backups', ['appdata-2026-10-24.tar.zst']);
 await runAction('testArchive');
-check('the test finds the damage', await until('/defekt/.test(document.querySelector("#at-sum")?.textContent || "")'));
+check('the test finds the damage', await until('/defekt/.test(document.querySelector(".house-head")?.textContent || "")'));
 await shot('test-archive');
 await closeAll();
 await wait(300);

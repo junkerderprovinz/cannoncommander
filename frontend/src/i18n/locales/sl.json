@@ -47,6 +47,7 @@
       "few": "Preizkusi {n} arhive",
       "other": "Preizkusi {n} arhivov"
     },
+    "checked": "Preverjeno",
     "name": "Ime",
     "format": "Oblika",
     "formatTip": "zip odpre vsak sistem brez dodatnega programa. tar.zst je najhitrejši in ohrani pravice in lastnike. 7z stisne najbolj. rar potrebuje program rar na strežniku.",
@@ -100,7 +101,6 @@
     },
     "pickArchive": "Najprej izberite arhiv",
     "pickArchives": "Najprej izberite enega ali več arhivov, na primer ZIP, 7z, RAR ali TAR",
-    "checking": "Preverjanje",
     "oneOk": "Arhiv je v redu",
     "allOk": "Vsi arhivi so v redu",
     "broken": {
@@ -111,7 +111,6 @@
     },
     "everyMember": "Preveri se vsaka datoteka v arhivu, nič se ne razširi",
     "stayRed": "Poškodovani arhivi ostanejo na seznamu označeni rdeče",
-    "fine": "Vse je v redu",
     "states": {
       "waiting": "čaka",
       "testing": "preverja",
@@ -2505,6 +2504,10 @@
         "going": "Prenašanje",
         "done": "{what} preneseno",
         "stopped": "Prenašanje ustavljeno"
+      },
+      "testArchive": {
+        "going": "Preizkušanje",
+        "stopped": "Preizkus ustavljen"
       },
       "paused": "Zaustavljeno",
       "waiting": "Čaka",

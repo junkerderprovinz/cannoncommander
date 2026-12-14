@@ -35,6 +35,7 @@
     "testMany": {
       "other": "Uji {n} arsip"
     },
+    "checked": "Diperiksa",
     "name": "Nama",
     "format": "Format",
     "formatTip": "zip terbuka di sistem apa pun tanpa program tambahan. tar.zst paling cepat dan mempertahankan izin serta pemilik. 7z menghasilkan ukuran terkecil. rar memerlukan program rar di server.",
@@ -79,7 +80,6 @@
     },
     "pickArchive": "Pilih arsip dulu",
     "pickArchives": "Pilih satu atau beberapa arsip dulu, misalnya ZIP, 7z, RAR, atau TAR",
-    "checking": "Sedang diuji",
     "oneOk": "Arsip ini baik-baik saja",
     "allOk": "Semua arsip baik-baik saja",
     "broken": {
@@ -87,7 +87,6 @@
     },
     "everyMember": "Setiap berkas di dalam arsip dibaca, tidak ada yang diekstrak",
     "stayRed": "Arsip yang rusak tetap ditandai merah di daftar",
-    "fine": "Tidak ada masalah",
     "states": {
       "waiting": "menunggu",
       "testing": "menguji",
@@ -2280,6 +2279,10 @@
         "going": "Memuat",
         "done": "{what} dimuat",
         "stopped": "Pemuatan dihentikan"
+      },
+      "testArchive": {
+        "going": "Menguji",
+        "stopped": "Pengujian dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",

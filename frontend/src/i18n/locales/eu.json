@@ -39,6 +39,7 @@
       "one": "Probatu {n} artxibo",
       "other": "Probatu {n} artxibo"
     },
+    "checked": "Egiaztatuta",
     "name": "Izena",
     "format": "Formatua",
     "formatTip": "zip edozein sistematan irekitzen da programa gehigarririk gabe. tar.zst azkarrena da eta baimenak eta jabeak gordetzen ditu. 7z da gehien txikitzen duena. rar-ek rar programa behar du zerbitzarian.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Aukeratu artxibo bat lehenik",
     "pickArchives": "Aukeratu lehenik artxibo bat edo gehiago, adibidez ZIP, 7z, RAR edo TAR",
-    "checking": "Egiaztatzen",
     "oneOk": "Artxiboa ondo dago",
     "allOk": "Artxibo guztiak ondo daude",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Artxiboko fitxategi guztiak irakurtzen dira, ez da ezer erauzten",
     "stayRed": "Hondatutako artxiboak gorriz markatuta geratzen dira zerrendan",
-    "fine": "Ez dago akatsik",
     "states": {
       "waiting": "zain",
       "testing": "egiaztatzen",
@@ -2355,6 +2354,10 @@
         "going": "Kargatzen",
         "done": "{what} kargatuta",
         "stopped": "Karga gelditu da"
+      },
+      "testArchive": {
+        "going": "Probatzen",
+        "stopped": "Proba gelditu da"
       },
       "paused": "Pausatuta",
       "waiting": "Zain",

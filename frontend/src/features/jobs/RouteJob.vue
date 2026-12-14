@@ -8,25 +8,17 @@ import { prefs, setPref } from '@/core/prefs';
 import { split } from '@/files/paths';
 import { t } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
-import HouseBody, { type Phase, type Route } from '@/ui/house/HouseBody.vue';
-import { jobError, objects, pctOf, took } from './label';
+import HouseBody, { type Route } from '@/ui/house/HouseBody.vue';
+import { headOf, jobError, objects, pctOf, phaseOf, took } from './label';
 import Throughput from './Throughput.vue';
 
 const props = defineProps<{ id: string; route: Route; close?: () => void }>();
 const jobs = useJobs();
 const j = computed(() => jobs.find(props.id));
 
-const PHASES: Partial<Record<string, Phase>> = { running: 'running', done: 'done', failed: 'failed', cancelled: 'failed' };
-const phase = computed(() => PHASES[j.value!.state] ?? 'paused');
+const phase = computed(() => phaseOf(j.value!));
 const bytes = computed(() => !!j.value!.totalBytes && j.value!.kind !== 'trash' && j.value!.kind !== 'delete');
 const what = computed(() => (j.value!.count === 1 ? j.value!.name : objects(j.value!.count)));
-const head = computed(() => {
-  const { kind, state } = j.value!;
-  if (state === 'done') return t(`jobs.route.${kind}.done`, { what: what.value });
-  if (phase.value === 'failed') return t(`jobs.route.${kind}.stopped`);
-  if (state === 'running') return t(`jobs.route.${kind}.going`);
-  return state === 'paused' ? t('jobs.route.paused') : t('jobs.route.waiting');
-});
 const sub = computed(() => {
   const x = j.value!;
   if (x.state === 'failed') return jobError(x) || undefined;
@@ -52,7 +44,7 @@ const keep = computed({ get: () => prefs.keepJobWindow === true, set: (on: boole
 </script>
 
 <template>
-  <HouseBody v-if="j" :head="head" :sub="sub" :route="route" :phase="phase" :pct="pctOf(j)" :leaving="j.kind === 'move'" :close="close">
+  <HouseBody v-if="j" :head="headOf(j)" :sub="sub" :route="route" :phase="phase" :pct="pctOf(j)" :leaving="j.kind === 'move'" :close="close">
     <p v-if="facts.length" class="house-facts glim-num"><span v-for="f in facts" :key="f">{{ f }}</span></p>
     <template v-if="prefs.jobDetails">
       <Throughput v-if="bytes" :job="j" />

@@ -27,6 +27,17 @@ export function jobLabel(j: Labelled) {
   return t(`jobs.kind.${kind}`, { what, to, kind: j.kind });
 }
 
+const PHASES: Partial<Record<Job['state'], 'running' | 'done' | 'failed'>> = { running: 'running', done: 'done', failed: 'failed', cancelled: 'failed' };
+// Where a job stands on its way: a job that waits or asks is held like a paused one.
+export const phaseOf = (j: Job) => PHASES[j.state] ?? 'paused';
+// The headline of a window that shows a job, by its kind: going, done with what it did, or stopped.
+export function headOf(j: Job) {
+  if (j.state === 'done') return t(`jobs.route.${j.kind}.done`, { what: j.count === 1 ? j.name : objects(j.count) });
+  if (phaseOf(j) === 'failed') return t(`jobs.route.${j.kind}.stopped`);
+  if (j.state === 'running') return t(`jobs.route.${j.kind}.going`);
+  return j.state === 'paused' ? t('jobs.route.paused') : t('jobs.route.waiting');
+}
+
 export const pctOf = (j: Job) => (j.state === 'done' ? 100 : j.totalBytes ? (j.doneBytes / j.totalBytes) * 100 : j.totalFiles ? (j.doneFiles / j.totalFiles) * 100 : 0);
 
 export function factsOf(j: Job) {

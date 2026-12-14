@@ -47,6 +47,7 @@
       "many": "Tikrinti {n} archyvo",
       "other": "Tikrinti {n} archyvų"
     },
+    "checked": "Patikrinta",
     "name": "Pavadinimas",
     "format": "Formatas",
     "formatTip": "zip atsidaro bet kurioje sistemoje be papildomos programos. tar.zst greičiausias ir išsaugo teises bei savininkus. 7z suspaudžia mažiausiai. rar reikia rar programos serveryje.",
@@ -100,7 +101,6 @@
     },
     "pickArchive": "Pirma pasirink archyvą",
     "pickArchives": "Pirma pasirink vieną ar daugiau archyvų, pvz., ZIP, 7z, RAR ar TAR",
-    "checking": "Tikrinama",
     "oneOk": "Archyvas tvarkingas",
     "allOk": "Visi archyvai tvarkingi",
     "broken": {
@@ -111,7 +111,6 @@
     },
     "everyMember": "Tikrinamas kiekvienas archyvo failas, niekas neišskleidžiama",
     "stayRed": "Sugadinti archyvai sąraše lieka pažymėti raudonai",
-    "fine": "Priekaištų nėra",
     "states": {
       "waiting": "laukia",
       "testing": "tikrinama",
@@ -2505,6 +2504,10 @@
         "going": "Atsisiunčiama",
         "done": "{what} atsisiųsta",
         "stopped": "Atsisiuntimas sustabdytas"
+      },
+      "testArchive": {
+        "going": "Tikrinama",
+        "stopped": "Tikrinimas sustabdytas"
       },
       "paused": "Pristabdyta",
       "waiting": "Laukia",

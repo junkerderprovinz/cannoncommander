@@ -11,15 +11,16 @@ import { glyphComponent } from '@/core/glyphs';
 import { MENUS } from '@/core/menus';
 import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
-import { cancelBtn, closeBtn, win } from '@/core/windows';
+import { cancelBtn, closeBtn, win, winStack } from '@/core/windows';
 import type { Entry } from '@/files/entries';
 import { inArchive, join, outsideArchive, parent, split } from '@/files/paths';
+import { footFollows } from '@/features/jobs/follow';
 import { jobLabel, kindLabels, placeName } from '@/features/jobs/label';
 import { t, tl } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import { end, pile } from '@/ui/house/scenes';
-import { plural, setPrimary, setStart } from '@/ui/kit';
+import { plural, setPrimary } from '@/ui/kit';
 import { clean, doneToast, reveal, startJob } from '@/ui/tools';
 import PackBody, { type PackState } from './PackBody.vue';
 import TestBody, { type TestRow } from './TestBody.vue';
@@ -132,17 +133,18 @@ const damageOf = (a: TestedArchive) => (a.damage ? (a.damage.entry ? t('archive.
 function testWindow() {
   const F = usePanels(), dir = F.T().path, sel = F.sel().filter(isArchive);
   if (!sel.length) return toast(t('archive.pickArchives'), 'warn');
-  const rows: TestRow[] = reactive(sel.map((k) => ({ k, path: join(k.at || dir, k.name), size: k.size || 0, members: 0, done: 0, state: 'waiting' as TestRow['state'], why: '' })));
-  const st = reactive({ rows, sum: t('archive.checking'), job: '' });
+  const fresh = () => sel.map((k): TestRow => ({ k, path: join(k.at || dir, k.name), size: k.size || 0, members: 0, done: 0, state: 'waiting', why: '' }));
+  const st = reactive({ rows: fresh(), job: '' });
+  const route = { from: end('zip'), to: end('shield'), fromLabel: sel.length === 1 ? sel[0]!.name : plural(sel.length, 'archive.archives'), toLabel: t('archive.checked') };
   const w = win({
-    title: sel.length === 1 ? t('archive.test') : plural(sel.length, 'archive.testMany'), wide: true, cls: 'bk bk-atest', body: TestBody, props: { st },
-    foot: [{ start: t('archive.everyMember') }, closeBtn()],
+    title: sel.length === 1 ? t('archive.test') : plural(sel.length, 'archive.testMany'), house: 'route', body: TestBody, props: { st, route },
+    foot: [closeBtn()], closeOnBackdrop: false,
   });
   const jobs = useJobs();
   // While the job reads, its bytes tell how far it got through the archives in their order.
   watch(() => (st.job ? jobs.find(st.job)?.doneBytes ?? 0 : 0), (done) => {
     let at = 0;
-    for (const r of rows) {
+    for (const r of st.rows) {
       if (r.state === 'ok' || r.state === 'broken' || r.state === 'locked') continue;
       const part = r.size ? Math.min(1, Math.max(0, (done - at) / r.size)) : done > at ? 1 : 0;
       r.done = part;
@@ -151,24 +153,26 @@ function testWindow() {
     }
   });
   // The test shows its own rows, so it needs no job window.
-  jobs.start({ kind: 'testArchive', params: { paths: rows.map((r) => r.path) } }).then((started) => {
-    st.job = started.id;
-    jobs.whenDone(started, (j) => {
-      if (j.state === 'done') tested(j);
-      else if (j.state === 'failed') toast(t('ui.failed', { label: jobLabel(j), error: j.error || '' }), 'fault');
-    });
-  }, (e) => toast((e as Error).message, 'warn'));
+  function start() {
+    st.rows = fresh();
+    jobs.start({ kind: 'testArchive', params: { paths: st.rows.map((r) => r.path) } }).then((started) => {
+      st.job = started.id;
+      jobs.whenDone(started, (j) => {
+        if (j.state === 'done') tested(j);
+        else if (j.state === 'failed' && !winStack.includes(w)) toast(t('ui.failed', { label: jobLabel(j), error: j.error || '' }), 'fault');
+      });
+    }, (e) => toast((e as Error).message, 'warn'));
+  }
+  footFollows(w, () => (st.job ? jobs.find(st.job) : undefined), { retry: start });
+  start();
   function tested(j: Job) {
     for (const a of (j.result as { archives: TestedArchive[] }).archives) {
-      const r = rows.find((x) => x.path === a.path);
+      const r = st.rows.find((x) => x.path === a.path);
       if (!r) continue;
       Object.assign(r, { members: a.members, done: 1, state: a.password ? 'locked' : a.ok ? 'ok' : 'broken', why: a.password ? t('archive.lockedTip') : damageOf(a) });
       if (a.ok) damaged.delete(a.path);
       else if (a.damage) damaged.set(a.path, damageOf(a));
     }
-    const bad = rows.filter((r) => r.state === 'broken').length;
-    st.sum = bad ? plural(bad, 'archive.broken') : rows.length === 1 ? t('archive.oneOk') : t('archive.allOk');
-    setStart(w, bad ? t('archive.stayRed') : t('archive.fine'));
   }
 }
 

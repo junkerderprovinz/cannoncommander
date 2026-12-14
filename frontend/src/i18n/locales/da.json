@@ -39,6 +39,7 @@
       "one": "Test {n} arkiv",
       "other": "Test {n} arkiver"
     },
+    "checked": "Kontrolleret",
     "name": "Navn",
     "format": "Format",
     "formatTip": "zip kan åbnes på alle systemer uden ekstra program. tar.zst er hurtigst og bevarer rettigheder og ejere. 7z pakker mindst. rar kræver programmet rar på serveren.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Vælg først et arkiv",
     "pickArchives": "Vælg først et eller flere arkiver, fx ZIP, 7z, RAR eller TAR",
-    "checking": "Testes",
     "oneOk": "Arkivet er i orden",
     "allOk": "Alle arkiver er i orden",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Hver fil i arkivet læses, intet udpakkes",
     "stayRed": "Beskadigede arkiver forbliver markeret med rødt i listen",
-    "fine": "Intet at bemærke",
     "states": {
       "waiting": "venter",
       "testing": "testes",
@@ -2355,6 +2354,10 @@
         "going": "Henter",
         "done": "{what} hentet",
         "stopped": "Hentning stoppet"
+      },
+      "testArchive": {
+        "going": "Tester",
+        "stopped": "Test stoppet"
       },
       "paused": "På pause",
       "waiting": "Venter",

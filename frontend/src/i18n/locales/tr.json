@@ -39,6 +39,7 @@
       "one": "{n} arşivi sına",
       "other": "{n} arşivi sına"
     },
+    "checked": "Denetlendi",
     "name": "Ad",
     "format": "Biçim",
     "formatTip": "zip her sistemde ek program olmadan açılır. tar.zst en hızlısıdır, izinleri ve sahipleri korur. 7z en küçük paketi yapar. rar için sunucuda rar programı gerekir.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Önce bir arşiv seç",
     "pickArchives": "Önce bir ya da daha fazla arşiv seç, örneğin ZIP, 7z, RAR veya TAR",
-    "checking": "Sınanıyor",
     "oneOk": "Arşiv sağlam",
     "allOk": "Tüm arşivler sağlam",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Arşivdeki her dosya okunur, hiçbir şey açılmaz",
     "stayRed": "Bozuk arşivler listede kırmızı işaretli kalır",
-    "fine": "Sorun yok",
     "states": {
       "waiting": "bekliyor",
       "testing": "sınanıyor",
@@ -2355,6 +2354,10 @@
         "going": "İndiriliyor",
         "done": "{what} indirildi",
         "stopped": "İndirme durdu"
+      },
+      "testArchive": {
+        "going": "Test ediliyor",
+        "stopped": "Test durdu"
       },
       "paused": "Duraklatıldı",
       "waiting": "Bekliyor",

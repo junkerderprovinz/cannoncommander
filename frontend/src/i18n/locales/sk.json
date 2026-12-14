@@ -47,6 +47,7 @@
       "many": "Otestovať {n} archívu",
       "other": "Otestovať {n} archívov"
     },
+    "checked": "Skontrolované",
     "name": "Názov",
     "format": "Formát",
     "formatTip": "zip otvorí každý systém bez ďalšieho programu. tar.zst je najrýchlejší a zachová práva aj vlastníkov. 7z zbalí najmenej. rar potrebuje na serveri program rar.",
@@ -100,7 +101,6 @@
     },
     "pickArchive": "Najprv vyberte archív",
     "pickArchives": "Najprv vyberte jeden alebo viac archívov, napríklad ZIP, 7z, RAR alebo TAR",
-    "checking": "Kontroluje sa",
     "oneOk": "Archív je v poriadku",
     "allOk": "Všetky archívy sú v poriadku",
     "broken": {
@@ -111,7 +111,6 @@
     },
     "everyMember": "Kontroluje sa každý súbor v archíve, nič sa nerozbaľuje",
     "stayRed": "Poškodené archívy zostanú v zozname označené červenou",
-    "fine": "Všetko v poriadku",
     "states": {
       "waiting": "čaká",
       "testing": "kontroluje",
@@ -2505,6 +2504,10 @@
         "going": "Sťahuje sa",
         "done": "{what} stiahnuté",
         "stopped": "Sťahovanie zastavené"
+      },
+      "testArchive": {
+        "going": "Testuje sa",
+        "stopped": "Test zastavený"
       },
       "paused": "Pozastavené",
       "waiting": "Čaká",

@@ -39,6 +39,7 @@
       "one": "{n} archívum tesztelése",
       "other": "{n} archívum tesztelése"
     },
+    "checked": "Ellenőrizve",
     "name": "Név",
     "format": "Formátum",
     "formatTip": "A zipet minden rendszer megnyitja külön program nélkül. A tar.zst a leggyorsabb, és megtartja a jogokat és a tulajdonosokat. A 7z tömörít a legkisebbre. A rarhoz kell a rar program a szerveren.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Előbb válasszon archívumot",
     "pickArchives": "Előbb válasszon egy vagy több archívumot, például ZIP, 7z, RAR vagy TAR",
-    "checking": "Ellenőrzés",
     "oneOk": "Az archívum rendben van",
     "allOk": "Minden archívum rendben van",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Az archívum minden fájlja ellenőrzésre kerül, semmi sincs kibontva",
     "stayRed": "A sérült archívumok pirossal jelölve maradnak a listában",
-    "fine": "Nincs semmi hiba",
     "states": {
       "waiting": "várakozik",
       "testing": "ellenőriz",
@@ -2355,6 +2354,10 @@
         "going": "Letöltés folyamatban",
         "done": "{what} letöltve",
         "stopped": "A letöltés leállt"
+      },
+      "testArchive": {
+        "going": "Tesztelés folyamatban",
+        "stopped": "A teszt leállt"
       },
       "paused": "Szüneteltetve",
       "waiting": "Várakozik",

@@ -43,6 +43,7 @@
       "few": "Testează {n} arhive",
       "other": "Testează {n} de arhive"
     },
+    "checked": "Verificat",
     "name": "Nume",
     "format": "Format",
     "formatTip": "zip se deschide pe orice sistem fără program suplimentar. tar.zst e cel mai rapid și păstrează drepturile și proprietarii. 7z comprimă cel mai mult. rar are nevoie de programul rar pe server.",
@@ -93,7 +94,6 @@
     },
     "pickArchive": "Alege mai întâi o arhivă",
     "pickArchives": "Alege mai întâi una sau mai multe arhive, de exemplu ZIP, 7z, RAR sau TAR",
-    "checking": "Se verifică",
     "oneOk": "Arhiva este în regulă",
     "allOk": "Toate arhivele sunt în regulă",
     "broken": {
@@ -103,7 +103,6 @@
     },
     "everyMember": "Se citește fiecare fișier din arhivă, nu se dezarhivează nimic",
     "stayRed": "Arhivele deteriorate rămân marcate cu roșu în listă",
-    "fine": "Nimic de reproșat",
     "states": {
       "waiting": "așteaptă",
       "testing": "se verifică",
@@ -2430,6 +2429,10 @@
         "going": "Se descarcă",
         "done": "{what} descărcat",
         "stopped": "Descărcarea s-a oprit"
+      },
+      "testArchive": {
+        "going": "Se testează",
+        "stopped": "Testul s-a oprit"
       },
       "paused": "Oprită",
       "waiting": "Așteaptă",

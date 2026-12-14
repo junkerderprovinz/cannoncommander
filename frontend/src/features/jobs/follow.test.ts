@@ -10,7 +10,7 @@ import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import de from './de.json';
 import en from './en.json';
-import { followJob, inWindow, jobWindow, toggleDetails } from './follow';
+import { followJob, footFollows, inWindow, jobWindow, toggleDetails } from './follow';
 
 beforeAll(() => addMessages('jobs', { de, en }));
 
@@ -249,5 +249,45 @@ describe('a route window', () => {
     expect(text('.house-head')).toBe('Urlaub kopiert');
     expect(text('.house-sub')).toBe('100 B in 48 s');
     expect(document.querySelector('.house-end:last-child [data-part="seal"]')).not.toBeNull();
+  });
+});
+
+describe('a window that shows a job of its own', () => {
+  function own(over: Partial<Job> = {}, how: Parameters<typeof footFollows>[2] = {}) {
+    const J = useJobs();
+    J.upsert(job(over));
+    const w = win({ title: 'Archiv testen', body: 'rows', foot: [] });
+    footFollows(w, () => J.find('j1'), how);
+    return { J, w };
+  }
+
+  it('keeps its body and follows the job in its foot', () => {
+    const { J, w } = own();
+    expect(w.body).toBe('rows');
+    expect(buttons()).toEqual(['Im Hintergrund', 'Abbrechen', 'Anhalten']);
+    J.upsert(job({ state: 'paused' }));
+    expect(buttons()).toEqual(['Im Hintergrund', 'Abbrechen', 'Weiter']);
+  });
+
+  it('stays open once the job is done and shows what the window offers then', () => {
+    const { J } = own({}, { done: [{ label: 'Speichern', primary: true }] });
+    J.upsert(job({ state: 'done' }));
+    expect(winStack).toHaveLength(1);
+    expect(buttons()).toEqual(['Speichern']);
+  });
+
+  it('leaves out the background for a job that ends with its window', () => {
+    own({}, { background: false });
+    expect(buttons()).toEqual(['Abbrechen', 'Anhalten']);
+  });
+
+  it('starts the job afresh through the window after a failure', () => {
+    const again = vi.fn();
+    const { J } = own({}, { retry: again });
+    J.upsert(job({ state: 'failed' }));
+    expect(buttons()).toEqual(['Schließen', 'Wiederholen']);
+    press('Wiederholen');
+    expect(again).toHaveBeenCalled();
+    expect(winStack).toHaveLength(1);
   });
 });

@@ -39,6 +39,7 @@
       "one": "Testi {n} arhiivi",
       "other": "Testi {n} arhiivi"
     },
+    "checked": "Kontrollitud",
     "name": "Nimi",
     "format": "Vorming",
     "formatTip": "zip avaneb igas süsteemis ilma lisaprogrammita. tar.zst on kõige kiirem ning säilitab õigused ja omanikud. 7z pakib kõige väiksemaks. rar vajab serveris programmi rar.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Vali kõigepealt arhiiv",
     "pickArchives": "Vali kõigepealt üks või mitu arhiivi, näiteks ZIP, 7z, RAR või TAR",
-    "checking": "Kontrollitakse",
     "oneOk": "Arhiiv on korras",
     "allOk": "Kõik arhiivid on korras",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Kontrollitakse iga arhiivis olevat faili, midagi lahti ei pakita",
     "stayRed": "Vigased arhiivid jäävad loendis punaseks märgituks",
-    "fine": "Midagi ette heita pole",
     "states": {
       "waiting": "ootab",
       "testing": "kontrollib",
@@ -2355,6 +2354,10 @@
         "going": "Laadimine käib",
         "done": "{what} laaditud",
         "stopped": "Laadimine peatus"
+      },
+      "testArchive": {
+        "going": "Testimine käib",
+        "stopped": "Test peatus"
       },
       "paused": "Peatatud",
       "waiting": "Ootab",

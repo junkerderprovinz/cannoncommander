@@ -43,6 +43,7 @@
       "many": "Probar {n} archivos comprimidos",
       "other": "Probar {n} archivos comprimidos"
     },
+    "checked": "Comprobado",
     "name": "Nombre",
     "format": "Formato",
     "formatTip": "zip se abre en cualquier sistema sin programas adicionales. tar.zst es el más rápido y conserva permisos y propietarios. 7z es el que más comprime. rar necesita el programa rar en el servidor.",
@@ -93,7 +94,6 @@
     },
     "pickArchive": "Elige primero un archivo comprimido",
     "pickArchives": "Elige primero uno o varios archivos comprimidos, por ejemplo ZIP, 7z, RAR o TAR",
-    "checking": "Comprobando",
     "oneOk": "El archivo comprimido está bien",
     "allOk": "Todos los archivos comprimidos están bien",
     "broken": {
@@ -103,7 +103,6 @@
     },
     "everyMember": "Se lee cada archivo del contenido, no se extrae nada",
     "stayRed": "Los archivos dañados siguen marcados en rojo en la lista",
-    "fine": "Todo en orden",
     "states": {
       "waiting": "en espera",
       "testing": "comprobando",
@@ -2430,6 +2429,10 @@
         "going": "Cargando",
         "done": "{what} cargado",
         "stopped": "Carga detenida"
+      },
+      "testArchive": {
+        "going": "Probando",
+        "stopped": "Prueba detenida"
       },
       "paused": "En pausa",
       "waiting": "En espera",

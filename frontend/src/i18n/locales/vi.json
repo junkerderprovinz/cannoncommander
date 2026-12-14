@@ -35,6 +35,7 @@
     "testMany": {
       "other": "Kiểm tra {n} tệp nén"
     },
+    "checked": "Đã kiểm tra",
     "name": "Tên",
     "format": "Định dạng",
     "formatTip": "zip mở được trên mọi hệ thống mà không cần thêm chương trình. tar.zst nhanh nhất và giữ quyền cùng chủ sở hữu. 7z nén nhỏ nhất. rar cần chương trình rar trên máy chủ.",
@@ -79,7 +80,6 @@
     },
     "pickArchive": "Hãy chọn một tệp nén trước",
     "pickArchives": "Hãy chọn trước một hoặc nhiều tệp nén, ví dụ ZIP, 7z, RAR hoặc TAR",
-    "checking": "Đang kiểm tra",
     "oneOk": "Tệp nén không có lỗi",
     "allOk": "Mọi tệp nén đều không có lỗi",
     "broken": {
@@ -87,7 +87,6 @@
     },
     "everyMember": "Kiểm tra từng tệp trong tệp nén, không giải nén gì cả",
     "stayRed": "Tệp nén bị hỏng vẫn được đánh dấu đỏ trong danh sách",
-    "fine": "Không có lỗi",
     "states": {
       "waiting": "đang chờ",
       "testing": "đang kiểm tra",
@@ -2280,6 +2279,10 @@
         "going": "Đang tải",
         "done": "Đã tải {what}",
         "stopped": "Đã dừng tải"
+      },
+      "testArchive": {
+        "going": "Đang kiểm tra",
+        "stopped": "Đã dừng kiểm tra"
       },
       "paused": "Tạm dừng",
       "waiting": "Đang chờ",

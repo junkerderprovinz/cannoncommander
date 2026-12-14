@@ -231,16 +231,62 @@ describe('the fetch window', () => {
   });
 });
 
+const labels = () => top().foot.filter((f) => f.label).map((f) => f.label);
+
 describe('the archive test', () => {
-  it('keeps its own window with its rows and opens no other', async () => {
-    const started = vi.spyOn(ops, 'startJob').mockResolvedValue(job('testArchive'));
+  async function testing() {
+    const started = vi.spyOn(ops, 'startJob').mockResolvedValue(job('testArchive', { name: 'Urlaub.zip' }));
     pick('Urlaub.zip');
     run('testArchive');
     const w = top();
     await vi.waitFor(() => expect(started).toHaveBeenCalled());
     await settle();
+    return w;
+  }
+  const tested = (a: object) => useJobs().upsert(job('testArchive', { state: 'done', result: { archives: [{ path: HERE + '/Urlaub.zip', members: 3, ...a }] } }));
+
+  it('keeps its own window with its rows and opens no other', async () => {
+    const w = await testing();
     expect(winStack).toEqual([w]);
     expect(w.props).toHaveProperty('st');
     expect(toasts.filter((t) => t.kind === 'ok')).toHaveLength(0);
+  });
+
+  it('shows the archive on its way to the check, with the background, a cancel and the pause in its foot', async () => {
+    const w = await testing();
+    expect(w.house).toBe('route');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Wird getestet');
+    expect(el.querySelectorAll('#at-list .at-row')).toHaveLength(1);
+    expect(labels()).toEqual(['Im Hintergrund', 'Abbrechen', 'Anhalten']);
+  });
+
+  it('says the archive is fine once the test is through', async () => {
+    await testing();
+    const el = await body();
+    tested({ ok: true });
+    await nextTick();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Das Archiv ist in Ordnung');
+    expect(el.querySelector('.house-end:last-child [data-part="seal"]')).not.toBeNull();
+    expect(labels()).toEqual(['Schließen']);
+  });
+
+  it('marks where a damaged archive broke and that it stays red in the list', async () => {
+    await testing();
+    const el = await body();
+    tested({ ok: false, damage: { reason: 'CRC falsch', entry: 'a.jpg' } });
+    await nextTick();
+    expect(el.querySelector('.house-head')!.textContent).toBe('1 Archiv ist defekt');
+    expect(el.querySelector('.house-sub')!.textContent).toBe('Defekte Archive bleiben in der Liste rot markiert');
+    expect(el.querySelector('.house-break')).not.toBeNull();
+  });
+
+  it('tests again from its foot after the job failed', async () => {
+    await testing();
+    const again = vi.spyOn(ops, 'startJob').mockResolvedValue(job('testArchive'));
+    useJobs().upsert(job('testArchive', { state: 'failed', error: 'weg' }));
+    expect(labels()).toEqual(['Schließen', 'Wiederholen']);
+    press('Wiederholen');
+    await vi.waitFor(() => expect(again).toHaveBeenCalled());
   });
 });

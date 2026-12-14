@@ -35,6 +35,7 @@
     "testMany": {
       "other": "압축 파일 {n}개 검사"
     },
+    "checked": "확인됨",
     "name": "이름",
     "format": "형식",
     "formatTip": "zip은 추가 프로그램 없이 어느 시스템에서나 열립니다. tar.zst는 가장 빠르고 권한과 소유자를 유지합니다. 7z는 가장 작게 압축합니다. rar는 서버에 rar 프로그램이 있어야 합니다.",
@@ -79,7 +80,6 @@
     },
     "pickArchive": "먼저 압축 파일을 고르세요",
     "pickArchives": "먼저 ZIP, 7z, RAR, TAR 같은 압축 파일을 하나 이상 고르세요",
-    "checking": "검사 중",
     "oneOk": "압축 파일에 문제가 없습니다",
     "allOk": "모든 압축 파일에 문제가 없습니다",
     "broken": {
@@ -87,7 +87,6 @@
     },
     "everyMember": "압축 파일 안의 모든 파일을 읽지만 아무것도 풀지 않습니다",
     "stayRed": "손상된 압축 파일은 목록에서 빨간색으로 계속 표시됩니다",
-    "fine": "문제 없음",
     "states": {
       "waiting": "대기 중",
       "testing": "검사 중",
@@ -2280,6 +2279,10 @@
         "going": "가져오는 중",
         "done": "{what} 가져옴",
         "stopped": "가져오기 중단됨"
+      },
+      "testArchive": {
+        "going": "테스트 중",
+        "stopped": "테스트 중단됨"
       },
       "paused": "일시 정지됨",
       "waiting": "대기 중",

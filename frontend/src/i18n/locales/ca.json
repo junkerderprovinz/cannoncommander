@@ -43,6 +43,7 @@
       "many": "Prova {n} arxius",
       "other": "Prova {n} arxius"
     },
+    "checked": "Comprovat",
     "name": "Nom",
     "format": "Format",
     "formatTip": "El zip s'obre a qualsevol sistema sense programes addicionals. El tar.zst és el més ràpid i conserva els permisos i els propietaris. El 7z és el que més comprimeix. El rar necessita el programa rar al servidor.",
@@ -93,7 +94,6 @@
     },
     "pickArchive": "Trieu primer un arxiu",
     "pickArchives": "Trieu primer un o més arxius, per exemple ZIP, 7z, RAR o TAR",
-    "checking": "S'està comprovant",
     "oneOk": "L'arxiu està bé",
     "allOk": "Tots els arxius estan bé",
     "broken": {
@@ -103,7 +103,6 @@
     },
     "everyMember": "Es llegeix cada fitxer de l'arxiu, no s'extreu res",
     "stayRed": "Els arxius malmesos continuen marcats en vermell a la llista",
-    "fine": "Res a dir",
     "states": {
       "waiting": "en espera",
       "testing": "comprovant",
@@ -2430,6 +2429,10 @@
         "going": "Carregant",
         "done": "{what} carregat",
         "stopped": "Càrrega aturada"
+      },
+      "testArchive": {
+        "going": "Provant",
+        "stopped": "Prova aturada"
       },
       "paused": "En pausa",
       "waiting": "En espera",

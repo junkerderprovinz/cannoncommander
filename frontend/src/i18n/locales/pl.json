@@ -47,6 +47,7 @@
       "many": "Testuj {n} archiwów",
       "other": "Testuj {n} archiwum"
     },
+    "checked": "Sprawdzono",
     "name": "Nazwa",
     "format": "Format",
     "formatTip": "zip otworzy każdy system bez dodatkowego programu. tar.zst jest najszybszy i zachowuje uprawnienia i właścicieli. 7z pakuje najmocniej. rar wymaga programu rar na serwerze.",
@@ -100,7 +101,6 @@
     },
     "pickArchive": "Najpierw wybierz archiwum",
     "pickArchives": "Najpierw wybierz jedno lub więcej archiwów, np. ZIP, 7z, RAR lub TAR",
-    "checking": "Sprawdzanie",
     "oneOk": "Archiwum jest w porządku",
     "allOk": "Wszystkie archiwa są w porządku",
     "broken": {
@@ -111,7 +111,6 @@
     },
     "everyMember": "Sprawdzany jest każdy plik w archiwum, nic nie jest rozpakowywane",
     "stayRed": "Uszkodzone archiwa pozostają na liście oznaczone na czerwono",
-    "fine": "Wszystko w porządku",
     "states": {
       "waiting": "czeka",
       "testing": "sprawdza",
@@ -2505,6 +2504,10 @@
         "going": "Pobieranie",
         "done": "Pobrano {what}",
         "stopped": "Pobieranie przerwane"
+      },
+      "testArchive": {
+        "going": "Testowanie",
+        "stopped": "Test przerwany"
       },
       "paused": "Wstrzymane",
       "waiting": "Czeka",

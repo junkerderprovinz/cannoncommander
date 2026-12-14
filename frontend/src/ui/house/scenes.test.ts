@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { checked, type End, end, FORMS, made, NAMED, pile, scene, SCENES } from './scenes';
 
 const parse = (svg: string) => new DOMParser().parseFromString(svg, 'text/html').querySelector('svg')!;
-const ENDS: End[] = ['sheets', 'sheet', 'folder', 'bin', 'void', 'zip', 'disk', 'cloud', 'phone', 'computer'];
+const ENDS: End[] = ['sheets', 'sheet', 'folder', 'bin', 'void', 'zip', 'disk', 'cloud', 'phone', 'computer', 'shield'];
 
 describe('the pictures of the house windows', () => {
   it('draws every end of a route and every scene in the colours of the theme', () => {

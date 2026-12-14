@@ -39,6 +39,7 @@
       "one": "Testaa {n} arkisto",
       "other": "Testaa {n} arkistoa"
     },
+    "checked": "Tarkistettu",
     "name": "Nimi",
     "format": "Muoto",
     "formatTip": "zip aukeaa kaikissa järjestelmissä ilman lisäohjelmaa. tar.zst on nopein ja säilyttää oikeudet ja omistajat. 7z pakkaa pienimmäksi. rar vaatii rar-ohjelman palvelimelle.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Valitse ensin arkisto",
     "pickArchives": "Valitse ensin yksi tai useampi arkisto, esimerkiksi ZIP, 7z, RAR tai TAR",
-    "checking": "Testataan",
     "oneOk": "Arkisto on kunnossa",
     "allOk": "Kaikki arkistot ovat kunnossa",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Jokainen arkiston tiedosto luetaan, mitään ei pureta",
     "stayRed": "Vioittuneet arkistot jäävät listaan punaisella merkittyinä",
-    "fine": "Ei huomautettavaa",
     "states": {
       "waiting": "odottaa",
       "testing": "testataan",
@@ -2355,6 +2354,10 @@
         "going": "Ladataan",
         "done": "{what} ladattu",
         "stopped": "Lataus keskeytyi"
+      },
+      "testArchive": {
+        "going": "Testataan",
+        "stopped": "Testi keskeytyi"
       },
       "paused": "Keskeytetty",
       "waiting": "Odottaa",

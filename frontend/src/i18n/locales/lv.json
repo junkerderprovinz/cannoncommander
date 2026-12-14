@@ -43,6 +43,7 @@
       "one": "Pārbaudīt {n} arhīvu",
       "other": "Pārbaudīt {n} arhīvus"
     },
+    "checked": "Pārbaudīts",
     "name": "Nosaukums",
     "format": "Formāts",
     "formatTip": "zip atveras jebkurā sistēmā bez papildu programmas. tar.zst ir visātrākais un saglabā tiesības un īpašniekus. 7z saspiež vismazāk. rar vajag rar programmu serverī.",
@@ -93,7 +94,6 @@
     },
     "pickArchive": "Vispirms izvēlies arhīvu",
     "pickArchives": "Vispirms izvēlies vienu vai vairākus arhīvus, piemēram, ZIP, 7z, RAR vai TAR",
-    "checking": "Pārbauda",
     "oneOk": "Arhīvs ir kārtībā",
     "allOk": "Visi arhīvi ir kārtībā",
     "broken": {
@@ -103,7 +103,6 @@
     },
     "everyMember": "Pārbauda katru arhīva failu, nekas netiek izpakots",
     "stayRed": "Bojātie arhīvi sarakstā paliek atzīmēti sarkanā krāsā",
-    "fine": "Nav ko iebilst",
     "states": {
       "waiting": "gaida",
       "testing": "pārbauda",
@@ -2430,6 +2429,10 @@
         "going": "Lejupielādē",
         "done": "{what} lejupielādēts",
         "stopped": "Lejupielāde apturēta"
+      },
+      "testArchive": {
+        "going": "Pārbauda",
+        "stopped": "Pārbaude apturēta"
       },
       "paused": "Pauzēts",
       "waiting": "Gaida",

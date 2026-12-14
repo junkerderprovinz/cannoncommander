@@ -43,6 +43,7 @@
       "few": "Provjeri {n} arhive",
       "other": "Provjeri {n} arhiva"
     },
+    "checked": "Provjereno",
     "name": "Naziv",
     "format": "Format",
     "formatTip": "zip se otvara na svakom sustavu bez dodatnog programa. tar.zst je najbrži i čuva dozvole i vlasnike. 7z pakira najmanje. Za rar je na poslužitelju potreban program rar.",
@@ -93,7 +94,6 @@
     },
     "pickArchive": "Najprije odaberite arhivu",
     "pickArchives": "Najprije odaberite jednu ili više arhiva, npr. ZIP, 7z, RAR ili TAR",
-    "checking": "Provjerava se",
     "oneOk": "Arhiva je u redu",
     "allOk": "Sve su arhive u redu",
     "broken": {
@@ -103,7 +103,6 @@
     },
     "everyMember": "Provjerava se svaka datoteka u arhivi, ništa se ne raspakirava",
     "stayRed": "Oštećene arhive ostaju označene crveno na popisu",
-    "fine": "Nema primjedbi",
     "states": {
       "waiting": "čeka",
       "testing": "provjerava",
@@ -2430,6 +2429,10 @@
         "going": "Učitava se",
         "done": "{what} učitano",
         "stopped": "Učitavanje zaustavljeno"
+      },
+      "testArchive": {
+        "going": "Testira se",
+        "stopped": "Test zaustavljen"
       },
       "paused": "Pauzirano",
       "waiting": "Čeka",

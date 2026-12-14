@@ -43,6 +43,7 @@
       "many": "Testar {n} arquivos",
       "other": "Testar {n} arquivos"
     },
+    "checked": "Verificado",
     "name": "Nome",
     "format": "Formato",
     "formatTip": "O zip abre em qualquer sistema sem programas extra. O tar.zst é o mais rápido e mantém permissões e proprietários. O 7z é o que mais comprime. O rar precisa do programa rar no servidor.",
@@ -93,7 +94,6 @@
     },
     "pickArchive": "Escolha primeiro um arquivo",
     "pickArchives": "Escolha primeiro um ou mais arquivos, por exemplo ZIP, 7z, RAR ou TAR",
-    "checking": "A verificar",
     "oneOk": "O arquivo está em ordem",
     "allOk": "Todos os arquivos estão em ordem",
     "broken": {
@@ -103,7 +103,6 @@
     },
     "everyMember": "Cada ficheiro do arquivo é lido, nada é extraído",
     "stayRed": "Os arquivos danificados ficam marcados a vermelho na lista",
-    "fine": "Nada a apontar",
     "states": {
       "waiting": "em espera",
       "testing": "a verificar",
@@ -2430,6 +2429,10 @@
         "going": "A carregar",
         "done": "{what} carregado",
         "stopped": "Carregamento interrompido"
+      },
+      "testArchive": {
+        "going": "A testar",
+        "stopped": "Teste interrompido"
       },
       "paused": "Em pausa",
       "waiting": "Em espera",

@@ -77,6 +77,7 @@
     "split": { "going": "Wird geteilt", "done": "{what} geteilt", "stopped": "Teilen abgebrochen" },
     "combine": { "going": "Wird zusammengefügt", "done": "{what} zusammengefügt", "stopped": "Zusammenfügen abgebrochen" },
     "fetchUrl": { "going": "Wird geladen", "done": "{what} geladen", "stopped": "Laden abgebrochen" },
+    "testArchive": { "going": "Wird getestet", "stopped": "Test abgebrochen" },
     "paused": "Angehalten",
     "waiting": "Wartet",
     "took": "{what} in {took}"

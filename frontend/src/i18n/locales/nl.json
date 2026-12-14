@@ -39,6 +39,7 @@
       "one": "{n} archief testen",
       "other": "{n} archieven testen"
     },
+    "checked": "Gecontroleerd",
     "name": "Naam",
     "format": "Formaat",
     "formatTip": "zip opent op elk systeem zonder extra programma. tar.zst is het snelst en behoudt rechten en eigenaars. 7z pakt het kleinst. rar heeft het programma rar op de server nodig.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Kies eerst een archief",
     "pickArchives": "Kies eerst een of meer archieven, zoals ZIP, 7z, RAR of TAR",
-    "checking": "Wordt getest",
     "oneOk": "Het archief is in orde",
     "allOk": "Alle archieven zijn in orde",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Elk bestand in het archief wordt gelezen, er wordt niets uitgepakt",
     "stayRed": "Beschadigde archieven blijven rood gemarkeerd in de lijst",
-    "fine": "Niets op aan te merken",
     "states": {
       "waiting": "wacht",
       "testing": "test",
@@ -2355,6 +2354,10 @@
         "going": "Bezig met laden",
         "done": "{what} geladen",
         "stopped": "Laden gestopt"
+      },
+      "testArchive": {
+        "going": "Bezig met testen",
+        "stopped": "Test gestopt"
       },
       "paused": "Gepauzeerd",
       "waiting": "Wacht",

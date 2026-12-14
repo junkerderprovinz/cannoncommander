@@ -39,6 +39,7 @@
       "one": "Prófa {n} safnskrá",
       "other": "Prófa {n} safnskrár"
     },
+    "checked": "Prófað",
     "name": "Heiti",
     "format": "Snið",
     "formatTip": "zip opnast á öllum kerfum án aukaforrits. tar.zst er hraðast og heldur heimildum og eigendum. 7z þjappar mest. rar þarf forritið rar á þjóninum.",
@@ -86,7 +87,6 @@
     },
     "pickArchive": "Veldu fyrst safnskrá",
     "pickArchives": "Veldu fyrst eina eða fleiri safnskrár, til dæmis ZIP, 7z, RAR eða TAR",
-    "checking": "Prófa",
     "oneOk": "Safnskráin er í lagi",
     "allOk": "Allar safnskrárnar eru í lagi",
     "broken": {
@@ -95,7 +95,6 @@
     },
     "everyMember": "Hver skrá í safnskránni er lesin, ekkert er afþjappað",
     "stayRed": "Skemmdar safnskrár verða áfram rauðmerktar í listanum",
-    "fine": "Ekkert athugavert",
     "states": {
       "waiting": "bíður",
       "testing": "prófar",
@@ -2355,6 +2354,10 @@
         "going": "Sækir",
         "done": "{what} sótt",
         "stopped": "Niðurhal stöðvað"
+      },
+      "testArchive": {
+        "going": "Prófar",
+        "stopped": "Prófun stöðvuð"
       },
       "paused": "Í hléi",
       "waiting": "Bíður",

@@ -148,7 +148,7 @@ function page(cx: number, cy: number) {
     + part('line', 2, pop(rect(x + w * 0.1, y + h * 0.56 - 3, w * 0.8, 10, 5, 'accent'), 'idle'));
 }
 
-export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet' | 'cloud' | 'phone' | 'computer';
+export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet' | 'cloud' | 'phone' | 'computer' | 'shield';
 
 /** One end of a route, as a tile picture. */
 export function end(kind: End, n = 3) {
@@ -162,6 +162,7 @@ export function end(kind: End, n = 3) {
     case 'cloud': return picture(BOX, part('cloud', 1, kit('cloud', 60, 50, 100)));
     case 'phone': return picture(BOX, part('phone', 1, phone(60, 48, 78)));
     case 'computer': return picture(BOX, part('computer', 1, kit('computer', 60, 48, 92)));
+    case 'shield': return picture(BOX, part('shield', 1, shield(60, 48, 70)));
     case 'void': return picture(BOX, part('gone', 1, pop(badge(60, 48, 26, 'cross', 'stone'))) + part('sparks', 2, pop(glint(30, 26, 8) + glint(94, 22, 6) + glint(98, 74, 7) + glint(24, 72, 5), 'twinkle')));
   }
 }
