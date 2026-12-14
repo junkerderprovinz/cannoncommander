@@ -3,7 +3,12 @@
 .own-art {
   --art-stone: color-mix(in oklab, var(--stone-surface3), var(--stone-text) 20%);
   --art-stone-shade: color-mix(in oklab, var(--art-stone) 62%, var(--art-deep));
+  /* Dry straw for the tumbleweed: the accent faded into the stone, so it follows both through every colour mode. */
+  --art-straw: color-mix(in oklab, var(--art-accent) 42%, var(--art-stone));
+  --art-straw-shade: color-mix(in oklab, var(--art-straw) 62%, var(--art-deep));
 }
+.glim-art-fill-straw { fill: var(--art-straw); }
+.glim-art-fill-straw-shade { fill: var(--art-straw-shade); }
 /* An empty state's picture stands at a fraction of its drawing's size, so its accents drift further in the drawing's
    units to move as much on screen as GlimStone's own. */
 .glim-empty-art .glim-art-idle {

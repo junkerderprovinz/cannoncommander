@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeCanvas } from '@/testing/fakeCanvas';
 import type { Blast } from './burst';
+import { sheets } from '@/testing/motionCss';
 import { drop, salute, shardLayer, shatter, sparks, trace, tumble } from './fx';
 
 // The same numbers on every run, so a failure can be replayed.
@@ -85,14 +86,22 @@ describe('the pieces a level fires', () => {
     expect(pieces('fx-salute').length).toBe(21);
   });
 
-  it('rolls the tumbleweed as a woven ball, lit and shaded in the body tone with yellow twigs, and kicks up dust where it lands', () => {
+  it('rolls the tumbleweed as a nest of three broken straw rings, lit and shaded, and kicks up dust where it lands', () => {
     tumble(box(0, 0, 400, 80));
     const weed = document.querySelector('.fx-layer .fx-weed svg')!;
-    expect(weed.querySelectorAll('.glim-art-fill-stone')).toHaveLength(4);
-    expect(weed.querySelectorAll('.glim-art-fill-stone-shade')).toHaveLength(4);
-    expect(weed.querySelectorAll('.glim-art-fill-accent')).toHaveLength(2);
+    expect(weed.querySelectorAll('.glim-art-fill-straw')).toHaveLength(3);
+    expect(weed.querySelectorAll('.glim-art-fill-straw-shade')).toHaveLength(3);
+    expect(weed.querySelectorAll('.glim-art-fill-accent')).toHaveLength(1);
     expect(weed.querySelector('circle, [stroke]')).toBeNull();
     expect(document.querySelectorAll('.fx-layer .fx-weed-dust svg circle')).toHaveLength(3);
+  });
+
+  it('takes the straw of the tumbleweed from a role of the picture palette', () => {
+    const artCss = sheets().find((s) => s.file === 'ui/art/art.css')!.css;
+    for (const role of ['straw', 'straw-shade']) {
+      expect(artCss).toMatch(new RegExp(`--art-${role}:`));
+      expect(artCss).toMatch(new RegExp(`\\.glim-art-fill-${role} \\{ fill: var\\(--art-${role}\\); \\}`));
+    }
   });
 
   it('throws sparks out from the middle of a finished job, each its own way, and none where the level has none', () => {
