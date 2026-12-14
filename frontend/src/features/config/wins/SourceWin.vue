@@ -6,8 +6,11 @@ import { admin, exists, type Source } from '@/api/admin';
 import { toast } from '@/core/toast';
 import { cancelBtn, type WinEntry } from '@/core/windows';
 import { attempt, c, fail, stepFoot } from '@/features/config/shared';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 
-const props = defineProps<{ win: WinEntry; source: Source | null; all: Source[]; saved: () => void }>();
+const props = defineProps<{ win: WinEntry; source: Source | null; all: Source[]; saved: () => void; close?: () => void }>();
+const art = scene('source');
 const s = props.source;
 const name = ref(s?.name ?? ''), path = ref(s?.path ?? '/mnt/user');
 const readOnly = ref(s?.readOnly ?? false), indexed = ref(s?.indexed ?? true), skipHidden = ref(s?.skipHidden !== false);
@@ -46,18 +49,20 @@ onMounted(() => stepFoot(props.win, [cancelBtn(), { label: s ? c('save') : c('ad
 </script>
 
 <template>
-  <SubCard>
-    <FieldRowGroup>
-      <FieldRow :label="c('sources.name')"><TextField id="a-sname" ref="nameEl" v-model="name" :placeholder="c('sources.namePh')" width="medium" /></FieldRow>
-      <FieldRow :label="c('sources.folder')"><PathField ref="pathEl" v-model="path" v-bind="pathField('a-spath')" /></FieldRow>
-    </FieldRowGroup>
-  </SubCard>
-  <SubCard>
-    <FieldRow :label="c('sources.readOnly')" :hint="c('sources.readOnlyTip')"><Toggle v-model="readOnly" /></FieldRow>
-    <FieldRow :label="c('sources.indexIt')" :hint="c('sources.indexItTip')"><Toggle v-model="indexed" /></FieldRow>
-    <FieldRow :label="c('sources.skipHidden')" :hint="c('sources.skipHiddenTip')"><Toggle v-model="skipHidden" /></FieldRow>
-  </SubCard>
-  <SubCard :title="c('sources.exclude')" :hint="c('sources.excludeTip')">
-    <TextArea id="a-sex" v-model="exclude" rows="3" spellcheck="false" placeholder="*.tmp" />
-  </SubCard>
+  <HouseBody :head="s ? s.name : c('sources.add')" :sub="c('sources.sub')" :art="art" layout="form" :close="close">
+    <SubCard>
+      <FieldRowGroup>
+        <FieldRow :label="c('sources.name')"><TextField id="a-sname" ref="nameEl" v-model="name" :placeholder="c('sources.namePh')" width="medium" /></FieldRow>
+        <FieldRow :label="c('sources.folder')"><PathField ref="pathEl" v-model="path" v-bind="pathField('a-spath')" /></FieldRow>
+      </FieldRowGroup>
+    </SubCard>
+    <SubCard>
+      <FieldRow :label="c('sources.readOnly')" :hint="c('sources.readOnlyTip')"><Toggle v-model="readOnly" /></FieldRow>
+      <FieldRow :label="c('sources.indexIt')" :hint="c('sources.indexItTip')"><Toggle v-model="indexed" /></FieldRow>
+      <FieldRow :label="c('sources.skipHidden')" :hint="c('sources.skipHiddenTip')"><Toggle v-model="skipHidden" /></FieldRow>
+    </SubCard>
+    <SubCard :title="c('sources.exclude')" :hint="c('sources.excludeTip')">
+      <TextArea id="a-sex" v-model="exclude" rows="3" spellcheck="false" placeholder="*.tmp" />
+    </SubCard>
+  </HouseBody>
 </template>

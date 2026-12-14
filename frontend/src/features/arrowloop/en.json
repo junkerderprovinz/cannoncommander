@@ -1,5 +1,6 @@
 {
   "title": "Plan in ArrowLoop",
+  "sub": "ArrowLoop then syncs the two folders on a schedule.",
   "name": "Name",
   "nameTip": "ArrowLoop takes direction, comparison and mirroring as they are set here, and keeps the log.",
   "to": "{left} to {right}",

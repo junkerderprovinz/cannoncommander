@@ -34,6 +34,6 @@ export default function setup() {
       offer = null;
       return;
     }
-    win({ title: t('install.title'), body: InstallBody, foot: [{ start: t('install.notOffered') }] });
+    win({ title: t('install.title'), house: 'form', body: InstallBody, foot: [{ start: t('install.notOffered') }] });
   } });
 }

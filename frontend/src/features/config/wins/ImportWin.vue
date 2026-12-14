@@ -6,8 +6,11 @@ import { admin, exists, listDir } from '@/api/admin';
 import { toast } from '@/core/toast';
 import { cancelBtn, type WinEntry } from '@/core/windows';
 import { c, fail, stepFoot } from '@/features/config/shared';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 
-const props = defineProps<{ win: WinEntry }>();
+const props = defineProps<{ win: WinEntry; close?: () => void }>();
+const art = scene('import');
 const EXPORTS = '/mnt/user/appdata/cannoncommander/exports';
 const file = ref(''), users = ref(true);
 const at = (sel: string) => props.win.el?.querySelector(sel) ?? null;
@@ -31,10 +34,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <SubCard>
-    <FieldRowGroup>
-      <FieldRow :label="c('picker.file')" :hint="c('app.importFileTip')"><PathField v-model="file" :placeholder="`${EXPORTS}/…json`" v-bind="pathField('a-imfile', ['json'])" /></FieldRow>
-      <FieldRow :label="c('app.takeUsers')" :hint="c('app.takeUsersTip')"><Toggle v-model="users" /></FieldRow>
-    </FieldRowGroup>
-  </SubCard>
+  <HouseBody :head="c('app.importTitle')" :sub="c('app.importSub')" :art="art" layout="form" :close="close">
+    <SubCard>
+      <FieldRowGroup>
+        <FieldRow :label="c('picker.file')" :hint="c('app.importFileTip')"><PathField v-model="file" :placeholder="`${EXPORTS}/…json`" v-bind="pathField('a-imfile', ['json'])" /></FieldRow>
+        <FieldRow :label="c('app.takeUsers')" :hint="c('app.takeUsersTip')"><Toggle v-model="users" /></FieldRow>
+      </FieldRowGroup>
+    </SubCard>
+  </HouseBody>
 </template>

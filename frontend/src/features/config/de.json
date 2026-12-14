@@ -62,7 +62,7 @@
     "refresh": "Aktualisieren", "live": "Liste von selbst aktualisieren", "liveTip": "Ändern andere Programme Dateien im offenen Ordner, etwa ein Download-Client, erscheinen sie ohne Neu laden und leuchten kurz auf. Ist ein Fenster offen oder etwas markiert, wartet die Liste, bis du fertig bist."
   },
   "sources": {
-    "title": "Quellen", "add": "Quelle hinzufügen", "edit": "Quelle bearbeiten", "none": "Noch keine Quelle",
+    "title": "Quellen", "add": "Quelle hinzufügen", "edit": "Quelle bearbeiten", "none": "Noch keine Quelle", "sub": "Eine Quelle ist ein Ordner, den CannonCommander anzeigt.",
     "removeAsk": "{name} entfernen?", "removeSub": "Ihr Index geht mit, die Dateien in {path} bleiben auf dem Server.",
     "reading": "{name} wird neu eingelesen", "readingPill": "Liest ein", "indexed": "{name} ist eingelesen", "jobs": "Aufgaben", "files": { "one": "{n} Datei", "other": "{n} Dateien" }, "noIndex": "Kein Index",
     "readOnly": "Nur lesen", "readOnlyTip": "Niemand kann hier etwas ändern, löschen oder hochladen, auch Admins nicht.", "reindex": "Neu einlesen", "reindexAll": "Alle neu einlesen",
@@ -120,7 +120,7 @@
   },
   "roles": { "admin": "Admin", "user": "Nutzer", "readonly": "Nur lesen" },
   "users": {
-    "users": "Benutzer", "groups": "Gruppen", "add": "Benutzer anlegen", "edit": "Benutzer bearbeiten", "addGroup": "Gruppe anlegen", "editGroup": "Gruppe bearbeiten",
+    "users": "Benutzer", "groups": "Gruppen", "add": "Benutzer anlegen", "edit": "Benutzer bearbeiten", "addGroup": "Gruppe anlegen", "editGroup": "Gruppe bearbeiten", "sub": "Leg fest, was die Person sehen und ändern darf.", "groupSub": "Regeln für die Gruppe gelten für alle Mitglieder.",
     "nobody": "Noch niemand angelegt", "noGroups": "Noch keine Gruppe", "you": "Du", "never": "Noch nie angemeldet",
     "removeAsk": "{full} entfernen?", "removeSub": "Anmelden geht danach nicht mehr, die Dateien bleiben, wo sie sind.", "removeSubShares": "Die Anmeldung und {shares} enden, die Dateien bleiben, wo sie sind.", "removeGroupAsk": "Gruppe {name} entfernen?", "removeGroupSub": "Ihre Zugriffsregeln gehen mit, die Mitglieder bleiben als Benutzer.", "removeGroupSubEmpty": "Ihre Zugriffsregeln gehen mit, Mitglieder hat sie keine.",
     "signsInAs": "Meldet sich als {name} an.", "inGroups": "Gruppen: {groups}.", "withTwofa": "Mit Zwei-Faktor-Authentifizierung.",
@@ -149,7 +149,7 @@
     "savedPwEnded": "Gespeichert, das neue Passwort gilt und alle Zugänge sind beendet"
   },
   "rules": {
-    "title": "Regeln", "add": "Regel anlegen", "edit": "Regel bearbeiten", "none": "Keine Regeln, jeder sieht seinen ganzen Bereich", "added": "Regel angelegt", "removed": "Regel entfernt",
+    "title": "Regeln", "add": "Regel anlegen", "edit": "Regel bearbeiten", "none": "Keine Regeln, jeder sieht seinen ganzen Bereich", "added": "Regel angelegt", "removed": "Regel entfernt", "sub": "Eine Regel versteckt einen Pfad, gibt ihn nur zum Lesen frei oder erlaubt ihn.",
     "kind": { "hide": "Verbergen", "read": "Nur lesen", "allow": "Erlauben" },
     "up": "Nach oben, die erste passende Regel gilt", "down": "Nach unten", "everybody": "Alle", "group": "Gruppe {name}",
     "probe": "Regel prüfen", "who": "Wer", "path": "Pfad", "result": "Ergebnis", "resultTip": "Was diese Person an diesem Pfad sieht, nach ihrem Bereich, ihrer Rolle und den Regeln.",
@@ -163,7 +163,7 @@
     "readOnlySource": "Die ganze Quelle steht auf Nur lesen."
   },
   "shares": {
-    "title": "Freigaben", "share": "Freigabe", "none": "Keine Freigaben. Teilen kannst du über Datei, Freigeben.", "noExpiry": "Läuft nicht ab", "expired": "Abgelaufen", "password": "Passwort",
+    "title": "Freigaben", "share": "Freigabe", "none": "Keine Freigaben. Teilen kannst du über Datei, Freigeben.", "noExpiry": "Läuft nicht ab", "sub": "Stell ein, wie lange der Link gilt und ob er ein Passwort braucht.", "expired": "Abgelaufen", "password": "Passwort",
     "limit": { "one": "höchstens {n} Download", "other": "höchstens {n} Downloads" }, "views": { "one": "1 Aufruf", "other": "{n} Aufrufe" }, "copyLink": "Link kopieren", "revoke": "Widerrufen", "revoked": "Der Link zu {name} gilt nicht mehr",
     "link": "Link", "path": "Pfad", "created": "Erstellt", "createdBy": "{date} von {by}", "viewsLabel": "Aufrufe", "expires": "Läuft ab",
     "keep": "Wie bisher", "never": "nie", "never_": "Nie", "fromNow": { "one": "{n} Tag ab jetzt", "other": "{n} Tage ab jetzt" },
@@ -222,11 +222,11 @@
     "errors": "Nur Fehler", "normal": "Normal", "verbose": "Ausführlich", "running": "Läuft", "restart": "Neu starten", "restartAsk": "CannonCommander neu starten?",
     "restartText": "CannonCommander ist ein paar Sekunden nicht erreichbar und lädt die Seite danach neu.", "restartJobs": { "one": "Eine laufende Aufgabe bricht dabei ab.", "other": "{n} laufende Aufgaben brechen dabei ab." },
     "restarting": "CannonCommander startet neu", "back": "CannonCommander läuft wieder",
-    "exportTitle": "Einstellungen exportieren", "exportDirTip": "Der Server schreibt die Datei hierhin, nicht in die Downloads deines Browsers.", "fileName": "Dateiname",
+    "exportTitle": "Einstellungen exportieren", "exportSub": "Deine Einstellungen landen als Datei auf dem Server. Passwörter bleiben draußen.", "exportDirTip": "Der Server schreibt die Datei hierhin, nicht in die Downloads deines Browsers.", "fileName": "Dateiname",
     "exportName": "cannoncommander-einstellungen-{date}.json", "withUsers": "Benutzer, Gruppen und Regeln mitnehmen", "secrets": "Passwörter und Zugangsdaten", "stayOut": "Bleiben draußen",
     "secretsTip": "Passwörter, Tokens, Passkeys und die Zugangsdaten der Fernziele kommen nie in die Datei.", "endsJson": "Der Dateiname endet auf .json", "fileExists": "Diese Datei gibt es dort schon",
     "savedAt": "Gespeichert unter", "showFile": "Im Dateimanager zeigen",
-    "importTitle": "Einstellungen importieren", "importFileTip": "Eine Datei, die CannonCommander exportiert hat.", "takeUsers": "Benutzer, Gruppen und Regeln übernehmen",
+    "importTitle": "Einstellungen importieren", "importSub": "Hol deine Einstellungen aus einer exportierten Datei zurück.", "importFileTip": "Eine Datei, die CannonCommander exportiert hat.", "takeUsers": "Benutzer, Gruppen und Regeln übernehmen",
     "takeUsersTip": "Passwörter, Passkeys und Tokens bleiben hier, wie sie sind.", "noFile": "Diese Datei gibt es nicht", "notExport": "Das ist keine exportierte Einstellungsdatei",
     "imported": "Einstellungen aus {name} übernommen",
     "noAnswer": "GitHub hat gerade nicht geantwortet. Versuch es bitte später noch einmal",

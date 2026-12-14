@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<{
   full?: boolean;
   // A move leaves its source behind, so the source fades while the job runs.
   leaving?: boolean;
-  layout?: 'scene' | 'route' | 'name' | 'choice' | 'warn';
+  layout?: 'scene' | 'route' | 'name' | 'choice' | 'warn' | 'form';
   close?: () => void;
 }>(), { phase: 'ask', pct: 0, layout: 'scene' });
 

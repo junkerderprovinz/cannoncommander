@@ -1,5 +1,6 @@
 {
   "title": "In ArrowLoop planen",
+  "sub": "ArrowLoop gleicht die beiden Ordner danach regelmäßig ab.",
   "name": "Name",
   "nameTip": "ArrowLoop übernimmt Richtung, Vergleich und Spiegeln so, wie sie hier eingestellt sind, und führt das Protokoll.",
   "to": "{left} nach {right}",

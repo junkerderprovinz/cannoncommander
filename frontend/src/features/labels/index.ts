@@ -15,11 +15,11 @@ import Marks from './Marks.vue';
 import TagEditWin from './TagEditWin.vue';
 import TagsWin from './TagsWin.vue';
 
-export const editColours = () => win({ title: t('labels.colours.title'), body: ColoursWin });
-export const editTags = () => win({ title: t('labels.tags'), body: TagsWin });
+export const editColours = () => win({ title: t('labels.colours.title'), house: 'form', body: ColoursWin });
+export const editTags = () => win({ title: t('labels.tags'), house: 'form', body: TagsWin });
 export const editItemTags = (sel: Labelled[], folder: string) => win({
   title: sel.length === 1 ? t('labels.tagsFor', { name: sel[0]!.name }) : plural(sel.length, 'labels.tagsForN'),
-  body: TagEditWin, props: { sel, folder },
+  house: 'form', body: TagEditWin, props: { sel, folder },
 });
 
 // The row menu's colour and tag entries for the selection in a folder.

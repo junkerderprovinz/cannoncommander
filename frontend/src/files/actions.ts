@@ -97,7 +97,7 @@ export function registerFileActions() {
     const path = F.T().path, cur = Columns.shown(path), on = reactive(new Set(cur));
     const picked = () => [...cur.filter((id) => on.has(id)), ...[...on].filter((id) => !cur.includes(id))];
     win({
-      title: t('files.columnsTitle'), wide: true, body: ColumnsBody, props: { on },
+      title: t('files.columnsTitle'), wide: true, house: 'form', body: ColumnsBody, props: { on },
       foot: [
         { start: t('files.columnsHint') },
         { label: t('ctx.resetColumns'), g: 'IconRefresh', run: () => Columns.reset() },

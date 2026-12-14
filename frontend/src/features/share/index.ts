@@ -75,7 +75,7 @@ function shareMany(picked: Collected[], fromBasket = false) {
   const f = reactive(newForm('sammlung', false));
   const st = reactive({ title: t('share.suggest', { date: new Date(now()).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' }) }) });
   win({
-    title: t('share.together'), body: ManyBody, props: { items, f, st },
+    title: t('share.together'), house: 'form', body: ManyBody, props: { items, f, st },
     foot: [{ start: t('share.oneLink') }, cancelBtn(), { label: t('share.create'), g: 'IconLink', primary: true, run: (el) => {
       const name = st.title.trim();
       if (!name) { toast(t('share.nameIt'), 'warn'); el.querySelector<HTMLInputElement>('#cs-title')?.focus(); return false; }

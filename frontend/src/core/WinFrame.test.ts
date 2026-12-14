@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type App, createApp, h, nextTick } from 'vue';
 import WindowHost from './WindowHost.vue';
@@ -72,6 +74,16 @@ describe('a house window', () => {
     const card = document.querySelector('.glim-window')!;
     expect(card.classList.contains('win-house')).toBe(true);
     expect(card.classList.contains('win-house--choice')).toBe(true);
+  });
+
+  it('frames a form under its picture and keeps it wide when it lists much', async () => {
+    win({ title: 'Spalten', body: 'x', house: 'form', wide: true });
+    await nextTick();
+    const card = document.querySelector('.glim-window')!;
+    expect(card.classList.contains('win-house--form')).toBe(true);
+    expect(card.classList.contains('glim-window--wide')).toBe(true);
+    const css = readFileSync(join(__dirname, '..', 'ui', 'house', 'house.css'), 'utf8');
+    expect(css).toMatch(/:is\([^)]*\.win-house--form[^)]*\)\.glim-window--wide\s*\{[^}]*max-width:\s*60rem/);
   });
 });
 

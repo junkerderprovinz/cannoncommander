@@ -7,8 +7,11 @@ import { cancelBtn, type WinEntry } from '@/core/windows';
 import { byText, t } from '@/i18n';
 import { type Labelled, useLabels } from '@/stores/labels';
 import { stepFoot } from '@/features/config/shared';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 
-const props = defineProps<{ win: WinEntry; sel: Labelled[]; folder: string }>();
+const props = defineProps<{ win: WinEntry; sel: Labelled[]; folder: string; close?: () => void }>();
+const art = scene('tagedit');
 const labels = useLabels();
 const all = labels.tags.map((x) => x.name);
 const has = (tag: string) => props.sel.every((k) => (labels.of(k, props.folder).tags || []).includes(tag));
@@ -34,11 +37,13 @@ onMounted(() => stepFoot(props.win, [cancelBtn(), { label: t('labels.take'), g: 
 </script>
 
 <template>
-  <SubCard>
-    <FieldRow :label="t('labels.tag')" :hint="t('labels.tagTip')"><TextField id="newtag" v-model="fresh" :placeholder="t('labels.tagPh')" autocomplete="off" width="medium" @keydown.enter.prevent="add" /></FieldRow>
-    <div id="tags" class="tagchips">
-      <span v-for="tag in chosen" :key="'on' + tag" class="tagchip on">#{{ tag }}<button class="x" :data-untag="tag" :data-tip="t('labels.untag')" :aria-label="t('labels.removeName', { name: tag })" @click="picked.delete(tag)"><G n="IconClose" /></button></span>
-      <button v-for="tag in others" :key="tag" class="tagchip" :data-tag="tag" :data-tip="t('labels.addTag')" @click="picked.add(tag)">#{{ tag }}</button>
-    </div>
-  </SubCard>
+  <HouseBody :head="win.title" :art="art" layout="form" :close="close">
+    <SubCard>
+      <FieldRow :label="t('labels.tag')" :hint="t('labels.tagTip')"><TextField id="newtag" v-model="fresh" :placeholder="t('labels.tagPh')" autocomplete="off" width="medium" @keydown.enter.prevent="add" /></FieldRow>
+      <div id="tags" class="tagchips">
+        <span v-for="tag in chosen" :key="'on' + tag" class="tagchip on">#{{ tag }}<button class="x" :data-untag="tag" :data-tip="t('labels.untag')" :aria-label="t('labels.removeName', { name: tag })" @click="picked.delete(tag)"><G n="IconClose" /></button></span>
+        <button v-for="tag in others" :key="tag" class="tagchip" :data-tag="tag" :data-tip="t('labels.addTag')" @click="picked.add(tag)">#{{ tag }}</button>
+      </div>
+    </SubCard>
+  </HouseBody>
 </template>

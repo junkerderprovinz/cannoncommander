@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { Select } from '@glimstone/vue/Select';
-import { Checkbox, FieldRow, GlyphTile, Pill, SubCard, TextField, Toggle } from '@glimstone/vue';
+import { Checkbox, FieldRow, Pill, SubCard, TextField, Toggle } from '@glimstone/vue';
 // Eigenschaften und Rechte: what the selection is, who owns it, and the nine rights as boxes and as a number.
 import { computed, ref, watch } from 'vue';
 import type { Item } from '@/api/client';
 import { extend } from '@/core/extend';
 import { fmtSize, fmtTime } from '@/core/format';
-import { ext, kindOf, glyphComponent, glyphOf } from '@/core/glyphs';
+import { ext, kindOf } from '@/core/glyphs';
 import { Render } from '@/core/Render';
 import { t } from '@/i18n';
 import CopyBtn from '@/ui/CopyBtn.vue';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 import { plural, pressPrimary, selectOptions } from '@/ui/kit';
 
 export interface PropsState {
@@ -18,7 +20,8 @@ export interface PropsState {
   size: number; files: number; dirs: number; counted: boolean; label: string;
   win: boolean; flags: Record<string, boolean>; flagsAt: Record<string, boolean>;
 }
-const props = defineProps<{ st: PropsState }>();
+const props = defineProps<{ st: PropsState; close?: () => void }>();
+const art = scene('props');
 const st = props.st;
 const one = computed(() => (st.nodes.length === 1 ? st.nodes[0]! : null));
 const anyDir = st.nodes.some((k) => k.dir && !k.link);
@@ -61,48 +64,49 @@ const symbolic = computed(() => (one.value?.dir ? 'd' : '-') + [...st.mode.slice
 </script>
 
 <template>
-  <div class="bk-phead"><GlyphTile v-if="one" :glyph="glyphComponent(glyphOf(one))" ground :quiet="!one.dir" /><GlyphTile v-else :glyph="glyphComponent('IconFiles')" ground quiet /><span class="bk-name">{{ title }}</span></div>
-  <div class="bk-grid2 bk-top" @keydown.enter="pressPrimary">
-    <SubCard :title="t('props.general')" class="bk-form">
-      <template v-if="one">
-        <FieldRow :label="t('props.kind')"><span class="bk-val">{{ typeOf(one) }}</span></FieldRow>
-        <FieldRow :label="t('props.place')"><span class="bk-val bk-pathv"><span class="bk-path mono" :title="st.paths[0]"><bdi>{{ st.paths[0] }}</bdi></span><CopyBtn :text="st.paths[0]!" :tip="t('props.copyPath')" /></span></FieldRow>
-        <FieldRow v-if="one.link || one.shortcut?.target" :label="t('props.pointsTo')"><span class="bk-val bk-pathv"><span class="bk-path mono"><bdi>{{ one.link || one.shortcut?.target }}</bdi></span><CopyBtn :text="(one.link || one.shortcut?.target)!" :tip="t('props.copyTarget')" /></span></FieldRow>
-        <FieldRow :label="t('props.size')"><span class="bk-val glim-num" :data-tip="bytes">{{ sizeText }}</span></FieldRow>
-        <FieldRow :label="t('props.changed')"><span class="bk-val glim-num">{{ fmtTime(one.time) }}</span></FieldRow>
-        <FieldRow v-if="one.btime" :label="t('props.created')"><span class="bk-val glim-num">{{ fmtTime(one.btime) }}</span></FieldRow>
-      </template>
-      <template v-else>
-        <FieldRow :label="t('props.selection')"><span class="bk-val">{{ plural(st.nodes.length, 'ui.objects') }}</span></FieldRow>
-        <FieldRow :label="t('props.place')"><span class="bk-val bk-pathv"><span class="bk-path mono"><bdi>{{ st.dir }}</bdi></span><CopyBtn :text="st.paths.join('\n')" :tip="t('props.copyPaths')" /></span></FieldRow>
-        <FieldRow :label="t('props.size')"><span class="bk-val glim-num" :data-tip="bytes">{{ sizeText }}</span></FieldRow>
-        <FieldRow :label="t('props.lastChanged')"><span class="bk-val glim-num">{{ fmtTime(newest) }}</span></FieldRow>
-      </template>
-    </SubCard>
-    <SubCard v-if="st.win" :title="t('props.owning')" class="bk-form">
-      <FieldRow :label="t('props.owner')"><span id="r-owner" class="bk-val">{{ st.owner }}</span></FieldRow>
-      <FieldRow :label="t('props.inside')" :hint="anyDir ? t('props.insideFlagsTip') : t('props.onlyDirs')"><Toggle id="r-rec" v-model="st.rec" :disabled="!anyDir || st.ro" /></FieldRow>
-    </SubCard>
-    <SubCard v-else :title="t('props.owning')" class="bk-form">
-      <FieldRow :label="t('props.owner')" :hint="t('props.ownerTip')"><span class="bk-idf"><Select id="r-owner" v-model="st.owner" :trigger-attrs="{ 'data-val': st.owner }" :disabled="st.ro" :options="selectOptions(owners)" /><Pill id="r-uid" class="glim-num">{{ idOf(st.uids, st.owner, 'UID') }}</Pill></span></FieldRow>
-      <FieldRow :label="t('props.group')"><span class="bk-idf"><Select id="r-group" v-model="st.group" :trigger-attrs="{ 'data-val': st.group }" :disabled="st.ro" :options="selectOptions(groups)" /><Pill id="r-gid" class="glim-num">{{ idOf(st.gids, st.group, 'GID') }}</Pill></span></FieldRow>
-      <FieldRow :label="t('props.inside')" :hint="anyDir ? t('props.insideTip') : t('props.onlyDirs')"><Toggle id="r-rec" v-model="st.rec" :disabled="!anyDir || st.ro" /></FieldRow>
-    </SubCard>
-  </div>
-  <template v-if="one && !st.ro"><Render v-for="(well, n) in extend.propsWells" :key="n" :node="well(st.paths[0]!)" /></template>
-  <SubCard v-if="st.win" class="bk-form"><div class="bk-tools"><span class="glim-eyebrow">{{ t('props.attributes') }}</span></div>
-    <div class="bk-flags">
-      <Checkbox v-for="f in FLAGS" :key="f" v-model="st.flags[f]" :data-bk-flag="f" :label="t(`props.flags.${f}`)" :disabled="st.ro" />
+  <HouseBody :head="title" :sub="one ? typeOf(one) : undefined" :art="art" layout="form" :close="close">
+    <div class="bk-grid2 bk-top" @keydown.enter="pressPrimary">
+      <SubCard :title="t('props.general')" class="bk-form">
+        <template v-if="one">
+          <FieldRow :label="t('props.kind')"><span class="bk-val">{{ typeOf(one) }}</span></FieldRow>
+          <FieldRow :label="t('props.place')"><span class="bk-val bk-pathv"><span class="bk-path mono" :title="st.paths[0]"><bdi>{{ st.paths[0] }}</bdi></span><CopyBtn :text="st.paths[0]!" :tip="t('props.copyPath')" /></span></FieldRow>
+          <FieldRow v-if="one.link || one.shortcut?.target" :label="t('props.pointsTo')"><span class="bk-val bk-pathv"><span class="bk-path mono"><bdi>{{ one.link || one.shortcut?.target }}</bdi></span><CopyBtn :text="(one.link || one.shortcut?.target)!" :tip="t('props.copyTarget')" /></span></FieldRow>
+          <FieldRow :label="t('props.size')"><span class="bk-val glim-num" :data-tip="bytes">{{ sizeText }}</span></FieldRow>
+          <FieldRow :label="t('props.changed')"><span class="bk-val glim-num">{{ fmtTime(one.time) }}</span></FieldRow>
+          <FieldRow v-if="one.btime" :label="t('props.created')"><span class="bk-val glim-num">{{ fmtTime(one.btime) }}</span></FieldRow>
+        </template>
+        <template v-else>
+          <FieldRow :label="t('props.selection')"><span class="bk-val">{{ plural(st.nodes.length, 'ui.objects') }}</span></FieldRow>
+          <FieldRow :label="t('props.place')"><span class="bk-val bk-pathv"><span class="bk-path mono"><bdi>{{ st.dir }}</bdi></span><CopyBtn :text="st.paths.join('\n')" :tip="t('props.copyPaths')" /></span></FieldRow>
+          <FieldRow :label="t('props.size')"><span class="bk-val glim-num" :data-tip="bytes">{{ sizeText }}</span></FieldRow>
+          <FieldRow :label="t('props.lastChanged')"><span class="bk-val glim-num">{{ fmtTime(newest) }}</span></FieldRow>
+        </template>
+      </SubCard>
+      <SubCard v-if="st.win" :title="t('props.owning')" class="bk-form">
+        <FieldRow :label="t('props.owner')"><span id="r-owner" class="bk-val">{{ st.owner }}</span></FieldRow>
+        <FieldRow :label="t('props.inside')" :hint="anyDir ? t('props.insideFlagsTip') : t('props.onlyDirs')"><Toggle id="r-rec" v-model="st.rec" :disabled="!anyDir || st.ro" /></FieldRow>
+      </SubCard>
+      <SubCard v-else :title="t('props.owning')" class="bk-form">
+        <FieldRow :label="t('props.owner')" :hint="t('props.ownerTip')"><span class="bk-idf"><Select id="r-owner" v-model="st.owner" :trigger-attrs="{ 'data-val': st.owner }" :disabled="st.ro" :options="selectOptions(owners)" /><Pill id="r-uid" class="glim-num">{{ idOf(st.uids, st.owner, 'UID') }}</Pill></span></FieldRow>
+        <FieldRow :label="t('props.group')"><span class="bk-idf"><Select id="r-group" v-model="st.group" :trigger-attrs="{ 'data-val': st.group }" :disabled="st.ro" :options="selectOptions(groups)" /><Pill id="r-gid" class="glim-num">{{ idOf(st.gids, st.group, 'GID') }}</Pill></span></FieldRow>
+        <FieldRow :label="t('props.inside')" :hint="anyDir ? t('props.insideTip') : t('props.onlyDirs')"><Toggle id="r-rec" v-model="st.rec" :disabled="!anyDir || st.ro" /></FieldRow>
+      </SubCard>
     </div>
-  </SubCard>
-  <SubCard v-else class="bk-form"><div class="bk-tools"><span class="glim-eyebrow">{{ t('props.rights') }}</span><Pill v-if="st.modes.length > 1" :data-tip="t('props.mixedTip')" tone="warn">{{ t('props.mixed') }}</Pill></div>
-    <div class="bk-perms">
-      <span></span><span v-for="bit in BITS" :key="bit" class="bk-ph">{{ t(`props.bits.${bit}`) }}</span>
-      <template v-for="who in WHO" :key="who">
-        <span class="bk-pl">{{ t(`props.who.${who}`) }}</span>
-        <span v-for="bit in BITS" :key="bit" class="bk-pc"><Checkbox slim :model-value="on(who, bit)" :data-bk-perm="`${who}:${bit}`" :label="`${t(`props.who.${who}`)}: ${t(`props.bits.${bit}`)}`" :disabled="st.ro" @update:model-value="flip(who, bit)" /></span>
-      </template>
-    </div>
-    <FieldRow :label="t('props.asNumber')" :hint="t('props.asNumberTip')"><span class="bk-idf"><Pill id="r-sym" class="mono">{{ symbolic }}</Pill><TextField id="r-oct" v-model="oct" class="glim-num" maxlength="4" inputmode="numeric" :disabled="st.ro" width="short" mono /></span></FieldRow>
-  </SubCard>
+    <template v-if="one && !st.ro"><Render v-for="(well, n) in extend.propsWells" :key="n" :node="well(st.paths[0]!)" /></template>
+    <SubCard v-if="st.win" class="bk-form"><div class="bk-tools"><span class="glim-eyebrow">{{ t('props.attributes') }}</span></div>
+      <div class="bk-flags">
+        <Checkbox v-for="f in FLAGS" :key="f" v-model="st.flags[f]" :data-bk-flag="f" :label="t(`props.flags.${f}`)" :disabled="st.ro" />
+      </div>
+    </SubCard>
+    <SubCard v-else class="bk-form"><div class="bk-tools"><span class="glim-eyebrow">{{ t('props.rights') }}</span><Pill v-if="st.modes.length > 1" :data-tip="t('props.mixedTip')" tone="warn">{{ t('props.mixed') }}</Pill></div>
+      <div class="bk-perms">
+        <span></span><span v-for="bit in BITS" :key="bit" class="bk-ph">{{ t(`props.bits.${bit}`) }}</span>
+        <template v-for="who in WHO" :key="who">
+          <span class="bk-pl">{{ t(`props.who.${who}`) }}</span>
+          <span v-for="bit in BITS" :key="bit" class="bk-pc"><Checkbox slim :model-value="on(who, bit)" :data-bk-perm="`${who}:${bit}`" :label="`${t(`props.who.${who}`)}: ${t(`props.bits.${bit}`)}`" :disabled="st.ro" @update:model-value="flip(who, bit)" /></span>
+        </template>
+      </div>
+      <FieldRow :label="t('props.asNumber')" :hint="t('props.asNumberTip')"><span class="bk-idf"><Pill id="r-sym" class="mono">{{ symbolic }}</Pill><TextField id="r-oct" v-model="oct" class="glim-num" maxlength="4" inputmode="numeric" :disabled="st.ro" width="short" mono /></span></FieldRow>
+    </SubCard>
+  </HouseBody>
 </template>

@@ -40,7 +40,7 @@ export default function setup() {
     };
     const drop = (p: Profile) => tools.deleteProfile(p.id).then(() => { st.list = st.list.filter((x) => x !== p); }, warn);
     const w = win({
-      title: t('profiles.title'), body: ProfilesBody, props: { st, load, drop },
+      title: t('profiles.title'), house: 'form', body: ProfilesBody, props: { st, load, drop },
       foot: [{ label: t('profiles.save'), g: 'IconSave', primary: true, run: () => {
         const name = st.name.trim();
         if (!name) { toast(t('profiles.nameFirst'), 'warn'); return false; }

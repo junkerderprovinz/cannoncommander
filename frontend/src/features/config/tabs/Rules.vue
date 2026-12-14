@@ -74,7 +74,7 @@ const ruleMenu = (i: number) => rowMenu(
   i < rules.value.length - 1 && [c('rules.down'), 'IconMoveDown', () => move(i, 1)],
   [c('remove'), 'IconTrash', () => remove(i)],
 );
-const edit = (i: number | null) => win({ title: i == null ? c('rules.add') : c('rules.edit'), body: RuleWin, props: { index: i, rules: rules.value, users: users.value, save } });
+const edit = (i: number | null) => win({ title: i == null ? c('rules.add') : c('rules.edit'), house: 'form', body: RuleWin, props: { index: i, rules: rules.value, users: users.value, save } });
 </script>
 
 <script lang="ts">

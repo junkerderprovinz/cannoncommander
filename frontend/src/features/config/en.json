@@ -62,7 +62,7 @@
     "refresh": "Refresh", "live": "Refresh the list by itself", "liveTip": "When other programs change files in the open folder, such as a download client, they show up without reloading and glow for a moment. While a window is open or something is marked, the list waits until you are done."
   },
   "sources": {
-    "title": "Sources", "add": "Add a source", "edit": "Edit source", "none": "No source yet",
+    "title": "Sources", "add": "Add a source", "edit": "Edit source", "none": "No source yet", "sub": "A source is a folder that CannonCommander shows.",
     "removeAsk": "Remove {name}?", "removeSub": "Its index goes too, but the files in {path} stay on the server.",
     "reading": "{name} is being read again", "readingPill": "Reading", "indexed": "{name} is read in", "jobs": "Jobs", "files": { "one": "{n} file", "other": "{n} files" }, "noIndex": "No index",
     "readOnly": "Read only", "readOnlyTip": "Nobody can change, delete or upload anything here, admins included.", "reindex": "Read again", "reindexAll": "Read all again",
@@ -116,7 +116,7 @@
   },
   "roles": { "admin": "Admin", "user": "User", "readonly": "Read only" },
   "users": {
-    "users": "Users", "groups": "Groups", "add": "Add a user", "edit": "Edit user", "addGroup": "Add a group", "editGroup": "Edit group",
+    "users": "Users", "groups": "Groups", "add": "Add a user", "edit": "Edit user", "addGroup": "Add a group", "editGroup": "Edit group", "sub": "Decide what this person can see and change.", "groupSub": "Rules for the group apply to all its members.",
     "nobody": "Nobody added yet", "noGroups": "No group yet", "you": "You", "never": "Never signed in",
     "removeAsk": "Remove {full}?", "removeSub": "Signing in stops working, but the files stay where they are.", "removeSubShares": "The sign-in and {shares} end, but the files stay where they are.", "removeGroupAsk": "Remove the group {name}?", "removeGroupSub": "Its access rules go with it, but the members stay as users.", "removeGroupSubEmpty": "Its access rules go with it, and it has no members.",
     "signsInAs": "Signs in as {name}.", "inGroups": "Groups: {groups}.", "withTwofa": "With two-factor authentication.",
@@ -145,7 +145,7 @@
     "savedPwEnded": "Saved, the new password works and all access has ended"
   },
   "rules": {
-    "title": "Rules", "add": "Add a rule", "edit": "Edit rule", "none": "No rules, everybody sees their whole area", "added": "Rule added", "removed": "Rule removed",
+    "title": "Rules", "add": "Add a rule", "edit": "Edit rule", "none": "No rules, everybody sees their whole area", "added": "Rule added", "removed": "Rule removed", "sub": "A rule hides a path, makes it read only or allows it.",
     "kind": { "hide": "Hide", "read": "Read only", "allow": "Allow" },
     "up": "Up, the first rule that fits wins", "down": "Down", "everybody": "Everybody", "group": "Group {name}",
     "probe": "Check a rule", "who": "Who", "path": "Path", "result": "Result", "resultTip": "What this person sees at this path, after their area, their role and the rules.",
@@ -159,7 +159,7 @@
     "readOnlySource": "The whole source is set to read only."
   },
   "shares": {
-    "title": "Shares", "share": "Share", "none": "No shares. You can share through File, Share.", "noExpiry": "Doesn't expire", "expired": "Expired", "password": "Password",
+    "title": "Shares", "share": "Share", "none": "No shares. You can share through File, Share.", "noExpiry": "Doesn't expire", "sub": "Set how long the link works and whether it needs a password.", "expired": "Expired", "password": "Password",
     "limit": { "one": "at most {n} download", "other": "at most {n} downloads" }, "views": { "one": "1 view", "other": "{n} views" }, "copyLink": "Copy link", "revoke": "Revoke", "revoked": "The link to {name} no longer works",
     "link": "Link", "path": "Path", "created": "Created", "createdBy": "{date} by {by}", "viewsLabel": "Views", "expires": "Expires",
     "keep": "As before", "never": "never", "never_": "Never", "fromNow": { "one": "{n} day from now", "other": "{n} days from now" },
@@ -225,11 +225,11 @@
     "errors": "Errors only", "normal": "Normal", "verbose": "Detailed", "running": "Running", "restart": "Restart", "restartAsk": "Restart CannonCommander?",
     "restartText": "CannonCommander is out of reach for a few seconds and reloads the page afterwards.", "restartJobs": { "one": "One running job stops with it.", "other": "{n} running jobs stop with it." },
     "restarting": "CannonCommander is restarting", "back": "CannonCommander is running again",
-    "exportTitle": "Export settings", "exportDirTip": "The server writes the file here, not into your browser's downloads.", "fileName": "File name",
+    "exportTitle": "Export settings", "exportSub": "Your settings go into a file on the server. Passwords stay out.", "exportDirTip": "The server writes the file here, not into your browser's downloads.", "fileName": "File name",
     "exportName": "cannoncommander-settings-{date}.json", "withUsers": "Include users, groups and rules", "secrets": "Passwords and credentials", "stayOut": "Stay out",
     "secretsTip": "Passwords, tokens, passkeys and the credentials of the remotes never go into the file.", "endsJson": "The file name ends in .json", "fileExists": "That file exists there already",
     "savedAt": "Saved at", "showFile": "Show in the file manager",
-    "importTitle": "Import settings", "importFileTip": "A file CannonCommander exported.", "takeUsers": "Take over users, groups and rules",
+    "importTitle": "Import settings", "importSub": "Bring your settings back from an exported file.", "importFileTip": "A file CannonCommander exported.", "takeUsers": "Take over users, groups and rules",
     "takeUsersTip": "Passwords, passkeys and tokens stay here as they are.", "noFile": "There is no such file", "notExport": "That isn't an exported settings file",
     "imported": "Settings taken over from {name}",
     "noAnswer": "GitHub did not answer just now. Please try again later",

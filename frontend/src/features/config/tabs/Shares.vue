@@ -67,7 +67,7 @@ function revoke(s: Share) {
   const later = setTimeout(() => { admin.deleteShare(s.id).catch(() => load()); }, 4000);
   toast(c('shares.revoked', { name: name(s) }), 'ok', { label: c('undo'), run: () => { clearTimeout(later); load(); } });
 }
-const edit = (s: Share) => win({ title: c('shares.share'), body: ShareWin, props: { share: s, saved: load } });
+const edit = (s: Share) => win({ title: c('shares.share'), house: 'form', body: ShareWin, props: { share: s, saved: load } });
 </script>
 
 <template>

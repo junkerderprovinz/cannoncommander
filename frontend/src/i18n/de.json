@@ -500,6 +500,7 @@
     "frequent": "Häufig",
     "viewNow": "Ansicht: {name}",
     "columnsTitle": "Spalten",
+    "columnsSub": "Wähl aus, welche Spalten dieser Ordner zeigt.",
     "columnsHint": "Im Spaltenkopf verschiebst du Spalten mit der Maus, am rechten Rand ziehst du die Breite",
     "columnsSearch": "Spalte suchen, etwa Codec oder ISO",
     "columnsNone": "Keine Spalte passt",

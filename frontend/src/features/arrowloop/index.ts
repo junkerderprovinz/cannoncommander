@@ -18,7 +18,7 @@ function planWindow(left?: string, right?: string, way: Way = { direction: 'righ
   const L = left ?? F.T(0).path, R = right ?? F.T(1).path;
   const st: PlanState = reactive({ name: t('arrowloop.to', { left: split(L).pop() || '/', right: split(R).pop() || '/' }), every: 'daily', at: '03:00' });
   win({
-    title: t('arrowloop.title'), body: PlanBody, props: { st },
+    title: t('arrowloop.title'), house: 'form', body: PlanBody, props: { st },
     foot: [cancelBtn(), { label: t('arrowloop.hand'), g: 'IconSchedules', primary: true, run: () => {
       const at = st.at.trim();
       if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(at)) { toast(t('arrowloop.badTime'), 'warn'); return false; }

@@ -99,7 +99,7 @@ async function propsWindow() {
     });
   }
   win({
-    title: t('props.props'), wide: true, cls: 'bk bk-props', body: PropsBody, props: { st },
+    title: t('props.props'), wide: true, cls: 'bk', house: 'form', body: PropsBody, props: { st },
     foot: [{ start: ro ? t('props.readOnly') : ' ' }, cancelBtn(), { label: t('props.save'), g: 'IconSave', primary: true, disabled: ro, run: () => save(st) }],
   });
 }

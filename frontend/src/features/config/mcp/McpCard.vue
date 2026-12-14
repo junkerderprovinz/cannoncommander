@@ -65,7 +65,7 @@ function oauthChanged(oauth: McpOAuth) {
 
 function connect(client: McpClient) {
   win({
-    title: c('mcp.dialogTitle', { name: client.name || c('mcp.other') }), wide: true, body: ClientWin,
+    title: c('mcp.dialogTitle', { name: client.name || c('mcp.other') }), wide: true, house: 'form', body: ClientWin,
     props: {
       client, state: () => data.value, reload: load, admin: admin.value, endpoint: endpointParts.value, connector: connector.value,
       made: (got: { item: McpKey }) => { toast(c('mcp.made', { name: got.item.label })); void load(); }, oauthChanged,

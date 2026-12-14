@@ -22,6 +22,7 @@ export function openWelcome() {
     title: t('welcome.title'),
     cls: 'welcome',
     wide: true,
+    house: 'form',
     body: WelcomeBody,
     foot: [{ label: t('welcome.start'), g: 'IconCheck', primary: true, wayOut: true }],
     onClose: settle,

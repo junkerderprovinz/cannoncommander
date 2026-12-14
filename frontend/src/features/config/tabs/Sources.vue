@@ -86,7 +86,7 @@ const naming = (s: Source) => {
   return drive && namingDrive(drive, 'sources') ? drive : null;
 };
 function edit(s: Source | null) {
-  win({ title: s ? c('sources.edit') : c('sources.add'), body: SourceWin, props: { source: s, all: sources.value, saved: load } });
+  win({ title: s ? c('sources.edit') : c('sources.add'), house: 'form', body: SourceWin, props: { source: s, all: sources.value, saved: load } });
 }
 function remove(s: Source) {
   if (sources.value.length === 1) return fail(c('sources.keepOne'));

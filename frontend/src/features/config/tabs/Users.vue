@@ -33,8 +33,8 @@ function userTip(u: User) {
 // The quiet line under a name, in the order the sign-in tile gives its accounts: role, area, last seen.
 const userFacts = (u: User) => [roleName(u.role), u.scope, u.last ? ago(u.last) : c('users.never')].join(' · ');
 
-const editUser = (u: User | null) => win({ title: u ? c('users.edit') : c('users.add'), body: UserWin, props: { user: u, users: users.value, groups: groups.value, saved: load } });
-const editGroup = (g: Group | null) => win({ title: g ? c('users.editGroup') : c('users.addGroup'), body: GroupWin, props: { group: g, users: users.value, groups: groups.value, saved: load } });
+const editUser = (u: User | null) => win({ title: u ? c('users.edit') : c('users.add'), house: 'form', body: UserWin, props: { user: u, users: users.value, groups: groups.value, saved: load } });
+const editGroup = (g: Group | null) => win({ title: g ? c('users.editGroup') : c('users.addGroup'), house: 'form', body: GroupWin, props: { group: g, users: users.value, groups: groups.value, saved: load } });
 
 function removeUser(u: User) {
   if (u.role === 'admin' && admins().length === 1) return fail(c('users.lastAdmin'));

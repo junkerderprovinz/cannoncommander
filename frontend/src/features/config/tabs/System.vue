@@ -48,8 +48,8 @@ function restart() {
 <template>
   <template v-if="app">
     <Card :title="c('app.backup')">
-      <FieldRow :label="c('app.toFile')" :hint="c('app.toFileTip')"><Button id="a-export" :label="c('app.export')" label-key="IconExport" @click="win({ title: c('app.exportTitle'), body: ExportWin })" /></FieldRow>
-      <FieldRow :label="c('app.fromFile')" :hint="c('app.fromFileTip')"><Button id="a-import" :label="c('app.import')" label-key="IconImport" @click="win({ title: c('app.importTitle'), body: ImportWin })" /></FieldRow>
+      <FieldRow :label="c('app.toFile')" :hint="c('app.toFileTip')"><Button id="a-export" :label="c('app.export')" label-key="IconExport" @click="win({ title: c('app.exportTitle'), house: 'form', body: ExportWin })" /></FieldRow>
+      <FieldRow :label="c('app.fromFile')" :hint="c('app.fromFileTip')"><Button id="a-import" :label="c('app.import')" label-key="IconImport" @click="win({ title: c('app.importTitle'), house: 'form', body: ImportWin })" /></FieldRow>
     </Card>
     <Card :title="c('app.service')">
       <FieldRow :label="c('app.log')" :hint="c('app.logTip')"><Selector v-model="logLevel" :items="segItems([['error', c('app.errors')], ['info', c('app.normal')], ['debug', c('app.verbose')]])" size="sm" activation="manual" inline button-height /></FieldRow>

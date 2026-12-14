@@ -10,6 +10,7 @@ import { closeBtn, type WinEntry } from '@/core/windows';
 import { c, fail, stepFoot } from '@/features/config/shared';
 import { withPassword } from '@/signin/kit';
 import { copyText, copyWords, segItems } from '@/ui/kit';
+import HouseBody from '@/ui/house/HouseBody.vue';
 import ClientMark from './ClientMark.vue';
 import { type ConfigPaths, type McpClient, OTHER_CLIENT, snippetFor } from './clients';
 import OAuthRows from './OAuthRows.vue';
@@ -21,7 +22,7 @@ const OS: [keyof ConfigPaths, string][] = [['windows', 'Windows'], ['macos', 'ma
 const props = defineProps<{
   win: WinEntry; client: McpClient; state: () => McpKeys | null; reload: () => Promise<void>;
   admin: boolean; endpoint: { origin: string; endpointPath: string }; connector: string;
-  made: (got: McpSecret) => void; oauthChanged: (oauth: McpOAuth) => void;
+  made: (got: McpSecret) => void; oauthChanged: (oauth: McpOAuth) => void; close?: () => void;
 }>();
 
 const other = props.client.id === OTHER_CLIENT.id;
@@ -98,92 +99,91 @@ onBeforeUnmount(() => clearInterval(timer));
 </script>
 
 <template>
-  <SubCard v-if="client.group === 'cloud'" class="a-text"><p>{{ c('mcp.cloudTip') }}</p></SubCard>
-  <div class="mcp-who">
-    <span class="mcp-row-mark big"><ClientMark :client="client" /></span>
-    <span><b>{{ app }}</b><small v-if="client.kind">{{ c(`mcp.kind.${client.kind}`) }}</small></span>
-  </div>
-  <SubCard v-if="client.note" class="a-text"><p>{{ c(`mcp.note.${client.note}`) }}</p></SubCard>
+  <HouseBody :head="c('mcp.dialogTitle', { name: app })" :sub="client.kind ? c(`mcp.kind.${client.kind}`) : undefined" layout="form" :close="close">
+    <template #stage><span class="house-solo house-brand"><ClientMark :client="client" /></span></template>
+    <SubCard v-if="client.group === 'cloud'" class="a-text"><p>{{ c('mcp.cloudTip') }}</p></SubCard>
+    <SubCard v-if="client.note" class="a-text"><p>{{ c(`mcp.note.${client.note}`) }}</p></SubCard>
 
-  <template v-if="client.oauth">
-    <SubCard :title="c('mcp.oauth')">
-      <div class="mcp-step">
-        <OAuthRows v-if="admin && data" :oauth="data.oauth" :connector="connector" :changed="oauthChanged" />
-        <p v-else-if="!data?.oauth.active" class="a-text">{{ c('mcp.setup.oauthOff') }}</p>
-        <Pill v-else tone="ok">{{ c('security.on') }}</Pill>
-      </div>
-    </SubCard>
-    <SubCard :title="c('mcp.stepConfig', { name: app })">
-      <div class="mcp-step a-text">
-        <p>{{ c(`mcp.setup.${client.oauth}`) }}</p>
-        <template v-if="data?.oauth.active && connector">
-          <pre class="mcp-snippet mono">{{ connector }}</pre>
-          <Button :label="c('mcp.copyConnector')" label-key="IconCopy" @click="copyText(connector)" />
-        </template>
-        <p class="mcp-muted">{{ c('mcp.setup.proxy') }}</p>
-      </div>
-    </SubCard>
-    <SubCard :title="connected ? c('mcp.stepDone') : c('mcp.stepSignIn')">
-      <p v-if="signedIn" class="mcp-line" role="status"><span class="mcp-dot ok"></span>{{ c('mcp.signedIn', { name: signedIn.label, time: time(signedIn.createdAt) }) }}</p>
-      <template v-else>
-        <p class="mcp-line" role="status"><span class="mcp-dot"></span>{{ c('mcp.signInWait', { app }) }}</p>
-        <p class="mcp-muted">{{ c('mcp.signInHint', { app }) }}</p>
-      </template>
-    </SubCard>
-  </template>
-
-  <template v-else>
-    <SubCard :title="c('mcp.stepKey')">
-      <template v-if="created">
-        <p class="a-text">{{ c('mcp.copyNow') }}</p>
-        <FieldRow :label="label.trim()"><CopyField width="grow" :value="created.key" :label="label.trim()" :text="copyWords()" /></FieldRow>
-      </template>
-      <template v-else>
-        <FieldRow v-if="usable.length" :label="c('mcp.stepKey')">
-          <Selector v-model="mode" :items="segItems([['new', c('mcp.newKey')], ['pick', c('mcp.existingKey')]])" size="sm" activation="manual" inline button-height />
-        </FieldRow>
-        <template v-if="mode === 'new'">
-          <p v-if="full" class="a-text">{{ c('mcp.full', { n: data!.limit }) }}</p>
-          <template v-else>
-            <FieldRow :label="c('sources.name')"><TextField id="mcp-label" ref="nameField" v-model="label" :placeholder="c('mcp.namePh')" width="medium" maxlength="64" @keydown.enter="make" /></FieldRow>
-            <FieldRow :label="c('mcp.write')" :hint="c('mcp.writeTip', { perCall: data?.writeLimits.entriesPerCall ?? 0, perHour: data?.writeLimits.entriesPerHour ?? 0 })"><Toggle v-model="write" data-mcp="newWrite" /></FieldRow>
-            <div class="a-foot"><Button id="mcp-make" :label="c('mcp.makeKey')" label-key="IconKey" tone="accent" @click="make" /></div>
-          </template>
-        </template>
-        <div v-else class="mcp-step">
-          <div class="mcp-keys">
-            <button v-for="k in usable" :key="k.id" type="button" :aria-pressed="picked?.id === k.id" @click="picked = { id: k.id, since: k.lastUsedAt }">
-              <span class="mcp-row-mark"><ClientMark :client="undefined" for-key /></span><span>{{ k.label }} <span class="mono mcp-muted">…{{ k.hint }}</span></span>
-            </button>
-          </div>
-          <p class="mcp-muted">{{ c('mcp.pickHint') }}</p>
+    <template v-if="client.oauth">
+      <SubCard :title="c('mcp.oauth')">
+        <div class="mcp-step">
+          <OAuthRows v-if="admin && data" :oauth="data.oauth" :connector="connector" :changed="oauthChanged" />
+          <p v-else-if="!data?.oauth.active" class="a-text">{{ c('mcp.setup.oauthOff') }}</p>
+          <Pill v-else tone="ok">{{ c('security.on') }}</Pill>
         </div>
-      </template>
-    </SubCard>
-
-    <SubCard :title="other ? c('mcp.stepConfigOther') : c('mcp.stepConfig', { name: app })">
-      <div class="mcp-step">
-        <p class="a-text">{{ client.node ? `${intro} ${c('mcp.setup.node', { app })}` : intro }}</p>
-        <template v-if="snippet">
-          <pre class="mcp-snippet mono" data-mcp="snippet">{{ snippet }}</pre>
-          <Button :label="copyLabel" label-key="IconCopy" @click="copyText(snippet)" />
+      </SubCard>
+      <SubCard :title="c('mcp.stepConfig', { name: app })">
+        <div class="mcp-step a-text">
+          <p>{{ c(`mcp.setup.${client.oauth}`) }}</p>
+          <template v-if="data?.oauth.active && connector">
+            <pre class="mcp-snippet mono">{{ connector }}</pre>
+            <Button :label="c('mcp.copyConnector')" label-key="IconCopy" @click="copyText(connector)" />
+          </template>
+          <p class="mcp-muted">{{ c('mcp.setup.proxy') }}</p>
+        </div>
+      </SubCard>
+      <SubCard :title="connected ? c('mcp.stepDone') : c('mcp.stepSignIn')">
+        <p v-if="signedIn" class="mcp-line" role="status"><span class="mcp-dot ok"></span>{{ c('mcp.signedIn', { name: signedIn.label, time: time(signedIn.createdAt) }) }}</p>
+        <template v-else>
+          <p class="mcp-line" role="status"><span class="mcp-dot"></span>{{ c('mcp.signInWait', { app }) }}</p>
+          <p class="mcp-muted">{{ c('mcp.signInHint', { app }) }}</p>
         </template>
-        <template v-if="client.setup.kind === 'file'">
-          <span class="mcp-muted">{{ c('mcp.setup.where') }}</span>
-          <dl class="mcp-paths"><template v-for="[name, path] in paths" :key="name"><dt>{{ name }}</dt><dd class="mono">{{ path }}</dd></template></dl>
-          <p v-if="client.setup.ui" class="a-text">{{ c('mcp.setup.fileUi', { app, ui: client.setup.ui }) }}</p>
-          <p v-if="client.setup.paste" class="a-text">{{ c('mcp.setup.paste', { app, ui: client.setup.paste }) }}</p>
-        </template>
-        <p class="mcp-line a-text"><span>{{ keyLine }}</span><InfoBubble v-if="keyTip" :tip="keyTip" /></p>
-      </div>
-    </SubCard>
+      </SubCard>
+    </template>
 
-    <SubCard :title="connected ? c('mcp.stepDone') : c('mcp.stepWait')">
-      <p v-if="connected && chosen" class="mcp-line" role="status" data-mcp="connected"><span class="mcp-dot ok"></span>{{ c('mcp.firstCall', { name: chosen.label, time: time(chosen.lastUsedAt) }) }}</p>
-      <template v-else>
-        <p class="mcp-line" role="status"><span class="mcp-dot"></span>{{ other ? c('mcp.waitLineOther') : c('mcp.waitLine', { app }) }}</p>
-        <p v-if="!other" class="mcp-muted">{{ c('mcp.waitHint', { app }) }}</p>
-      </template>
-    </SubCard>
-  </template>
+    <template v-else>
+      <SubCard :title="c('mcp.stepKey')">
+        <template v-if="created">
+          <p class="a-text">{{ c('mcp.copyNow') }}</p>
+          <FieldRow :label="label.trim()"><CopyField width="grow" :value="created.key" :label="label.trim()" :text="copyWords()" /></FieldRow>
+        </template>
+        <template v-else>
+          <FieldRow v-if="usable.length" :label="c('mcp.stepKey')">
+            <Selector v-model="mode" :items="segItems([['new', c('mcp.newKey')], ['pick', c('mcp.existingKey')]])" size="sm" activation="manual" inline button-height />
+          </FieldRow>
+          <template v-if="mode === 'new'">
+            <p v-if="full" class="a-text">{{ c('mcp.full', { n: data!.limit }) }}</p>
+            <template v-else>
+              <FieldRow :label="c('sources.name')"><TextField id="mcp-label" ref="nameField" v-model="label" :placeholder="c('mcp.namePh')" width="medium" maxlength="64" @keydown.enter="make" /></FieldRow>
+              <FieldRow :label="c('mcp.write')" :hint="c('mcp.writeTip', { perCall: data?.writeLimits.entriesPerCall ?? 0, perHour: data?.writeLimits.entriesPerHour ?? 0 })"><Toggle v-model="write" data-mcp="newWrite" /></FieldRow>
+              <div class="a-foot"><Button id="mcp-make" :label="c('mcp.makeKey')" label-key="IconKey" tone="accent" @click="make" /></div>
+            </template>
+          </template>
+          <div v-else class="mcp-step">
+            <div class="mcp-keys">
+              <button v-for="k in usable" :key="k.id" type="button" :aria-pressed="picked?.id === k.id" @click="picked = { id: k.id, since: k.lastUsedAt }">
+                <span class="mcp-row-mark"><ClientMark :client="undefined" for-key /></span><span>{{ k.label }} <span class="mono mcp-muted">…{{ k.hint }}</span></span>
+              </button>
+            </div>
+            <p class="mcp-muted">{{ c('mcp.pickHint') }}</p>
+          </div>
+        </template>
+      </SubCard>
+
+      <SubCard :title="other ? c('mcp.stepConfigOther') : c('mcp.stepConfig', { name: app })">
+        <div class="mcp-step">
+          <p class="a-text">{{ client.node ? `${intro} ${c('mcp.setup.node', { app })}` : intro }}</p>
+          <template v-if="snippet">
+            <pre class="mcp-snippet mono" data-mcp="snippet">{{ snippet }}</pre>
+            <Button :label="copyLabel" label-key="IconCopy" @click="copyText(snippet)" />
+          </template>
+          <template v-if="client.setup.kind === 'file'">
+            <span class="mcp-muted">{{ c('mcp.setup.where') }}</span>
+            <dl class="mcp-paths"><template v-for="[name, path] in paths" :key="name"><dt>{{ name }}</dt><dd class="mono">{{ path }}</dd></template></dl>
+            <p v-if="client.setup.ui" class="a-text">{{ c('mcp.setup.fileUi', { app, ui: client.setup.ui }) }}</p>
+            <p v-if="client.setup.paste" class="a-text">{{ c('mcp.setup.paste', { app, ui: client.setup.paste }) }}</p>
+          </template>
+          <p class="mcp-line a-text"><span>{{ keyLine }}</span><InfoBubble v-if="keyTip" :tip="keyTip" /></p>
+        </div>
+      </SubCard>
+
+      <SubCard :title="connected ? c('mcp.stepDone') : c('mcp.stepWait')">
+        <p v-if="connected && chosen" class="mcp-line" role="status" data-mcp="connected"><span class="mcp-dot ok"></span>{{ c('mcp.firstCall', { name: chosen.label, time: time(chosen.lastUsedAt) }) }}</p>
+        <template v-else>
+          <p class="mcp-line" role="status"><span class="mcp-dot"></span>{{ other ? c('mcp.waitLineOther') : c('mcp.waitLine', { app }) }}</p>
+          <p v-if="!other" class="mcp-muted">{{ c('mcp.waitHint', { app }) }}</p>
+        </template>
+      </SubCard>
+    </template>
+  </HouseBody>
 </template>

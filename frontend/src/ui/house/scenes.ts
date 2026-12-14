@@ -1,8 +1,8 @@
 // The pictures of the house windows, drawn from the house kit: every symbol in the picture palette, lit on its upper
 // left half, standing on nothing. A route window shows its two ends apart and the sheets travel between them in HTML,
 // so the travel and the progress can be one thing.
-import { body, disc, glint, kit, part, picture, pop, rect, shape, uid } from '@/ui/art/art';
-import { person } from '@/ui/art/empty';
+import { body, disc, dot, glint, kit, part, picture, pop, rect, shape, type Tone, uid } from '@/ui/art/art';
+import { person as bust } from '@/ui/art/empty';
 
 const BOX = [0, 0, 120, 96] as const;
 
@@ -85,6 +85,39 @@ function chain(cx: number, cy: number, s: number) {
   return ring(cx - s * 0.32, -28) + ring(cx + s * 0.32, -28);
 }
 
+// A person from the front: a round head over rounded shoulders.
+function person(cx: number, cy: number, h: number, tone: Tone = 'stone') {
+  const r = h * 0.22, w = h * 0.78, top = cy + h * 0.02, bottom = cy + h / 2;
+  const d = `M${cx - w / 2} ${bottom}V${top + w * 0.3}Q${cx - w / 2} ${top} ${cx} ${top}Q${cx + w / 2} ${top} ${cx + w / 2} ${top + w * 0.3}V${bottom}Z`;
+  return shape(d, [cx - w / 2, top, w, bottom - top], tone) + disc(cx, cy - h / 2 + r, r, tone);
+}
+
+// A broad arrow, pointing right before it is turned, for what goes out or comes in.
+function arrow(cx: number, cy: number, len: number, angle = 0) {
+  const w = len * 0.3, head = len * 0.45, x = -len / 2;
+  const d = `M${x} ${-w / 2}H${len / 2 - head}V${-w}L${len / 2} 0L${len / 2 - head} ${w}V${w / 2}H${x}Z`;
+  return `<g transform="translate(${cx} ${cy}) rotate(${angle})">${shape(d, [x, -w, len, 2 * w], 'accent')}</g>`;
+}
+
+// A label tag: a card with a pointed end and the hole its string goes through.
+function tag(cx: number, cy: number, w: number) {
+  const h = w * 0.56, x = cx - w / 2, y = cy - h / 2, p = h * 0.5, r = h * 0.18;
+  const d = `M${x + p} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + p}L${x} ${cy}Z`;
+  return shape(d, [x, y, w, h], 'accent') + dot(x + p * 0.85, cy, h * 0.11, 'deep');
+}
+
+// A list from the front: a body with a lit head row and rows under three columns.
+function table(cx: number, cy: number, w: number) {
+  const h = w * 0.7, x = cx - w / 2, y = cy - h / 2, pad = w * 0.08, col = (w - pad * 4) / 3;
+  let rows = '';
+  for (let c = 0; c < 3; c++) {
+    const cx0 = x + pad + c * (col + pad);
+    rows += rect(cx0, y + h * 0.14, col, h * 0.13, h * 0.06, c === 1 ? 'accent' : 'stone-shade');
+    for (let r = 0; r < 3; r++) rows += rect(cx0, y + h * (0.4 + r * 0.17), col * (c === 1 ? 0.8 : 0.95 - r * 0.15), h * 0.08, h * 0.04, 'detail');
+  }
+  return body(x, y, w, h, w * 0.08, 'stone') + rows;
+}
+
 export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet';
 
 /** One end of a route, as a tile picture. */
@@ -116,8 +149,36 @@ export const SCENES = ['nobin', 'purge', 'parity', 'elevate', 'unsaved', 'runpro
   'removepasskey', 'endall', 'mcpwrite', 'mcpreplace'] as const;
 export type Scene = (typeof SCENES)[number];
 
+// The form windows, each with a picture of what it sets up.
+export const FORMS = ['pattern', 'props', 'columns', 'arrowloop', 'sharemany', 'user', 'group', 'rule', 'shareadmin', 'source', 'export', 'import', 'profiles', 'colours', 'tags', 'tagedit', 'install'] as const;
+export type Form = (typeof FORMS)[number];
+
+function form(id: Form): string {
+  switch (id) {
+    case 'pattern': return picture(BOX, part('left', 1, kit('sheet', 28, 54, 36)) + part('middle', 2, kit('sheet', 60, 50, 36)) + part('right', 3, kit('sheet', 92, 54, 36))
+      + part('marks', 4, pop(badge(74, 30, 11, 'tick', 'ok') + badge(106, 34, 11, 'tick', 'ok'), 'idle')));
+    case 'props': return picture(BOX, part('sheet', 1, kit('sheet', 50, 48, 54)) + part('padlock', 2, pop(kit('padlock', 86, 64, 36), 'idle')));
+    case 'columns': return picture(BOX, part('table', 1, table(56, 50, 92)) + part('plus', 2, pop(badge(100, 22, 13, 'plus', 'stone'), 'idle')));
+    case 'arrowloop': return picture(BOX, part('from', 1, kit('folder', 26, 58, 44)) + part('to', 2, kit('folder', 94, 58, 44)) + part('loop', 3, turn(60, 38, 16)));
+    case 'sharemany': return picture(BOX, sheets(3) + part('chain', 4, pop(chain(84, 74, 26), 'idle')));
+    case 'user': return picture(BOX, part('person', 1, person(54, 50, 72)) + part('key', 2, pop(`<g class="dg-key">${kit('key', 92, 70, 40)}</g>`, 'idle')));
+    case 'group': return picture(BOX, part('back-left', 1, person(32, 56, 52)) + part('back-right', 2, person(88, 56, 52)) + part('front', 3, person(60, 52, 68, 'accent')));
+    case 'rule': return picture(BOX, part('folder', 1, kit('folder', 50, 54, 88)) + part('shield', 2, pop(shield(92, 64, 36), 'idle')));
+    case 'shareadmin': return picture(BOX, part('page', 1, kit('sheet', 48, 48, 52)) + part('link', 2, pop(chain(82, 62, 30), 'idle')));
+    case 'source': return picture(BOX, part('disk', 1, kit('cylinder', 38, 58, 48)) + part('folder', 2, kit('folder', 80, 50, 70)) + part('plus', 3, pop(badge(102, 74, 13, 'plus', 'stone'), 'idle')));
+    case 'export': return picture(BOX, part('app', 1, appWindow(30, 48, 44)) + part('out', 2, pop(arrow(62, 48, 22), 'idle')) + part('file', 3, kit('sheet', 94, 48, 34)));
+    case 'import': return picture(BOX, part('file', 1, kit('sheet', 26, 48, 34)) + part('in', 2, pop(arrow(58, 48, 22), 'idle')) + part('app', 3, appWindow(90, 48, 44)));
+    case 'profiles': return picture(BOX, part('saved', 1, appWindow(46, 40, 56)) + part('open', 2, appWindow(74, 58, 56)));
+    case 'colours': return picture(BOX, part('stone', 1, disc(60, 34, 22)) + part('ok', 2, disc(42, 62, 22, 'ok')) + part('accent', 3, disc(78, 62, 22, 'accent')));
+    case 'tags': return picture(BOX, part('tag', 1, tag(58, 50, 84)) + part('sparks', 2, pop(glint(100, 20, 7) + glint(18, 78, 6), 'twinkle')));
+    case 'tagedit': return picture(BOX, part('sheet', 1, kit('sheet', 44, 48, 52)) + part('tag', 2, pop(tag(84, 68, 46), 'idle')));
+    case 'install': return picture(BOX, part('computer', 1, kit('computer', 56, 50, 84)) + part('plus', 2, pop(badge(98, 24, 14, 'plus', 'stone'), 'idle')));
+  }
+}
+
 /** The single picture of a window that asks without moving anything. */
-export function scene(id: Scene | string): string {
+export function scene(id: Scene | Form | string): string {
+  if ((FORMS as readonly string[]).includes(id)) return form(id as Form);
   switch (id) {
     case 'nobin': return picture(BOX, part('server', 1, kit('server', 40, 50, 46)) + part('bin', 2, kit('bin', 84, 54, 40)) + part('no', 3, pop(badge(98, 70, 15, 'cross', 'stone'), 'idle')));
     case 'purge': return picture(BOX, part('bin-body', 1, kit('bin', 60, 52, 62, ['bin-body'])) + part('bin-lid', 2, `<g class="dg-lid dg-lid--up">${kit('bin', 60, 52, 62, ['bin-lid'])}</g>`)
@@ -139,13 +200,13 @@ export function scene(id: Scene | string): string {
     case 'fetchback': return picture(BOX, part('box', 1, kit('box', 46, 60, 66)) + part('folder', 2, pop(kit('folder', 88, 34, 42), 'idle')));
     case 'discard': return picture(BOX, part('box', 1, kit('box', 56, 52, 76)) + part('gone', 2, pop(badge(94, 72, 16, 'cross'), 'idle')));
     case 'removesource': return picture(BOX, part('folder', 1, kit('folder', 56, 48, 92)) + part('minus', 2, pop(badge(92, 70, 16, 'minus', 'stone'), 'idle')));
-    case 'removeuser': return picture(BOX, part('person', 1, person(56, 20, 24, 'stone')) + part('minus', 2, pop(badge(92, 70, 16, 'minus', 'stone'), 'idle')));
-    case 'removegroup': return picture(BOX, part('back', 1, person(42, 22, 19, 'stone')) + part('front', 2, person(70, 30, 21, 'accent'))
+    case 'removeuser': return picture(BOX, part('person', 1, bust(56, 20, 24, 'stone')) + part('minus', 2, pop(badge(92, 70, 16, 'minus', 'stone'), 'idle')));
+    case 'removegroup': return picture(BOX, part('back', 1, bust(42, 22, 19, 'stone')) + part('front', 2, bust(70, 30, 21, 'accent'))
       + part('minus', 3, pop(badge(98, 72, 15, 'minus', 'stone'), 'idle')));
     case 'revoke': return picture(BOX, part('key', 1, key(56, 50, 80)) + part('void', 2, pop(badge(92, 72, 16, 'cross'), 'idle')));
     case 'purgekey': return picture(BOX, part('log', 1, kit('sheet', 44, 44, 46)) + part('key', 2, key(70, 62, 60)) + part('minus', 3, pop(badge(96, 24, 14, 'minus', 'stone'), 'idle')));
     case 'signout': return picture(BOX, part('computer', 1, kit('computer', 52, 50, 66)) + part('padlock', 2, pop(kit('padlock', 92, 66, 30), 'idle')));
-    case 'removepasskey': return picture(BOX, part('person', 1, person(44, 20, 21, 'stone')) + part('key', 2, key(78, 64, 50))
+    case 'removepasskey': return picture(BOX, part('person', 1, bust(44, 20, 21, 'stone')) + part('key', 2, key(78, 64, 50))
       + part('minus', 3, pop(badge(98, 26, 14, 'minus', 'stone'), 'idle')));
     case 'endall': return picture(BOX, part('computer', 1, kit('computer', 40, 46, 54)) + part('key', 2, key(80, 64, 50)) + part('end', 3, pop(badge(96, 24, 15, 'cross'), 'idle')));
     case 'mcpwrite': return picture(BOX, part('key', 1, key(50, 44, 70)) + part('pencil', 2, pop(pencil(60, 82, 48, -40), 'idle')));

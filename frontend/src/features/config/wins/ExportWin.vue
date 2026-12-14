@@ -10,8 +10,11 @@ import { cancelBtn, type WinEntry } from '@/core/windows';
 import { usePanels } from '@/stores/panels';
 import { c, fail, stepFoot } from '@/features/config/shared';
 import { copyWords } from '@/ui/kit';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 
-const props = defineProps<{ win: WinEntry }>();
+const props = defineProps<{ win: WinEntry; close?: () => void }>();
+const art = scene('export');
 const today = new Date().toISOString().slice(0, 10);
 const dir = ref('/mnt/user/appdata/cannoncommander/exports'), name = ref(c('app.exportName', { date: today })), users = ref(true);
 const written = ref<string | null>(null);
@@ -38,17 +41,19 @@ onMounted(() => stepFoot(props.win, [cancelBtn(), { label: c('app.export'), g: '
 </script>
 
 <template>
-  <SubCard v-if="written"><FieldRow :label="c('app.savedAt')"><CopyField width="grow" :value="written" :label="c('app.savedAt')" :text="copyWords()" /></FieldRow></SubCard>
-  <template v-else>
-    <SubCard>
-      <FieldRowGroup>
-        <FieldRow :label="c('picker.folder')" :hint="c('app.exportDirTip')"><PathField v-model="dir" v-bind="pathField('a-exdir')" /></FieldRow>
-        <FieldRow :label="c('app.fileName')"><TextField id="a-exname" v-model="name" width="wide" /></FieldRow>
-      </FieldRowGroup>
-    </SubCard>
-    <SubCard>
-      <FieldRow :label="c('app.withUsers')"><Toggle v-model="users" /></FieldRow>
-      <FieldRow :label="c('app.secrets')" :hint="c('app.secretsTip')"><Pill>{{ c('app.stayOut') }}</Pill></FieldRow>
-    </SubCard>
-  </template>
+  <HouseBody :head="c('app.exportTitle')" :sub="c('app.exportSub')" :art="art" layout="form" :close="close">
+    <SubCard v-if="written"><FieldRow :label="c('app.savedAt')"><CopyField width="grow" :value="written" :label="c('app.savedAt')" :text="copyWords()" /></FieldRow></SubCard>
+    <template v-else>
+      <SubCard>
+        <FieldRowGroup>
+          <FieldRow :label="c('picker.folder')" :hint="c('app.exportDirTip')"><PathField v-model="dir" v-bind="pathField('a-exdir')" /></FieldRow>
+          <FieldRow :label="c('app.fileName')"><TextField id="a-exname" v-model="name" width="wide" /></FieldRow>
+        </FieldRowGroup>
+      </SubCard>
+      <SubCard>
+        <FieldRow :label="c('app.withUsers')"><Toggle v-model="users" /></FieldRow>
+        <FieldRow :label="c('app.secrets')" :hint="c('app.secretsTip')"><Pill>{{ c('app.stayOut') }}</Pill></FieldRow>
+      </SubCard>
+    </template>
+  </HouseBody>
 </template>

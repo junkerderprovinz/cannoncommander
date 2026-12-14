@@ -145,7 +145,7 @@ function selectPattern() {
   const F = usePanels();
   const st: PatternState = reactive({ pattern: lastPattern, folders: lastFolders, mode: lastMode, hits: [], total: 0 });
   const w = win({
-    title: t('rename.pattern'), cls: 'bk', body: PatternBody, props: { st },
+    title: t('rename.pattern'), cls: 'bk', house: 'form', body: PatternBody, props: { st },
     foot: [{ start: ' ' }, cancelBtn(), { label: t('rename.mark'), g: 'IconSelectAll', primary: true, run: () => {
       if (!st.hits.length) return false;
       lastPattern = st.pattern; lastFolders = st.folders; lastMode = st.mode;

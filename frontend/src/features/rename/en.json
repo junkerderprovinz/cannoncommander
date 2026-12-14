@@ -2,6 +2,7 @@
   "multi": "Rename many",
   "editor": "Rename in the editor",
   "pattern": "Mark by pattern",
+  "patternSub": "Everything in this folder that matches the pattern gets marked.",
   "mask": "Pattern",
   "preset": "Preset",
   "presetTip": "A preset fills in name, ending, find and replace and the letter case. Your own presets carry a star and follow your account to every device.",

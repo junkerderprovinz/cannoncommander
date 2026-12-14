@@ -7,12 +7,15 @@ import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { cancelBtn, type WinEntry } from '@/core/windows';
 import { t } from '@/i18n';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 import { pickerWords } from '@/ui/kit';
 import { BUILT_IN, useLabels } from '@/stores/labels';
 import { stepFoot } from '@/features/config/shared';
 import { files } from './counts';
 
-const props = defineProps<{ win: WinEntry }>();
+const props = defineProps<{ win: WinEntry; close?: () => void }>();
+const art = scene('colours');
 const labels = useLabels();
 interface Row { id?: string; name: string; hex: string; count: number; was: string }
 const rows = reactive<Row[]>(labels.colours.map((x) => ({ id: x.id, name: labels.colourName(x), hex: x.hex, count: x.count, was: labels.colourName(x) })));
@@ -46,19 +49,21 @@ onMounted(() => stepFoot(props.win, [cancelBtn(), { label: t('labels.take'), g: 
 </script>
 
 <template>
-  <SubCard>
-    <FieldRow :label="t('labels.newColour')" :hint="t('labels.newColourTip')">
-      <span class="mk-new"><button class="mk-swatch" data-colpick="new" :style="{ '--c': fresh.hex }" :data-tip="t('labels.pickNew')" :aria-label="t('labels.pickNewAria')" @click="pick = { anchor: $event.currentTarget as HTMLElement, hex: fresh.hex, row: null }"></button><TextField id="mk-new" ref="newInput" v-model="newName" :placeholder="t('labels.newColourPh')" autocomplete="off" width="medium" @keydown.enter.prevent="add" /><IconButton :tip="t('labels.add')" :glyph="glyphComponent('IconAdd')" data-coladd @click="add" /></span>
-    </FieldRow>
-    <div id="mk-list">
-      <div v-for="(r, i) in rows" :key="i" class="mk-row">
-        <button class="mk-swatch" :data-colpick="i" :style="{ '--c': r.hex }" :data-tip="t('labels.pickShade')" :aria-label="t('labels.shadeFor', { name: r.name })" @click="pick = { anchor: $event.currentTarget as HTMLElement, hex: r.hex, row: r }"></button>
-        <TextField v-model="r.name" :data-colname="i" :aria-label="t('labels.nameFor', { name: r.name })" />
-        <span class="muted">{{ files(r.count) }}</span>
-        <IconButton :tip="t('labels.removeColour')" :glyph="glyphComponent('IconTrash')" :data-coldel="i" @click="rows.splice(i, 1)" />
+  <HouseBody :head="t('labels.colours.title')" :sub="t('labels.colours.sub')" :art="art" layout="form" :close="close">
+    <SubCard>
+      <FieldRow :label="t('labels.newColour')" :hint="t('labels.newColourTip')">
+        <span class="mk-new"><button class="mk-swatch" data-colpick="new" :style="{ '--c': fresh.hex }" :data-tip="t('labels.pickNew')" :aria-label="t('labels.pickNewAria')" @click="pick = { anchor: $event.currentTarget as HTMLElement, hex: fresh.hex, row: null }"></button><TextField id="mk-new" ref="newInput" v-model="newName" :placeholder="t('labels.newColourPh')" autocomplete="off" width="medium" @keydown.enter.prevent="add" /><IconButton :tip="t('labels.add')" :glyph="glyphComponent('IconAdd')" data-coladd @click="add" /></span>
+      </FieldRow>
+      <div id="mk-list">
+        <div v-for="(r, i) in rows" :key="i" class="mk-row">
+          <button class="mk-swatch" :data-colpick="i" :style="{ '--c': r.hex }" :data-tip="t('labels.pickShade')" :aria-label="t('labels.shadeFor', { name: r.name })" @click="pick = { anchor: $event.currentTarget as HTMLElement, hex: r.hex, row: r }"></button>
+          <TextField v-model="r.name" :data-colname="i" :aria-label="t('labels.nameFor', { name: r.name })" />
+          <span class="muted">{{ files(r.count) }}</span>
+          <IconButton :tip="t('labels.removeColour')" :glyph="glyphComponent('IconTrash')" :data-coldel="i" @click="rows.splice(i, 1)" />
+        </div>
+        <div v-if="!rows.length" class="muted mk-none">{{ t('labels.noColours') }}</div>
       </div>
-      <div v-if="!rows.length" class="muted mk-none">{{ t('labels.noColours') }}</div>
-    </div>
-  </SubCard>
-  <ColorPicker v-if="pick" :model-value="pick.hex" :anchor="pick.anchor" :names="COLOR_NAMES_DE" :text="pickerWords()" @apply="(hex, name) => picked(hex, name ?? '')" @close="pick = null" />
+    </SubCard>
+    <ColorPicker v-if="pick" :model-value="pick.hex" :anchor="pick.anchor" :names="COLOR_NAMES_DE" :text="pickerWords()" @apply="(hex, name) => picked(hex, name ?? '')" @close="pick = null" />
+  </HouseBody>
 </template>

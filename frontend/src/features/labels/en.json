@@ -1,6 +1,6 @@
 {
-  "menu": "Labels", "colour": "Colour", "tags": "Tags", "tag": "Tag", "take": "Apply", "add": "Add",
-  "colours": { "title": "Colours", "red": "Red", "orange": "Orange", "yellow": "Yellow", "green": "Green", "blue": "Blue", "purple": "Purple" },
+  "menu": "Labels", "colour": "Colour", "tags": "Tags", "tagsSub": "With tags you can find files again in any folder.", "tag": "Tag", "take": "Apply", "add": "Add",
+  "colours": { "title": "Colours", "sub": "Colours let you spot files and folders at a glance.", "red": "Red", "orange": "Orange", "yellow": "Yellow", "green": "Green", "blue": "Blue", "purple": "Purple" },
   "isSet": "{name}, set", "noColour": "No colour", "editColours": "Edit colours", "editTags": "Edit tags", "noTagsYet": "No tags yet",
   "tagsFor": "Tags for {name}", "tagsForN": { "one": "Tags for {n} item", "other": "Tags for {n} items" },
   "tagTip": "Enter adds it. The x on a tag takes it away again, a click on a grey one sets it.", "tagPh": "such as check", "untag": "Remove", "addTag": "Add",

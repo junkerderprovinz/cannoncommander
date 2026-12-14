@@ -17,8 +17,8 @@
 .win-house--choice { max-width: 40rem; }
 
 /* A tool keeps its list and a view its whole screen. Both lead with their name and no picture, and the spacing inside
-   the body stays with each of them, so only its edges are set here. */
-:is(.win-house--tool, .win-house--view).glim-window--wide { max-width: 60rem; }
+   the body stays with each of them, so only its edges are set here. A form that lists much is wide as well. */
+:is(.win-house--form, .win-house--tool, .win-house--view).glim-window--wide { max-width: 60rem; }
 :is(.win-house--tool, .win-house--view).glim-window--full { max-width: 80rem; }
 :where(.win-house--tool, .win-house--view) > .glim-window-body { padding: 0 1.6rem .5rem; }
 .house-bar {
@@ -65,6 +65,9 @@
 /* The close button sits in the stage's corner, so a route keeps clear of it. */
 .house-stage:has(> .house-route) { padding-inline-end: 3rem; }
 .house--choice .house-stage { padding-block: 1.2rem; }
+/* The cards of a form stand apart as they do in any window, and their notches need the room. */
+.house--form .house-main { gap: var(--space-8); padding-block-end: 1rem; }
+.house--form .house-sub { margin-block-start: calc(.4rem - var(--space-8)); }
 
 .house-main {
   grid-area: main;

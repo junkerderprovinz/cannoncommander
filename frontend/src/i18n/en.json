@@ -500,6 +500,7 @@
     "frequent": "Frequent",
     "viewNow": "View: {name}",
     "columnsTitle": "Columns",
+    "columnsSub": "Choose which columns this folder shows.",
     "columnsHint": "Drag a column header to move it, and its right edge to change the width",
     "columnsSearch": "Find a column, such as codec or ISO",
     "columnsNone": "No column matches",

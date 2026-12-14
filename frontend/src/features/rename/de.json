@@ -2,6 +2,7 @@
   "multi": "Mehrfach umbenennen",
   "editor": "Im Editor umbenennen",
   "pattern": "Nach Muster markieren",
+  "patternSub": "Alles in diesem Ordner, was zum Muster passt, wird markiert.",
   "mask": "Muster",
   "preset": "Vorlage",
   "presetTip": "Eine Vorlage füllt Name, Endung, Suchen und Ersetzen und die Schreibung. Eigene Vorlagen tragen einen Stern und gelten für dein Konto auf jedem Gerät.",

@@ -13,8 +13,11 @@ import { attempt, c, cn, fail, stepFoot } from '@/features/config/shared';
 import { eyeWords, segItems } from '@/ui/kit';
 import { ROLES, roleName } from '../roles';
 import AccessWin from './AccessWin.vue';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 
-const props = defineProps<{ win: WinEntry; user: User | null; users: User[]; groups: Group[]; saved: () => void }>();
+const props = defineProps<{ win: WinEntry; user: User | null; users: User[]; groups: Group[]; saved: () => void; close?: () => void }>();
+const art = scene('user');
 const u = props.user, isNew = !u;
 const self = !!u && u.name === useUser().me.name;
 const d = reactive({ name: u?.name ?? '', full: u?.full ?? '', role: (u?.role ?? 'user') as Role, scope: u?.scope ?? '/mnt/user' });
@@ -69,33 +72,35 @@ onMounted(() => {
 </script>
 
 <template>
-  <SubCard>
-    <FieldRow :label="c('users.loginName')" :hint="c('users.loginNameTip')"><TextField id="a-uname" v-model="d.name" :readonly="self" :placeholder="c('users.loginNamePh')" width="medium" /></FieldRow>
-    <FieldRow :label="c('users.displayName')"><TextField id="a-ufull" v-model="d.full" :placeholder="c('users.displayNamePh')" width="medium" /></FieldRow>
-  </SubCard>
-  <SubCard>
-    <FieldRowGroup>
-      <FieldRow :label="c('users.role')" :hint="c('users.roleTip')"><Selector id="a-urole" v-model="d.role" :items="segItems(ROLES.map((r) => [r, roleName(r)]))" size="sm" activation="manual" inline button-height /></FieldRow>
-      <FieldRow :label="c('users.scope')" :hint="c('users.scopeTip')"><PathField v-model="d.scope" v-bind="pathField('a-uscope')" /></FieldRow>
-    </FieldRowGroup>
-  </SubCard>
-  <SubCard :title="c('users.groups')">
-    <FieldRow v-for="g in groups" :key="g.name" :label="g.name" :hint="g.note"><Toggle v-model="inGroup[g.name]!" :data-ug="g.name" /></FieldRow>
-    <div v-if="!groups.length" class="muted">{{ c('users.noGroups') }}</div>
-  </SubCard>
-  <SubCard v-if="!self">
-    <template v-if="pwOpen">
-      <FieldRow :label="c('users.password')"><PasswordField id="a-upw" v-model="pw1" width="medium" autocomplete="new-password" :text="eyeWords()" :note="shortNote(pw1)" /></FieldRow>
-      <FieldRow :label="c('users.repeat')"><PasswordField id="a-upw2" v-model="pw2" width="medium" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
-      <FieldRow v-if="!isNew" :label="c('access.revoke')" :hint="c('access.revokeTip')"><Toggle id="a-urevoke" v-model="revoke" /></FieldRow>
-    </template>
-    <FieldRow v-else :label="c('users.password')" :hint="self ? c('users.ownPwTip') : c('users.newPwTip')">
-      <Pill>{{ c('users.pwSet') }}</Pill><Button :label="c('users.pwNew')" label-key="IconKey" @click="openPassword" />
-    </FieldRow>
-    <FieldRow v-if="!isNew && !u?.owner" :label="c('users.blocked')" :hint="c('users.blockedTip')"><Toggle id="a-ublocked" v-model="blocked" /></FieldRow>
-    <FieldRow v-if="!isNew" :label="c('access.ways')" :hint="c('access.waysTip')">
-      <Pill v-if="ways !== null">{{ ways === 0 ? c('access.none') : cn(ways, 'access.active') }}</Pill>
-      <Button data-uaccess :label="c('access.show')" label-key="IconKeyRevoke" @click="showAccess" />
-    </FieldRow>
-  </SubCard>
+  <HouseBody :head="u ? u.full || u.name : c('users.add')" :sub="c('users.sub')" :art="art" layout="form" :close="close">
+    <SubCard>
+      <FieldRow :label="c('users.loginName')" :hint="c('users.loginNameTip')"><TextField id="a-uname" v-model="d.name" :readonly="self" :placeholder="c('users.loginNamePh')" width="medium" /></FieldRow>
+      <FieldRow :label="c('users.displayName')"><TextField id="a-ufull" v-model="d.full" :placeholder="c('users.displayNamePh')" width="medium" /></FieldRow>
+    </SubCard>
+    <SubCard>
+      <FieldRowGroup>
+        <FieldRow :label="c('users.role')" :hint="c('users.roleTip')"><Selector id="a-urole" v-model="d.role" :items="segItems(ROLES.map((r) => [r, roleName(r)]))" size="sm" activation="manual" inline button-height /></FieldRow>
+        <FieldRow :label="c('users.scope')" :hint="c('users.scopeTip')"><PathField v-model="d.scope" v-bind="pathField('a-uscope')" /></FieldRow>
+      </FieldRowGroup>
+    </SubCard>
+    <SubCard :title="c('users.groups')">
+      <FieldRow v-for="g in groups" :key="g.name" :label="g.name" :hint="g.note"><Toggle v-model="inGroup[g.name]!" :data-ug="g.name" /></FieldRow>
+      <div v-if="!groups.length" class="muted">{{ c('users.noGroups') }}</div>
+    </SubCard>
+    <SubCard v-if="!self">
+      <template v-if="pwOpen">
+        <FieldRow :label="c('users.password')"><PasswordField id="a-upw" v-model="pw1" width="medium" autocomplete="new-password" :text="eyeWords()" :note="shortNote(pw1)" /></FieldRow>
+        <FieldRow :label="c('users.repeat')"><PasswordField id="a-upw2" v-model="pw2" width="medium" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
+        <FieldRow v-if="!isNew" :label="c('access.revoke')" :hint="c('access.revokeTip')"><Toggle id="a-urevoke" v-model="revoke" /></FieldRow>
+      </template>
+      <FieldRow v-else :label="c('users.password')" :hint="self ? c('users.ownPwTip') : c('users.newPwTip')">
+        <Pill>{{ c('users.pwSet') }}</Pill><Button :label="c('users.pwNew')" label-key="IconKey" @click="openPassword" />
+      </FieldRow>
+      <FieldRow v-if="!isNew && !u?.owner" :label="c('users.blocked')" :hint="c('users.blockedTip')"><Toggle id="a-ublocked" v-model="blocked" /></FieldRow>
+      <FieldRow v-if="!isNew" :label="c('access.ways')" :hint="c('access.waysTip')">
+        <Pill v-if="ways !== null">{{ ways === 0 ? c('access.none') : cn(ways, 'access.active') }}</Pill>
+        <Button data-uaccess :label="c('access.show')" label-key="IconKeyRevoke" @click="showAccess" />
+      </FieldRow>
+    </SubCard>
+  </HouseBody>
 </template>

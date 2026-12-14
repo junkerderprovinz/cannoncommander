@@ -65,4 +65,10 @@ describe('the body of a house window', () => {
     const w = mount({ head: 'Neuer Ordner', art: scene('restart') }, () => h('input', { id: 'name' }));
     expect(w.find('.house-main #name')).not.toBeNull();
   });
+
+  it('sets the fields of a form below the picture of what it changes', () => {
+    const w = mount({ head: 'Spalten', art: scene('columns'), layout: 'form' }, () => h('input', { id: 'q' }));
+    expect(w.find('.house--form .house-stage [data-part="table"]')).not.toBeNull();
+    expect(w.find('.house--form .house-main #q')).not.toBeNull();
+  });
 });

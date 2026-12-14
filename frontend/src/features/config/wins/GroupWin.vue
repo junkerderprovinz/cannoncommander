@@ -5,8 +5,11 @@ import { admin, type Group, type User } from '@/api/admin';
 import { toast } from '@/core/toast';
 import { cancelBtn, type WinEntry } from '@/core/windows';
 import { attempt, c, fail, stepFoot } from '@/features/config/shared';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 
-const props = defineProps<{ win: WinEntry; group: Group | null; users: User[]; groups: Group[]; saved: () => void }>();
+const props = defineProps<{ win: WinEntry; group: Group | null; users: User[]; groups: Group[]; saved: () => void; close?: () => void }>();
+const art = scene('group');
 const g = props.group, isNew = !g;
 const name = ref(g?.name ?? ''), note = ref(g?.note ?? '');
 const member = reactive(Object.fromEntries(props.users.map((u) => [u.name, !!g?.members.includes(u.name)])));
@@ -27,11 +30,13 @@ onMounted(() => stepFoot(props.win, [cancelBtn(), { label: isNew ? c('users.crea
 </script>
 
 <template>
-  <SubCard>
-    <FieldRow :label="c('users.groupName')"><TextField ref="nameEl" v-model="name" :placeholder="c('users.groupNamePh')" width="medium" /></FieldRow>
-    <FieldRow :label="c('users.note')"><TextField v-model="note" :placeholder="c('users.notePh')" width="wide" /></FieldRow>
-  </SubCard>
-  <SubCard :title="c('users.members_')">
-    <FieldRow v-for="u in users" :key="u.name" :label="u.full"><template #label>{{ u.full }} <small>{{ u.name }}</small></template><Toggle v-model="member[u.name]!" /></FieldRow>
-  </SubCard>
+  <HouseBody :head="g ? g.name : c('users.addGroup')" :sub="c('users.groupSub')" :art="art" layout="form" :close="close">
+    <SubCard>
+      <FieldRow :label="c('users.groupName')"><TextField ref="nameEl" v-model="name" :placeholder="c('users.groupNamePh')" width="medium" /></FieldRow>
+      <FieldRow :label="c('users.note')"><TextField v-model="note" :placeholder="c('users.notePh')" width="wide" /></FieldRow>
+    </SubCard>
+    <SubCard :title="c('users.members_')">
+      <FieldRow v-for="u in users" :key="u.name" :label="u.full"><template #label>{{ u.full }} <small>{{ u.name }}</small></template><Toggle v-model="member[u.name]!" /></FieldRow>
+    </SubCard>
+  </HouseBody>
 </template>
