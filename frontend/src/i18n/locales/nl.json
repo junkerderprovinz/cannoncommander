@@ -527,9 +527,6 @@
     "look": {
       "display": "Weergave",
       "language": "Taal",
-      "region": "Regio",
-      "regionTip": "Hoe datums, tijden en getallen worden geschreven.",
-      "regionAuto": "Automatisch ({region})",
       "theme": "Thema",
       "themeTip": "Systeem volgt de instelling van je apparaat.",
       "dark": "Donker",

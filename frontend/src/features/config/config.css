@@ -13,9 +13,6 @@
 .a-text p + p { margin-top: .6rem; }
 @media (max-width: 760px) {
 }
-/* A flag is wider than the square a glyph gets. */
-:is(.a-lang, #a-langs, .a-region, #a-regions) .glim-select-glyph { width: auto; height: auto; }
-#a-langs .glim-select-item { gap: .625rem; }
 .a-swatches { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
 /* A 28px disc in a 2px ring is 32px, the size of the reset badge beside it. */
 .a-swatch { width: 2rem; height: 2rem; border-radius: var(--radius-pill); flex: none; background: var(--c); border: 2px solid var(--stone-border, color-mix(in srgb, var(--stone-text) 16%, transparent)); background-clip: padding-box; }

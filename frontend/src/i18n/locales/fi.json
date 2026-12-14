@@ -527,9 +527,6 @@
     "look": {
       "display": "Näkymä",
       "language": "Kieli",
-      "region": "Alue",
-      "regionTip": "Miten päivämäärät, kellonajat ja luvut kirjoitetaan.",
-      "regionAuto": "Automaattinen ({region})",
       "theme": "Teema",
       "themeTip": "Järjestelmä seuraa laitteesi asetusta.",
       "dark": "Tumma",

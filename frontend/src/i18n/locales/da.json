@@ -527,9 +527,6 @@
     "look": {
       "display": "Visning",
       "language": "Sprog",
-      "region": "Område",
-      "regionTip": "Hvordan datoer, klokkeslæt og tal skrives.",
-      "regionAuto": "Automatisk ({region})",
       "theme": "Tema",
       "themeTip": "System følger indstillingen på din enhed.",
       "dark": "Mørk",

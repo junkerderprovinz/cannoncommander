@@ -559,9 +559,6 @@
     "look": {
       "display": "Prikaz",
       "language": "Jezik",
-      "region": "Regija",
-      "regionTip": "Kako se pišu datumi, vrijeme i brojevi.",
-      "regionAuto": "Automatski ({region})",
       "theme": "Tema",
       "themeTip": "„Sustav“ prati postavku vašeg uređaja.",
       "dark": "Tamna",

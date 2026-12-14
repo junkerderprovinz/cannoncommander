@@ -47,6 +47,6 @@ Ghostscript release is at
 https://github.com/ArtifexSoftware/ghostpdl-downloads/releases, under the tag
 of the version desktop/modules/sources.json names.
 
-The flags in frontend/src/i18n/flags.css come from flag-icons
-(https://github.com/lipis/flag-icons), Copyright Panayiotis Lipiridis, licensed
-under the MIT License.
+The flags of the language and region settings come with GlimStone from
+flag-icons (https://github.com/lipis/flag-icons), Copyright Panayiotis
+Lipiridis, licensed under the MIT License.

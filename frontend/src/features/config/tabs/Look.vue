@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { AccentChoice, Button, Card, ColorPicker, FieldRow, Selector, Toggle, ToneChoice } from '@glimstone/vue';
+import { AccentChoice, Button, Card, ColorPicker, FieldRow, LanguagePicker, RegionPicker, Selector, Toggle, ToneChoice } from '@glimstone/vue';
 import { applyOled, COLOR_NAMES_DE, componentText, DEFAULT_ACCENT, oledRefusal, RAINBOW, settingsNavReordered, storedOled } from '@glimstone/core';
-import { computed, ref } from 'vue';
-import { lazyComponent } from '@/core/lazy';
+import { computed, onMounted, ref } from 'vue';
+import { lazyComponent, twice } from '@/core/lazy';
 import { G } from '@/core/glyphs';
 import { prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { host } from '@/core/host';
-import { language as current, t } from '@/i18n';
+import { language as current, languages, ownLocale, setRegion, t } from '@/i18n';
 import { found, lightPressed, motionPressed, rainbowSwitched, shapePressed } from '../eggs';
 import { c, P } from '@/features/config/shared';
 import { pickerWords, segItems } from '@/ui/kit';
-import LanguagePicker from '../LanguagePicker.vue';
-import RegionPicker from '../RegionPicker.vue';
 import ListCard from './ListCard.vue';
 import { settingsGroups } from '@/pages/settingsGroups';
 
@@ -23,6 +21,13 @@ const valid = (list: unknown): list is string[] => Array.isArray(list) && list.l
 const words = computed(() => componentText(current()));
 const palette = computed(() => (valid(prefs.palette) ? prefs.palette : RAINBOW));
 const seed = () => (prefs.rotate ? prefs.rotateSeed || 0 : 0);
+
+// The flags load with the page that shows them and not with the app. Without them each flag stays its emoji.
+onMounted(() => twice(() => import('@glimstone/core/flags.css'))().catch(() => {}));
+// Before anyone picks a language the row shows the one the browser asked for, and saves nothing.
+const language = computed({ get: () => prefs.language || current(), set: (v: string) => setPref('language', v) });
+const spoken = computed(() => languages().map((l) => ({ value: l.code, label: l.name, flag: l.flag })));
+const region = computed({ get: () => prefs.region ?? '', set: (v: string) => { setPref('region', v); setRegion(v); } });
 
 const shapes = computed(() => [['round', c('look.round'), 'IconCornerRound'], ['soft', c('look.soft'), 'IconCornerSoft'], ['square', c('look.square'), 'IconCornerSquare'],
   ...(prefs.shape === 'leaf' || found.leaf ? [['leaf', c('look.leaf'), 'IconCornerLeaf']] : [])] as [string, string, string][]);
@@ -76,8 +81,8 @@ function resetOrder() {
 
 <template>
   <Card :title="c('look.display')">
-    <FieldRow :label="c('look.language')"><LanguagePicker /></FieldRow>
-    <FieldRow :label="c('look.region')" :hint="c('look.regionTip')"><RegionPicker /></FieldRow>
+    <FieldRow :label="c('look.language')"><LanguagePicker v-model="language" :languages="spoken" width="hug" list-id="a-langs" /></FieldRow>
+    <FieldRow :label="words.region.label" :hint="words.region.hint"><RegionPicker v-model="region" :lang="ownLocale()" :text="words.region" width="hug" list-id="a-regions" /></FieldRow>
     <FieldRow :label="c('look.theme')" :hint="c('look.themeTip')"><Selector v-model="P.theme" :items="segItems([['dark', c('look.dark'), 'IconMoon'], ['light', c('look.light'), 'IconSun'], ['system', c('look.system'), 'IconThemeSystem']])" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('look.oled')" :hint="c('look.oledTip')"><Toggle id="a-oled" :model-value="oled" :refused="oledRefused" @update:model-value="setOled" /></FieldRow>
     <FieldRow :label="c('look.corners')" :hint="c('look.cornersTip')"><Selector id="a-shape" :model-value="prefs.shape" :items="segItems(shapes)" size="sm" activation="manual" inline button-height @press="(v) => setPref('shape', shapePressed(v, prefs.shape))" /></FieldRow>

@@ -1,5 +1,6 @@
 // Texts live in de.json and en.json, the global ones here and each feature's beside its code under the feature's name.
 // Every other language is one file under locales/ that holds all of them, loaded only once someone picks it.
+import { regionLocale as glimRegionLocale } from '@glimstone/core';
 import { reactive } from 'vue';
 import de from './de.json';
 import en from './en.json';
@@ -60,14 +61,13 @@ export const setRegion = (region: string) => {
   state.region = region;
 };
 
+/** The locale a language writes in before a region moves it, such as en-GB for English. */
+export const ownLocale = (code = state.lang) => infoOf(code)?.locale ?? code;
+
 // Dates and numbers follow a picked region, else the first browser tag in the app's language that names one,
 // so English reads 12/09/2026 in the US and 09/12/2026 in Britain.
-export function regionLocale(lang: string, region: string, wanted: readonly string[] = browserTags()): string {
-  const own = infoOf(lang)?.locale ?? lang;
-  const base = own.split('-')[0]!;
-  const country = region || wanted.map((tag) => new Intl.Locale(tag)).find((l) => codeOf(l.language) === lang && l.region)?.region;
-  return country ? `${base}-${country}` : own;
-}
+export const regionLocale = (lang: string, region: string, wanted: readonly string[] = browserTags()) =>
+  glimRegionLocale(ownLocale(lang), region, wanted);
 export const locale = () => (isPseudo(state.lang) ? state.lang : regionLocale(state.lang, state.region));
 
 export function addMessages(namespace: string, texts: Partial<Record<'de' | 'en', Table>>) {

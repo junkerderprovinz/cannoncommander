@@ -559,9 +559,6 @@
     "look": {
       "display": "Afișare",
       "language": "Limbă",
-      "region": "Regiune",
-      "regionTip": "Cum se scriu datele, orele și numerele.",
-      "regionAuto": "Automat ({region})",
       "theme": "Temă",
       "themeTip": "Sistem urmează setarea dispozitivului tău.",
       "dark": "Întunecată",
