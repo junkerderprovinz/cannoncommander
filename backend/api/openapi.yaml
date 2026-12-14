@@ -3680,6 +3680,12 @@ paths:
         path makes a file or folder link, several make a collection, which
         needs a name. Uploads work only for a link to one folder and need
         the create right there.
+
+        With a target other than this server, the files go there in a
+        shareOut job. The answer is 202 with the link in state pending and
+        the job's id in job. The job's result, also in its job.done event,
+        is a ShareOutResult with the address. A target refuses the options
+        it does not know with the code targetCannot.
       requestBody:
         required: true
         content:
@@ -3689,6 +3695,12 @@ paths:
       responses:
         "201":
           description: The new link.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedShare"
+        "202":
+          description: The new link on its way to its target.
           content:
             application/json:
               schema:
@@ -3776,10 +3788,19 @@ paths:
     delete:
       operationId: shareDelete
       summary: Delete a share link
-      description: The address leads nowhere afterwards, and uploads running through it stop.
+      description: |
+        The address leads nowhere afterwards, and uploads running through it
+        stop. A link on a target is taken down there first, one still on its
+        way stops its job.
       responses:
         "204":
           description: Deleted.
+        "502":
+          description: The target did not take the link down, so it stays.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":
@@ -3843,6 +3864,122 @@ paths:
         "403":
           $ref: "#/components/responses/Forbidden"
       tags: [shares]
+  /share-targets:
+    get:
+      operationId: shareTargetsList
+      summary: Where share links can go
+      description: |
+        This server comes first and is always there. An admin connects the
+        others once, and one of them is the default new links go through.
+        For anyone who may share.
+      responses:
+        "200":
+          description: The targets.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShareTargetList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      tags: [shares]
+    post:
+      operationId: shareTargetCreate
+      summary: Connect a share target
+      description: |
+        Tests the connection the way a share would use it and stores the
+        target only when that works. The token never comes back. A failed
+        test answers 400 with a code: unreachable, tokenRejected,
+        notAllowed, noPublicLinks, notTheServer, badAddress, noRemote,
+        unavailable, unknownKind, targetRefused, tooLarge, storageFull or
+        rateLimited.
+      x-access: admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShareTargetCreate"
+      responses:
+        "201":
+          description: The connected target.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShareTarget"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: The account is connected already.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [shares]
+  /share-targets/default:
+    put:
+      operationId: shareTargetDefault
+      summary: Pick the target new links go through
+      x-access: admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id:
+                  type: string
+                  description: A target, or own for this server.
+      responses:
+        "200":
+          description: The targets as they are now.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShareTargetList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      tags: [shares]
+  /share-targets/{id}:
+    delete:
+      operationId: shareTargetDelete
+      summary: Disconnect a share target
+      description: |
+        This server stays. When the default goes, this server becomes the
+        default again. Links made through the target stay on it until they
+        expire, and deleting one then only takes it off the list.
+      x-access: admin
+      responses:
+        "204":
+          description: Disconnected.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      tags: [shares]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
   /s/{slug}:
     get:
       operationId: publicShareGet
@@ -9868,7 +10005,93 @@ components:
           description: Opening the link sends a notice, in the app and to Unraid.
         state:
           type: string
-          enum: [active, expired, exhausted]
+          enum: [active, expired, exhausted, pending]
+          description: Pending is a link on a target while its files go there.
+        target:
+          $ref: "#/components/schemas/ShareTargetRef"
+        link:
+          type: string
+          description: The address the target made, for a link on a target.
+        job:
+          type: string
+          description: The shareOut job that copies the files to the target.
+    ShareTargetRef:
+      type: object
+      description: Where a link lives, left out for this server.
+      required: [id, kind, name]
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+        name:
+          type: string
+    ShareTarget:
+      type: object
+      required: [id, kind, name, address, account, default, caps]
+      properties:
+        id:
+          type: string
+          description: own for this server.
+        kind:
+          type: string
+          enum: [own, castleparcel, rclone, nextcloud, zipline, gokapi]
+        name:
+          type: string
+          description: The host of the address, or the name of the remote.
+        address:
+          type: string
+        account:
+          type: string
+          description: The user name, or the rclone remote.
+        default:
+          type: boolean
+        caps:
+          type: object
+          description: The link options the target knows.
+          required: [expiry, limit, password]
+          properties:
+            expiry:
+              type: boolean
+            limit:
+              type: boolean
+            password:
+              type: boolean
+    ShareTargetList:
+      type: object
+      required: [targets]
+      properties:
+        targets:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShareTarget"
+    ShareTargetCreate:
+      type: object
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum: [castleparcel, rclone, nextcloud, zipline, gokapi]
+        address:
+          type: string
+          description: The server, for every kind but rclone.
+        user:
+          type: string
+          description: The login name, for Nextcloud.
+        token:
+          type: string
+          description: The app password, API token or key.
+        remote:
+          type: string
+          description: The rclone remote.
+    ShareOutResult:
+      type: object
+      required: [share, link]
+      properties:
+        share:
+          type: string
+        link:
+          type: string
     SavedShare:
       allOf:
         - $ref: "#/components/schemas/Share"
@@ -9923,6 +10146,9 @@ components:
           minimum: 0
         notify:
           type: boolean
+        target:
+          type: string
+          description: The target the link goes through. Missing or own keeps it on this server.
     ShareUpdate:
       type: object
       properties:

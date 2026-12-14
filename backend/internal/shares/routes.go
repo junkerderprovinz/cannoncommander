@@ -36,6 +36,10 @@ func Routes(r *v1.Router) {
 	r.Handle("PATCH /shares/{id}", s.update)
 	r.Handle("DELETE /shares/{id}", s.delete)
 	r.Handle("GET /admin/shares", s.all)
+	r.Handle("GET /share-targets", s.listTargets)
+	r.Handle("POST /share-targets", s.addTarget)
+	r.Handle("PUT /share-targets/default", s.setDefault)
+	r.Handle("DELETE /share-targets/{id}", s.removeTarget)
 	r.Handle("GET /s/{slug}", s.publicGet)
 	r.Handle("POST /s/{slug}/unlock", s.publicUnlock)
 	r.Handle("GET /s/{slug}/list", s.publicList)
@@ -59,6 +63,9 @@ type createRequest struct {
 	Uploads     bool       `json:"uploads"`
 	UploadLimit int64      `json:"uploadLimit"`
 	Notify      bool       `json:"notify"`
+	// Target is the id of the target the link goes through. Empty is this
+	// server.
+	Target string `json:"target"`
 }
 
 // optionalTime tells a missing expiry, which keeps the old one, from null,
@@ -109,7 +116,10 @@ func mayShare(u *users.User) bool {
 	return (u.Permissions.Share || u.Permissions.Admin) && !blocked(u.ID)
 }
 
-var errMayNotShare = v1.Coded(http.StatusForbidden, "mayNotShare", "this account may not share files")
+var (
+	errMayNotShare = v1.Coded(http.StatusForbidden, "mayNotShare", "this account may not share files")
+	errTargetFixed = v1.Coded(http.StatusConflict, "targetFixed", "a link on another server cannot be changed, only deleted")
+)
 
 func (s *Service) mine(w http.ResponseWriter, r *http.Request) error {
 	list, err := s.list(r.Context(), `WHERE owner_id = ?`, ownerKey(v1.UserFrom(r).ID))
@@ -176,19 +186,32 @@ func (s *Service) create(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
+	var t *Target
+	if req.Target != "" && req.Target != ownID {
+		if t, err = s.target(r.Context(), req.Target); err != nil {
+			return v1.Coded(http.StatusBadRequest, "noTarget", "there is no such share target")
+		}
+		if err := checkForTarget(t, req); err != nil {
+			return err
+		}
+	}
 	if err := s.checkSettings(u, sh); err != nil {
 		return err
 	}
-	if sh.Slug, err = s.pickSlug(r, req.Slug, sh.Name); err != nil {
-		return err
+	status := http.StatusCreated
+	if t != nil {
+		status = http.StatusAccepted
+		err = s.sendOut(r.Context(), sh, t, req.Password)
+	} else if sh.Slug, err = s.pickSlug(r, req.Slug, sh.Name); err == nil {
+		err = s.insert(r.Context(), sh)
 	}
-	if err := s.insert(r.Context(), sh); err != nil {
+	if err != nil {
 		return err
 	}
 	if sh, err = s.one(r.Context(), `WHERE id = ?`, sh.ID); err != nil {
 		return err
 	}
-	return v1.WriteJSON(w, r, http.StatusCreated, saved{sh, settings.ShortPassword(req.Password)})
+	return v1.WriteJSON(w, r, status, saved{sh, settings.ShortPassword(req.Password)})
 }
 
 // saved is a share as its create or change answers it. Short says the new
@@ -207,6 +230,9 @@ func (s *Service) update(w http.ResponseWriter, r *http.Request) error {
 	}
 	if !mayShare(u) {
 		return errMayNotShare
+	}
+	if sh.Target != nil {
+		return errTargetFixed
 	}
 	var req updateRequest
 	if err := v1.DecodeJSON(r, &req); err != nil {
@@ -278,6 +304,9 @@ func (s *Service) update(w http.ResponseWriter, r *http.Request) error {
 func (s *Service) delete(w http.ResponseWriter, r *http.Request) error {
 	sh, err := s.owned(r)
 	if err != nil {
+		return err
+	}
+	if err := s.withdraw(r.Context(), sh); err != nil {
 		return err
 	}
 	if err := s.remove(r.Context(), sh.ID); err != nil {

@@ -42,6 +42,8 @@ const (
 	StateActive    = "active"
 	StateExpired   = "expired"
 	StateExhausted = "exhausted"
+	// StatePending is a link on another server while its files go there.
+	StatePending = "pending"
 )
 
 const (
@@ -87,13 +89,22 @@ type Share struct {
 	Uploaded    int64      `json:"uploaded"`
 	Notify      bool       `json:"notify"`
 	State       string     `json:"state"`
+	// Target is where the link lives when that is not this server, Link
+	// the address it got there and Job what copies the files there.
+	Target *TargetRef `json:"target,omitempty"`
+	Link   string     `json:"link,omitempty"`
+	Job    string     `json:"job,omitempty"`
 
 	passwordHash string
+	// ref is what the target needs to take the link down.
+	ref string
 }
 
 func (s *Share) settle(now time.Time) {
 	s.State = StateActive
 	switch {
+	case s.Target != nil && s.Link == "":
+		s.State = StatePending
 	case s.Expires != nil && !now.Before(*s.Expires):
 		s.State = StateExpired
 	case s.Limit > 0 && s.Downloads >= s.Limit:
@@ -103,6 +114,7 @@ func (s *Share) settle(now time.Time) {
 
 // Service keeps the links of one database.
 type Service struct {
+	deps   v1.Deps
 	db     *sql.DB
 	fs     *ccfs.Resolver
 	hub    *hub.Hub
@@ -138,7 +150,7 @@ func For(d v1.Deps) *Service {
 		return nil
 	}
 	s, err := v1.Shared(d, "shares", func() (*Service, error) {
-		s := &Service{db: d.DB, fs: d.FS, hub: d.Hub, files: fileops.For(d), guard: newGuard(), opened: newOpens()}
+		s := &Service{deps: d, db: d.DB, fs: d.FS, hub: d.Hub, files: fileops.For(d), guard: newGuard(), opened: newOpens()}
 		if err := d.DB.QueryRow(`SELECT key FROM share_secret WHERE id = 1`).Scan(&s.key); err != nil {
 			return nil, err
 		}
@@ -184,6 +196,11 @@ func RemoveUser(ctx context.Context, d v1.Deps, userID uint64) error {
 		return err
 	}
 	for _, sh := range list {
+		// The account goes in any case, so a target that cannot be reached
+		// keeps the link until it expires there.
+		if err := s.withdraw(ctx, sh); err != nil {
+			logger.Errorf("shares: withdrawing %s of %d: %v", sh.ID, userID, err)
+		}
 		if err := s.remove(ctx, sh.ID); err != nil {
 			return err
 		}
@@ -192,7 +209,8 @@ func RemoveUser(ctx context.Context, d v1.Deps, userID uint64) error {
 }
 
 const selectShare = `SELECT id, slug, owner_id, owner, kind, name, message, password_hash, expires_at, download_limit, downloads,
-	views, uploads, upload_limit, uploaded, notify, created_at FROM share_links `
+	views, uploads, upload_limit, uploaded, notify, created_at, target_id, target_kind, target_name, external_url, external_ref, job_id
+	FROM share_links `
 
 func (s *Service) list(ctx context.Context, where string, args ...any) ([]*Share, error) {
 	rows, err := s.db.QueryContext(ctx, selectShare+where+` ORDER BY created_at DESC, id`, args...)
@@ -207,9 +225,14 @@ func (s *Service) list(ctx context.Context, where string, args ...any) ([]*Share
 		var sh Share
 		var expires sql.NullInt64
 		var created, owner int64
+		var target TargetRef
 		if err := rows.Scan(&sh.ID, &sh.Slug, &owner, &sh.Owner, &sh.Kind, &sh.Name, &sh.Message, &sh.passwordHash, &expires,
-			&sh.Limit, &sh.Downloads, &sh.Views, &sh.Uploads, &sh.UploadLimit, &sh.Uploaded, &sh.Notify, &created); err != nil {
+			&sh.Limit, &sh.Downloads, &sh.Views, &sh.Uploads, &sh.UploadLimit, &sh.Uploaded, &sh.Notify, &created,
+			&target.ID, &target.Kind, &target.Name, &sh.Link, &sh.ref, &sh.Job); err != nil {
 			return nil, err
+		}
+		if target.ID != "" {
+			sh.Target = &target
 		}
 		sh.OwnerID = uint64(owner)
 		sh.Created = time.Unix(created, 0).UTC()
@@ -272,11 +295,15 @@ func (s *Service) insert(ctx context.Context, sh *Share) error {
 	}
 	defer tx.Rollback()
 	now := time.Now().Unix()
+	var target TargetRef
+	if sh.Target != nil {
+		target = *sh.Target
+	}
 	if _, err := tx.ExecContext(ctx, `INSERT INTO share_links (id, slug, owner_id, owner, kind, name, message, password_hash, expires_at,
-		download_limit, downloads, views, uploads, upload_limit, uploaded, notify, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, 0, ?, ?, ?)`,
+		download_limit, downloads, views, uploads, upload_limit, uploaded, notify, created_at, updated_at, target_id, target_kind, target_name)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, 0, ?, ?, ?, ?, ?, ?)`,
 		sh.ID, sh.Slug, ownerKey(sh.OwnerID), sh.Owner, sh.Kind, storedName(sh), sh.Message, sh.passwordHash, unixOrNil(sh.Expires),
-		sh.Limit, sh.Uploads, sh.UploadLimit, sh.Notify, now, now); err != nil {
+		sh.Limit, sh.Uploads, sh.UploadLimit, sh.Notify, now, now, target.ID, target.Kind, target.Name); err != nil {
 		if isUnique(err) {
 			return errSlugTaken
 		}

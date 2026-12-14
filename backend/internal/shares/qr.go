@@ -44,11 +44,16 @@ func (s *Service) qr(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	base, err := origin(r)
-	if err != nil {
-		return err
+	address := sh.Link
+	if sh.Target == nil {
+		base, err := origin(r)
+		if err != nil {
+			return err
+		}
+		address = base + "/s/" + sh.Slug
+	} else if address == "" {
+		return v1.Coded(http.StatusConflict, "linkPending", "the link gets its address once its files are on the target")
 	}
-	address := base + "/s/" + sh.Slug
 	svg, err := qrsvg.Draw(address)
 	if err != nil {
 		return err

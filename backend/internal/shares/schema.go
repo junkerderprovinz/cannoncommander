@@ -58,5 +58,26 @@ func init() {
 		migrate.SQL("shares/003_message",
 			`ALTER TABLE share_links ADD COLUMN message TEXT NOT NULL DEFAULT ''`,
 		),
+		// The token stays in the database the way the office secret and the
+		// ArrowLoop token do, and never goes out through the API.
+		migrate.SQL("shares/004_targets",
+			`CREATE TABLE share_targets (
+				id TEXT PRIMARY KEY,
+				kind TEXT NOT NULL,
+				address TEXT NOT NULL,
+				account TEXT NOT NULL,
+				token TEXT NOT NULL,
+				is_default INTEGER NOT NULL,
+				created_at INTEGER NOT NULL
+			)`,
+			// A link keeps the kind and name of its target, so the list can
+			// still say where it went after the target is gone.
+			`ALTER TABLE share_links ADD COLUMN target_id TEXT NOT NULL DEFAULT ''`,
+			`ALTER TABLE share_links ADD COLUMN target_kind TEXT NOT NULL DEFAULT ''`,
+			`ALTER TABLE share_links ADD COLUMN target_name TEXT NOT NULL DEFAULT ''`,
+			`ALTER TABLE share_links ADD COLUMN external_url TEXT NOT NULL DEFAULT ''`,
+			`ALTER TABLE share_links ADD COLUMN external_ref TEXT NOT NULL DEFAULT ''`,
+			`ALTER TABLE share_links ADD COLUMN job_id TEXT NOT NULL DEFAULT ''`,
+		),
 	)
 }

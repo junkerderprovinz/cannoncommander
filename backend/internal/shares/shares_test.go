@@ -98,7 +98,12 @@ func newEnv(t testing.TB) *env {
 		e.notices = append(e.notices, n)
 		return nil
 	}
-	e.deps = v1.Deps{FS: fsys, Hub: hub.New(hub.Options{}), DB: testutil.MainDB(t)}
+	e.deps = v1.Deps{FS: fsys, Hub: hub.New(hub.Options{}), DB: testutil.MainDB(t), Users: func(name string) (*users.User, error) {
+		if u, ok := e.people[name]; ok {
+			return u, nil
+		}
+		return nil, errors.New("no such user")
+	}}
 	auth := func(_ http.ResponseWriter, r *http.Request) (*users.User, error) {
 		if u, ok := e.people[r.Header.Get("X-User")]; ok {
 			return u, nil

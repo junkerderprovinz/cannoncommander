@@ -108,7 +108,7 @@ func (s *Service) visit(w http.ResponseWriter, r *http.Request) (*visit, error) 
 	var sh *Share
 	var err error = v1.Coded(http.StatusNotFound, "noLink", "there is no such link")
 	if slugPattern.MatchString(slug) {
-		sh, err = s.one(r.Context(), `WHERE slug = ?`, slug)
+		sh, err = s.one(r.Context(), `WHERE slug = ? AND target_id = ''`, slug)
 	}
 	if err != nil {
 		var p *v1.Problem
