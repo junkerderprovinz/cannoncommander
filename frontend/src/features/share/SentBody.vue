@@ -16,6 +16,7 @@ import { end } from '@/ui/house/scenes';
 import QrCode from '@/ui/QrCode.vue';
 import { plural } from '@/ui/kit';
 import { useJobs } from '@/stores/jobs';
+import { removeLink } from './link';
 import { brandArt, explain, shownRef, whyNot } from './targets';
 
 const props = defineProps<{ link: Share; win: WinEntry; close?: () => void }>();
@@ -82,7 +83,7 @@ function foot(): FootButton[] {
   const cancel = { label: t('jobs.cancel'), g: 'IconClose', run: drop };
   switch (phase.value) {
     case 'done':
-      return [{ label: t('share.remove'), g: 'IconUnlink', run: drop }, { label: t('share.done'), g: 'IconCheck', primary: true }];
+      return [removeLink(props.link.id), { label: t('share.done'), g: 'IconCheck', primary: true }];
     case 'failed':
       return [{ label: t('jobs.retry'), g: 'IconRefresh', run: keep(() => j && jobs.retry(j)) }, { ...closeBtn(), primary: true }];
     case 'paused':

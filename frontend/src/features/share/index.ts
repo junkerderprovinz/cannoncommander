@@ -24,7 +24,7 @@ import BasketBody from './BasketBody.vue';
 import { basket, type Collected } from './basket';
 import DoneBody from './DoneBody.vue';
 import DownloadBody, { type DownloadState } from './DownloadBody.vue';
-import { create, newForm, readForm } from './link';
+import { create, newForm, readForm, removeLink } from './link';
 import ManyBody from './ManyBody.vue';
 import SentBody from './SentBody.vue';
 import ShareBody, { type ShareState } from './ShareBody.vue';
@@ -98,8 +98,7 @@ function done(link: Share, dir: boolean, items?: Collected[]) {
   }
   win({
     title: t('share.created'), wide: !!items, body: DoneBody, props: { link, dir, items },
-    foot: [{ label: t('share.remove'), g: 'IconUnlink', run: () => { tools.dropShare(link.id).then(() => toast(t('share.removed')), (e) => toast(e.message, 'warn')); } },
-      { label: t('share.done'), g: 'IconCheck', primary: true }],
+    foot: [removeLink(link.id), { label: t('share.done'), g: 'IconCheck', primary: true }],
   });
 }
 

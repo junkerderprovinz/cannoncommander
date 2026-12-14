@@ -1,7 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { createApp, h, nextTick } from 'vue';
+import WindowHost from '@/core/WindowHost.vue';
+import { win, winStack } from '@/core/windows';
+import { addMessages, setLanguage } from '@/i18n';
+import de from './de.json';
 import { DAY, now, setClock } from '@/core/format';
 import { asFolder } from './basket';
-import { newForm, readForm, SLUG, slugFor } from './link';
+import { newForm, readForm, removeLink, SLUG, slugFor } from './link';
 
 setClock(() => Date.UTC(2026, 11, 14, 12));
 
@@ -46,5 +51,30 @@ describe('share links', () => {
       { path: '/d/Urlaub', name: 'Urlaub', dir: true, size: 1 },
     ]).map((x) => x.shown);
     expect(shown).toEqual(['IMG.jpg', 'IMG (2).jpg', 'Urlaub', 'Urlaub (2)']);
+  });
+
+  it('removes a link from its window only on the second click', async () => {
+    addMessages('share', { de });
+    await setLanguage('de');
+    vi.stubGlobal('matchMedia', (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
+    const fetched = vi.fn(async () => new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetched);
+    winStack.splice(0);
+    const app = createApp({ render: () => h(WindowHost) });
+    app.mount(document.body.appendChild(document.createElement('div')));
+    const button = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('.glim-window button')].find((b) => b.textContent?.trim() === label);
+    win({ title: 'Link erstellt', body: '<p>link</p>', foot: [removeLink('s1')] });
+    await nextTick();
+    button('Link entfernen')!.click();
+    await nextTick();
+    expect(fetched).not.toHaveBeenCalled();
+    expect(winStack).toHaveLength(1);
+    button('Wirklich entfernen?')!.click();
+    await nextTick();
+    expect(fetched).toHaveBeenCalledOnce();
+    expect(String(fetched.mock.calls[0]![0])).toContain('/shares/s1');
+    expect(winStack).toHaveLength(0);
+    app.unmount();
+    vi.unstubAllGlobals();
   });
 });

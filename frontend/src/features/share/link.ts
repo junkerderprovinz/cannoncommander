@@ -4,6 +4,7 @@ import { ApiError } from '@/api/client';
 import { type Share, type ShareCreate, tools } from '@/api/tools';
 import { now } from '@/core/format';
 import { toast } from '@/core/toast';
+import type { FootButton } from '@/core/windows';
 import { plural, t } from '@/i18n';
 import { whyNot } from './targets';
 
@@ -40,6 +41,12 @@ export function readForm(f: LinkForm, target?: Pick<ShareTarget, 'id' | 'caps'>)
     ...(message ? { message } : {}), ...(f.pw ? { password: f.pass } : {}), ...(f.folder && f.uploads ? { uploads: true } : {}),
   };
 }
+
+// Removing a link cannot be taken back, so the button asks on its first click.
+export const removeLink = (id: string): FootButton => ({
+  label: t('share.remove'), g: 'IconUnlink', sure: t('core.sureRemove'),
+  run: () => { tools.dropShare(id).then(() => toast(t('share.removed')), (e) => toast(whyNot(e), 'warn')); },
+});
 
 export async function create(req: ShareCreate): Promise<Share | null> {
   try {

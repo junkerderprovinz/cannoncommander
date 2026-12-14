@@ -74,6 +74,7 @@ describe('the window of a link on another server', () => {
     expect(q('.house-qr svg')).not.toBeNull();
     expect(q('.house-sub')?.textContent).toContain('höchstens 20 Downloads, mit Passwort');
     expect(foot()).toEqual(['Link entfernen', 'Fertig']);
+    expect(w.foot[0]!.sure).toBe('Wirklich entfernen?');
   });
 
   it('says in the provider\'s terms why it did not work and offers another try', async () => {
