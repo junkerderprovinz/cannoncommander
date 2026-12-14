@@ -11,6 +11,7 @@ The app's own pictures are drawn anew, and the shortcuts in the sidebar move by 
 ## ✨ Added
 
 - **Reorder shortcuts by dragging.** Drag a shortcut in the sidebar up or down and the others slide aside as it passes. The new order is kept when you let go, and dragging it out of the card puts every shortcut back where it was.
+- **Port from the environment.** `CC_PORT` sets the port inside the container and wins over `http.port` in config.yaml. A value that is no port number stops the start with a message that names it.
 
 ## 🎨 Design
 

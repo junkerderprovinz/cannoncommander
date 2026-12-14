@@ -37,5 +37,6 @@ The same page sets the **Log** level and **Restart**s the service.
 |---|---|
 | `PUID`, `PGID`, `UMASK` | Who new files belong to, see [Permissions](permissions.md) |
 | `TZ` | Time zone, such as `Europe/Berlin` |
+| `CC_PORT` | Port inside the container, wins over `http.port` in the file. With a value outside 1 to 65535 CannonCommander refuses to start |
 | `CC_UNRAID_SOCKET` | `true` allows spinning disks down and Unraid notifications, see [Unraid extras](unraid.md) |
 | `CC_OIDC_CLIENT_ID`, `CC_OIDC_CLIENT_SECRET` | Keep the OIDC credentials out of the file |

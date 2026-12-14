@@ -547,7 +547,9 @@ func loadConfigWithDefaults(configFile string, generate bool) error {
 				Path: ".",
 			},
 		}
-		loadEnvConfig()
+		if err := loadEnvConfig(); err != nil {
+			return err
+		}
 		return ResolveDatabasePaths()
 	}
 
@@ -621,7 +623,9 @@ func loadConfigWithDefaults(configFile string, generate bool) error {
 
 	attachSourceDefaultPermissionsFromConfig(filteredConfig)
 
-	loadEnvConfig()
+	if err := loadEnvConfig(); err != nil {
+		return err
+	}
 	return ResolveDatabasePaths()
 }
 
@@ -695,7 +699,15 @@ func validateFilePermission(fl validator.FieldLevel) bool {
 	return true
 }
 
-func loadEnvConfig() {
+func loadEnvConfig() error {
+	if value := os.Getenv("CC_PORT"); value != "" {
+		port, err := strconv.Atoi(value)
+		if err != nil || port < 1 || port > 65535 {
+			return fmt.Errorf("CC_PORT must be a port number from 1 to 65535, got %q", value)
+		}
+		Config.Http.Port = port
+		logger.Infof("Using port %d from CC_PORT environment variable", port)
+	}
 	adminPassword, ok := os.LookupEnv("CC_ADMIN_PASSWORD")
 	if ok {
 		logger.Info("Using admin password from CC_ADMIN_PASSWORD environment variable")
@@ -735,7 +747,7 @@ func loadEnvConfig() {
 		Config.Auth.TotpSecret = totpSecret
 		logger.Info("Using TOTP Secret from CC_TOTP_SECRET environment variable")
 	}
-
+	return nil
 }
 
 func SetDefaults(generate bool) Settings {
