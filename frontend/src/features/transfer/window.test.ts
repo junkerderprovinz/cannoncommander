@@ -74,6 +74,7 @@ describe('the copy window', () => {
     expect(document.querySelector('[data-space-disk="disk5"]')).not.toBeNull();
     expect(labels(w)).toEqual(['Abbrechen', 'Trotzdem kopieren']);
     expect(w.foot.some((f) => f.primary)).toBe(false);
+    expect(document.body.textContent).not.toContain('Danach prüfen');
   });
 });
 

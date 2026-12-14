@@ -173,7 +173,8 @@ export async function transfer(job: Transfer) {
   } catch (e) { return warn(e); }
 }
 
-const VerifyBox = ({ st }: { st: TransferState }) => h(Checkbox, { modelValue: st.verify, 'onUpdate:modelValue': (on: boolean) => { st.verify = on; }, label: t('transfer.verify'), title: t('transfer.verifyTip') });
+// Left out while the target has no room, where the window asks about the disk first.
+const VerifyBox = ({ st }: { st: TransferState }) => st.pf?.unraid?.space ? null : h(Checkbox, { modelValue: st.verify, 'onUpdate:modelValue': (on: boolean) => { st.verify = on; }, label: t('transfer.verify'), title: t('transfer.verifyTip') });
 
 function transferWindow(kind: 'copy' | 'move' | 'link') {
   const F = usePanels();
