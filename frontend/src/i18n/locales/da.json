@@ -313,15 +313,6 @@
   "compare": {
     "title": "Sammenlign mapper",
     "job": "Synkroniser: {name} og {to}",
-    "and": "{left} og {right}",
-    "rows": {
-      "same": "Ens",
-      "newerL": "Nyere til venstre",
-      "newerR": "Nyere til højre",
-      "differ": "Forskellige",
-      "onlyL": "Kun til venstre",
-      "onlyR": "Kun til højre"
-    },
     "marks": {
       "same": "ens",
       "newer": "nyere",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} forskel",
       "other": "{n} forskelle"
+    },
+    "alike": {
+      "one": "1 element er ens på begge sider.",
+      "other": "{n} elementer er ens på begge sider."
+    },
+    "differing": {
+      "one": "1 element er lige gammelt, men har en anden størrelse.",
+      "other": "{n} elementer er lige gamle, men har en anden størrelse."
+    },
+    "newerHere": {
+      "one": "1 nyere element",
+      "other": "{n} nyere elementer"
+    },
+    "onlyHere": {
+      "one": "1 element kun her",
+      "other": "{n} elementer kun her"
     },
     "equal": "Begge mapper er ens",
     "markDiffs": "Markér forskelle",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Saml en mappe",
+    "ask": "Saml {name} på {disk}?",
+    "askEmpty": "Fordel {name} fra {disk}?",
+    "warn": "De berørte diske starter op til det. Lad mappen være, mens filerne flyttes.",
     "folder": "Mappe",
     "folderTip": "En mappe under /mnt/user. Dens indhold kan ligge spredt over flere diske, og det kan man ikke se i user share.",
     "task": "Opgave",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, kopiér {size}",
     "source": "Disk",
     "sourceTip": "Kun diske, hvor der ligger noget af denne mappe.",
-    "spread": "Fordeling",
     "sum": "{files}, {size}",
     "now": "Nu",
     "after": "Bagefter",
@@ -2064,9 +2073,6 @@
     "empty": "Tøm {disk}",
     "emptyPlain": "Tøm disken",
     "start": "Start",
-    "background": "Kører som job i baggrunden",
-    "running": "{label} kører",
-    "toJobs": "Job",
     "gathered": "Samlet: {name} på {disk}",
     "scattered": "Tømt: {name} fra {disk}",
     "failed": "{label} lykkedes ikke: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Uploader",
         "done": "{what} uploadet",
         "stopped": "Upload stoppet"
+      },
+      "gather": {
+        "going": "Samler på én disk",
+        "done": "{what} samlet",
+        "stopped": "Samling stoppet"
+      },
+      "scatter": {
+        "going": "Fordeler",
+        "done": "{what} fordelt",
+        "stopped": "Fordeling stoppet"
+      },
+      "fixPerms": {
+        "going": "Sætter rettigheder",
+        "done": "Rettigheder sat for {what}",
+        "stopped": "Ændring af rettigheder stoppet"
       },
       "paused": "På pause",
       "waiting": "Venter",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} sover nu",
     "perms": {
       "title": "Sæt rettigheder som Unraid",
+      "ask": "Sæt rettigheder i {name}?",
+      "sub": "Alt i den får disse rettigheder, også det, du med vilje har sat anderledes. Det kan ikke fortrydes.",
       "folder": "Mappe",
       "owner": "Ejer",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "1 mappe",
         "other": "{n} mapper"
       },
-      "warnTitle": "Det kan ikke fortrydes",
-      "warnText": "Alt i {name} får disse rettigheder, også filer, du med vilje har indstillet anderledes.",
-      "keptSome": " Disse mapper forbliver, som de er:",
-      "keptNone": " Her er intet, der skal udelades.",
+      "keptSome": "Disse mapper forbliver, som de er:",
+      "keptNone": "Her er intet, der skal udelades.",
       "blockedTitle": "Her sætter CannonCommander ingen rettigheder",
       "blockedArchive": "Inde i et arkiv kan intet ændres.",
       "blockedText": "{path} hører til {own}. Der har containere, VM'er eller USB-nøglen brug for deres egne ejere og rettigheder.",
@@ -3650,10 +3671,8 @@
         "domains": "VM-aftryk",
         "flash": "USB-nøgle"
       },
-      "background": "Kører som job i baggrunden",
       "start": "Sæt rettigheder",
-      "running": "Sætter rettigheder i {name}",
-      "toJobs": "Job",
+      "sure": "Vil du virkelig sætte dem?",
       "objects": {
         "one": "1 element",
         "other": "{n} elementer"

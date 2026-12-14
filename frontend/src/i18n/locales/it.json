@@ -333,15 +333,6 @@
   "compare": {
     "title": "Confronta cartelle",
     "job": "Sincronizza: {name} e {to}",
-    "and": "{left} e {right}",
-    "rows": {
-      "same": "Uguali",
-      "newerL": "Più recente a sinistra",
-      "newerR": "Più recente a destra",
-      "differ": "Diversi",
-      "onlyL": "Solo a sinistra",
-      "onlyR": "Solo a destra"
-    },
     "marks": {
       "same": "uguale",
       "newer": "più recente",
@@ -353,6 +344,26 @@
       "one": "{n} differenza",
       "many": "{n} differenze",
       "other": "{n} differenze"
+    },
+    "alike": {
+      "one": "1 elemento è uguale su entrambi i lati.",
+      "many": "{n} elementi sono uguali su entrambi i lati.",
+      "other": "{n} elementi sono uguali su entrambi i lati."
+    },
+    "differing": {
+      "one": "1 elemento ha la stessa età ma un'altra dimensione.",
+      "many": "{n} elementi hanno la stessa età ma un'altra dimensione.",
+      "other": "{n} elementi hanno la stessa età ma un'altra dimensione."
+    },
+    "newerHere": {
+      "one": "1 elemento più recente",
+      "many": "{n} elementi più recenti",
+      "other": "{n} elementi più recenti"
+    },
+    "onlyHere": {
+      "one": "1 elemento solo qui",
+      "many": "{n} elementi solo qui",
+      "other": "{n} elementi solo qui"
     },
     "equal": "Le due cartelle sono uguali",
     "markDiffs": "Seleziona le differenze",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Raggruppa cartella",
+    "ask": "Raggruppare {name} su {disk}?",
+    "askEmpty": "Distribuire {name} da {disk}?",
+    "warn": "I dischi coinvolti si avvieranno. Non cambiare nulla nella cartella mentre i file si spostano.",
     "folder": "Cartella",
     "folderTip": "Una cartella sotto /mnt/user. Il suo contenuto può essere distribuito su più dischi, cosa che la Share utente non mostra.",
     "task": "Operazione",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, copia {size}",
     "source": "Disco",
     "sourceTip": "Solo i dischi che contengono parte di questa cartella.",
-    "spread": "Distribuzione",
     "sum": "{files}, {size}",
     "now": "Adesso",
     "after": "Dopo",
@@ -2136,9 +2149,6 @@
     "empty": "Svuota {disk}",
     "emptyPlain": "Svuota il disco",
     "start": "Avvia",
-    "background": "Viene eseguito come lavoro in background",
-    "running": "{label} in corso",
-    "toJobs": "Lavori",
     "gathered": "Raggruppato: {name} su {disk}",
     "scattered": "Svuotato: {name} da {disk}",
     "failed": "{label} non è riuscito: {error}"
@@ -2447,6 +2457,21 @@
         "going": "Caricamento in corso",
         "done": "{what} caricato",
         "stopped": "Caricamento interrotto"
+      },
+      "gather": {
+        "going": "Raggruppamento su un disco",
+        "done": "{what} raggruppato",
+        "stopped": "Raggruppamento interrotto"
+      },
+      "scatter": {
+        "going": "Distribuzione in corso",
+        "done": "{what} distribuito",
+        "stopped": "Distribuzione interrotta"
+      },
+      "fixPerms": {
+        "going": "Impostazione dei permessi",
+        "done": "Permessi impostati per {what}",
+        "stopped": "Impostazione dei permessi interrotta"
       },
       "paused": "In pausa",
       "waiting": "In attesa",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} ora sono in standby",
     "perms": {
       "title": "Imposta i permessi come Unraid",
+      "ask": "Impostare i permessi in {name}?",
+      "sub": "Tutto ciò che contiene riceve questi permessi, anche quello che hai impostato diversamente di proposito. Non si può annullare.",
       "folder": "Cartella",
       "owner": "Proprietario",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "many": "{n} cartelle",
         "other": "{n} cartelle"
       },
-      "warnTitle": "Questa operazione non si può annullare",
-      "warnText": "Tutto ciò che è in {name} riceve questi permessi, anche i file che hai impostato diversamente di proposito.",
-      "keptSome": " Queste cartelle restano come sono:",
-      "keptNone": " Qui non c'è nulla da lasciare fuori.",
+      "keptSome": "Queste cartelle restano come sono:",
+      "keptNone": "Qui non c'è nulla da lasciare fuori.",
       "blockedTitle": "Qui CannonCommander non imposta permessi",
       "blockedArchive": "In un archivio non si può modificare nulla.",
       "blockedText": "{path} fa parte di {own}. Lì container, VM o chiavetta hanno bisogno dei propri proprietari e permessi.",
@@ -3773,10 +3798,8 @@
         "domains": "Immagini delle VM",
         "flash": "Chiavetta USB"
       },
-      "background": "Viene eseguito come lavoro in background",
       "start": "Imposta permessi",
-      "running": "Impostazione dei permessi in {name} in corso",
-      "toJobs": "Lavori",
+      "sure": "Impostarli davvero?",
       "objects": {
         "one": "1 elemento",
         "many": "{n} elementi",

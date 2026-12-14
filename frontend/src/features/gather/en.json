@@ -1,5 +1,8 @@
 {
   "title": "Gather a folder",
+  "ask": "Gather {name} onto {disk}?",
+  "askEmpty": "Spread {name} out from {disk}?",
+  "warn": "The disks involved spin up for this. Please leave the folder alone while the files move.",
   "folder": "Folder",
   "folderTip": "A folder below /mnt/user. Its content can be spread over several disks, which the user share does not show.",
   "task": "Task",
@@ -11,7 +14,6 @@
   "targetOption": "{disk}, copy {size}",
   "source": "Disk",
   "sourceTip": "Only disks that hold part of this folder.",
-  "spread": "Spread",
   "sum": "{files}, {size}",
   "now": "Now",
   "after": "After",
@@ -32,9 +34,6 @@
   "empty": "Empty {disk}",
   "emptyPlain": "Empty the disk",
   "start": "Start",
-  "background": "Runs as a job in the background",
-  "running": "{label} is running",
-  "toJobs": "Jobs",
   "gathered": "Gathered: {name} onto {disk}",
   "scattered": "Emptied: {name} from {disk}",
   "failed": "{label} did not work: {error}"

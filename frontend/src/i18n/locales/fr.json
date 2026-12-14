@@ -333,15 +333,6 @@
   "compare": {
     "title": "Comparer les dossiers",
     "job": "Synchroniser : {name} et {to}",
-    "and": "{left} et {right}",
-    "rows": {
-      "same": "Identiques",
-      "newerL": "Plus récent à gauche",
-      "newerR": "Plus récent à droite",
-      "differ": "Différents",
-      "onlyL": "Seulement à gauche",
-      "onlyR": "Seulement à droite"
-    },
     "marks": {
       "same": "identique",
       "newer": "plus récent",
@@ -353,6 +344,26 @@
       "one": "{n} différence",
       "many": "{n} différences",
       "other": "{n} différences"
+    },
+    "alike": {
+      "one": "{n} élément est identique des deux côtés.",
+      "many": "{n} éléments sont identiques des deux côtés.",
+      "other": "{n} éléments sont identiques des deux côtés."
+    },
+    "differing": {
+      "one": "{n} élément a le même âge mais une autre taille.",
+      "many": "{n} éléments ont le même âge mais une autre taille.",
+      "other": "{n} éléments ont le même âge mais une autre taille."
+    },
+    "newerHere": {
+      "one": "{n} élément plus récent",
+      "many": "{n} éléments plus récents",
+      "other": "{n} éléments plus récents"
+    },
+    "onlyHere": {
+      "one": "{n} élément seulement ici",
+      "many": "{n} éléments seulement ici",
+      "other": "{n} éléments seulement ici"
     },
     "equal": "Les deux dossiers sont identiques",
     "markDiffs": "Sélectionner les différences",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Regrouper un dossier",
+    "ask": "Regrouper {name} sur {disk} ?",
+    "askEmpty": "Répartir {name} depuis {disk} ?",
+    "warn": "Les disques concernés vont démarrer. Ne change rien dans le dossier pendant que les fichiers se déplacent.",
     "folder": "Dossier",
     "folderTip": "Un dossier sous /mnt/user. Son contenu peut être réparti sur plusieurs disques, ce que le Share utilisateur ne montre pas.",
     "task": "Tâche",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, copier {size}",
     "source": "Disque",
     "sourceTip": "Seulement les disques qui contiennent une partie de ce dossier.",
-    "spread": "Répartition",
     "sum": "{files}, {size}",
     "now": "Maintenant",
     "after": "Après",
@@ -2136,9 +2149,6 @@
     "empty": "Vider {disk}",
     "emptyPlain": "Vider le disque",
     "start": "Démarrer",
-    "background": "S'exécute comme tâche en arrière-plan",
-    "running": "{label} en cours",
-    "toJobs": "Tâches",
     "gathered": "Regroupé : {name} sur {disk}",
     "scattered": "Vidé : {name} de {disk}",
     "failed": "{label} a échoué : {error}"
@@ -2447,6 +2457,21 @@
         "going": "Envoi en cours",
         "done": "{what} envoyé",
         "stopped": "Envoi interrompu"
+      },
+      "gather": {
+        "going": "Regroupement sur un disque",
+        "done": "{what} regroupé",
+        "stopped": "Regroupement interrompu"
+      },
+      "scatter": {
+        "going": "Répartition en cours",
+        "done": "{what} réparti",
+        "stopped": "Répartition interrompue"
+      },
+      "fixPerms": {
+        "going": "Définition des permissions",
+        "done": "Permissions définies pour {what}",
+        "stopped": "Définition des permissions interrompue"
       },
       "paused": "En pause",
       "waiting": "En attente",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} sont maintenant en veille",
     "perms": {
       "title": "Permissions à la manière d'Unraid",
+      "ask": "Définir les permissions dans {name} ?",
+      "sub": "Tout ce qu'il contient reçoit ces permissions, même ce que tu as réglé autrement exprès. Impossible d'annuler.",
       "folder": "Dossier",
       "owner": "Propriétaire",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "many": "{n} dossiers",
         "other": "{n} dossiers"
       },
-      "warnTitle": "Cela ne peut pas être annulé",
-      "warnText": "Tout ce qui se trouve dans {name} reçoit ces permissions, y compris les fichiers que vous avez réglés autrement exprès.",
-      "keptSome": " Ces dossiers restent tels quels :",
-      "keptNone": " Rien ici ne doit être laissé de côté.",
+      "keptSome": "Ces dossiers restent tels quels :",
+      "keptNone": "Rien ici ne doit être laissé de côté.",
       "blockedTitle": "CannonCommander ne définit pas de permissions ici",
       "blockedArchive": "Rien ne peut être modifié dans une archive.",
       "blockedText": "{path} fait partie de {own}. Là, les conteneurs, les VM ou la clé ont besoin de leurs propres propriétaires et permissions.",
@@ -3773,10 +3798,8 @@
         "domains": "Images de VM",
         "flash": "Clé USB"
       },
-      "background": "S'exécute comme tâche en arrière-plan",
       "start": "Définir les permissions",
-      "running": "Définition des permissions dans {name} en cours",
-      "toJobs": "Tâches",
+      "sure": "Vraiment les définir ?",
       "objects": {
         "one": "{n} élément",
         "many": "{n} éléments",

@@ -293,15 +293,6 @@
   "compare": {
     "title": "폴더 비교",
     "job": "동기화: {name} 및 {to}",
-    "and": "{left} 및 {right}",
-    "rows": {
-      "same": "같음",
-      "newerL": "왼쪽이 최신",
-      "newerR": "오른쪽이 최신",
-      "differ": "다름",
-      "onlyL": "왼쪽에만 있음",
-      "onlyR": "오른쪽에만 있음"
-    },
     "marks": {
       "same": "같음",
       "newer": "최신",
@@ -311,6 +302,18 @@
     },
     "diffs": {
       "other": "차이 {n}개"
+    },
+    "alike": {
+      "other": "항목 {n}개가 양쪽에서 같습니다."
+    },
+    "differing": {
+      "other": "항목 {n}개가 시각은 같지만 크기가 다릅니다."
+    },
+    "newerHere": {
+      "other": "더 새로운 항목 {n}개"
+    },
+    "onlyHere": {
+      "other": "여기에만 있는 항목 {n}개"
     },
     "equal": "두 폴더가 같습니다",
     "markDiffs": "차이 선택",
@@ -1956,6 +1959,9 @@
   },
   "gather": {
     "title": "폴더 모으기",
+    "ask": "{name}을(를) {disk}에 모을까요?",
+    "askEmpty": "{name}을(를) {disk}에서 나눌까요?",
+    "warn": "관련된 디스크가 이를 위해 돌기 시작합니다. 파일이 옮겨지는 동안 폴더에서 아무것도 바꾸지 마세요.",
     "folder": "폴더",
     "folderTip": "/mnt/user 아래의 폴더입니다. 내용이 여러 디스크에 흩어져 있을 수 있지만 User Share에서는 보이지 않습니다.",
     "task": "작업",
@@ -1967,7 +1973,6 @@
     "targetOption": "{disk}, {size} 복사",
     "source": "디스크",
     "sourceTip": "이 폴더의 일부가 있는 디스크만 표시합니다.",
-    "spread": "분포",
     "sum": "{files}, {size}",
     "now": "현재",
     "after": "이후",
@@ -1992,9 +1997,6 @@
     "empty": "{disk} 비우기",
     "emptyPlain": "디스크 비우기",
     "start": "시작",
-    "background": "백그라운드 작업으로 실행",
-    "running": "{label} 실행 중",
-    "toJobs": "작업",
     "gathered": "모으기 완료: {name} → {disk}",
     "scattered": "비우기 완료: {disk}의 {name}",
     "failed": "{label} 실패: {error}"
@@ -2297,6 +2299,21 @@
         "going": "업로드 중",
         "done": "{what} 업로드함",
         "stopped": "업로드 중단됨"
+      },
+      "gather": {
+        "going": "디스크 하나로 모으는 중",
+        "done": "{what} 모음",
+        "stopped": "모으기 중단됨"
+      },
+      "scatter": {
+        "going": "나누는 중",
+        "done": "{what} 나눔",
+        "stopped": "나누기 중단됨"
+      },
+      "fixPerms": {
+        "going": "권한 설정 중",
+        "done": "{what} 권한 설정함",
+        "stopped": "권한 설정 중단됨"
       },
       "paused": "일시 정지됨",
       "waiting": "대기 중",
@@ -3497,6 +3514,8 @@
     "sleepsMany": "{disks} 디스크가 잠들었습니다",
     "perms": {
       "title": "Unraid 방식으로 권한 설정",
+      "ask": "{name}에 권한을 설정할까요?",
+      "sub": "안에 있는 모든 것이 이 권한을 받습니다. 일부러 다르게 설정한 것도 마찬가지입니다. 되돌릴 수 없습니다.",
       "folder": "폴더",
       "owner": "소유자",
       "ownerValue": "nobody:users (99:100)",
@@ -3514,10 +3533,8 @@
       "dirs": {
         "other": "폴더 {n}개"
       },
-      "warnTitle": "이 작업은 되돌릴 수 없습니다",
-      "warnText": "{name} 안의 모든 것이 이 권한을 받습니다. 일부러 다르게 설정한 파일도 마찬가지입니다.",
-      "keptSome": " 다음 폴더는 그대로 둡니다:",
-      "keptNone": " 여기에는 제외할 것이 없습니다.",
+      "keptSome": "다음 폴더는 그대로 둡니다:",
+      "keptNone": "여기에는 제외할 것이 없습니다.",
       "blockedTitle": "여기서는 CannonCommander가 권한을 설정하지 않습니다",
       "blockedArchive": "압축 파일 안은 바꿀 수 없습니다.",
       "blockedText": "{path} 경로는 {own}에 속합니다. 그곳에서는 컨테이너, VM, USB 메모리가 각자의 소유자와 권한을 가져야 합니다.",
@@ -3527,10 +3544,8 @@
         "domains": "VM 이미지",
         "flash": "USB 메모리"
       },
-      "background": "백그라운드 작업으로 실행",
       "start": "권한 설정",
-      "running": "{name}의 권한 설정 중",
-      "toJobs": "작업",
+      "sure": "정말 설정할까요?",
       "objects": {
         "other": "항목 {n}개"
       },

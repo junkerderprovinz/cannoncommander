@@ -3,20 +3,23 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { type Component, createApp, h, nextTick } from 'vue';
 import type { Item } from '@/api/client';
 import { tools } from '@/api/tools';
-import { type Job, ops } from '@/api/ops';
+import { type GatherPlan, type Job, ops } from '@/api/ops';
+import { type PermsScan, unraid } from '@/api/unraid';
 import { run } from '@/core/actions';
 import { host } from '@/core/host';
 import { prefs } from '@/core/prefs';
 import { toasts } from '@/core/toast';
 import { win, winStack } from '@/core/windows';
 import { loadFeatures } from '@/features';
-import { startSync } from '@/features/compare/sync';
+import { compareDirs, startSync } from '@/features/compare/sync';
+import { useUnraid } from '@/features/unraid/state';
 import { Up } from '@/features/upload/queue';
 import { registerFileActions } from '@/files/actions';
 import { setLanguage } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
+import { useUser } from '@/stores/user';
 
 const HERE = '/mnt/user/Fotos';
 const item = (name: string, size = 1): Item => ({ name, dir: false, size, time: 0, mode: '0664', owner: 'jdp', group: 'jdp' });
@@ -402,5 +405,102 @@ describe('the upload window', () => {
     vi.spyOn(ops, 'uploadStart').mockResolvedValue(up('done'));
     press('Wiederholen');
     await vi.waitFor(() => expect(el.querySelector('.house-head')!.textContent).toBe('Neu.txt hochgeladen'));
+  });
+});
+
+const GB = 2 ** 30;
+async function onUnraid() {
+  useUnraid().st = { available: true, write: true, spindownDelay: 45, shares: [], disks: [] } as never;
+  useUser().me = { name: 'jdp', full: '', role: 'admin', home: '/home/jdp' };
+  await nextTick();
+}
+
+describe('the gather window', () => {
+  const plan: GatherPlan = {
+    path: HERE, mode: 'gather', disk: 'disk2', files: 12, size: 30 * GB, moves: 4, move: 10 * GB, short: 0, cached: 0,
+    devices: [{ device: 'disk1', now: 10 * GB, files: 4, after: 0, free: 90 * GB }, { device: 'disk2', now: 20 * GB, files: 8, after: 30 * GB, free: 50 * GB }],
+    options: [{ disk: 'disk2', move: 10 * GB, short: 0 }],
+  };
+  async function opened() {
+    await onUnraid();
+    vi.spyOn(ops, 'gatherPlan').mockResolvedValue(plan);
+    run('gather');
+    await vi.waitFor(() => expect(st<{ plan: unknown }>().plan).not.toBeNull());
+  }
+
+  it('warns before it fetches a folder onto one disk and offers to do it', async () => {
+    await opened();
+    expect(top().house).toBe('warn');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Fotos auf Disk 2 holen?');
+    expect(el.querySelector('.house-solo svg')).not.toBeNull();
+    expect(labels()).toEqual(['Abbrechen', 'Auf Disk 2 holen']);
+  });
+
+  it('turns into the window that shows the files on their way from disk to disk', async () => {
+    await opened();
+    const w = await startsIn('Auf Disk 2 holen', 'gather');
+    expect(w.props!.route).toMatchObject({ fromLabel: 'Disk 1', toLabel: 'Disk 2' });
+  });
+});
+
+describe('Rechte wie Unraid setzen', () => {
+  const scan = (over: Partial<PermsScan> = {}): PermsScan => ({ path: HERE, owner: 'jdp:jdp', files: 12, dirs: 2, wrong: 3, kept: [], ...over });
+  async function opened(got: PermsScan) {
+    await onUnraid();
+    vi.spyOn(unraid, 'permsScan').mockResolvedValue(got);
+    run('fixPerms');
+    await vi.waitFor(() => expect(winStack).toHaveLength(1));
+  }
+
+  it('warns that it cannot be undone and asks once more before it sets the rights', async () => {
+    await opened(scan());
+    expect(top().house).toBe('warn');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Rechte in Fotos setzen?');
+    const go = top().foot.find((f) => f.primary)!;
+    expect(go).toMatchObject({ label: 'Rechte setzen', sure: 'Wirklich setzen?' });
+    expect(go.tone).toBeUndefined();
+  });
+
+  it('only closes where the folder belongs to containers or the system', async () => {
+    await opened(scan({ blocked: 'appdata' }));
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Hier setzt CannonCommander keine Rechte');
+    expect(labels()).toEqual(['Schließen']);
+  });
+
+  it('turns into the window that shows the rights going onto the folder', async () => {
+    await opened(scan());
+    const w = await startsIn('Rechte setzen', 'fixPerms');
+    expect(w.props!.route).toMatchObject({ fromLabel: 'nobody:users', toLabel: 'Fotos' });
+  });
+});
+
+describe('Ordner vergleichen', () => {
+  const compared = (counts: Record<string, number>) => {
+    const items = Object.entries(counts).flatMap(([state, n]) => Array.from({ length: n }, (_, i) => ({ rel: `${state}${i}`, name: `${state}${i}`, state, left: { dir: false, size: 1, mtime: '' }, right: { dir: false, size: 1, mtime: '' } })));
+    vi.spyOn(tools, 'compare').mockResolvedValue({ items, counts } as never);
+  };
+  beforeEach(() => { usePanels().T(1).path = '/mnt/user/Backup'; });
+  afterEach(() => { while (winStack.length) top().close(); });
+
+  it('sets the two folders side by side and counts what differs', async () => {
+    compared({ same: 4, newerL: 1, newerR: 2, onlyL: 3, onlyR: 1 });
+    await compareDirs();
+    expect(top().house).toBe('choice');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('7 Unterschiede');
+    const sides = [...el.querySelectorAll('.house-side')].map((s) => s.textContent);
+    expect(sides).toEqual(['Fotos1 neuerer Eintrag3 Einträge nur hier', 'Backup2 neuere Einträge1 Eintrag nur hier']);
+    expect(labels()).toEqual(['Schließen', 'Unterschiede markieren', 'Synchronisieren']);
+  });
+
+  it('says the folders are the same and only closes when nothing differs', async () => {
+    compared({ same: 4 });
+    await compareDirs();
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Beide Ordner sind gleich');
+    expect(labels()).toEqual(['Schließen']);
   });
 });

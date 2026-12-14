@@ -333,15 +333,6 @@
   "compare": {
     "title": "Compara carpetes",
     "job": "Sincronitza: {name} i {to}",
-    "and": "{left} i {right}",
-    "rows": {
-      "same": "Iguals",
-      "newerL": "Més recent a l'esquerra",
-      "newerR": "Més recent a la dreta",
-      "differ": "Diferents",
-      "onlyL": "Només a l'esquerra",
-      "onlyR": "Només a la dreta"
-    },
     "marks": {
       "same": "igual",
       "newer": "més recent",
@@ -353,6 +344,26 @@
       "one": "{n} diferència",
       "many": "{n} diferències",
       "other": "{n} diferències"
+    },
+    "alike": {
+      "one": "1 element és igual als dos costats.",
+      "many": "{n} elements són iguals als dos costats.",
+      "other": "{n} elements són iguals als dos costats."
+    },
+    "differing": {
+      "one": "1 element té la mateixa edat però una mida diferent.",
+      "many": "{n} elements tenen la mateixa edat però una mida diferent.",
+      "other": "{n} elements tenen la mateixa edat però una mida diferent."
+    },
+    "newerHere": {
+      "one": "1 element més nou",
+      "many": "{n} elements més nous",
+      "other": "{n} elements més nous"
+    },
+    "onlyHere": {
+      "one": "1 element només aquí",
+      "many": "{n} elements només aquí",
+      "other": "{n} elements només aquí"
     },
     "equal": "Les dues carpetes són iguals",
     "markDiffs": "Selecciona les diferències",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Agrupa una carpeta",
+    "ask": "Vols agrupar {name} a {disk}?",
+    "askEmpty": "Vols repartir {name} des de {disk}?",
+    "warn": "Els discos implicats s'engegaran. No canviïs res a la carpeta mentre els fitxers es mouen.",
     "folder": "Carpeta",
     "folderTip": "Una carpeta dins de /mnt/user. El contingut pot estar repartit entre diversos discs, cosa que la Share d'usuari no mostra.",
     "task": "Tasca",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, copia {size}",
     "source": "Disc",
     "sourceTip": "Només els discs que contenen part d'aquesta carpeta.",
-    "spread": "Distribució",
     "sum": "{files}, {size}",
     "now": "Ara",
     "after": "Després",
@@ -2136,9 +2149,6 @@
     "empty": "Buida {disk}",
     "emptyPlain": "Buida el disc",
     "start": "Inicia",
-    "background": "S'executa com a tasca en segon pla",
-    "running": "{label} en curs",
-    "toJobs": "Tasques",
     "gathered": "Agrupat: {name} a {disk}",
     "scattered": "Buidat: {name} de {disk}",
     "failed": "{label} no ha funcionat: {error}"
@@ -2447,6 +2457,21 @@
         "going": "Pujant",
         "done": "{what} pujat",
         "stopped": "Pujada aturada"
+      },
+      "gather": {
+        "going": "Agrupant en un disc",
+        "done": "{what} agrupat",
+        "stopped": "Agrupació aturada"
+      },
+      "scatter": {
+        "going": "Repartint",
+        "done": "{what} repartit",
+        "stopped": "Repartiment aturat"
+      },
+      "fixPerms": {
+        "going": "Definint permisos",
+        "done": "Permisos definits per a {what}",
+        "stopped": "Definició de permisos aturada"
       },
       "paused": "En pausa",
       "waiting": "En espera",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} ara dormen",
     "perms": {
       "title": "Defineix els permisos com l'Unraid",
+      "ask": "Vols definir els permisos a {name}?",
+      "sub": "Tot el que hi ha rebrà aquests permisos, fins i tot el que hagis configurat diferent a propòsit. No es pot desfer.",
       "folder": "Carpeta",
       "owner": "Propietari",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "many": "{n} carpetes",
         "other": "{n} carpetes"
       },
-      "warnTitle": "Això no es pot desfer",
-      "warnText": "Tot el que hi ha a {name} rep aquests permisos, també els fitxers que heu configurat d'una altra manera expressament.",
-      "keptSome": " Aquestes carpetes es queden tal com són:",
-      "keptNone": " Aquí no hi ha res que s'hagi de deixar fora.",
+      "keptSome": "Aquestes carpetes es queden tal com són:",
+      "keptNone": "Aquí no hi ha res que s'hagi de deixar fora.",
       "blockedTitle": "Aquí el CannonCommander no defineix permisos",
       "blockedArchive": "Dins d'un arxiu no es pot canviar res.",
       "blockedText": "{path} pertany a {own}. Allà els contenidors, les VM o el llapis necessiten els seus propis propietaris i permisos.",
@@ -3773,10 +3798,8 @@
         "domains": "Imatges de VM",
         "flash": "Llapis USB"
       },
-      "background": "S'executa com a tasca en segon pla",
       "start": "Defineix els permisos",
-      "running": "S'estan definint els permisos a {name}",
-      "toJobs": "Tasques",
+      "sure": "Segur que els vols definir?",
       "objects": {
         "one": "1 element",
         "many": "{n} elements",

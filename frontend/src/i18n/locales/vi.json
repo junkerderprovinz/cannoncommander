@@ -293,15 +293,6 @@
   "compare": {
     "title": "So sánh thư mục",
     "job": "Đồng bộ: {name} và {to}",
-    "and": "{left} và {right}",
-    "rows": {
-      "same": "Giống nhau",
-      "newerL": "Bên trái mới hơn",
-      "newerR": "Bên phải mới hơn",
-      "differ": "Khác nhau",
-      "onlyL": "Chỉ bên trái",
-      "onlyR": "Chỉ bên phải"
-    },
     "marks": {
       "same": "giống",
       "newer": "mới hơn",
@@ -311,6 +302,18 @@
     },
     "diffs": {
       "other": "{n} điểm khác"
+    },
+    "alike": {
+      "other": "{n} mục giống nhau ở cả hai bên."
+    },
+    "differing": {
+      "other": "{n} mục cùng thời điểm nhưng khác kích thước."
+    },
+    "newerHere": {
+      "other": "{n} mục mới hơn"
+    },
+    "onlyHere": {
+      "other": "{n} mục chỉ có ở đây"
     },
     "equal": "Hai thư mục giống nhau",
     "markDiffs": "Đánh dấu chỗ khác",
@@ -1956,6 +1959,9 @@
   },
   "gather": {
     "title": "Gom thư mục",
+    "ask": "Gom {name} về {disk}?",
+    "askEmpty": "Phân tán {name} khỏi {disk}?",
+    "warn": "Các đĩa liên quan sẽ quay lên cho việc này. Đừng thay đổi gì trong thư mục khi tệp đang được chuyển.",
     "folder": "Thư mục",
     "folderTip": "Một thư mục dưới /mnt/user. Nội dung của nó có thể nằm rải trên nhiều Disk, điều mà user share không cho thấy.",
     "task": "Việc cần làm",
@@ -1967,7 +1973,6 @@
     "targetOption": "{disk}, chép {size}",
     "source": "Disk",
     "sourceTip": "Chỉ những Disk có chứa một phần của thư mục này.",
-    "spread": "Phân bố",
     "sum": "{files}, {size}",
     "now": "Hiện tại",
     "after": "Sau đó",
@@ -1992,9 +1997,6 @@
     "empty": "Làm trống {disk}",
     "emptyPlain": "Làm trống Disk",
     "start": "Bắt đầu",
-    "background": "Chạy như một công việc nền",
-    "running": "{label} đang chạy",
-    "toJobs": "Công việc",
     "gathered": "Đã gom: {name} về {disk}",
     "scattered": "Đã làm trống: {name} khỏi {disk}",
     "failed": "{label} không thành công: {error}"
@@ -2297,6 +2299,21 @@
         "going": "Đang tải lên",
         "done": "Đã tải lên {what}",
         "stopped": "Đã dừng tải lên"
+      },
+      "gather": {
+        "going": "Đang gom về một đĩa",
+        "done": "Đã gom {what}",
+        "stopped": "Đã dừng gom"
+      },
+      "scatter": {
+        "going": "Đang phân tán",
+        "done": "Đã phân tán {what}",
+        "stopped": "Đã dừng phân tán"
+      },
+      "fixPerms": {
+        "going": "Đang đặt quyền",
+        "done": "Đã đặt quyền cho {what}",
+        "stopped": "Đã dừng đặt quyền"
       },
       "paused": "Tạm dừng",
       "waiting": "Đang chờ",
@@ -3497,6 +3514,8 @@
     "sleepsMany": "{disks} giờ đang ngủ",
     "perms": {
       "title": "Đặt quyền theo kiểu Unraid",
+      "ask": "Đặt quyền trong {name}?",
+      "sub": "Mọi thứ bên trong sẽ nhận các quyền này, kể cả những gì bạn cố ý đặt khác. Không thể hoàn tác.",
       "folder": "Thư mục",
       "owner": "Chủ sở hữu",
       "ownerValue": "nobody:users (99:100)",
@@ -3514,10 +3533,8 @@
       "dirs": {
         "other": "{n} thư mục"
       },
-      "warnTitle": "Không thể hoàn tác việc này",
-      "warnText": "Mọi thứ trong {name} sẽ nhận các quyền này, kể cả những tệp bạn đã cố ý đặt khác.",
-      "keptSome": " Các thư mục này được giữ nguyên:",
-      "keptNone": " Ở đây không có gì cần bỏ qua.",
+      "keptSome": "Các thư mục này được giữ nguyên:",
+      "keptNone": "Ở đây không có gì cần bỏ qua.",
       "blockedTitle": "CannonCommander không đặt quyền ở đây",
       "blockedArchive": "Không thể thay đổi gì bên trong tệp nén.",
       "blockedText": "{path} thuộc về {own}. Ở đó container, VM hoặc USB cần chủ sở hữu và quyền riêng của chúng.",
@@ -3527,10 +3544,8 @@
         "domains": "Ảnh đĩa VM",
         "flash": "USB"
       },
-      "background": "Chạy như một công việc nền",
       "start": "Đặt quyền",
-      "running": "Đang đặt quyền trong {name}",
-      "toJobs": "Công việc",
+      "sure": "Chắc chắn đặt?",
       "objects": {
         "other": "{n} mục"
       },

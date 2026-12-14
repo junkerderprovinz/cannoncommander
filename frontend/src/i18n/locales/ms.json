@@ -293,15 +293,6 @@
   "compare": {
     "title": "Bandingkan folder",
     "job": "Segerakkan: {name} dan {to}",
-    "and": "{left} dan {right}",
-    "rows": {
-      "same": "Sama",
-      "newerL": "Kiri lebih baharu",
-      "newerR": "Kanan lebih baharu",
-      "differ": "Berbeza",
-      "onlyL": "Hanya di kiri",
-      "onlyR": "Hanya di kanan"
-    },
     "marks": {
       "same": "sama",
       "newer": "lebih baharu",
@@ -311,6 +302,18 @@
     },
     "diffs": {
       "other": "{n} perbezaan"
+    },
+    "alike": {
+      "other": "{n} entri sama di kedua-dua belah."
+    },
+    "differing": {
+      "other": "{n} entri sama usia tetapi berbeza saiz."
+    },
+    "newerHere": {
+      "other": "{n} entri lebih baharu"
+    },
+    "onlyHere": {
+      "other": "{n} entri di sini sahaja"
     },
     "equal": "Kedua-dua folder sama",
     "markDiffs": "Tanda perbezaan",
@@ -1956,6 +1959,9 @@
   },
   "gather": {
     "title": "Himpunkan folder",
+    "ask": "Himpunkan {name} ke {disk}?",
+    "askEmpty": "Sebarkan {name} dari {disk}?",
+    "warn": "Cakera yang terlibat akan berputar untuk ini. Jangan ubah apa-apa dalam folder semasa fail berpindah.",
     "folder": "Folder",
     "folderTip": "Folder di bawah /mnt/user. Kandungannya mungkin tersebar pada beberapa cakera, dan user share tidak menunjukkannya.",
     "task": "Tugas",
@@ -1967,7 +1973,6 @@
     "targetOption": "{disk}, salin {size}",
     "source": "Cakera",
     "sourceTip": "Hanya cakera yang menyimpan sebahagian folder ini.",
-    "spread": "Taburan",
     "sum": "{files}, {size}",
     "now": "Sekarang",
     "after": "Selepas",
@@ -1992,9 +1997,6 @@
     "empty": "Kosongkan {disk}",
     "emptyPlain": "Kosongkan cakera",
     "start": "Mula",
-    "background": "Berjalan sebagai tugas di latar belakang",
-    "running": "{label} sedang berjalan",
-    "toJobs": "Tugas",
     "gathered": "Dihimpunkan: {name} ke {disk}",
     "scattered": "Dikosongkan: {name} dari {disk}",
     "failed": "{label} gagal: {error}"
@@ -2297,6 +2299,21 @@
         "going": "Memuat naik",
         "done": "{what} dimuat naik",
         "stopped": "Muat naik dihentikan"
+      },
+      "gather": {
+        "going": "Menghimpunkan ke satu cakera",
+        "done": "{what} dihimpunkan",
+        "stopped": "Penghimpunan dihentikan"
+      },
+      "scatter": {
+        "going": "Menyebarkan",
+        "done": "{what} disebarkan",
+        "stopped": "Penyebaran dihentikan"
+      },
+      "fixPerms": {
+        "going": "Menetapkan kebenaran",
+        "done": "Kebenaran ditetapkan untuk {what}",
+        "stopped": "Penetapan kebenaran dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",
@@ -3497,6 +3514,8 @@
     "sleepsMany": "{disks} kini tidur",
     "perms": {
       "title": "Tetapkan kebenaran cara Unraid",
+      "ask": "Tetapkan kebenaran dalam {name}?",
+      "sub": "Semua di dalamnya menerima kebenaran ini, termasuk yang sengaja anda tetapkan berbeza. Ini tidak boleh dibuat asal.",
       "folder": "Folder",
       "owner": "Pemilik",
       "ownerValue": "nobody:users (99:100)",
@@ -3514,10 +3533,8 @@
       "dirs": {
         "other": "{n} folder"
       },
-      "warnTitle": "Ini tidak boleh dibuat asal",
-      "warnText": "Semua dalam {name} mendapat kebenaran ini, termasuk fail yang sengaja anda tetapkan secara berbeza.",
-      "keptSome": " Folder ini dibiarkan seperti sedia ada:",
-      "keptNone": " Tiada apa di sini yang perlu dikecualikan.",
+      "keptSome": "Folder ini dibiarkan seperti sedia ada:",
+      "keptNone": "Tiada apa di sini yang perlu dikecualikan.",
       "blockedTitle": "CannonCommander tidak menetapkan kebenaran di sini",
       "blockedArchive": "Tiada apa yang boleh diubah dalam arkib.",
       "blockedText": "{path} termasuk dalam {own}. Di situ container, VM atau pemacu USB memerlukan pemilik dan kebenaran sendiri.",
@@ -3527,10 +3544,8 @@
         "domains": "imej VM",
         "flash": "pemacu USB"
       },
-      "background": "Berjalan sebagai tugas di latar belakang",
       "start": "Tetapkan kebenaran",
-      "running": "Menetapkan kebenaran dalam {name}",
-      "toJobs": "Tugas",
+      "sure": "Betul-betul tetapkan?",
       "objects": {
         "other": "{n} item"
       },

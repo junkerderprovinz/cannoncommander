@@ -313,15 +313,6 @@
   "compare": {
     "title": "Vertaa kansioita",
     "job": "Synkronoi: {name} ja {to}",
-    "and": "{left} ja {right}",
-    "rows": {
-      "same": "Samat",
-      "newerL": "Uudempi vasemmalla",
-      "newerR": "Uudempi oikealla",
-      "differ": "Erilaiset",
-      "onlyL": "Vain vasemmalla",
-      "onlyR": "Vain oikealla"
-    },
     "marks": {
       "same": "sama",
       "newer": "uudempi",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} ero",
       "other": "{n} eroa"
+    },
+    "alike": {
+      "one": "1 kohde on sama molemmilla puolilla.",
+      "other": "{n} kohdetta on samoja molemmilla puolilla."
+    },
+    "differing": {
+      "one": "1 kohde on yhtä vanha mutta erikokoinen.",
+      "other": "{n} kohdetta on yhtä vanhoja mutta erikokoisia."
+    },
+    "newerHere": {
+      "one": "1 uudempi kohde",
+      "other": "{n} uudempaa kohdetta"
+    },
+    "onlyHere": {
+      "one": "1 kohde vain täällä",
+      "other": "{n} kohdetta vain täällä"
     },
     "equal": "Molemmat kansiot ovat samat",
     "markDiffs": "Merkitse erot",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Kokoa kansio",
+    "ask": "Kootaanko {name} levylle {disk}?",
+    "askEmpty": "Jaetaanko {name} levyltä {disk}?",
+    "warn": "Mukana olevat levyt käynnistyvät tätä varten. Älä muuta kansiossa mitään, kun tiedostot siirtyvät.",
     "folder": "Kansio",
     "folderTip": "Kansio /mnt/userin alla. Sen sisältö voi olla hajallaan usealla levyllä, mitä käyttäjän Share ei näytä.",
     "task": "Tehtävä",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, kopioi {size}",
     "source": "Levy",
     "sourceTip": "Vain levyt, joilla on osa tästä kansiosta.",
-    "spread": "Jakautuminen",
     "sum": "{files}, {size}",
     "now": "Nyt",
     "after": "Jälkeen",
@@ -2064,9 +2073,6 @@
     "empty": "Tyhjennä {disk}",
     "emptyPlain": "Tyhjennä levy",
     "start": "Aloita",
-    "background": "Ajetaan taustatyönä",
-    "running": "{label} on käynnissä",
-    "toJobs": "Työt",
     "gathered": "Koottu: {name} levylle {disk}",
     "scattered": "Tyhjennetty: {name} levyltä {disk}",
     "failed": "{label} epäonnistui: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Ladataan palvelimelle",
         "done": "{what} ladattu palvelimelle",
         "stopped": "Lataus palvelimelle keskeytyi"
+      },
+      "gather": {
+        "going": "Kootaan yhdelle levylle",
+        "done": "{what} koottu",
+        "stopped": "Kokoaminen keskeytyi"
+      },
+      "scatter": {
+        "going": "Jaetaan muille levyille",
+        "done": "{what} jaettu muille levyille",
+        "stopped": "Jakaminen muille levyille keskeytyi"
+      },
+      "fixPerms": {
+        "going": "Asetetaan oikeuksia",
+        "done": "Oikeudet asetettu: {what}",
+        "stopped": "Oikeuksien asettaminen keskeytyi"
       },
       "paused": "Keskeytetty",
       "waiting": "Odottaa",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} nukkuvat nyt",
     "perms": {
       "title": "Aseta oikeudet Unraidin tapaan",
+      "ask": "Asetetaanko oikeudet kansioon {name}?",
+      "sub": "Kaikki sen sisällä saa nämä oikeudet, myös se, minkä asetit tarkoituksella toisin. Tätä ei voi perua.",
       "folder": "Kansio",
       "owner": "Omistaja",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "{n} kansiossa",
         "other": "{n} kansiossa"
       },
-      "warnTitle": "Tätä ei voi kumota",
-      "warnText": "Kaikki kansiossa {name} saa nämä oikeudet, myös tiedostot, jotka olet tarkoituksella asettanut toisin.",
-      "keptSome": " Nämä kansiot pysyvät ennallaan:",
-      "keptNone": " Täällä ei ole mitään, mikä pitäisi ohittaa.",
+      "keptSome": "Nämä kansiot pysyvät ennallaan:",
+      "keptNone": "Täällä ei ole mitään, mikä pitäisi ohittaa.",
       "blockedTitle": "Tässä CannonCommander ei aseta oikeuksia",
       "blockedArchive": "Arkiston sisällä ei voi muuttaa mitään.",
       "blockedText": "{path} kuuluu kohteeseen {own}. Siellä kontit, virtuaalikoneet tai USB-tikku tarvitsevat omat omistajansa ja oikeutensa.",
@@ -3650,10 +3671,8 @@
         "domains": "Virtuaalikoneiden levykuvat",
         "flash": "USB-tikku"
       },
-      "background": "Ajetaan taustatyönä",
       "start": "Aseta oikeudet",
-      "running": "Oikeuksia asetetaan: {name}",
-      "toJobs": "Työt",
+      "sure": "Asetetaanko varmasti?",
       "objects": {
         "one": "{n} kohde",
         "other": "{n} kohdetta"

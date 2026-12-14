@@ -333,15 +333,6 @@
   "compare": {
     "title": "Salīdzināt mapes",
     "job": "Sinhronizēt: {name} un {to}",
-    "and": "{left} un {right}",
-    "rows": {
-      "same": "Vienādi",
-      "newerL": "Kreisajā jaunāks",
-      "newerR": "Labajā jaunāks",
-      "differ": "Atšķiras",
-      "onlyL": "Tikai kreisajā",
-      "onlyR": "Tikai labajā"
-    },
     "marks": {
       "same": "vienāds",
       "newer": "jaunāks",
@@ -353,6 +344,26 @@
       "zero": "{n} atšķirību",
       "one": "{n} atšķirība",
       "other": "{n} atšķirības"
+    },
+    "alike": {
+      "zero": "{n} ierakstu abās pusēs ir vienādi.",
+      "one": "{n} ieraksts abās pusēs ir vienāds.",
+      "other": "{n} ieraksti abās pusēs ir vienādi."
+    },
+    "differing": {
+      "zero": "{n} ierakstu ir tikpat veci, bet cita izmēra.",
+      "one": "{n} ieraksts ir tikpat vecs, bet cita izmēra.",
+      "other": "{n} ieraksti ir tikpat veci, bet cita izmēra."
+    },
+    "newerHere": {
+      "zero": "{n} jaunāku ierakstu",
+      "one": "{n} jaunāks ieraksts",
+      "other": "{n} jaunāki ieraksti"
+    },
+    "onlyHere": {
+      "zero": "{n} ierakstu tikai šeit",
+      "one": "{n} ieraksts tikai šeit",
+      "other": "{n} ieraksti tikai šeit"
     },
     "equal": "Abas mapes ir vienādas",
     "markDiffs": "Atzīmēt atšķirības",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Savākt mapi",
+    "ask": "Savākt {name} uz {disk}?",
+    "askEmpty": "Izkliedēt {name} no {disk}?",
+    "warn": "Iesaistītie diski šim nolūkam iegriezīsies. Lūdzu, nemaini neko mapē, kamēr faili pārvietojas.",
     "folder": "Mape",
     "folderTip": "Mape zem /mnt/user. Tās saturs var būt izkaisīts pa vairākiem diskiem, user share to nerāda.",
     "task": "Uzdevums",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, kopēt {size}",
     "source": "Disks",
     "sourceTip": "Tikai diski, kuros ir kaut kas no šīs mapes.",
-    "spread": "Sadalījums",
     "sum": "{files}, {size}",
     "now": "Tagad",
     "after": "Pēc tam",
@@ -2136,9 +2149,6 @@
     "empty": "Iztukšot {disk}",
     "emptyPlain": "Iztukšot disku",
     "start": "Sākt",
-    "background": "Darbojas kā uzdevums fonā",
-    "running": "{label} notiek",
-    "toJobs": "Uzdevumi",
     "gathered": "Savākts: {name} uz {disk}",
     "scattered": "Iztukšots: {name} no {disk}",
     "failed": "{label} neizdevās: {error}"
@@ -2447,6 +2457,21 @@
         "going": "Augšupielādē",
         "done": "{what} augšupielādēts",
         "stopped": "Augšupielāde apturēta"
+      },
+      "gather": {
+        "going": "Savāc uz vienu disku",
+        "done": "{what} savākts",
+        "stopped": "Savākšana apturēta"
+      },
+      "scatter": {
+        "going": "Izkliedē",
+        "done": "{what} izkliedēts",
+        "stopped": "Izkliedēšana apturēta"
+      },
+      "fixPerms": {
+        "going": "Iestata atļaujas",
+        "done": "Atļaujas iestatītas: {what}",
+        "stopped": "Atļauju iestatīšana apturēta"
       },
       "paused": "Pauzēts",
       "waiting": "Gaida",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} tagad guļ",
     "perms": {
       "title": "Iestatīt atļaujas kā Unraid",
+      "ask": "Iestatīt atļaujas mapē {name}?",
+      "sub": "Viss tajā saņems šīs atļaujas, arī tas, ko apzināti iestatīji citādi. To nevar atsaukt.",
       "folder": "Mape",
       "owner": "Īpašnieks",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "one": "{n} mapē",
         "other": "{n} mapēs"
       },
-      "warnTitle": "To nevar atsaukt",
-      "warnText": "Viss mapē {name} saņems šīs atļaujas, arī faili, ko apzināti iestatīji citādi.",
-      "keptSome": " Šīs mapes paliek, kā ir:",
-      "keptNone": " Šeit nav nekā, kas būtu jāizlaiž.",
+      "keptSome": "Šīs mapes paliek, kā ir:",
+      "keptNone": "Šeit nav nekā, kas būtu jāizlaiž.",
       "blockedTitle": "Šeit CannonCommander atļaujas neiestata",
       "blockedArchive": "Arhīvā neko nevar mainīt.",
       "blockedText": "{path} pieder {own}. Tur konteineriem, virtuālajām mašīnām vai zibatmiņai vajag savus īpašniekus un atļaujas.",
@@ -3773,10 +3798,8 @@
         "domains": "Virtuālo mašīnu attēli",
         "flash": "USB zibatmiņa"
       },
-      "background": "Darbojas kā uzdevums fonā",
       "start": "Iestatīt atļaujas",
-      "running": "Tiek iestatītas atļaujas mapē {name}",
-      "toJobs": "Uzdevumi",
+      "sure": "Tiešām iestatīt?",
       "objects": {
         "zero": "{n} vienumu",
         "one": "{n} vienums",

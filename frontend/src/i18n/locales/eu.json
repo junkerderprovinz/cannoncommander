@@ -313,15 +313,6 @@
   "compare": {
     "title": "Konparatu karpetak",
     "job": "Sinkronizatu: {name} eta {to}",
-    "and": "{left} eta {right}",
-    "rows": {
-      "same": "Berdinak",
-      "newerL": "Berriagoa ezkerrean",
-      "newerR": "Berriagoa eskuinean",
-      "differ": "Desberdinak",
-      "onlyL": "Ezkerrean bakarrik",
-      "onlyR": "Eskuinean bakarrik"
-    },
     "marks": {
       "same": "berdina",
       "newer": "berriagoa",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} desberdintasun",
       "other": "{n} desberdintasun"
+    },
+    "alike": {
+      "one": "Elementu 1 berdina da bi aldeetan.",
+      "other": "{n} elementu berdinak dira bi aldeetan."
+    },
+    "differing": {
+      "one": "Elementu 1 adin berekoa da, baina tamaina desberdinekoa.",
+      "other": "{n} elementu adin berekoak dira, baina tamaina desberdinekoak."
+    },
+    "newerHere": {
+      "one": "Elementu berriago 1",
+      "other": "{n} elementu berriago"
+    },
+    "onlyHere": {
+      "one": "Elementu 1 hemen bakarrik",
+      "other": "{n} elementu hemen bakarrik"
     },
     "equal": "Bi karpetak berdinak dira",
     "markDiffs": "Markatu desberdintasunak",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Bildu karpeta bat",
+    "ask": "{name} {disk} diskoan bildu?",
+    "askEmpty": "{name} {disk} diskotik banatu?",
+    "warn": "Tartean diren diskoak martxan jarriko dira. Ez aldatu ezer karpetan fitxategiak mugitzen diren bitartean.",
     "folder": "Karpeta",
     "folderTip": "/mnt/user azpiko karpeta bat. Bere edukia hainbat diskotan banatuta egon daiteke, eta user share-ak ez du hori erakusten.",
     "task": "Zeregina",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, kopiatu {size}",
     "source": "Diskoa",
     "sourceTip": "Karpeta honen zatiren bat duten diskoak bakarrik.",
-    "spread": "Banaketa",
     "sum": "{files}, {size}",
     "now": "Orain",
     "after": "Ondoren",
@@ -2064,9 +2073,6 @@
     "empty": "Hustu {disk}",
     "emptyPlain": "Hustu diskoa",
     "start": "Hasi",
-    "background": "Lan gisa exekutatzen da atzeko planoan",
-    "running": "{label} martxan",
-    "toJobs": "Lanak",
     "gathered": "Bilduta: {name}, {disk} diskoan",
     "scattered": "Hustuta: {name}, {disk} diskotik",
     "failed": "{label} ez da ondo atera: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Igotzen",
         "done": "{what} igota",
         "stopped": "Igoera gelditu da"
+      },
+      "gather": {
+        "going": "Disko batean biltzen",
+        "done": "{what} bilduta",
+        "stopped": "Biltzea gelditu da"
+      },
+      "scatter": {
+        "going": "Banatzen",
+        "done": "{what} banatuta",
+        "stopped": "Banatzea gelditu da"
+      },
+      "fixPerms": {
+        "going": "Baimenak ezartzen",
+        "done": "Baimenak ezarrita: {what}",
+        "stopped": "Baimenak ezartzea gelditu da"
       },
       "paused": "Pausatuta",
       "waiting": "Zain",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} lotan daude orain",
     "perms": {
       "title": "Ezarri baimenak Unraid-en eran",
+      "ask": "Baimenak ezarri {name} karpetan?",
+      "sub": "Barruko guztiak baimen hauek jasoko ditu, nahita bestela ezarri duzuna ere. Ezin da desegin.",
       "folder": "Karpeta",
       "owner": "Jabea",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "Karpeta 1",
         "other": "{n} karpeta"
       },
-      "warnTitle": "Hau ezin da desegin",
-      "warnText": "{name} barruko guztiak baimen hauek jasotzen ditu, baita nahita bestela ezarri dituzun fitxategiek ere.",
-      "keptSome": " Karpeta hauek dauden bezala geratzen dira:",
-      "keptNone": " Hemen ez dago kanpoan utzi behar den ezer.",
+      "keptSome": "Karpeta hauek dauden bezala geratzen dira:",
+      "keptNone": "Hemen ez dago kanpoan utzi behar den ezer.",
       "blockedTitle": "CannonCommander-ek ez du hemen baimenik ezartzen",
       "blockedArchive": "Artxibo baten barruan ezin da ezer aldatu.",
       "blockedText": "{path} honi dagokio: {own}. Han edukiontziek, VMek edo USB memoriak beren jabe eta baimenak behar dituzte.",
@@ -3650,10 +3671,8 @@
         "domains": "VM irudiak",
         "flash": "USB memoria"
       },
-      "background": "Lan gisa exekutatzen da atzeko planoan",
       "start": "Ezarri baimenak",
-      "running": "Baimenak ezartzen hemen: {name}",
-      "toJobs": "Lanak",
+      "sure": "Benetan ezarri?",
       "objects": {
         "one": "Elementu 1",
         "other": "{n} elementu"

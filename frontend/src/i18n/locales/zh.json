@@ -293,15 +293,6 @@
   "compare": {
     "title": "比较文件夹",
     "job": "同步：{name} 和 {to}",
-    "and": "{left} 和 {right}",
-    "rows": {
-      "same": "相同",
-      "newerL": "左侧较新",
-      "newerR": "右侧较新",
-      "differ": "不同",
-      "onlyL": "仅在左侧",
-      "onlyR": "仅在右侧"
-    },
     "marks": {
       "same": "相同",
       "newer": "较新",
@@ -311,6 +302,18 @@
     },
     "diffs": {
       "other": "{n} 处不同"
+    },
+    "alike": {
+      "other": "{n} 项在两边相同。"
+    },
+    "differing": {
+      "other": "{n} 项时间相同但大小不同。"
+    },
+    "newerHere": {
+      "other": "{n} 项较新"
+    },
+    "onlyHere": {
+      "other": "{n} 项仅在这里"
     },
     "equal": "两个文件夹相同",
     "markDiffs": "选中差异",
@@ -1956,6 +1959,9 @@
   },
   "gather": {
     "title": "集中文件夹",
+    "ask": "把 {name} 集中到 {disk}？",
+    "askEmpty": "把 {name} 从 {disk} 分散出去？",
+    "warn": "相关磁盘会为此启动。文件移动期间，请不要改动这个文件夹。",
     "folder": "文件夹",
     "folderTip": "/mnt/user 下的一个文件夹。它的内容可能分散在多块磁盘上，User Share 中看不出来。",
     "task": "操作",
@@ -1967,7 +1973,6 @@
     "targetOption": "{disk}，复制 {size}",
     "source": "磁盘",
     "sourceTip": "只列出存有此文件夹部分内容的磁盘。",
-    "spread": "分布",
     "sum": "{files}，{size}",
     "now": "当前",
     "after": "之后",
@@ -1992,9 +1997,6 @@
     "empty": "清空 {disk}",
     "emptyPlain": "清空磁盘",
     "start": "开始",
-    "background": "作为后台任务运行",
-    "running": "{label} 正在运行",
-    "toJobs": "任务",
     "gathered": "已集中：{name} 到 {disk}",
     "scattered": "已清空：{name} 从 {disk}",
     "failed": "{label} 失败：{error}"
@@ -2297,6 +2299,21 @@
         "going": "正在上传",
         "done": "已上传 {what}",
         "stopped": "上传已停止"
+      },
+      "gather": {
+        "going": "正在集中到一块磁盘",
+        "done": "已集中 {what}",
+        "stopped": "集中已停止"
+      },
+      "scatter": {
+        "going": "正在分散",
+        "done": "已分散 {what}",
+        "stopped": "分散已停止"
+      },
+      "fixPerms": {
+        "going": "正在设置权限",
+        "done": "已为 {what} 设置权限",
+        "stopped": "设置权限已停止"
       },
       "paused": "已暂停",
       "waiting": "等待中",
@@ -3497,6 +3514,8 @@
     "sleepsMany": "{disks} 已进入休眠",
     "perms": {
       "title": "按 Unraid 方式设置权限",
+      "ask": "在 {name} 中设置权限？",
+      "sub": "里面的所有内容都会获得这些权限，包括你故意设成别样的。此操作无法撤销。",
       "folder": "文件夹",
       "owner": "所有者",
       "ownerValue": "nobody:users (99:100)",
@@ -3514,8 +3533,6 @@
       "dirs": {
         "other": "{n} 个文件夹"
       },
-      "warnTitle": "此操作无法撤销",
-      "warnText": "{name} 中的所有内容都会获得这些权限，包括你特意另外设置过的文件。",
       "keptSome": "以下文件夹保持不变：",
       "keptNone": "这里没有需要排除的内容。",
       "blockedTitle": "CannonCommander 不在这里设置权限",
@@ -3527,10 +3544,8 @@
         "domains": "虚拟机映像",
         "flash": "U 盘"
       },
-      "background": "作为后台任务运行",
       "start": "设置权限",
-      "running": "正在为 {name} 设置权限",
-      "toJobs": "任务",
+      "sure": "确定设置？",
       "objects": {
         "other": "{n} 项"
       },

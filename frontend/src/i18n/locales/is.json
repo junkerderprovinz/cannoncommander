@@ -313,15 +313,6 @@
   "compare": {
     "title": "Bera saman möppur",
     "job": "Samstilla: {name} og {to}",
-    "and": "{left} og {right}",
-    "rows": {
-      "same": "Eins",
-      "newerL": "Nýrra vinstra megin",
-      "newerR": "Nýrra hægra megin",
-      "differ": "Ólíkt",
-      "onlyL": "Aðeins vinstra megin",
-      "onlyR": "Aðeins hægra megin"
-    },
     "marks": {
       "same": "eins",
       "newer": "nýrra",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} munur",
       "other": "{n} munir"
+    },
+    "alike": {
+      "one": "{n} færsla er eins báðum megin.",
+      "other": "{n} færslur eru eins báðum megin."
+    },
+    "differing": {
+      "one": "{n} færsla er jafngömul en af annarri stærð.",
+      "other": "{n} færslur eru jafngamlar en af annarri stærð."
+    },
+    "newerHere": {
+      "one": "{n} nýrri færsla",
+      "other": "{n} nýrri færslur"
+    },
+    "onlyHere": {
+      "one": "{n} færsla aðeins hér",
+      "other": "{n} færslur aðeins hér"
     },
     "equal": "Báðar möppurnar eru eins",
     "markDiffs": "Velja mun",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Safna möppu saman",
+    "ask": "Safna {name} á {disk}?",
+    "askEmpty": "Dreifa {name} af {disk}?",
+    "warn": "Diskarnir sem eiga í hlut fara í gang. Ekki breyta neinu í möppunni meðan skrárnar færast.",
     "folder": "Mappa",
     "folderTip": "Mappa undir /mnt/user. Innihald hennar getur dreifst á marga diska, sem notenda-Share sýnir ekki.",
     "task": "Verkefni",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, afrita {size}",
     "source": "Diskur",
     "sourceTip": "Aðeins diskar sem geyma hluta af þessari möppu.",
-    "spread": "Dreifing",
     "sum": "{files}, {size}",
     "now": "Núna",
     "after": "Á eftir",
@@ -2064,9 +2073,6 @@
     "empty": "Tæma {disk}",
     "emptyPlain": "Tæma diskinn",
     "start": "Byrja",
-    "background": "Keyrir sem verk í bakgrunni",
-    "running": "{label} er í gangi",
-    "toJobs": "Verk",
     "gathered": "Safnað: {name} á {disk}",
     "scattered": "Tæmt: {name} af {disk}",
     "failed": "{label} tókst ekki: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Hleður upp",
         "done": "{what} hlaðið upp",
         "stopped": "Upphleðsla stöðvuð"
+      },
+      "gather": {
+        "going": "Safnar á einn disk",
+        "done": "{what} safnað",
+        "stopped": "Söfnun stöðvuð"
+      },
+      "scatter": {
+        "going": "Dreifir",
+        "done": "{what} dreift",
+        "stopped": "Dreifing stöðvuð"
+      },
+      "fixPerms": {
+        "going": "Stillir heimildir",
+        "done": "Heimildir stilltar fyrir {what}",
+        "stopped": "Stilling heimilda stöðvuð"
       },
       "paused": "Í hléi",
       "waiting": "Bíður",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} sofa núna",
     "perms": {
       "title": "Stilla heimildir eins og Unraid",
+      "ask": "Stilla heimildir í {name}?",
+      "sub": "Allt í henni fær þessar heimildir, líka það sem þú stilltir öðruvísi viljandi. Það er ekki hægt að afturkalla.",
       "folder": "Mappa",
       "owner": "Eigandi",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "{n} möppu",
         "other": "{n} möppum"
       },
-      "warnTitle": "Ekki er hægt að afturkalla þetta",
-      "warnText": "Allt í {name} fær þessar heimildir, líka skrár sem þú hefur viljandi stillt öðruvísi.",
-      "keptSome": " Þessar möppur haldast óbreyttar:",
-      "keptNone": " Hér er ekkert sem þarf að sleppa.",
+      "keptSome": "Þessar möppur haldast óbreyttar:",
+      "keptNone": "Hér er ekkert sem þarf að sleppa.",
       "blockedTitle": "Hér stillir CannonCommander engar heimildir",
       "blockedArchive": "Engu er hægt að breyta inni í safnskrá.",
       "blockedText": "{path} tilheyrir {own}. Þar þurfa gámar, sýndarvélar eða USB-lykillinn sína eigin eigendur og heimildir.",
@@ -3650,10 +3671,8 @@
         "domains": "Diskmyndir sýndarvéla",
         "flash": "USB-lykill"
       },
-      "background": "Keyrir sem verk í bakgrunni",
       "start": "Stilla heimildir",
-      "running": "Verið er að stilla heimildir í {name}",
-      "toJobs": "Verk",
+      "sure": "Stilla í alvöru?",
       "objects": {
         "one": "{n} atriði",
         "other": "{n} atriði"

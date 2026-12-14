@@ -313,15 +313,6 @@
   "compare": {
     "title": "Mappák összehasonlítása",
     "job": "Szinkronizálás: {name} és {to}",
-    "and": "{left} és {right}",
-    "rows": {
-      "same": "Egyezik",
-      "newerL": "Bal oldalon újabb",
-      "newerR": "Jobb oldalon újabb",
-      "differ": "Eltérő",
-      "onlyL": "Csak bal oldalon",
-      "onlyR": "Csak jobb oldalon"
-    },
     "marks": {
       "same": "egyezik",
       "newer": "újabb",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} eltérés",
       "other": "{n} eltérés"
+    },
+    "alike": {
+      "one": "1 elem mindkét oldalon azonos.",
+      "other": "{n} elem mindkét oldalon azonos."
+    },
+    "differing": {
+      "one": "1 elem ugyanolyan régi, de más a mérete.",
+      "other": "{n} elem ugyanolyan régi, de más a mérete."
+    },
+    "newerHere": {
+      "one": "1 újabb elem",
+      "other": "{n} újabb elem"
+    },
+    "onlyHere": {
+      "one": "1 elem csak itt",
+      "other": "{n} elem csak itt"
     },
     "equal": "A két mappa egyezik",
     "markDiffs": "Eltérések kijelölése",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Mappa összegyűjtése",
+    "ask": "{name} összegyűjtése erre: {disk}?",
+    "askEmpty": "{name} szétosztása innen: {disk}?",
+    "warn": "Az érintett lemezek ehhez felpörögnek. Kérlek, ne változtass semmit a mappában, amíg a fájlok vándorolnak.",
     "folder": "Mappa",
     "folderTip": "Egy mappa a /mnt/user alatt. A tartalma több lemezen szétszórva is lehet, ami a User Share-ben nem látszik.",
     "task": "Feladat",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, {size} másolása",
     "source": "Lemez",
     "sourceTip": "Csak azok a lemezek, amelyeken van valami ebből a mappából.",
-    "spread": "Eloszlás",
     "sum": "{files}, {size}",
     "now": "Most",
     "after": "Utána",
@@ -2064,9 +2073,6 @@
     "empty": "{disk} ürítése",
     "emptyPlain": "Lemez ürítése",
     "start": "Indítás",
-    "background": "Feladatként fut a háttérben",
-    "running": "Fut: {label}",
-    "toJobs": "Feladatok",
     "gathered": "Összegyűjtve: {name}, ide: {disk}",
     "scattered": "Kiürítve: {name}, innen: {disk}",
     "failed": "{label} nem sikerült: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Feltöltés folyamatban",
         "done": "{what} feltöltve",
         "stopped": "A feltöltés leállt"
+      },
+      "gather": {
+        "going": "Összegyűjtés egy lemezre",
+        "done": "{what} összegyűjtve",
+        "stopped": "Az összegyűjtés leállt"
+      },
+      "scatter": {
+        "going": "Szétosztás folyamatban",
+        "done": "{what} szétosztva",
+        "stopped": "A szétosztás leállt"
+      },
+      "fixPerms": {
+        "going": "Jogosultságok beállítása",
+        "done": "Jogosultságok beállítva: {what}",
+        "stopped": "A jogosultságok beállítása leállt"
       },
       "paused": "Szüneteltetve",
       "waiting": "Várakozik",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} most alszanak",
     "perms": {
       "title": "Jogosultságok beállítása az Unraid módján",
+      "ask": "Beállítod a jogosultságokat itt: {name}?",
+      "sub": "Minden benne ezeket a jogosultságokat kapja, az is, amit szándékosan másképp állítottál be. Ez nem vonható vissza.",
       "folder": "Mappa",
       "owner": "Tulajdonos",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "1 mappában",
         "other": "{n} mappában"
       },
-      "warnTitle": "Ez nem vonható vissza",
-      "warnText": "A(z) {name} mappában minden ezeket a jogosultságokat kapja, azok a fájlok is, amelyeket szándékosan másképp állított be.",
-      "keptSome": " Ezek a mappák változatlanok maradnak:",
-      "keptNone": " Itt nincs semmi, amit ki kellene hagyni.",
+      "keptSome": "Ezek a mappák változatlanok maradnak:",
+      "keptNone": "Itt nincs semmi, amit ki kellene hagyni.",
       "blockedTitle": "Itt a CannonCommander nem állít be jogosultságokat",
       "blockedArchive": "Archívumban semmi sem módosítható.",
       "blockedText": "A(z) {path} ehhez tartozik: {own}. Ott a konténereknek, virtuális gépeknek vagy a pendrive-nak saját tulajdonosok és jogosultságok kellenek.",
@@ -3650,10 +3671,8 @@
         "domains": "Virtuálisgép-képek",
         "flash": "Pendrive"
       },
-      "background": "Feladatként fut a háttérben",
       "start": "Jogosultságok beállítása",
-      "running": "Jogosultságok beállítása folyamatban: {name}",
-      "toJobs": "Feladatok",
+      "sure": "Biztosan beállítod?",
       "objects": {
         "one": "1 elem",
         "other": "{n} elem"

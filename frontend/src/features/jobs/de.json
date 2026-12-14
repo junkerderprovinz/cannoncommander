@@ -81,6 +81,9 @@
     "checksum": { "going": "Prüfsummen werden berechnet", "stopped": "Berechnen abgebrochen" },
     "verify": { "going": "Wird geprüft", "stopped": "Prüfen abgebrochen" },
     "upload": { "going": "Wird hochgeladen", "done": "{what} hochgeladen", "stopped": "Hochladen abgebrochen" },
+    "gather": { "going": "Wird auf eine Platte geholt", "done": "{what} geholt", "stopped": "Holen abgebrochen" },
+    "scatter": { "going": "Wird verteilt", "done": "{what} verteilt", "stopped": "Verteilen abgebrochen" },
+    "fixPerms": { "going": "Rechte werden gesetzt", "done": "Rechte gesetzt für {what}", "stopped": "Rechte setzen abgebrochen" },
     "paused": "Angehalten",
     "waiting": "Wartet",
     "took": "{what} in {took}"

@@ -293,15 +293,6 @@
   "compare": {
     "title": "Bandingkan folder",
     "job": "Sinkronkan: {name} dan {to}",
-    "and": "{left} dan {right}",
-    "rows": {
-      "same": "Sama",
-      "newerL": "Kiri lebih baru",
-      "newerR": "Kanan lebih baru",
-      "differ": "Berbeda",
-      "onlyL": "Hanya di kiri",
-      "onlyR": "Hanya di kanan"
-    },
     "marks": {
       "same": "sama",
       "newer": "lebih baru",
@@ -311,6 +302,18 @@
     },
     "diffs": {
       "other": "{n} perbedaan"
+    },
+    "alike": {
+      "other": "{n} entri sama di kedua sisi."
+    },
+    "differing": {
+      "other": "{n} entri sama umurnya tetapi berbeda ukuran."
+    },
+    "newerHere": {
+      "other": "{n} entri lebih baru"
+    },
+    "onlyHere": {
+      "other": "{n} entri hanya di sini"
     },
     "equal": "Kedua folder sama",
     "markDiffs": "Tandai perbedaan",
@@ -1956,6 +1959,9 @@
   },
   "gather": {
     "title": "Kumpulkan folder",
+    "ask": "Kumpulkan {name} di {disk}?",
+    "askEmpty": "Sebarkan {name} dari {disk}?",
+    "warn": "Disk yang terlibat akan berputar untuk ini. Jangan ubah apa pun di folder selama berkas berpindah.",
     "folder": "Folder",
     "folderTip": "Folder di bawah /mnt/user. Isinya bisa tersebar di beberapa disk, dan itu tidak terlihat di user share.",
     "task": "Tugas",
@@ -1967,7 +1973,6 @@
     "targetOption": "{disk}, salin {size}",
     "source": "Disk",
     "sourceTip": "Hanya disk yang menyimpan sebagian folder ini.",
-    "spread": "Sebaran",
     "sum": "{files}, {size}",
     "now": "Sekarang",
     "after": "Sesudah",
@@ -1992,9 +1997,6 @@
     "empty": "Kosongkan {disk}",
     "emptyPlain": "Kosongkan disk",
     "start": "Mulai",
-    "background": "Berjalan sebagai tugas di latar belakang",
-    "running": "{label} sedang berjalan",
-    "toJobs": "Tugas",
     "gathered": "Dikumpulkan: {name} di {disk}",
     "scattered": "Dikosongkan: {name} dari {disk}",
     "failed": "{label} gagal: {error}"
@@ -2297,6 +2299,21 @@
         "going": "Mengunggah",
         "done": "{what} diunggah",
         "stopped": "Pengunggahan dihentikan"
+      },
+      "gather": {
+        "going": "Mengumpulkan di satu disk",
+        "done": "{what} dikumpulkan",
+        "stopped": "Pengumpulan dihentikan"
+      },
+      "scatter": {
+        "going": "Menyebarkan",
+        "done": "{what} disebarkan",
+        "stopped": "Penyebaran dihentikan"
+      },
+      "fixPerms": {
+        "going": "Menetapkan izin",
+        "done": "Izin ditetapkan untuk {what}",
+        "stopped": "Penetapan izin dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",
@@ -3497,6 +3514,8 @@
     "sleepsMany": "{disks} kini tidur",
     "perms": {
       "title": "Tetapkan izin ala Unraid",
+      "ask": "Tetapkan izin di {name}?",
+      "sub": "Semua isinya mendapat izin ini, termasuk yang sengaja kamu atur berbeda. Ini tidak bisa dibatalkan.",
       "folder": "Folder",
       "owner": "Pemilik",
       "ownerValue": "nobody:users (99:100)",
@@ -3514,10 +3533,8 @@
       "dirs": {
         "other": "{n} folder"
       },
-      "warnTitle": "Ini tidak bisa diurungkan",
-      "warnText": "Semua yang ada di {name} mendapat izin ini, juga berkas yang sengaja Anda atur berbeda.",
-      "keptSome": " Folder-folder ini dibiarkan apa adanya:",
-      "keptNone": " Tidak ada yang perlu dikecualikan di sini.",
+      "keptSome": "Folder-folder ini dibiarkan apa adanya:",
+      "keptNone": "Tidak ada yang perlu dikecualikan di sini.",
       "blockedTitle": "CannonCommander tidak menetapkan izin di sini",
       "blockedArchive": "Tidak ada yang bisa diubah di dalam arsip.",
       "blockedText": "{path} termasuk {own}. Di sana container, VM, atau USB stick memerlukan pemilik dan izinnya sendiri.",
@@ -3527,10 +3544,8 @@
         "domains": "image VM",
         "flash": "USB stick"
       },
-      "background": "Berjalan sebagai tugas di latar belakang",
       "start": "Tetapkan izin",
-      "running": "Menetapkan izin di {name}",
-      "toJobs": "Tugas",
+      "sure": "Yakin menetapkannya?",
       "objects": {
         "other": "{n} item"
       },

@@ -353,15 +353,6 @@
   "compare": {
     "title": "Porovnať priečinky",
     "job": "Synchronizácia: {name} a {to}",
-    "and": "{left} a {right}",
-    "rows": {
-      "same": "Rovnaké",
-      "newerL": "Novší vľavo",
-      "newerR": "Novší vpravo",
-      "differ": "Rozdielne",
-      "onlyL": "Len vľavo",
-      "onlyR": "Len vpravo"
-    },
     "marks": {
       "same": "rovnaké",
       "newer": "novší",
@@ -374,6 +365,30 @@
       "few": "{n} rozdiely",
       "many": "{n} rozdielu",
       "other": "{n} rozdielov"
+    },
+    "alike": {
+      "one": "1 položka je na oboch stranách rovnaká.",
+      "few": "{n} položky sú na oboch stranách rovnaké.",
+      "many": "{n} položky je na oboch stranách rovnakej.",
+      "other": "{n} položiek je na oboch stranách rovnakých."
+    },
+    "differing": {
+      "one": "1 položka je rovnako stará, ale inak veľká.",
+      "few": "{n} položky sú rovnako staré, ale inak veľké.",
+      "many": "{n} položky je rovnako starej, ale inak veľkej.",
+      "other": "{n} položiek je rovnako starých, ale inak veľkých."
+    },
+    "newerHere": {
+      "one": "1 novšia položka",
+      "few": "{n} novšie položky",
+      "many": "{n} novšej položky",
+      "other": "{n} novších položiek"
+    },
+    "onlyHere": {
+      "one": "1 položka len tu",
+      "few": "{n} položky len tu",
+      "many": "{n} položky len tu",
+      "other": "{n} položiek len tu"
     },
     "equal": "Oba priečinky sú rovnaké",
     "markDiffs": "Označiť rozdiely",
@@ -2166,6 +2181,9 @@
   },
   "gather": {
     "title": "Zlúčiť priečinok",
+    "ask": "Zlúčiť {name} na {disk}?",
+    "askEmpty": "Rozmiestniť {name} z {disk}?",
+    "warn": "Dotknuté disky sa kvôli tomu roztočia. Kým sa súbory presúvajú, v priečinku prosím nič nemeň.",
     "folder": "Priečinok",
     "folderTip": "Priečinok pod /mnt/user. Jeho obsah môže byť rozložený na viacerých diskoch, čo v User Share nevidno.",
     "task": "Úloha",
@@ -2177,7 +2195,6 @@
     "targetOption": "{disk}, kopírovať {size}",
     "source": "Disk",
     "sourceTip": "Len disky, na ktorých leží niečo z tohto priečinka.",
-    "spread": "Rozloženie",
     "sum": "{files}, {size}",
     "now": "Teraz",
     "after": "Potom",
@@ -2208,9 +2225,6 @@
     "empty": "Vyprázdniť {disk}",
     "emptyPlain": "Vyprázdniť disk",
     "start": "Spustiť",
-    "background": "Beží ako úloha na pozadí",
-    "running": "{label} beží",
-    "toJobs": "Úlohy",
     "gathered": "Zlúčené: {name} na {disk}",
     "scattered": "Vyprázdnené: {name} z {disk}",
     "failed": "{label} sa nepodarilo: {error}"
@@ -2522,6 +2536,21 @@
         "going": "Nahráva sa",
         "done": "{what} nahrané",
         "stopped": "Nahrávanie zastavené"
+      },
+      "gather": {
+        "going": "Zlučuje sa na jeden disk",
+        "done": "{what} zlúčené",
+        "stopped": "Zlučovanie zastavené"
+      },
+      "scatter": {
+        "going": "Rozmiestňuje sa",
+        "done": "{what} rozmiestnené",
+        "stopped": "Rozmiestňovanie zastavené"
+      },
+      "fixPerms": {
+        "going": "Nastavujú sa povolenia",
+        "done": "Povolenia nastavené pre {what}",
+        "stopped": "Nastavovanie povolení zastavené"
       },
       "paused": "Pozastavené",
       "waiting": "Čaká",
@@ -3860,6 +3889,8 @@
     "sleepsMany": "{disks} teraz spia",
     "perms": {
       "title": "Nastaviť povolenia ako Unraid",
+      "ask": "Nastaviť povolenia v {name}?",
+      "sub": "Všetko v ňom dostane tieto povolenia, aj to, čo si zámerne nastavil inak. Vrátiť sa to nedá.",
       "folder": "Priečinok",
       "owner": "Vlastník",
       "ownerValue": "nobody:users (99:100)",
@@ -3883,10 +3914,8 @@
         "many": "{n} priečinka",
         "other": "{n} priečinkoch"
       },
-      "warnTitle": "To sa nedá vrátiť späť",
-      "warnText": "Všetko v {name} dostane tieto povolenia, aj súbory, ktoré ste zámerne nastavili inak.",
-      "keptSome": " Tieto priečinky zostanú, ako sú:",
-      "keptNone": " Nie je tu nič, čo by sa muselo vynechať.",
+      "keptSome": "Tieto priečinky zostanú, ako sú:",
+      "keptNone": "Nie je tu nič, čo by sa muselo vynechať.",
       "blockedTitle": "Tu CannonCommander povolenia nenastavuje",
       "blockedArchive": "V archíve sa nedá nič meniť.",
       "blockedText": "{path} patrí k {own}. Tam potrebujú kontajnery, virtuálne počítače alebo USB kľúč vlastných vlastníkov a povolenia.",
@@ -3896,10 +3925,8 @@
         "domains": "Obrazy virtuálnych počítačov",
         "flash": "USB kľúč"
       },
-      "background": "Beží ako úloha na pozadí",
       "start": "Nastaviť povolenia",
-      "running": "Prebieha nastavenie povolení v {name}",
-      "toJobs": "Úlohy",
+      "sure": "Naozaj nastaviť?",
       "objects": {
         "one": "1 položka",
         "few": "{n} položky",

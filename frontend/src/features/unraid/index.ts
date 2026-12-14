@@ -4,21 +4,23 @@ import { h, reactive, watchEffect } from 'vue';
 import { api } from '@/api/client';
 import { on } from '@/api/sse';
 import { type PermsResult, type PermsScan, unraid } from '@/api/unraid';
-import { actionsWhere, run } from '@/core/actions';
+import { actionsWhere } from '@/core/actions';
 import { addTo, SIDE_ROWS } from '@/core/extend';
 import { MENUS } from '@/core/menus';
 import { toast } from '@/core/toast';
 import { go as goView, view } from '@/core/views';
-import { closeBtn, win } from '@/core/windows';
+import { cancelBtn, closeBtn, win } from '@/core/windows';
 import { COL } from '@/files/columns';
 import type { Entry } from '@/files/entries';
 import { join, split } from '@/files/paths';
 import { plural, t, tl } from '@/i18n';
-import { diskName } from '@/features/jobs/label';
-import { useJobs } from '@/stores/jobs';
+import { inWindow } from '@/features/jobs/follow';
+import { diskName, jobError } from '@/features/jobs/label';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
 import { useUser } from '@/stores/user';
+import { end } from '@/ui/house/scenes';
+import { startJob } from '@/ui/tools';
 import CacheBadge from './CacheBadge.vue';
 import Moon from './Moon.vue';
 import ParityRow from './ParityRow.vue';
@@ -88,10 +90,11 @@ async function fixPerms() {
   st.scan = early;
 
   const foot = () => (st.scan?.blocked ? [closeBtn()] : [
-    { start: t('unraid.perms.background') },
-    { label: t('unraid.perms.start'), g: 'IconShieldOn', primary: true, disabled: !st.scan, run: () => { void start(); } },
+    cancelBtn(),
+    { label: t('unraid.perms.start'), g: 'IconShieldOn', primary: true, sure: t('unraid.perms.sure'), disabled: !st.scan, run: () => { void start(); return false; } },
   ]);
-  const w = win({ title: t('unraid.perms.title'), wide: true, cls: 'bk u-win', body: PermsBody, props: { st }, foot: foot() });
+  const route = { from: end('lock'), to: end('folder'), fromLabel: 'nobody:users', toLabel: name };
+  const w = win({ title: t('unraid.perms.title'), house: 'warn', body: PermsBody, props: reactive({ st, route }), foot: foot() });
   if (!st.scan) {
     scan.then((got: PermsScan) => {
       st.scan = got;
@@ -102,23 +105,15 @@ async function fixPerms() {
     });
   }
 
-  async function start() {
-    const jobs = useJobs();
-    try {
-      const job = await jobs.start({ kind: 'fixPerms', params: { path } });
-      toast(t('unraid.perms.running', { name }), 'ok', { label: t('unraid.perms.toJobs'), run: () => run('jobs') });
-      jobs.whenDone(job, (j) => {
-        if (j.state === 'failed') return toast(t('unraid.perms.failed', { name, error: j.error || '' }), 'fault');
-        if (j.state !== 'done') return;
-        // Owners and modes changed in every folder below, not only in the one the server reports.
-        for (const p of [...listing.lists.keys()]) if (p === path || p.startsWith(path + '/')) listing.load(p).catch(() => {});
-        const r = j.result as PermsResult | undefined, n = r?.entries ?? 0, kept = r?.kept.length ?? 0;
-        const what = plural(n, 'unraid.perms.objects');
-        toast(kept ? t('unraid.perms.doneKept', { what, kept: plural(kept, 'unraid.perms.kept') }) : t('unraid.perms.done', { what }));
-      });
-    } catch (e) {
-      toast((e as Error).message, 'warn');
-    }
+  function start() {
+    return startJob(w, 'fixPerms', { path }, (j) => {
+      // Owners and modes changed in every folder below, not only in the one the server reports.
+      for (const p of [...listing.lists.keys()]) if (p === path || p.startsWith(path + '/')) listing.load(p).catch(() => {});
+      if (inWindow(j)) return;
+      const r = j.result as PermsResult | undefined, n = r?.entries ?? 0, kept = r?.kept.length ?? 0;
+      const what = plural(n, 'unraid.perms.objects');
+      toast(kept ? t('unraid.perms.doneKept', { what, kept: plural(kept, 'unraid.perms.kept') }) : t('unraid.perms.done', { what }));
+    }, { failed: (j) => t('unraid.perms.failed', { name, error: jobError(j) }) });
   }
 }
 

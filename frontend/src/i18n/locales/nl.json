@@ -313,15 +313,6 @@
   "compare": {
     "title": "Mappen vergelijken",
     "job": "Synchroniseren: {name} en {to}",
-    "and": "{left} en {right}",
-    "rows": {
-      "same": "Gelijk",
-      "newerL": "Links nieuwer",
-      "newerR": "Rechts nieuwer",
-      "differ": "Verschillend",
-      "onlyL": "Alleen links",
-      "onlyR": "Alleen rechts"
-    },
     "marks": {
       "same": "gelijk",
       "newer": "nieuwer",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} verschil",
       "other": "{n} verschillen"
+    },
+    "alike": {
+      "one": "1 item is aan beide kanten gelijk.",
+      "other": "{n} items zijn aan beide kanten gelijk."
+    },
+    "differing": {
+      "one": "1 item is even oud, maar anders groot.",
+      "other": "{n} items zijn even oud, maar anders groot."
+    },
+    "newerHere": {
+      "one": "1 nieuwer item",
+      "other": "{n} nieuwere items"
+    },
+    "onlyHere": {
+      "one": "1 item alleen hier",
+      "other": "{n} items alleen hier"
     },
     "equal": "Beide mappen zijn gelijk",
     "markDiffs": "Verschillen markeren",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Map bundelen",
+    "ask": "{name} op {disk} ophalen?",
+    "askEmpty": "{name} van {disk} verdelen?",
+    "warn": "De betrokken schijven gaan hiervoor draaien. Verander niets in de map zolang de bestanden verhuizen.",
     "folder": "Map",
     "folderTip": "Een map onder /mnt/user. De inhoud kan over meerdere schijven verspreid liggen, en de user share laat dat niet zien.",
     "task": "Taak",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, {size} kopiëren",
     "source": "Schijf",
     "sourceTip": "Alleen schijven waarop iets van deze map staat.",
-    "spread": "Verdeling",
     "sum": "{files}, {size}",
     "now": "Nu",
     "after": "Daarna",
@@ -2064,9 +2073,6 @@
     "empty": "{disk} legen",
     "emptyPlain": "Schijf legen",
     "start": "Starten",
-    "background": "Loopt als taak op de achtergrond",
-    "running": "{label} loopt",
-    "toJobs": "Taken",
     "gathered": "Gebundeld: {name} op {disk}",
     "scattered": "Geleegd: {name} van {disk}",
     "failed": "{label} is niet gelukt: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Bezig met uploaden",
         "done": "{what} geüpload",
         "stopped": "Uploaden gestopt"
+      },
+      "gather": {
+        "going": "Bezig met ophalen naar één schijf",
+        "done": "{what} opgehaald",
+        "stopped": "Ophalen gestopt"
+      },
+      "scatter": {
+        "going": "Bezig met verdelen",
+        "done": "{what} verdeeld",
+        "stopped": "Verdelen gestopt"
+      },
+      "fixPerms": {
+        "going": "Bezig met rechten instellen",
+        "done": "Rechten ingesteld voor {what}",
+        "stopped": "Rechten instellen gestopt"
       },
       "paused": "Gepauzeerd",
       "waiting": "Wacht",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} slapen nu",
     "perms": {
       "title": "Rechten instellen zoals Unraid",
+      "ask": "Rechten instellen in {name}?",
+      "sub": "Alles erin krijgt deze rechten, ook wat je bewust anders hebt ingesteld. Dit kan niet ongedaan worden.",
       "folder": "Map",
       "owner": "Eigenaar",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "1 map",
         "other": "{n} mappen"
       },
-      "warnTitle": "Dit kan niet ongedaan worden gemaakt",
-      "warnText": "Alles in {name} krijgt deze rechten, ook bestanden die je bewust anders hebt ingesteld.",
-      "keptSome": " Deze mappen blijven zoals ze zijn:",
-      "keptNone": " Hier staat niets dat moet worden overgeslagen.",
+      "keptSome": "Deze mappen blijven zoals ze zijn:",
+      "keptNone": "Hier staat niets dat moet worden overgeslagen.",
       "blockedTitle": "Hier stelt CannonCommander geen rechten in",
       "blockedArchive": "In een archief kan niets worden gewijzigd.",
       "blockedText": "{path} hoort bij {own}. Daar hebben containers, VM's of de stick hun eigen eigenaars en rechten nodig.",
@@ -3650,10 +3671,8 @@
         "domains": "VM-images",
         "flash": "USB-stick"
       },
-      "background": "Loopt als taak op de achtergrond",
       "start": "Rechten instellen",
-      "running": "Rechten instellen in {name} loopt",
-      "toJobs": "Taken",
+      "sure": "Echt instellen?",
       "objects": {
         "one": "1 item",
         "other": "{n} items"

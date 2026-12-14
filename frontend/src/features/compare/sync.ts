@@ -51,8 +51,8 @@ export async function compareDirs() {
   F.marks.splice(0, 2, ...marks);
   const diffs = got.items.filter((i) => i.state !== 'same');
   win({
-    title: t('compare.title'), cls: 'bk', body: CompareBody, props: { left: placeName(L), right: placeName(R), counts: got.counts },
-    foot: [{ start: diffs.length ? diffWord(diffs.length) : t('compare.equal') }, closeBtn(),
+    title: t('compare.title'), house: 'choice', body: CompareBody, props: { left: placeName(L), right: placeName(R), counts: got.counts },
+    foot: !diffs.length ? [{ ...closeBtn(), primary: true }] : [closeBtn(),
       { label: t('compare.markDiffs'), g: 'IconSelectAll', run: () => {
         F.T(0).marked = new Set(diffs.filter((d) => d.left).map((d) => d.name));
         F.T(1).marked = new Set(diffs.filter((d) => d.right).map((d) => d.name));

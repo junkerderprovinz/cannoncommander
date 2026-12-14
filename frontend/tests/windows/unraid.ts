@@ -125,7 +125,7 @@ await page.click('.panel.active .row.cursor', { button: 'right' });
 await wait();
 check('the row menu offers the repair', await page.locator('#menu button:has-text("Rechte wie Unraid setzen")').count() === 1);
 await page.click('#menu button:has-text("Rechte wie Unraid setzen")');
-check('appdata keeps its owners', await until('document.querySelector(".scrim .u-alert b")?.textContent === "Hier setzt CannonCommander keine Rechte"'));
+check('appdata keeps its owners', await until('document.querySelector(".scrim .house-head")?.textContent === "Hier setzt CannonCommander keine Rechte"'));
 await wait(800);
 await shot('perms-appdata');
 await closeAll();
@@ -136,6 +136,9 @@ const kept = await page.evaluate('[...document.querySelectorAll(".scrim .u-tbl t
 check('appdata and system stay as they are', kept === '/mnt/user/appdataContainer-Daten101 MB | /mnt/user/systemDocker und VMs41 GB', kept);
 await wait(800);
 await shot('perms-window');
+// Setting the rights asks once more on the button itself.
+await primary();
+await wait(300);
 await primary();
 check('the repair runs and reports what it set', await until('document.querySelector(".toast") && [...document.querySelectorAll(".toast")].some((t) => /Rechte gesetzt für \\d+ Objekte, 2 Ordner ausgelassen/.test(t.textContent))', 30000), await toasts());
 const after = await api('POST', '/unraid/fixperms/scan', { path: '/mnt/user/downloads' });

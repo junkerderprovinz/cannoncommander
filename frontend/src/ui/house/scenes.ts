@@ -148,7 +148,7 @@ function page(cx: number, cy: number) {
     + part('line', 2, pop(rect(x + w * 0.1, y + h * 0.56 - 3, w * 0.8, 10, 5, 'accent'), 'idle'));
 }
 
-export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet' | 'cloud' | 'phone' | 'computer' | 'shield' | 'sums';
+export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet' | 'cloud' | 'phone' | 'computer' | 'shield' | 'sums' | 'lock';
 
 /** One end of a route, as a tile picture. */
 export function end(kind: End, n = 3) {
@@ -164,6 +164,7 @@ export function end(kind: End, n = 3) {
     case 'computer': return picture(BOX, part('computer', 1, kit('computer', 60, 48, 92)));
     case 'shield': return picture(BOX, part('shield', 1, shield(60, 48, 70)));
     case 'sums': return picture(BOX, part('sheet', 1, kit('sheet', 54, 48, 56)) + part('shield', 2, pop(shield(82, 64, 34), 'idle')));
+    case 'lock': return picture(BOX, part('padlock', 1, kit('padlock', 60, 50, 60)));
     case 'void': return picture(BOX, part('gone', 1, pop(badge(60, 48, 26, 'cross', 'stone'))) + part('sparks', 2, pop(glint(30, 26, 8) + glint(94, 22, 6) + glint(98, 74, 7) + glint(24, 72, 5), 'twinkle')));
   }
 }
@@ -181,7 +182,7 @@ export const full = () => picture(BOX, part('full', 1, pop(badge(92, 70, 22, 'cr
 
 export const SCENES = ['nobin', 'purge', 'parity', 'elevate', 'unsaved', 'runprogram', 'removeremote', 'restart', 'links', 'samefile', 'connect', 'sharedone', 'conflicts',
   'purgerow', 'storeaway', 'fetchback', 'discard', 'removesource', 'removeuser', 'removegroup', 'revoke', 'purgekey', 'signout',
-  'removepasskey', 'endall', 'mcpwrite', 'mcpreplace'] as const;
+  'removepasskey', 'endall', 'mcpwrite', 'mcpreplace', 'gather', 'perms'] as const;
 export type Scene = (typeof SCENES)[number];
 
 // The form windows, each with a picture of what it sets up.
@@ -246,6 +247,9 @@ export function scene(id: Scene | Form | string): string {
     case 'endall': return picture(BOX, part('computer', 1, kit('computer', 40, 46, 54)) + part('key', 2, key(80, 64, 50)) + part('end', 3, pop(badge(96, 24, 15, 'cross'), 'idle')));
     case 'mcpwrite': return picture(BOX, part('key', 1, key(50, 44, 70)) + part('pencil', 2, pop(pencil(60, 82, 48, -40), 'idle')));
     case 'mcpreplace': return picture(BOX, part('key', 1, key(60, 48, 58)) + part('turn', 2, turn(60, 48, 40)));
+    case 'gather': return picture(BOX, part('disk-left', 1, kit('cylinder', 28, 64, 36)) + part('disk-right', 2, kit('cylinder', 92, 64, 36)) + part('disk', 3, kit('cylinder', 60, 60, 54))
+      + part('folder', 4, pop(kit('folder', 60, 24, 42), 'idle')));
+    case 'perms': return picture(BOX, part('folder', 1, kit('folder', 52, 52, 88)) + part('padlock', 2, pop(kit('padlock', 90, 66, 36), 'idle')) + part('warn', 3, pop(badge(98, 22, 13, 'bang'), 'idle')));
     default: return picture(BOX, part('sheet', 1, kit('sheet', 60, 48, 56)));
   }
 }

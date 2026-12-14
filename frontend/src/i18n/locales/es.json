@@ -333,15 +333,6 @@
   "compare": {
     "title": "Comparar carpetas",
     "job": "Sincronizar: {name} y {to}",
-    "and": "{left} y {right}",
-    "rows": {
-      "same": "Iguales",
-      "newerL": "Más reciente a la izquierda",
-      "newerR": "Más reciente a la derecha",
-      "differ": "Distintos",
-      "onlyL": "Solo a la izquierda",
-      "onlyR": "Solo a la derecha"
-    },
     "marks": {
       "same": "igual",
       "newer": "más reciente",
@@ -353,6 +344,26 @@
       "one": "{n} diferencia",
       "many": "{n} diferencias",
       "other": "{n} diferencias"
+    },
+    "alike": {
+      "one": "1 elemento es igual en ambos lados.",
+      "many": "{n} elementos son iguales en ambos lados.",
+      "other": "{n} elementos son iguales en ambos lados."
+    },
+    "differing": {
+      "one": "1 elemento tiene la misma antigüedad pero otro tamaño.",
+      "many": "{n} elementos tienen la misma antigüedad pero otro tamaño.",
+      "other": "{n} elementos tienen la misma antigüedad pero otro tamaño."
+    },
+    "newerHere": {
+      "one": "1 elemento más reciente",
+      "many": "{n} elementos más recientes",
+      "other": "{n} elementos más recientes"
+    },
+    "onlyHere": {
+      "one": "1 elemento solo aquí",
+      "many": "{n} elementos solo aquí",
+      "other": "{n} elementos solo aquí"
     },
     "equal": "Las dos carpetas son iguales",
     "markDiffs": "Seleccionar diferencias",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Agrupar carpeta",
+    "ask": "¿Agrupar {name} en {disk}?",
+    "askEmpty": "¿Repartir {name} desde {disk}?",
+    "warn": "Los discos implicados se pondrán en marcha. No cambies nada en la carpeta mientras se mueven los archivos.",
     "folder": "Carpeta",
     "folderTip": "Una carpeta dentro de /mnt/user. Su contenido puede estar repartido entre varios discos, cosa que el Share de usuario no muestra.",
     "task": "Tarea",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, copiar {size}",
     "source": "Disco",
     "sourceTip": "Solo discos que contienen parte de esta carpeta.",
-    "spread": "Reparto",
     "sum": "{files}, {size}",
     "now": "Ahora",
     "after": "Después",
@@ -2136,9 +2149,6 @@
     "empty": "Vaciar {disk}",
     "emptyPlain": "Vaciar el disco",
     "start": "Iniciar",
-    "background": "Se ejecuta como tarea en segundo plano",
-    "running": "{label} en marcha",
-    "toJobs": "Tareas",
     "gathered": "Agrupado: {name} en {disk}",
     "scattered": "Vaciado: {name} de {disk}",
     "failed": "{label} no ha funcionado: {error}"
@@ -2447,6 +2457,21 @@
         "going": "Subiendo",
         "done": "{what} subido",
         "stopped": "Subida detenida"
+      },
+      "gather": {
+        "going": "Agrupando en un disco",
+        "done": "{what} agrupado",
+        "stopped": "Agrupación detenida"
+      },
+      "scatter": {
+        "going": "Repartiendo",
+        "done": "{what} repartido",
+        "stopped": "Reparto detenido"
+      },
+      "fixPerms": {
+        "going": "Estableciendo permisos",
+        "done": "Permisos establecidos para {what}",
+        "stopped": "Establecimiento de permisos detenido"
       },
       "paused": "En pausa",
       "waiting": "En espera",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} ya están dormidos",
     "perms": {
       "title": "Permisos al estilo de Unraid",
+      "ask": "¿Establecer permisos en {name}?",
+      "sub": "Todo lo que contiene recibe estos permisos, incluso lo que configuraste distinto a propósito. No se puede deshacer.",
       "folder": "Carpeta",
       "owner": "Propietario",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "many": "{n} carpetas",
         "other": "{n} carpetas"
       },
-      "warnTitle": "Esto no se puede deshacer",
-      "warnText": "Todo lo que hay en {name} recibe estos permisos, también los archivos que configuraste de otra forma a propósito.",
-      "keptSome": " Estas carpetas se quedan como están:",
-      "keptNone": " Aquí no hay nada que se deba dejar fuera.",
+      "keptSome": "Estas carpetas se quedan como están:",
+      "keptNone": "Aquí no hay nada que se deba dejar fuera.",
       "blockedTitle": "Aquí CannonCommander no establece permisos",
       "blockedArchive": "Dentro de un archivo comprimido no se puede cambiar nada.",
       "blockedText": "{path} pertenece a {own}. Ahí los contenedores, las VM o el pendrive necesitan sus propios propietarios y permisos.",
@@ -3773,10 +3798,8 @@
         "domains": "Imágenes de VM",
         "flash": "Pendrive"
       },
-      "background": "Se ejecuta como tarea en segundo plano",
       "start": "Establecer permisos",
-      "running": "Estableciendo permisos en {name}",
-      "toJobs": "Tareas",
+      "sure": "¿Seguro que quieres establecerlos?",
       "objects": {
         "one": "1 elemento",
         "many": "{n} elementos",

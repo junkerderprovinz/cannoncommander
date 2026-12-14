@@ -353,15 +353,6 @@
   "compare": {
     "title": "Lyginti aplankus",
     "job": "Sinchronizuoti: {name} ir {to}",
-    "and": "{left} ir {right}",
-    "rows": {
-      "same": "Vienodi",
-      "newerL": "Kairėje naujesnis",
-      "newerR": "Dešinėje naujesnis",
-      "differ": "Skiriasi",
-      "onlyL": "Tik kairėje",
-      "onlyR": "Tik dešinėje"
-    },
     "marks": {
       "same": "vienodas",
       "newer": "naujesnis",
@@ -374,6 +365,30 @@
       "few": "{n} skirtumai",
       "many": "{n} skirtumo",
       "other": "{n} skirtumų"
+    },
+    "alike": {
+      "one": "{n} įrašas abiejose pusėse vienodas.",
+      "few": "{n} įrašai abiejose pusėse vienodi.",
+      "many": "{n} įrašo abiejose pusėse vienodi.",
+      "other": "{n} įrašų abiejose pusėse vienodi."
+    },
+    "differing": {
+      "one": "{n} įrašas toks pat senas, bet kito dydžio.",
+      "few": "{n} įrašai tokie pat seni, bet kito dydžio.",
+      "many": "{n} įrašo tokie pat seni, bet kito dydžio.",
+      "other": "{n} įrašų tokie pat seni, bet kito dydžio."
+    },
+    "newerHere": {
+      "one": "{n} naujesnis įrašas",
+      "few": "{n} naujesni įrašai",
+      "many": "{n} naujesnio įrašo",
+      "other": "{n} naujesnių įrašų"
+    },
+    "onlyHere": {
+      "one": "{n} įrašas tik čia",
+      "few": "{n} įrašai tik čia",
+      "many": "{n} įrašo tik čia",
+      "other": "{n} įrašų tik čia"
     },
     "equal": "Abu aplankai vienodi",
     "markDiffs": "Pažymėti skirtumus",
@@ -2166,6 +2181,9 @@
   },
   "gather": {
     "title": "Surinkti aplanką",
+    "ask": "Surinkti {name} į {disk}?",
+    "askEmpty": "Paskirstyti {name} iš {disk}?",
+    "warn": "Susiję diskai tam įsisuks. Kol failai keliauja, nieko aplanke nekeisk.",
     "folder": "Aplankas",
     "folderTip": "Aplankas po /mnt/user. Jo turinys gali būti išbarstytas po kelis diskus, user share to nerodo.",
     "task": "Užduotis",
@@ -2177,7 +2195,6 @@
     "targetOption": "{disk}, kopijuoti {size}",
     "source": "Diskas",
     "sourceTip": "Tik diskai, kuriuose yra šio aplanko dalis.",
-    "spread": "Pasiskirstymas",
     "sum": "{files}, {size}",
     "now": "Dabar",
     "after": "Po to",
@@ -2208,9 +2225,6 @@
     "empty": "Ištuštinti {disk}",
     "emptyPlain": "Ištuštinti diską",
     "start": "Pradėti",
-    "background": "Vyksta kaip užduotis fone",
-    "running": "{label} vyksta",
-    "toJobs": "Užduotys",
     "gathered": "Surinkta: {name} į {disk}",
     "scattered": "Ištuštinta: {name} iš {disk}",
     "failed": "{label} nepavyko: {error}"
@@ -2522,6 +2536,21 @@
         "going": "Įkeliama",
         "done": "{what} įkelta",
         "stopped": "Įkėlimas sustabdytas"
+      },
+      "gather": {
+        "going": "Renkama į vieną diską",
+        "done": "{what} surinkta",
+        "stopped": "Rinkimas sustabdytas"
+      },
+      "scatter": {
+        "going": "Paskirstoma",
+        "done": "{what} paskirstyta",
+        "stopped": "Paskirstymas sustabdytas"
+      },
+      "fixPerms": {
+        "going": "Nustatomos teisės",
+        "done": "Teisės nustatytos: {what}",
+        "stopped": "Teisių nustatymas sustabdytas"
       },
       "paused": "Pristabdyta",
       "waiting": "Laukia",
@@ -3860,6 +3889,8 @@
     "sleepsMany": "{disks} dabar miega",
     "perms": {
       "title": "Nustatyti teises kaip Unraid",
+      "ask": "Nustatyti teises aplanke {name}?",
+      "sub": "Viskas jame gaus šias teises, net tai, ką tyčia nustatei kitaip. To atšaukti negalima.",
       "folder": "Aplankas",
       "owner": "Savininkas",
       "ownerValue": "nobody:users (99:100)",
@@ -3883,10 +3914,8 @@
         "many": "{n} aplanko",
         "other": "{n} aplankų"
       },
-      "warnTitle": "To anuliuoti nebus galima",
-      "warnText": "Viskas {name} gaus šias teises, net failai, kuriuos sąmoningai nustatei kitaip.",
-      "keptSome": " Šie aplankai lieka tokie, kokie yra:",
-      "keptNone": " Čia nėra nieko, ką reikėtų praleisti.",
+      "keptSome": "Šie aplankai lieka tokie, kokie yra:",
+      "keptNone": "Čia nėra nieko, ką reikėtų praleisti.",
       "blockedTitle": "Čia CannonCommander teisių nenustato",
       "blockedArchive": "Archyve nieko keisti negalima.",
       "blockedText": "{path} priklauso {own}. Ten konteineriams, virtualioms mašinoms ar atmintinei reikia savų savininkų ir teisių.",
@@ -3896,10 +3925,8 @@
         "domains": "Virtualių mašinų atvaizdai",
         "flash": "USB atmintinė"
       },
-      "background": "Vyksta kaip užduotis fone",
       "start": "Nustatyti teises",
-      "running": "Nustatomos teisės aplanke {name}",
-      "toJobs": "Užduotys",
+      "sure": "Tikrai nustatyti?",
       "objects": {
         "one": "{n} elementas",
         "few": "{n} elementai",

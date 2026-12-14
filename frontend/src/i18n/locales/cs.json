@@ -353,15 +353,6 @@
   "compare": {
     "title": "Porovnat složky",
     "job": "Synchronizace: {name} a {to}",
-    "and": "{left} a {right}",
-    "rows": {
-      "same": "Stejné",
-      "newerL": "Novější vlevo",
-      "newerR": "Novější vpravo",
-      "differ": "Rozdílné",
-      "onlyL": "Jen vlevo",
-      "onlyR": "Jen vpravo"
-    },
     "marks": {
       "same": "stejné",
       "newer": "novější",
@@ -374,6 +365,30 @@
       "few": "{n} rozdíly",
       "many": "{n} rozdílu",
       "other": "{n} rozdílů"
+    },
+    "alike": {
+      "one": "1 položka je na obou stranách stejná.",
+      "few": "{n} položky jsou na obou stranách stejné.",
+      "many": "{n} položky je na obou stranách stejné.",
+      "other": "{n} položek je na obou stranách stejných."
+    },
+    "differing": {
+      "one": "1 položka je stejně stará, ale jinak velká.",
+      "few": "{n} položky jsou stejně staré, ale jinak velké.",
+      "many": "{n} položky je stejně staré, ale jinak velké.",
+      "other": "{n} položek je stejně starých, ale jinak velkých."
+    },
+    "newerHere": {
+      "one": "1 novější položka",
+      "few": "{n} novější položky",
+      "many": "{n} novější položky",
+      "other": "{n} novějších položek"
+    },
+    "onlyHere": {
+      "one": "1 položka jen tady",
+      "few": "{n} položky jen tady",
+      "many": "{n} položky jen tady",
+      "other": "{n} položek jen tady"
     },
     "equal": "Obě složky jsou stejné",
     "markDiffs": "Označit rozdíly",
@@ -2166,6 +2181,9 @@
   },
   "gather": {
     "title": "Sloučit složku",
+    "ask": "Sloučit {name} na {disk}?",
+    "askEmpty": "Rozmístit {name} z {disk}?",
+    "warn": "Dotčené disky se kvůli tomu roztočí. Dokud se soubory přesouvají, ve složce prosím nic neměň.",
     "folder": "Složka",
     "folderTip": "Složka pod /mnt/user. Její obsah může být rozložený na více discích, což v User Share není vidět.",
     "task": "Úkol",
@@ -2177,7 +2195,6 @@
     "targetOption": "{disk}, kopírovat {size}",
     "source": "Disk",
     "sourceTip": "Jen disky, na kterých leží něco z této složky.",
-    "spread": "Rozložení",
     "sum": "{files}, {size}",
     "now": "Teď",
     "after": "Potom",
@@ -2208,9 +2225,6 @@
     "empty": "Vyprázdnit {disk}",
     "emptyPlain": "Vyprázdnit disk",
     "start": "Spustit",
-    "background": "Běží jako úloha na pozadí",
-    "running": "{label} běží",
-    "toJobs": "Úlohy",
     "gathered": "Sloučeno: {name} na {disk}",
     "scattered": "Vyprázdněno: {name} z {disk}",
     "failed": "{label} se nepovedlo: {error}"
@@ -2522,6 +2536,21 @@
         "going": "Nahrává se",
         "done": "{what} nahráno",
         "stopped": "Nahrávání zastaveno"
+      },
+      "gather": {
+        "going": "Slučuje se na jeden disk",
+        "done": "{what} sloučeno",
+        "stopped": "Slučování zastaveno"
+      },
+      "scatter": {
+        "going": "Rozmisťuje se",
+        "done": "{what} rozmístěno",
+        "stopped": "Rozmisťování zastaveno"
+      },
+      "fixPerms": {
+        "going": "Nastavují se oprávnění",
+        "done": "Oprávnění nastavena pro {what}",
+        "stopped": "Nastavování oprávnění zastaveno"
       },
       "paused": "Pozastaveno",
       "waiting": "Čeká",
@@ -3860,6 +3889,8 @@
     "sleepsMany": "{disks} teď spí",
     "perms": {
       "title": "Nastavit oprávnění jako Unraid",
+      "ask": "Nastavit oprávnění v {name}?",
+      "sub": "Všechno v ní dostane tato oprávnění, i to, co jsi schválně nastavil jinak. Vrátit to nejde.",
       "folder": "Složka",
       "owner": "Vlastník",
       "ownerValue": "nobody:users (99:100)",
@@ -3883,10 +3914,8 @@
         "many": "{n} složky",
         "other": "{n} složkách"
       },
-      "warnTitle": "To nelze vrátit zpět",
-      "warnText": "Vše v {name} dostane tato oprávnění, i soubory, které jste záměrně nastavili jinak.",
-      "keptSome": " Tyto složky zůstanou, jak jsou:",
-      "keptNone": " Není tu nic, co by se muselo vynechat.",
+      "keptSome": "Tyto složky zůstanou, jak jsou:",
+      "keptNone": "Není tu nic, co by se muselo vynechat.",
       "blockedTitle": "Tady CannonCommander oprávnění nenastavuje",
       "blockedArchive": "V archivu nelze nic měnit.",
       "blockedText": "{path} patří k {own}. Tam potřebují kontejnery, virtuální počítače nebo flash disk vlastní vlastníky a oprávnění.",
@@ -3896,10 +3925,8 @@
         "domains": "Obrazy virtuálních počítačů",
         "flash": "USB flash disk"
       },
-      "background": "Běží jako úloha na pozadí",
       "start": "Nastavit oprávnění",
-      "running": "Probíhá nastavení oprávnění v {name}",
-      "toJobs": "Úlohy",
+      "sure": "Opravdu nastavit?",
       "objects": {
         "one": "1 položka",
         "few": "{n} položky",

@@ -313,15 +313,6 @@
   "compare": {
     "title": "Võrdle kaustu",
     "job": "Sünkrooni: {name} ja {to}",
-    "and": "{left} ja {right}",
-    "rows": {
-      "same": "Samad",
-      "newerL": "Vasakul uuem",
-      "newerR": "Paremal uuem",
-      "differ": "Erinevad",
-      "onlyL": "Ainult vasakul",
-      "onlyR": "Ainult paremal"
-    },
     "marks": {
       "same": "sama",
       "newer": "uuem",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} erinevus",
       "other": "{n} erinevust"
+    },
+    "alike": {
+      "one": "1 kirje on mõlemal pool sama.",
+      "other": "{n} kirjet on mõlemal pool samad."
+    },
+    "differing": {
+      "one": "1 kirje on sama vana, aga teise suurusega.",
+      "other": "{n} kirjet on sama vanad, aga teise suurusega."
+    },
+    "newerHere": {
+      "one": "1 uuem kirje",
+      "other": "{n} uuemat kirjet"
+    },
+    "onlyHere": {
+      "one": "1 kirje ainult siin",
+      "other": "{n} kirjet ainult siin"
     },
     "equal": "Mõlemad kaustad on samad",
     "markDiffs": "Märgi erinevused",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Koonda kaust",
+    "ask": "Kas koondada {name} kettale {disk}?",
+    "askEmpty": "Kas jaotada {name} kettalt {disk} laiali?",
+    "warn": "Asjaosalised kettad hakkavad selleks pöörlema. Palun ära muuda kaustas midagi, kuni failid liiguvad.",
     "folder": "Kaust",
     "folderTip": "Kaust /mnt/user all. Selle sisu võib olla jaotunud mitmele kettale, mida kasutaja Share ei näita.",
     "task": "Ülesanne",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, kopeeri {size}",
     "source": "Ketas",
     "sourceTip": "Ainult kettad, millel on osa sellest kaustast.",
-    "spread": "Jaotus",
     "sum": "{files}, {size}",
     "now": "Praegu",
     "after": "Pärast",
@@ -2064,9 +2073,6 @@
     "empty": "Tühjenda {disk}",
     "emptyPlain": "Tühjenda ketas",
     "start": "Alusta",
-    "background": "Töötab taustatööna",
-    "running": "{label} käib",
-    "toJobs": "Tööd",
     "gathered": "Koondatud: {name} kettale {disk}",
     "scattered": "Tühjendatud: {name} kettalt {disk}",
     "failed": "{label} ebaõnnestus: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Laaditakse üles",
         "done": "{what} üles laaditud",
         "stopped": "Üleslaadimine peatus"
+      },
+      "gather": {
+        "going": "Koondatakse ühele kettale",
+        "done": "{what} koondatud",
+        "stopped": "Koondamine peatus"
+      },
+      "scatter": {
+        "going": "Jaotatakse laiali",
+        "done": "{what} laiali jaotatud",
+        "stopped": "Jaotamine peatus"
+      },
+      "fixPerms": {
+        "going": "Õigusi määratakse",
+        "done": "Õigused määratud: {what}",
+        "stopped": "Õiguste määramine peatus"
       },
       "paused": "Peatatud",
       "waiting": "Ootab",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} magavad nüüd",
     "perms": {
       "title": "Määra õigused nagu Unraid",
+      "ask": "Kas määrata õigused kaustas {name}?",
+      "sub": "Kõik selles saab need õigused, ka see, mille sa meelega teisiti seadsid. Seda ei saa tagasi võtta.",
       "folder": "Kaust",
       "owner": "Omanik",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "{n} kaustas",
         "other": "{n} kaustas"
       },
-      "warnTitle": "Seda ei saa tagasi võtta",
-      "warnText": "Kõik kaustas {name} saab need õigused, ka failid, mille oled teadlikult teisiti seadnud.",
-      "keptSome": " Need kaustad jäävad samaks:",
-      "keptNone": " Siin pole midagi, mis tuleks vahele jätta.",
+      "keptSome": "Need kaustad jäävad samaks:",
+      "keptNone": "Siin pole midagi, mis tuleks vahele jätta.",
       "blockedTitle": "Siin CannonCommander õigusi ei määra",
       "blockedArchive": "Arhiivi sees ei saa midagi muuta.",
       "blockedText": "{path} kuulub alasse {own}. Seal vajavad konteinerid, virtuaalmasinad või mälupulk oma omanikke ja õigusi.",
@@ -3650,10 +3671,8 @@
         "domains": "Virtuaalmasinate tõmmised",
         "flash": "USB-mälupulk"
       },
-      "background": "Töötab taustatööna",
       "start": "Määra õigused",
-      "running": "Õiguste määramine käib: {name}",
-      "toJobs": "Tööd",
+      "sure": "Kas tõesti määrata?",
       "objects": {
         "one": "{n} üksus",
         "other": "{n} üksust"

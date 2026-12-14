@@ -1,16 +1,34 @@
 <script setup lang="ts">
-import { Pill, SubCard, Table, type PillTone } from '@glimstone/vue';
-import type { Comparison, CompareState } from '@/api/tools';
-import { t } from '@/i18n';
+// Ordner vergleichen: the two folders side by side, each with what it holds newer or alone.
+import { computed } from 'vue';
+import type { CompareState, Comparison } from '@/api/tools';
+import { plural, t } from '@/i18n';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { end } from '@/ui/house/scenes';
 
-defineProps<{ left: string; right: string; counts: Comparison['counts'] }>();
-const ROWS: [CompareState, PillTone][] = [['same', 'ok'], ['newerL', 'warn'], ['newerR', 'warn'], ['differ', 'warn'], ['onlyL', 'neutral'], ['onlyR', 'neutral']];
+const props = defineProps<{ left: string; right: string; counts: Comparison['counts']; close?: () => void }>();
+const pic = end('folder');
+const n = (s: CompareState) => props.counts[s] ?? 0;
+const diffs = computed(() => n('newerL') + n('newerR') + n('differ') + n('onlyL') + n('onlyR'));
+const head = computed(() => (diffs.value ? plural(diffs.value, 'compare.diffs') : t('compare.equal')));
+const sub = computed(() => [n('same') && plural(n('same'), 'compare.alike'), n('differ') && plural(n('differ'), 'compare.differing')].filter(Boolean).join(' ') || undefined);
+const sides = computed(() => [
+  { key: 'L', name: props.left, newer: n('newerL'), only: n('onlyL') },
+  { key: 'R', name: props.right, newer: n('newerR'), only: n('onlyR') },
+]);
 </script>
 
 <template>
-  <SubCard :title="t('compare.and', { left, right })">
-    <Table :label="t('compare.title')" :columns="[{ key: 'word' }, { key: 'count', end: true }]" :rows="ROWS.filter(([s]) => s === 'same' || counts[s]).map(([s, tone]) => ({ word: t(`compare.rows.${s}`), count: counts[s] ?? 0, tone: counts[s] ? tone : 'neutral' as PillTone }))">
-      <template #cell="{ row, column, value }"><Pill v-if="column.key === 'count'" :tone="row.tone">{{ value }}</Pill><template v-else>{{ value }}</template></template>
-    </Table>
-  </SubCard>
+  <HouseBody layout="choice" :head="head" :sub="sub" :close="close">
+    <template #stage>
+      <div class="house-versus">
+        <div v-for="s in sides" :key="s.key" class="house-side">
+          <span class="house-tile" v-html="pic"></span>
+          <b>{{ s.name }}</b>
+          <span v-if="s.newer" class="win">{{ plural(s.newer, 'compare.newerHere') }}</span>
+          <span v-if="s.only">{{ plural(s.only, 'compare.onlyHere') }}</span>
+        </div>
+      </div>
+    </template>
+  </HouseBody>
 </template>

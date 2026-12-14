@@ -1,19 +1,21 @@
 // Ordner bündeln for admins: the server plans, the window shows the plan, and the move runs as a gather or scatter job.
-import { reactive, watch } from 'vue';
-import { type GatherPlan, type Job, ops } from '@/api/ops';
-import { actionsWhere, run } from '@/core/actions';
+import { computed, reactive, watch } from 'vue';
+import { type GatherPlan, ops } from '@/api/ops';
+import { actionsWhere } from '@/core/actions';
 import { fmtSize } from '@/core/format';
 import { MENUS } from '@/core/menus';
 import { toast } from '@/core/toast';
 import { view } from '@/core/views';
-import { win } from '@/core/windows';
+import { cancelBtn, win } from '@/core/windows';
 import { join, split } from '@/files/paths';
 import { plural, t, tl } from '@/i18n';
+import { inWindow } from '@/features/jobs/follow';
 import { diskName, jobError, jobLabel } from '@/features/jobs/label';
 import { useUnraid } from '@/features/unraid/state';
-import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import { useUser } from '@/stores/user';
+import { end } from '@/ui/house/scenes';
+import { startJob } from '@/ui/tools';
 import GatherBody, { type GatherState } from './GatherBody.vue';
 import './gather.css';
 
@@ -42,9 +44,15 @@ function gatherWindow() {
   const primary = () => {
     const ok = !!st.plan?.moves && (st.mode === 'scatter' || !st.plan.short) && st.valid;
     const label = !st.valid ? t('gather.start') : st.mode === 'gather' ? t('gather.fetch', { disk: diskName(st.disk) }) : st.disk ? t('gather.empty', { disk: diskName(st.disk) }) : t('gather.emptyPlain');
-    return { label, g: 'IconMerge', primary: true, disabled: !ok, run: () => { void go(); } };
+    return { label, g: 'IconMerge', primary: true, disabled: !ok, run: () => { void go(); return false; } };
   };
-  const w = win({ title: t('gather.title'), wide: true, cls: 'bk u-win u-gather', body: GatherBody, props: { st }, foot: [{ start: t('gather.background') }, primary()] });
+  // Gathering brings the folder from the other disks onto one, emptying sends it from one disk to the others.
+  const disks = (moved: (d: GatherPlan['devices'][number]) => boolean) => (st.plan?.devices ?? []).filter((d) => d.device !== st.disk && moved(d)).map((d) => diskName(d.device)).join(t('gather.and'));
+  const ends = { from: end('disk'), to: end('disk') };
+  const route = computed(() => (st.mode === 'gather'
+    ? { ...ends, fromLabel: disks((d) => d.after < d.now), toLabel: diskName(st.disk) }
+    : { ...ends, fromLabel: diskName(st.disk), toLabel: disks((d) => d.after > d.now) }));
+  const w = win({ title: t('gather.title'), house: 'warn', body: GatherBody, props: reactive({ st, route }), foot: [cancelBtn(), primary()] });
 
   // A changed folder or task asks for a new suggestion; a disk picked by hand is asked about as it is.
   let asked = 0;
@@ -69,16 +77,9 @@ function gatherWindow() {
     if (!st.plan?.moves) return;
     const path = st.path.trim().replace(/(.)\/$/, '$1'), name = split(path).pop()!, mode = st.mode, disk = st.disk;
     useUnraid().wake(st.plan.devices.filter((d) => d.device === disk || d.after !== d.now).map((d) => d.device));
-    try {
-      const job: Job = await useJobs().start({ kind: mode, params: { path, disk } });
-      toast(t('gather.running', { label: jobLabel(job) }), 'ok', { label: t('gather.toJobs'), run: () => run('jobs') });
-      useJobs().whenDone(job, (j) => {
-        if (j.state === 'done') toast(t(mode === 'gather' ? 'gather.gathered' : 'gather.scattered', { name, disk: diskName(disk) }));
-        else if (j.state === 'failed') toast(t('gather.failed', { label: jobLabel(j), error: jobError(j) }), 'fault');
-      });
-    } catch (e) {
-      toast((e as Error).message, 'warn');
-    }
+    await startJob(w, mode, { path, disk }, (j) => {
+      if (!inWindow(j)) toast(t(mode === 'gather' ? 'gather.gathered' : 'gather.scattered', { name, disk: diskName(disk) }));
+    }, { failed: (j) => t('gather.failed', { label: jobLabel(j), error: jobError(j) }) });
   }
 }
 

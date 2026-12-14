@@ -333,15 +333,6 @@
   "compare": {
     "title": "Usporedi mape",
     "job": "Sinkronizacija: {name} i {to}",
-    "and": "{left} i {right}",
-    "rows": {
-      "same": "Isto",
-      "newerL": "Novije lijevo",
-      "newerR": "Novije desno",
-      "differ": "Različito",
-      "onlyL": "Samo lijevo",
-      "onlyR": "Samo desno"
-    },
     "marks": {
       "same": "isto",
       "newer": "novije",
@@ -353,6 +344,26 @@
       "one": "{n} razlika",
       "few": "{n} razlike",
       "other": "{n} razlika"
+    },
+    "alike": {
+      "one": "{n} stavka je ista na obje strane.",
+      "few": "{n} stavke su iste na obje strane.",
+      "other": "{n} stavki je istih na obje strane."
+    },
+    "differing": {
+      "one": "{n} stavka je jednako stara, ali druge veličine.",
+      "few": "{n} stavke su jednako stare, ali druge veličine.",
+      "other": "{n} stavki je jednako starih, ali druge veličine."
+    },
+    "newerHere": {
+      "one": "{n} novija stavka",
+      "few": "{n} novije stavke",
+      "other": "{n} novijih stavki"
+    },
+    "onlyHere": {
+      "one": "{n} stavka samo ovdje",
+      "few": "{n} stavke samo ovdje",
+      "other": "{n} stavki samo ovdje"
     },
     "equal": "Obje su mape iste",
     "markDiffs": "Označi razlike",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Okupi mapu",
+    "ask": "Okupiti {name} na {disk}?",
+    "askEmpty": "Raspodijeliti {name} s {disk}?",
+    "warn": "Uključeni diskovi će se zavrtjeti. Ne mijenjaj ništa u mapi dok se datoteke premještaju.",
     "folder": "Mapa",
     "folderTip": "Mapa u /mnt/user. Njezin sadržaj može biti raspoređen na više diskova, u User Shareu se to ne vidi.",
     "task": "Zadaća",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, kopira {size}",
     "source": "Disk",
     "sourceTip": "Samo diskovi na kojima ima nešto iz ove mape.",
-    "spread": "Raspored",
     "sum": "{files}, {size}",
     "now": "Sada",
     "after": "Poslije",
@@ -2136,9 +2149,6 @@
     "empty": "Isprazni {disk}",
     "emptyPlain": "Isprazni disk",
     "start": "Pokreni",
-    "background": "Radi kao zadatak u pozadini",
-    "running": "{label} radi",
-    "toJobs": "Zadaci",
     "gathered": "Okupljeno: {name} na {disk}",
     "scattered": "Ispražnjeno: {name} s {disk}",
     "failed": "{label} nije uspjelo: {error}"
@@ -2447,6 +2457,21 @@
         "going": "Prenosi se",
         "done": "{what} preneseno",
         "stopped": "Prijenos zaustavljen"
+      },
+      "gather": {
+        "going": "Okuplja se na jedan disk",
+        "done": "{what} okupljeno",
+        "stopped": "Okupljanje zaustavljeno"
+      },
+      "scatter": {
+        "going": "Raspodjeljuje se",
+        "done": "{what} raspodijeljeno",
+        "stopped": "Raspodjela zaustavljena"
+      },
+      "fixPerms": {
+        "going": "Postavljaju se dozvole",
+        "done": "Dozvole postavljene za {what}",
+        "stopped": "Postavljanje dozvola zaustavljeno"
       },
       "paused": "Pauzirano",
       "waiting": "Čeka",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} sada spavaju",
     "perms": {
       "title": "Postavi dozvole kao Unraid",
+      "ask": "Postaviti dozvole u {name}?",
+      "sub": "Sve u njoj dobiva ove dozvole, čak i ono što si namjerno postavio drukčije. To se ne može poništiti.",
       "folder": "Mapa",
       "owner": "Vlasnik",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "few": "{n} mape",
         "other": "{n} mapa"
       },
-      "warnTitle": "Ovo se ne može poništiti",
-      "warnText": "Sve u {name} dobiva ove dozvole, i datoteke koje ste namjerno postavili drukčije.",
-      "keptSome": " Ove mape ostaju kakve jesu:",
-      "keptNone": " Ovdje nema ničega što treba izostaviti.",
+      "keptSome": "Ove mape ostaju kakve jesu:",
+      "keptNone": "Ovdje nema ničega što treba izostaviti.",
       "blockedTitle": "Ovdje CannonCommander ne postavlja dozvole",
       "blockedArchive": "U arhivi se ništa ne može mijenjati.",
       "blockedText": "{path} spada u područje „{own}“. Ondje kontejnerima, virtualnim strojevima ili USB sticku trebaju vlastiti vlasnici i dozvole.",
@@ -3773,10 +3798,8 @@
         "domains": "Slike virtualnih strojeva",
         "flash": "USB stick"
       },
-      "background": "Radi kao zadatak u pozadini",
       "start": "Postavi dozvole",
-      "running": "Postavljanje dozvola u {name} je u tijeku",
-      "toJobs": "Zadaci",
+      "sure": "Stvarno postaviti?",
       "objects": {
         "one": "{n} stavku",
         "few": "{n} stavke",

@@ -81,6 +81,9 @@
     "checksum": { "going": "Calculating checksums", "stopped": "Calculation stopped" },
     "verify": { "going": "Checking", "stopped": "Check stopped" },
     "upload": { "going": "Uploading", "done": "{what} uploaded", "stopped": "Upload stopped" },
+    "gather": { "going": "Gathering onto one disk", "done": "{what} gathered", "stopped": "Gathering stopped" },
+    "scatter": { "going": "Spreading out", "done": "{what} spread out", "stopped": "Spreading stopped" },
+    "fixPerms": { "going": "Setting permissions", "done": "Permissions set for {what}", "stopped": "Setting permissions stopped" },
     "paused": "Paused",
     "waiting": "Waiting",
     "took": "{what} in {took}"

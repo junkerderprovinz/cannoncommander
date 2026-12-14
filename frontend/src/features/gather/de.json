@@ -1,5 +1,8 @@
 {
   "title": "Ordner bündeln",
+  "ask": "{name} auf {disk} holen?",
+  "askEmpty": "{name} von {disk} verteilen?",
+  "warn": "Die beteiligten Platten laufen dafür an. Ändere bitte nichts im Ordner, solange die Dateien wandern.",
   "folder": "Ordner",
   "folderTip": "Ein Ordner unter /mnt/user. Sein Inhalt kann über mehrere Platten verteilt liegen, im User-Share sieht man das nicht.",
   "task": "Aufgabe",
@@ -11,7 +14,6 @@
   "targetOption": "{disk}, {size} kopieren",
   "source": "Platte",
   "sourceTip": "Nur Platten, auf denen von diesem Ordner etwas liegt.",
-  "spread": "Verteilung",
   "sum": "{files}, {size}",
   "now": "Jetzt",
   "after": "Danach",
@@ -32,9 +34,6 @@
   "empty": "{disk} leeren",
   "emptyPlain": "Platte leeren",
   "start": "Starten",
-  "background": "Läuft als Aufgabe im Hintergrund",
-  "running": "{label} läuft",
-  "toJobs": "Aufgaben",
   "gathered": "Gebündelt: {name} auf {disk}",
   "scattered": "Geleert: {name} von {disk}",
   "failed": "{label} hat nicht geklappt: {error}"

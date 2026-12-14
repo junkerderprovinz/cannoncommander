@@ -333,15 +333,6 @@
   "compare": {
     "title": "Compară dosare",
     "job": "Sincronizare: {name} și {to}",
-    "and": "{left} și {right}",
-    "rows": {
-      "same": "Identice",
-      "newerL": "Mai nou în stânga",
-      "newerR": "Mai nou în dreapta",
-      "differ": "Diferite",
-      "onlyL": "Doar în stânga",
-      "onlyR": "Doar în dreapta"
-    },
     "marks": {
       "same": "identic",
       "newer": "mai nou",
@@ -353,6 +344,26 @@
       "one": "{n} diferență",
       "few": "{n} diferențe",
       "other": "{n} de diferențe"
+    },
+    "alike": {
+      "one": "1 element este la fel pe ambele părți.",
+      "few": "{n} elemente sunt la fel pe ambele părți.",
+      "other": "{n} de elemente sunt la fel pe ambele părți."
+    },
+    "differing": {
+      "one": "1 element are aceeași vârstă, dar altă mărime.",
+      "few": "{n} elemente au aceeași vârstă, dar altă mărime.",
+      "other": "{n} de elemente au aceeași vârstă, dar altă mărime."
+    },
+    "newerHere": {
+      "one": "1 element mai nou",
+      "few": "{n} elemente mai noi",
+      "other": "{n} de elemente mai noi"
+    },
+    "onlyHere": {
+      "one": "1 element doar aici",
+      "few": "{n} elemente doar aici",
+      "other": "{n} de elemente doar aici"
     },
     "equal": "Ambele dosare sunt identice",
     "markDiffs": "Marchează diferențele",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Adună un dosar",
+    "ask": "Aduni {name} pe {disk}?",
+    "askEmpty": "Distribui {name} de pe {disk}?",
+    "warn": "Discurile implicate vor porni pentru asta. Nu schimba nimic în dosar cât timp fișierele se mută.",
     "folder": "Dosar",
     "folderTip": "Un dosar sub /mnt/user. Conținutul lui poate fi împrăștiat pe mai multe discuri, iar user share-ul nu arată asta.",
     "task": "Sarcină",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, copiază {size}",
     "source": "Disc",
     "sourceTip": "Doar discurile pe care se află ceva din acest dosar.",
-    "spread": "Distribuție",
     "sum": "{files}, {size}",
     "now": "Acum",
     "after": "După",
@@ -2136,9 +2149,6 @@
     "empty": "Golește {disk}",
     "emptyPlain": "Golește discul",
     "start": "Pornește",
-    "background": "Rulează ca sarcină în fundal",
-    "running": "{label} rulează",
-    "toJobs": "Sarcini",
     "gathered": "Adunat: {name} pe {disk}",
     "scattered": "Golit: {name} de pe {disk}",
     "failed": "{label} nu a reușit: {error}"
@@ -2447,6 +2457,21 @@
         "going": "Se încarcă",
         "done": "{what} încărcat",
         "stopped": "Încărcarea s-a oprit"
+      },
+      "gather": {
+        "going": "Se adună pe un disc",
+        "done": "{what} adunat",
+        "stopped": "Adunarea s-a oprit"
+      },
+      "scatter": {
+        "going": "Se distribuie",
+        "done": "{what} distribuit",
+        "stopped": "Distribuirea s-a oprit"
+      },
+      "fixPerms": {
+        "going": "Se setează permisiunile",
+        "done": "Permisiuni setate pentru {what}",
+        "stopped": "Setarea permisiunilor s-a oprit"
       },
       "paused": "Oprită",
       "waiting": "Așteaptă",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} dorm acum",
     "perms": {
       "title": "Setează permisiunile ca Unraid",
+      "ask": "Setezi permisiunile în {name}?",
+      "sub": "Tot ce conține primește aceste permisiuni, chiar și ce ai setat altfel intenționat. Nu se poate anula.",
       "folder": "Dosar",
       "owner": "Proprietar",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "few": "{n} dosare",
         "other": "{n} de dosare"
       },
-      "warnTitle": "Asta nu se poate anula",
-      "warnText": "Tot ce e în {name} primește aceste permisiuni, și fișierele pe care le-ai setat intenționat altfel.",
-      "keptSome": " Aceste dosare rămân cum sunt:",
-      "keptNone": " Aici nu e nimic de lăsat deoparte.",
+      "keptSome": "Aceste dosare rămân cum sunt:",
+      "keptNone": "Aici nu e nimic de lăsat deoparte.",
       "blockedTitle": "Aici CannonCommander nu setează permisiuni",
       "blockedArchive": "Într-o arhivă nu se poate schimba nimic.",
       "blockedText": "{path} aparține de {own}. Acolo containerele, VM-urile sau stickul au nevoie de proprii proprietari și permisiuni.",
@@ -3773,10 +3798,8 @@
         "domains": "Imagini VM",
         "flash": "Stick USB"
       },
-      "background": "Rulează ca sarcină în fundal",
       "start": "Setează permisiunile",
-      "running": "Se setează permisiunile în {name}",
-      "toJobs": "Sarcini",
+      "sure": "Sigur le setezi?",
       "objects": {
         "one": "1 element",
         "few": "{n} elemente",

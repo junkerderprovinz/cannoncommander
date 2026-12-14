@@ -313,15 +313,6 @@
   "compare": {
     "title": "Comparar cartafoles",
     "job": "Sincronizar: {name} e {to}",
-    "and": "{left} e {right}",
-    "rows": {
-      "same": "Iguais",
-      "newerL": "Máis novo á esquerda",
-      "newerR": "Máis novo á dereita",
-      "differ": "Diferentes",
-      "onlyL": "Só á esquerda",
-      "onlyR": "Só á dereita"
-    },
     "marks": {
       "same": "igual",
       "newer": "máis novo",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} diferenza",
       "other": "{n} diferenzas"
+    },
+    "alike": {
+      "one": "1 elemento é igual nos dous lados.",
+      "other": "{n} elementos son iguais nos dous lados."
+    },
+    "differing": {
+      "one": "1 elemento ten a mesma idade pero outro tamaño.",
+      "other": "{n} elementos teñen a mesma idade pero outro tamaño."
+    },
+    "newerHere": {
+      "one": "1 elemento máis recente",
+      "other": "{n} elementos máis recentes"
+    },
+    "onlyHere": {
+      "one": "1 elemento só aquí",
+      "other": "{n} elementos só aquí"
     },
     "equal": "Os dous cartafoles son iguais",
     "markDiffs": "Marcar as diferenzas",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Xuntar un cartafol",
+    "ask": "Xuntar {name} en {disk}?",
+    "askEmpty": "Repartir {name} desde {disk}?",
+    "warn": "Os discos implicados porán en marcha. Non cambies nada no cartafol mentres se moven os ficheiros.",
     "folder": "Cartafol",
     "folderTip": "Un cartafol en /mnt/user. O seu contido pode estar repartido entre varios discos, e no user share iso non se ve.",
     "task": "Tarefa",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, copiar {size}",
     "source": "Disco",
     "sourceTip": "Só os discos que teñen parte deste cartafol.",
-    "spread": "Reparto",
     "sum": "{files}, {size}",
     "now": "Agora",
     "after": "Despois",
@@ -2064,9 +2073,6 @@
     "empty": "Baleirar {disk}",
     "emptyPlain": "Baleirar o disco",
     "start": "Iniciar",
-    "background": "Execútase como tarefa en segundo plano",
-    "running": "{label} en marcha",
-    "toJobs": "Tarefas",
     "gathered": "Xuntado: {name} en {disk}",
     "scattered": "Baleirado: {name} de {disk}",
     "failed": "{label} non funcionou: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Subindo",
         "done": "{what} subido",
         "stopped": "Subida detida"
+      },
+      "gather": {
+        "going": "Xuntando nun disco",
+        "done": "{what} xuntado",
+        "stopped": "Xuntanza detida"
+      },
+      "scatter": {
+        "going": "Repartindo",
+        "done": "{what} repartido",
+        "stopped": "Repartición detida"
+      },
+      "fixPerms": {
+        "going": "Poñendo permisos",
+        "done": "Permisos postos para {what}",
+        "stopped": "Asignación de permisos detida"
       },
       "paused": "En pausa",
       "waiting": "Agardando",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} xa dormen",
     "perms": {
       "title": "Poñer permisos como Unraid",
+      "ask": "Poñer permisos en {name}?",
+      "sub": "Todo o que contén recibe estes permisos, mesmo o que axustaches doutro xeito a propósito. Non se pode desfacer.",
       "folder": "Cartafol",
       "owner": "Propietario",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "1 cartafol",
         "other": "{n} cartafoles"
       },
-      "warnTitle": "Isto non se pode desfacer",
-      "warnText": "Todo o que hai en {name} recibe estes permisos, tamén os ficheiros que configuraches distinto a propósito.",
-      "keptSome": " Estes cartafoles quedan como están:",
-      "keptNone": " Aquí non hai nada que deixar fóra.",
+      "keptSome": "Estes cartafoles quedan como están:",
+      "keptNone": "Aquí non hai nada que deixar fóra.",
       "blockedTitle": "Aquí CannonCommander non pon permisos",
       "blockedArchive": "Dentro dun arquivo non se pode cambiar nada.",
       "blockedText": "{path} pertence a {own}. Alí os contedores, as VM ou a memoria USB precisan os seus propios propietarios e permisos.",
@@ -3650,10 +3671,8 @@
         "domains": "Imaxes de VM",
         "flash": "Memoria USB"
       },
-      "background": "Execútase como tarefa en segundo plano",
       "start": "Poñer permisos",
-      "running": "Poñendo permisos en {name}",
-      "toJobs": "Tarefas",
+      "sure": "Seguro que os queres poñer?",
       "objects": {
         "one": "1 elemento",
         "other": "{n} elementos"

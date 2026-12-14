@@ -313,15 +313,6 @@
   "compare": {
     "title": "Klasörleri karşılaştır",
     "job": "Eşitle: {name} ve {to}",
-    "and": "{left} ve {right}",
-    "rows": {
-      "same": "Aynı",
-      "newerL": "Solda daha yeni",
-      "newerR": "Sağda daha yeni",
-      "differ": "Farklı",
-      "onlyL": "Yalnızca solda",
-      "onlyR": "Yalnızca sağda"
-    },
     "marks": {
       "same": "aynı",
       "newer": "daha yeni",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} fark",
       "other": "{n} fark"
+    },
+    "alike": {
+      "one": "1 öğe iki tarafta da aynı.",
+      "other": "{n} öğe iki tarafta da aynı."
+    },
+    "differing": {
+      "one": "1 öğe aynı yaşta ama boyutu farklı.",
+      "other": "{n} öğe aynı yaşta ama boyutları farklı."
+    },
+    "newerHere": {
+      "one": "1 daha yeni öğe",
+      "other": "{n} daha yeni öğe"
+    },
+    "onlyHere": {
+      "one": "1 öğe yalnızca burada",
+      "other": "{n} öğe yalnızca burada"
     },
     "equal": "İki klasör aynı",
     "markDiffs": "Farkları işaretle",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Klasörü topla",
+    "ask": "{name} {disk} üzerinde toplansın mı?",
+    "askEmpty": "{name} {disk} üzerinden dağıtılsın mı?",
+    "warn": "İlgili diskler bunun için dönmeye başlar. Dosyalar taşınırken klasörde hiçbir şeyi değiştirme.",
     "folder": "Klasör",
     "folderTip": "/mnt/user altında bir klasör. İçeriği birkaç diske dağılmış olabilir, user share bunu göstermez.",
     "task": "Görev",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, {size} kopyala",
     "source": "Disk",
     "sourceTip": "Yalnızca bu klasörden bir şey barındıran diskler.",
-    "spread": "Dağılım",
     "sum": "{files}, {size}",
     "now": "Şimdi",
     "after": "Sonra",
@@ -2064,9 +2073,6 @@
     "empty": "{disk} diskini boşalt",
     "emptyPlain": "Diski boşalt",
     "start": "Başlat",
-    "background": "Arka planda iş olarak çalışır",
-    "running": "{label} çalışıyor",
-    "toJobs": "İşler",
     "gathered": "Toplandı: {name}, {disk} diskine",
     "scattered": "Boşaltıldı: {name}, {disk} diskinden",
     "failed": "{label} başarısız oldu: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Yükleniyor",
         "done": "{what} yüklendi",
         "stopped": "Yükleme durdu"
+      },
+      "gather": {
+        "going": "Tek diske toplanıyor",
+        "done": "{what} toplandı",
+        "stopped": "Toplama durdu"
+      },
+      "scatter": {
+        "going": "Dağıtılıyor",
+        "done": "{what} dağıtıldı",
+        "stopped": "Dağıtma durdu"
+      },
+      "fixPerms": {
+        "going": "İzinler ayarlanıyor",
+        "done": "{what} için izinler ayarlandı",
+        "stopped": "İzin ayarlama durdu"
       },
       "paused": "Duraklatıldı",
       "waiting": "Bekliyor",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} şimdi uyuyor",
     "perms": {
       "title": "İzinleri Unraid gibi ayarla",
+      "ask": "{name} içinde izinler ayarlansın mı?",
+      "sub": "İçindeki her şey bu izinleri alır, bilerek farklı ayarladıkların da. Bu geri alınamaz.",
       "folder": "Klasör",
       "owner": "Sahip",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "1 klasör",
         "other": "{n} klasör"
       },
-      "warnTitle": "Bu geri alınamaz",
-      "warnText": "{name} içindeki her şey bu izinleri alır, bilerek farklı ayarladığın dosyalar da.",
-      "keptSome": " Bu klasörler olduğu gibi kalır:",
-      "keptNone": " Burada dışarıda bırakılması gereken bir şey yok.",
+      "keptSome": "Bu klasörler olduğu gibi kalır:",
+      "keptNone": "Burada dışarıda bırakılması gereken bir şey yok.",
       "blockedTitle": "CannonCommander burada izin ayarlamaz",
       "blockedArchive": "Arşivin içinde hiçbir şey değiştirilemez.",
       "blockedText": "{path}, {own} kısmına ait. Orada konteynerlerin, sanal makinelerin ya da USB belleğin kendi sahiplerine ve izinlerine ihtiyacı var.",
@@ -3650,10 +3671,8 @@
         "domains": "Sanal makine kalıpları",
         "flash": "USB bellek"
       },
-      "background": "Arka planda iş olarak çalışır",
       "start": "İzinleri ayarla",
-      "running": "{name} içinde izinler ayarlanıyor",
-      "toJobs": "İşler",
+      "sure": "Gerçekten ayarlansın mı?",
       "objects": {
         "one": "1 öğe",
         "other": "{n} öğe"

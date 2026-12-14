@@ -313,15 +313,6 @@
   "compare": {
     "title": "Jämför mappar",
     "job": "Synkronisera: {name} och {to}",
-    "and": "{left} och {right}",
-    "rows": {
-      "same": "Lika",
-      "newerL": "Nyare till vänster",
-      "newerR": "Nyare till höger",
-      "differ": "Olika",
-      "onlyL": "Bara till vänster",
-      "onlyR": "Bara till höger"
-    },
     "marks": {
       "same": "lika",
       "newer": "nyare",
@@ -332,6 +323,22 @@
     "diffs": {
       "one": "{n} skillnad",
       "other": "{n} skillnader"
+    },
+    "alike": {
+      "one": "1 objekt är lika på båda sidor.",
+      "other": "{n} objekt är lika på båda sidor."
+    },
+    "differing": {
+      "one": "1 objekt är lika gammalt men har en annan storlek.",
+      "other": "{n} objekt är lika gamla men har en annan storlek."
+    },
+    "newerHere": {
+      "one": "1 nyare objekt",
+      "other": "{n} nyare objekt"
+    },
+    "onlyHere": {
+      "one": "1 objekt bara här",
+      "other": "{n} objekt bara här"
     },
     "equal": "Båda mapparna är lika",
     "markDiffs": "Markera skillnader",
@@ -2026,6 +2033,9 @@
   },
   "gather": {
     "title": "Samla en mapp",
+    "ask": "Samla {name} på {disk}?",
+    "askEmpty": "Fördela {name} från {disk}?",
+    "warn": "De berörda diskarna startar för det här. Ändra inget i mappen medan filerna flyttas.",
     "folder": "Mapp",
     "folderTip": "En mapp under /mnt/user. Innehållet kan vara utspritt över flera diskar, vilket inte syns i användarens Share.",
     "task": "Uppgift",
@@ -2037,7 +2047,6 @@
     "targetOption": "{disk}, kopiera {size}",
     "source": "Disk",
     "sourceTip": "Bara diskar som har en del av den här mappen.",
-    "spread": "Fördelning",
     "sum": "{files}, {size}",
     "now": "Nu",
     "after": "Efter",
@@ -2064,9 +2073,6 @@
     "empty": "Töm {disk}",
     "emptyPlain": "Töm disken",
     "start": "Starta",
-    "background": "Körs som jobb i bakgrunden",
-    "running": "{label} körs",
-    "toJobs": "Jobb",
     "gathered": "Samlat: {name} på {disk}",
     "scattered": "Tömt: {name} från {disk}",
     "failed": "{label} misslyckades: {error}"
@@ -2372,6 +2378,21 @@
         "going": "Laddar upp",
         "done": "{what} uppladdat",
         "stopped": "Uppladdningen stoppades"
+      },
+      "gather": {
+        "going": "Samlar på en disk",
+        "done": "{what} samlat",
+        "stopped": "Samlingen stoppades"
+      },
+      "scatter": {
+        "going": "Fördelar",
+        "done": "{what} fördelat",
+        "stopped": "Fördelningen stoppades"
+      },
+      "fixPerms": {
+        "going": "Sätter behörigheter",
+        "done": "Behörigheter satta för {what}",
+        "stopped": "Sättandet av behörigheter stoppades"
       },
       "paused": "Pausat",
       "waiting": "Väntar",
@@ -3618,6 +3639,8 @@
     "sleepsMany": "{disks} sover nu",
     "perms": {
       "title": "Sätt behörigheter som Unraid",
+      "ask": "Sätta behörigheter i {name}?",
+      "sub": "Allt i den får de här behörigheterna, även det du med flit har ställt in annorlunda. Det går inte att ångra.",
       "folder": "Mapp",
       "owner": "Ägare",
       "ownerValue": "nobody:users (99:100)",
@@ -3637,10 +3660,8 @@
         "one": "{n} mapp",
         "other": "{n} mappar"
       },
-      "warnTitle": "Det här kan inte ångras",
-      "warnText": "Allt i {name} får de här behörigheterna, även filer som du medvetet har ställt in annorlunda.",
-      "keptSome": " De här mapparna förblir som de är:",
-      "keptNone": " Här finns inget som behöver hoppas över.",
+      "keptSome": "De här mapparna förblir som de är:",
+      "keptNone": "Här finns inget som behöver hoppas över.",
       "blockedTitle": "Här sätter CannonCommander inga behörigheter",
       "blockedArchive": "Inget kan ändras inuti ett arkiv.",
       "blockedText": "{path} hör till {own}. Där behöver containrar, VM:ar eller USB-minnet sina egna ägare och behörigheter.",
@@ -3650,10 +3671,8 @@
         "domains": "VM-avbilder",
         "flash": "USB-minne"
       },
-      "background": "Körs som jobb i bakgrunden",
       "start": "Sätt behörigheter",
-      "running": "Behörigheter sätts i {name}",
-      "toJobs": "Jobb",
+      "sure": "Vill du verkligen sätta dem?",
       "objects": {
         "one": "{n} objekt",
         "other": "{n} objekt"

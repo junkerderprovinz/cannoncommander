@@ -353,15 +353,6 @@
   "compare": {
     "title": "Porównaj foldery",
     "job": "Synchronizacja: {name} i {to}",
-    "and": "{left} i {right}",
-    "rows": {
-      "same": "Takie same",
-      "newerL": "Nowszy po lewej",
-      "newerR": "Nowszy po prawej",
-      "differ": "Różne",
-      "onlyL": "Tylko po lewej",
-      "onlyR": "Tylko po prawej"
-    },
     "marks": {
       "same": "taki sam",
       "newer": "nowszy",
@@ -374,6 +365,30 @@
       "few": "{n} różnice",
       "many": "{n} różnic",
       "other": "{n} różnicy"
+    },
+    "alike": {
+      "one": "1 element jest taki sam po obu stronach.",
+      "few": "{n} elementy są takie same po obu stronach.",
+      "many": "{n} elementów jest takich samych po obu stronach.",
+      "other": "{n} elementu jest takiego samego po obu stronach."
+    },
+    "differing": {
+      "one": "1 element jest tak samo stary, ale innego rozmiaru.",
+      "few": "{n} elementy są tak samo stare, ale innego rozmiaru.",
+      "many": "{n} elementów jest tak samo starych, ale innego rozmiaru.",
+      "other": "{n} elementu jest tak samo starego, ale innego rozmiaru."
+    },
+    "newerHere": {
+      "one": "1 nowszy element",
+      "few": "{n} nowsze elementy",
+      "many": "{n} nowszych elementów",
+      "other": "{n} nowszego elementu"
+    },
+    "onlyHere": {
+      "one": "1 element tylko tutaj",
+      "few": "{n} elementy tylko tutaj",
+      "many": "{n} elementów tylko tutaj",
+      "other": "{n} elementu tylko tutaj"
     },
     "equal": "Oba foldery są takie same",
     "markDiffs": "Zaznacz różnice",
@@ -2166,6 +2181,9 @@
   },
   "gather": {
     "title": "Zbierz folder",
+    "ask": "Zebrać {name} na {disk}?",
+    "askEmpty": "Rozłożyć {name} z {disk}?",
+    "warn": "Dyski, których to dotyczy, rozkręcą się. Nie zmieniaj nic w folderze, dopóki pliki się przenoszą.",
     "folder": "Folder",
     "folderTip": "Folder w /mnt/user. Jego zawartość może być rozłożona na kilka dysków, czego w User Share nie widać.",
     "task": "Zadanie",
@@ -2177,7 +2195,6 @@
     "targetOption": "{disk}, kopiuj {size}",
     "source": "Dysk",
     "sourceTip": "Tylko dyski, na których leży coś z tego folderu.",
-    "spread": "Rozkład",
     "sum": "{files}, {size}",
     "now": "Teraz",
     "after": "Potem",
@@ -2208,9 +2225,6 @@
     "empty": "Opróżnij {disk}",
     "emptyPlain": "Opróżnij dysk",
     "start": "Start",
-    "background": "Działa jako zadanie w tle",
-    "running": "{label} działa",
-    "toJobs": "Zadania",
     "gathered": "Zebrano: {name} na {disk}",
     "scattered": "Opróżniono: {name} z {disk}",
     "failed": "{label} się nie powiodło: {error}"
@@ -2522,6 +2536,21 @@
         "going": "Przesyłanie",
         "done": "Przesłano {what}",
         "stopped": "Przesyłanie przerwane"
+      },
+      "gather": {
+        "going": "Zbieranie na jeden dysk",
+        "done": "Zebrano {what}",
+        "stopped": "Zbieranie przerwane"
+      },
+      "scatter": {
+        "going": "Rozkładanie",
+        "done": "Rozłożono {what}",
+        "stopped": "Rozkładanie przerwane"
+      },
+      "fixPerms": {
+        "going": "Ustawianie uprawnień",
+        "done": "Ustawiono uprawnienia dla {what}",
+        "stopped": "Ustawianie uprawnień przerwane"
       },
       "paused": "Wstrzymane",
       "waiting": "Czeka",
@@ -3860,6 +3889,8 @@
     "sleepsMany": "{disks} teraz śpią",
     "perms": {
       "title": "Ustaw uprawnienia jak Unraid",
+      "ask": "Ustawić uprawnienia w {name}?",
+      "sub": "Wszystko w nim dostanie te uprawnienia, także to, co celowo ustawiłeś inaczej. Tego nie da się cofnąć.",
       "folder": "Folder",
       "owner": "Właściciel",
       "ownerValue": "nobody:users (99:100)",
@@ -3883,10 +3914,8 @@
         "many": "{n} folderach",
         "other": "{n} folderu"
       },
-      "warnTitle": "Tego nie da się cofnąć",
-      "warnText": "Wszystko w {name} dostanie te uprawnienia, także pliki celowo ustawione inaczej.",
-      "keptSome": " Te foldery zostają bez zmian:",
-      "keptNone": " Nie ma tu nic, co trzeba pominąć.",
+      "keptSome": "Te foldery zostają bez zmian:",
+      "keptNone": "Nie ma tu nic, co trzeba pominąć.",
       "blockedTitle": "Tu CannonCommander nie ustawia uprawnień",
       "blockedArchive": "W archiwum nie da się nic zmienić.",
       "blockedText": "{path} należy do {own}. Tam kontenery, maszyny wirtualne albo pendrive potrzebują własnych właścicieli i uprawnień.",
@@ -3896,10 +3925,8 @@
         "domains": "Obrazy maszyn wirtualnych",
         "flash": "Pendrive"
       },
-      "background": "Działa jako zadanie w tle",
       "start": "Ustaw uprawnienia",
-      "running": "Trwa ustawianie uprawnień w {name}",
-      "toJobs": "Zadania",
+      "sure": "Na pewno ustawić?",
       "objects": {
         "one": "1 element",
         "few": "{n} elementy",

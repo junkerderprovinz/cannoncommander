@@ -353,15 +353,6 @@
   "compare": {
     "title": "Primerjaj mapi",
     "job": "Sinhronizacija: {name} in {to}",
-    "and": "{left} in {right}",
-    "rows": {
-      "same": "Enako",
-      "newerL": "Novejše levo",
-      "newerR": "Novejše desno",
-      "differ": "Različno",
-      "onlyL": "Samo levo",
-      "onlyR": "Samo desno"
-    },
     "marks": {
       "same": "enako",
       "newer": "novejše",
@@ -374,6 +365,30 @@
       "two": "{n} razliki",
       "few": "{n} razlike",
       "other": "{n} razlik"
+    },
+    "alike": {
+      "one": "{n} vnos je na obeh straneh enak.",
+      "two": "{n} vnosa sta na obeh straneh enaka.",
+      "few": "{n} vnosi so na obeh straneh enaki.",
+      "other": "{n} vnosov je na obeh straneh enakih."
+    },
+    "differing": {
+      "one": "{n} vnos je enako star, a drugačne velikosti.",
+      "two": "{n} vnosa sta enako stara, a drugačne velikosti.",
+      "few": "{n} vnosi so enako stari, a drugačne velikosti.",
+      "other": "{n} vnosov je enako starih, a drugačne velikosti."
+    },
+    "newerHere": {
+      "one": "{n} novejši vnos",
+      "two": "{n} novejša vnosa",
+      "few": "{n} novejši vnosi",
+      "other": "{n} novejših vnosov"
+    },
+    "onlyHere": {
+      "one": "{n} vnos samo tukaj",
+      "two": "{n} vnosa samo tukaj",
+      "few": "{n} vnosi samo tukaj",
+      "other": "{n} vnosov samo tukaj"
     },
     "equal": "Obe mapi sta enaki",
     "markDiffs": "Označi razlike",
@@ -2166,6 +2181,9 @@
   },
   "gather": {
     "title": "Združi mapo",
+    "ask": "Združiti {name} na {disk}?",
+    "askEmpty": "Razporediti {name} z {disk}?",
+    "warn": "Vpleteni diski se bodo zato zavrteli. Prosim, ne spreminjaj ničesar v mapi, dokler se datoteke selijo.",
     "folder": "Mapa",
     "folderTip": "Mapa pod /mnt/user. Njena vsebina je lahko razporejena po več diskih, česar se v User Share ne vidi.",
     "task": "Opravilo",
@@ -2177,7 +2195,6 @@
     "targetOption": "{disk}, kopiraj {size}",
     "source": "Disk",
     "sourceTip": "Samo diski, na katerih je kaj iz te mape.",
-    "spread": "Razporeditev",
     "sum": "{files}, {size}",
     "now": "Zdaj",
     "after": "Potem",
@@ -2208,9 +2225,6 @@
     "empty": "Izprazni {disk}",
     "emptyPlain": "Izprazni disk",
     "start": "Zaženi",
-    "background": "Teče kot opravilo v ozadju",
-    "running": "{label} teče",
-    "toJobs": "Opravila",
     "gathered": "Združeno: {name} na {disk}",
     "scattered": "Izpraznjeno: {name} z {disk}",
     "failed": "{label} ni uspelo: {error}"
@@ -2522,6 +2536,21 @@
         "going": "Nalaganje",
         "done": "{what} naloženo",
         "stopped": "Nalaganje ustavljeno"
+      },
+      "gather": {
+        "going": "Združevanje na en disk",
+        "done": "{what} združeno",
+        "stopped": "Združevanje ustavljeno"
+      },
+      "scatter": {
+        "going": "Razporejanje",
+        "done": "{what} razporejeno",
+        "stopped": "Razporejanje ustavljeno"
+      },
+      "fixPerms": {
+        "going": "Nastavljanje dovoljenj",
+        "done": "Dovoljenja nastavljena za {what}",
+        "stopped": "Nastavljanje dovoljenj ustavljeno"
       },
       "paused": "Zaustavljeno",
       "waiting": "Čaka",
@@ -3860,6 +3889,8 @@
     "sleepsMany": "{disks} zdaj spijo",
     "perms": {
       "title": "Nastavi dovoljenja kot Unraid",
+      "ask": "Nastaviti dovoljenja v {name}?",
+      "sub": "Vse v njej dobi ta dovoljenja, tudi kar si namenoma nastavil drugače. Tega ni mogoče razveljaviti.",
       "folder": "Mapa",
       "owner": "Lastnik",
       "ownerValue": "nobody:users (99:100)",
@@ -3883,10 +3914,8 @@
         "few": "{n} mapah",
         "other": "{n} mapah"
       },
-      "warnTitle": "Tega ni mogoče razveljaviti",
-      "warnText": "Vse v {name} dobi ta dovoljenja, tudi datoteke, ki ste jih namerno nastavili drugače.",
-      "keptSome": " Te mape ostanejo, kot so:",
-      "keptNone": " Tukaj ni ničesar, kar bi bilo treba izpustiti.",
+      "keptSome": "Te mape ostanejo, kot so:",
+      "keptNone": "Tukaj ni ničesar, kar bi bilo treba izpustiti.",
       "blockedTitle": "Tukaj CannonCommander ne nastavlja dovoljenj",
       "blockedArchive": "V arhivu ni mogoče ničesar spremeniti.",
       "blockedText": "{path} spada k {own}. Tam vsebniki, virtualni stroji ali ključek potrebujejo svoje lastnike in dovoljenja.",
@@ -3896,10 +3925,8 @@
         "domains": "Slike virtualnih strojev",
         "flash": "Ključek USB"
       },
-      "background": "Teče kot opravilo v ozadju",
       "start": "Nastavi dovoljenja",
-      "running": "Nastavljanje dovoljenj v {name} teče",
-      "toJobs": "Opravila",
+      "sure": "Res nastaviti?",
       "objects": {
         "one": "{n} element",
         "two": "{n} elementa",

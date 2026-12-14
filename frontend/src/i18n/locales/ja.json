@@ -293,15 +293,6 @@
   "compare": {
     "title": "フォルダーを比較",
     "job": "同期: {name} と {to}",
-    "and": "{left} と {right}",
-    "rows": {
-      "same": "同じ",
-      "newerL": "左が新しい",
-      "newerR": "右が新しい",
-      "differ": "異なる",
-      "onlyL": "左のみ",
-      "onlyR": "右のみ"
-    },
     "marks": {
       "same": "同じ",
       "newer": "新しい",
@@ -311,6 +302,18 @@
     },
     "diffs": {
       "other": "{n} 件の違い"
+    },
+    "alike": {
+      "other": "{n} 件は両側で同じです。"
+    },
+    "differing": {
+      "other": "{n} 件は日時が同じですがサイズが違います。"
+    },
+    "newerHere": {
+      "other": "新しい項目 {n} 件"
+    },
+    "onlyHere": {
+      "other": "ここだけの項目 {n} 件"
     },
     "equal": "両方のフォルダーは同じです",
     "markDiffs": "違いを選択",
@@ -1956,6 +1959,9 @@
   },
   "gather": {
     "title": "フォルダーを集約",
+    "ask": "{name} を {disk} に集約しますか？",
+    "askEmpty": "{name} を {disk} から分散しますか？",
+    "warn": "関係するディスクが回転を始めます。ファイルの移動中はフォルダー内を変更しないでください。",
     "folder": "フォルダー",
     "folderTip": "/mnt/user の下のフォルダーです。中身が複数のディスクに散らばっていることがありますが、User Share では見えません。",
     "task": "作業",
@@ -1967,7 +1973,6 @@
     "targetOption": "{disk}、{size} をコピー",
     "source": "ディスク",
     "sourceTip": "このフォルダーの一部があるディスクだけを表示します。",
-    "spread": "分布",
     "sum": "{files}、{size}",
     "now": "現在",
     "after": "実行後",
@@ -1992,9 +1997,6 @@
     "empty": "{disk} を空にする",
     "emptyPlain": "ディスクを空にする",
     "start": "開始",
-    "background": "バックグラウンドのジョブとして実行",
-    "running": "{label} を実行中",
-    "toJobs": "ジョブ",
     "gathered": "集約しました: {name} を {disk} に",
     "scattered": "空にしました: {disk} から {name}",
     "failed": "{label} に失敗しました: {error}"
@@ -2297,6 +2299,21 @@
         "going": "アップロード中",
         "done": "{what} をアップロードしました",
         "stopped": "アップロードを中止しました"
+      },
+      "gather": {
+        "going": "1台のディスクに集約中",
+        "done": "{what} を集約しました",
+        "stopped": "集約を中止しました"
+      },
+      "scatter": {
+        "going": "分散中",
+        "done": "{what} を分散しました",
+        "stopped": "分散を中止しました"
+      },
+      "fixPerms": {
+        "going": "権限を設定中",
+        "done": "{what} の権限を設定しました",
+        "stopped": "権限の設定を中止しました"
       },
       "paused": "一時停止中",
       "waiting": "待機中",
@@ -3497,6 +3514,8 @@
     "sleepsMany": "{disks} はスリープしました",
     "perms": {
       "title": "Unraid の方式で権限を設定",
+      "ask": "{name} の権限を設定しますか？",
+      "sub": "中のすべてにこの権限が付きます。わざと別に設定したものも同じです。元に戻せません。",
       "folder": "フォルダー",
       "owner": "所有者",
       "ownerValue": "nobody:users (99:100)",
@@ -3514,8 +3533,6 @@
       "dirs": {
         "other": "{n} 個のフォルダー"
       },
-      "warnTitle": "この操作は元に戻せません",
-      "warnText": "{name} 内のすべてにこの権限が設定されます。意図して別の設定にしたファイルも含みます。",
       "keptSome": "次のフォルダーはそのままにします:",
       "keptNone": "ここには除外が必要なものはありません。",
       "blockedTitle": "ここでは CannonCommander は権限を設定しません",
@@ -3527,10 +3544,8 @@
         "domains": "VM のイメージ",
         "flash": "USB メモリー"
       },
-      "background": "バックグラウンドのジョブとして実行",
       "start": "権限を設定",
-      "running": "{name} の権限を設定中",
-      "toJobs": "ジョブ",
+      "sure": "本当に設定しますか？",
       "objects": {
         "other": "{n} 個の項目"
       },

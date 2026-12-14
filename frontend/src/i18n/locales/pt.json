@@ -333,15 +333,6 @@
   "compare": {
     "title": "Comparar pastas",
     "job": "Sincronizar: {name} e {to}",
-    "and": "{left} e {right}",
-    "rows": {
-      "same": "Iguais",
-      "newerL": "Mais recente à esquerda",
-      "newerR": "Mais recente à direita",
-      "differ": "Diferentes",
-      "onlyL": "Só à esquerda",
-      "onlyR": "Só à direita"
-    },
     "marks": {
       "same": "igual",
       "newer": "mais recente",
@@ -353,6 +344,26 @@
       "one": "{n} diferença",
       "many": "{n} diferenças",
       "other": "{n} diferenças"
+    },
+    "alike": {
+      "one": "1 elemento é igual dos dois lados.",
+      "many": "{n} elementos são iguais dos dois lados.",
+      "other": "{n} elementos são iguais dos dois lados."
+    },
+    "differing": {
+      "one": "1 elemento tem a mesma idade mas outro tamanho.",
+      "many": "{n} elementos têm a mesma idade mas outro tamanho.",
+      "other": "{n} elementos têm a mesma idade mas outro tamanho."
+    },
+    "newerHere": {
+      "one": "1 elemento mais recente",
+      "many": "{n} elementos mais recentes",
+      "other": "{n} elementos mais recentes"
+    },
+    "onlyHere": {
+      "one": "1 elemento só aqui",
+      "many": "{n} elementos só aqui",
+      "other": "{n} elementos só aqui"
     },
     "equal": "As duas pastas são iguais",
     "markDiffs": "Selecionar diferenças",
@@ -2096,6 +2107,9 @@
   },
   "gather": {
     "title": "Agrupar pasta",
+    "ask": "Agrupar {name} em {disk}?",
+    "askEmpty": "Repartir {name} a partir de {disk}?",
+    "warn": "Os discos envolvidos vão arrancar. Não mudes nada na pasta enquanto os ficheiros se movem.",
     "folder": "Pasta",
     "folderTip": "Uma pasta em /mnt/user. O conteúdo pode estar espalhado por vários discos, o que a Share de utilizador não mostra.",
     "task": "Tarefa",
@@ -2107,7 +2121,6 @@
     "targetOption": "{disk}, copiar {size}",
     "source": "Disco",
     "sourceTip": "Só discos que contêm parte desta pasta.",
-    "spread": "Distribuição",
     "sum": "{files}, {size}",
     "now": "Agora",
     "after": "Depois",
@@ -2136,9 +2149,6 @@
     "empty": "Esvaziar {disk}",
     "emptyPlain": "Esvaziar o disco",
     "start": "Iniciar",
-    "background": "Corre como tarefa em segundo plano",
-    "running": "{label} em curso",
-    "toJobs": "Tarefas",
     "gathered": "Agrupado: {name} em {disk}",
     "scattered": "Esvaziado: {name} de {disk}",
     "failed": "{label} não resultou: {error}"
@@ -2447,6 +2457,21 @@
         "going": "A carregar",
         "done": "{what} carregado",
         "stopped": "Carregamento interrompido"
+      },
+      "gather": {
+        "going": "A agrupar num disco",
+        "done": "{what} agrupado",
+        "stopped": "Agrupamento interrompido"
+      },
+      "scatter": {
+        "going": "A repartir",
+        "done": "{what} repartido",
+        "stopped": "Repartição interrompida"
+      },
+      "fixPerms": {
+        "going": "A definir permissões",
+        "done": "Permissões definidas para {what}",
+        "stopped": "Definição de permissões interrompida"
       },
       "paused": "Em pausa",
       "waiting": "Em espera",
@@ -3739,6 +3764,8 @@
     "sleepsMany": "{disks} estão agora adormecidos",
     "perms": {
       "title": "Definir permissões como o Unraid",
+      "ask": "Definir permissões em {name}?",
+      "sub": "Tudo o que contém recebe estas permissões, até o que configuraste de outra forma de propósito. Não dá para anular.",
       "folder": "Pasta",
       "owner": "Proprietário",
       "ownerValue": "nobody:users (99:100)",
@@ -3760,10 +3787,8 @@
         "many": "{n} pastas",
         "other": "{n} pastas"
       },
-      "warnTitle": "Isto não pode ser anulado",
-      "warnText": "Tudo o que está em {name} recebe estas permissões, também ficheiros que configurou de outra forma de propósito.",
-      "keptSome": " Estas pastas ficam como estão:",
-      "keptNone": " Aqui não há nada que tenha de ficar de fora.",
+      "keptSome": "Estas pastas ficam como estão:",
+      "keptNone": "Aqui não há nada que tenha de ficar de fora.",
       "blockedTitle": "Aqui o CannonCommander não define permissões",
       "blockedArchive": "Dentro de um arquivo não é possível alterar nada.",
       "blockedText": "{path} pertence a {own}. Aí, os contentores, as VM ou a pen precisam dos seus próprios proprietários e permissões.",
@@ -3773,10 +3798,8 @@
         "domains": "Imagens de VM",
         "flash": "Pen USB"
       },
-      "background": "Corre como tarefa em segundo plano",
       "start": "Definir permissões",
-      "running": "A definir permissões em {name}",
-      "toJobs": "Tarefas",
+      "sure": "Definir mesmo?",
       "objects": {
         "one": "1 item",
         "many": "{n} itens",
