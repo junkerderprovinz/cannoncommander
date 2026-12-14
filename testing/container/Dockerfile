@@ -1,6 +1,6 @@
 # The fixture server: the prototype's disks as a real tree, /mnt/user put together by mergerfs and Unraid's
 # emhttp files in their usual places. Build context is testing/.
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg mergerfs fuse3 \

@@ -10,7 +10,7 @@
 ARG BUILDPLATFORM
 
 FROM gtstef/ffmpeg:9.0.2-decode@sha256:163716e8d9d27949cf10a39d5d79b0d0fc4a543cf1701f2d98a1fd927e6f0683 AS ffmpeg
-FROM golang:1.27-alpine@sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d AS base
+FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS base
 # CI stamps the git describe and the commit. Without them the binary reads
 # both from backend/internal/version/archive.txt, which git archive fills in,
 # and a plain checkout calls itself dev.
@@ -28,7 +28,7 @@ RUN go build -tags mupdf,musl -ldflags="-w -s \
 
 # The interface is the same for every platform, so it builds once on the
 # runner's own one instead of under emulation.
-FROM --platform=$BUILDPLATFORM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS nbuild
+FROM --platform=$BUILDPLATFORM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS nbuild
 WORKDIR /build/frontend
 COPY ./frontend/package.json ./frontend/package-lock.json ./
 RUN npm ci

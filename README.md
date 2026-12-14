@@ -192,6 +192,14 @@ Every feature with pictures and step-by-step guides: **[the documentation](https
 
 CannonCommander started from the code of [FileBrowser Quantum](https://github.com/gtsteffaniak/filebrowser), which itself grew out of [File Browser](https://github.com/filebrowser/filebrowser). The rows come from the [comparison chart in Quantum's README](https://github.com/gtsteffaniak/filebrowser#comparison-chart), the ones under **Commander features** are our own. Every cell was checked against each tool's code and documentation on 12 November 2026: Quantum 2.0.2 and the 2.1 beta, File Browser 2.63.23 (its last release, the project was archived in September 2026), Filestash as of that day, Krusader 2.9.0 and Windows 11 24H2.
 
+<!-- comparison-table: written by .github/assets/gen-comparison-table.mjs -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/comparison/comparison-dark.svg"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/comparison/comparison.svg" alt="CannonCommander next to FileBrowser Quantum, File Browser, Filestash, Krusader and Windows Explorer, row by row: platforms, storage protocols, search, users and sign-on, sharing, previews and the commander features such as two panes, folder compare and batch rename. The full table follows as text below the picture." width="100%"></picture></p>
+
+Image sizes are the amd64 download from Docker Hub. "Extra plugin" means a Filestash plugin that is not in the main image, "paid" one of its paid plans. S3, FTP and the other remote protocols come through rclone in CannonCommander, and the app serves its API description at `/api/v1/openapi.yaml`.
+
+<details>
+<summary>The table as text</summary>
+
 | | **CannonCommander** | [Quantum](https://github.com/gtsteffaniak/filebrowser) | [File Browser](https://github.com/filebrowser/filebrowser) | [Filestash](https://www.filestash.app) | [Krusader](https://krusader.org) | [Windows Explorer](https://support.microsoft.com/en-us/windows/file-explorer-in-windows-ef370130-1cca-9dc5-e0df-2f7416fe1cb1) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | Filesystem support | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -259,7 +267,10 @@ CannonCommander started from the code of [FileBrowser Quantum](https://github.co
 | Disk usage view | ✅ | ✅ | ⚠️ used space bar | ❌ | ✅ | ⚠️ drive bars only |
 | Unraid cache, array and share awareness | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-✅ yes · ⚠️ partly · ❌ no. Image sizes are the amd64 download from Docker Hub. "Extra plugin" means a Filestash plugin that is not in the main image, "paid" one of its paid plans. S3, FTP and the other remote protocols come through rclone in CannonCommander, and the app serves its API description at `/api/v1/openapi.yaml`.
+✅ yes · ⚠️ partly · ❌ no · ❓ undocumented.
+
+</details>
+<!-- /comparison-table -->
 
 <br>
 

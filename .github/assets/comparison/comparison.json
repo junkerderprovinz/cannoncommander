@@ -1,0 +1,966 @@
+{
+  "repo": "junkerderprovinz/cannoncommander",
+  "alt": "CannonCommander next to FileBrowser Quantum, File Browser, Filestash, Krusader and Windows Explorer, row by row: platforms, storage protocols, search, users and sign-on, sharing, previews and the commander features such as two panes, folder compare and batch rename. The full table follows as text below the picture.",
+  "note": "Image sizes are the amd64 download from Docker Hub. \"Extra plugin\" means a Filestash plugin that is not in the main image, \"paid\" one of its paid plans. S3, FTP and the other remote protocols come through rclone in CannonCommander, and the app serves its API description at `/api/v1/openapi.yaml`.",
+  "legend": {
+    "yes": "yes",
+    "partly": "partly",
+    "no": "no",
+    "unknown": "undocumented"
+  },
+  "programs": [
+    {
+      "name": "CannonCommander",
+      "self": true
+    },
+    {
+      "name": "[Quantum](https://github.com/gtsteffaniak/filebrowser)",
+      "title": "FileBrowser Quantum"
+    },
+    {
+      "name": "[File Browser](https://github.com/filebrowser/filebrowser)",
+      "title": "File Browser"
+    },
+    {
+      "name": "[Filestash](https://www.filestash.app)",
+      "title": "Filestash"
+    },
+    {
+      "name": "[Krusader](https://krusader.org)",
+      "title": "Krusader"
+    },
+    {
+      "name": "[Windows Explorer](https://support.microsoft.com/en-us/windows/file-explorer-in-windows-ef370130-1cca-9dc5-e0df-2f7416fe1cb1)",
+      "title": "Windows Explorer"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Filesystem support",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Linux",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Windows",
+      "values": [
+        {
+          "mark": "yes",
+          "note": "desktop app"
+        },
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "label": "Mac",
+      "values": [
+        {
+          "mark": "yes",
+          "note": "desktop app"
+        },
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Self hostable",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Has stable release",
+      "values": [
+        "yes",
+        "yes",
+        {
+          "mark": "yes",
+          "note": "final release, archived"
+        },
+        {
+          "mark": "no",
+          "note": "rolling builds only"
+        },
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "S3 support",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "WebDAV support",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "as a network drive"
+        }
+      ]
+    },
+    {
+      "label": "FTP support",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "as a network location"
+        }
+      ]
+    },
+    {
+      "label": "Dedicated docs site",
+      "values": [
+        {
+          "mark": "yes",
+          "note": "docs",
+          "md": "[docs](https://junkerderprovinz.github.io/cannoncommander/)"
+        },
+        "yes",
+        {
+          "mark": "no",
+          "note": "docs in the repository"
+        },
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "support articles"
+        }
+      ]
+    },
+    {
+      "label": "Multiple sources at once",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "combined view is paid"
+        },
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Docker image download",
+      "values": [
+        {
+          "text": "107 MB (with ffmpeg, MuPDF, rclone and 7-Zip)"
+        },
+        {
+          "text": "63 MB (with ffmpeg)"
+        },
+        {
+          "text": "17 MB"
+        },
+        {
+          "text": "284 MB"
+        },
+        {
+          "text": "desktop app"
+        },
+        {
+          "text": "desktop app"
+        }
+      ]
+    },
+    {
+      "label": "Min. memory requirements",
+      "values": [
+        {
+          "text": "128 MB (small share)"
+        },
+        {
+          "text": "256 MB"
+        },
+        {
+          "text": "128 MB"
+        },
+        {
+          "text": "128 MB"
+        },
+        {
+          "text": "desktop app"
+        },
+        {
+          "text": "desktop app"
+        }
+      ]
+    },
+    {
+      "label": "Has standalone binary",
+      "values": [
+        {
+          "mark": "partly",
+          "note": "desktop app only"
+        },
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "Linux only"
+        },
+        "no",
+        {
+          "text": "part of Windows"
+        }
+      ]
+    },
+    {
+      "label": "Price",
+      "values": [
+        {
+          "text": "free"
+        },
+        {
+          "text": "free"
+        },
+        {
+          "text": "free"
+        },
+        {
+          "text": "free tier"
+        },
+        {
+          "text": "free"
+        },
+        {
+          "text": "included with Windows"
+        }
+      ]
+    },
+    {
+      "label": "Rich media preview",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "with KDE viewers"
+        },
+        "yes"
+      ]
+    },
+    {
+      "label": "Upload files from the web",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Advanced search",
+      "values": [
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "type and case filters only"
+        },
+        {
+          "mark": "partly",
+          "note": "file names only"
+        },
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Indexed search",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "extra plugin"
+        },
+        {
+          "mark": "partly",
+          "note": "Locate index"
+        },
+        "yes"
+      ]
+    },
+    {
+      "label": "Content-aware search",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "extra plugin"
+        },
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Custom job support",
+      "values": [
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "hook runner, off by default"
+        },
+        "yes",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Multiple users",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Single sign-on support",
+      "values": [
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "through an auth proxy"
+        },
+        {
+          "mark": "partly",
+          "note": "paid"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "LDAP sign-on support",
+      "values": [
+        "no",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "paid"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Long-lived API key support",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "session token only"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "API documentation page",
+      "values": [
+        {
+          "mark": "partly",
+          "note": "OpenAPI file, no page"
+        },
+        "yes",
+        "no",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "Shell COM API"
+        }
+      ]
+    },
+    {
+      "label": "Mobile app",
+      "values": [
+        "no",
+        "no",
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Open source",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Tags support",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "KDE tags in Properties"
+        },
+        {
+          "mark": "partly",
+          "note": "some file formats"
+        }
+      ]
+    },
+    {
+      "label": "Shareable web links",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "OneDrive files only"
+        }
+      ]
+    },
+    {
+      "label": "Event-based notifications",
+      "values": [
+        {
+          "mark": "partly",
+          "note": "when a job ends"
+        },
+        {
+          "mark": "partly",
+          "note": "when a transfer ends"
+        },
+        "no",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Metrics",
+      "values": [
+        "no",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "request graph only"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "File space quotas",
+      "values": [
+        "no",
+        {
+          "mark": "yes",
+          "note": "2.1 beta"
+        },
+        "no",
+        {
+          "mark": "partly",
+          "note": "paid"
+        },
+        "no",
+        {
+          "mark": "partly",
+          "note": "NTFS volume quotas"
+        }
+      ]
+    },
+    {
+      "label": "Text-based files editor",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Office file support",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Office file previews",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "through OnlyOffice or Collabora"
+        },
+        {
+          "mark": "partly",
+          "note": "ODF thumbnails"
+        },
+        {
+          "mark": "partly",
+          "note": "preview pane"
+        }
+      ]
+    },
+    {
+      "label": "Themes",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "follows Windows light and dark"
+        }
+      ]
+    },
+    {
+      "label": "Branding support",
+      "values": [
+        "no",
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "name and CSS, logo is paid"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Activity log",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "paid"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Comments support",
+      "values": [
+        "no",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "extra plugin"
+        },
+        {
+          "mark": "partly",
+          "note": "comment field in Properties"
+        },
+        {
+          "mark": "partly",
+          "note": "file details, some formats"
+        }
+      ]
+    },
+    {
+      "label": "Trash support",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "plugin on request"
+        },
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Starred/pinned files",
+      "values": [
+        {
+          "mark": "partly",
+          "note": "folders only"
+        },
+        "yes",
+        "no",
+        {
+          "mark": "partly",
+          "note": "extra plugin"
+        },
+        {
+          "mark": "partly",
+          "note": "folder bookmarks"
+        },
+        "yes"
+      ]
+    },
+    {
+      "label": "Chromecast support",
+      "values": [
+        "no",
+        "no",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Share collections of files",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Can archive selected files",
+      "values": [
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "as a download only"
+        },
+        {
+          "mark": "partly",
+          "note": "as a download only"
+        },
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Can browse archive files",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "extra plugin"
+        },
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Can convert documents",
+      "values": [
+        "no",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "extra plugin"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Can convert videos",
+      "values": [
+        "no",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "for playback only"
+        },
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Can convert photos",
+      "values": [
+        "no",
+        "no",
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "section": "Commander features"
+    },
+    {
+      "label": "Two-pane view",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Tabs",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Function-key bar, keyboard first",
+      "values": [
+        "yes",
+        {
+          "mark": "partly",
+          "note": "shortcuts, no key bar"
+        },
+        {
+          "mark": "partly",
+          "note": "a few shortcuts"
+        },
+        {
+          "mark": "partly",
+          "note": "a few shortcuts"
+        },
+        "yes",
+        {
+          "mark": "partly",
+          "note": "shortcuts, no key bar"
+        }
+      ]
+    },
+    {
+      "label": "Folder compare",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Synchronized browsing",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Batch rename with patterns",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "through KRename"
+        },
+        {
+          "mark": "partly",
+          "note": "numbered names, no patterns"
+        }
+      ]
+    },
+    {
+      "label": "Create and verify checksums",
+      "values": [
+        "yes",
+        {
+          "mark": "partly",
+          "note": "create only"
+        },
+        {
+          "mark": "partly",
+          "note": "create only"
+        },
+        "no",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Quick look on the space bar",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        {
+          "mark": "partly",
+          "note": "sidebar preview"
+        },
+        "no"
+      ]
+    },
+    {
+      "label": "Choosable list columns",
+      "values": [
+        "yes",
+        {
+          "mark": "partly",
+          "note": "two extra columns in the 2.1 beta"
+        },
+        "no",
+        "no",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Thumbnail or gallery view",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Command search",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "label": "Duplicate finder",
+      "values": [
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "label": "Disk usage view",
+      "values": [
+        "yes",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "used space bar"
+        },
+        "no",
+        "yes",
+        {
+          "mark": "partly",
+          "note": "drive bars only"
+        }
+      ]
+    },
+    {
+      "label": "Unraid cache, array and share awareness",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    }
+  ]
+}
