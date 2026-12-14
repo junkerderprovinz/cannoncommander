@@ -117,7 +117,7 @@ function onKey(e: KeyboardEvent, i: number) {
                 <g class="wl-sk-ptr-at" :style="{ '--wl-p': p }"><path class="wl-sk-arrow" :d="ARROW" /></g>
               </g>
               <g class="wl-sk-ptr">
-                <circle class="wl-sk-ring" r="3" />
+                <circle class="wl-sk-tap" r="3" />
                 <path class="wl-sk-arrow" :d="ARROW" />
               </g>
             </g>

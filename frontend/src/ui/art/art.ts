@@ -74,6 +74,20 @@ export const rect = (x: number, y: number, w: number, h: number, r: number, role
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ${fill(role)}/>`;
 export const dot = (cx: number, cy: number, r: number, role: string) => `<circle cx="${cx}" cy="${cy}" r="${r}" ${fill(role)}/>`;
 
+/** A ring of width `w` around a circle of radius `r`, drawn as a fill so it has no line of its own. */
+export function rim(cx: number, cy: number, r: number, w: number, role: string) {
+  const circle = (q: number) => `M${n(cx - q)} ${cy}a${n(q)} ${n(q)} 0 1 0 ${n(2 * q)} 0a${n(q)} ${n(q)} 0 1 0 ${n(-2 * q)} 0Z`;
+  return `<path d="${circle(r + w / 2)}${circle(r - w / 2)}" fill-rule="evenodd" ${fill(role)}/>`;
+}
+
+/** A band of width `w` along a circle from one angle to another, clockwise in degrees with round ends, as a fill. */
+export function arc(cx: number, cy: number, r: number, w: number, from: number, to: number, role: string) {
+  const at = (q: number, deg: number) => `${n(cx + q * Math.cos((deg * Math.PI) / 180))} ${n(cy + q * Math.sin((deg * Math.PI) / 180))}`;
+  const out = r + w / 2, inn = r - w / 2, cap = n(w / 2), large = to - from > 180 ? 1 : 0;
+  return `<path d="M${at(out, from)}A${n(out)} ${n(out)} 0 ${large} 1 ${at(out, to)}A${cap} ${cap} 0 0 1 ${at(inn, to)}`
+    + `A${n(inn)} ${n(inn)} 0 ${large} 0 ${at(inn, from)}A${cap} ${cap} 0 0 1 ${at(out, from)}Z" ${fill(role)}/>`;
+}
+
 /** A four-pointed glint by its middle, as GlimStone's safe throws them. */
 export const glint = (x: number, y: number, r: number, role = 'accent') =>
   `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" ${fill(role)}/>`;

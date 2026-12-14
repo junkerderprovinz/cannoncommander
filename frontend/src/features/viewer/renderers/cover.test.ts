@@ -14,7 +14,7 @@ describe('the record that stands in for a song without a cover', () => {
 
   it('slides the record out of its sleeve and turns the disc together with its shine', () => {
     const disc = parse(standInCover('/music/Calexico')).querySelector('[data-part="record"] > .cv-rec-slide > .cv-rec-disc')!;
-    expect(disc.querySelector('.glim-art-stroke-detail')).not.toBeNull();
+    expect(disc.querySelector('.glim-art-fill-detail')).not.toBeNull();
   });
 
   it('lets the note drift on and the glints twinkle once they have landed', () => {
@@ -32,6 +32,10 @@ describe('the record that stands in for a song without a cover', () => {
 
   it('carries no text, since the name stands beside it', () => {
     expect(parse(standInCover('/music/Calexico')).querySelector('text')).toBeNull();
+  });
+
+  it('draws its grooves and shine as flat fills, with no lines around them', () => {
+    expect(parse(standInCover('/music/Calexico')).querySelectorAll('[stroke-width]')).toHaveLength(0);
   });
 
   it('paints in the colours of the theme and keeps its clips apart from a second copy', () => {

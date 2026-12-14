@@ -31,11 +31,10 @@ const svg = (name: string) => {
 };
 
 // The pieces are drawn as GlimStone draws its pictures, flat from the front with a lit and a shaded half in the picture
-// palette: a cannonball with its glint, a cloud of smoke, a four-pointed spark, and a tumbleweed, a ring around three
-// crossed loops of twig.
+// palette: a cannonball with its glint, a cloud of smoke, a four-pointed spark, and a tumbleweed, a ball with three
+// crossed loops of twig on it.
 const TWIG = 'M1.8 7a5.2 2.5 0 1 0 10.4 0a5.2 2.5 0 1 0-10.4 0ZM3 7a4 1.35 0 1 0 8 0a4 1.35 0 1 0-8 0Z';
-const RING = `M0.5 7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0ZM1.7 7a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0-10.6 0Z`;
-const WEED = () => mark([0, 0, 14, 14], `<g fill-rule="evenodd" class="glim-art-fill-accent-shade"><path d="${RING}"/>${
+const WEED = () => mark([0, 0, 14, 14], `${disc(7, 7, 6.5, 'accent')}<g fill-rule="evenodd" class="glim-art-fill-accent-shade">${
   [0, 60, 120].map((a) => `<path d="${TWIG}" transform="rotate(${a} 7 7)"/>`).join('')}</g>`);
 const BALL = () => mark([0, 0, 14, 14], disc(7, 7, 6) + dot(4.9, 4.9, 1.4, 'cut'));
 const CLOUD = () => mark([16, 14, 304, 200], kit('cloud', 168, 114, 304, ['cloud-body']));

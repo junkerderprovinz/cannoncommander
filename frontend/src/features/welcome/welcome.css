@@ -32,9 +32,10 @@
 .wl-sk-chip { fill: var(--art-accent); opacity: 0; }
 .wl-sk-glow { fill: var(--art-stone); opacity: 0; }
 .wl-sk-alt { fill: var(--art-detail); opacity: 0; }
-/* The pointer in the brightest colour with an outline of the window's ground, so it reads on every theme. */
-.wl-sk-arrow { fill: var(--art-cut); stroke: var(--art-deep); stroke-width: .9; stroke-linejoin: round; paint-order: stroke; transform-box: fill-box; transform-origin: 0 0; }
-.wl-sk-ring { fill: none; stroke: var(--art-accent); stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* The pointer in the brightest colour, which stands out from the window's dark ground on every theme. A press shows
+   as a yellow disc swelling under its tip. */
+.wl-sk-arrow { fill: var(--art-cut); transform-box: fill-box; transform-origin: 0 0; }
+.wl-sk-tap { fill: var(--art-accent); fill-opacity: .6; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .wl-sk-ptr-at { opacity: 0; }
 .wl-sk-new { fill: var(--art-accent); opacity: 0; transform-box: fill-box; transform-origin: left center; }
 .wl-name { padding-inline: .25rem; font-size: var(--text-title); font-weight: 600; }
@@ -108,7 +109,7 @@
   94%, 100% { opacity: 0; transform: none; }
 }
 /* The pointer that drives the sketches: it travels between the stops WelcomeBody.vue names, presses for each click
-   with a ring around its tip, and holds the press while it drags the file across. */
+   with a disc under its tip, and holds the press while it drags the file across. */
 @keyframes wl-sk-ptr-one {
   0%, 8% { transform: none; }
   13%, 26% { transform: translate(0px, 8px); }
@@ -159,7 +160,7 @@
   67.5% { transform: none; }
   100% { transform: none; }
 }
-@keyframes wl-sk-ring-one {
+@keyframes wl-sk-tap-one {
   0% { opacity: 0; transform: none; }
   13% { opacity: 0; transform: scale(.5); }
   14% { opacity: .7; transform: scale(.8); }
@@ -181,7 +182,7 @@
   90% { opacity: 0; transform: scale(var(--motion-sketch-ring, 1)); }
   100% { opacity: 0; transform: none; }
 }
-@keyframes wl-sk-ring-two {
+@keyframes wl-sk-tap-two {
   0% { opacity: 0; transform: none; }
   13% { opacity: 0; transform: scale(.5); }
   14% { opacity: .7; transform: scale(.8); }
@@ -211,8 +212,8 @@
   :root:not([data-motion="off"]) [data-way="dual"] .wl-sk-ptr { animation: wl-sk-ptr-two var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
   :root:not([data-motion="off"]) [data-way="single"] .wl-sk-ptr .wl-sk-arrow { animation: wl-sk-press-one var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
   :root:not([data-motion="off"]) [data-way="dual"] .wl-sk-ptr .wl-sk-arrow { animation: wl-sk-press-two var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
-  :root:not([data-motion="off"]) [data-way="single"] .wl-sk-ring { animation: wl-sk-ring-one var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
-  :root:not([data-motion="off"]) [data-way="dual"] .wl-sk-ring { animation: wl-sk-ring-two var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
+  :root:not([data-motion="off"]) [data-way="single"] .wl-sk-tap { animation: wl-sk-tap-one var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
+  :root:not([data-motion="off"]) [data-way="dual"] .wl-sk-tap { animation: wl-sk-tap-two var(--motion-sketch-dur, 0s) ease-in-out calc(var(--motion-welcome-step, 0ms) * 8) infinite both; }
   :root:not([data-motion="subtle"]):not([data-motion="off"]) .wl-puff {
     animation: wl-puff calc(var(--motion-welcome-dur, 0s) * 1.4) ease-out var(--motion-welcome-shot, 0s) both;
   }

@@ -2,7 +2,7 @@
 // and a yellow mark or two that drift on once they have landed, a round spark circling in place. A plus stands where the way out is adding something.
 // They sit in the empty state's picture slot (.glim-empty-art) in place of the page glyph.
 import { type Component, defineComponent, h } from 'vue';
-import { body, disc, dot, kit, orbit, part, picture, plus, pop, rect, shape, uid } from './art';
+import { arc, body, disc, dot, kit, orbit, part, picture, plus, pop, rect, rim, shape, uid } from './art';
 
 export type EmptyKind =
   | 'apps' | 'box' | 'broken' | 'browser' | 'clean' | 'cloud' | 'database' | 'files' | 'filter' | 'folder' | 'jobs'
@@ -34,8 +34,7 @@ const seal = (x: number, y: number, r: number) =>
 // A magnifying glass by the middle of its lens, its handle down to the right.
 const lens = (x: number, y: number, r: number) =>
   shape(`M${x + r * .62} ${y + r * .5}L${x + r * 1.7} ${y + r * 1.58}L${x + r * 1.5} ${y + r * 1.78}L${x + r * .42} ${y + r * .7}Z`, [x + r * .4, y + r * .5, r * 1.3, r * 1.3], 'accent')
-  + `<circle cx="${x}" cy="${y}" r="${r}" stroke-width="${(r * .32).toFixed(1)}" class="glim-art-fill-deep glim-art-stroke-detail"/>`
-  + `<path d="M${x - r * .5} ${y - r * .1}A${r * .55} ${r * .55} 0 0 1 ${x - r * .05} ${y - r * .52}" fill="none" stroke-width="${(r * .16).toFixed(1)}" stroke-linecap="round" class="glim-art-stroke-stone"/>`;
+  + dot(x, y, r, 'deep') + rim(x, y, r, r * .32, 'detail') + arc(x, y, r * .52, r * .16, 192, 264, 'stone');
 
 // A person from the front: a round head over rounded shoulders.
 const person = (x: number, y: number, s: number, tone: 'stone' | 'accent') =>
@@ -89,7 +88,7 @@ const DRAW: Record<EmptyKind, () => string> = {
     + part('eye', 5, pop(kit('eyeoff', 126, 104, 92), 'idle')),
   unplayable: () => part('screen', 1, body(36, 24, 128, 92, 14) + rect(46, 34, 108, 72, 8, 'deep'))
     + part('stand', 2, body(84, 116, 32, 12, 0) + body(64, 126, 72, 12, 6))
-    + part('play', 5, pop(disc(100, 70, 24, 'accent') + '<path d="M92 58L114 70L92 82Z" stroke-width="5" stroke-linejoin="round" class="glim-art-fill-cut glim-art-stroke-cut"/>'))
+    + part('play', 5, pop(disc(100, 70, 24, 'accent') + '<path d="M90 57.6Q90 54.6 92.6 56.1L115.5 68.6Q118.2 70 115.5 71.4L92.6 83.9Q90 85.4 90 82.4Z" class="glim-art-fill-cut"/>'))
     + part('bar', 6, `<g transform="rotate(-38 100 70)">${rect(60, 64, 80, 12, 6, 'deep')}${body(63, 66, 74, 8, 4)}</g>`),
   trash: () => part('bin', 1, kit('bin', 100, 82, 86)) + motes([150, 26], [168, 48]),
   box: () => part('box', 1, kit('box', 100, 84, 124)) + motes([156, 24], [172, 46]),

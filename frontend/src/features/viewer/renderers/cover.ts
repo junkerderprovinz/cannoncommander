@@ -1,13 +1,13 @@
-import { body, disc, dot, glint, part, picture, pop, shape, uid } from '@/ui/art/art';
+import { arc, body, disc, dot, glint, part, picture, pop, rim, shape, uid } from '@/ui/art/art';
 import { rng } from '../kinds';
 
 // A song without a cover of its own gets a record in its folder's colour: a sleeve with the record sliding out of it,
 // a drifting note beside it and two twinkling glints. While the song plays the disc turns with its shine.
 export function standInCover(folder: string): string {
   const hue = Math.floor(rng(folder)() * 360);
-  const grooves = [24, 33, 42, 50].map((r) => `<circle cx="140" cy="100" r="${r}" fill="none" stroke-width="2" class="glim-art-stroke-stone-shade"/>`).join('');
+  const grooves = [24, 33, 42, 50].map((r) => rim(140, 100, r, 2, 'stone-shade')).join('');
   const record = `<g class="cv-rec-slide"><g class="cv-rec-disc"><circle cx="140" cy="100" r="58" class="cv-rec-vinyl"/>${grooves}${disc(140, 100, 18, 'accent')}${dot(140, 100, 4, 'cut')}`
-    + '<path d="M101 82A43 43 0 0 1 122 61" fill="none" stroke-width="5" stroke-linecap="round" class="glim-art-stroke-detail"/></g></g>';
+    + `${arc(140, 100, 43, 5, 205, 245, 'detail')}</g></g>`;
   const sleeve = body(12, 42, 114, 116, 10, 'accent') + dot(69, 100, 24, 'deep') + dot(69, 100, 9, 'accent-shade');
   const head = `M150 52a10 7.5 -20 1 0 20 -7a10 7.5 -20 1 0 -20 7Z`;
   const note = shape(head, [149, 37, 22, 22], 'accent', uid('note'))

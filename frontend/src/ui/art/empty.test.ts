@@ -17,6 +17,11 @@ describe('the pictures of an empty state', () => {
     expect(svg.querySelectorAll('[fill^="#"], [stroke^="#"], text')).toHaveLength(0);
   });
 
+  it.each(EMPTY_KINDS)('draws %s in flat fills, with no outline around a shape', (kind) => {
+    const lines = [...parse(emptySvg(kind)).querySelectorAll('[stroke-width]')].filter((el) => !el.closest('.glim-art-draw'));
+    expect(lines).toHaveLength(0);
+  });
+
   it.each(EMPTY_KINDS)('ends %s on a payoff after the parts have landed', (kind) => {
     expect(parse(emptySvg(kind)).querySelectorAll('.glim-art-pop, .glim-art-draw').length).toBeGreaterThan(0);
   });
@@ -58,5 +63,13 @@ describe('the pictures of an empty state', () => {
     await nextTick();
     expect(root.querySelector('.glim-empty-art > svg')).toBe(before);
     app.unmount();
+  });
+});
+
+describe('the kit the pictures draw from', () => {
+  const KIT = Object.entries(import.meta.glob<string>('./kit/*.svg', { query: '?raw', import: 'default', eager: true }));
+
+  it.each(KIT)('draws %s in flat fills, with no line of its own', (_, svg) => {
+    expect(parse(svg).querySelectorAll('[stroke-width], [class*="glim-art-stroke"]')).toHaveLength(0);
   });
 });

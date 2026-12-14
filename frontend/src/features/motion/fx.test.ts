@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeCanvas } from '@/testing/fakeCanvas';
 import type { Blast } from './burst';
-import { drop, salute, shardLayer, shatter, sparks, trace } from './fx';
+import { drop, salute, shardLayer, shatter, sparks, trace, tumble } from './fx';
 
 // The same numbers on every run, so a failure can be replayed.
 const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -83,6 +83,12 @@ describe('the pieces a level fires', () => {
     level({ '--motion-salute-count': '21' });
     salute(box(0, 0, 1000, 50));
     expect(pieces('fx-salute').length).toBe(21);
+  });
+
+  it('rolls the tumbleweed as a lit ball with its twigs on it, with no ring round its edge', () => {
+    tumble(box(0, 0, 400, 80));
+    const weed = document.querySelector('.fx-layer .fx-weed svg')!;
+    expect(weed.querySelector('circle.glim-art-fill-accent-shade')).not.toBeNull();
   });
 
   it('throws sparks out from the middle of a finished job, each its own way, and none where the level has none', () => {
