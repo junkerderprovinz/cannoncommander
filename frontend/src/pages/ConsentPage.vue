@@ -3,16 +3,17 @@
 // goes and whether the client may write, and nothing leaves it before Allow or Deny. Allow makes a lasting way in,
 // so it wants a fresh sign-in as making a key does, and the password question asks for it. A request the server
 // refuses stays here as a sentence: its return address is whatever the client registered, which can be anybody's.
-import { Button, Card, FieldRow, SignInReauthWindow, SubCard, Toggle } from '@glimstone/vue';
+import { Button, Card, FieldRow, SubCard, Toggle } from '@glimstone/vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { ApiError } from '@/api/client';
 import { mcp, type McpConsent } from '@/api/mcp';
+import WindowHost from '@/core/WindowHost.vue';
 import { addMessages } from '@/i18n';
 import de from '@/features/config/de.json';
 import en from '@/features/config/en.json';
 import { c } from '@/features/config/shared';
 import { reauthClient, withPassword } from '@/signin/kit';
-import { reauthText } from '@/signin/words';
+import { askForPassword } from '@/signin/reauth';
 import ClientMark from '@/features/config/mcp/ClientMark.vue';
 import { clientById, OTHER_CLIENT } from '@/features/config/mcp/clients';
 import { consentQuery, forgetConsentQuery, returnTo } from './consent';
@@ -63,6 +64,7 @@ onMounted(async () => {
     problem.value = refusal(e);
   }
 });
+onBeforeUnmount(askForPassword(reauthClient.reauth, () => info.value?.account ?? ''));
 onBeforeUnmount(() => {
   clearTimeout(timer);
   removeEventListener('focus', pause);
@@ -94,6 +96,6 @@ onBeforeUnmount(() => {
         </div>
       </template>
     </Card>
-    <SignInReauthWindow :api="reauthClient" :text="reauthText()" />
+    <WindowHost />
   </main>
 </template>

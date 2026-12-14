@@ -1,4 +1,3 @@
-import { SignInReauthWindow } from '@glimstone/vue';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
@@ -6,7 +5,7 @@ import WindowHost from '@/core/WindowHost.vue';
 import { winStack } from '@/core/windows';
 import { addMessages } from '@/i18n';
 import { reauthClient } from '@/signin/kit';
-import { reauthText } from '@/signin/words';
+import { askForPassword } from '@/signin/reauth';
 import { useUser } from '@/stores/user';
 import de from '../de.json';
 import Users from './Users.vue';
@@ -56,9 +55,11 @@ beforeEach(() => {
   fresh = false;
   vi.stubGlobal('fetch', vi.fn(server));
 });
+let stopAsking = () => {};
 let app: ReturnType<typeof createApp> | undefined;
 afterEach(() => {
   reauthClient.reauth.cancel();
+  stopAsking();
   app?.unmount();
   winStack.splice(0);
   document.body.innerHTML = '';
@@ -72,11 +73,14 @@ const settle = async () => {
 };
 async function mount() {
   useUser().me = { name: 'jdp', full: 'jdp', role: 'admin' };
-  app = createApp({ render: () => [h(Users), h(WindowHost), h(SignInReauthWindow, { api: reauthClient, text: reauthText() })] });
+  stopAsking = askForPassword(reauthClient.reauth, () => 'jdp');
+  app = createApp({ render: () => [h(Users), h(WindowHost)] });
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
 }
 const q = <T extends Element = HTMLElement>(sel: string) => document.querySelector<T>(sel);
+// The password question is the house window with the password field.
+const passwordWin = () => document.querySelector('#reauth-password')?.closest<HTMLElement>('.win') ?? null;
 const rows = () => [...document.querySelectorAll<HTMLElement>('[data-uopen]')].filter((r) => r.tagName !== 'BUTTON');
 const type = async (sel: string, text: string) => {
   const input = q<HTMLInputElement>(sel)!;
@@ -140,8 +144,8 @@ describe('the users tab', () => {
     await type('#a-upw2', 'ein-langes-passwort');
     primary().click();
     await settle();
-    await type('[data-glim="SignInReauthWindow"] input[type="password"]', 'geheim');
-    q<HTMLButtonElement>('[data-signin-reauth="confirm"]')!.click();
+    await type('#reauth-password', 'geheim');
+    passwordWin()!.querySelector<HTMLButtonElement>('.glim-btn--accent')!.click();
     await settle();
     const posts = sent.filter((s) => s.method === 'POST').map((s) => s.path);
     expect(posts).toEqual(['/admin/users', '/api/signin/v1/me/confirm', '/admin/users']);

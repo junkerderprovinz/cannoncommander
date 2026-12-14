@@ -5,8 +5,8 @@ import { ApiError } from '@/api/client';
 export const signIn = createSignInApi({ root: new URL(import.meta.env.BASE_URL, location.href).pathname });
 
 // The kit's client asks for the password only before its own changes. CannonCommander's API wants a fresh sign-in
-// too, for a password an admin sets and for the MCP server's keys, so one question serves both and SignInReauthWindow
-// draws whichever is waiting.
+// too, for a password an admin sets and for the MCP server's keys, so one question serves both and the password
+// window draws whichever is waiting.
 function shareQuestion(kit: SignInReauth) {
   let own: SignInReauthState = { asking: false, password: '', busy: false, error: null, refused: 0 };
   const listeners = new Set<() => void>();

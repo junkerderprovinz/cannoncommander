@@ -228,8 +228,8 @@
     }
   },
   "reauth": {
-    "title": "Dein Passwort, bitte",
-    "text": "Deine Anmeldung ist schon eine Weile her. Gib dein Passwort ein, dann geht die Änderung weiter.",
+    "head": "Bestätige kurz dein Passwort",
+    "sub": "Deine Anmeldung ist schon eine Weile her. Mit deinem Passwort geht die Änderung weiter.",
     "confirm": "Weiter"
   },
   "errors": {

@@ -228,8 +228,8 @@
     }
   },
   "reauth": {
-    "title": "Your password, please",
-    "text": "You signed in a while ago. Enter your password to go on with the change.",
+    "head": "Please confirm your password",
+    "sub": "You signed in a while ago. Your password lets the change go on.",
     "confirm": "Continue"
   },
   "errors": {

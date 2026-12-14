@@ -62,7 +62,7 @@ export const shortSaved = (answer: unknown) => ((answer as { short?: boolean } |
 
 export function reauthText(): SignInReauthText {
   return {
-    title: s('reauth.title'), text: s('reauth.text'), password: s('password'), confirm: s('reauth.confirm'),
+    title: s('reauth.head'), text: s('reauth.sub'), password: s('password'), confirm: s('reauth.confirm'),
     cancel: t('core.cancel'), close: t('core.close'), ...eyeWords(),
     wrong: s('errors.wrongPassword'), off: s('errors.confirmOff'), failed: s('failed'),
   };

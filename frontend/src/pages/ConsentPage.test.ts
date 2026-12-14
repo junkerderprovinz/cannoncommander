@@ -59,6 +59,8 @@ async function mount() {
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
 }
+// The password question is the house window with the password field.
+const passwordWin = () => document.querySelector('#reauth-password')?.closest<HTMLElement>('.win') ?? null;
 const button = (name: string) => document.querySelector<HTMLButtonElement>(`[data-consent="${name}"]`)!;
 
 describe('the consent page', () => {
@@ -105,11 +107,11 @@ describe('the consent page', () => {
     await nextTick();
     button('allow').click();
     await settle();
-    const field = document.querySelector<HTMLInputElement>('[data-glim="SignInReauthWindow"] input[type="password"]')!;
+    const field = document.querySelector<HTMLInputElement>('#reauth-password')!;
     field.value = 'richtig-richtig';
     field.dispatchEvent(new Event('input'));
     await settle();
-    document.querySelector<HTMLButtonElement>('[data-signin-reauth="confirm"]')!.click();
+    passwordWin()!.querySelector<HTMLButtonElement>('.glim-btn--accent')!.click();
     await settle();
     expect(sent.filter((s) => s.method === 'POST').map((s) => [s.path, s.body])).toEqual([
       ['/api/v1/mcp/oauth/authorize', { ticket: 't1', allow: true, canWrite: false }],
@@ -127,13 +129,13 @@ describe('the consent page', () => {
     await nextTick();
     button('allow').click();
     await settle();
-    const field = document.querySelector<HTMLInputElement>('[data-glim="SignInReauthWindow"] input[type="password"]')!;
+    const field = document.querySelector<HTMLInputElement>('#reauth-password')!;
     field.value = 'falsch-falsch';
     field.dispatchEvent(new Event('input'));
     await settle();
-    document.querySelector<HTMLButtonElement>('[data-signin-reauth="confirm"]')!.click();
+    passwordWin()!.querySelector<HTMLButtonElement>('.glim-btn--accent')!.click();
     await settle();
-    expect(document.querySelector('[data-glim="SignInReauthWindow"]')?.textContent).toContain('Das Passwort stimmt nicht');
+    expect(passwordWin()?.textContent).toContain('Das Passwort stimmt nicht');
     expect(assigned).toEqual([]);
   });
 
@@ -144,7 +146,7 @@ describe('the consent page', () => {
     await nextTick();
     button('allow').click();
     await settle();
-    expect(document.querySelector('[data-glim="SignInReauthWindow"]')).toBeNull();
+    expect(passwordWin()).toBeNull();
     expect(document.querySelector('[data-consent="problem"]')?.textContent).toContain('frische Anmeldung');
     expect(assigned).toEqual([]);
   });

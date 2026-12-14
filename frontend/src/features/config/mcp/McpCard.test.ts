@@ -3,13 +3,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { restoreNotices } from '@glimstone/core';
-import { SignInReauthWindow } from '@glimstone/vue';
 import { createApp, h, nextTick } from 'vue';
 import WindowHost from '@/core/WindowHost.vue';
 import { winStack } from '@/core/windows';
 import { addMessages } from '@/i18n';
 import { reauthClient } from '@/signin/kit';
-import { reauthText } from '@/signin/words';
+import { askForPassword } from '@/signin/reauth';
 import { useUser } from '@/stores/user';
 import { withoutLayers } from '@/testing/layers';
 import de from '../de.json';
@@ -75,9 +74,11 @@ beforeEach(() => {
   askPassword = true;
   vi.stubGlobal('fetch', vi.fn(server));
 });
+let stopAsking = () => {};
 let app: ReturnType<typeof createApp> | undefined;
 afterEach(() => {
   reauthClient.reauth.cancel();
+  stopAsking();
   app?.unmount();
   winStack.splice(0);
   document.body.innerHTML = '';
@@ -91,11 +92,14 @@ const settle = async () => {
 };
 async function mount(role = 'user') {
   useUser().me = { name: 'jdp', full: 'jdp', role };
-  app = createApp({ render: () => [h(McpCard), h(WindowHost), h(SignInReauthWindow, { api: reauthClient, text: reauthText() })] });
+  stopAsking = askForPassword(reauthClient.reauth, () => 'jdp');
+  app = createApp({ render: () => [h(McpCard), h(WindowHost)] });
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
 }
 const q = <T extends Element = HTMLElement>(sel: string) => document.querySelector<T>(sel);
+// The password question is the house window with the password field.
+const passwordWin = () => document.querySelector('#reauth-password')?.closest<HTMLElement>('.win') ?? null;
 const click = async (el: Element | null) => {
   (el as HTMLElement).click();
   await settle();
@@ -109,8 +113,8 @@ const type = async (sel: string, text: string) => {
   await settle();
 };
 async function confirmPassword(password: string) {
-  await type('[data-glim="SignInReauthWindow"] input[type="password"]', password);
-  await click(q('[data-signin-reauth="confirm"]'));
+  await type('#reauth-password', password);
+  await click(passwordWin()!.querySelector('.glim-btn--accent'));
 }
 const cardTitles = () => [...document.querySelectorAll('.glim-notch-card > h2')].map((x) => x.textContent?.trim());
 
@@ -154,11 +158,11 @@ describe('the MCP server card', () => {
     expect(sent).toEqual([]);
     await click(primary());
     await confirmPassword('falsch');
-    expect(q('[data-glim="SignInReauthWindow"]')?.textContent).toContain('Das Passwort stimmt nicht');
+    expect(passwordWin()?.textContent).toContain('Das Passwort stimmt nicht');
     await confirmPassword('geheim');
     const write = { method: 'PATCH', path: '/mcp/keys/a0000000000000000000000000000000', body: { canWrite: true } };
     expect(sent.filter((x) => x.method === 'PATCH')).toEqual([write, write]);
-    expect(q('[data-glim="SignInReauthWindow"]')).toBeNull();
+    expect(passwordWin()).toBeNull();
     expect(winStack).toHaveLength(0);
   });
 
@@ -175,7 +179,7 @@ describe('the MCP server card', () => {
     await mount();
     await click(q('[data-mcp="write"]'));
     await click(primary());
-    expect(q('[data-glim="SignInReauthWindow"]')).toBeNull();
+    expect(passwordWin()).toBeNull();
     expect(winStack).toHaveLength(1);
   });
 
