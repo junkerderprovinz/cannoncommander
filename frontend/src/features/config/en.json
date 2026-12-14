@@ -298,7 +298,7 @@
     "write": "Write", "writeTip": "With writing on, the assistant creates folders, copies, moves, renames, moves to the trash and restores from it. Every change is a job you can undo, and nothing is ever deleted for good. At most {perCall} entries per call and {perHour} per hour.",
     "callsToday": { "one": "{n} call today", "other": "{n} calls today" }, "rotatedAt": "Replaced on {date}.", "createdAt": "Made on {date}.",
     "unusable": "No longer valid", "unusableTip": "The server's signing key has changed, so this key no longer fits. Replace it and enter the new one in your client.",
-    "rename": "Rename", "renamed": "Name saved", "namePh": "e.g. Claude Code on the laptop", "needName": "Give the key a name",
+    "rename": "Rename", "renamed": "Name saved", "renameHead": "A new name for the key", "renameSub": "The name tells you where the key is in use. The key itself stays the same.", "namePh": "e.g. Claude Code on the laptop", "needName": "Give the key a name",
     "replace": "Replace", "replaced": "Key {name} replaced", "revoked": "Key {name} revoked",
     "revokeAsk": "Revoke {name}?", "revokeSub": "The key stops working, but jobs it started keep its name.", "purgeAsk": "Remove {name}?", "purgeSub": "The key leaves the list together with its log.", "writeHead": "Let {name} write?", "writeSub": "You can undo every change, and nothing is ever deleted for good.", "replaceAsk": "Replace the key for {name}?", "replaceSub": "The old one stops working at once, so enter the new one in every client that uses it.",
     "revokedList": { "one": "{n} revoked key", "other": "{n} revoked keys" }, "revokedAt": "Revoked on {date}",

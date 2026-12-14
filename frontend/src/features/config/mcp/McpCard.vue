@@ -21,10 +21,10 @@ import ClientMark from './ClientMark.vue';
 import ClientWin from './ClientWin.vue';
 import { clientById, type McpClient } from './clients';
 import LogWin from './LogWin.vue';
-import NameWin from './NameWin.vue';
 import OAuthRows from './OAuthRows.vue';
 import PickWin from './PickWin.vue';
 import ProofWin from './ProofWin.vue';
+import { renameKey } from './rename';
 import { mcpUrl } from './snippets';
 import { emptyArt } from '@/ui/art/empty';
 
@@ -98,10 +98,7 @@ function replace(k: McpKey) {
     done: () => { toast(c('mcp.replaced', { name: k.label })); void load(); },
   });
 }
-const rename = (k: McpKey) => win({
-  title: c('mcp.rename'), body: NameWin,
-  props: { name: k.label, save: async (label: string) => { await mcp.update(k.id, { label }); toast(c('mcp.renamed')); await load(); } },
-});
+const rename = (k: McpKey) => renameKey(k, async (label) => { await mcp.update(k.id, { label }); toast(c('mcp.renamed')); await load(); });
 const log = (k: McpKey) => win({ title: k.label, house: 'tool', body: LogWin, props: { k } });
 const logAction = (k: McpKey) => rowAction([c('mcp.log'), 'IconLog', () => log(k)]);
 // A key that came through OAuth keeps its name and cannot be replaced, only revoked.
