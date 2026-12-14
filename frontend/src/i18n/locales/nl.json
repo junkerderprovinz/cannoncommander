@@ -3174,8 +3174,8 @@
     "conflictStep": "Naam {at} van {n}.",
     "conflictFile": "Het doel is {dest}. Wat moet er met het bestand gebeuren?",
     "conflictDir": "Het doel is {dest}. Wat moet er met de map gebeuren?",
-    "bothFile": "‘Vervangen’ overschrijft het bestaande bestand. ‘Allebei houden’ slaat het nieuwe op als {both}.",
-    "bothDir": "‘Vervangen’ voegt de twee mappen samen. ‘Allebei houden’ slaat de nieuwe op als {both}.",
+    "bothFile": "‘Vervangen’ overschrijft het bestaande bestand. ‘Allebei houden’ zet het nieuwe ernaast, met een nummer in de naam.",
+    "bothDir": "‘Vervangen’ voegt de twee mappen samen. ‘Allebei houden’ zet de nieuwe ernaast, met een nummer in de naam.",
     "forRest": {
       "one": "Hetzelfde voor nog {n} naam",
       "other": "Hetzelfde voor de overige {n} namen"

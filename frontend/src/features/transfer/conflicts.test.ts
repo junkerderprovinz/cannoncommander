@@ -113,7 +113,7 @@ describe('the body of the conflict window', () => {
     mount([conflict('a.mkv'), conflict('b.mkv'), conflict('c.mkv')], 1);
     expect(text('.house-head')).toBe('b.mkv gibt es im Ziel schon');
     expect(text('.house-sub')).toBe('2 von 3 Namen. Ziel ist /mnt/user/filme. Was soll mit der Datei passieren?');
-    expect(text('.house-hint')).toBe('Ersetzen überschreibt die vorhandene Datei. Beide behalten legt die neue als b (1).mkv ab.');
+    expect(text('.house-hint')).toBe('Ersetzen überschreibt die vorhandene Datei. Beide behalten legt die neue mit einer Nummer im Namen daneben ab.');
   });
 
   it('leaves the count out for a single name', () => {
@@ -124,7 +124,7 @@ describe('the body of the conflict window', () => {
   it('says what Ersetzen does to a folder', () => {
     mount([folder('album')], 0);
     expect(text('.house-sub')).toBe('Ziel ist /mnt/user/filme. Was soll mit dem Ordner passieren?');
-    expect(text('.house-hint')).toBe('Ersetzen führt beide Ordner zusammen. Beide behalten legt den neuen als album (1) ab.');
+    expect(text('.house-hint')).toBe('Ersetzen führt beide Ordner zusammen. Beide behalten legt den neuen mit einer Nummer im Namen daneben ab.');
   });
 
   it('puts the new and the existing version side by side and calls out the larger and the newer one', () => {

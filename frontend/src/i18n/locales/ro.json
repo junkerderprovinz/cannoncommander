@@ -3273,8 +3273,8 @@
     "conflictStep": "Numele {at} din {n}.",
     "conflictFile": "Destinația este {dest}. Ce să se întâmple cu fișierul?",
     "conflictDir": "Destinația este {dest}. Ce să se întâmple cu dosarul?",
-    "bothFile": "„Înlocuiește” suprascrie fișierul existent. „Păstrează ambele” salvează fișierul nou ca {both}.",
-    "bothDir": "„Înlocuiește” unește cele două dosare. „Păstrează ambele” salvează dosarul nou ca {both}.",
+    "bothFile": "„Înlocuiește” suprascrie fișierul existent. „Păstrează ambele” pune fișierul nou alături, cu un număr în nume.",
+    "bothDir": "„Înlocuiește” unește cele două dosare. „Păstrează ambele” pune dosarul nou alături, cu un număr în nume.",
     "forRest": {
       "one": "La fel pentru încă {n} nume",
       "few": "La fel pentru celelalte {n} nume",

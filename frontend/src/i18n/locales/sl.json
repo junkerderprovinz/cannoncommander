@@ -3372,8 +3372,8 @@
     "conflictStep": "Ime {at} od {n}.",
     "conflictFile": "Cilj je {dest}. Kaj naj se zgodi z datoteko?",
     "conflictDir": "Cilj je {dest}. Kaj naj se zgodi z mapo?",
-    "bothFile": "»Zamenjaj« prepiše obstoječo datoteko. »Obdrži obe« shrani novo kot {both}.",
-    "bothDir": "»Zamenjaj« združi obe mapi. »Obdrži obe« shrani novo kot {both}.",
+    "bothFile": "»Zamenjaj« prepiše obstoječo datoteko. »Obdrži obe« shrani novo poleg s številko v imenu.",
+    "bothDir": "»Zamenjaj« združi obe mapi. »Obdrži obe« shrani novo poleg s številko v imenu.",
     "forRest": {
       "one": "Enako za {n} preostalo ime",
       "two": "Enako za {n} preostali imeni",

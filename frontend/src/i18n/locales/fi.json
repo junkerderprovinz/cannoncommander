@@ -3174,8 +3174,8 @@
     "conflictStep": "Nimi {at}/{n}.",
     "conflictFile": "Kohde on {dest}. Mitä tiedostolle tehdään?",
     "conflictDir": "Kohde on {dest}. Mitä kansiolle tehdään?",
-    "bothFile": "”Korvaa” kirjoittaa olemassa olevan tiedoston päälle. ”Säilytä molemmat” tallentaa uuden nimellä {both}.",
-    "bothDir": "”Korvaa” yhdistää kansiot. ”Säilytä molemmat” tallentaa uuden nimellä {both}.",
+    "bothFile": "”Korvaa” kirjoittaa olemassa olevan tiedoston päälle. ”Säilytä molemmat” tallentaa uuden sen viereen numero nimessä.",
+    "bothDir": "”Korvaa” yhdistää kansiot. ”Säilytä molemmat” tallentaa uuden sen viereen numero nimessä.",
     "forRest": {
       "one": "Sama myös {n} seuraavalle nimelle",
       "other": "Sama myös jäljellä oleville {n} nimelle"

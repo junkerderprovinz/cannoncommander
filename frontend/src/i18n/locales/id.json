@@ -3075,8 +3075,8 @@
     "conflictStep": "Nama {at} dari {n}.",
     "conflictFile": "Tujuannya {dest}. Mau diapakan berkas ini?",
     "conflictDir": "Tujuannya {dest}. Mau diapakan folder ini?",
-    "bothFile": "\"Ganti\" menimpa berkas yang sudah ada. \"Simpan keduanya\" menyimpan yang baru sebagai {both}.",
-    "bothDir": "\"Ganti\" menggabungkan kedua folder. \"Simpan keduanya\" menyimpan yang baru sebagai {both}.",
+    "bothFile": "\"Ganti\" menimpa berkas yang sudah ada. \"Simpan keduanya\" menaruh yang baru di sebelahnya dengan angka di namanya.",
+    "bothDir": "\"Ganti\" menggabungkan kedua folder. \"Simpan keduanya\" menaruh yang baru di sebelahnya dengan angka di namanya.",
     "forRest": {
       "other": "Sama untuk {n} nama sisanya"
     },

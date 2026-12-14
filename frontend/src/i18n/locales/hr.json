@@ -3273,8 +3273,8 @@
     "conflictStep": "Naziv {at} od {n}.",
     "conflictFile": "Odredište je {dest}. Što učiniti s datotekom?",
     "conflictDir": "Odredište je {dest}. Što učiniti s mapom?",
-    "bothFile": "„Zamijeni” prepisuje postojeću datoteku. „Zadrži obje” sprema novu kao {both}.",
-    "bothDir": "„Zamijeni” spaja obje mape. „Zadrži obje” sprema novu kao {both}.",
+    "bothFile": "„Zamijeni” prepisuje postojeću datoteku. „Zadrži obje” sprema novu pokraj nje s brojem u nazivu.",
+    "bothDir": "„Zamijeni” spaja obje mape. „Zadrži obje” sprema novu pokraj nje s brojem u nazivu.",
     "forRest": {
       "one": "Isto i za {n} preostali naziv",
       "few": "Isto i za {n} preostala naziva",

@@ -11,7 +11,6 @@ import { split } from '@/files/paths';
 import { plural, t } from '@/i18n';
 import HouseBody from '@/ui/house/HouseBody.vue';
 import { end } from '@/ui/house/scenes';
-import { freeName } from '@/ui/tools';
 
 const props = defineProps<{ conflicts: JobConflict[]; dest: string; st: { at: number; all: boolean }; later?: boolean; close?: () => void }>();
 const c = computed(() => props.conflicts[props.st.at]!);
@@ -24,7 +23,7 @@ const sub = computed(() => [
   ...(props.conflicts.length > 1 ? [t('transfer.conflictStep', { at: props.st.at + 1, n: props.conflicts.length })] : []),
   t(dirs.value ? 'transfer.conflictDir' : 'transfer.conflictFile', { dest: props.dest }),
 ].join(' '));
-const hint = computed(() => t(dirs.value ? 'transfer.bothDir' : 'transfer.bothFile', { both: freeName(new Set([name.value]), name.value) }));
+const hint = computed(() => t(dirs.value ? 'transfer.bothDir' : 'transfer.bothFile'));
 
 const newer = (a: ConflictSide, b: ConflictSide) => Date.parse(a.mtime) > Date.parse(b.mtime) + 60000;
 const size = (n: ConflictSide) => (n.dir ? plural(n.entries ?? 0, 'transfer.entries') + ' · ' : '') + (fmtSize(n.size) || '0 B');

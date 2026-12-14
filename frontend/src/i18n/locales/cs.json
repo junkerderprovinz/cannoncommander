@@ -3372,8 +3372,8 @@
     "conflictStep": "Název {at} z {n}.",
     "conflictFile": "Cíl je {dest}. Co se má stát se souborem?",
     "conflictDir": "Cíl je {dest}. Co se má stát se složkou?",
-    "bothFile": "„Nahradit“ přepíše stávající soubor. „Ponechat oba“ uloží nový jako {both}.",
-    "bothDir": "„Nahradit“ sloučí obě složky. „Ponechat oba“ uloží novou jako {both}.",
+    "bothFile": "„Nahradit“ přepíše stávající soubor. „Ponechat oba“ uloží nový vedle s číslem v názvu.",
+    "bothDir": "„Nahradit“ sloučí obě složky. „Ponechat oba“ uloží novou vedle s číslem v názvu.",
     "forRest": {
       "one": "Stejně i pro {n} další název",
       "few": "Stejně i pro {n} další názvy",

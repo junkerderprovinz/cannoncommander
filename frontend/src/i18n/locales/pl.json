@@ -3372,8 +3372,8 @@
     "conflictStep": "Nazwa {at} z {n}.",
     "conflictFile": "Miejsce docelowe to {dest}. Co zrobić z plikiem?",
     "conflictDir": "Miejsce docelowe to {dest}. Co zrobić z folderem?",
-    "bothFile": "„Zastąp” nadpisuje istniejący plik. „Zachowaj oba” zapisuje nowy jako {both}.",
-    "bothDir": "„Zastąp” scala oba foldery. „Zachowaj oba” zapisuje nowy jako {both}.",
+    "bothFile": "„Zastąp” nadpisuje istniejący plik. „Zachowaj oba” zapisuje nowy obok, z numerem w nazwie.",
+    "bothDir": "„Zastąp” scala oba foldery. „Zachowaj oba” zapisuje nowy obok, z numerem w nazwie.",
     "forRest": {
       "one": "Tak samo dla {n} pozostałej nazwy",
       "few": "Tak samo dla {n} pozostałych nazw",

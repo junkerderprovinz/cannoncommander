@@ -3174,8 +3174,8 @@
     "conflictStep": "Ad {at}/{n}.",
     "conflictFile": "Hedef {dest}. Dosyaya ne olsun?",
     "conflictDir": "Hedef {dest}. Klasöre ne olsun?",
-    "bothFile": "\"Değiştir\" var olan dosyanın üzerine yazar. \"İkisini de tut\" yenisini {both} adıyla kaydeder.",
-    "bothDir": "\"Değiştir\" iki klasörü birleştirir. \"İkisini de tut\" yenisini {both} adıyla kaydeder.",
+    "bothFile": "\"Değiştir\" var olan dosyanın üzerine yazar. \"İkisini de tut\" yenisini adına bir numara ekleyerek yanına koyar.",
+    "bothDir": "\"Değiştir\" iki klasörü birleştirir. \"İkisini de tut\" yenisini adına bir numara ekleyerek yanına koyar.",
     "forRest": {
       "one": "Sonraki {n} ad için de aynısı",
       "other": "Kalan {n} ad için de aynısı"

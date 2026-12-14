@@ -3174,8 +3174,8 @@
     "conflictStep": "Nimi {at}/{n}.",
     "conflictFile": "Sihtkoht on {dest}. Mis failiga teha?",
     "conflictDir": "Sihtkoht on {dest}. Mis kaustaga teha?",
-    "bothFile": "„Asenda“ kirjutab olemasoleva faili üle. „Hoia mõlemad“ salvestab uue nimega {both}.",
-    "bothDir": "„Asenda“ ühendab kaks kausta. „Hoia mõlemad“ salvestab uue nimega {both}.",
+    "bothFile": "„Asenda“ kirjutab olemasoleva faili üle. „Hoia mõlemad“ paneb uue selle kõrvale, nimes number.",
+    "bothDir": "„Asenda“ ühendab kaks kausta. „Hoia mõlemad“ paneb uue selle kõrvale, nimes number.",
     "forRest": {
       "one": "Sama ka {n} järgmise nime puhul",
       "other": "Sama ka ülejäänud {n} nime puhul"

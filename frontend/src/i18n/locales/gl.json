@@ -3174,8 +3174,8 @@
     "conflictStep": "Nome {at} de {n}.",
     "conflictFile": "O destino é {dest}. Que queres facer co ficheiro?",
     "conflictDir": "O destino é {dest}. Que queres facer co cartafol?",
-    "bothFile": "«Substituír» sobrescribe o ficheiro que xa está. «Manter os dous» garda o novo como {both}.",
-    "bothDir": "«Substituír» xunta os dous cartafoles. «Manter os dous» garda o novo como {both}.",
+    "bothFile": "«Substituír» sobrescribe o ficheiro que xa está. «Manter os dous» pon o novo ao lado cun número no nome.",
+    "bothDir": "«Substituír» xunta os dous cartafoles. «Manter os dous» pon o novo ao lado cun número no nome.",
     "forRest": {
       "one": "O mesmo para {n} nome máis",
       "other": "O mesmo para os {n} nomes restantes"

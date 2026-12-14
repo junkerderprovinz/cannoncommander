@@ -3273,8 +3273,8 @@
     "conflictStep": "Nombre {at} de {n}.",
     "conflictFile": "El destino es {dest}. ¿Qué quieres hacer con el archivo?",
     "conflictDir": "El destino es {dest}. ¿Qué quieres hacer con la carpeta?",
-    "bothFile": "«Reemplazar» sobrescribe el archivo que ya está. «Conservar ambos» guarda el nuevo como {both}.",
-    "bothDir": "«Reemplazar» une las dos carpetas. «Conservar ambos» guarda la nueva como {both}.",
+    "bothFile": "«Reemplazar» sobrescribe el archivo que ya está. «Conservar ambos» pone el nuevo al lado con un número en el nombre.",
+    "bothDir": "«Reemplazar» une las dos carpetas. «Conservar ambos» pone la nueva al lado con un número en el nombre.",
     "forRest": {
       "one": "Lo mismo para {n} nombre más",
       "many": "Lo mismo para los {n} nombres restantes",

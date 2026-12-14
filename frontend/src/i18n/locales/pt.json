@@ -3273,8 +3273,8 @@
     "conflictStep": "Nome {at} de {n}.",
     "conflictFile": "O destino é {dest}. O que fazer com o ficheiro?",
     "conflictDir": "O destino é {dest}. O que fazer com a pasta?",
-    "bothFile": "«Substituir» escreve por cima do ficheiro existente. «Manter ambos» guarda o novo como {both}.",
-    "bothDir": "«Substituir» junta as duas pastas. «Manter ambos» guarda a nova como {both}.",
+    "bothFile": "«Substituir» escreve por cima do ficheiro existente. «Manter ambos» coloca o novo ao lado, com um número no nome.",
+    "bothDir": "«Substituir» junta as duas pastas. «Manter ambos» coloca a nova ao lado, com um número no nome.",
     "forRest": {
       "one": "O mesmo para mais {n} nome",
       "many": "O mesmo para os {n} nomes restantes",

@@ -3174,8 +3174,8 @@
     "conflictStep": "Nafn {at} af {n}.",
     "conflictFile": "Áfangastaðurinn er {dest}. Hvað á að gera við skrána?",
     "conflictDir": "Áfangastaðurinn er {dest}. Hvað á að gera við möppuna?",
-    "bothFile": "„Skipta út“ skrifar yfir skrána sem er þar. „Halda báðum“ vistar þá nýju sem {both}.",
-    "bothDir": "„Skipta út“ sameinar möppurnar tvær. „Halda báðum“ vistar þá nýju sem {both}.",
+    "bothFile": "„Skipta út“ skrifar yfir skrána sem er þar. „Halda báðum“ setur þá nýju við hliðina með tölu í nafninu.",
+    "bothDir": "„Skipta út“ sameinar möppurnar tvær. „Halda báðum“ setur þá nýju við hliðina með tölu í nafninu.",
     "forRest": {
       "one": "Eins fyrir {n} nafn í viðbót",
       "other": "Eins fyrir hin {n} nöfnin"

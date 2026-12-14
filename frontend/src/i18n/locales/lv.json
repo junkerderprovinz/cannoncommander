@@ -3273,8 +3273,8 @@
     "conflictStep": "Nosaukums {at} no {n}.",
     "conflictFile": "Galamērķis ir {dest}. Ko darīt ar failu?",
     "conflictDir": "Galamērķis ir {dest}. Ko darīt ar mapi?",
-    "bothFile": "“Aizstāt” pārraksta esošo failu. “Paturēt abus” saglabā jauno kā {both}.",
-    "bothDir": "“Aizstāt” apvieno abas mapes. “Paturēt abus” saglabā jauno kā {both}.",
+    "bothFile": "“Aizstāt” pārraksta esošo failu. “Paturēt abus” novieto jauno blakus ar numuru nosaukumā.",
+    "bothDir": "“Aizstāt” apvieno abas mapes. “Paturēt abus” novieto jauno blakus ar numuru nosaukumā.",
     "forRest": {
       "zero": "Tāpat arī atlikušajiem {n} nosaukumiem",
       "one": "Tāpat arī atlikušajam {n} nosaukumam",

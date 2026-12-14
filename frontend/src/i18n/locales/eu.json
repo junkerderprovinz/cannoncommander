@@ -3174,8 +3174,8 @@
     "conflictStep": "{at}/{n} izena.",
     "conflictFile": "Helburua {dest} da. Zer egin fitxategiarekin?",
     "conflictDir": "Helburua {dest} da. Zer egin karpetarekin?",
-    "bothFile": "«Ordeztu» aukerak dagoen fitxategia gainidazten du. «Gorde biak» aukerak berria {both} izenarekin gordetzen du.",
-    "bothDir": "«Ordeztu» aukerak bi karpetak bateratzen ditu. «Gorde biak» aukerak berria {both} izenarekin gordetzen du.",
+    "bothFile": "«Ordeztu» aukerak dagoen fitxategia gainidazten du. «Gorde biak» aukerak berria ondoan jartzen du, izenean zenbaki batekin.",
+    "bothDir": "«Ordeztu» aukerak bi karpetak bateratzen ditu. «Gorde biak» aukerak berria ondoan jartzen du, izenean zenbaki batekin.",
     "forRest": {
       "one": "Berdin hurrengo {n} izenarekin",
       "other": "Berdin gainerako {n} izenekin"

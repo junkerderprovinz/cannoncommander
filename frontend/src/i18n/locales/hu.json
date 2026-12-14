@@ -3174,8 +3174,8 @@
     "conflictStep": "Név: {at}/{n}.",
     "conflictFile": "A cél: {dest}. Mi legyen a fájllal?",
     "conflictDir": "A cél: {dest}. Mi legyen a mappával?",
-    "bothFile": "A „Csere” felülírja a meglévő fájlt. A „Mindkettő megtartása” {both} néven menti az újat.",
-    "bothDir": "A „Csere” egyesíti a két mappát. A „Mindkettő megtartása” {both} néven menti az újat.",
+    "bothFile": "A „Csere” felülírja a meglévő fájlt. A „Mindkettő megtartása” az újat mellé teszi, egy számmal a nevében.",
+    "bothDir": "A „Csere” egyesíti a két mappát. A „Mindkettő megtartása” az újat mellé teszi, egy számmal a nevében.",
     "forRest": {
       "one": "Ugyanígy a következő {n} névnél",
       "other": "Ugyanígy a maradék {n} névnél"

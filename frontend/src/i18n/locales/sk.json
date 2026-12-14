@@ -3372,8 +3372,8 @@
     "conflictStep": "Názov {at} z {n}.",
     "conflictFile": "Cieľ je {dest}. Čo sa má stať so súborom?",
     "conflictDir": "Cieľ je {dest}. Čo sa má stať s priečinkom?",
-    "bothFile": "„Nahradiť“ prepíše existujúci súbor. „Ponechať oba“ uloží nový ako {both}.",
-    "bothDir": "„Nahradiť“ zlúči oba priečinky. „Ponechať oba“ uloží nový ako {both}.",
+    "bothFile": "„Nahradiť“ prepíše existujúci súbor. „Ponechať oba“ uloží nový vedľa s číslom v názve.",
+    "bothDir": "„Nahradiť“ zlúči oba priečinky. „Ponechať oba“ uloží nový vedľa s číslom v názve.",
     "forRest": {
       "one": "Rovnako aj pre {n} ďalší názov",
       "few": "Rovnako aj pre {n} ďalšie názvy",

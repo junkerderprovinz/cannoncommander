@@ -3273,8 +3273,8 @@
     "conflictStep": "Nom {at} sur {n}.",
     "conflictFile": "La destination est {dest}. Que faire du fichier ?",
     "conflictDir": "La destination est {dest}. Que faire du dossier ?",
-    "bothFile": "« Remplacer » écrase le fichier existant. « Garder les deux » enregistre le nouveau sous {both}.",
-    "bothDir": "« Remplacer » fusionne les deux dossiers. « Garder les deux » enregistre le nouveau sous {both}.",
+    "bothFile": "« Remplacer » écrase le fichier existant. « Garder les deux » place le nouveau à côté, avec un numéro dans son nom.",
+    "bothDir": "« Remplacer » fusionne les deux dossiers. « Garder les deux » place le nouveau à côté, avec un numéro dans son nom.",
     "forRest": {
       "one": "Pareil pour {n} autre nom",
       "many": "Pareil pour les {n} autres noms",

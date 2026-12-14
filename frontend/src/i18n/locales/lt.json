@@ -3372,8 +3372,8 @@
     "conflictStep": "Pavadinimas {at} iš {n}.",
     "conflictFile": "Paskirtis: {dest}. Ką daryti su failu?",
     "conflictDir": "Paskirtis: {dest}. Ką daryti su aplanku?",
-    "bothFile": "„Pakeisti“ perrašo esamą failą. „Palikti abu“ įrašo naująjį kaip {both}.",
-    "bothDir": "„Pakeisti“ sujungia abu aplankus. „Palikti abu“ įrašo naująjį kaip {both}.",
+    "bothFile": "„Pakeisti“ perrašo esamą failą. „Palikti abu“ padeda naująjį šalia su numeriu pavadinime.",
+    "bothDir": "„Pakeisti“ sujungia abu aplankus. „Palikti abu“ padeda naująjį šalia su numeriu pavadinime.",
     "forRest": {
       "one": "Taip pat ir likusiam {n} pavadinimui",
       "few": "Taip pat ir likusiems {n} pavadinimams",

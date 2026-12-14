@@ -3075,8 +3075,8 @@
     "conflictStep": "Nama {at} daripada {n}.",
     "conflictFile": "Sasarannya {dest}. Apa yang patut dibuat dengan fail ini?",
     "conflictDir": "Sasarannya {dest}. Apa yang patut dibuat dengan folder ini?",
-    "bothFile": "\"Ganti\" menulis ganti fail yang sedia ada. \"Simpan kedua-duanya\" menyimpan yang baharu sebagai {both}.",
-    "bothDir": "\"Ganti\" menggabungkan kedua-dua folder. \"Simpan kedua-duanya\" menyimpan yang baharu sebagai {both}.",
+    "bothFile": "\"Ganti\" menulis ganti fail yang sedia ada. \"Simpan kedua-duanya\" meletakkan yang baharu di sebelahnya dengan nombor pada namanya.",
+    "bothDir": "\"Ganti\" menggabungkan kedua-dua folder. \"Simpan kedua-duanya\" meletakkan yang baharu di sebelahnya dengan nombor pada namanya.",
     "forRest": {
       "other": "Sama untuk {n} nama yang tinggal"
     },

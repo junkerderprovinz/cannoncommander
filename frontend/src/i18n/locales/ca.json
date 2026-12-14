@@ -3273,8 +3273,8 @@
     "conflictStep": "Nom {at} de {n}.",
     "conflictFile": "La destinació és {dest}. Què vols fer amb el fitxer?",
     "conflictDir": "La destinació és {dest}. Què vols fer amb la carpeta?",
-    "bothFile": "«Substitueix» sobreescriu el fitxer que hi ha. «Conserva els dos» desa el nou com a {both}.",
-    "bothDir": "«Substitueix» fusiona les dues carpetes. «Conserva els dos» desa la nova com a {both}.",
+    "bothFile": "«Substitueix» sobreescriu el fitxer que hi ha. «Conserva els dos» posa el nou al costat amb un número al nom.",
+    "bothDir": "«Substitueix» fusiona les dues carpetes. «Conserva els dos» posa la nova al costat amb un número al nom.",
     "forRest": {
       "one": "El mateix per a {n} nom més",
       "many": "El mateix per als {n} noms restants",

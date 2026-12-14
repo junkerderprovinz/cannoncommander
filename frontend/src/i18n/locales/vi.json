@@ -3075,8 +3075,8 @@
     "conflictStep": "Tên {at}/{n}.",
     "conflictFile": "Đích là {dest}. Bạn muốn làm gì với tệp này?",
     "conflictDir": "Đích là {dest}. Bạn muốn làm gì với thư mục này?",
-    "bothFile": "“Thay thế” ghi đè tệp đang có. “Giữ cả hai” lưu tệp mới thành {both}.",
-    "bothDir": "“Thay thế” gộp hai thư mục lại. “Giữ cả hai” lưu thư mục mới thành {both}.",
+    "bothFile": "“Thay thế” ghi đè tệp đang có. “Giữ cả hai” đặt tệp mới bên cạnh, thêm một số vào tên.",
+    "bothDir": "“Thay thế” gộp hai thư mục lại. “Giữ cả hai” đặt thư mục mới bên cạnh, thêm một số vào tên.",
     "forRest": {
       "other": "Làm tương tự cho {n} tên còn lại"
     },

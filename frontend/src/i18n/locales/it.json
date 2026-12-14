@@ -3273,8 +3273,8 @@
     "conflictStep": "Nome {at} di {n}.",
     "conflictFile": "La destinazione è {dest}. Cosa fare con il file?",
     "conflictDir": "La destinazione è {dest}. Cosa fare con la cartella?",
-    "bothFile": "«Sostituisci» sovrascrive il file esistente. «Mantieni entrambi» salva il nuovo come {both}.",
-    "bothDir": "«Sostituisci» unisce le due cartelle. «Mantieni entrambi» salva la nuova come {both}.",
+    "bothFile": "«Sostituisci» sovrascrive il file esistente. «Mantieni entrambi» mette il nuovo accanto, con un numero nel nome.",
+    "bothDir": "«Sostituisci» unisce le due cartelle. «Mantieni entrambi» mette la nuova accanto, con un numero nel nome.",
     "forRest": {
       "one": "Lo stesso per {n} altro nome",
       "many": "Lo stesso per gli altri {n} nomi",

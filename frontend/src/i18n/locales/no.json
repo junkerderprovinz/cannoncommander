@@ -3174,8 +3174,8 @@
     "conflictStep": "Navn {at} av {n}.",
     "conflictFile": "Målet er {dest}. Hva skal skje med filen?",
     "conflictDir": "Målet er {dest}. Hva skal skje med mappen?",
-    "bothFile": "«Erstatt» overskriver filen som ligger der. «Behold begge» lagrer den nye som {both}.",
-    "bothDir": "«Erstatt» slår sammen de to mappene. «Behold begge» lagrer den nye som {both}.",
+    "bothFile": "«Erstatt» overskriver filen som ligger der. «Behold begge» legger den nye ved siden av med et tall i navnet.",
+    "bothDir": "«Erstatt» slår sammen de to mappene. «Behold begge» legger den nye ved siden av med et tall i navnet.",
     "forRest": {
       "one": "Det samme for {n} navn til",
       "other": "Det samme for de {n} andre navnene"
