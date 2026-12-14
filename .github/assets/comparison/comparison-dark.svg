@@ -1,0 +1,477 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="2270" viewBox="0 0 830 2270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+  <defs><g id="yes"><path d="M-6.5 0.5l4.2 4.2 8.8-9" fill="none" stroke="#3fb950" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g id="partly"><path d="M0-7.4L7.8 6.2H-7.8Z" fill="#d29922" stroke="#d29922" stroke-width="2.2" stroke-linejoin="round"/><rect x="-1.1" y="-3.2" width="2.2" height="5.2" rx="1.1" fill="#0d1117"/><circle cy="4.1" r="1.25" fill="#0d1117"/></g><g id="no"><path d="M-5.2-5.2L5.2 5.2M5.2-5.2L-5.2 5.2" stroke="#f85149" stroke-width="2.6" stroke-linecap="round"/></g><g id="unknown"><circle r="7.6" fill="none" stroke="#9198a1" stroke-width="1.6"/><path d="M-2.5-2.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.85-1.1 1.6v.3" fill="none" stroke="#9198a1" stroke-width="1.7" stroke-linecap="round"/><circle cy="4" r="1.1" fill="#9198a1"/></g><g id="yes-on"><path d="M-6.5 0.5l4.2 4.2 8.8-9" fill="none" stroke="#1a7f37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g id="partly-on"><path d="M0-7.4L7.8 6.2H-7.8Z" fill="#bf8700" stroke="#bf8700" stroke-width="2.2" stroke-linejoin="round"/><rect x="-1.1" y="-3.2" width="2.2" height="5.2" rx="1.1" fill="#FFE600"/><circle cy="4.1" r="1.25" fill="#FFE600"/></g><g id="no-on"><path d="M-5.2-5.2L5.2 5.2M5.2-5.2L-5.2 5.2" stroke="#cf222e" stroke-width="2.6" stroke-linecap="round"/></g><g id="unknown-on"><circle r="7.6" fill="none" stroke="#59636e" stroke-width="1.6"/><path d="M-2.5-2.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.85-1.1 1.6v.3" fill="none" stroke="#59636e" stroke-width="1.7" stroke-linecap="round"/><circle cy="4" r="1.1" fill="#59636e"/></g></defs>
+  <rect x="0" y="136" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="204" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="272" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="340" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="408" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="476" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="556" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="624" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="692" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="760" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="828" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="896" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="964" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1032" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1100" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1168" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1236" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1304" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1372" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1440" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1508" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1576" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1644" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1752" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1820" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1888" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="1956" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="2024" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="2092" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <rect x="0" y="2160" width="769.66" height="34" rx="6" fill="#151b23"/>
+  <clipPath id="pillar-lit"><polygon points="-1809.81,-1003.61 2561.42,-1003.61 -1809.81,3367.61"/></clipPath>
+  <rect x="347" y="127" width="65.61" height="2120" rx="14" fill="#1c222b"/>
+  <rect x="343" y="122" width="65.61" height="2120" rx="14" fill="#E9CF00"/>
+  <rect x="343" y="122" width="65.61" height="2120" rx="14" fill="#FFE600" clip-path="url(#pillar-lit)"/>
+  <circle cx="365.81" cy="2235" r="2.2" fill="#8a7a00"/>
+  <circle cx="375.81" cy="2235" r="2.2" fill="#8a7a00"/>
+  <circle cx="385.81" cy="2235" r="2.2" fill="#8a7a00"/>
+  <text transform="translate(377.81 116) rotate(-45)" font-size="14" font-weight="600" fill="#ffffff">CannonCommander</text>
+  <text transform="translate(449.42 116) rotate(-45)" font-size="14" fill="#ffffff">FileBrowser Quantum</text>
+  <text transform="translate(521.03 116) rotate(-45)" font-size="14" fill="#ffffff">File Browser</text>
+  <text transform="translate(592.64 116) rotate(-45)" font-size="14" fill="#ffffff">Filestash</text>
+  <text transform="translate(664.25 116) rotate(-45)" font-size="14" fill="#ffffff">Krusader</text>
+  <text transform="translate(735.86 116) rotate(-45)" font-size="14" fill="#ffffff">Windows Explorer</text>
+  <rect x="0" y="130" width="769.66" height="2" rx="1" fill="#ffffff"/>
+  <text transform="translate(10 157.4)" font-size="15" fill="#ffffff">Filesystem support</text>
+  <use href="#yes-on" x="375.81" y="153"/>
+  <use href="#yes" x="447.42" y="153"/>
+  <use href="#yes" x="519.03" y="153"/>
+  <use href="#yes" x="590.64" y="153"/>
+  <use href="#yes" x="662.25" y="153"/>
+  <use href="#yes" x="733.86" y="153"/>
+  <text transform="translate(10 191.4)" font-size="15" fill="#ffffff">Linux</text>
+  <use href="#yes-on" x="375.81" y="187"/>
+  <use href="#yes" x="447.42" y="187"/>
+  <use href="#yes" x="519.03" y="187"/>
+  <use href="#yes" x="590.64" y="187"/>
+  <use href="#yes" x="662.25" y="187"/>
+  <use href="#no" x="733.86" y="187"/>
+  <text transform="translate(10 225.4)" font-size="15" fill="#ffffff">Windows</text>
+  <use href="#yes-on" x="375.81" y="221"/>
+  <use href="#yes" x="447.42" y="221"/>
+  <use href="#yes" x="519.03" y="221"/>
+  <use href="#no" x="590.64" y="221"/>
+  <use href="#no" x="662.25" y="221"/>
+  <use href="#yes" x="733.86" y="221"/>
+  <text transform="translate(10 259.4)" font-size="15" fill="#ffffff">Mac</text>
+  <use href="#yes-on" x="375.81" y="255"/>
+  <use href="#yes" x="447.42" y="255"/>
+  <use href="#yes" x="519.03" y="255"/>
+  <use href="#no" x="590.64" y="255"/>
+  <use href="#no" x="662.25" y="255"/>
+  <use href="#no" x="733.86" y="255"/>
+  <text transform="translate(10 293.4)" font-size="15" fill="#ffffff">Self hostable</text>
+  <use href="#yes-on" x="375.81" y="289"/>
+  <use href="#yes" x="447.42" y="289"/>
+  <use href="#yes" x="519.03" y="289"/>
+  <use href="#yes" x="590.64" y="289"/>
+  <use href="#no" x="662.25" y="289"/>
+  <use href="#no" x="733.86" y="289"/>
+  <text transform="translate(10 327.4)" font-size="15" fill="#ffffff">Has stable release</text>
+  <use href="#yes-on" x="375.81" y="323"/>
+  <use href="#yes" x="447.42" y="323"/>
+  <use href="#yes" x="519.03" y="323"/>
+  <use href="#no" x="590.64" y="323"/>
+  <use href="#yes" x="662.25" y="323"/>
+  <use href="#yes" x="733.86" y="323"/>
+  <text transform="translate(10 361.4)" font-size="15" fill="#ffffff">S3 support</text>
+  <use href="#yes-on" x="375.81" y="357"/>
+  <use href="#no" x="447.42" y="357"/>
+  <use href="#no" x="519.03" y="357"/>
+  <use href="#yes" x="590.64" y="357"/>
+  <use href="#no" x="662.25" y="357"/>
+  <use href="#no" x="733.86" y="357"/>
+  <text transform="translate(10 395.4)" font-size="15" fill="#ffffff">WebDAV support</text>
+  <use href="#yes-on" x="375.81" y="391"/>
+  <use href="#yes" x="447.42" y="391"/>
+  <use href="#no" x="519.03" y="391"/>
+  <use href="#yes" x="590.64" y="391"/>
+  <use href="#yes" x="662.25" y="391"/>
+  <use href="#partly" x="733.86" y="391"/>
+  <text transform="translate(10 429.4)" font-size="15" fill="#ffffff">FTP support</text>
+  <use href="#yes-on" x="375.81" y="425"/>
+  <use href="#no" x="447.42" y="425"/>
+  <use href="#no" x="519.03" y="425"/>
+  <use href="#yes" x="590.64" y="425"/>
+  <use href="#yes" x="662.25" y="425"/>
+  <use href="#partly" x="733.86" y="425"/>
+  <text transform="translate(10 463.4)" font-size="15" fill="#ffffff">Dedicated docs site</text>
+  <use href="#yes-on" x="375.81" y="459"/>
+  <use href="#yes" x="447.42" y="459"/>
+  <use href="#no" x="519.03" y="459"/>
+  <use href="#yes" x="590.64" y="459"/>
+  <use href="#yes" x="662.25" y="459"/>
+  <use href="#partly" x="733.86" y="459"/>
+  <text transform="translate(10 497.4)" font-size="15" fill="#ffffff">Multiple sources at once</text>
+  <use href="#yes-on" x="375.81" y="493"/>
+  <use href="#yes" x="447.42" y="493"/>
+  <use href="#no" x="519.03" y="493"/>
+  <use href="#partly" x="590.64" y="493"/>
+  <use href="#yes" x="662.25" y="493"/>
+  <use href="#yes" x="733.86" y="493"/>
+  <text transform="translate(10 537.4)" font-size="15" fill="#ffffff">Has standalone binary</text>
+  <use href="#partly-on" x="375.81" y="533"/>
+  <use href="#yes" x="447.42" y="533"/>
+  <use href="#yes" x="519.03" y="533"/>
+  <use href="#partly" x="590.64" y="533"/>
+  <use href="#no" x="662.25" y="533"/>
+  <text x="733.86" y="529.48" text-anchor="middle" font-size="13" fill="#9198a1">part of</text>
+  <text x="733.86" y="545.48" text-anchor="middle" font-size="13" fill="#9198a1">Windows</text>
+  <text transform="translate(10 577.4)" font-size="15" fill="#ffffff">Rich media preview</text>
+  <use href="#yes-on" x="375.81" y="573"/>
+  <use href="#yes" x="447.42" y="573"/>
+  <use href="#yes" x="519.03" y="573"/>
+  <use href="#yes" x="590.64" y="573"/>
+  <use href="#partly" x="662.25" y="573"/>
+  <use href="#yes" x="733.86" y="573"/>
+  <text transform="translate(10 611.4)" font-size="15" fill="#ffffff">Upload files from the web</text>
+  <use href="#yes-on" x="375.81" y="607"/>
+  <use href="#yes" x="447.42" y="607"/>
+  <use href="#yes" x="519.03" y="607"/>
+  <use href="#yes" x="590.64" y="607"/>
+  <use href="#no" x="662.25" y="607"/>
+  <use href="#no" x="733.86" y="607"/>
+  <text transform="translate(10 645.4)" font-size="15" fill="#ffffff">Advanced search</text>
+  <use href="#yes-on" x="375.81" y="641"/>
+  <use href="#yes" x="447.42" y="641"/>
+  <use href="#partly" x="519.03" y="641"/>
+  <use href="#partly" x="590.64" y="641"/>
+  <use href="#yes" x="662.25" y="641"/>
+  <use href="#yes" x="733.86" y="641"/>
+  <text transform="translate(10 679.4)" font-size="15" fill="#ffffff">Indexed search</text>
+  <use href="#yes-on" x="375.81" y="675"/>
+  <use href="#yes" x="447.42" y="675"/>
+  <use href="#no" x="519.03" y="675"/>
+  <use href="#partly" x="590.64" y="675"/>
+  <use href="#partly" x="662.25" y="675"/>
+  <use href="#yes" x="733.86" y="675"/>
+  <text transform="translate(10 713.4)" font-size="15" fill="#ffffff">Content-aware search</text>
+  <use href="#yes-on" x="375.81" y="709"/>
+  <use href="#no" x="447.42" y="709"/>
+  <use href="#no" x="519.03" y="709"/>
+  <use href="#partly" x="590.64" y="709"/>
+  <use href="#yes" x="662.25" y="709"/>
+  <use href="#yes" x="733.86" y="709"/>
+  <text transform="translate(10 747.4)" font-size="15" fill="#ffffff">Custom job support</text>
+  <use href="#no-on" x="375.81" y="743"/>
+  <use href="#no" x="447.42" y="743"/>
+  <use href="#partly" x="519.03" y="743"/>
+  <use href="#yes" x="590.64" y="743"/>
+  <use href="#yes" x="662.25" y="743"/>
+  <use href="#no" x="733.86" y="743"/>
+  <text transform="translate(10 781.4)" font-size="15" fill="#ffffff">Multiple users</text>
+  <use href="#yes-on" x="375.81" y="777"/>
+  <use href="#yes" x="447.42" y="777"/>
+  <use href="#yes" x="519.03" y="777"/>
+  <use href="#yes" x="590.64" y="777"/>
+  <use href="#no" x="662.25" y="777"/>
+  <use href="#no" x="733.86" y="777"/>
+  <text transform="translate(10 815.4)" font-size="15" fill="#ffffff">Single sign-on support</text>
+  <use href="#yes-on" x="375.81" y="811"/>
+  <use href="#yes" x="447.42" y="811"/>
+  <use href="#partly" x="519.03" y="811"/>
+  <use href="#partly" x="590.64" y="811"/>
+  <use href="#no" x="662.25" y="811"/>
+  <use href="#no" x="733.86" y="811"/>
+  <text transform="translate(10 849.4)" font-size="15" fill="#ffffff">LDAP sign-on support</text>
+  <use href="#no-on" x="375.81" y="845"/>
+  <use href="#yes" x="447.42" y="845"/>
+  <use href="#no" x="519.03" y="845"/>
+  <use href="#partly" x="590.64" y="845"/>
+  <use href="#no" x="662.25" y="845"/>
+  <use href="#no" x="733.86" y="845"/>
+  <text transform="translate(10 883.4)" font-size="15" fill="#ffffff">Long-lived API key support</text>
+  <use href="#yes-on" x="375.81" y="879"/>
+  <use href="#yes" x="447.42" y="879"/>
+  <use href="#no" x="519.03" y="879"/>
+  <use href="#partly" x="590.64" y="879"/>
+  <use href="#no" x="662.25" y="879"/>
+  <use href="#no" x="733.86" y="879"/>
+  <text transform="translate(10 917.4)" font-size="15" fill="#ffffff">API documentation page</text>
+  <use href="#partly-on" x="375.81" y="913"/>
+  <use href="#yes" x="447.42" y="913"/>
+  <use href="#no" x="519.03" y="913"/>
+  <use href="#yes" x="590.64" y="913"/>
+  <use href="#no" x="662.25" y="913"/>
+  <use href="#partly" x="733.86" y="913"/>
+  <text transform="translate(10 951.4)" font-size="15" fill="#ffffff">Mobile app</text>
+  <use href="#no-on" x="375.81" y="947"/>
+  <use href="#no" x="447.42" y="947"/>
+  <use href="#no" x="519.03" y="947"/>
+  <use href="#no" x="590.64" y="947"/>
+  <use href="#no" x="662.25" y="947"/>
+  <use href="#no" x="733.86" y="947"/>
+  <text transform="translate(10 985.4)" font-size="15" fill="#ffffff">Open source</text>
+  <use href="#yes-on" x="375.81" y="981"/>
+  <use href="#yes" x="447.42" y="981"/>
+  <use href="#yes" x="519.03" y="981"/>
+  <use href="#yes" x="590.64" y="981"/>
+  <use href="#yes" x="662.25" y="981"/>
+  <use href="#no" x="733.86" y="981"/>
+  <text transform="translate(10 1019.4)" font-size="15" fill="#ffffff">Tags support</text>
+  <use href="#yes-on" x="375.81" y="1015"/>
+  <use href="#no" x="447.42" y="1015"/>
+  <use href="#no" x="519.03" y="1015"/>
+  <use href="#yes" x="590.64" y="1015"/>
+  <use href="#partly" x="662.25" y="1015"/>
+  <use href="#partly" x="733.86" y="1015"/>
+  <text transform="translate(10 1053.4)" font-size="15" fill="#ffffff">Shareable web links</text>
+  <use href="#yes-on" x="375.81" y="1049"/>
+  <use href="#yes" x="447.42" y="1049"/>
+  <use href="#yes" x="519.03" y="1049"/>
+  <use href="#yes" x="590.64" y="1049"/>
+  <use href="#no" x="662.25" y="1049"/>
+  <use href="#partly" x="733.86" y="1049"/>
+  <text transform="translate(10 1087.4)" font-size="15" fill="#ffffff">Event-based notifications</text>
+  <use href="#partly-on" x="375.81" y="1083"/>
+  <use href="#partly" x="447.42" y="1083"/>
+  <use href="#no" x="519.03" y="1083"/>
+  <use href="#yes" x="590.64" y="1083"/>
+  <use href="#no" x="662.25" y="1083"/>
+  <use href="#no" x="733.86" y="1083"/>
+  <text transform="translate(10 1121.4)" font-size="15" fill="#ffffff">Metrics</text>
+  <use href="#no-on" x="375.81" y="1117"/>
+  <use href="#no" x="447.42" y="1117"/>
+  <use href="#no" x="519.03" y="1117"/>
+  <use href="#partly" x="590.64" y="1117"/>
+  <use href="#no" x="662.25" y="1117"/>
+  <use href="#no" x="733.86" y="1117"/>
+  <text transform="translate(10 1155.4)" font-size="15" fill="#ffffff">File space quotas</text>
+  <use href="#no-on" x="375.81" y="1151"/>
+  <use href="#yes" x="447.42" y="1151"/>
+  <use href="#no" x="519.03" y="1151"/>
+  <use href="#partly" x="590.64" y="1151"/>
+  <use href="#no" x="662.25" y="1151"/>
+  <use href="#partly" x="733.86" y="1151"/>
+  <text transform="translate(10 1189.4)" font-size="15" fill="#ffffff">Text-based files editor</text>
+  <use href="#yes-on" x="375.81" y="1185"/>
+  <use href="#yes" x="447.42" y="1185"/>
+  <use href="#yes" x="519.03" y="1185"/>
+  <use href="#yes" x="590.64" y="1185"/>
+  <use href="#yes" x="662.25" y="1185"/>
+  <use href="#no" x="733.86" y="1185"/>
+  <text transform="translate(10 1223.4)" font-size="15" fill="#ffffff">Office file support</text>
+  <use href="#yes-on" x="375.81" y="1219"/>
+  <use href="#yes" x="447.42" y="1219"/>
+  <use href="#no" x="519.03" y="1219"/>
+  <use href="#yes" x="590.64" y="1219"/>
+  <use href="#no" x="662.25" y="1219"/>
+  <use href="#no" x="733.86" y="1219"/>
+  <text transform="translate(10 1257.4)" font-size="15" fill="#ffffff">Office file previews</text>
+  <use href="#yes-on" x="375.81" y="1253"/>
+  <use href="#yes" x="447.42" y="1253"/>
+  <use href="#no" x="519.03" y="1253"/>
+  <use href="#partly" x="590.64" y="1253"/>
+  <use href="#partly" x="662.25" y="1253"/>
+  <use href="#partly" x="733.86" y="1253"/>
+  <text transform="translate(10 1291.4)" font-size="15" fill="#ffffff">Themes</text>
+  <use href="#yes-on" x="375.81" y="1287"/>
+  <use href="#yes" x="447.42" y="1287"/>
+  <use href="#yes" x="519.03" y="1287"/>
+  <use href="#yes" x="590.64" y="1287"/>
+  <use href="#yes" x="662.25" y="1287"/>
+  <use href="#partly" x="733.86" y="1287"/>
+  <text transform="translate(10 1325.4)" font-size="15" fill="#ffffff">Branding support</text>
+  <use href="#no-on" x="375.81" y="1321"/>
+  <use href="#yes" x="447.42" y="1321"/>
+  <use href="#yes" x="519.03" y="1321"/>
+  <use href="#partly" x="590.64" y="1321"/>
+  <use href="#no" x="662.25" y="1321"/>
+  <use href="#no" x="733.86" y="1321"/>
+  <text transform="translate(10 1359.4)" font-size="15" fill="#ffffff">Activity log</text>
+  <use href="#yes-on" x="375.81" y="1355"/>
+  <use href="#yes" x="447.42" y="1355"/>
+  <use href="#no" x="519.03" y="1355"/>
+  <use href="#partly" x="590.64" y="1355"/>
+  <use href="#no" x="662.25" y="1355"/>
+  <use href="#no" x="733.86" y="1355"/>
+  <text transform="translate(10 1393.4)" font-size="15" fill="#ffffff">Comments support</text>
+  <use href="#no-on" x="375.81" y="1389"/>
+  <use href="#no" x="447.42" y="1389"/>
+  <use href="#no" x="519.03" y="1389"/>
+  <use href="#partly" x="590.64" y="1389"/>
+  <use href="#partly" x="662.25" y="1389"/>
+  <use href="#partly" x="733.86" y="1389"/>
+  <text transform="translate(10 1427.4)" font-size="15" fill="#ffffff">Trash support</text>
+  <use href="#yes-on" x="375.81" y="1423"/>
+  <use href="#no" x="447.42" y="1423"/>
+  <use href="#no" x="519.03" y="1423"/>
+  <use href="#partly" x="590.64" y="1423"/>
+  <use href="#yes" x="662.25" y="1423"/>
+  <use href="#yes" x="733.86" y="1423"/>
+  <text transform="translate(10 1461.4)" font-size="15" fill="#ffffff">Starred/pinned files</text>
+  <use href="#partly-on" x="375.81" y="1457"/>
+  <use href="#yes" x="447.42" y="1457"/>
+  <use href="#no" x="519.03" y="1457"/>
+  <use href="#partly" x="590.64" y="1457"/>
+  <use href="#partly" x="662.25" y="1457"/>
+  <use href="#yes" x="733.86" y="1457"/>
+  <text transform="translate(10 1495.4)" font-size="15" fill="#ffffff">Chromecast support</text>
+  <use href="#no-on" x="375.81" y="1491"/>
+  <use href="#no" x="447.42" y="1491"/>
+  <use href="#no" x="519.03" y="1491"/>
+  <use href="#yes" x="590.64" y="1491"/>
+  <use href="#no" x="662.25" y="1491"/>
+  <use href="#no" x="733.86" y="1491"/>
+  <text transform="translate(10 1529.4)" font-size="15" fill="#ffffff">Share collections of files</text>
+  <use href="#yes-on" x="375.81" y="1525"/>
+  <use href="#no" x="447.42" y="1525"/>
+  <use href="#no" x="519.03" y="1525"/>
+  <use href="#yes" x="590.64" y="1525"/>
+  <use href="#no" x="662.25" y="1525"/>
+  <use href="#no" x="733.86" y="1525"/>
+  <text transform="translate(10 1563.4)" font-size="15" fill="#ffffff">Can archive selected files</text>
+  <use href="#yes-on" x="375.81" y="1559"/>
+  <use href="#yes" x="447.42" y="1559"/>
+  <use href="#partly" x="519.03" y="1559"/>
+  <use href="#partly" x="590.64" y="1559"/>
+  <use href="#yes" x="662.25" y="1559"/>
+  <use href="#yes" x="733.86" y="1559"/>
+  <text transform="translate(10 1597.4)" font-size="15" fill="#ffffff">Can browse archive files</text>
+  <use href="#yes-on" x="375.81" y="1593"/>
+  <use href="#no" x="447.42" y="1593"/>
+  <use href="#no" x="519.03" y="1593"/>
+  <use href="#partly" x="590.64" y="1593"/>
+  <use href="#yes" x="662.25" y="1593"/>
+  <use href="#yes" x="733.86" y="1593"/>
+  <text transform="translate(10 1631.4)" font-size="15" fill="#ffffff">Can convert documents</text>
+  <use href="#no-on" x="375.81" y="1627"/>
+  <use href="#no" x="447.42" y="1627"/>
+  <use href="#no" x="519.03" y="1627"/>
+  <use href="#partly" x="590.64" y="1627"/>
+  <use href="#no" x="662.25" y="1627"/>
+  <use href="#no" x="733.86" y="1627"/>
+  <text transform="translate(10 1665.4)" font-size="15" fill="#ffffff">Can convert videos</text>
+  <use href="#no-on" x="375.81" y="1661"/>
+  <use href="#no" x="447.42" y="1661"/>
+  <use href="#no" x="519.03" y="1661"/>
+  <use href="#partly" x="590.64" y="1661"/>
+  <use href="#no" x="662.25" y="1661"/>
+  <use href="#no" x="733.86" y="1661"/>
+  <text transform="translate(10 1699.4)" font-size="15" fill="#ffffff">Can convert photos</text>
+  <use href="#no-on" x="375.81" y="1695"/>
+  <use href="#no" x="447.42" y="1695"/>
+  <use href="#no" x="519.03" y="1695"/>
+  <use href="#no" x="590.64" y="1695"/>
+  <use href="#no" x="662.25" y="1695"/>
+  <use href="#no" x="733.86" y="1695"/>
+  <text transform="translate(10 1740)" font-size="15" font-weight="600" fill="#ffffff">Commander features</text>
+  <text transform="translate(10 1773.4)" font-size="15" fill="#ffffff">Two-pane view</text>
+  <use href="#yes-on" x="375.81" y="1769"/>
+  <use href="#no" x="447.42" y="1769"/>
+  <use href="#no" x="519.03" y="1769"/>
+  <use href="#no" x="590.64" y="1769"/>
+  <use href="#yes" x="662.25" y="1769"/>
+  <use href="#no" x="733.86" y="1769"/>
+  <text transform="translate(10 1807.4)" font-size="15" fill="#ffffff">Tabs</text>
+  <use href="#yes-on" x="375.81" y="1803"/>
+  <use href="#no" x="447.42" y="1803"/>
+  <use href="#no" x="519.03" y="1803"/>
+  <use href="#no" x="590.64" y="1803"/>
+  <use href="#yes" x="662.25" y="1803"/>
+  <use href="#yes" x="733.86" y="1803"/>
+  <text transform="translate(10 1841.4)" font-size="15" fill="#ffffff">Function-key bar, keyboard first</text>
+  <use href="#yes-on" x="375.81" y="1837"/>
+  <use href="#partly" x="447.42" y="1837"/>
+  <use href="#partly" x="519.03" y="1837"/>
+  <use href="#partly" x="590.64" y="1837"/>
+  <use href="#yes" x="662.25" y="1837"/>
+  <use href="#partly" x="733.86" y="1837"/>
+  <text transform="translate(10 1875.4)" font-size="15" fill="#ffffff">Folder compare</text>
+  <use href="#yes-on" x="375.81" y="1871"/>
+  <use href="#no" x="447.42" y="1871"/>
+  <use href="#no" x="519.03" y="1871"/>
+  <use href="#no" x="590.64" y="1871"/>
+  <use href="#yes" x="662.25" y="1871"/>
+  <use href="#no" x="733.86" y="1871"/>
+  <text transform="translate(10 1909.4)" font-size="15" fill="#ffffff">Synchronized browsing</text>
+  <use href="#yes-on" x="375.81" y="1905"/>
+  <use href="#no" x="447.42" y="1905"/>
+  <use href="#no" x="519.03" y="1905"/>
+  <use href="#no" x="590.64" y="1905"/>
+  <use href="#yes" x="662.25" y="1905"/>
+  <use href="#no" x="733.86" y="1905"/>
+  <text transform="translate(10 1943.4)" font-size="15" fill="#ffffff">Batch rename with patterns</text>
+  <use href="#yes-on" x="375.81" y="1939"/>
+  <use href="#no" x="447.42" y="1939"/>
+  <use href="#no" x="519.03" y="1939"/>
+  <use href="#no" x="590.64" y="1939"/>
+  <use href="#partly" x="662.25" y="1939"/>
+  <use href="#partly" x="733.86" y="1939"/>
+  <text transform="translate(10 1977.4)" font-size="15" fill="#ffffff">Create and verify checksums</text>
+  <use href="#yes-on" x="375.81" y="1973"/>
+  <use href="#partly" x="447.42" y="1973"/>
+  <use href="#partly" x="519.03" y="1973"/>
+  <use href="#no" x="590.64" y="1973"/>
+  <use href="#yes" x="662.25" y="1973"/>
+  <use href="#no" x="733.86" y="1973"/>
+  <text transform="translate(10 2011.4)" font-size="15" fill="#ffffff">Quick look on the space bar</text>
+  <use href="#yes-on" x="375.81" y="2007"/>
+  <use href="#no" x="447.42" y="2007"/>
+  <use href="#no" x="519.03" y="2007"/>
+  <use href="#no" x="590.64" y="2007"/>
+  <use href="#partly" x="662.25" y="2007"/>
+  <use href="#no" x="733.86" y="2007"/>
+  <text transform="translate(10 2045.4)" font-size="15" fill="#ffffff">Choosable list columns</text>
+  <use href="#yes-on" x="375.81" y="2041"/>
+  <use href="#partly" x="447.42" y="2041"/>
+  <use href="#no" x="519.03" y="2041"/>
+  <use href="#no" x="590.64" y="2041"/>
+  <use href="#yes" x="662.25" y="2041"/>
+  <use href="#yes" x="733.86" y="2041"/>
+  <text transform="translate(10 2079.4)" font-size="15" fill="#ffffff">Thumbnail or gallery view</text>
+  <use href="#yes-on" x="375.81" y="2075"/>
+  <use href="#yes" x="447.42" y="2075"/>
+  <use href="#yes" x="519.03" y="2075"/>
+  <use href="#yes" x="590.64" y="2075"/>
+  <use href="#yes" x="662.25" y="2075"/>
+  <use href="#yes" x="733.86" y="2075"/>
+  <text transform="translate(10 2113.4)" font-size="15" fill="#ffffff">Command search</text>
+  <use href="#yes-on" x="375.81" y="2109"/>
+  <use href="#no" x="447.42" y="2109"/>
+  <use href="#no" x="519.03" y="2109"/>
+  <use href="#no" x="590.64" y="2109"/>
+  <use href="#yes" x="662.25" y="2109"/>
+  <use href="#no" x="733.86" y="2109"/>
+  <text transform="translate(10 2147.4)" font-size="15" fill="#ffffff">Duplicate finder</text>
+  <use href="#yes-on" x="375.81" y="2143"/>
+  <use href="#yes" x="447.42" y="2143"/>
+  <use href="#no" x="519.03" y="2143"/>
+  <use href="#no" x="590.64" y="2143"/>
+  <use href="#no" x="662.25" y="2143"/>
+  <use href="#no" x="733.86" y="2143"/>
+  <text transform="translate(10 2181.4)" font-size="15" fill="#ffffff">Disk usage view</text>
+  <use href="#yes-on" x="375.81" y="2177"/>
+  <use href="#yes" x="447.42" y="2177"/>
+  <use href="#partly" x="519.03" y="2177"/>
+  <use href="#no" x="590.64" y="2177"/>
+  <use href="#yes" x="662.25" y="2177"/>
+  <use href="#partly" x="733.86" y="2177"/>
+  <text transform="translate(10 2215.4)" font-size="15" fill="#ffffff">Unraid cache, array and share awareness</text>
+  <use href="#yes-on" x="375.81" y="2211"/>
+  <use href="#no" x="447.42" y="2211"/>
+  <use href="#no" x="519.03" y="2211"/>
+  <use href="#no" x="590.64" y="2211"/>
+  <use href="#no" x="662.25" y="2211"/>
+  <use href="#no" x="733.86" y="2211"/>
+  <use href="#yes" transform="translate(18 2257) scale(0.85)"/>
+  <text transform="translate(32 2262)" font-size="14" fill="#ffffff">yes</text>
+  <use href="#partly" transform="translate(86.61 2257) scale(0.85)"/>
+  <text transform="translate(100.61 2262)" font-size="14" fill="#ffffff">partly</text>
+  <use href="#no" transform="translate(172.19 2257) scale(0.85)"/>
+  <text transform="translate(186.19 2262)" font-size="14" fill="#ffffff">no</text>
+  <use href="#unknown" transform="translate(235.99 2257) scale(0.85)"/>
+  <text transform="translate(249.99 2262)" font-size="14" fill="#ffffff">undocumented</text>
+</svg>
