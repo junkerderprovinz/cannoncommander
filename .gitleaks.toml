@@ -2,9 +2,11 @@
 useDefault = true
 
 [allowlist]
-description = "Keyboard shortcuts in the prototype's action table and the app's texts"
+description = "Keyboard shortcuts in the app's texts, and the published CastleParcel test vectors"
 regexTarget = "line"
 regexes = [
   '''key: '(Strg|Alt|Umschalt)\+[^']*''',
   '''"key": "(Strg|Alt|Umschalt)\+[^"]*"''',
 ]
+# Known-answer vectors copied from CastleParcel, public keys of a test, not credentials.
+paths = ['''backend/internal/castleparcel/testdata/encryption-v2-vectors\.json''']
