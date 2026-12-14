@@ -138,14 +138,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Simpan",
     "folder": "Folder",
     "fileName": "Nama fail",
     "saveAs": "Simpan sebagai .{ext}",
     "noFiles": "Tiada fail di sini untuk dibuat checksum",
     "reading": "Membaca {n} daripada {total}",
-    "finished": "{algo} untuk {files} selesai",
     "copySum": "Salin checksum",
+    "madeFor": "Checksum untuk {files}",
+    "saveHint": "Simpan dalam fail supaya boleh menyemak fail dengannya nanti.",
     "saved": "Disimpan: {path}",
     "saveFailed": "Senarai tidak dapat disimpan: {error}",
     "sums": "Checksum",
@@ -156,9 +156,10 @@
     "fileExample": "/mnt/user/folder/fail.sha256",
     "pastePlaceholder": "Checksum dan nama fail, satu baris bagi setiap fail",
     "filesIn": "Fail berada dalam",
-    "result": "Keputusan",
     "pick": "Tampal checksum atau pilih fail",
     "check": "Semak",
+    "allMatch": "Semua fail tidak berubah",
+    "someOff": "Bukan semua fail sepadan",
     "noFile": "Fail ini tidak wujud",
     "noSums": "Tiada checksum ditemui",
     "okCount": {
@@ -2283,6 +2284,14 @@
       "testArchive": {
         "going": "Menguji",
         "stopped": "Ujian dihentikan"
+      },
+      "checksum": {
+        "going": "Mengira checksum",
+        "stopped": "Pengiraan dihentikan"
+      },
+      "verify": {
+        "going": "Menyemak",
+        "stopped": "Semakan dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",

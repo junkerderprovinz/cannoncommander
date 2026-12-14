@@ -24,7 +24,7 @@ export const inWindow = (j: Job) => winStack.some((w) => (w.body === JobBody || 
 
 // What a window that shows a job does once the job ended: its own buttons after a success, its own way to try again,
 // and whether the job may run on without it.
-export interface JobEnds { done?: FootButton[]; retry?: () => unknown; background?: boolean }
+export interface JobEnds { done?: () => FootButton[]; retry?: () => unknown; background?: boolean }
 
 export function jobFoot(j: Job, how: JobEnds = {}): FootButton[] {
   const jobs = useJobs();
@@ -40,7 +40,7 @@ export function jobFoot(j: Job, how: JobEnds = {}): FootButton[] {
     case 'paused':
       return [...going, { label: t('jobs.resume'), g: 'IconPlay', primary: true, run: keep(() => jobs.pause(now())) }];
     case 'done':
-      return how.done ?? [{ ...closeBtn(), primary: true }];
+      return how.done?.() ?? [{ ...closeBtn(), primary: true }];
     case 'failed':
     case 'cancelled':
       return [closeBtn(), { label: t('jobs.retry'), g: 'IconRefresh', primary: true, run: keep(how.retry ?? (() => jobs.retry(now()))) }];
@@ -61,7 +61,7 @@ export function footFollows(w: WinEntry, job: () => Job | undefined, how: JobEnd
 export function followJob(w: WinEntry, job: Job, route = w.props?.route as Route | undefined) {
   const jobs = useJobs();
   const now = () => jobs.find(job.id) ?? job;
-  const foot = (j: Job) => jobFoot(j, { done: [
+  const foot = (j: Job) => jobFoot(j, { done: () => [
     ...(opensTarget(j) ? [{ label: t('jobs.openTarget'), g: 'IconFolderOpen', run: () => { void usePanels().go(j.dest!); } }] : []),
     { ...closeBtn(), primary: true },
   ] });

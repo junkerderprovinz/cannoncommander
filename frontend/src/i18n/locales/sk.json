@@ -162,14 +162,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Uložiť",
     "folder": "Priečinok",
     "fileName": "Názov súboru",
     "saveAs": "Uložiť ako .{ext}",
     "noFiles": "Nie je tu žiadny súbor pre kontrolný súčet",
     "reading": "Čítanie {n} z {total}",
-    "finished": "{algo} pre {files} hotovo",
     "copySum": "Kopírovať kontrolný súčet",
+    "madeFor": "Kontrolné súčty pre {files}",
+    "saveHint": "Ulož ich do súboru, aby si podľa nich mohol súbory neskôr skontrolovať.",
     "saved": "Uložené: {path}",
     "saveFailed": "Zoznam sa nepodarilo uložiť: {error}",
     "sums": "Kontrolné súčty",
@@ -180,9 +180,10 @@
     "fileExample": "/mnt/user/priecinok/subory.sha256",
     "pastePlaceholder": "Kontrolný súčet a názov súboru, jeden riadok na súbor",
     "filesIn": "Súbory sú v",
-    "result": "Výsledok",
     "pick": "Vložte kontrolné súčty alebo vyberte súbor",
     "check": "Overiť",
+    "allMatch": "Všetky súbory sú bez zmeny",
+    "someOff": "Nie všetky súbory sedia",
     "noFile": "Tento súbor neexistuje",
     "noSums": "Nenašli sa žiadne kontrolné súčty",
     "okCount": {
@@ -2508,6 +2509,14 @@
       "testArchive": {
         "going": "Testuje sa",
         "stopped": "Test zastavený"
+      },
+      "checksum": {
+        "going": "Počítajú sa kontrolné súčty",
+        "stopped": "Výpočet zastavený"
+      },
+      "verify": {
+        "going": "Kontroluje sa",
+        "stopped": "Kontrola zastavená"
       },
       "paused": "Pozastavené",
       "waiting": "Čaká",

@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Opslaan",
     "folder": "Map",
     "fileName": "Bestandsnaam",
     "saveAs": "Opslaan als .{ext}",
     "noFiles": "Hier is geen bestand voor een controlesom",
     "reading": "{n} van {total} lezen",
-    "finished": "{algo} voor {files} klaar",
     "copySum": "Controlesom kopiëren",
+    "madeFor": "Controlesommen voor {files}",
+    "saveHint": "Sla ze op als bestand, dan kun je de bestanden er later mee controleren.",
     "saved": "Opgeslagen: {path}",
     "saveFailed": "De lijst kon niet worden opgeslagen: {error}",
     "sums": "Controlesommen",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/map/bestanden.sha256",
     "pastePlaceholder": "Controlesom en bestandsnaam, één regel per bestand",
     "filesIn": "Bestanden staan in",
-    "result": "Resultaat",
     "pick": "Plak controlesommen of kies een bestand",
     "check": "Controleren",
+    "allMatch": "Alle bestanden zijn ongewijzigd",
+    "someOff": "Niet alle bestanden kloppen",
     "noFile": "Dit bestand bestaat niet",
     "noSums": "Geen controlesommen gevonden",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Bezig met testen",
         "stopped": "Test gestopt"
+      },
+      "checksum": {
+        "going": "Bezig met controlesommen berekenen",
+        "stopped": "Berekenen gestopt"
+      },
+      "verify": {
+        "going": "Bezig met controleren",
+        "stopped": "Controle gestopt"
       },
       "paused": "Gepauzeerd",
       "waiting": "Wacht",

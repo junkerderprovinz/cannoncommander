@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Guardar",
     "folder": "Carpeta",
     "fileName": "Nombre de archivo",
     "saveAs": "Guardar como .{ext}",
     "noFiles": "Aquí no hay ningún archivo para una suma de verificación",
     "reading": "Leyendo {n} de {total}",
-    "finished": "{algo} para {files} listo",
     "copySum": "Copiar suma de verificación",
+    "madeFor": "Sumas de verificación de {files}",
+    "saveHint": "Guárdalas en un archivo para comprobar los archivos más adelante.",
     "saved": "Guardado: {path}",
     "saveFailed": "No se pudo guardar la lista: {error}",
     "sums": "Sumas de verificación",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/carpeta/archivos.sha256",
     "pastePlaceholder": "Suma de verificación y nombre de archivo, una línea por archivo",
     "filesIn": "Los archivos están en",
-    "result": "Resultado",
     "pick": "Pega sumas de verificación o elige un archivo",
     "check": "Comprobar",
+    "allMatch": "Ningún archivo ha cambiado",
+    "someOff": "No todos los archivos coinciden",
     "noFile": "Este archivo no existe",
     "noSums": "No se encontraron sumas de verificación",
     "okCount": {
@@ -2433,6 +2434,14 @@
       "testArchive": {
         "going": "Probando",
         "stopped": "Prueba detenida"
+      },
+      "checksum": {
+        "going": "Calculando sumas de verificación",
+        "stopped": "Cálculo detenido"
+      },
+      "verify": {
+        "going": "Comprobando",
+        "stopped": "Comprobación detenida"
       },
       "paused": "En pausa",
       "waiting": "En espera",

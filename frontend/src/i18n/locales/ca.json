@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Desa",
     "folder": "Carpeta",
     "fileName": "Nom del fitxer",
     "saveAs": "Desa com a .{ext}",
     "noFiles": "Aquí no hi ha cap fitxer per a una suma de verificació",
     "reading": "S'està llegint {n} de {total}",
-    "finished": "{algo} per a {files} fet",
     "copySum": "Copia la suma de verificació",
+    "madeFor": "Sumes de verificació de {files}",
+    "saveHint": "Desa-les en un fitxer per comprovar-hi els fitxers més endavant.",
     "saved": "Desat: {path}",
     "saveFailed": "No s'ha pogut desar la llista: {error}",
     "sums": "Sumes de verificació",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/carpeta/fitxers.sha256",
     "pastePlaceholder": "Suma de verificació i nom del fitxer, una línia per fitxer",
     "filesIn": "Els fitxers són a",
-    "result": "Resultat",
     "pick": "Enganxeu sumes de verificació o trieu un fitxer",
     "check": "Comprova",
+    "allMatch": "Cap fitxer ha canviat",
+    "someOff": "No tots els fitxers coincideixen",
     "noFile": "Aquest fitxer no existeix",
     "noSums": "No s'ha trobat cap suma de verificació",
     "okCount": {
@@ -2433,6 +2434,14 @@
       "testArchive": {
         "going": "Provant",
         "stopped": "Prova aturada"
+      },
+      "checksum": {
+        "going": "Calculant sumes de verificació",
+        "stopped": "Càlcul aturat"
+      },
+      "verify": {
+        "going": "Comprovant",
+        "stopped": "Comprovació aturada"
       },
       "paused": "En pausa",
       "waiting": "En espera",

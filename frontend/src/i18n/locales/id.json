@@ -138,14 +138,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Simpan",
     "folder": "Folder",
     "fileName": "Nama berkas",
     "saveAs": "Simpan sebagai .{ext}",
     "noFiles": "Tidak ada berkas di sini untuk dibuatkan checksum",
     "reading": "Membaca {n} dari {total}",
-    "finished": "{algo} untuk {files} selesai",
     "copySum": "Salin checksum",
+    "madeFor": "Checksum untuk {files}",
+    "saveHint": "Simpan ke berkas agar nanti bisa memeriksa berkas dengannya.",
     "saved": "Disimpan: {path}",
     "saveFailed": "Daftar tidak bisa disimpan: {error}",
     "sums": "Checksum",
@@ -156,9 +156,10 @@
     "fileExample": "/mnt/user/folder/berkas.sha256",
     "pastePlaceholder": "Checksum dan nama berkas, satu baris per berkas",
     "filesIn": "Berkas ada di",
-    "result": "Hasil",
     "pick": "Tempel checksum atau pilih berkas",
     "check": "Periksa",
+    "allMatch": "Semua berkas tidak berubah",
+    "someOff": "Tidak semua berkas cocok",
     "noFile": "Berkas ini tidak ada",
     "noSums": "Tidak ada checksum yang ditemukan",
     "okCount": {
@@ -2283,6 +2284,14 @@
       "testArchive": {
         "going": "Menguji",
         "stopped": "Pengujian dihentikan"
+      },
+      "checksum": {
+        "going": "Menghitung checksum",
+        "stopped": "Perhitungan dihentikan"
+      },
+      "verify": {
+        "going": "Memeriksa",
+        "stopped": "Pemeriksaan dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",

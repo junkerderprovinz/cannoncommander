@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Spara",
     "folder": "Mapp",
     "fileName": "Filnamn",
     "saveAs": "Spara som .{ext}",
     "noFiles": "Här finns ingen fil att beräkna en kontrollsumma för",
     "reading": "Läser {n} av {total}",
-    "finished": "{algo} för {files} klar",
     "copySum": "Kopiera kontrollsumma",
+    "madeFor": "Kontrollsummor för {files}",
+    "saveHint": "Spara dem som en fil, så kan du kontrollera filerna mot dem senare.",
     "saved": "Sparad: {path}",
     "saveFailed": "Listan kunde inte sparas: {error}",
     "sums": "Kontrollsummor",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/mapp/filer.sha256",
     "pastePlaceholder": "Kontrollsumma och filnamn, en rad per fil",
     "filesIn": "Filerna finns i",
-    "result": "Resultat",
     "pick": "Klistra in kontrollsummor eller välj en fil",
     "check": "Kontrollera",
+    "allMatch": "Alla filer är oförändrade",
+    "someOff": "Alla filer stämmer inte",
     "noFile": "Den filen finns inte",
     "noSums": "Inga kontrollsummor hittades",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Testar",
         "stopped": "Testet stoppades"
+      },
+      "checksum": {
+        "going": "Beräknar kontrollsummor",
+        "stopped": "Beräkningen stoppades"
+      },
+      "verify": {
+        "going": "Kontrollerar",
+        "stopped": "Kontrollen stoppades"
       },
       "paused": "Pausat",
       "waiting": "Väntar",

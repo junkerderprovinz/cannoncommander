@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Salvează",
     "folder": "Dosar",
     "fileName": "Nume fișier",
     "saveAs": "Salvează ca .{ext}",
     "noFiles": "Aici nu există niciun fișier pentru o sumă de control",
     "reading": "Se citește {n} din {total}",
-    "finished": "{algo} pentru {files} gata",
     "copySum": "Copiază suma de control",
+    "madeFor": "Sume de control pentru {files}",
+    "saveHint": "Salvează-le într-un fișier ca să verifici fișierele mai târziu.",
     "saved": "Salvat: {path}",
     "saveFailed": "Lista nu a putut fi salvată: {error}",
     "sums": "Sume de control",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/dosar/fisiere.sha256",
     "pastePlaceholder": "Suma de control și numele fișierului, câte un rând pe fișier",
     "filesIn": "Fișierele se află în",
-    "result": "Rezultat",
     "pick": "Lipește sume de control sau alege un fișier",
     "check": "Verifică",
+    "allMatch": "Toate fișierele sunt neschimbate",
+    "someOff": "Nu toate fișierele se potrivesc",
     "noFile": "Acest fișier nu există",
     "noSums": "Nu s-au găsit sume de control",
     "okCount": {
@@ -2433,6 +2434,14 @@
       "testArchive": {
         "going": "Se testează",
         "stopped": "Testul s-a oprit"
+      },
+      "checksum": {
+        "going": "Se calculează sumele de control",
+        "stopped": "Calculul s-a oprit"
+      },
+      "verify": {
+        "going": "Se verifică",
+        "stopped": "Verificarea s-a oprit"
       },
       "paused": "Oprită",
       "waiting": "Așteaptă",

@@ -162,14 +162,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Uložit",
     "folder": "Složka",
     "fileName": "Název souboru",
     "saveAs": "Uložit jako .{ext}",
     "noFiles": "Tady není žádný soubor pro kontrolní součet",
     "reading": "Čtení {n} z {total}",
-    "finished": "{algo} pro {files} hotovo",
     "copySum": "Kopírovat kontrolní součet",
+    "madeFor": "Kontrolní součty pro {files}",
+    "saveHint": "Ulož je do souboru, abys podle nich mohl soubory později zkontrolovat.",
     "saved": "Uloženo: {path}",
     "saveFailed": "Seznam se nepodařilo uložit: {error}",
     "sums": "Kontrolní součty",
@@ -180,9 +180,10 @@
     "fileExample": "/mnt/user/slozka/soubory.sha256",
     "pastePlaceholder": "Kontrolní součet a název souboru, jeden řádek na soubor",
     "filesIn": "Soubory jsou v",
-    "result": "Výsledek",
     "pick": "Vložte kontrolní součty nebo vyberte soubor",
     "check": "Ověřit",
+    "allMatch": "Všechny soubory jsou beze změny",
+    "someOff": "Ne všechny soubory souhlasí",
     "noFile": "Tento soubor neexistuje",
     "noSums": "Žádné kontrolní součty nenalezeny",
     "okCount": {
@@ -2508,6 +2509,14 @@
       "testArchive": {
         "going": "Testuje se",
         "stopped": "Test zastaven"
+      },
+      "checksum": {
+        "going": "Počítají se kontrolní součty",
+        "stopped": "Výpočet zastaven"
+      },
+      "verify": {
+        "going": "Kontroluje se",
+        "stopped": "Kontrola zastavena"
       },
       "paused": "Pozastaveno",
       "waiting": "Čeká",

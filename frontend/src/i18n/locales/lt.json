@@ -162,14 +162,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Įrašyti",
     "folder": "Aplankas",
     "fileName": "Failo pavadinimas",
     "saveAs": "Įrašyti kaip .{ext}",
     "noFiles": "Čia nėra failo kontrolinei sumai",
     "reading": "Skaitoma {n} iš {total}",
-    "finished": "{algo} failams {files} paruošta",
     "copySum": "Kopijuoti kontrolinę sumą",
+    "madeFor": "Kontrolinės sumos: {files}",
+    "saveHint": "Įrašyk jas į failą, kad vėliau galėtum pagal jas patikrinti failus.",
     "saved": "Įrašyta: {path}",
     "saveFailed": "Sąrašo įrašyti nepavyko: {error}",
     "sums": "Kontrolinės sumos",
@@ -180,9 +180,10 @@
     "fileExample": "/mnt/user/aplankas/failai.sha256",
     "pastePlaceholder": "Kontrolinė suma ir failo pavadinimas, po vieną eilutę kiekvienam failui",
     "filesIn": "Failai yra",
-    "result": "Rezultatas",
     "pick": "Įklijuok kontrolines sumas arba pasirink failą",
     "check": "Tikrinti",
+    "allMatch": "Visi failai nepakitę",
+    "someOff": "Ne visi failai sutampa",
     "noFile": "Tokio failo nėra",
     "noSums": "Kontrolinių sumų nerasta",
     "okCount": {
@@ -2506,6 +2507,14 @@
         "stopped": "Atsisiuntimas sustabdytas"
       },
       "testArchive": {
+        "going": "Tikrinama",
+        "stopped": "Tikrinimas sustabdytas"
+      },
+      "checksum": {
+        "going": "Skaičiuojamos kontrolinės sumos",
+        "stopped": "Skaičiavimas sustabdytas"
+      },
+      "verify": {
         "going": "Tikrinama",
         "stopped": "Tikrinimas sustabdytas"
       },

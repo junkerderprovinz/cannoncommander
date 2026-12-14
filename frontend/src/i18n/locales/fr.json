@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Enregistrer",
     "folder": "Dossier",
     "fileName": "Nom du fichier",
     "saveAs": "Enregistrer en .{ext}",
     "noFiles": "Il n'y a ici aucun fichier pour une somme de contrôle",
     "reading": "Lecture de {n} sur {total}",
-    "finished": "{algo} pour {files} terminé",
     "copySum": "Copier la somme de contrôle",
+    "madeFor": "Sommes de contrôle pour {files}",
+    "saveHint": "Enregistre-les dans un fichier pour vérifier les fichiers plus tard.",
     "saved": "Enregistré : {path}",
     "saveFailed": "Impossible d'enregistrer la liste : {error}",
     "sums": "Sommes de contrôle",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/dossier/fichiers.sha256",
     "pastePlaceholder": "Somme de contrôle et nom de fichier, une ligne par fichier",
     "filesIn": "Les fichiers sont dans",
-    "result": "Résultat",
     "pick": "Collez des sommes de contrôle ou choisissez un fichier",
     "check": "Vérifier",
+    "allMatch": "Aucun fichier n’a changé",
+    "someOff": "Tous les fichiers ne correspondent pas",
     "noFile": "Ce fichier n'existe pas",
     "noSums": "Aucune somme de contrôle trouvée",
     "okCount": {
@@ -2433,6 +2434,14 @@
       "testArchive": {
         "going": "Test en cours",
         "stopped": "Test interrompu"
+      },
+      "checksum": {
+        "going": "Calcul des sommes de contrôle",
+        "stopped": "Calcul interrompu"
+      },
+      "verify": {
+        "going": "Vérification en cours",
+        "stopped": "Vérification interrompue"
       },
       "paused": "En pause",
       "waiting": "En attente",

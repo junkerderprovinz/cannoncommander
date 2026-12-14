@@ -8,14 +8,15 @@ import { action } from '@/core/actions';
 import { GB } from '@/core/format';
 import { toast } from '@/core/toast';
 import { view } from '@/core/views';
-import { cancelBtn, closeBtn, win } from '@/core/windows';
-import { join, outsideArchive, split } from '@/files/paths';
-import { jobError, kindLabels, placeName } from '@/features/jobs/label';
+import { cancelBtn, closeBtn, type FootButton, win } from '@/core/windows';
+import { join, outsideArchive, parent, split } from '@/files/paths';
+import { footFollows } from '@/features/jobs/follow';
+import { kindLabels, placeName } from '@/features/jobs/label';
 import { t, tl } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
-import { end } from '@/ui/house/scenes';
-import { plural, setPrimary, setStart } from '@/ui/kit';
+import { end, pile } from '@/ui/house/scenes';
+import { plural, setPrimary } from '@/ui/kit';
 import { clean, doneToast, namesIn, reveal, startJob } from '@/ui/tools';
 import CombineBody, { type CombineState } from './CombineBody.vue';
 import SplitBody, { type SplitState } from './SplitBody.vue';
@@ -44,17 +45,21 @@ function sumsWindow() {
         if (j.state === 'done') {
           st.result = j.result as ChecksumResult;
           st.rows = st.result.files.map((f) => ({ name: f.name, size: 0, state: 'done', hash: f.hash }));
-        } else if (j.state === 'failed') toast(t('ui.failed', { label: t('checksum.make'), error: jobError(j) }), 'fault');
+        }
       });
     } catch (e) {
       toast((e as Error).message, 'warn');
     }
   }
+  const what = sel.length === 1 ? sel[0]!.name : plural(sel.length, 'ui.objects');
+  const ends = { from: pile(sel), to: end('sums') };
+  const route = computed(() => ({ ...ends, fromLabel: what, toLabel: st.name.trim() || `${base}.${st.algo}` }));
   const w = win({
-    title: t('checksum.make'), wide: true, cls: 'bk bk-sums', body: SumsBody, props: { st },
-    foot: [{ start: ' ' }, closeBtn(), { label: t('checksum.saveAs', { ext: st.algo }), g: 'IconSave', primary: true, disabled: true, run: () => { void save(); return false; } }],
+    title: t('checksum.make'), house: 'route', body: SumsBody, props: reactive({ st, route }), foot: [closeBtn()], closeOnBackdrop: false,
     onClose: () => { const j = st.job && jobs.find(st.job.id); if (j && j.state !== 'done') void jobs.cancel(j).catch(() => {}); },
   });
+  const saveBtn = (): FootButton => ({ label: t('checksum.saveAs', { ext: st.algo }), g: 'IconSave', primary: true, disabled: !st.result || !st.name.trim(), run: () => { void save(); return false; } });
+  footFollows(w, () => (st.job ? jobs.find(st.job.id) ?? st.job : undefined), { background: false, retry: compute, done: () => [closeBtn(), saveBtn()] });
 
   async function save() {
     const target = clean(st.dir), name = st.name.trim();
@@ -70,15 +75,7 @@ function sumsWindow() {
     }
   }
   watch(() => st.algo, compute, { immediate: true });
-  watch(() => {
-    const j = st.job ? jobs.find(st.job.id) : null;
-    return [j?.doneFiles ?? 0, j?.totalFiles ?? 0, !!st.result, st.dir, st.name, st.algo] as const;
-  }, ([done, total, ended]) => {
-    const files = total || st.rows.length;
-    setStart(w, ended ? t('checksum.finished', { algo: t(`checksum.algos.${st.algo}`), files: plural(st.rows.length, 'ui.files') })
-      : t('checksum.reading', { n: Math.min(done + 1, Math.max(files, 1)), total: files }));
-    setPrimary(w, { label: t('checksum.saveAs', { ext: st.algo }), disabled: !ended || !st.name.trim() });
-  }, { immediate: true });
+  watch(() => [!!st.result, st.name, st.algo], () => { if (st.result) setPrimary(w, { label: t('checksum.saveAs', { ext: st.algo }), disabled: !st.name.trim() }); });
   // Files found inside folders appear as the job reaches them.
   watch(() => (st.job ? jobs.find(st.job.id)?.current : undefined), (cur) => {
     if (!cur || st.result) return;
@@ -92,10 +89,13 @@ function verifyWindow() {
   const F = usePanels(), jobs = useJobs(), files = view.id === 'files';
   const dir = files ? F.T().path : outsideArchive(F.T().path);
   const cur = files ? F.sel().find((k) => !k.dir && SUMFILE.test(k.name)) : undefined;
-  const st: VerifyState = reactive({ mode: cur ? 'file' : 'paste', file: cur ? join(cur.at || dir, cur.name) : '', text: '', dir, rows: null, empty: 'pick', seen: 0 });
+  const st: VerifyState = reactive({ mode: cur ? 'file' : 'paste', file: cur ? join(cur.at || dir, cur.name) : '', text: '', dir, rows: null, empty: 'pick', seen: 0, job: '' });
+  const checkBtn = (): FootButton => ({ label: t('checksum.check'), g: 'IconShieldOn', primary: true, run: () => { void check(); return false; } });
   let asked = 0;
   async function check() {
     const n = ++asked;
+    st.job = '';
+    w.foot = [closeBtn(), checkBtn()];
     let lines;
     try {
       lines = await tools.parseSums(st.mode === 'file' ? { path: st.file.trim() } : { text: st.text });
@@ -104,16 +104,17 @@ function verifyWindow() {
       return;
     }
     if (n !== asked) return;
-    if (!lines.length) { Object.assign(st, { rows: null, empty: 'noSums' }); setStart(w, ''); return; }
+    if (!lines.length) return void Object.assign(st, { rows: null, empty: 'noSums' });
     st.rows = lines.map((l): VerifyRow => ({ name: l.name || l.bad || '', state: 'wait', bad: !!l.bad }));
     st.seen = 0;
     try {
       const job = await jobs.start({ kind: 'verify', params: st.mode === 'file' ? { file: st.file.trim() } : { text: st.text, dir: clean(st.dir) } });
+      if (n !== asked) return;
+      st.job = job.id;
       const stop = watch(() => jobs.find(job.id)?.doneFiles ?? 0, (done) => { if (n === asked) st.seen = Math.min(done, st.rows!.length); });
       jobs.whenDone(job, (j: Job) => {
         stop();
-        if (n !== asked) return;
-        if (j.state !== 'done') { toast(t('ui.failed', { label: t('checksum.verify'), error: jobError(j) }), 'fault'); return; }
+        if (n !== asked || j.state !== 'done') return;
         (j.result as VerifyResult).lines.forEach((l, i) => Object.assign(st.rows![i]!, { state: l.state, algo: l.algo, found: l.state !== 'missing' && l.state !== 'bad' }));
         st.seen = st.rows!.length;
       });
@@ -121,16 +122,15 @@ function verifyWindow() {
       toast((e as Error).message, 'warn');
     }
   }
+  const ends = { from: end('sums'), to: end('shield') };
+  const route = computed(() => ({
+    ...ends, fromLabel: st.mode === 'file' ? split(st.file.trim()).pop() || t('checksum.fromFile') : t('checksum.pasted'),
+    toLabel: placeName(st.mode === 'file' && st.file.trim() ? parent(st.file.trim()) : clean(st.dir)),
+  }));
   const w = win({
-    title: t('checksum.verify'), wide: true, cls: 'bk bk-verify', body: VerifyBody, props: { st, check },
-    foot: [{ start: ' ' }, closeBtn(), { label: t('checksum.check'), g: 'IconShieldOn', primary: true, run: () => { void check(); return false; } }],
+    title: t('checksum.verify'), house: 'route', body: VerifyBody, props: reactive({ st, check, route }), foot: [closeBtn(), checkBtn()], closeOnBackdrop: false,
   });
-  watch(() => [st.seen, st.rows] as const, () => {
-    const rows = st.rows;
-    if (!rows) return setStart(w, '');
-    const off = rows.filter((r) => r.state === 'mismatch').length;
-    setStart(w, st.seen < rows.length ? t('checksum.checkingOf', { n: st.seen + 1, total: rows.length }) : off ? t('checksum.damagedHint') : '');
-  }, { deep: true });
+  footFollows(w, () => (st.job ? jobs.find(st.job) : undefined), { background: false, retry: check, done: () => [closeBtn(), checkBtn()] });
   if (cur) void check();
 }
 

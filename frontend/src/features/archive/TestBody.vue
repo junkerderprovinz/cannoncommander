@@ -33,7 +33,7 @@ const phase = computed(() => (!j.value ? 'running' : through.value && bad.value 
 
 <template>
   <HouseBody :head="head" :sub="sub" :route="route" :phase="phase" :pct="j ? pctOf(j) : 0" :close="close">
-    <div id="at-list" class="at-list">
+    <div id="at-list" class="at-list house-list">
       <div v-for="(r, i) in st.rows" :key="r.path" class="at-row" :class="{ bad: r.state === 'broken' || r.state === 'locked', good: r.state === 'ok' }" :data-at="i">
         <GlyphTile :glyph="glyphComponent(glyphOf(r.k))" ground :quiet="!r.k.dir" /><span class="bk-name">{{ r.k.name }}</span><ProgressBar class="bar" :value="r.done" :label="r.k.name" :failed="r.state === 'broken' || r.state === 'locked'" />
         <Pill class="glim-num">{{ r.state === 'ok' ? t('archive.of', { done: r.members, total: r.members }) : ended(r) ? plural(r.members, 'ui.files') : Math.round(r.done * 100) + ' %' }}</Pill>

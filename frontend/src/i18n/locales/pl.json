@@ -162,14 +162,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Zapisz",
     "folder": "Folder",
     "fileName": "Nazwa pliku",
     "saveAs": "Zapisz jako .{ext}",
     "noFiles": "Nie ma tu pliku, dla którego można policzyć sumę kontrolną",
     "reading": "Odczyt {n} z {total}",
-    "finished": "{algo} dla {files} gotowe",
     "copySum": "Kopiuj sumę kontrolną",
+    "madeFor": "Sumy kontrolne dla: {files}",
+    "saveHint": "Zapisz je w pliku, aby później sprawdzić nimi pliki.",
     "saved": "Zapisano: {path}",
     "saveFailed": "Nie udało się zapisać listy: {error}",
     "sums": "Sumy kontrolne",
@@ -180,9 +180,10 @@
     "fileExample": "/mnt/user/folder/pliki.sha256",
     "pastePlaceholder": "Suma kontrolna i nazwa pliku, jeden wiersz na plik",
     "filesIn": "Pliki leżą w",
-    "result": "Wynik",
     "pick": "Wklej sumy kontrolne lub wybierz plik",
     "check": "Sprawdź",
+    "allMatch": "Wszystkie pliki są niezmienione",
+    "someOff": "Nie wszystkie pliki się zgadzają",
     "noFile": "Ten plik nie istnieje",
     "noSums": "Nie znaleziono sum kontrolnych",
     "okCount": {
@@ -2508,6 +2509,14 @@
       "testArchive": {
         "going": "Testowanie",
         "stopped": "Test przerwany"
+      },
+      "checksum": {
+        "going": "Obliczanie sum kontrolnych",
+        "stopped": "Obliczanie przerwane"
+      },
+      "verify": {
+        "going": "Sprawdzanie",
+        "stopped": "Sprawdzanie przerwane"
       },
       "paused": "Wstrzymane",
       "waiting": "Czeka",

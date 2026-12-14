@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Guardar",
     "folder": "Pasta",
     "fileName": "Nome do ficheiro",
     "saveAs": "Guardar como .{ext}",
     "noFiles": "Não há aqui nenhum ficheiro para uma soma de verificação",
     "reading": "A ler {n} de {total}",
-    "finished": "{algo} para {files} concluído",
     "copySum": "Copiar soma de verificação",
+    "madeFor": "Somas de verificação de {files}",
+    "saveHint": "Guarda-as num ficheiro para verificares os ficheiros mais tarde.",
     "saved": "Guardado: {path}",
     "saveFailed": "Não foi possível guardar a lista: {error}",
     "sums": "Somas de verificação",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/pasta/ficheiros.sha256",
     "pastePlaceholder": "Soma de verificação e nome do ficheiro, uma linha por ficheiro",
     "filesIn": "Os ficheiros estão em",
-    "result": "Resultado",
     "pick": "Cole somas de verificação ou escolha um ficheiro",
     "check": "Verificar",
+    "allMatch": "Nenhum ficheiro mudou",
+    "someOff": "Nem todos os ficheiros coincidem",
     "noFile": "Este ficheiro não existe",
     "noSums": "Nenhuma soma de verificação encontrada",
     "okCount": {
@@ -2433,6 +2434,14 @@
       "testArchive": {
         "going": "A testar",
         "stopped": "Teste interrompido"
+      },
+      "checksum": {
+        "going": "A calcular somas de verificação",
+        "stopped": "Cálculo interrompido"
+      },
+      "verify": {
+        "going": "A verificar",
+        "stopped": "Verificação interrompida"
       },
       "paused": "Em pausa",
       "waiting": "Em espera",

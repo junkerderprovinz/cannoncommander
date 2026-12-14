@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Lagre",
     "folder": "Mappe",
     "fileName": "Filnavn",
     "saveAs": "Lagre som .{ext}",
     "noFiles": "Her finnes ingen fil å lage kontrollsum for",
     "reading": "Leser {n} av {total}",
-    "finished": "{algo} for {files} ferdig",
     "copySum": "Kopier kontrollsum",
+    "madeFor": "Kontrollsummer for {files}",
+    "saveHint": "Lagre dem i en fil, så kan du kontrollere filene med dem senere.",
     "saved": "Lagret: {path}",
     "saveFailed": "Listen kunne ikke lagres: {error}",
     "sums": "Kontrollsummer",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/mappe/filer.sha256",
     "pastePlaceholder": "Kontrollsum og filnavn, én linje per fil",
     "filesIn": "Filene ligger i",
-    "result": "Resultat",
     "pick": "Lim inn kontrollsummer eller velg en fil",
     "check": "Kontroller",
+    "allMatch": "Alle filer er uendret",
+    "someOff": "Ikke alle filer stemmer",
     "noFile": "Denne filen finnes ikke",
     "noSums": "Fant ingen kontrollsummer",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Tester",
         "stopped": "Test stoppet"
+      },
+      "checksum": {
+        "going": "Beregner kontrollsummer",
+        "stopped": "Beregning stoppet"
+      },
+      "verify": {
+        "going": "Kontrollerer",
+        "stopped": "Kontroll stoppet"
       },
       "paused": "Satt på pause",
       "waiting": "Venter",

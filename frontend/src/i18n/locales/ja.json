@@ -138,14 +138,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "保存",
     "folder": "フォルダー",
     "fileName": "ファイル名",
     "saveAs": ".{ext} として保存",
     "noFiles": "チェックサムを作成できるファイルがここにはありません",
     "reading": "{n} / {total} を読み込み中",
-    "finished": "{files} の {algo} が完了しました",
     "copySum": "チェックサムをコピー",
+    "madeFor": "{files} のチェックサム",
+    "saveHint": "ファイルに保存すれば、あとでファイルを照合できます。",
     "saved": "保存しました: {path}",
     "saveFailed": "一覧を保存できませんでした: {error}",
     "sums": "チェックサム",
@@ -156,9 +156,10 @@
     "fileExample": "/mnt/user/folder/files.sha256",
     "pastePlaceholder": "チェックサムとファイル名、1行に1ファイル",
     "filesIn": "ファイルの場所",
-    "result": "結果",
     "pick": "チェックサムを貼り付けるか、ファイルを選んでください",
     "check": "検証",
+    "allMatch": "すべてのファイルに変更はありません",
+    "someOff": "一致しないファイルがあります",
     "noFile": "このファイルは存在しません",
     "noSums": "チェックサムが見つかりません",
     "okCount": {
@@ -2283,6 +2284,14 @@
       "testArchive": {
         "going": "テスト中",
         "stopped": "テストを中止しました"
+      },
+      "checksum": {
+        "going": "チェックサムを計算中",
+        "stopped": "計算を中止しました"
+      },
+      "verify": {
+        "going": "確認中",
+        "stopped": "確認を中止しました"
       },
       "paused": "一時停止中",
       "waiting": "待機中",

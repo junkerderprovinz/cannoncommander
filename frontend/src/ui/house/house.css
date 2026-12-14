@@ -91,6 +91,8 @@
 .house-facts { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: -.3rem 0 0; color: var(--stone-text-sub); font-size: 13px; }
 .house-facts span:first-child { color: var(--stone-text); font-weight: 650; }
 .house-field :is(.glim-textfield, .glim-field) { width: 100%; }
+/* The rows a job window fills as its job reads, kept short so the question and the foot stay in view. */
+.house .house-list { flex: none; max-height: 13rem; margin-inline: -.45rem; overflow: auto; }
 
 .house-note { flex: 1 1 8rem; min-width: 0; color: var(--stone-text-muted); font-size: 13px; }
 

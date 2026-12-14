@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Vista",
     "folder": "Mappa",
     "fileName": "Skráarheiti",
     "saveAs": "Vista sem .{ext}",
     "noFiles": "Hér er engin skrá til að reikna gátsummu fyrir",
     "reading": "Les {n} af {total}",
-    "finished": "{algo} fyrir {files} lokið",
     "copySum": "Afrita gátsummu",
+    "madeFor": "Gátsummur fyrir {files}",
+    "saveHint": "Vistaðu þær í skrá svo þú getir prófað skrárnar með þeim síðar.",
     "saved": "Vistað: {path}",
     "saveFailed": "Ekki tókst að vista listann: {error}",
     "sums": "Gátsummur",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/mappa/skrar.sha256",
     "pastePlaceholder": "Gátsumma og skráarheiti, ein lína fyrir hverja skrá",
     "filesIn": "Skrárnar eru í",
-    "result": "Niðurstaða",
     "pick": "Límdu inn gátsummur eða veldu skrá",
     "check": "Sannreyna",
+    "allMatch": "Allar skrár eru óbreyttar",
+    "someOff": "Ekki passa allar skrár",
     "noFile": "Þessi skrá er ekki til",
     "noSums": "Engar gátsummur fundust",
     "okCount": {
@@ -2356,6 +2357,14 @@
         "stopped": "Niðurhal stöðvað"
       },
       "testArchive": {
+        "going": "Prófar",
+        "stopped": "Prófun stöðvuð"
+      },
+      "checksum": {
+        "going": "Reiknar gátsummur",
+        "stopped": "Útreikningur stöðvaður"
+      },
+      "verify": {
         "going": "Prófar",
         "stopped": "Prófun stöðvuð"
       },

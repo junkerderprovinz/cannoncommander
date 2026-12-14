@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Salva",
     "folder": "Cartella",
     "fileName": "Nome file",
     "saveAs": "Salva come .{ext}",
     "noFiles": "Qui non c'è nessun file per un checksum",
     "reading": "Lettura di {n} di {total}",
-    "finished": "{algo} per {files} completato",
     "copySum": "Copia checksum",
+    "madeFor": "Checksum per {files}",
+    "saveHint": "Salvali in un file per verificare i file più avanti.",
     "saved": "Salvato: {path}",
     "saveFailed": "Impossibile salvare l'elenco: {error}",
     "sums": "Checksum",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/cartella/file.sha256",
     "pastePlaceholder": "Checksum e nome file, una riga per file",
     "filesIn": "I file si trovano in",
-    "result": "Risultato",
     "pick": "Incolla i checksum o scegli un file",
     "check": "Verifica",
+    "allMatch": "Tutti i file sono invariati",
+    "someOff": "Non tutti i file corrispondono",
     "noFile": "Questo file non esiste",
     "noSums": "Nessun checksum trovato",
     "okCount": {
@@ -2433,6 +2434,14 @@
       "testArchive": {
         "going": "Test in corso",
         "stopped": "Test interrotto"
+      },
+      "checksum": {
+        "going": "Calcolo dei checksum",
+        "stopped": "Calcolo interrotto"
+      },
+      "verify": {
+        "going": "Verifica in corso",
+        "stopped": "Verifica interrotta"
       },
       "paused": "In pausa",
       "waiting": "In attesa",

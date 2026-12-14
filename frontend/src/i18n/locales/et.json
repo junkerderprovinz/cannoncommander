@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Salvesta",
     "folder": "Kaust",
     "fileName": "Failinimi",
     "saveAs": "Salvesta .{ext}-failina",
     "noFiles": "Siin pole faili, millele kontrollsummat arvutada",
     "reading": "Loen {n}/{total}",
-    "finished": "{algo} valmis: {files}",
     "copySum": "Kopeeri kontrollsumma",
+    "madeFor": "Kontrollsummad: {files}",
+    "saveHint": "Salvesta need faili, siis saad faile hiljem nende järgi kontrollida.",
     "saved": "Salvestatud: {path}",
     "saveFailed": "Loendit ei õnnestunud salvestada: {error}",
     "sums": "Kontrollsummad",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/kaust/failid.sha256",
     "pastePlaceholder": "Kontrollsumma ja failinimi, üks rida faili kohta",
     "filesIn": "Failid asuvad",
-    "result": "Tulemus",
     "pick": "Kleebi kontrollsummad või vali fail",
     "check": "Kontrolli",
+    "allMatch": "Kõik failid on muutmata",
+    "someOff": "Kõik failid ei klapi",
     "noFile": "Seda faili pole olemas",
     "noSums": "Kontrollsummasid ei leitud",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Testimine käib",
         "stopped": "Test peatus"
+      },
+      "checksum": {
+        "going": "Kontrollsummade arvutamine käib",
+        "stopped": "Arvutamine peatus"
+      },
+      "verify": {
+        "going": "Kontrollimine käib",
+        "stopped": "Kontroll peatus"
       },
       "paused": "Peatatud",
       "waiting": "Ootab",

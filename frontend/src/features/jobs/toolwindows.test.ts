@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Component, createApp, h, nextTick } from 'vue';
 import type { Item } from '@/api/client';
+import { tools } from '@/api/tools';
 import { type Job, ops } from '@/api/ops';
 import { run } from '@/core/actions';
 import { host } from '@/core/host';
@@ -288,5 +289,70 @@ describe('the archive test', () => {
     expect(labels()).toEqual(['Schließen', 'Wiederholen']);
     press('Wiederholen');
     await vi.waitFor(() => expect(again).toHaveBeenCalled());
+  });
+});
+
+describe('the checksum windows', () => {
+  async function making() {
+    const started = vi.spyOn(ops, 'startJob').mockResolvedValue(job('checksum'));
+    pick('Urlaub.jpg');
+    run('checksum');
+    await vi.waitFor(() => expect(started).toHaveBeenCalled());
+    await settle();
+    return body();
+  }
+
+  it('Prüfsummen erstellen shows the files on their way to the list and follows its job in the foot', async () => {
+    const el = await making();
+    expect(top().house).toBe('route');
+    expect(el.querySelector('.house-head')!.textContent).toBe('Prüfsummen werden berechnet');
+    expect(el.querySelector('#c-algo')).not.toBeNull();
+    expect(el.querySelector('#c-name')).toBeNull();
+    expect(labels()).toEqual(['Abbrechen', 'Anhalten']);
+  });
+
+  it('Prüfsummen erstellen offers to save the list once every sum is in', async () => {
+    const el = await making();
+    useJobs().upsert(job('checksum', { state: 'done', result: { algo: 'sha256', files: [{ path: HERE + '/Urlaub.jpg', name: 'Urlaub.jpg', hash: 'ab12' }] } }));
+    await nextTick();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Prüfsummen für 1 Datei');
+    expect(el.querySelector('#c-name')).not.toBeNull();
+    expect(el.querySelector('#c-list .bk-hash')!.textContent).toBe('ab12');
+    expect(labels()).toEqual(['Schließen', 'Als .sha256 speichern']);
+  });
+
+  async function checked(state: string) {
+    run('checksumVerify');
+    const el = await body();
+    vi.spyOn(tools, 'parseSums').mockResolvedValue([{ name: 'Urlaub.jpg', hash: 'ab12' }]);
+    const started = vi.spyOn(ops, 'startJob').mockResolvedValue(job('verify'));
+    Object.assign(st<object>(), { mode: 'paste', text: 'ab12  Urlaub.jpg' });
+    press('Prüfen');
+    await vi.waitFor(() => expect(started).toHaveBeenCalled());
+    await settle();
+    useJobs().upsert(job('verify', { state: 'done', result: { lines: [{ name: 'Urlaub.jpg', algo: 'sha256', state }] } }));
+    await nextTick();
+    return el;
+  }
+
+  it('Prüfsummen prüfen asks for a list before it checks anything', async () => {
+    run('checksumVerify');
+    expect(top().house).toBe('route');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Prüfsummen prüfen');
+    expect(labels()).toEqual(['Schließen', 'Prüfen']);
+  });
+
+  it('Prüfsummen prüfen lands a seal once every file matches', async () => {
+    const el = await checked('ok');
+    expect(el.querySelector('.house-head')!.textContent).toBe('Alle Dateien sind unverändert');
+    expect(el.querySelector('.house-end:last-child [data-part="seal"]')).not.toBeNull();
+    expect(labels()).toEqual(['Schließen', 'Prüfen']);
+  });
+
+  it('Prüfsummen prüfen breaks the way when a file differs', async () => {
+    const el = await checked('mismatch');
+    expect(el.querySelector('.house-head')!.textContent).toBe('Nicht alle Dateien stimmen');
+    expect(el.querySelector('.house-break')).not.toBeNull();
   });
 });

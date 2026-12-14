@@ -1,5 +1,5 @@
 .bk-namef { display: flex; gap: .4rem; align-items: center; flex: 0 1 22rem; margin-inline-start: auto; }
-.at-list { display: flex; flex-direction: column; gap: 2px; max-height: 13rem; overflow: auto; }
+.at-list { display: flex; flex-direction: column; gap: 2px; }
 .at-row { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 9rem auto 8rem; gap: .6rem; align-items: center; height: 2.4rem; padding: 0 .45rem; border-radius: var(--radius-control); }
 .at-row .at-state { justify-self: end; display: inline-flex; align-items: center; gap: .3rem; }
 .at-row .at-state svg { width: .75rem; height: .75rem; }

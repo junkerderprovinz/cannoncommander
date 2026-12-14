@@ -138,14 +138,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Lưu",
     "folder": "Thư mục",
     "fileName": "Tên tệp",
     "saveAs": "Lưu thành .{ext}",
     "noFiles": "Ở đây không có tệp nào để tính mã kiểm tra",
     "reading": "Đang đọc {n} / {total}",
-    "finished": "Đã xong {algo} cho {files}",
     "copySum": "Sao chép mã kiểm tra",
+    "madeFor": "Mã kiểm tra cho {files}",
+    "saveHint": "Lưu chúng thành tệp để sau này kiểm tra các tệp.",
     "saved": "Đã lưu: {path}",
     "saveFailed": "Không lưu được danh sách: {error}",
     "sums": "Mã kiểm tra",
@@ -156,9 +156,10 @@
     "fileExample": "/mnt/user/thumuc/tep.sha256",
     "pastePlaceholder": "Mã kiểm tra và tên tệp, mỗi tệp một dòng",
     "filesIn": "Tệp nằm trong",
-    "result": "Kết quả",
     "pick": "Dán mã kiểm tra hoặc chọn một tệp",
     "check": "Kiểm tra",
+    "allMatch": "Mọi tệp đều không đổi",
+    "someOff": "Không phải mọi tệp đều khớp",
     "noFile": "Tệp này không tồn tại",
     "noSums": "Không tìm thấy mã kiểm tra",
     "okCount": {
@@ -2281,6 +2282,14 @@
         "stopped": "Đã dừng tải"
       },
       "testArchive": {
+        "going": "Đang kiểm tra",
+        "stopped": "Đã dừng kiểm tra"
+      },
+      "checksum": {
+        "going": "Đang tính mã kiểm tra",
+        "stopped": "Đã dừng tính"
+      },
+      "verify": {
         "going": "Đang kiểm tra",
         "stopped": "Đã dừng kiểm tra"
       },

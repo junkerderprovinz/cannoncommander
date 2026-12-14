@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Mentés",
     "folder": "Mappa",
     "fileName": "Fájlnév",
     "saveAs": "Mentés .{ext} fájlként",
     "noFiles": "Itt nincs fájl, amelyhez ellenőrzőösszeg készülhetne",
     "reading": "Olvasás: {n} / {total}",
-    "finished": "{algo}: {files} kész",
     "copySum": "Ellenőrzőösszeg másolása",
+    "madeFor": "Ellenőrzőösszegek: {files}",
+    "saveHint": "Mentsd fájlba, hogy később ezekkel ellenőrizhesd a fájlokat.",
     "saved": "Mentve: {path}",
     "saveFailed": "A listát nem sikerült menteni: {error}",
     "sums": "Ellenőrzőösszegek",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/mappa/fajlok.sha256",
     "pastePlaceholder": "Ellenőrzőösszeg és fájlnév, fájlonként egy sor",
     "filesIn": "A fájlok helye",
-    "result": "Eredmény",
     "pick": "Illesszen be ellenőrzőösszegeket, vagy válasszon fájlt",
     "check": "Ellenőrzés",
+    "allMatch": "Minden fájl változatlan",
+    "someOff": "Nem minden fájl egyezik",
     "noFile": "Ez a fájl nem létezik",
     "noSums": "Nem található ellenőrzőösszeg",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Tesztelés folyamatban",
         "stopped": "A teszt leállt"
+      },
+      "checksum": {
+        "going": "Ellenőrzőösszegek számítása",
+        "stopped": "A számítás leállt"
+      },
+      "verify": {
+        "going": "Ellenőrzés folyamatban",
+        "stopped": "Az ellenőrzés leállt"
       },
       "paused": "Szüneteltetve",
       "waiting": "Várakozik",

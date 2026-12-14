@@ -138,14 +138,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "保存",
     "folder": "文件夹",
     "fileName": "文件名",
     "saveAs": "保存为 .{ext}",
     "noFiles": "这里没有可计算校验和的文件",
     "reading": "正在读取 {n} / {total}",
-    "finished": "{files} 的 {algo} 已完成",
     "copySum": "复制校验和",
+    "madeFor": "{files} 的校验和",
+    "saveHint": "把它们存成文件，以后就能用来校验这些文件。",
     "saved": "已保存：{path}",
     "saveFailed": "无法保存列表：{error}",
     "sums": "校验和",
@@ -156,9 +156,10 @@
     "fileExample": "/mnt/user/folder/files.sha256",
     "pastePlaceholder": "校验和与文件名，每个文件一行",
     "filesIn": "文件位于",
-    "result": "结果",
     "pick": "粘贴校验和或选择一个文件",
     "check": "验证",
+    "allMatch": "所有文件都没有变化",
+    "someOff": "并非所有文件都一致",
     "noFile": "此文件不存在",
     "noSums": "未找到校验和",
     "okCount": {
@@ -2283,6 +2284,14 @@
       "testArchive": {
         "going": "正在测试",
         "stopped": "测试已停止"
+      },
+      "checksum": {
+        "going": "正在计算校验和",
+        "stopped": "计算已停止"
+      },
+      "verify": {
+        "going": "正在校验",
+        "stopped": "校验已停止"
       },
       "paused": "已暂停",
       "waiting": "等待中",

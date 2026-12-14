@@ -138,14 +138,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "저장",
     "folder": "폴더",
     "fileName": "파일 이름",
     "saveAs": ".{ext} 파일로 저장",
     "noFiles": "여기에는 체크섬을 만들 파일이 없습니다",
     "reading": "{total}개 중 {n}개 읽는 중",
-    "finished": "{files}의 {algo} 완료",
     "copySum": "체크섬 복사",
+    "madeFor": "{files}의 체크섬",
+    "saveHint": "파일로 저장해 두면 나중에 파일을 확인할 수 있습니다.",
     "saved": "저장됨: {path}",
     "saveFailed": "목록을 저장하지 못했습니다: {error}",
     "sums": "체크섬",
@@ -156,9 +156,10 @@
     "fileExample": "/mnt/user/folder/files.sha256",
     "pastePlaceholder": "체크섬과 파일 이름, 파일마다 한 줄",
     "filesIn": "파일 위치",
-    "result": "결과",
     "pick": "체크섬을 붙여넣거나 파일을 고르세요",
     "check": "검사",
+    "allMatch": "모든 파일이 그대로입니다",
+    "someOff": "일치하지 않는 파일이 있습니다",
     "noFile": "이 파일이 없습니다",
     "noSums": "체크섬을 찾지 못했습니다",
     "okCount": {
@@ -2283,6 +2284,14 @@
       "testArchive": {
         "going": "테스트 중",
         "stopped": "테스트 중단됨"
+      },
+      "checksum": {
+        "going": "체크섬 계산 중",
+        "stopped": "계산 중단됨"
+      },
+      "verify": {
+        "going": "확인 중",
+        "stopped": "확인 중단됨"
       },
       "paused": "일시 정지됨",
       "waiting": "대기 중",

@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Gorde",
     "folder": "Karpeta",
     "fileName": "Fitxategi-izena",
     "saveAs": "Gorde .{ext} gisa",
     "noFiles": "Hemen ez dago kontrol-baturarako fitxategirik",
     "reading": "{n}/{total} irakurtzen",
-    "finished": "{algo} prest {files} fitxategientzat",
     "copySum": "Kopiatu kontrol-batura",
+    "madeFor": "Kontrol-baturak: {files}",
+    "saveHint": "Gorde itzazu fitxategi batean, geroago fitxategiak haiekin egiaztatzeko.",
     "saved": "Gordeta: {path}",
     "saveFailed": "Ezin izan da zerrenda gorde: {error}",
     "sums": "Kontrol-baturak",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/karpeta/fitxategiak.sha256",
     "pastePlaceholder": "Kontrol-batura eta fitxategi-izena, lerro bat fitxategi bakoitzeko",
     "filesIn": "Fitxategiak hemen daude",
-    "result": "Emaitza",
     "pick": "Itsatsi kontrol-baturak edo aukeratu fitxategi bat",
     "check": "Egiaztatu",
+    "allMatch": "Fitxategi guztiak aldatu gabe daude",
+    "someOff": "Fitxategi guztiak ez datoz bat",
     "noFile": "Fitxategi hau ez dago",
     "noSums": "Ez da kontrol-baturarik aurkitu",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Probatzen",
         "stopped": "Proba gelditu da"
+      },
+      "checksum": {
+        "going": "Kontrol-baturak kalkulatzen",
+        "stopped": "Kalkulua gelditu da"
+      },
+      "verify": {
+        "going": "Egiaztatzen",
+        "stopped": "Egiaztapena gelditu da"
       },
       "paused": "Pausatuta",
       "waiting": "Zain",

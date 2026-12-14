@@ -78,6 +78,8 @@
     "combine": { "going": "Wird zusammengefügt", "done": "{what} zusammengefügt", "stopped": "Zusammenfügen abgebrochen" },
     "fetchUrl": { "going": "Wird geladen", "done": "{what} geladen", "stopped": "Laden abgebrochen" },
     "testArchive": { "going": "Wird getestet", "stopped": "Test abgebrochen" },
+    "checksum": { "going": "Prüfsummen werden berechnet", "stopped": "Berechnen abgebrochen" },
+    "verify": { "going": "Wird geprüft", "stopped": "Prüfen abgebrochen" },
     "paused": "Angehalten",
     "waiting": "Wartet",
     "took": "{what} in {took}"

@@ -270,7 +270,7 @@ describe('a window that shows a job of its own', () => {
   });
 
   it('stays open once the job is done and shows what the window offers then', () => {
-    const { J } = own({}, { done: [{ label: 'Speichern', primary: true }] });
+    const { J } = own({}, { done: () => [{ label: 'Speichern', primary: true }] });
     J.upsert(job({ state: 'done' }));
     expect(winStack).toHaveLength(1);
     expect(buttons()).toEqual(['Speichern']);

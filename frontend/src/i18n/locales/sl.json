@@ -162,14 +162,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Shrani",
     "folder": "Mapa",
     "fileName": "Ime datoteke",
     "saveAs": "Shrani kot .{ext}",
     "noFiles": "Tukaj ni datoteke za kontrolno vsoto",
     "reading": "Branje {n} od {total}",
-    "finished": "{algo} za {files} končano",
     "copySum": "Kopiraj kontrolno vsoto",
+    "madeFor": "Kontrolne vsote za {files}",
+    "saveHint": "Shrani jih v datoteko, da boš z njimi pozneje preveril datoteke.",
     "saved": "Shranjeno: {path}",
     "saveFailed": "Seznama ni bilo mogoče shraniti: {error}",
     "sums": "Kontrolne vsote",
@@ -180,9 +180,10 @@
     "fileExample": "/mnt/user/mapa/datoteke.sha256",
     "pastePlaceholder": "Kontrolna vsota in ime datoteke, ena vrstica na datoteko",
     "filesIn": "Datoteke so v",
-    "result": "Rezultat",
     "pick": "Prilepite kontrolne vsote ali izberite datoteko",
     "check": "Preveri",
+    "allMatch": "Vse datoteke so nespremenjene",
+    "someOff": "Vse datoteke se ne ujemajo",
     "noFile": "Ta datoteka ne obstaja",
     "noSums": "Ni najdenih kontrolnih vsot",
     "okCount": {
@@ -2508,6 +2509,14 @@
       "testArchive": {
         "going": "Preizkušanje",
         "stopped": "Preizkus ustavljen"
+      },
+      "checksum": {
+        "going": "Računanje kontrolnih vsot",
+        "stopped": "Računanje ustavljeno"
+      },
+      "verify": {
+        "going": "Preverjanje",
+        "stopped": "Preverjanje ustavljeno"
       },
       "paused": "Zaustavljeno",
       "waiting": "Čaka",

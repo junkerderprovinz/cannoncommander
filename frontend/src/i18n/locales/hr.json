@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Spremi",
     "folder": "Mapa",
     "fileName": "Naziv datoteke",
     "saveAs": "Spremi kao .{ext}",
     "noFiles": "Ovdje nema datoteke za kontrolni zbroj",
     "reading": "Čitam {n} od {total}",
-    "finished": "{algo} za {files} gotovo",
     "copySum": "Kopiraj kontrolni zbroj",
+    "madeFor": "Kontrolni zbrojevi za {files}",
+    "saveHint": "Spremi ih u datoteku pa njima kasnije provjeri datoteke.",
     "saved": "Spremljeno: {path}",
     "saveFailed": "Popis se nije mogao spremiti: {error}",
     "sums": "Kontrolni zbrojevi",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/mapa/datoteke.sha256",
     "pastePlaceholder": "Kontrolni zbroj i naziv datoteke, jedan redak po datoteci",
     "filesIn": "Datoteke se nalaze u",
-    "result": "Rezultat",
     "pick": "Zalijepite kontrolne zbrojeve ili odaberite datoteku",
     "check": "Provjeri",
+    "allMatch": "Sve datoteke su nepromijenjene",
+    "someOff": "Ne slažu se sve datoteke",
     "noFile": "Ta datoteka ne postoji",
     "noSums": "Nisu pronađeni kontrolni zbrojevi",
     "okCount": {
@@ -2433,6 +2434,14 @@
       "testArchive": {
         "going": "Testira se",
         "stopped": "Test zaustavljen"
+      },
+      "checksum": {
+        "going": "Računaju se kontrolni zbrojevi",
+        "stopped": "Računanje zaustavljeno"
+      },
+      "verify": {
+        "going": "Provjerava se",
+        "stopped": "Provjera zaustavljena"
       },
       "paused": "Pauzirano",
       "waiting": "Čeka",

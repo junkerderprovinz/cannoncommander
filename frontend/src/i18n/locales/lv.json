@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Saglabāt",
     "folder": "Mape",
     "fileName": "Faila nosaukums",
     "saveAs": "Saglabāt kā .{ext}",
     "noFiles": "Šeit nav faila kontrolsummai",
     "reading": "Nolasa {n} no {total}",
-    "finished": "{algo} failiem {files} gatavs",
     "copySum": "Kopēt kontrolsummu",
+    "madeFor": "Kontrolsummas: {files}",
+    "saveHint": "Saglabā tās failā, lai vēlāk ar tām pārbaudītu failus.",
     "saved": "Saglabāts: {path}",
     "saveFailed": "Sarakstu neizdevās saglabāt: {error}",
     "sums": "Kontrolsummas",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/mape/faili.sha256",
     "pastePlaceholder": "Kontrolsumma un faila nosaukums, katram failam viena rinda",
     "filesIn": "Faili atrodas",
-    "result": "Rezultāts",
     "pick": "Ielīmē kontrolsummas vai izvēlies failu",
     "check": "Pārbaudīt",
+    "allMatch": "Visi faili ir nemainīti",
+    "someOff": "Ne visi faili sakrīt",
     "noFile": "Šāda faila nav",
     "noSums": "Kontrolsummas nav atrastas",
     "okCount": {
@@ -2431,6 +2432,14 @@
         "stopped": "Lejupielāde apturēta"
       },
       "testArchive": {
+        "going": "Pārbauda",
+        "stopped": "Pārbaude apturēta"
+      },
+      "checksum": {
+        "going": "Aprēķina kontrolsummas",
+        "stopped": "Aprēķins apturēts"
+      },
+      "verify": {
         "going": "Pārbauda",
         "stopped": "Pārbaude apturēta"
       },

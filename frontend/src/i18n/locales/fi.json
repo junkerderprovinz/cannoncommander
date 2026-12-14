@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Tallenna",
     "folder": "Kansio",
     "fileName": "Tiedostonimi",
     "saveAs": "Tallenna .{ext}-tiedostoksi",
     "noFiles": "Täällä ei ole tiedostoa, jolle laskea tarkistussumma",
     "reading": "Luetaan {n}/{total}",
-    "finished": "{algo} valmis: {files}",
     "copySum": "Kopioi tarkistussumma",
+    "madeFor": "Tarkistussummat: {files}",
+    "saveHint": "Tallenna ne tiedostoon, niin voit tarkistaa tiedostot niillä myöhemmin.",
     "saved": "Tallennettu: {path}",
     "saveFailed": "Luetteloa ei voitu tallentaa: {error}",
     "sums": "Tarkistussummat",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/kansio/tiedostot.sha256",
     "pastePlaceholder": "Tarkistussumma ja tiedostonimi, yksi rivi tiedostoa kohden",
     "filesIn": "Tiedostot sijaitsevat",
-    "result": "Tulos",
     "pick": "Liitä tarkistussummat tai valitse tiedosto",
     "check": "Tarkista",
+    "allMatch": "Kaikki tiedostot ovat ennallaan",
+    "someOff": "Kaikki tiedostot eivät täsmää",
     "noFile": "Tätä tiedostoa ei ole olemassa",
     "noSums": "Tarkistussummia ei löytynyt",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Testataan",
         "stopped": "Testi keskeytyi"
+      },
+      "checksum": {
+        "going": "Lasketaan tarkistussummia",
+        "stopped": "Laskenta keskeytyi"
+      },
+      "verify": {
+        "going": "Tarkistetaan",
+        "stopped": "Tarkistus keskeytyi"
       },
       "paused": "Keskeytetty",
       "waiting": "Odottaa",

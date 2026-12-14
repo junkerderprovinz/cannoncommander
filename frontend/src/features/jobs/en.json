@@ -78,6 +78,8 @@
     "combine": { "going": "Combining", "done": "{what} combined", "stopped": "Combining stopped" },
     "fetchUrl": { "going": "Downloading", "done": "{what} downloaded", "stopped": "Download stopped" },
     "testArchive": { "going": "Testing", "stopped": "Test stopped" },
+    "checksum": { "going": "Calculating checksums", "stopped": "Calculation stopped" },
+    "verify": { "going": "Checking", "stopped": "Check stopped" },
     "paused": "Paused",
     "waiting": "Waiting",
     "took": "{what} in {took}"

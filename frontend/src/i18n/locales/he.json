@@ -154,14 +154,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "שמירה",
     "folder": "תיקייה",
     "fileName": "שם קובץ",
     "saveAs": "שמירה כ־.{ext}",
     "noFiles": "אין כאן קובץ לחישוב סכום ביקורת",
     "reading": "קורא {n} מתוך {total}",
-    "finished": "{algo} עבור {files} הושלם",
     "copySum": "העתקת סכום הביקורת",
+    "madeFor": "סכומי ביקורת עבור {files}",
+    "saveHint": "שמור אותם בקובץ כדי לבדוק לפיהם את הקבצים מאוחר יותר.",
     "saved": "נשמר: {path}",
     "saveFailed": "לא ניתן היה לשמור את הרשימה: {error}",
     "sums": "סכומי ביקורת",
@@ -172,9 +172,10 @@
     "fileExample": "/mnt/user/tikiya/kvatzim.sha256",
     "pastePlaceholder": "סכום ביקורת ושם קובץ, שורה לכל קובץ",
     "filesIn": "הקבצים נמצאים ב",
-    "result": "תוצאה",
     "pick": "אפשר להדביק סכומי ביקורת או לבחור קובץ",
     "check": "בדיקה",
+    "allMatch": "כל הקבצים לא השתנו",
+    "someOff": "לא כל הקבצים תואמים",
     "noFile": "הקובץ הזה לא קיים",
     "noSums": "לא נמצאו סכומי ביקורת",
     "okCount": {
@@ -2431,6 +2432,14 @@
         "stopped": "הטעינה נעצרה"
       },
       "testArchive": {
+        "going": "בודק",
+        "stopped": "הבדיקה נעצרה"
+      },
+      "checksum": {
+        "going": "מחשב סכומי ביקורת",
+        "stopped": "החישוב נעצר"
+      },
+      "verify": {
         "going": "בודק",
         "stopped": "הבדיקה נעצרה"
       },

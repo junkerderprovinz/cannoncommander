@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Gardar",
     "folder": "Cartafol",
     "fileName": "Nome do ficheiro",
     "saveAs": "Gardar como .{ext}",
     "noFiles": "Aquí non hai ningún ficheiro para unha suma de verificación",
     "reading": "Lendo {n} de {total}",
-    "finished": "{algo} para {files} feito",
     "copySum": "Copiar a suma",
+    "madeFor": "Sumas de verificación de {files}",
+    "saveHint": "Gárdaas nun ficheiro para comprobar os ficheiros máis adiante.",
     "saved": "Gardado: {path}",
     "saveFailed": "Non se puido gardar a lista: {error}",
     "sums": "Sumas de verificación",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/cartafol/ficheiros.sha256",
     "pastePlaceholder": "Suma e nome do ficheiro, unha liña por ficheiro",
     "filesIn": "Os ficheiros están en",
-    "result": "Resultado",
     "pick": "Pega sumas de verificación ou escolle un ficheiro",
     "check": "Comprobar",
+    "allMatch": "Ningún ficheiro cambiou",
+    "someOff": "Non todos os ficheiros coinciden",
     "noFile": "Este ficheiro non existe",
     "noSums": "Non se atoparon sumas de verificación",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Probando",
         "stopped": "Proba detida"
+      },
+      "checksum": {
+        "going": "Calculando sumas de verificación",
+        "stopped": "Cálculo detido"
+      },
+      "verify": {
+        "going": "Comprobando",
+        "stopped": "Comprobación detida"
       },
       "paused": "En pausa",
       "waiting": "Agardando",

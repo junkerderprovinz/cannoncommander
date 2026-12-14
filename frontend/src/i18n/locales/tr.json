@@ -146,14 +146,14 @@
       "sha512": "SHA-512",
       "b3": "BLAKE3"
     },
-    "save": "Kaydet",
     "folder": "Klasör",
     "fileName": "Dosya adı",
     "saveAs": ".{ext} olarak kaydet",
     "noFiles": "Burada sağlama toplamı alınacak dosya yok",
     "reading": "{n} / {total} okunuyor",
-    "finished": "{files} için {algo} hazır",
     "copySum": "Sağlama toplamını kopyala",
+    "madeFor": "{files} için sağlama toplamları",
+    "saveHint": "Dosyaları sonra bunlarla denetleyebilmek için bir dosyaya kaydet.",
     "saved": "Kaydedildi: {path}",
     "saveFailed": "Liste kaydedilemedi: {error}",
     "sums": "Sağlama toplamları",
@@ -164,9 +164,10 @@
     "fileExample": "/mnt/user/klasor/dosyalar.sha256",
     "pastePlaceholder": "Sağlama toplamı ve dosya adı, her dosya için bir satır",
     "filesIn": "Dosyaların yeri",
-    "result": "Sonuç",
     "pick": "Sağlama toplamlarını yapıştır ya da bir dosya seç",
     "check": "Doğrula",
+    "allMatch": "Tüm dosyalar değişmemiş",
+    "someOff": "Tüm dosyalar eşleşmiyor",
     "noFile": "Bu dosya yok",
     "noSums": "Sağlama toplamı bulunamadı",
     "okCount": {
@@ -2358,6 +2359,14 @@
       "testArchive": {
         "going": "Test ediliyor",
         "stopped": "Test durdu"
+      },
+      "checksum": {
+        "going": "Sağlama toplamları hesaplanıyor",
+        "stopped": "Hesaplama durdu"
+      },
+      "verify": {
+        "going": "Denetleniyor",
+        "stopped": "Denetim durdu"
       },
       "paused": "Duraklatıldı",
       "waiting": "Bekliyor",
