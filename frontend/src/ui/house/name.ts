@@ -29,7 +29,7 @@ export interface NameAsk {
   // Fields under the name, a component that gets `extra` and the name as `value`, and whether they hold the verb back.
   below?: Component;
   extra?: Record<string, unknown>;
-  held?: () => boolean;
+  held?: (name: string) => boolean;
   // A component at the start of the foot, which gets `extra` too.
   start?: Component;
 }
@@ -46,7 +46,7 @@ export function houseName({ head, sub, value, old, stem, field, label, kind = 'n
     const name = st.name.trim(), bad = !!name && name !== old && taken(name);
     st.taken = !!bad;
     st.why = typeof bad === 'string' ? bad : takenText;
-    st.held = !!held?.();
+    st.held = !!held?.(name);
     w.foot = foot(!name || !!bad || st.held);
   }, { flush: 'sync' });
   return w;

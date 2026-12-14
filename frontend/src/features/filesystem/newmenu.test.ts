@@ -64,24 +64,45 @@ describe('a name from the Neu menu', () => {
     expect(verb().disabled).toBe(true);
   });
 
-  it('asks where a shortcut leads and names it after its target', async () => {
+  const own = () => (top().props!.extra as { own: { name: string | null } }).own;
+  const tag = () => (top().props!.tag as (v: string) => string)((top().props!.st as { name: string }).name);
+
+  it('asks where a shortcut leads and names it after its target', () => {
     const made = vi.spyOn(tools, 'shortcut').mockResolvedValue({ path: '' });
     newShortcut();
     expect(top()).toMatchObject({ house: 'name', props: { head: 'Wohin soll die Verknüpfung führen?', label: 'Ziel' } });
+    expect(top().props!.below).toBeTruthy();
     typed('C:\\Users\\jdp\\Musik');
-    expect((top().props!.tag as (v: string) => string)('C:\\Users\\jdp\\Musik')).toBe('Musik - Verknüpfung.lnk');
+    expect(tag()).toBe('Musik - Verknüpfung.lnk');
     verb().run!(document.body);
     expect(made).toHaveBeenCalledWith('/C/Users/jdp/Musik', '/home/jdp/Musik - Verknüpfung.lnk');
   });
 
-  it('holds a shortcut back until its target is a whole path, or while its name is taken', () => {
+  it('takes the name typed under the target, with the ending added', () => {
+    const made = vi.spyOn(tools, 'shortcut').mockResolvedValue({ path: '' });
+    newShortcut();
+    typed('C:\\Users\\jdp\\Musik');
+    own().name = 'Lieder';
+    expect(tag()).toBe('Lieder.lnk');
+    verb().run!(document.body);
+    expect(made).toHaveBeenCalledWith('/C/Users/jdp/Musik', '/home/jdp/Lieder.lnk');
+  });
+
+  it('holds a shortcut back until its target is a whole path', () => {
     newShortcut();
     typed('C');
     expect(verb().disabled).toBe(true);
     expect(top().props!.st).toMatchObject({ taken: true, why: 'Ein Pfad beginnt mit dem Laufwerk, etwa C:\\' });
-    typed('C:\\Bilder');
-    expect(top().props!.st).toMatchObject({ taken: true, why: 'Diese Verknüpfung gibt es hier schon' });
     typed('C:\\Fotos');
+    expect(verb().disabled).toBe(false);
+  });
+
+  it('holds a shortcut back while its name is taken, until another name is typed', () => {
+    newShortcut();
+    typed('C:\\Bilder');
+    expect(verb().disabled).toBe(true);
+    expect(top().props!.st).toMatchObject({ taken: false, held: true });
+    own().name = 'Bilder 2';
     expect(verb().disabled).toBe(false);
   });
 });

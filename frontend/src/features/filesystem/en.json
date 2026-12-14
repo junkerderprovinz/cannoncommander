@@ -13,7 +13,8 @@
   "templateHead": "New file from a template",
   "templateSub": "The template is {name}.",
   "shortcutHead": "Where should the shortcut lead?",
-  "shortcutSub": "Type the path the way Windows writes it. The shortcut takes its name from the target.",
+  "shortcutSub": "Type the path the way Windows writes it. The name comes from the target, and you can change it.",
   "wholePath": "A path starts with the drive, like C:\\",
-  "shortcutTaken": "This shortcut is already here"
+  "shortcutTaken": "This shortcut is already here",
+  "name": "Name"
 }

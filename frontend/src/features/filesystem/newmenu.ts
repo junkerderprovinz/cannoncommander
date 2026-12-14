@@ -1,5 +1,6 @@
 // Neu, as Explorer and the Linux file managers have it: a folder, a shortcut, a text file and whatever the installed
 // programs and the templates folder offer.
+import { reactive } from 'vue';
 import { call, json } from '@/api/client';
 import type { FsChanged } from '@/api/ops';
 import { tools } from '@/api/tools';
@@ -15,6 +16,7 @@ import { useUser } from '@/stores/user';
 import { houseName } from '@/ui/house/name';
 import { made } from '@/ui/house/scenes';
 import { freeName, namesIn, reveal } from '@/ui/tools';
+import ShortcutName from './ShortcutName.vue';
 
 export interface Template { id: string; name: string; ext: string; file: string }
 
@@ -31,21 +33,24 @@ export function newFrom(tpl: Template) {
   });
 }
 
-// The target is typed the way Windows writes it, and the shortcut takes its name from it.
+// The target is typed the way Windows writes it, and the shortcut takes its name from it unless one is typed below.
 export function newShortcut() {
-  const folder = usePanels().T().path;
+  const folder = usePanels().T().path, own = reactive({ name: null as string | null });
   const target = (typed: string) => typedPath(typed, { windows: windowsPaths(), home: useUser().me.home || '/' });
   const whole = (path: string) => path.startsWith('/') && path !== '/';
-  const nameOf = (typed: string) => {
+  const auto = (typed: string) => {
     const path = target(typed);
     return whole(path) ? t('filesystem.shortcutName', { name: path.split('/').pop()! }) + '.lnk' : '';
   };
+  const file = (typed: string) => (own.name?.trim() || auto(typed)).replace(/(\.lnk)?$/i, '.lnk');
+  const taken = (name: string) => namesIn(folder).has(name);
   houseName({
     head: t('filesystem.shortcutHead'), sub: t('filesystem.shortcutSub'), value: '', field: 'sc-target', label: t('filesystem.target'),
-    verb: t('names.create'), g: 'IconLink', art: (taken) => made('shortcut', taken), tag: nameOf,
-    taken: (typed) => (!whole(target(typed)) ? t('filesystem.wholePath') : namesIn(folder).has(nameOf(typed)) && t('filesystem.shortcutTaken')),
+    verb: t('names.create'), g: 'IconLink', art: (bad) => made('shortcut', bad), tag: (typed) => (whole(target(typed)) ? file(typed) : ''),
+    taken: (typed) => !whole(target(typed)) && t('filesystem.wholePath'),
+    below: ShortcutName, extra: { own, auto, file, taken }, held: (typed) => whole(target(typed)) && taken(file(typed)),
     run: (typed) => {
-      const path = join(folder, nameOf(typed));
+      const path = join(folder, file(typed));
       tools.shortcut(target(typed), path).then(() => reveal(path), (e) => toast((e as Error).message, 'warn'));
     },
   });
