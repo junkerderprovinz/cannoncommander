@@ -49,7 +49,7 @@ async function open() {
     await nextTick();
   }
 }
-const q = (sel: string) => document.querySelector<HTMLElement>(sel);
+const q = <E extends Element = HTMLElement>(sel: string) => document.querySelector<E>(sel);
 const foot = () => w.foot.map((f) => f.label);
 const end = async (change: Partial<Job>) => {
   useJobs().upsert({ ...running, ...change });

@@ -57,7 +57,7 @@ describe('share links', () => {
     addMessages('share', { de });
     await setLanguage('de');
     vi.stubGlobal('matchMedia', (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
-    const fetched = vi.fn(async () => new Response(null, { status: 204 }));
+    const fetched = vi.fn(async (_url: RequestInfo | URL) => new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetched);
     winStack.splice(0);
     const app = createApp({ render: () => h(WindowHost) });
