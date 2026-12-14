@@ -3,7 +3,7 @@
 // itself away when its animation ends, so a quick level and a slow one leave the page the same.
 import { glyphBoth } from '@/core/glyphs';
 import { dial } from '@/core/motion';
-import { disc, dot, glint, kit, mark } from '@/ui/art/art';
+import { arc, disc, dot, glint, kit, mark, uid } from '@/ui/art/art';
 import { type Blast, type Burst, burst, type Picture, splinters } from './burst';
 
 type Vars = Record<string, string | number>;
@@ -31,11 +31,31 @@ const svg = (name: string) => {
 };
 
 // The pieces are drawn as GlimStone draws its pictures, flat from the front with a lit and a shaded half in the picture
-// palette: a cannonball with its glint, a cloud of smoke, a four-pointed spark, and a tumbleweed, a ball with three
-// crossed loops of twig on it.
-const TWIG = 'M1.8 7a5.2 2.5 0 1 0 10.4 0a5.2 2.5 0 1 0-10.4 0ZM3 7a4 1.35 0 1 0 8 0a4 1.35 0 1 0-8 0Z';
-const WEED = () => mark([0, 0, 14, 14], `${disc(7, 7, 6.5, 'accent')}<g fill-rule="evenodd" class="glim-art-fill-accent-shade">${
-  [0, 60, 120].map((a) => `<path d="${TWIG}" transform="rotate(${a} 7 7)"/>`).join('')}</g>`);
+// palette: a cannonball with its glint, a cloud of smoke, a four-pointed spark, and a tumbleweed, an open ball of
+// crossing twig loops with a few forked twigs sticking out, so the ground shows through it as it rolls, and the puff of
+// dust it kicks up where it lands.
+const LOOPS: readonly (readonly number[])[] = [
+  [14.5, 15.5, 10.6, 6.4, 18], [15.5, 14.5, 10.2, 5.8, 78], [15, 15.8, 10.4, 5.2, 138],
+  [15.6, 14, 7.2, 4, 48], [14.4, 15.6, 6.2, 3.4, 118],
+];
+const EDGE: readonly (readonly number[])[] = [[-160, -95], [-70, 10], [35, 100], [125, 185]];
+const FORKS = [-128, -18, 112];
+const W = 1.7;
+const ring = (rx: number, ry: number) => `M${-rx} 0a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`;
+const twigs = (role: string) => {
+  const loops = LOOPS.map(([x, y, rx, ry, a]) =>
+    `<path d="${ring(rx + W / 2, ry + W / 2)}${ring(rx - W / 2, ry - W / 2)}" fill-rule="evenodd" transform="translate(${x} ${y}) rotate(${a})" class="glim-art-fill-${role}"/>`);
+  const edge = EDGE.map(([from, to]) => arc(15, 15, 12, W, from, to, role));
+  const forks = FORKS.map((a) =>
+    `<g transform="rotate(${a} 15 15)"><rect x="23" y="${15 - W / 2}" width="8" height="${W}" rx="${W / 2}" class="glim-art-fill-${role}"/>`
+    + `<rect x="25.5" y="${15 - W / 2}" width="4.6" height="${W}" rx="${W / 2}" transform="rotate(-38 26.3 15)" class="glim-art-fill-${role}"/></g>`);
+  return [...loops, ...edge, ...forks].join('');
+};
+const WEED = () => {
+  const id = uid('weed');
+  return mark([-2, -2, 34, 34], `<clipPath id="${id}"><path d="M-2 -2H32L-2 32Z"/></clipPath>${twigs('accent-shade')}<g clip-path="url(#${id})">${twigs('accent')}</g>`);
+};
+const DUST = () => mark([0, 0, 24, 9], dot(5, 6, 3, 'stone') + dot(12, 4.6, 4, 'stone') + dot(19, 6, 3, 'stone'));
 const BALL = () => mark([0, 0, 14, 14], disc(7, 7, 6) + dot(4.9, 4.9, 1.4, 'cut'));
 const CLOUD = () => mark([16, 14, 304, 200], kit('cloud', 168, 114, 304, ['cloud-body']));
 const SPARK = () => mark([-10, -10, 20, 20], glint(0, 0, 9));
@@ -118,7 +138,7 @@ export function sparks(from: Element, rand = Math.random) {
 
 export function tumble(box: Element) {
   const r = box.getBoundingClientRect();
-  return piece('fx-tumble', { left: r.left, top: r.top, width: r.width, height: r.height }, `<div class="fx-tumble-run"><div class="fx-weed">${WEED()}</div></div>`);
+  return piece('fx-tumble', { left: r.left, top: r.top, width: r.width, height: r.height }, `<div class="fx-tumble-run"><div class="fx-weed-dust">${DUST()}</div><div class="fx-weed">${WEED()}</div></div>`);
 }
 
 // The burst in front of the muzzle as the header's cannon fires, pointing the way the ball goes.

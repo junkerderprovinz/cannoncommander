@@ -85,10 +85,13 @@ describe('the pieces a level fires', () => {
     expect(pieces('fx-salute').length).toBe(21);
   });
 
-  it('rolls the tumbleweed as a lit ball with its twigs on it, with no ring round its edge', () => {
+  it('rolls the tumbleweed as an open tangle of twigs, lit and shaded in flat fills, with a puff of dust where it lands', () => {
     tumble(box(0, 0, 400, 80));
     const weed = document.querySelector('.fx-layer .fx-weed svg')!;
-    expect(weed.querySelector('circle.glim-art-fill-accent-shade')).not.toBeNull();
+    expect(weed.querySelectorAll('.glim-art-fill-accent').length).toBeGreaterThan(6);
+    expect(weed.querySelectorAll('.glim-art-fill-accent-shade').length).toBeGreaterThan(6);
+    expect(weed.querySelector('circle, [stroke]')).toBeNull();
+    expect(document.querySelectorAll('.fx-layer .fx-weed-dust svg circle')).toHaveLength(3);
   });
 
   it('throws sparks out from the middle of a finished job, each its own way, and none where the level has none', () => {

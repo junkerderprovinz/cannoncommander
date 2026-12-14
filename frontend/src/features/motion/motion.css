@@ -58,6 +58,10 @@
   45% { translate: 0 calc(var(--motion-tumble-hop, 10px) * -1); animation-timing-function: cubic-bezier(.33, 0, .66, .33); }
 }
 @keyframes fx-weed-roll { from { rotate: -900deg; } to { rotate: 0deg; } }
+@keyframes fx-weed-dust {
+  0% { opacity: .8; scale: .5; }
+  35%, 100% { opacity: 0; scale: 1.5; }
+}
 
 /* The cannon trembles from the first moment of the press and harder with every beat, rocking more and more toward
    the end, until it fires: the same shake, wider and more tilted each time. */
@@ -234,12 +238,18 @@
   .fx-bin-hit { animation: xshake var(--motion-shake-dur, .4s) ease-in-out; }
 
   .fx-tumble { overflow: hidden; animation: fx-tumble-fade var(--motion-tumble-dur, 2.4s) linear both; }
-  .fx-tumble-run { position: absolute; left: -36px; bottom: 22%; width: calc(100% + 72px); height: 32px; animation: fx-tumble-run var(--motion-tumble-dur, 2.4s) cubic-bezier(.3, .1, .6, .9) both; }
+  .fx-tumble-run { position: absolute; left: -44px; bottom: 22%; width: calc(100% + 88px); height: 40px; animation: fx-tumble-run var(--motion-tumble-dur, 2.4s) cubic-bezier(.3, .1, .6, .9) both; }
   .fx-weed {
-    position: absolute; right: 0; bottom: 0; width: 32px; height: 32px;
+    position: absolute; right: 0; bottom: 0; width: 40px; height: 40px;
     animation: fx-hop calc(var(--motion-tumble-dur, 2.4s) / 4) infinite;
   }
   .fx-weed svg { width: 100%; height: 100%; animation: fx-weed-roll var(--motion-tumble-dur, 2.4s) linear both; }
+  /* The puff runs on the hop's beat, so it rises every time the weed comes down. */
+  .fx-weed-dust {
+    position: absolute; right: 8px; bottom: -4px; width: 24px; height: 9px; transform-origin: 50% 100%;
+    animation: fx-weed-dust calc(var(--motion-tumble-dur, 2.4s) / 4) ease-out infinite;
+  }
+  .fx-weed-dust svg { display: block; width: 100%; height: 100%; }
 
   /* The shot from the header logo. What the ball broke keeps its place and its focus while it is away. The ball
      trembles with the cannon, so the cut at the muzzle it vanishes behind stays on the barrel. */
