@@ -10,7 +10,7 @@
 ARG BUILDPLATFORM
 
 FROM gtstef/ffmpeg:9.0.2-decode@sha256:163716e8d9d27949cf10a39d5d79b0d0fc4a543cf1701f2d98a1fd927e6f0683 AS ffmpeg
-FROM golang:1.27-alpine@sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d AS base
+FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS base
 # CI stamps the git describe and the commit. Without them the binary reads
 # both from backend/internal/version/archive.txt, which git archive fills in,
 # and a plain checkout calls itself dev.
