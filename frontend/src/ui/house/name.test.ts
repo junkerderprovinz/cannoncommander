@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type App, createApp, h, nextTick } from 'vue';
+import { type App, createApp, defineComponent, h, nextTick, reactive } from 'vue';
 import WindowHost from '@/core/WindowHost.vue';
 import { winStack } from '@/core/windows';
 import { houseName, type NameAsk } from './name';
@@ -123,6 +123,34 @@ describe('a house name window', () => {
     document.querySelector<HTMLButtonElement>('.house-x')!.click();
     await nextTick();
     expect(closed).toHaveBeenCalledOnce();
+  });
+
+  it('draws fields under the name and holds the verb back while they find fault', async () => {
+    const extra = reactive({ folder: '/home/jdp' });
+    const Below = defineComponent({ props: ['extra', 'value'], setup: (p) => () => h('p', { class: 'below' }, `${p.extra.folder} ${p.value}`) });
+    await open({ below: Below, extra: { extra }, held: () => !extra.folder });
+    await type('Sommer');
+    expect(document.querySelector('.below')!.textContent).toBe('/home/jdp Sommer');
+    expect(verb().disabled).toBe(false);
+    extra.folder = '';
+    await nextTick();
+    expect(verb().disabled).toBe(true);
+    expect(document.querySelector('.house-stage [data-part="taken"]')).not.toBeNull();
+  });
+
+  it('puts a component at the start of the foot', async () => {
+    const Start = defineComponent({ setup: () => () => h('button', { class: 'more' }, 'Erweitert') });
+    await open({ start: Start });
+    expect(document.querySelector('.glim-modal-foot .more')).not.toBeNull();
+  });
+
+  it('follows a sub that changes with the fields', async () => {
+    const extra = reactive({ folder: '/home/jdp' });
+    await open({ sub: () => `Kommt nach ${extra.folder}.` });
+    expect(document.querySelector('.house-sub')!.textContent?.trim()).toBe('Kommt nach /home/jdp.');
+    extra.folder = '/mnt/user';
+    await nextTick();
+    expect(document.querySelector('.house-sub')!.textContent?.trim()).toBe('Kommt nach /mnt/user.');
   });
 
   it('closes from the cross without running', async () => {

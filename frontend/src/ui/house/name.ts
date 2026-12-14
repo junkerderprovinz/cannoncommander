@@ -1,12 +1,12 @@
 // A house window that asks for one name: the picture of what comes into being with the name on it, and the field
 // below. A name that is taken shows at once, so the verb waits until the name is free.
-import { reactive, watchEffect } from 'vue';
+import { type Component, markRaw, reactive, watchEffect } from 'vue';
 import { cancelBtn, type FootButton, win } from '@/core/windows';
 import NameBody from './NameBody.vue';
 
 export interface NameAsk {
   head: string;
-  sub?: string;
+  sub?: string | (() => string);
   value: string;
   // The name the entry has now, which a rename may keep.
   old?: string;
@@ -26,20 +26,28 @@ export interface NameAsk {
   // Returning false keeps the window open, for a run that closes it once an answer comes.
   run: (name: string) => unknown;
   closed?: () => void;
+  // Fields under the name, a component that gets `extra` and the name as `value`, and whether they hold the verb back.
+  below?: Component;
+  extra?: Record<string, unknown>;
+  held?: () => boolean;
+  // A component at the start of the foot, which gets `extra` too.
+  start?: Component;
 }
 
-export function houseName({ head, sub, value, old, stem, field, label, kind = 'name', art, tag, verb, g, taken, takenText = '', run, closed }: NameAsk) {
-  const st = reactive({ name: value, taken: false, why: '' });
+export function houseName({ head, sub, value, old, stem, field, label, kind = 'name', art, tag, verb, g, taken, takenText = '', run, closed, below, extra, held, start }: NameAsk) {
+  const st = reactive({ name: value, taken: false, why: '', held: false });
   const foot = (blocked: boolean): FootButton[] => [cancelBtn(), { label: verb, g, primary: true, disabled: blocked, run: () => (run(st.name.trim()) === false ? false : undefined) }];
   const w = win({
-    title: head, house: 'name', body: NameBody, props: { st, head, sub, stem, field, label, kind, art, tag }, foot: foot(false),
+    title: head, house: 'name', body: NameBody, props: { st, head, sub, stem, field, label, kind, art, tag, below: below && markRaw(below), extra },
+    startBody: start, foot: foot(false),
     onClose: () => { stop(); closed?.(); },
   });
   const stop = watchEffect(() => {
     const name = st.name.trim(), bad = !!name && name !== old && taken(name);
     st.taken = !!bad;
     st.why = typeof bad === 'string' ? bad : takenText;
-    w.foot = foot(!name || !!bad);
+    st.held = !!held?.();
+    w.foot = foot(!name || !!bad || st.held);
   }, { flush: 'sync' });
   return w;
 }
