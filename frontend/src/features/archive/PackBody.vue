@@ -7,18 +7,16 @@ import { computed, watch, watchEffect } from 'vue';
 import { fmtSize } from '@/core/format';
 import type { Entry } from '@/files/entries';
 import { t } from '@/i18n';
-import { placeName } from '@/features/jobs/label';
-import HouseBody from '@/ui/house/HouseBody.vue';
-import { end, pile } from '@/ui/house/scenes';
+import HouseBody, { type Route } from '@/ui/house/HouseBody.vue';
 import { eyeWords, plural, segItems } from '@/ui/kit';
 import { clean, folderState, freeName, namesIn } from '@/ui/tools';
 
 export interface PackState {
-  items: Entry[]; from: string; name: string; format: string; level: string; password: string; dest: string; formats: string[]; file: string;
+  items: Entry[]; name: string; format: string; level: string; password: string; dest: string; formats: string[]; file: string;
   // What the archive would weigh, guessed from how well each kind of file packs.
   size: number; more: boolean;
 }
-const props = defineProps<{ st: PackState; close?: () => void }>();
+const props = defineProps<{ st: PackState; route: Route; close?: () => void }>();
 
 const what = computed(() => (props.st.items.length === 1 ? props.st.items[0]!.name : plural(props.st.items.length, 'ui.objects')));
 const formats = computed(() => props.st.formats.map((f) => [f, f] as const));
@@ -29,8 +27,6 @@ watch(tar, (no) => { if (no) props.st.password = ''; });
 const ok = folderState(() => props.st.dest);
 const wanted = computed(() => `${props.st.name.trim()}.${props.st.format}`);
 watchEffect(() => { props.st.file = ok.value && props.st.name.trim() ? freeName(namesIn(clean(props.st.dest)), wanted.value) : ''; });
-const ends = { from: pile(props.st.items), to: end('zip') };
-const route = computed(() => ({ ...ends, fromLabel: placeName(props.st.from), toLabel: props.st.file || wanted.value }));
 </script>
 
 <template>

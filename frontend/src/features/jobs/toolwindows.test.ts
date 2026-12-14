@@ -67,18 +67,20 @@ beforeEach(() => {
 const pick = (name: string) => { usePanels().T().marked = new Set([name]); };
 
 describe('a tool window that starts a job', () => {
-  it('Verpacken turns into the window that shows the packing', async () => {
+  it('Verpacken turns into the window that shows the packing on the way into the archive', async () => {
     pick('Urlaub.jpg');
     run('pack');
     st<{ file: string }>().file = 'Urlaub.zip';
-    await startsIn('Verpacken', 'pack');
+    const w = await startsIn('Verpacken', 'pack');
+    expect(w.props!.route).toMatchObject({ fromLabel: 'Fotos', toLabel: 'Urlaub.zip' });
   });
 
-  it('Entpacken turns into the window that shows the unpacking', async () => {
+  it('Entpacken turns into the window that shows the unpacking on the way out of the archive', async () => {
     pick('Urlaub.zip');
     run('unpack');
     st<{ ok: boolean }>().ok = true;
-    await startsIn('Entpacken', 'unpack');
+    const w = await startsIn('Entpacken', 'unpack');
+    expect(w.props!.route).toMatchObject({ fromLabel: 'Urlaub.zip', toLabel: 'Urlaub' });
   });
 
   it('Datei teilen turns into the window that shows the split on the way from the file to its parts', async () => {

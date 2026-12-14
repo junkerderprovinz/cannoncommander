@@ -1,7 +1,7 @@
 // Verpacken, Entpacken and Archiv testen. All three run as jobs, each in its window; a damaged archive keeps a red mark
 // in the list until a test passes again.
 import { Button, Checkbox, Pill } from '@glimstone/vue';
-import { h, reactive, watch } from 'vue';
+import { computed, h, reactive, watch } from 'vue';
 import { ApiError } from '@/api/client';
 import type { Job } from '@/api/ops';
 import { type PackResult, type TestedArchive, tools, type UnpackResult } from '@/api/tools';
@@ -14,10 +14,11 @@ import { toast } from '@/core/toast';
 import { cancelBtn, closeBtn, win } from '@/core/windows';
 import type { Entry } from '@/files/entries';
 import { inArchive, join, outsideArchive, parent, split } from '@/files/paths';
-import { jobLabel, kindLabels } from '@/features/jobs/label';
+import { jobLabel, kindLabels, placeName } from '@/features/jobs/label';
 import { t, tl } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
+import { end, pile } from '@/ui/house/scenes';
 import { plural, setPrimary, setStart } from '@/ui/kit';
 import { clean, doneToast, reveal, startJob } from '@/ui/tools';
 import PackBody, { type PackState } from './PackBody.vue';
@@ -50,12 +51,14 @@ function packWindow() {
   const one = sel.length === 1 ? sel[0]! : null;
   const name = one ? (one.dir ? one.name : stripArchive(one.name.replace(/\.[^.]+$/, '')) || one.name) : (split(src).pop() || 'Archiv').replace('::', '');
   const st: PackState = reactive({
-    items: sel, from: src, name, format: 'zip', level: '6', password: '', dest: inArchive(other) ? parent(src) : other, formats: ['zip', 'tar.zst', '7z', 'rar'], file: '',
+    items: sel, name, format: 'zip', level: '6', password: '', dest: inArchive(other) ? parent(src) : other, formats: ['zip', 'tar.zst', '7z', 'rar'], file: '',
     size: 0, more: false,
   });
   packFormats().then((can) => { if (can.length) st.formats = st.formats.filter((f) => can.includes(f)); });
+  const ends = { from: pile(sel), to: end('zip') };
+  const route = computed(() => ({ ...ends, fromLabel: placeName(src), toLabel: st.file || `${st.name.trim()}.${st.format}` }));
   const w = win({
-    title: t('archive.pack'), house: 'route', body: PackBody, props: { st }, startBody: MoreToggle,
+    title: t('archive.pack'), house: 'route', body: PackBody, props: reactive({ st, route }), startBody: MoreToggle,
     foot: [cancelBtn(), { label: t('archive.pack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.file) return false;
       const dest = clean(st.dest);
@@ -97,8 +100,13 @@ function unpackWindow() {
       if (infos.every(Boolean)) st.size = infos.reduce((a, i) => a + i!.unpacked, 0);
     });
   }
+  const ends = { from: end('zip'), to: end('folder') };
+  const route = computed(() => ({
+    ...ends, fromLabel: inside ? st.archive : archives.length === 1 ? archives[0]!.name : plural(archives.length, 'archive.archives'),
+    toLabel: st.own ? stripArchive(inside ? st.archive : archives[0]!.name) : placeName(clean(st.dest)),
+  }));
   const w = win({
-    title: t('archive.unpack'), house: 'route', body: UnpackBody, props: { st }, startBody: OwnBox,
+    title: t('archive.unpack'), house: 'route', body: UnpackBody, props: reactive({ st, route }), startBody: OwnBox,
     foot: [cancelBtn(), { label: t('archive.unpack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.ok) return false;
       const dest = clean(st.dest);

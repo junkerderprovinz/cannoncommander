@@ -6,18 +6,15 @@ import { computed, watchEffect } from 'vue';
 import { fmtSize } from '@/core/format';
 import type { Entry } from '@/files/entries';
 import { t } from '@/i18n';
-import { placeName } from '@/features/jobs/label';
-import HouseBody from '@/ui/house/HouseBody.vue';
-import { end } from '@/ui/house/scenes';
+import HouseBody, { type Route } from '@/ui/house/HouseBody.vue';
 import { eyeWords, plural, segItems } from '@/ui/kit';
-import { clean, folderState } from '@/ui/tools';
-import { stripArchive } from './names';
+import { folderState } from '@/ui/tools';
 
 export interface UnpackState {
   inside: boolean; items: Entry[]; archive: string; dest: string; own: boolean; clash: 'skip' | 'both' | 'replace';
   password: string; locked: boolean; ok: boolean; size: number | null;
 }
-const props = defineProps<{ st: UnpackState; close?: () => void }>();
+const props = defineProps<{ st: UnpackState; route: Route; close?: () => void }>();
 const clashes = computed(() => [['skip', t('archive.skip'), 'IconForward'], ['both', t('archive.both'), 'IconCopy'], ['replace', t('archive.replace'), 'IconSync']] as const);
 const ok = folderState(() => props.st.dest);
 watchEffect(() => { props.st.ok = !!ok.value; });
@@ -27,12 +24,6 @@ const what = computed(() => {
   if (inside) return t('archive.fromArchive', { objects: one || plural(items.length, 'ui.objects'), name: archive });
   return one || plural(items.length, 'archive.archives');
 });
-const source = computed(() => (props.st.inside ? props.st.archive : props.st.items[0]!.name));
-const ends = { from: end('zip'), to: end('folder') };
-const route = computed(() => ({
-  ...ends, fromLabel: props.st.inside ? props.st.archive : what.value,
-  toLabel: props.st.own ? stripArchive(source.value) : placeName(clean(props.st.dest)),
-}));
 </script>
 
 <template>
