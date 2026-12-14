@@ -32,16 +32,18 @@ describe('Gehe zu Zeile', () => {
     expect(jump).toHaveBeenLastCalledWith(30, 1);
   });
 
-  it('holds back a line past the end of the text and says how far it goes', () => {
-    askLine(120, 7, () => {});
-    typed('121');
-    expect(verb().disabled).toBe(true);
-    expect(top().props!.st).toMatchObject({ taken: true, why: 'Der Text hat nur 120 Zeilen' });
+  it('goes to the last line for a line past the end of the text', () => {
+    const jump = vi.fn();
+    askLine(120, 7, jump);
+    typed('500:3');
+    expect(verb().disabled).toBe(false);
+    verb().run!(document.body);
+    expect(jump).toHaveBeenCalledWith(120, 3);
   });
 
   it('holds back what is not a line number', () => {
     askLine(120, 7, () => {});
-    for (const text of ['abc', '0', '12:x']) {
+    for (const text of ['abc', '0', '-3', '12:x']) {
       typed(text);
       expect(verb().disabled).toBe(true);
     }

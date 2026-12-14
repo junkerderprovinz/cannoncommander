@@ -84,6 +84,5 @@
   "viewOnly": "Diese Datei lässt sich nur ansehen (F3)",
   "gotoHead": "Zu welcher Zeile möchtest du?",
   "gotoSub": { "one": "Der Text hat eine Zeile.", "other": "Der Text hat {n} Zeilen. Eine Spalte hängst du mit Doppelpunkt an, etwa 12:5." },
-  "gotoPast": { "one": "Der Text hat nur eine Zeile", "other": "Der Text hat nur {n} Zeilen" },
   "gotoNumber": "Gib eine Zeilennummer ein, etwa 12 oder 12:5"
 }
