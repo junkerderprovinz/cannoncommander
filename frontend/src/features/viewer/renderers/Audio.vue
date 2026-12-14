@@ -24,7 +24,7 @@ const wave = ref(madeUpPeaks(props.n.name, count));
 const shape = computed(() => bars(wave.value));
 const ownCover = ref(true);
 
-const cover = computed(() => standInCover(props.folder));
+const cover = standInCover();
 
 const info = () => emit('info', [ext(props.n.name).toUpperCase(), st.dur ? fmtDur(st.dur) : ''].filter(Boolean).join(', '));
 watch(() => st.dur, info);

@@ -1,10 +1,8 @@
 import { arc, body, disc, dot, glint, part, picture, pop, rim, shape, uid } from '@/ui/art/art';
-import { rng } from '../kinds';
 
-// A song without a cover of its own gets a record in its folder's colour: a sleeve with the record sliding out of it,
+// A song without a cover of its own gets a record in the accent colour: a sleeve with the record sliding out of it,
 // a drifting note beside it and two twinkling glints. While the song plays the disc turns with its shine.
-export function standInCover(folder: string): string {
-  const hue = Math.floor(rng(folder)() * 360);
+export function standInCover(): string {
   const grooves = [24, 33, 42, 50].map((r) => rim(140, 100, r, 2, 'stone-shade')).join('');
   const record = `<g class="cv-rec-slide"><g class="cv-rec-disc"><circle cx="140" cy="100" r="58" class="cv-rec-vinyl"/>${grooves}${disc(140, 100, 18, 'accent')}${dot(140, 100, 4, 'cut')}`
     + `${arc(140, 100, 43, 5, 205, 245, 'detail')}</g></g>`;
@@ -16,5 +14,5 @@ export function standInCover(folder: string): string {
   return picture([0, 0, 200, 200],
     part('record', 2, record) + part('sleeve', 1, sleeve) + part('note', 5, pop(note, 'idle'))
     + part('glint-1', 6, pop(glint(186, 72, 8), 'twinkle')) + part('glint-2', 7, pop(glint(30, 26, 6), 'twinkle')),
-    'cv-rec-art').replace('class="', `style="--art-accent: oklch(80% .15 ${hue}); --art-accent-shade: oklch(62% .14 ${hue})" class="`);
+    'cv-rec-art');
 }
