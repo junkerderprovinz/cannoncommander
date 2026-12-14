@@ -1,0 +1,294 @@
+/* GlimStone's picture engine: the art dials of every motion level, the keyframes, the palette roles,
+   the layers and the empty picture slot, taken as they are from GlimStone's tokens.css. The release
+   the app is pinned to does not carry them yet, so the pictures bring their own, and a port to a
+   release that does drops this file. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-art-dur: 520ms;
+    --motion-art-step: 110ms;
+    --motion-art-tilt: 8deg;
+    --motion-art-depth: .018;
+    --motion-art-burst: .6;
+    --motion-art-idle: .6;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion='wild'] {
+    --motion-art-dur: 760ms;
+    --motion-art-step: 160ms;
+    --motion-art-tilt: 16deg;
+    --motion-art-depth: .032;
+    --motion-art-burst: 1;
+    --motion-art-idle: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion='off'] {
+    --motion-art-dur: 0s;
+    --motion-art-step: 0s;
+    --motion-art-tilt: 0deg;
+    --motion-art-depth: 0;
+    --motion-art-burst: 0;
+    --motion-art-idle: 0;
+  }
+}
+:root[data-motion='storm'] {
+  --motion-art-dur: 1100ms;
+  --motion-art-step: 230ms;
+  --motion-art-tilt: 26deg;
+  --motion-art-depth: .05;
+  --motion-art-burst: 1.6;
+  --motion-art-idle: 1.5;
+}
+
+:root,
+[data-theme] {
+  --elevation-bare: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 6px 20px -8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.7));
+}
+:root[data-light="off"],
+:root[data-light="off"] [data-theme] {
+  --elevation-bare: 0 1px 2px light-dark(rgba(0, 0, 0, .06), rgba(0, 0, 0, .40)), 0 18px 40px -24px light-dark(rgba(0, 0, 0, .35), rgba(0, 0, 0, .85));
+}
+
+@layer components {
+  /* A card that holds an empty state's picture lies on its shadow alone, so
+     no line frames the picture. */
+  .glim-card:has(.glim-empty-art) { box-shadow: var(--elevation-bare); }
+
+  /* The layers of a picture (.glim-art). Each part comes in from its own
+     depth, the nearer the further, so the picture assembles with parallax
+     while a scene tilts back flat. Then a round part pops from its middle, a
+     wheel turns home, a line draws itself, and a burst flies outward from the
+     middle of the picture and fades on the way. A moving part leans a
+     degree off square: Firefox snaps a translation or scale to whole pixels
+     unless the transform is clearly rotated, and a picture drawn at a fifth
+     of its size shrinks a smaller lean below that line. */
+  @keyframes glim-art-depth {
+    from {
+      opacity: 0;
+      translate: calc(var(--layer, 0) * var(--motion-art-depth, 0) * -100%) calc(var(--layer, 0) * var(--motion-art-depth, 0) * 70%);
+      rotate: 1deg;
+    }
+    40%  { opacity: 1; }
+    to   { translate: none; rotate: none; }
+  }
+  @keyframes glim-art-tilt {
+    from { transform: perspective(60em) rotateX(var(--motion-art-tilt, 0deg)) rotateY(calc(var(--motion-art-tilt, 0deg) * -1.25)) scale(calc(1 - var(--motion-art-depth, 0) * 3)); }
+    to   { transform: none; }
+  }
+  @keyframes glim-art-turn {
+    from { transform: rotate(calc(var(--motion-art-burst, 0) * -150deg)); }
+    to   { transform: none; }
+  }
+  @keyframes glim-art-pop {
+    from { transform: scale(.4); rotate: 1deg; }
+    to   { transform: none; rotate: none; }
+  }
+  @keyframes glim-art-twinkle {
+    0%, 55%, 100% { scale: 1; }
+    70% { scale: calc(1 + .6 * var(--motion-art-idle, 0)); }
+    85% { scale: calc(1 - .3 * var(--motion-art-idle, 0)); }
+  }
+  @keyframes glim-art-draw {
+    from { stroke-dashoffset: 1; }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes glim-art-idle-y {
+    50% { translate: 0 calc(var(--art-idle-y, -10px) * var(--motion-art-idle, 0)); }
+  }
+  @keyframes glim-art-idle-x {
+    from { transform: translateX(0); animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+    25%  { transform: translateX(calc(var(--art-idle-x, 8px) * var(--motion-art-idle, 0))); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+    75%  { transform: translateX(calc(var(--art-idle-x, 8px) * var(--motion-art-idle, 0) * -1)); animation-timing-function: cubic-bezier(.32, 0, .67, 0); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes glim-art-orbit {
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes glim-art-burst {
+    from { opacity: 0; transform: none; rotate: 1deg; }
+    20%  { opacity: 1; }
+    to   { opacity: 0; transform: scale(calc(1 + var(--motion-art-burst, 0) * .4)); rotate: none; }
+  }
+
+  /* A picture at rest is whole, its line drawn and its burst gone, which is
+     what off and reduced motion show. A part turns about its own middle and a
+     burst about the picture's. The layer classes give the order the parts
+     arrive in, as classes rather than inline styles so a strict
+     Content-Security-Policy keeps them. */
+  .glim-art [data-part],
+  .glim-empty-glyph svg > * { transform-box: view-box; }
+  .glim-art :is(.glim-art-pop, .glim-art-turn) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .glim-art [data-part]:nth-child(2) > .glim-art-twinkle { --art-twinkle-beat: calc(var(--motion-art-dur) * 1.1); }
+  .glim-art [data-part]:nth-child(3) > .glim-art-twinkle { --art-twinkle-beat: calc(var(--motion-art-dur) * 2.3); }
+  .glim-art [data-part]:nth-child(4) > .glim-art-twinkle { --art-twinkle-beat: calc(var(--motion-art-dur) * 3.1); }
+  .glim-art .glim-art-orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .glim-art-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .glim-art-burst {
+    opacity: 0;
+    transform-box: view-box;
+    transform-origin: center;
+  }
+  /* A picture's colours are the theme's: the accent and its shade, the stone
+     for bodies, the ground for an opening, the muted text for small details,
+     the text colour for its brightest marks, and the settled green. The accent
+     and green shades are their colour mixed toward black. The stone shade sinks
+     toward the ground, since black on the light ramp turns a stripe into a heavy
+     band, and the brightest marks take the text colour, since the surface
+     vanishes into the stone on the dark ramp. */
+  .glim-art {
+    --art-accent: color-mix(in oklab, var(--accent), var(--accent-ink));
+    --art-accent-shade: color-mix(in oklab, var(--art-accent) 76%, black);
+    --art-stone: var(--stone-surface3);
+    --art-stone-shade: color-mix(in oklab, var(--art-stone) 55%, var(--art-deep));
+    --art-deep: var(--stone-ground);
+    --art-detail: var(--stone-text-muted);
+    --art-cut: var(--stone-text);
+    --art-ok: var(--status-ok-solid);
+    --art-ok-shade: color-mix(in oklab, var(--status-ok-solid) 78%, black);
+  }
+  .glim-art-fill-accent { fill: var(--art-accent); }
+  .glim-art-stroke-accent { stroke: var(--art-accent); }
+  .glim-art-fill-accent-shade { fill: var(--art-accent-shade); }
+  .glim-art-stroke-accent-shade { stroke: var(--art-accent-shade); }
+  .glim-art-fill-stone { fill: var(--art-stone); }
+  .glim-art-stroke-stone { stroke: var(--art-stone); }
+  .glim-art-fill-stone-shade { fill: var(--art-stone-shade); }
+  .glim-art-stroke-stone-shade { stroke: var(--art-stone-shade); }
+  .glim-art-fill-deep { fill: var(--art-deep); }
+  .glim-art-stroke-deep { stroke: var(--art-deep); }
+  .glim-art-fill-detail { fill: var(--art-detail); }
+  .glim-art-stroke-detail { stroke: var(--art-detail); }
+  .glim-art-fill-cut { fill: var(--art-cut); }
+  .glim-art-stroke-cut { stroke: var(--art-cut); }
+  .glim-art-fill-ok { fill: var(--art-ok); }
+  .glim-art-stroke-ok { stroke: var(--art-ok); }
+  .glim-art-fill-ok-shade { fill: var(--art-ok-shade); }
+  .glim-art-stroke-ok-shade { stroke: var(--art-ok-shade); }
+  .glim-art-stop-accent { stop-color: var(--art-accent); }
+  .glim-art-stop-accent-shade { stop-color: var(--art-accent-shade); }
+  .glim-art-stop-stone { stop-color: var(--art-stone); }
+  .glim-art-stop-stone-shade { stop-color: var(--art-stone-shade); }
+  .glim-art-stop-deep { stop-color: var(--art-deep); }
+  .glim-art-stop-detail { stop-color: var(--art-detail); }
+  .glim-art-stop-cut { stop-color: var(--art-cut); }
+  .glim-art-stop-ok { stop-color: var(--art-ok); }
+  .glim-art-stop-ok-shade { stop-color: var(--art-ok-shade); }
+  .glim-art-idle-x {
+    --art-idle-x: 15px;
+    --art-idle-y: 0px;
+  }
+  .glim-art-l1 { --layer: 1; }
+  .glim-art-l2 { --layer: 2; }
+  .glim-art-l3 { --layer: 3; }
+  .glim-art-l4 { --layer: 4; }
+  .glim-art-l5 { --layer: 5; }
+  .glim-art-l6 { --layer: 6; }
+  .glim-art-l7 { --layer: 7; }
+  /* An empty state's glyph comes together the same way, its later strokes
+     from nearer, and stays quiet: nothing in it pops or draws. */
+  .glim-empty-glyph svg > :nth-child(2) { --layer: 1; }
+  .glim-empty-glyph svg > :nth-child(3) { --layer: 2; }
+  .glim-empty-glyph svg > :nth-child(n + 4) { --layer: 3; }
+  /* A picture (.glim-empty-art) stands in the glyph's place where a page has
+     room for it, in its own colours. */
+  .glim-empty-art { display: inline-flex; }
+  .glim-empty-art > svg {
+    width: 6rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* A part's own motion waits until the picture has mostly landed, then
+       follows its --layer order. Its fade never rides the spring, and a burst
+       holds no end frame, so it goes back to hidden when it is over. */
+    .glim-art-scene,
+    .glim-empty-glyph svg {
+      animation: glim-art-tilt calc(var(--motion-art-dur) * 2.4) cubic-bezier(.16, 1, .3, 1) backwards;
+    }
+    .glim-art [data-part],
+    .glim-empty-glyph svg > * {
+      animation: glim-art-depth calc(var(--motion-art-dur) * 2) cubic-bezier(.16, 1, .3, 1) backwards;
+    }
+    .glim-art .glim-art-pop {
+      animation:
+        glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
+        glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards;
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
+    }
+    /* An idling part drifts on from the moment its pop ends and circles a
+       small ellipse, its sideways swing a quarter turn ahead of its rise, so
+       it never comes to a stop. Each layer takes its own round, so parts never
+       bob in step. The reach is in the picture's own units, scaled by the
+       level's --motion-art-idle. */
+    :root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle {
+      --art-idle-round: calc(var(--motion-art-dur) * (8 + var(--layer, 0) * 1.5));
+      --art-idle-from: calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
+      rotate: 1deg;
+      animation:
+        glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
+        glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards,
+        glim-art-idle-y var(--art-idle-round) cubic-bezier(.37, 0, .63, 1) infinite,
+        glim-art-idle-x var(--art-idle-round) linear infinite;
+      animation-delay:
+        calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+        calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+        var(--art-idle-from),
+        var(--art-idle-from);
+    }
+    /* A picture in a choice tile or an empty state is drawn small, so its
+       accent idles quicker and further: slower, it would be hard to see, and
+       Firefox would leave its drift standing between whole pixels. */
+    :root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle {
+      --art-idle-round: calc(var(--motion-art-dur) * 4.5);
+      --art-idle-x: 14px;
+      --art-idle-y: -12px;
+    }
+    :root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle-x {
+      --art-idle-x: 15px;
+      --art-idle-y: 0px;
+    }
+    /* A twinkling glint swells and settles once a beat after its pop, each
+       glint of a picture on a beat of its own. */
+    :root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-twinkle {
+      animation:
+        glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
+        glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards,
+        glim-art-twinkle calc(var(--motion-art-dur) * 4) ease-in-out infinite;
+      animation-delay:
+        calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+        calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+        calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step) + var(--art-twinkle-beat, 0s));
+    }
+    /* An orbiting part circles a point just below it at an even speed, so a
+       small round spark never slows to a crawl. Nothing inside it may turn:
+       Firefox then measures the orbit's fill-box wrongly and flings the part
+       across the page. */
+    :root:not([data-motion='off']) .glim-art .glim-art-orbit {
+      --art-orbit-round: calc(var(--motion-art-dur) * (4.5 + var(--layer, 0) * .75));
+      --art-orbit-from: calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
+      transform-origin: 50% calc(50% + var(--art-orbit-r, 12px) * var(--motion-art-idle, 0));
+      animation: glim-art-orbit var(--art-orbit-round) linear infinite;
+      animation-delay: var(--art-orbit-from);
+    }
+    .glim-art .glim-art-turn {
+      animation: glim-art-turn var(--motion-art-dur) var(--motion-spring) backwards;
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
+    }
+    .glim-art .glim-art-draw {
+      animation: glim-art-draw var(--motion-art-dur) var(--motion-ease) backwards;
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
+    }
+    .glim-art .glim-art-burst {
+      animation: glim-art-burst var(--motion-art-dur) ease-out;
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
+    }
+  }
+}

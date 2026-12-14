@@ -10,13 +10,17 @@ export interface Sheet { file: string; css: string }
 
 const blank = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
 
+// glimstone-art.css is GlimStone's picture engine carried until the pinned release has it, so it reads as GlimStone's.
+const LIBRARY_COPY = 'glimstone-art.css';
+
 export function sheets(): Sheet[] {
   return readdirSync(SRC, { recursive: true, encoding: 'utf8' })
-    .filter((f) => f.endsWith('.css'))
+    .filter((f) => f.endsWith('.css') && f !== LIBRARY_COPY)
     .map((f) => ({ file: relative(SRC, join(SRC, f)).replaceAll('\\', '/'), css: blank(readFileSync(join(SRC, f), 'utf8')) }));
 }
 
-export const glimstoneTokens = () => blank(readFileSync(join(SRC, '..', 'node_modules', '@glimstone', 'core', 'tokens.css'), 'utf8'));
+export const glimstoneTokens = () =>
+  blank(readFileSync(join(SRC, '..', 'node_modules', '@glimstone', 'core', 'tokens.css'), 'utf8') + readFileSync(join(SRC, LIBRARY_COPY), 'utf8'));
 
 export const lineOf = (css: string, at: number) => css.slice(0, at).split('\n').length;
 
