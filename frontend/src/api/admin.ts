@@ -1,7 +1,7 @@
 // The settings pages talk to the server through these calls. Times arrive as ISO strings and leave this file as
 // milliseconds, so the pages compare and format them like every other date.
 import { ApiError, call } from './client';
-import { type Share as WireShare, shareUrl, tools } from './tools';
+import { type Share as WireShare, type ShareTargetKind, shareUrl, tools } from './tools';
 
 const q = (params: Record<string, string>) => '?' + new URLSearchParams(params).toString();
 const send = (method: string, body?: unknown): RequestInit => ({
@@ -68,6 +68,14 @@ export interface Provider {
   id: string; backend: string; preset?: Record<string, string>; urlHint?: string; auth?: AuthStyle; authUrl?: string; defaults?: Record<string, string>;
 }
 export interface RemoteCatalog { types: RemoteType[]; providers: Provider[]; unlisted: string[] }
+// A place share links can go through. own is this server, always first. caps are the link options it knows.
+export interface ShareTarget {
+  id: string; kind: ShareTargetKind; name: string; address: string; account: string; default: boolean;
+  caps: { expiry: boolean; limit: boolean; password: boolean };
+}
+// Only what the kind needs: address and token for most, user for Nextcloud, remote for rclone. A failed connection test
+// answers 400 with a code such as unreachable, tokenRejected, notAllowed or noPublicLinks.
+export interface ShareTargetInput { kind: Exclude<ShareTargetKind, 'own'>; address?: string; user?: string; token?: string; remote?: string }
 export interface Rclone { installed: boolean; running: boolean; version?: string; error?: string }
 export interface Share extends Omit<WireShare, 'created' | 'expires'> { created: number; expires: number | null; url: string }
 export interface Session { id: string; created: number; seen: number; userAgent: string; ip: string; current: boolean }
@@ -114,7 +122,7 @@ export interface Modules { offered: boolean; running: boolean; fraction: number;
 type Wire<T, K extends keyof T> = Omit<T, K> & { [P in K]: string | null };
 type WireUser = Wire<User, 'last' | 'pwChanged'>;
 const user = <U extends WireUser>(u: U) => ({ ...u, last: ms(u.last), pwChanged: ms(u.pwChanged) });
-const share = (s: WireShare): Share => ({ ...s, created: ms(s.created)!, expires: ms(s.expires), url: shareUrl(s.slug) });
+const share = (s: WireShare): Share => ({ ...s, created: ms(s.created)!, expires: ms(s.expires), url: s.target ? (s.link ?? '') : shareUrl(s.slug) });
 const token = (x: Wire<Token, 'created' | 'last' | 'expires'>): Token => ({ ...x, created: ms(x.created)!, last: ms(x.last), expires: ms(x.expires) });
 const passkey = (x: Wire<Passkey, 'created' | 'last'>): Passkey => ({ ...x, created: ms(x.created)!, last: ms(x.last) });
 const session = (x: Wire<Session, 'created' | 'seen'>): Session => ({ ...x, created: ms(x.created)!, seen: ms(x.seen)! });
@@ -160,6 +168,10 @@ export const admin = {
   updateShare: (id: string, change: { expires?: number | null; password?: string; message?: string }) =>
     write<{ short?: boolean }>('PATCH', `/shares/${at(id)}`, { ...change, ...('expires' in change ? { expires: iso(change.expires ?? null) } : {}) }),
   deleteShare: (id: string) => write('DELETE', `/shares/${at(id)}`),
+  shareTargets: async () => (await get<{ targets: ShareTarget[] }>('/share-targets')).targets,
+  addShareTarget: (t: ShareTargetInput) => write<ShareTarget>('POST', '/share-targets', t),
+  removeShareTarget: (id: string) => write('DELETE', `/share-targets/${at(id)}`),
+  defaultShareTarget: async (id: string) => (await write<{ targets: ShareTarget[] }>('PUT', '/share-targets/default', { id })).targets,
   remotes: () => get<{ remotes: Remote[]; rclone: Rclone }>('/remotes'),
   addRemote: (r: RemoteInput) => write<Remote>('POST', '/remotes', r),
   updateRemote: (name: string, r: RemoteInput) => write<Remote>('PUT', `/remotes/${at(name)}`, r),

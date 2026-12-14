@@ -91,10 +91,24 @@ export interface Share {
   uploaded: number;
   notify: boolean;
   message: string;
-  state: 'active' | 'expired' | 'exhausted';
+  // pending is a link on another server while its job copies the files there.
+  state: 'active' | 'expired' | 'exhausted' | 'pending';
+  // Set for a link that lives on a share target: where, the address it got there and the job that copies the files.
+  target?: ShareTargetRef;
+  link?: string;
+  job?: string;
 }
-export interface ShareCreate { paths: string[]; name?: string; message?: string; slug?: string; expires?: string | null; password?: string; limit?: number; uploads?: boolean; notify?: boolean }
-export type ShareUpdate = Partial<Omit<ShareCreate, 'paths'>> & { reroll?: boolean };
+export interface ShareTargetRef { id: string; kind: ShareTargetKind; name: string }
+export type ShareTargetKind = 'own' | 'castleparcel' | 'rclone' | 'nextcloud' | 'zipline' | 'gokapi';
+// The result of the shareOut job, also in its job.done event: the link and the address the target made.
+export interface ShareOutResult { share: string; link: string }
+// target is the id of a share target; missing or 'own' keeps the link on this server. Through any other the answer
+// comes with state pending and the job, and the address arrives with the finished job.
+export interface ShareCreate {
+  paths: string[]; name?: string; message?: string; slug?: string; expires?: string | null; password?: string; limit?: number; uploads?: boolean; notify?: boolean;
+  target?: string;
+}
+export type ShareUpdate = Partial<Omit<ShareCreate, 'paths' | 'target'>> & { reroll?: boolean };
 
 const body = async <T>(path: string, init?: RequestInit) => (await call<T>(path, init)).body!;
 const id = encodeURIComponent;
