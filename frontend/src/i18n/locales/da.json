@@ -135,6 +135,9 @@
     "verify": "Tjek kontrolsummer",
     "split": "Del fil",
     "combine": "Saml",
+    "splitAsk": "Del {name}?",
+    "splitSub": "{size} i {parts}",
+    "combineAsk": "Saml {name}?",
     "algo": "Metode",
     "algoTip": "SHA-256 står ved siden af næsten hver download. MD5 og SHA-1 er nok til at finde overførselsfejl, men ikke mod forsæt. BLAKE3 er hurtigst.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Afviger",
     "missing": "Mangler",
     "bad": "Ulæselig",
-    "parts": "Dele",
     "partSize": "Størrelse pr. del",
     "partSizeTip": "4 GB passer på en USB-nøgle med FAT32. 100 MB kommer igennem de fleste mail- og upload-grænser.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Egen størrelse",
     "addSum": "Læg en kontrolsumfil ved",
     "addSumTip": "Lægger en .sha256 af hele filen ved siden af delene. Saml tjekker resultatet med den.",
-    "target": "Mål",
-    "yields": "Giver",
     "smaller": "Filen er mindre end én del",
     "partsCount": {
       "one": "{n} del",
       "other": "{n} dele"
     },
-    "range": "{first} til .{last}",
     "splitDone": {
       "one": "Delt i {n} del i {dest}",
       "other": "Delt i {n} dele i {dest}"
@@ -223,10 +222,8 @@
     "name": "Navn",
     "checkAfter": "Tjek bagefter",
     "checkWith": "Sammenligner resultatet med {name}.",
-    "checkNone": "Det kræver en .sha256 med hele filens navn ved siden af delene.",
     "dropParts": "Slet delene bagefter",
     "dropPartsTip": "Delene havner i papirkurven, så snart sammensætningen er lykkedes.",
-    "savedAs": "Gemmes som",
     "takenTip": "Der ligger allerede en fil med dette navn. Den bliver, og den nye får et nummer.",
     "combined": "Samlet: {path}",
     "combinedChecked": "Samlet og tjekket: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Pakker ud",
         "done": "{what} pakket ud",
         "stopped": "Udpakning stoppet"
+      },
+      "split": {
+        "going": "Deler",
+        "done": "{what} delt",
+        "stopped": "Deling stoppet"
+      },
+      "combine": {
+        "going": "Samler",
+        "done": "{what} samlet",
+        "stopped": "Samling stoppet"
       },
       "paused": "På pause",
       "waiting": "Venter",

@@ -135,6 +135,9 @@
     "verify": "Egiaztatu kontrol-baturak",
     "split": "Zatitu fitxategia",
     "combine": "Elkartu",
+    "splitAsk": "{name} zatitu?",
+    "splitSub": "{size}, {parts}",
+    "combineAsk": "{name} elkartu?",
     "algo": "Metodoa",
     "algoTip": "SHA-256 ia deskarga guztien ondoan agertzen da. MD5 eta SHA-1 nahikoak dira transferentzia-akatsak aurkitzeko, baina ez nahita egindako aldaketen aurka. BLAKE3 da azkarrena.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Ez dator bat",
     "missing": "Falta da",
     "bad": "Ezin da irakurri",
-    "parts": "Zatiak",
     "partSize": "Zati bakoitzaren tamaina",
     "partSizeTip": "4 GB FAT32 duen USB memoria batean sartzen dira. 100 MB posta eta igoera muga gehienetatik pasatzen dira.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Tamaina pertsonalizatua",
     "addSum": "Gehitu kontrol-batura fitxategia",
     "addSumTip": "Fitxategi osoaren .sha256 bat jartzen du zatien ondoan. Elkartzean emaitza harekin egiaztatzen da.",
-    "target": "Helburua",
-    "yields": "Emaitza",
     "smaller": "Fitxategia zati bat baino txikiagoa da",
     "partsCount": {
       "one": "{n} zati",
       "other": "{n} zati"
     },
-    "range": "{first} - .{last}",
     "splitDone": {
       "one": "{n} zatitan zatituta, hemen: {dest}",
       "other": "{n} zatitan zatituta, hemen: {dest}"
@@ -223,10 +222,8 @@
     "name": "Izena",
     "checkAfter": "Egiaztatu ondoren",
     "checkWith": "Emaitza {name} fitxategiarekin konparatzen du.",
-    "checkNone": "Horretarako fitxategi osoaren izena duen .sha256 bat behar da zatien ondoan.",
     "dropParts": "Ezabatu zatiak ondoren",
     "dropPartsTip": "Zatiak zakarrontzira joaten dira elkartzea ondo atera bezain laster.",
-    "savedAs": "Honela gordeko da",
     "takenTip": "Izen hori duen fitxategi bat badago jada. Bere horretan geratzen da, eta berriak zenbaki bat jasotzen du.",
     "combined": "Elkartuta: {path}",
     "combinedChecked": "Elkartuta eta egiaztatuta: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Erauzten",
         "done": "{what} erauzita",
         "stopped": "Erauztea gelditu da"
+      },
+      "split": {
+        "going": "Zatitzen",
+        "done": "{what} zatituta",
+        "stopped": "Zatitzea gelditu da"
+      },
+      "combine": {
+        "going": "Elkartzen",
+        "done": "{what} elkartuta",
+        "stopped": "Elkartzea gelditu da"
       },
       "paused": "Pausatuta",
       "waiting": "Zain",

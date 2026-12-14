@@ -135,6 +135,9 @@
     "verify": "Sağlama toplamını doğrula",
     "split": "Dosyayı böl",
     "combine": "Birleştir",
+    "splitAsk": "{name} bölünsün mü?",
+    "splitSub": "{size}, {parts}",
+    "combineAsk": "{name} birleştirilsin mi?",
     "algo": "Yöntem",
     "algoTip": "SHA-256 neredeyse her indirmenin yanında durur. MD5 ve SHA-1 aktarım hatalarını bulmaya yeter, ama kasıtlı değişikliğe karşı yetmez. BLAKE3 en hızlısıdır.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Farklı",
     "missing": "Eksik",
     "bad": "Okunamıyor",
-    "parts": "Parçalar",
     "partSize": "Parça boyutu",
     "partSizeTip": "4 GB, FAT32 biçimli bir USB belleğe sığar. 100 MB çoğu e-posta ve yükleme sınırından geçer.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Özel boyut",
     "addSum": "Sağlama toplamı dosyası ekle",
     "addSumTip": "Parçaların yanına bütün dosyanın .sha256 dosyasını koyar. Birleştirme sonucu bununla doğrular.",
-    "target": "Hedef",
-    "yields": "Sonuç",
     "smaller": "Dosya bir parçadan küçük",
     "partsCount": {
       "one": "{n} parça",
       "other": "{n} parça"
     },
-    "range": "{first} ile .{last} arası",
     "splitDone": {
       "one": "{dest} içinde {n} parçaya bölündü",
       "other": "{dest} içinde {n} parçaya bölündü"
@@ -223,10 +222,8 @@
     "name": "Ad",
     "checkAfter": "Sonra doğrula",
     "checkWith": "Sonucu {name} ile karşılaştırır.",
-    "checkNone": "Bunun için parçaların yanında bütün dosyanın adını taşıyan bir .sha256 gerekir.",
     "dropParts": "Sonra parçaları sil",
     "dropPartsTip": "Birleştirme başarılı olunca parçalar çöp kutusuna gider.",
-    "savedAs": "Şu adla kaydedilir",
     "takenTip": "Orada bu adda bir dosya zaten var. O kalır, yenisi bir numara alır.",
     "combined": "Birleştirildi: {path}",
     "combinedChecked": "Birleştirildi ve doğrulandı: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Açılıyor",
         "done": "{what} açıldı",
         "stopped": "Açma durdu"
+      },
+      "split": {
+        "going": "Bölünüyor",
+        "done": "{what} bölündü",
+        "stopped": "Bölme durdu"
+      },
+      "combine": {
+        "going": "Birleştiriliyor",
+        "done": "{what} birleştirildi",
+        "stopped": "Birleştirme durdu"
       },
       "paused": "Duraklatıldı",
       "waiting": "Bekliyor",

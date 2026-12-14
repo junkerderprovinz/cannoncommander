@@ -127,6 +127,9 @@
     "verify": "Kiểm tra mã kiểm tra",
     "split": "Chia tệp",
     "combine": "Ghép tệp",
+    "splitAsk": "Chia {name}?",
+    "splitSub": "{size} thành {parts}",
+    "combineAsk": "Ghép {name}?",
     "algo": "Thuật toán",
     "algoTip": "SHA-256 có cạnh hầu hết mọi bản tải xuống. MD5 và SHA-1 đủ để phát hiện lỗi truyền, nhưng không chống được sự cố ý sửa đổi. BLAKE3 nhanh nhất.",
     "algos": {
@@ -174,7 +177,6 @@
     "mismatch": "Không khớp",
     "missing": "Bị thiếu",
     "bad": "Không đọc được",
-    "parts": "Phần",
     "partSize": "Kích thước mỗi phần",
     "partSizeTip": "4 GB vừa một USB định dạng FAT32. 100 MB lọt qua hầu hết giới hạn của thư và trang tải lên.",
     "sizes": {
@@ -186,13 +188,10 @@
     "ownSize": "Kích thước tùy chọn",
     "addSum": "Kèm tệp mã kiểm tra",
     "addSumTip": "Đặt một tệp .sha256 của cả tệp gốc cạnh các phần. Khi ghép, kết quả sẽ được kiểm tra bằng nó.",
-    "target": "Đích",
-    "yields": "Kết quả",
     "smaller": "Tệp nhỏ hơn một phần",
     "partsCount": {
       "other": "{n} phần"
     },
-    "range": "{first} đến .{last}",
     "splitDone": {
       "other": "Đã chia thành {n} phần trong {dest}"
     },
@@ -209,10 +208,8 @@
     "name": "Tên",
     "checkAfter": "Kiểm tra sau khi ghép",
     "checkWith": "So sánh kết quả với {name}.",
-    "checkNone": "Cần một tệp .sha256 mang tên của cả tệp gốc nằm cạnh các phần.",
     "dropParts": "Xóa các phần sau đó",
     "dropPartsTip": "Các phần sẽ vào thùng rác ngay khi ghép thành công.",
-    "savedAs": "Sẽ lưu thành",
     "takenTip": "Ở đó đã có một tệp trùng tên. Tệp đó được giữ nguyên, tệp mới sẽ được thêm số.",
     "combined": "Đã ghép: {path}",
     "combinedChecked": "Đã ghép và kiểm tra: {path}",
@@ -2268,6 +2265,16 @@
         "going": "Đang giải nén",
         "done": "Đã giải nén {what}",
         "stopped": "Đã dừng giải nén"
+      },
+      "split": {
+        "going": "Đang chia",
+        "done": "Đã chia {what}",
+        "stopped": "Đã dừng chia"
+      },
+      "combine": {
+        "going": "Đang ghép",
+        "done": "Đã ghép {what}",
+        "stopped": "Đã dừng ghép"
       },
       "paused": "Tạm dừng",
       "waiting": "Đang chờ",

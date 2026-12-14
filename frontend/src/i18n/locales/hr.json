@@ -143,6 +143,9 @@
     "verify": "Provjeri kontrolne zbrojeve",
     "split": "Podijeli datoteku",
     "combine": "Spoji",
+    "splitAsk": "Podijeliti {name}?",
+    "splitSub": "{size}, nastaje {parts}",
+    "combineAsk": "Spojiti {name}?",
     "algo": "Algoritam",
     "algoTip": "SHA-256 stoji uz gotovo svako preuzimanje. MD5 i SHA-1 dovoljni su za pronalaženje pogrešaka u prijenosu, ali ne i namjernih izmjena. BLAKE3 je najbrži.",
     "algos": {
@@ -196,7 +199,6 @@
     "mismatch": "Odstupa",
     "missing": "Nedostaje",
     "bad": "Nečitljivo",
-    "parts": "Dijelovi",
     "partSize": "Veličina dijela",
     "partSizeTip": "4 GB stane na USB stick s FAT32. 100 MB prolazi kroz većinu ograničenja e-pošte i prijenosa.",
     "sizes": {
@@ -208,15 +210,12 @@
     "ownSize": "Prilagođena veličina",
     "addSum": "Dodaj datoteku kontrolnog zbroja",
     "addSumTip": "Stavlja .sha256 cijele datoteke uz dijelove. Spajanje time provjerava rezultat.",
-    "target": "Odredište",
-    "yields": "Daje",
     "smaller": "Datoteka je manja od jednog dijela",
     "partsCount": {
       "one": "{n} dio",
       "few": "{n} dijela",
       "other": "{n} dijelova"
     },
-    "range": "{first} do .{last}",
     "splitDone": {
       "one": "Podijeljeno na {n} dio u {dest}",
       "few": "Podijeljeno na {n} dijela u {dest}",
@@ -237,10 +236,8 @@
     "name": "Naziv",
     "checkAfter": "Poslije provjeri",
     "checkWith": "Uspoređuje rezultat s {name}.",
-    "checkNone": "Za to nedostaje .sha256 s nazivom cijele datoteke uz dijelove.",
     "dropParts": "Poslije izbriši dijelove",
     "dropPartsTip": "Dijelovi idu u smeće čim spajanje uspije.",
-    "savedAs": "Sprema se kao",
     "takenTip": "Datoteka s tim nazivom već postoji. Ona ostaje, a nova dobiva broj.",
     "combined": "Spojeno: {path}",
     "combinedChecked": "Spojeno i provjereno: {path}",
@@ -2420,6 +2417,16 @@
         "going": "Raspakirava se",
         "done": "{what} raspakirano",
         "stopped": "Raspakiravanje zaustavljeno"
+      },
+      "split": {
+        "going": "Dijeli se",
+        "done": "{what} podijeljeno",
+        "stopped": "Dijeljenje zaustavljeno"
+      },
+      "combine": {
+        "going": "Spaja se",
+        "done": "{what} spojeno",
+        "stopped": "Spajanje zaustavljeno"
       },
       "paused": "Pauzirano",
       "waiting": "Čeka",

@@ -1,6 +1,7 @@
 // Prüfsummen erstellen und prüfen, Datei teilen und Zusammenfügen. Hashing and checking run as jobs on the server;
 // the windows follow them as they read and show what they found.
-import { reactive, watch } from 'vue';
+import { Checkbox } from '@glimstone/vue';
+import { computed, h, reactive, watch } from 'vue';
 import type { Job } from '@/api/ops';
 import { type ChecksumResult, type CombineResult, type SplitResult, tools, type VerifyResult } from '@/api/tools';
 import { action } from '@/core/actions';
@@ -9,10 +10,11 @@ import { toast } from '@/core/toast';
 import { view } from '@/core/views';
 import { cancelBtn, closeBtn, win } from '@/core/windows';
 import { join, outsideArchive, split } from '@/files/paths';
-import { jobError, kindLabels } from '@/features/jobs/label';
+import { jobError, kindLabels, placeName } from '@/features/jobs/label';
 import { t, tl } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
+import { end } from '@/ui/house/scenes';
 import { plural, setPrimary, setStart } from '@/ui/kit';
 import { clean, doneToast, namesIn, reveal, startJob } from '@/ui/tools';
 import CombineBody, { type CombineState } from './CombineBody.vue';
@@ -132,12 +134,19 @@ function verifyWindow() {
   if (cur) void check();
 }
 
+const SumBox = ({ st }: { st: SplitState }) => h(Checkbox, { id: 't-sum', modelValue: st.sum, 'onUpdate:modelValue': (on: boolean) => { st.sum = on; }, label: t('checksum.addSum'), title: t('checksum.addSumTip') });
+const AfterCheck = ({ st }: { st: CombineState }) => (st.sum
+  ? h(Checkbox, { id: 'j-check', modelValue: st.check, 'onUpdate:modelValue': (on: boolean) => { st.check = on; }, label: t('checksum.checkAfter'), title: t('checksum.checkWith', { name: st.sum }) })
+  : null);
+
 function splitWindow() {
   const F = usePanels(), dir = F.T().path, k = F.sel().find((x) => !x.dir)!;
   const st: SplitState = reactive({ k, size: k.size > 4 * GB ? '4096' : k.size > GB ? '1024' : '100', custom: '700', sum: true, dest: outsideArchive(dir), count: 0, ok: false });
+  const ends = { from: end('sheet'), to: end('sheets') };
+  const route = computed(() => ({ ...ends, fromLabel: k.name, toLabel: placeName(clean(st.dest)) }));
   const w = win({
-    title: t('checksum.split'), cls: 'bk', body: SplitBody, props: { st },
-    foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('checksum.split'), g: 'IconCompressMax', primary: true, disabled: true, run: () => {
+    title: t('checksum.split'), house: 'route', body: SplitBody, props: reactive({ st, route }), startBody: SumBox,
+    foot: [cancelBtn(), { label: t('checksum.split'), g: 'IconCompressMax', primary: true, disabled: true, run: () => {
       if (st.count < 2 || !st.ok) return false;
       const dest = clean(st.dest);
       void startJob(w, 'split', { path: join(k.at || dir, k.name), dest, partSize: partSize(st), sum: st.sum }, (j) => {
@@ -155,10 +164,13 @@ function combineWindow() {
   const F = usePanels(), dir = F.T().path, pick = F.sel().find((k) => /\.\d{3,}$/.test(k.name));
   if (!pick) return toast(t('checksum.pickPart'), 'warn');
   const base = pick.name.replace(/\.\d{3,}$/, '');
-  const st: CombineState = reactive({ dir, base, name: base, dest: outsideArchive(dir), check: namesIn(dir).has(base + '.sha256'), drop: false, file: '', ok: false });
+  const sum = namesIn(dir).has(base + '.sha256') ? base + '.sha256' : '';
+  const st: CombineState = reactive({ dir, base, name: base, dest: outsideArchive(dir), sum, check: !!sum, drop: false, file: '', ok: false });
+  const ends = { from: end('sheets'), to: end('sheet') };
+  const route = computed(() => ({ ...ends, fromLabel: placeName(dir), toLabel: st.file || st.name.trim() || base }));
   const w = win({
-    title: t('checksum.combine'), cls: 'bk', body: CombineBody, props: { st },
-    foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('checksum.combine'), g: 'IconMerge', primary: true, disabled: true, run: () => {
+    title: t('checksum.combine'), house: 'route', body: CombineBody, props: reactive({ st, route }), startBody: AfterCheck,
+    foot: [cancelBtn(), { label: t('checksum.combine'), g: 'IconMerge', primary: true, disabled: true, run: () => {
       if (!st.ok) return false;
       const file = st.file, check = st.check;
       void startJob(w, 'combine', { path: join(dir, pick.name), name: st.name.trim(), dest: clean(st.dest), check, drop: st.drop }, (j) => {

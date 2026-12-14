@@ -151,6 +151,9 @@
     "verify": "Tikrinti kontrolines sumas",
     "split": "Skaidyti failą",
     "combine": "Sujungti",
+    "splitAsk": "Skaidyti {name}?",
+    "splitSub": "{size}, gausis: {parts}",
+    "combineAsk": "Sujungti {name}?",
     "algo": "Metodas",
     "algoTip": "SHA-256 nurodomas prie beveik kiekvieno atsisiuntimo. MD5 ir SHA-1 pakanka perdavimo klaidoms rasti, bet ne prieš tyčinius pakeitimus. BLAKE3 greičiausias.",
     "algos": {
@@ -207,7 +210,6 @@
     "mismatch": "Skiriasi",
     "missing": "Trūksta",
     "bad": "Neperskaitomas",
-    "parts": "Dalys",
     "partSize": "Dalies dydis",
     "partSizeTip": "4 GB telpa į USB atmintinę su FAT32. 100 MB praeina pro daugumą el. pašto ir įkėlimo apribojimų.",
     "sizes": {
@@ -219,8 +221,6 @@
     "ownSize": "Savas dydis",
     "addSum": "Pridėti kontrolinės sumos failą",
     "addSumTip": "Šalia dalių padeda viso failo .sha256. Sujungiant ja patikrinamas rezultatas.",
-    "target": "Paskirtis",
-    "yields": "Bus",
     "smaller": "Failas mažesnis už vieną dalį",
     "partsCount": {
       "one": "{n} dalis",
@@ -228,7 +228,6 @@
       "many": "{n} dalies",
       "other": "{n} dalių"
     },
-    "range": "nuo {first} iki .{last}",
     "splitDone": {
       "one": "Padalyta į {n} dalį aplanke {dest}",
       "few": "Padalyta į {n} dalis aplanke {dest}",
@@ -251,10 +250,8 @@
     "name": "Pavadinimas",
     "checkAfter": "Po to patikrinti",
     "checkWith": "Palygina rezultatą su {name}.",
-    "checkNone": "Tam šalia dalių reikia .sha256 failo viso failo pavadinimu.",
     "dropParts": "Po to ištrinti dalis",
     "dropPartsTip": "Kai sujungimas pavyks, dalys keliaus į šiukšlinę.",
-    "savedAs": "Bus įrašyta kaip",
     "takenTip": "Ten jau yra failas tokiu pavadinimu. Jis lieka, o naujas gauna numerį.",
     "combined": "Sujungta: {path}",
     "combinedChecked": "Sujungta ir patikrinta: {path}",
@@ -2496,6 +2493,16 @@
         "going": "Išskleidžiama",
         "done": "{what} išskleista",
         "stopped": "Išskleidimas sustabdytas"
+      },
+      "split": {
+        "going": "Skaidoma",
+        "done": "{what} suskaidyta",
+        "stopped": "Skaidymas sustabdytas"
+      },
+      "combine": {
+        "going": "Jungiama",
+        "done": "{what} sujungta",
+        "stopped": "Jungimas sustabdytas"
       },
       "paused": "Pristabdyta",
       "waiting": "Laukia",

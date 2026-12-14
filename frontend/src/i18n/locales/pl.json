@@ -151,6 +151,9 @@
     "verify": "Sprawdź sumy kontrolne",
     "split": "Podziel plik",
     "combine": "Połącz",
+    "splitAsk": "Podzielić {name}?",
+    "splitSub": "{size}, wyjdzie: {parts}",
+    "combineAsk": "Połączyć {name}?",
     "algo": "Algorytm",
     "algoTip": "SHA-256 stoi obok prawie każdego pliku do pobrania. MD5 i SHA-1 wystarczą do wykrycia błędów transmisji, ale nie celowych zmian. BLAKE3 jest najszybszy.",
     "algos": {
@@ -207,7 +210,6 @@
     "mismatch": "Różni się",
     "missing": "Brak",
     "bad": "Nieczytelny",
-    "parts": "Części",
     "partSize": "Rozmiar części",
     "partSizeTip": "4 GB mieści się na pendrivie z FAT32. 100 MB przejdzie przez większość limitów poczty i przesyłania.",
     "sizes": {
@@ -219,8 +221,6 @@
     "ownSize": "Własny rozmiar",
     "addSum": "Dołącz plik sumy kontrolnej",
     "addSumTip": "Kładzie obok części plik .sha256 całego pliku. Łączenie sprawdza nim wynik.",
-    "target": "Cel",
-    "yields": "Daje",
     "smaller": "Plik jest mniejszy niż jedna część",
     "partsCount": {
       "one": "{n} część",
@@ -228,7 +228,6 @@
       "many": "{n} części",
       "other": "{n} części"
     },
-    "range": "{first} do .{last}",
     "splitDone": {
       "one": "Podzielono na {n} część w {dest}",
       "few": "Podzielono na {n} części w {dest}",
@@ -251,10 +250,8 @@
     "name": "Nazwa",
     "checkAfter": "Potem sprawdź",
     "checkWith": "Porównuje wynik z {name}.",
-    "checkNone": "Do tego potrzebny jest obok części plik .sha256 nazwany jak cały plik.",
     "dropParts": "Potem usuń części",
     "dropPartsTip": "Części trafią do kosza, gdy tylko łączenie się powiedzie.",
-    "savedAs": "Zostanie zapisane jako",
     "takenTip": "Plik o tej nazwie już tam jest. Zostaje, a nowy dostaje numer.",
     "combined": "Połączono: {path}",
     "combinedChecked": "Połączono i sprawdzono: {path}",
@@ -2496,6 +2493,16 @@
         "going": "Rozpakowywanie",
         "done": "Rozpakowano {what}",
         "stopped": "Rozpakowywanie przerwane"
+      },
+      "split": {
+        "going": "Dzielenie",
+        "done": "Podzielono {what}",
+        "stopped": "Dzielenie przerwane"
+      },
+      "combine": {
+        "going": "Łączenie",
+        "done": "Połączono {what}",
+        "stopped": "Łączenie przerwane"
       },
       "paused": "Wstrzymane",
       "waiting": "Czeka",

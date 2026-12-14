@@ -127,6 +127,9 @@
     "verify": "Semak checksum",
     "split": "Pecahkan fail",
     "combine": "Gabungkan",
+    "splitAsk": "Pecahkan {name}?",
+    "splitSub": "{size} kepada {parts}",
+    "combineAsk": "Gabungkan {name}?",
     "algo": "Kaedah",
     "algoTip": "SHA-256 tertera di sebelah hampir setiap muat turun. MD5 dan SHA-1 cukup untuk mengesan ralat pemindahan, tetapi tidak melindungi daripada niat jahat. BLAKE3 paling pantas.",
     "algos": {
@@ -174,7 +177,6 @@
     "mismatch": "Berbeza",
     "missing": "Hilang",
     "bad": "Tidak boleh dibaca",
-    "parts": "Bahagian",
     "partSize": "Saiz setiap bahagian",
     "partSizeTip": "4 GB muat dalam pemacu USB FAT32. 100 MB melepasi kebanyakan had e-mel dan muat naik.",
     "sizes": {
@@ -186,13 +188,10 @@
     "ownSize": "Saiz sendiri",
     "addSum": "Sertakan fail checksum",
     "addSumTip": "Meletakkan .sha256 bagi keseluruhan fail di sebelah bahagian-bahagiannya. Gabungkan menggunakannya untuk menyemak hasilnya.",
-    "target": "Destinasi",
-    "yields": "Menghasilkan",
     "smaller": "Fail ini lebih kecil daripada satu bahagian",
     "partsCount": {
       "other": "{n} bahagian"
     },
-    "range": "{first} hingga .{last}",
     "splitDone": {
       "other": "Dipecahkan kepada {n} bahagian dalam {dest}"
     },
@@ -209,10 +208,8 @@
     "name": "Nama",
     "checkAfter": "Semak selepas itu",
     "checkWith": "Membandingkan hasil dengan {name}.",
-    "checkNone": "Untuk itu perlu ada .sha256 yang dinamakan sempena keseluruhan fail di sebelah bahagian-bahagiannya.",
     "dropParts": "Padam bahagian-bahagian selepas itu",
     "dropPartsTip": "Bahagian-bahagian masuk ke tong sampah sebaik sahaja penggabungan berjaya.",
-    "savedAs": "Disimpan sebagai",
     "takenTip": "Sudah ada fail dengan nama ini di situ. Fail itu kekal, yang baharu diberi nombor.",
     "combined": "Digabungkan: {path}",
     "combinedChecked": "Digabungkan dan disemak: {path}",
@@ -2268,6 +2265,16 @@
         "going": "Mengekstrak",
         "done": "{what} diekstrak",
         "stopped": "Pengekstrakan dihentikan"
+      },
+      "split": {
+        "going": "Memecahkan",
+        "done": "{what} dipecahkan",
+        "stopped": "Pemecahan dihentikan"
+      },
+      "combine": {
+        "going": "Menggabungkan",
+        "done": "{what} digabungkan",
+        "stopped": "Penggabungan dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",

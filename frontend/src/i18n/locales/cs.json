@@ -151,6 +151,9 @@
     "verify": "Ověřit kontrolní součty",
     "split": "Rozdělit soubor",
     "combine": "Spojit",
+    "splitAsk": "Rozdělit {name}?",
+    "splitSub": "{size}, vznikne {parts}",
+    "combineAsk": "Spojit {name}?",
     "algo": "Algoritmus",
     "algoTip": "SHA-256 stojí vedle skoro každého stahování. MD5 a SHA-1 stačí na odhalení chyb přenosu, ale ne úmyslných změn. BLAKE3 je nejrychlejší.",
     "algos": {
@@ -207,7 +210,6 @@
     "mismatch": "Liší se",
     "missing": "Chybí",
     "bad": "Nečitelný",
-    "parts": "Části",
     "partSize": "Velikost části",
     "partSizeTip": "4 GB se vejde na USB flash disk s FAT32. 100 MB projde většinou limitů pro e-mail a nahrávání.",
     "sizes": {
@@ -219,8 +221,6 @@
     "ownSize": "Vlastní velikost",
     "addSum": "Přidat soubor s kontrolním součtem",
     "addSumTip": "Položí vedle částí soubor .sha256 celého souboru. Spojení jím ověří výsledek.",
-    "target": "Cíl",
-    "yields": "Dá",
     "smaller": "Soubor je menší než jedna část",
     "partsCount": {
       "one": "{n} část",
@@ -228,7 +228,6 @@
       "many": "{n} části",
       "other": "{n} částí"
     },
-    "range": "{first} až .{last}",
     "splitDone": {
       "one": "Rozděleno na {n} část v {dest}",
       "few": "Rozděleno na {n} části v {dest}",
@@ -251,10 +250,8 @@
     "name": "Název",
     "checkAfter": "Potom ověřit",
     "checkWith": "Porovná výsledek se souborem {name}.",
-    "checkNone": "K tomu chybí vedle částí soubor .sha256 pojmenovaný podle celého souboru.",
     "dropParts": "Potom smazat části",
     "dropPartsTip": "Části půjdou do koše, jakmile se spojení povede.",
-    "savedAs": "Uloží se jako",
     "takenTip": "Soubor s tímto názvem už tam je. Zůstane, nový dostane číslo.",
     "combined": "Spojeno: {path}",
     "combinedChecked": "Spojeno a ověřeno: {path}",
@@ -2496,6 +2493,16 @@
         "going": "Rozbaluje se",
         "done": "{what} rozbaleno",
         "stopped": "Rozbalování zastaveno"
+      },
+      "split": {
+        "going": "Rozděluje se",
+        "done": "{what} rozděleno",
+        "stopped": "Rozdělování zastaveno"
+      },
+      "combine": {
+        "going": "Spojuje se",
+        "done": "{what} spojeno",
+        "stopped": "Spojování zastaveno"
       },
       "paused": "Pozastaveno",
       "waiting": "Čeká",

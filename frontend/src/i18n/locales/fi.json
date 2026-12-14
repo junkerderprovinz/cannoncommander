@@ -135,6 +135,9 @@
     "verify": "Tarkista tarkistussummat",
     "split": "Jaa tiedosto",
     "combine": "Yhdistä",
+    "splitAsk": "Jaetaanko {name}?",
+    "splitSub": "{size}, tulee {parts}",
+    "combineAsk": "Yhdistetäänkö {name}?",
     "algo": "Menetelmä",
     "algoTip": "SHA-256 näkyy lähes jokaisen latauksen vieressä. MD5 ja SHA-1 riittävät siirtovirheiden löytämiseen, mutta eivät tahallisia muutoksia vastaan. BLAKE3 on nopein.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Poikkeaa",
     "missing": "Puuttuu",
     "bad": "Ei luettavissa",
-    "parts": "Osat",
     "partSize": "Osan koko",
     "partSizeTip": "4 GB mahtuu FAT32-muotoiselle USB-tikulle. 100 MB menee läpi useimmista sähköpostin ja latausten rajoista.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Oma koko",
     "addSum": "Lisää tarkistussummatiedosto",
     "addSumTip": "Lisää koko tiedoston .sha256-tiedoston osien viereen. Yhdistäminen tarkistaa tuloksen sen avulla.",
-    "target": "Kohde",
-    "yields": "Tulos",
     "smaller": "Tiedosto on pienempi kuin yksi osa",
     "partsCount": {
       "one": "{n} osa",
       "other": "{n} osaa"
     },
-    "range": "{first} … .{last}",
     "splitDone": {
       "one": "Jaettu {n} osaan kohteessa {dest}",
       "other": "Jaettu {n} osaan kohteessa {dest}"
@@ -223,10 +222,8 @@
     "name": "Nimi",
     "checkAfter": "Tarkista jälkeenpäin",
     "checkWith": "Vertaa tulosta tiedostoon {name}.",
-    "checkNone": "Se vaatii osien viereen .sha256-tiedoston, jolla on koko tiedoston nimi.",
     "dropParts": "Poista osat jälkeenpäin",
     "dropPartsTip": "Osat siirtyvät roskakoriin heti, kun yhdistäminen on onnistunut.",
-    "savedAs": "Tallennetaan nimellä",
     "takenTip": "Samanniminen tiedosto on jo olemassa. Se säilyy, ja uusi saa numeron.",
     "combined": "Yhdistetty: {path}",
     "combinedChecked": "Yhdistetty ja tarkistettu: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Puretaan",
         "done": "{what} purettu",
         "stopped": "Purku keskeytyi"
+      },
+      "split": {
+        "going": "Jaetaan",
+        "done": "{what} jaettu",
+        "stopped": "Jakaminen keskeytyi"
+      },
+      "combine": {
+        "going": "Yhdistetään",
+        "done": "{what} yhdistetty",
+        "stopped": "Yhdistäminen keskeytyi"
       },
       "paused": "Keskeytetty",
       "waiting": "Odottaa",

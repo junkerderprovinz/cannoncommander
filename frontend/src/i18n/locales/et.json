@@ -135,6 +135,9 @@
     "verify": "Kontrolli kontrollsummasid",
     "split": "Tükelda fail",
     "combine": "Ühenda",
+    "splitAsk": "Kas tükeldada {name}?",
+    "splitSub": "{size}, tuleb {parts}",
+    "combineAsk": "Kas ühendada {name}?",
     "algo": "Meetod",
     "algoTip": "SHA-256 on peaaegu iga allalaadimise kõrval. MD5 ja SHA-1 sobivad edastusvigade leidmiseks, aga mitte tahtlike muudatuste vastu. BLAKE3 on kõige kiirem.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Erineb",
     "missing": "Puudub",
     "bad": "Loetamatu",
-    "parts": "Osad",
     "partSize": "Osa suurus",
     "partSizeTip": "4 GB mahub FAT32-ga USB-mälupulgale. 100 MB läbib enamiku e-posti ja üleslaadimise piiranguid.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Oma suurus",
     "addSum": "Lisa kontrollsummafail",
     "addSumTip": "Paneb osade kõrvale kogu faili .sha256. Ühendamine kontrollib selle abil tulemust.",
-    "target": "Sihtkoht",
-    "yields": "Tulemus",
     "smaller": "Fail on väiksem kui üks osa",
     "partsCount": {
       "one": "{n} osa",
       "other": "{n} osa"
     },
-    "range": "{first} … .{last}",
     "splitDone": {
       "one": "Tükeldatud {n} osaks: {dest}",
       "other": "Tükeldatud {n} osaks: {dest}"
@@ -223,10 +222,8 @@
     "name": "Nimi",
     "checkAfter": "Kontrolli pärast",
     "checkWith": "Võrdleb tulemust failiga {name}.",
-    "checkNone": "Selleks on osade kõrval vaja kogu faili nimega .sha256-faili.",
     "dropParts": "Kustuta osad pärast",
     "dropPartsTip": "Osad lähevad prügikasti kohe, kui ühendamine on õnnestunud.",
-    "savedAs": "Salvestatakse nimega",
     "takenTip": "Sama nimega fail on seal juba olemas. See jääb alles ja uus saab numbri.",
     "combined": "Ühendatud: {path}",
     "combinedChecked": "Ühendatud ja kontrollitud: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Lahtipakkimine käib",
         "done": "{what} lahti pakitud",
         "stopped": "Lahtipakkimine peatus"
+      },
+      "split": {
+        "going": "Tükeldamine käib",
+        "done": "{what} tükeldatud",
+        "stopped": "Tükeldamine peatus"
+      },
+      "combine": {
+        "going": "Ühendamine käib",
+        "done": "{what} ühendatud",
+        "stopped": "Ühendamine peatus"
       },
       "paused": "Peatatud",
       "waiting": "Ootab",

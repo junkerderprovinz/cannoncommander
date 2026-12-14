@@ -135,6 +135,9 @@
     "verify": "Comprobar sumas de verificación",
     "split": "Dividir o ficheiro",
     "combine": "Unir",
+    "splitAsk": "Dividir {name}?",
+    "splitSub": "{size} en {parts}",
+    "combineAsk": "Unir {name}?",
     "algo": "Método",
     "algoTip": "SHA-256 aparece xunto a case calquera descarga. MD5 e SHA-1 abondan para atopar erros de transferencia, pero non contra a mala fe. BLAKE3 é o máis rápido.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Non coincide",
     "missing": "Falta",
     "bad": "Ilexible",
-    "parts": "Partes",
     "partSize": "Tamaño de cada parte",
     "partSizeTip": "4 GB caben nunha memoria USB con FAT32. 100 MB pasan a maioría dos límites de correo e de subida.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Tamaño personalizado",
     "addSum": "Engadir un ficheiro de suma",
     "addSumTip": "Pon un .sha256 do ficheiro enteiro xunto ás partes. Ao unilas compróbase o resultado con el.",
-    "target": "Destino",
-    "yields": "Resultado",
     "smaller": "O ficheiro é máis pequeno ca unha parte",
     "partsCount": {
       "one": "{n} parte",
       "other": "{n} partes"
     },
-    "range": "{first} a .{last}",
     "splitDone": {
       "one": "Dividido en {n} parte en {dest}",
       "other": "Dividido en {n} partes en {dest}"
@@ -223,10 +222,8 @@
     "name": "Nome",
     "checkAfter": "Comprobar despois",
     "checkWith": "Compara o resultado con {name}.",
-    "checkNone": "Para iso fai falta un .sha256 co nome do ficheiro enteiro xunto ás partes.",
     "dropParts": "Borrar as partes despois",
     "dropPartsTip": "As partes van ao lixo en canto a unión saia ben.",
-    "savedAs": "Gardarase como",
     "takenTip": "Xa hai alí un ficheiro con este nome. Queda como está e o novo leva un número.",
     "combined": "Unido: {path}",
     "combinedChecked": "Unido e comprobado: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Extraendo",
         "done": "{what} extraído",
         "stopped": "Extracción detida"
+      },
+      "split": {
+        "going": "Dividindo",
+        "done": "{what} dividido",
+        "stopped": "División detida"
+      },
+      "combine": {
+        "going": "Unindo",
+        "done": "{what} unido",
+        "stopped": "Unión detida"
       },
       "paused": "En pausa",
       "waiting": "Agardando",

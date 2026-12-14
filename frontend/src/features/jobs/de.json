@@ -74,6 +74,8 @@
     "delete": { "going": "Wird gelöscht", "done": "{what} gelöscht", "stopped": "Löschen abgebrochen" },
     "pack": { "going": "Wird verpackt", "done": "{what} verpackt", "stopped": "Verpacken abgebrochen" },
     "unpack": { "going": "Wird entpackt", "done": "{what} entpackt", "stopped": "Entpacken abgebrochen" },
+    "split": { "going": "Wird geteilt", "done": "{what} geteilt", "stopped": "Teilen abgebrochen" },
+    "combine": { "going": "Wird zusammengefügt", "done": "{what} zusammengefügt", "stopped": "Zusammenfügen abgebrochen" },
     "paused": "Angehalten",
     "waiting": "Wartet",
     "took": "{what} in {took}"

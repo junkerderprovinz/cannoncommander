@@ -135,6 +135,9 @@
     "verify": "Kontrollera kontrollsummor",
     "split": "Dela fil",
     "combine": "Slå ihop",
+    "splitAsk": "Dela {name}?",
+    "splitSub": "{size} i {parts}",
+    "combineAsk": "Slå ihop {name}?",
     "algo": "Metod",
     "algoTip": "SHA-256 står bredvid nästan varje nedladdning. MD5 och SHA-1 räcker för att hitta överföringsfel, men inte mot avsiktliga ändringar. BLAKE3 är snabbast.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Avviker",
     "missing": "Saknas",
     "bad": "Oläsbar",
-    "parts": "Delar",
     "partSize": "Storlek per del",
     "partSizeTip": "4 GB får plats på ett USB-minne med FAT32. 100 MB tar sig igenom de flesta gränser för e-post och uppladdning.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Egen storlek",
     "addSum": "Lägg till en kontrollsummefil",
     "addSumTip": "Lägger en .sha256 för hela filen bredvid delarna. Slå ihop kontrollerar resultatet med den.",
-    "target": "Mål",
-    "yields": "Blir",
     "smaller": "Filen är mindre än en del",
     "partsCount": {
       "one": "{n} del",
       "other": "{n} delar"
     },
-    "range": "{first} till .{last}",
     "splitDone": {
       "one": "Delad i {n} del i {dest}",
       "other": "Delad i {n} delar i {dest}"
@@ -223,10 +222,8 @@
     "name": "Namn",
     "checkAfter": "Kontrollera efteråt",
     "checkWith": "Jämför resultatet med {name}.",
-    "checkNone": "Det kräver en .sha256 med hela filens namn bredvid delarna.",
     "dropParts": "Ta bort delarna efteråt",
     "dropPartsTip": "Delarna hamnar i papperskorgen så snart sammanslagningen har lyckats.",
-    "savedAs": "Sparas som",
     "takenTip": "Det finns redan en fil med det namnet där. Den får vara kvar och den nya får ett nummer.",
     "combined": "Ihopslagen: {path}",
     "combinedChecked": "Ihopslagen och kontrollerad: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Packar upp",
         "done": "{what} uppackat",
         "stopped": "Uppackningen stoppades"
+      },
+      "split": {
+        "going": "Delar",
+        "done": "{what} delad",
+        "stopped": "Delningen stoppades"
+      },
+      "combine": {
+        "going": "Slår ihop",
+        "done": "{what} ihopslagen",
+        "stopped": "Hopslagningen stoppades"
       },
       "paused": "Pausat",
       "waiting": "Väntar",

@@ -127,6 +127,9 @@
     "verify": "チェックサムを検証",
     "split": "ファイルを分割",
     "combine": "結合",
+    "splitAsk": "{name} を分割しますか？",
+    "splitSub": "{size}、{parts}",
+    "combineAsk": "{name} を結合しますか？",
     "algo": "方式",
     "algoTip": "SHA-256 はほとんどのダウンロードの横に記載されています。MD5 と SHA-1 は転送エラーの発見には十分ですが、意図的な改ざんは防げません。BLAKE3 が最も高速です。",
     "algos": {
@@ -174,7 +177,6 @@
     "mismatch": "不一致",
     "missing": "なし",
     "bad": "読み込めません",
-    "parts": "分割ファイル",
     "partSize": "1つあたりのサイズ",
     "partSizeTip": "4 GB なら FAT32 の USB メモリーに収まります。100 MB ならほとんどのメールやアップロードの上限を通ります。",
     "sizes": {
@@ -186,13 +188,10 @@
     "ownSize": "サイズを指定",
     "addSum": "チェックサムファイルを添える",
     "addSumTip": "ファイル全体の .sha256 を分割ファイルの横に置きます。結合のときにこれで結果を検証します。",
-    "target": "保存先",
-    "yields": "結果",
     "smaller": "ファイルが分割サイズより小さいです",
     "partsCount": {
       "other": "{n} 個に分割"
     },
-    "range": "{first} から .{last}",
     "splitDone": {
       "other": "{dest} に {n} 個に分割しました"
     },
@@ -209,10 +208,8 @@
     "name": "名前",
     "checkAfter": "結合後に検証",
     "checkWith": "結果を {name} と照合します。",
-    "checkNone": "そのためには、分割ファイルの横にファイル全体の名前の .sha256 が必要です。",
     "dropParts": "結合後に分割ファイルを削除",
     "dropPartsTip": "結合が成功したら、分割ファイルはごみ箱に移動します。",
-    "savedAs": "保存名",
     "takenTip": "同じ名前のファイルがすでにあります。そのファイルは残り、新しいファイルには番号が付きます。",
     "combined": "結合しました: {path}",
     "combinedChecked": "結合して検証しました: {path}",
@@ -2268,6 +2265,16 @@
         "going": "展開中",
         "done": "{what} を展開しました",
         "stopped": "展開を中止しました"
+      },
+      "split": {
+        "going": "分割中",
+        "done": "{what} を分割しました",
+        "stopped": "分割を中止しました"
+      },
+      "combine": {
+        "going": "結合中",
+        "done": "{what} を結合しました",
+        "stopped": "結合を中止しました"
       },
       "paused": "一時停止中",
       "waiting": "待機中",

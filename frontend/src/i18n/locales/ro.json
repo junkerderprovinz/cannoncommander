@@ -143,6 +143,9 @@
     "verify": "Verifică sumele de control",
     "split": "Împarte fișierul",
     "combine": "Combină",
+    "splitAsk": "Împarți {name}?",
+    "splitSub": "{size}, rezultă {parts}",
+    "combineAsk": "Combini {name}?",
     "algo": "Metodă",
     "algoTip": "SHA-256 apare lângă aproape orice descărcare. MD5 și SHA-1 ajung pentru a găsi erori de transfer, dar nu și împotriva unei intenții rele. BLAKE3 este cel mai rapid.",
     "algos": {
@@ -196,7 +199,6 @@
     "mismatch": "Diferă",
     "missing": "Lipsește",
     "bad": "Ilizibil",
-    "parts": "Părți",
     "partSize": "Mărimea fiecărei părți",
     "partSizeTip": "4 GB încap pe un stick USB cu FAT32. 100 MB trec de majoritatea limitelor de e-mail și de încărcare.",
     "sizes": {
@@ -208,15 +210,12 @@
     "ownSize": "Mărime proprie",
     "addSum": "Adaugă un fișier cu suma de control",
     "addSumTip": "Pune un .sha256 al întregului fișier lângă părți. La combinare, rezultatul se verifică cu el.",
-    "target": "Destinație",
-    "yields": "Rezultă",
     "smaller": "Fișierul este mai mic decât o parte",
     "partsCount": {
       "one": "{n} parte",
       "few": "{n} părți",
       "other": "{n} de părți"
     },
-    "range": "{first} până la .{last}",
     "splitDone": {
       "one": "Împărțit în {n} parte în {dest}",
       "few": "Împărțit în {n} părți în {dest}",
@@ -237,10 +236,8 @@
     "name": "Nume",
     "checkAfter": "Verifică după aceea",
     "checkWith": "Compară rezultatul cu {name}.",
-    "checkNone": "Pentru asta lipsește un .sha256 cu numele întregului fișier, lângă părți.",
     "dropParts": "Șterge părțile după aceea",
     "dropPartsTip": "Părțile ajung în coș imediat ce combinarea a reușit.",
-    "savedAs": "Se salvează ca",
     "takenTip": "Acolo există deja un fișier cu acest nume. Rămâne, iar cel nou primește un număr.",
     "combined": "Combinat: {path}",
     "combinedChecked": "Combinat și verificat: {path}",
@@ -2420,6 +2417,16 @@
         "going": "Se dezarhivează",
         "done": "{what} dezarhivat",
         "stopped": "Dezarhivarea s-a oprit"
+      },
+      "split": {
+        "going": "Se împarte",
+        "done": "{what} împărțit",
+        "stopped": "Împărțirea s-a oprit"
+      },
+      "combine": {
+        "going": "Se combină",
+        "done": "{what} combinat",
+        "stopped": "Combinarea s-a oprit"
       },
       "paused": "Oprită",
       "waiting": "Așteaptă",

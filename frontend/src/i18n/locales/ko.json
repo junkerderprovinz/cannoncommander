@@ -127,6 +127,9 @@
     "verify": "체크섬 검사",
     "split": "파일 분할",
     "combine": "합치기",
+    "splitAsk": "{name}을(를) 분할할까요?",
+    "splitSub": "{size}, {parts}",
+    "combineAsk": "{name}을(를) 합칠까요?",
     "algo": "방식",
     "algoTip": "SHA-256은 거의 모든 다운로드 옆에 적혀 있습니다. MD5와 SHA-1은 전송 오류를 찾기에는 충분하지만 의도적인 조작은 막지 못합니다. BLAKE3가 가장 빠릅니다.",
     "algos": {
@@ -174,7 +177,6 @@
     "mismatch": "불일치",
     "missing": "없음",
     "bad": "읽을 수 없음",
-    "parts": "조각",
     "partSize": "조각 크기",
     "partSizeTip": "4 GB면 FAT32 USB 메모리에 들어갑니다. 100 MB면 대부분의 메일과 업로드 제한을 통과합니다.",
     "sizes": {
@@ -186,13 +188,10 @@
     "ownSize": "크기 직접 지정",
     "addSum": "체크섬 파일 함께 두기",
     "addSumTip": "전체 파일의 .sha256을 조각 옆에 둡니다. 합칠 때 이것으로 결과를 검사합니다.",
-    "target": "대상",
-    "yields": "결과",
     "smaller": "파일이 조각 하나보다 작습니다",
     "partsCount": {
       "other": "조각 {n}개"
     },
-    "range": "{first} ~ .{last}",
     "splitDone": {
       "other": "{dest}에 조각 {n}개로 분할했습니다"
     },
@@ -209,10 +208,8 @@
     "name": "이름",
     "checkAfter": "합친 후 검사",
     "checkWith": "결과를 {name} 파일과 비교합니다.",
-    "checkNone": "이렇게 하려면 조각 옆에 전체 파일 이름으로 된 .sha256이 있어야 합니다.",
     "dropParts": "합친 후 조각 삭제",
     "dropPartsTip": "합치기가 성공하면 조각은 휴지통으로 이동합니다.",
-    "savedAs": "저장 이름",
     "takenTip": "같은 이름의 파일이 이미 있습니다. 그 파일은 그대로 두고 새 파일에 번호를 붙입니다.",
     "combined": "합치기 완료: {path}",
     "combinedChecked": "합치고 검사 완료: {path}",
@@ -2268,6 +2265,16 @@
         "going": "압축 푸는 중",
         "done": "{what} 압축 풀기 완료",
         "stopped": "압축 풀기 중단됨"
+      },
+      "split": {
+        "going": "분할 중",
+        "done": "{what} 분할함",
+        "stopped": "분할 중단됨"
+      },
+      "combine": {
+        "going": "합치는 중",
+        "done": "{what} 합침",
+        "stopped": "합치기 중단됨"
       },
       "paused": "일시 정지됨",
       "waiting": "대기 중",

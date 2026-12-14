@@ -127,6 +127,9 @@
     "verify": "Periksa checksum",
     "split": "Pecah berkas",
     "combine": "Gabungkan",
+    "splitAsk": "Pecah {name}?",
+    "splitSub": "{size} menjadi {parts}",
+    "combineAsk": "Gabungkan {name}?",
     "algo": "Metode",
     "algoTip": "SHA-256 tercantum di samping hampir setiap unduhan. MD5 dan SHA-1 cukup untuk menemukan kesalahan transfer, tetapi tidak melindungi dari kesengajaan. BLAKE3 paling cepat.",
     "algos": {
@@ -174,7 +177,6 @@
     "mismatch": "Berbeda",
     "missing": "Hilang",
     "bad": "Tidak terbaca",
-    "parts": "Bagian",
     "partSize": "Ukuran tiap bagian",
     "partSizeTip": "4 GB muat di USB stick FAT32. 100 MB lolos dari sebagian besar batas email dan unggahan.",
     "sizes": {
@@ -186,13 +188,10 @@
     "ownSize": "Ukuran sendiri",
     "addSum": "Sertakan berkas checksum",
     "addSumTip": "Menaruh .sha256 dari seluruh berkas di samping bagian-bagiannya. Gabungkan memakainya untuk memeriksa hasil.",
-    "target": "Tujuan",
-    "yields": "Menghasilkan",
     "smaller": "Berkas ini lebih kecil dari satu bagian",
     "partsCount": {
       "other": "{n} bagian"
     },
-    "range": "{first} sampai .{last}",
     "splitDone": {
       "other": "Dipecah menjadi {n} bagian di {dest}"
     },
@@ -209,10 +208,8 @@
     "name": "Nama",
     "checkAfter": "Periksa setelahnya",
     "checkWith": "Membandingkan hasil dengan {name}.",
-    "checkNone": "Untuk itu diperlukan .sha256 bernama sesuai seluruh berkas di samping bagian-bagiannya.",
     "dropParts": "Hapus bagian-bagiannya setelahnya",
     "dropPartsTip": "Bagian-bagian masuk ke Tempat Sampah setelah penggabungan berhasil.",
-    "savedAs": "Disimpan sebagai",
     "takenTip": "Sudah ada berkas dengan nama ini di sana. Berkas itu tetap ada, yang baru mendapat nomor.",
     "combined": "Digabungkan: {path}",
     "combinedChecked": "Digabungkan dan diperiksa: {path}",
@@ -2268,6 +2265,16 @@
         "going": "Mengekstrak",
         "done": "{what} diekstrak",
         "stopped": "Ekstraksi dihentikan"
+      },
+      "split": {
+        "going": "Memecah",
+        "done": "{what} dipecah",
+        "stopped": "Pemecahan dihentikan"
+      },
+      "combine": {
+        "going": "Menggabungkan",
+        "done": "{what} digabungkan",
+        "stopped": "Penggabungan dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",

@@ -38,6 +38,7 @@ async function startsIn(label: string, kind: string) {
   await settle();
   expect(winStack).toEqual([w]);
   expect(w.props).toMatchObject({ id });
+  return w;
 }
 
 beforeAll(() => {
@@ -80,18 +81,20 @@ describe('a tool window that starts a job', () => {
     await startsIn('Entpacken', 'unpack');
   });
 
-  it('Datei teilen turns into the window that shows the split', async () => {
+  it('Datei teilen turns into the window that shows the split on the way from the file to its parts', async () => {
     pick('Urlaub.jpg');
     run('split');
     Object.assign(st<object>(), { count: 3, ok: true });
-    await startsIn('Datei teilen', 'split');
+    const w = await startsIn('Datei teilen', 'split');
+    expect(w.props!.route).toMatchObject({ fromLabel: 'Urlaub.jpg', toLabel: 'Fotos' });
   });
 
-  it('Zusammenfügen turns into the window that shows the combining', async () => {
+  it('Zusammenfügen turns into the window that shows the combining on the way from the parts to the file', async () => {
     pick('Film.mkv.001');
     run('combine');
-    st<{ ok: boolean }>().ok = true;
-    await startsIn('Zusammenfügen', 'combine');
+    Object.assign(st<object>(), { file: 'Film.mkv', ok: true });
+    const w = await startsIn('Zusammenfügen', 'combine');
+    expect(w.props!.route).toMatchObject({ toLabel: 'Film.mkv' });
   });
 
   it('Von Adresse laden turns into the window that shows the download', async () => {
@@ -150,6 +153,51 @@ describe('the pack and unpack windows', () => {
     await nextTick();
     expect(el.querySelector('#k-fmt')).not.toBeNull();
     expect(el.querySelector('#k-pw')).not.toBeNull();
+  });
+});
+
+describe('the split and combine windows', () => {
+  it('Datei teilen shows the way from the file to its parts, with the sum file at the start of the foot', async () => {
+    pick('Urlaub.jpg');
+    run('split');
+    expect(top().house).toBe('route');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Urlaub.jpg teilen?');
+    expect(el.querySelector('#t-size')).not.toBeNull();
+    expect(el.querySelector('#t-custom')).toBeNull();
+    expect(el.querySelector('#t-sum')).not.toBeNull();
+    st<{ size: string }>().size = 'custom';
+    await nextTick();
+    expect(el.querySelector('#t-custom')).not.toBeNull();
+  });
+
+  it('Datei teilen says when the file is smaller than one part', async () => {
+    pick('Urlaub.jpg');
+    run('split');
+    const el = await body();
+    expect(el.querySelector('.house-hint')!.textContent).toBe('Die Datei ist kleiner als ein Teil');
+  });
+
+  it('Zusammenfügen shows the way from the parts to the whole file and names the parts that are missing', async () => {
+    useListing().lists.set(HERE, { path: HERE, items: [item('Film.mkv.001', 3), item('Film.mkv.003', 2)] });
+    pick('Film.mkv.001');
+    run('combine');
+    expect(top().house).toBe('route');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Film.mkv zusammenfügen?');
+    expect(el.querySelector('.house-err')!.textContent).toBe('Es fehlt .002');
+    expect(el.querySelector('#j-name')).not.toBeNull();
+    expect(el.querySelector('#j-drop')).not.toBeNull();
+    expect(el.querySelector('#j-check')).toBeNull();
+  });
+
+  it('Zusammenfügen offers the check at the start of the foot only beside a sum of the whole file', async () => {
+    useListing().lists.set(HERE, { path: HERE, items: [item('Film.mkv.001'), item('Film.mkv.002'), item('Film.mkv.sha256')] });
+    pick('Film.mkv.001');
+    run('combine');
+    const el = await body();
+    expect(el.querySelector('#j-check')).not.toBeNull();
+    expect(st<{ check: boolean }>().check).toBe(true);
   });
 });
 

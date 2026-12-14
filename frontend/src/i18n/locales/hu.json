@@ -135,6 +135,9 @@
     "verify": "Ellenőrzőösszegek ellenőrzése",
     "split": "Fájl darabolása",
     "combine": "Összefűzés",
+    "splitAsk": "Feldarabolod: {name}?",
+    "splitSub": "{size}, {parts} lesz",
+    "combineAsk": "Összefűzöd: {name}?",
     "algo": "Algoritmus",
     "algoTip": "SHA-256 áll szinte minden letöltés mellett. Az MD5 és az SHA-1 elég az átviteli hibák kiszűrésére, de szándékos módosítás ellen nem. A BLAKE3 a leggyorsabb.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Eltér",
     "missing": "Hiányzik",
     "bad": "Nem olvasható",
-    "parts": "Darabok",
     "partSize": "Darabméret",
     "partSizeTip": "A 4 GB elfér egy FAT32-es pendrive-on. A 100 MB átfér a legtöbb levél- és feltöltési korláton.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Egyéni méret",
     "addSum": "Ellenőrzőösszeg-fájl mellékelése",
     "addSumTip": "A darabok mellé tesz egy .sha256 fájlt az egész fájlról. Az összefűzés ezzel ellenőrzi az eredményt.",
-    "target": "Cél",
-    "yields": "Eredmény",
     "smaller": "A fájl kisebb egy darabnál",
     "partsCount": {
       "one": "{n} darab",
       "other": "{n} darab"
     },
-    "range": "{first} … .{last}",
     "splitDone": {
       "one": "{n} darabra osztva itt: {dest}",
       "other": "{n} darabra osztva itt: {dest}"
@@ -223,10 +222,8 @@
     "name": "Név",
     "checkAfter": "Utána ellenőrzés",
     "checkWith": "Összeveti az eredményt ezzel: {name}.",
-    "checkNone": "Ehhez a darabok mellett kellene egy .sha256 fájl az egész fájl nevével.",
     "dropParts": "Utána a darabok törlése",
     "dropPartsTip": "A darabok a kukába kerülnek, amint az összefűzés sikerült.",
-    "savedAs": "Mentés ezen a néven",
     "takenTip": "Már van ott egy ilyen nevű fájl. Az megmarad, az új számot kap.",
     "combined": "Összefűzve: {path}",
     "combinedChecked": "Összefűzve és ellenőrizve: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Kibontás folyamatban",
         "done": "{what} kibontva",
         "stopped": "A kibontás leállt"
+      },
+      "split": {
+        "going": "Darabolás folyamatban",
+        "done": "{what} feldarabolva",
+        "stopped": "A darabolás leállt"
+      },
+      "combine": {
+        "going": "Összefűzés folyamatban",
+        "done": "{what} összefűzve",
+        "stopped": "Az összefűzés leállt"
       },
       "paused": "Szüneteltetve",
       "waiting": "Várakozik",

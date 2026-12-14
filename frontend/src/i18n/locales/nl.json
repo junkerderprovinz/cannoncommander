@@ -135,6 +135,9 @@
     "verify": "Controlesommen controleren",
     "split": "Bestand splitsen",
     "combine": "Samenvoegen",
+    "splitAsk": "{name} splitsen?",
+    "splitSub": "{size} in {parts}",
+    "combineAsk": "{name} samenvoegen?",
     "algo": "Methode",
     "algoTip": "SHA-256 staat naast bijna elke download. MD5 en SHA-1 volstaan om overdrachtsfouten te vinden, maar niet tegen opzet. BLAKE3 is het snelst.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Wijkt af",
     "missing": "Ontbreekt",
     "bad": "Onleesbaar",
-    "parts": "Delen",
     "partSize": "Grootte per deel",
     "partSizeTip": "4 GB past op een USB-stick met FAT32. 100 MB komt door de meeste mail- en uploadlimieten.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Eigen grootte",
     "addSum": "Controlesombestand toevoegen",
     "addSumTip": "Zet een .sha256 van het hele bestand naast de delen. Samenvoegen controleert daarmee het resultaat.",
-    "target": "Doel",
-    "yields": "Levert op",
     "smaller": "Het bestand is kleiner dan één deel",
     "partsCount": {
       "one": "{n} deel",
       "other": "{n} delen"
     },
-    "range": "{first} t/m .{last}",
     "splitDone": {
       "one": "Gesplitst in {n} deel in {dest}",
       "other": "Gesplitst in {n} delen in {dest}"
@@ -223,10 +222,8 @@
     "name": "Naam",
     "checkAfter": "Daarna controleren",
     "checkWith": "Vergelijkt het resultaat met {name}.",
-    "checkNone": "Daarvoor ontbreekt een .sha256 met de naam van het hele bestand naast de delen.",
     "dropParts": "Delen daarna verwijderen",
     "dropPartsTip": "De delen gaan naar de prullenbak zodra het samenvoegen gelukt is.",
-    "savedAs": "Wordt opgeslagen als",
     "takenTip": "Er staat daar al een bestand met deze naam. Dat blijft staan, het nieuwe krijgt een nummer.",
     "combined": "Samengevoegd: {path}",
     "combinedChecked": "Samengevoegd en gecontroleerd: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Bezig met uitpakken",
         "done": "{what} uitgepakt",
         "stopped": "Uitpakken gestopt"
+      },
+      "split": {
+        "going": "Bezig met splitsen",
+        "done": "{what} gesplitst",
+        "stopped": "Splitsen gestopt"
+      },
+      "combine": {
+        "going": "Bezig met samenvoegen",
+        "done": "{what} samengevoegd",
+        "stopped": "Samenvoegen gestopt"
       },
       "paused": "Gepauzeerd",
       "waiting": "Wacht",

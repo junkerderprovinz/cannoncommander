@@ -127,6 +127,9 @@
     "verify": "验证校验和",
     "split": "分割文件",
     "combine": "合并",
+    "splitAsk": "分割 {name}？",
+    "splitSub": "{size}，分成 {parts}",
+    "combineAsk": "合并 {name}？",
     "algo": "算法",
     "algoTip": "几乎每个下载旁边都会给出 SHA-256。MD5 和 SHA-1 足以发现传输错误，但防不了蓄意篡改。BLAKE3 最快。",
     "algos": {
@@ -174,7 +177,6 @@
     "mismatch": "不一致",
     "missing": "缺失",
     "bad": "无法读取",
-    "parts": "分卷",
     "partSize": "每卷大小",
     "partSizeTip": "4 GB 可放进 FAT32 格式的 U 盘。100 MB 能通过大多数邮件和上传的大小限制。",
     "sizes": {
@@ -186,13 +188,10 @@
     "ownSize": "自定义大小",
     "addSum": "附带校验和文件",
     "addSumTip": "在分卷旁放一个整个文件的 .sha256。合并时会用它验证结果。",
-    "target": "目标",
-    "yields": "结果",
     "smaller": "文件比一个分卷还小",
     "partsCount": {
       "other": "{n} 个分卷"
     },
-    "range": "{first} 到 .{last}",
     "splitDone": {
       "other": "已在 {dest} 中分割为 {n} 个分卷"
     },
@@ -209,10 +208,8 @@
     "name": "名称",
     "checkAfter": "完成后验证",
     "checkWith": "将结果与 {name} 比对。",
-    "checkNone": "这需要分卷旁有一个以完整文件命名的 .sha256。",
     "dropParts": "完成后删除分卷",
     "dropPartsTip": "合并成功后，分卷会移到回收站。",
-    "savedAs": "保存为",
     "takenTip": "那里已有同名文件。它会保留，新文件会加上编号。",
     "combined": "已合并：{path}",
     "combinedChecked": "已合并并验证：{path}",
@@ -2268,6 +2265,16 @@
         "going": "正在解压",
         "done": "已解压 {what}",
         "stopped": "解压已停止"
+      },
+      "split": {
+        "going": "正在分割",
+        "done": "已分割 {what}",
+        "stopped": "分割已停止"
+      },
+      "combine": {
+        "going": "正在合并",
+        "done": "已合并 {what}",
+        "stopped": "合并已停止"
       },
       "paused": "已暂停",
       "waiting": "等待中",

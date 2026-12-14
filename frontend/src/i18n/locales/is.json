@@ -135,6 +135,9 @@
     "verify": "Sannreyna gátsummur",
     "split": "Skipta skrá",
     "combine": "Sameina",
+    "splitAsk": "Skipta {name}?",
+    "splitSub": "{size} í {parts}",
+    "combineAsk": "Sameina {name}?",
     "algo": "Aðferð",
     "algoTip": "SHA-256 stendur við hliðina á nánast hverju niðurhali. MD5 og SHA-1 duga til að finna flutningsvillur, en ekki gegn ásetningi. BLAKE3 er hraðast.",
     "algos": {
@@ -185,7 +188,6 @@
     "mismatch": "Víkur frá",
     "missing": "Vantar",
     "bad": "Ólæsileg",
-    "parts": "Hlutar",
     "partSize": "Stærð hvers hluta",
     "partSizeTip": "4 GB passa á USB-lykil með FAT32. 100 MB komast í gegnum flest takmörk á tölvupósti og upphleðslu.",
     "sizes": {
@@ -197,14 +199,11 @@
     "ownSize": "Sérsniðin stærð",
     "addSum": "Bæta við gátsummuskrá",
     "addSumTip": "Setur .sha256 fyrir alla skrána við hliðina á hlutunum. Sameina sannreynir niðurstöðuna með henni.",
-    "target": "Áfangastaður",
-    "yields": "Verður",
     "smaller": "Skráin er minni en einn hluti",
     "partsCount": {
       "one": "{n} hluti",
       "other": "{n} hlutar"
     },
-    "range": "{first} til .{last}",
     "splitDone": {
       "one": "Skipt í {n} hluta í {dest}",
       "other": "Skipt í {n} hluta í {dest}"
@@ -223,10 +222,8 @@
     "name": "Heiti",
     "checkAfter": "Sannreyna á eftir",
     "checkWith": "Ber niðurstöðuna saman við {name}.",
-    "checkNone": "Til þess þarf .sha256 með heiti allrar skrárinnar við hliðina á hlutunum.",
     "dropParts": "Eyða hlutunum á eftir",
     "dropPartsTip": "Hlutarnir fara í ruslið um leið og sameiningin hefur tekist.",
-    "savedAs": "Vistað sem",
     "takenTip": "Þar er þegar skrá með þessu heiti. Hún verður áfram og nýja skráin fær númer.",
     "combined": "Sameinað: {path}",
     "combinedChecked": "Sameinað og sannreynt: {path}",
@@ -2344,6 +2341,16 @@
         "going": "Afþjappar",
         "done": "{what} afþjappað",
         "stopped": "Afþjöppun stöðvuð"
+      },
+      "split": {
+        "going": "Skiptir",
+        "done": "{what} skipt",
+        "stopped": "Skipting stöðvuð"
+      },
+      "combine": {
+        "going": "Sameinar",
+        "done": "{what} sameinað",
+        "stopped": "Sameining stöðvuð"
       },
       "paused": "Í hléi",
       "waiting": "Bíður",

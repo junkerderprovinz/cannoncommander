@@ -143,6 +143,9 @@
     "verify": "Pārbaudīt kontrolsummas",
     "split": "Sadalīt failu",
     "combine": "Apvienot",
+    "splitAsk": "Sadalīt {name}?",
+    "splitSub": "{size}, sanāk: {parts}",
+    "combineAsk": "Apvienot {name}?",
     "algo": "Metode",
     "algoTip": "SHA-256 ir norādīts pie gandrīz katras lejupielādes. MD5 un SHA-1 pietiek pārsūtīšanas kļūdu atrašanai, bet ne pret apzinātām izmaiņām. BLAKE3 ir visātrākais.",
     "algos": {
@@ -196,7 +199,6 @@
     "mismatch": "Atšķiras",
     "missing": "Trūkst",
     "bad": "Nav nolasāms",
-    "parts": "Daļas",
     "partSize": "Daļas lielums",
     "partSizeTip": "4 GB ietilpst USB zibatmiņā ar FAT32. 100 MB iziet cauri lielākajai daļai e-pasta un augšupielādes ierobežojumu.",
     "sizes": {
@@ -208,15 +210,12 @@
     "ownSize": "Savs lielums",
     "addSum": "Pievienot kontrolsummas failu",
     "addSumTip": "Blakus daļām noliek visa faila .sha256. Apvienojot ar to pārbauda rezultātu.",
-    "target": "Galamērķis",
-    "yields": "Būs",
     "smaller": "Fails ir mazāks par vienu daļu",
     "partsCount": {
       "zero": "{n} daļu",
       "one": "{n} daļa",
       "other": "{n} daļas"
     },
-    "range": "no {first} līdz .{last}",
     "splitDone": {
       "zero": "Sadalīts {n} daļās mapē {dest}",
       "one": "Sadalīts {n} daļā mapē {dest}",
@@ -237,10 +236,8 @@
     "name": "Nosaukums",
     "checkAfter": "Pēc tam pārbaudīt",
     "checkWith": "Salīdzina rezultātu ar {name}.",
-    "checkNone": "Tam blakus daļām vajag .sha256 ar visa faila nosaukumu.",
     "dropParts": "Pēc tam dzēst daļas",
     "dropPartsTip": "Kad apvienošana izdevusies, daļas nonāk atkritnē.",
-    "savedAs": "Tiks saglabāts kā",
     "takenTip": "Tur jau ir fails ar šādu nosaukumu. Tas paliek, bet jaunais saņem numuru.",
     "combined": "Apvienots: {path}",
     "combinedChecked": "Apvienots un pārbaudīts: {path}",
@@ -2420,6 +2417,16 @@
         "going": "Izpako",
         "done": "{what} izpakots",
         "stopped": "Izpakošana apturēta"
+      },
+      "split": {
+        "going": "Dala",
+        "done": "{what} sadalīts",
+        "stopped": "Dalīšana apturēta"
+      },
+      "combine": {
+        "going": "Apvieno",
+        "done": "{what} apvienots",
+        "stopped": "Apvienošana apturēta"
       },
       "paused": "Pauzēts",
       "waiting": "Gaida",

@@ -10,6 +10,4 @@
 .bk-swap > div { display: flex; flex-direction: column; gap: .6rem; }
 .bk-swap > [hidden] { display: none; }
 .bk-swap textarea { width: 100%; min-height: 4.6rem; }
-.bk-filehead { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .6rem; align-items: center; }
-.bk-filehead .bk-name { font-weight: 600; }
 @media (max-width: 760px) { .bk-sum { grid-template-columns: 1.75rem minmax(0, 1fr) auto; } .bk-sum .bk-hash { display: none; } }

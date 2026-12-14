@@ -143,6 +143,9 @@
     "verify": "Verificar somas de verificação",
     "split": "Dividir ficheiro",
     "combine": "Juntar",
+    "splitAsk": "Dividir {name}?",
+    "splitSub": "{size} em {parts}",
+    "combineAsk": "Juntar {name}?",
     "algo": "Método",
     "algoTip": "O SHA-256 aparece ao lado de quase todas as transferências. MD5 e SHA-1 chegam para detetar erros de transferência, mas não contra manipulação intencional. O BLAKE3 é o mais rápido.",
     "algos": {
@@ -196,7 +199,6 @@
     "mismatch": "Diferente",
     "missing": "Em falta",
     "bad": "Ilegível",
-    "parts": "Partes",
     "partSize": "Tamanho de cada parte",
     "partSizeTip": "4 GB cabem numa pen USB com FAT32. 100 MB passam a maioria dos limites de e-mail e de carregamento.",
     "sizes": {
@@ -208,15 +210,12 @@
     "ownSize": "Tamanho personalizado",
     "addSum": "Juntar um ficheiro de soma de verificação",
     "addSumTip": "Coloca um .sha256 do ficheiro inteiro ao lado das partes. Juntar usa-o para verificar o resultado.",
-    "target": "Destino",
-    "yields": "Resultado",
     "smaller": "O ficheiro é mais pequeno do que uma parte",
     "partsCount": {
       "one": "{n} parte",
       "many": "{n} partes",
       "other": "{n} partes"
     },
-    "range": "{first} a .{last}",
     "splitDone": {
       "one": "Dividido em {n} parte em {dest}",
       "many": "Dividido em {n} partes em {dest}",
@@ -237,10 +236,8 @@
     "name": "Nome",
     "checkAfter": "Verificar depois",
     "checkWith": "Compara o resultado com {name}.",
-    "checkNone": "Para isso é preciso um .sha256 com o nome do ficheiro inteiro ao lado das partes.",
     "dropParts": "Eliminar as partes depois",
     "dropPartsTip": "As partes vão para a reciclagem assim que a junção tiver resultado.",
-    "savedAs": "Será guardado como",
     "takenTip": "Já existe ali um ficheiro com este nome. Fica onde está e o novo recebe um número.",
     "combined": "Juntado: {path}",
     "combinedChecked": "Juntado e verificado: {path}",
@@ -2420,6 +2417,16 @@
         "going": "A extrair",
         "done": "{what} extraído",
         "stopped": "Extração interrompida"
+      },
+      "split": {
+        "going": "A dividir",
+        "done": "{what} dividido",
+        "stopped": "Divisão interrompida"
+      },
+      "combine": {
+        "going": "A juntar",
+        "done": "{what} juntado",
+        "stopped": "Junção interrompida"
       },
       "paused": "Em pausa",
       "waiting": "Em espera",

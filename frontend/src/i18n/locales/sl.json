@@ -151,6 +151,9 @@
     "verify": "Preveri kontrolne vsote",
     "split": "Razdeli datoteko",
     "combine": "Združi",
+    "splitAsk": "Razdelim {name}?",
+    "splitSub": "{size}, nastane: {parts}",
+    "combineAsk": "Združim {name}?",
     "algo": "Algoritem",
     "algoTip": "SHA-256 stoji ob skoraj vsakem prenosu. MD5 in SHA-1 zadostujeta za odkrivanje napak pri prenosu, ne pa proti namernim spremembam. BLAKE3 je najhitrejši.",
     "algos": {
@@ -207,7 +210,6 @@
     "mismatch": "Se razlikuje",
     "missing": "Manjka",
     "bad": "Ni berljivo",
-    "parts": "Deli",
     "partSize": "Velikost dela",
     "partSizeTip": "4 GB gre na ključek USB s FAT32. 100 MB gre skozi večino omejitev za pošto in nalaganje.",
     "sizes": {
@@ -219,8 +221,6 @@
     "ownSize": "Lastna velikost",
     "addSum": "Dodaj datoteko s kontrolno vsoto",
     "addSumTip": "Ob dele položi datoteko .sha256 celotne datoteke. Združevanje z njo preveri rezultat.",
-    "target": "Cilj",
-    "yields": "Da",
     "smaller": "Datoteka je manjša od enega dela",
     "partsCount": {
       "one": "{n} del",
@@ -228,7 +228,6 @@
       "few": "{n} deli",
       "other": "{n} delov"
     },
-    "range": "{first} do .{last}",
     "splitDone": {
       "one": "Razdeljeno na {n} del v {dest}",
       "two": "Razdeljeno na {n} dela v {dest}",
@@ -251,10 +250,8 @@
     "name": "Ime",
     "checkAfter": "Nato preveri",
     "checkWith": "Primerja rezultat z {name}.",
-    "checkNone": "Za to manjka ob delih datoteka .sha256 z imenom celotne datoteke.",
     "dropParts": "Nato izbriši dele",
     "dropPartsTip": "Deli gredo v koš, ko združevanje uspe.",
-    "savedAs": "Shranjeno bo kot",
     "takenTip": "Datoteka s tem imenom že obstaja. Ostane, nova dobi številko.",
     "combined": "Združeno: {path}",
     "combinedChecked": "Združeno in preverjeno: {path}",
@@ -2496,6 +2493,16 @@
         "going": "Razširjanje",
         "done": "{what} razširjeno",
         "stopped": "Razširjanje ustavljeno"
+      },
+      "split": {
+        "going": "Deljenje",
+        "done": "{what} razdeljeno",
+        "stopped": "Deljenje ustavljeno"
+      },
+      "combine": {
+        "going": "Združevanje",
+        "done": "{what} združeno",
+        "stopped": "Združevanje ustavljeno"
       },
       "paused": "Zaustavljeno",
       "waiting": "Čaka",

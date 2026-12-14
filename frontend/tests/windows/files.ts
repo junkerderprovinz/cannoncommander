@@ -172,7 +172,7 @@ await closeAll();
 await at('/mnt/user/downloads/unfertig', ['Fotos-2019.7z.002']);
 await runAction('combine');
 await wait(300);
-check('combine finds all three parts', (await top().locator('.tbl tr').count()) === 3, await top().locator('.tbl tr').count());
+check('combine finds all three parts', /^3 Teile/.test(await top().locator('.house-sub').innerText()), await top().locator('.house-sub').innerText());
 await shot('combine');
 await primary();
 check('the parts are combined', await until('Files.entries().some((k) => k.name === "Fotos-2019.7z")'));

@@ -143,6 +143,9 @@
     "verify": "Comprova sumes de verificació",
     "split": "Divideix el fitxer",
     "combine": "Uneix",
+    "splitAsk": "Vols dividir {name}?",
+    "splitSub": "{size} en {parts}",
+    "combineAsk": "Vols unir {name}?",
     "algo": "Mètode",
     "algoTip": "SHA-256 apareix al costat de gairebé qualsevol baixada. MD5 i SHA-1 basten per detectar errors de transferència, però no contra una manipulació intencionada. BLAKE3 és el més ràpid.",
     "algos": {
@@ -196,7 +199,6 @@
     "mismatch": "No coincideix",
     "missing": "Falta",
     "bad": "Illegible",
-    "parts": "Parts",
     "partSize": "Mida de cada part",
     "partSizeTip": "4 GB caben en un llapis USB amb FAT32. 100 MB passen la majoria dels límits de correu i de pujada.",
     "sizes": {
@@ -208,15 +210,12 @@
     "ownSize": "Mida personalitzada",
     "addSum": "Afegeix un fitxer de suma de verificació",
     "addSumTip": "Posa un .sha256 del fitxer sencer al costat de les parts. Uneix el fa servir per comprovar el resultat.",
-    "target": "Destinació",
-    "yields": "Resultat",
     "smaller": "El fitxer és més petit que una part",
     "partsCount": {
       "one": "{n} part",
       "many": "{n} parts",
       "other": "{n} parts"
     },
-    "range": "{first} a .{last}",
     "splitDone": {
       "one": "Dividit en {n} part a {dest}",
       "many": "Dividit en {n} parts a {dest}",
@@ -237,10 +236,8 @@
     "name": "Nom",
     "checkAfter": "Comprova després",
     "checkWith": "Compara el resultat amb {name}.",
-    "checkNone": "Per a això cal un .sha256 amb el nom del fitxer sencer al costat de les parts.",
     "dropParts": "Suprimeix les parts després",
     "dropPartsTip": "Les parts van a la paperera tan bon punt la unió ha funcionat.",
-    "savedAs": "Es desarà com a",
     "takenTip": "Ja hi ha un fitxer amb aquest nom. Es queda on és i el nou rep un número.",
     "combined": "Unit: {path}",
     "combinedChecked": "Unit i comprovat: {path}",
@@ -2420,6 +2417,16 @@
         "going": "Extraient",
         "done": "{what} extret",
         "stopped": "Extracció aturada"
+      },
+      "split": {
+        "going": "Dividint",
+        "done": "{what} dividit",
+        "stopped": "Divisió aturada"
+      },
+      "combine": {
+        "going": "Unint",
+        "done": "{what} unit",
+        "stopped": "Unió aturada"
       },
       "paused": "En pausa",
       "waiting": "En espera",

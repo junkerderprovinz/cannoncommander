@@ -143,6 +143,9 @@
     "verify": "Vérifier des sommes de contrôle",
     "split": "Découper le fichier",
     "combine": "Assembler",
+    "splitAsk": "Découper {name} ?",
+    "splitSub": "{size} en {parts}",
+    "combineAsk": "Assembler {name} ?",
     "algo": "Méthode",
     "algoTip": "SHA-256 figure à côté de presque chaque téléchargement. MD5 et SHA-1 suffisent pour repérer des erreurs de transfert, mais pas contre une manipulation volontaire. BLAKE3 est le plus rapide.",
     "algos": {
@@ -196,7 +199,6 @@
     "mismatch": "Différent",
     "missing": "Manquant",
     "bad": "Illisible",
-    "parts": "Parties",
     "partSize": "Taille de chaque partie",
     "partSizeTip": "4 GB tiennent sur une clé USB en FAT32. 100 MB passent la plupart des limites d'e-mail et d'envoi.",
     "sizes": {
@@ -208,15 +210,12 @@
     "ownSize": "Taille personnalisée",
     "addSum": "Ajouter un fichier de somme de contrôle",
     "addSumTip": "Place un .sha256 du fichier entier à côté des parties. Assembler s'en sert pour vérifier le résultat.",
-    "target": "Destination",
-    "yields": "Donne",
     "smaller": "Le fichier est plus petit qu'une partie",
     "partsCount": {
       "one": "{n} partie",
       "many": "{n} parties",
       "other": "{n} parties"
     },
-    "range": "{first} à .{last}",
     "splitDone": {
       "one": "Découpé en {n} partie dans {dest}",
       "many": "Découpé en {n} parties dans {dest}",
@@ -237,10 +236,8 @@
     "name": "Nom",
     "checkAfter": "Vérifier ensuite",
     "checkWith": "Compare le résultat avec {name}.",
-    "checkNone": "Il faut pour cela un .sha256 portant le nom du fichier entier à côté des parties.",
     "dropParts": "Supprimer ensuite les parties",
     "dropPartsTip": "Les parties vont à la corbeille dès que l'assemblage a réussi.",
-    "savedAs": "Sera enregistré sous",
     "takenTip": "Un fichier de ce nom existe déjà ici. Il reste, le nouveau reçoit un numéro.",
     "combined": "Assemblé : {path}",
     "combinedChecked": "Assemblé et vérifié : {path}",
@@ -2420,6 +2417,16 @@
         "going": "Extraction en cours",
         "done": "{what} extrait",
         "stopped": "Extraction interrompue"
+      },
+      "split": {
+        "going": "Découpage en cours",
+        "done": "{what} découpé",
+        "stopped": "Découpage interrompu"
+      },
+      "combine": {
+        "going": "Assemblage en cours",
+        "done": "{what} assemblé",
+        "stopped": "Assemblage interrompu"
       },
       "paused": "En pause",
       "waiting": "En attente",

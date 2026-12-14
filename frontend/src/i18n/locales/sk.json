@@ -151,6 +151,9 @@
     "verify": "Overiť kontrolné súčty",
     "split": "Rozdeliť súbor",
     "combine": "Spojiť",
+    "splitAsk": "Rozdeliť {name}?",
+    "splitSub": "{size}, vznikne {parts}",
+    "combineAsk": "Spojiť {name}?",
     "algo": "Algoritmus",
     "algoTip": "SHA-256 stojí vedľa takmer každého sťahovania. MD5 a SHA-1 stačia na odhalenie chýb prenosu, ale nie úmyselných zmien. BLAKE3 je najrýchlejší.",
     "algos": {
@@ -207,7 +210,6 @@
     "mismatch": "Líši sa",
     "missing": "Chýba",
     "bad": "Nečitateľný",
-    "parts": "Časti",
     "partSize": "Veľkosť časti",
     "partSizeTip": "4 GB sa zmestí na USB kľúč s FAT32. 100 MB prejde väčšinou limitov pre e-mail a nahrávanie.",
     "sizes": {
@@ -219,8 +221,6 @@
     "ownSize": "Vlastná veľkosť",
     "addSum": "Pridať súbor s kontrolným súčtom",
     "addSumTip": "Položí vedľa častí súbor .sha256 celého súboru. Spojenie ním overí výsledok.",
-    "target": "Cieľ",
-    "yields": "Dá",
     "smaller": "Súbor je menší ako jedna časť",
     "partsCount": {
       "one": "{n} časť",
@@ -228,7 +228,6 @@
       "many": "{n} časti",
       "other": "{n} častí"
     },
-    "range": "{first} až .{last}",
     "splitDone": {
       "one": "Rozdelené na {n} časť v {dest}",
       "few": "Rozdelené na {n} časti v {dest}",
@@ -251,10 +250,8 @@
     "name": "Názov",
     "checkAfter": "Potom overiť",
     "checkWith": "Porovná výsledok so súborom {name}.",
-    "checkNone": "Na to chýba vedľa častí súbor .sha256 pomenovaný podľa celého súboru.",
     "dropParts": "Potom zmazať časti",
     "dropPartsTip": "Časti pôjdu do koša, hneď ako sa spojenie podarí.",
-    "savedAs": "Uloží sa ako",
     "takenTip": "Súbor s týmto názvom tam už je. Zostane, nový dostane číslo.",
     "combined": "Spojené: {path}",
     "combinedChecked": "Spojené a overené: {path}",
@@ -2496,6 +2493,16 @@
         "going": "Rozbaľuje sa",
         "done": "{what} rozbalené",
         "stopped": "Rozbaľovanie zastavené"
+      },
+      "split": {
+        "going": "Rozdeľuje sa",
+        "done": "{what} rozdelené",
+        "stopped": "Rozdeľovanie zastavené"
+      },
+      "combine": {
+        "going": "Spája sa",
+        "done": "{what} spojené",
+        "stopped": "Spájanie zastavené"
       },
       "paused": "Pozastavené",
       "waiting": "Čaká",

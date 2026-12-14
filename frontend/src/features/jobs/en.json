@@ -74,6 +74,8 @@
     "delete": { "going": "Deleting", "done": "{what} deleted", "stopped": "Delete stopped" },
     "pack": { "going": "Packing", "done": "{what} packed", "stopped": "Packing stopped" },
     "unpack": { "going": "Unpacking", "done": "{what} unpacked", "stopped": "Unpacking stopped" },
+    "split": { "going": "Splitting", "done": "{what} split", "stopped": "Splitting stopped" },
+    "combine": { "going": "Combining", "done": "{what} combined", "stopped": "Combining stopped" },
     "paused": "Paused",
     "waiting": "Waiting",
     "took": "{what} in {took}"
