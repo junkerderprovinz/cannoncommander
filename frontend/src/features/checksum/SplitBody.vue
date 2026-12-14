@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Datei teilen: the way from the file to its parts, with how big each part is and the folder they land in.
+// Datei aufteilen: the way from the file to its parts, with how big each part is and the folder they land in.
 import { pathField } from '@/ui/picker';
 import { segItems } from '@/ui/kit';
 import { FieldRow, PathField, Selector, TextField } from '@glimstone/vue';

@@ -74,7 +74,7 @@
     "delete": { "going": "Wird gelöscht", "done": "{what} gelöscht", "stopped": "Löschen abgebrochen" },
     "pack": { "going": "Wird verpackt", "done": "{what} verpackt", "stopped": "Verpacken abgebrochen" },
     "unpack": { "going": "Wird entpackt", "done": "{what} entpackt", "stopped": "Entpacken abgebrochen" },
-    "split": { "going": "Wird geteilt", "done": "{what} geteilt", "stopped": "Teilen abgebrochen" },
+    "split": { "going": "Wird aufgeteilt", "done": "{what} aufgeteilt", "stopped": "Aufteilen abgebrochen" },
     "combine": { "going": "Wird zusammengefügt", "done": "{what} zusammengefügt", "stopped": "Zusammenfügen abgebrochen" },
     "fetchUrl": { "going": "Wird geladen", "done": "{what} geladen", "stopped": "Laden abgebrochen" },
     "testArchive": { "going": "Wird getestet", "stopped": "Test abgebrochen" },

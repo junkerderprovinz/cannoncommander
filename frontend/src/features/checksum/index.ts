@@ -1,4 +1,4 @@
-// Prüfsummen erstellen und prüfen, Datei teilen und Zusammenfügen. Hashing and checking run as jobs on the server;
+// Prüfsummen erstellen und prüfen, Datei aufteilen und Zusammenfügen. Hashing and checking run as jobs on the server;
 // the windows follow them as they read and show what they found.
 import { Checkbox } from '@glimstone/vue';
 import { computed, h, reactive, watch } from 'vue';

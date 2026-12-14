@@ -88,11 +88,11 @@ describe('a tool window that starts a job', () => {
     expect(w.props!.route).toMatchObject({ fromLabel: 'Urlaub.zip', toLabel: 'Urlaub' });
   });
 
-  it('Datei teilen turns into the window that shows the split on the way from the file to its parts', async () => {
+  it('Datei aufteilen turns into the window that shows the split on the way from the file to its parts', async () => {
     pick('Urlaub.jpg');
     run('split');
     Object.assign(st<object>(), { count: 3, ok: true });
-    const w = await startsIn('Datei teilen', 'split');
+    const w = await startsIn('Datei aufteilen', 'split');
     expect(w.props!.route).toMatchObject({ fromLabel: 'Urlaub.jpg', toLabel: 'Fotos' });
   });
 
@@ -165,12 +165,12 @@ describe('the pack and unpack windows', () => {
 });
 
 describe('the split and combine windows', () => {
-  it('Datei teilen shows the way from the file to its parts, with the sum file at the start of the foot', async () => {
+  it('Datei aufteilen shows the way from the file to its parts, with the sum file at the start of the foot', async () => {
     pick('Urlaub.jpg');
     run('split');
     expect(top().house).toBe('route');
     const el = await body();
-    expect(el.querySelector('.house-head')!.textContent).toBe('Urlaub.jpg teilen?');
+    expect(el.querySelector('.house-head')!.textContent).toBe('Urlaub.jpg aufteilen?');
     expect(el.querySelector('#t-size')).not.toBeNull();
     expect(el.querySelector('#t-custom')).toBeNull();
     expect(el.querySelector('#t-sum')).not.toBeNull();
@@ -179,7 +179,7 @@ describe('the split and combine windows', () => {
     expect(el.querySelector('#t-custom')).not.toBeNull();
   });
 
-  it('Datei teilen says when the file is smaller than one part', async () => {
+  it('Datei aufteilen says when the file is smaller than one part', async () => {
     pick('Urlaub.jpg');
     run('split');
     const el = await body();
