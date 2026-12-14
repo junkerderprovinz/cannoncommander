@@ -2431,7 +2431,42 @@
       "h": "{n} val."
     },
     "settingsFailed": "Užduočių nustatymų įrašyti nepavyko. Tai gali tik administratoriai.",
-    "via": "per {name}"
+    "via": "per {name}",
+    "route": {
+      "copy": {
+        "going": "Kopijuojama",
+        "done": "{what} nukopijuota",
+        "stopped": "Kopijavimas sustabdytas"
+      },
+      "move": {
+        "going": "Perkeliama",
+        "done": "{what} perkelta",
+        "stopped": "Perkėlimas sustabdytas"
+      },
+      "trash": {
+        "going": "Keliama į šiukšlinę",
+        "done": "{what} šiukšlinėje",
+        "stopped": "Trynimas sustabdytas"
+      },
+      "delete": {
+        "going": "Trinama",
+        "done": "{what} ištrinta",
+        "stopped": "Trynimas sustabdytas"
+      },
+      "pack": {
+        "going": "Archyvuojama",
+        "done": "{what} suarchyvuota",
+        "stopped": "Archyvavimas sustabdytas"
+      },
+      "unpack": {
+        "going": "Išskleidžiama",
+        "done": "{what} išskleista",
+        "stopped": "Išskleidimas sustabdytas"
+      },
+      "paused": "Pristabdyta",
+      "waiting": "Laukia",
+      "took": "{what} per {took}"
+    }
   },
   "keys": {
     "title": "Spartieji klavišai",
@@ -3504,11 +3539,9 @@
   "trash": {
     "delete": "Ištrinti",
     "deleteNow": "Ištrinti visam laikui",
-    "askTrash": "Į šiukšlinę?",
-    "askForever": "Ištrinti visam laikui?",
     "toTrash": "Į šiukšlinę",
-    "toTrashTip": "Liks šiukšlinėje {days} d. ir galės būti atkurta. Be šio jungiklio dingsta iš karto.",
-    "toTrashTipSystem": "Tai saugo {bin}, todėl galima atkurti. Be šio jungiklio dingsta iš karto.",
+    "trashAsk": "Perkelti {what} į šiukšlinę?",
+    "void": "Dingo visam laikui",
     "whereTrash": "{size}, keliauja į šiukšlinę ir {days} d. gali būti atkurta",
     "whereSystem": "{size}, saugo {bin}, galima atkurti",
     "whereGone": "{size}, po to dings visam laikui",

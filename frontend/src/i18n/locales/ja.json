@@ -2212,7 +2212,42 @@
       "h": "{n} 時間"
     },
     "settingsFailed": "ジョブの設定を保存できませんでした。変更できるのは管理者だけです。",
-    "via": "{name} 経由"
+    "via": "{name} 経由",
+    "route": {
+      "copy": {
+        "going": "コピー中",
+        "done": "{what} をコピーしました",
+        "stopped": "コピーを中止しました"
+      },
+      "move": {
+        "going": "移動中",
+        "done": "{what} を移動しました",
+        "stopped": "移動を中止しました"
+      },
+      "trash": {
+        "going": "ごみ箱に移動中",
+        "done": "{what} をごみ箱に移動しました",
+        "stopped": "削除を中止しました"
+      },
+      "delete": {
+        "going": "削除中",
+        "done": "{what} を削除しました",
+        "stopped": "削除を中止しました"
+      },
+      "pack": {
+        "going": "圧縮中",
+        "done": "{what} を圧縮しました",
+        "stopped": "圧縮を中止しました"
+      },
+      "unpack": {
+        "going": "展開中",
+        "done": "{what} を展開しました",
+        "stopped": "展開を中止しました"
+      },
+      "paused": "一時停止中",
+      "waiting": "待機中",
+      "took": "{what}、{took}"
+    }
   },
   "keys": {
     "title": "キーボードショートカット",
@@ -3177,11 +3212,9 @@
   "trash": {
     "delete": "削除",
     "deleteNow": "完全に削除",
-    "askTrash": "ごみ箱に移動しますか？",
-    "askForever": "完全に削除しますか？",
     "toTrash": "ごみ箱に移動",
-    "toTrashTip": "ごみ箱に {days} 日間残り、復元できます。オフにするとすぐに消えます。",
-    "toTrashTipSystem": "{bin}に移動し、復元できます。オフにするとすぐに消えます。",
+    "trashAsk": "{what} をごみ箱に移動しますか？",
+    "void": "完全に削除",
     "whereTrash": "{size}、ごみ箱に移動し、{days} 日間は復元できます",
     "whereSystem": "{size}、{bin}に移動し、復元できます",
     "whereGone": "{size}、削除後は元に戻せません",

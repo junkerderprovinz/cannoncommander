@@ -96,6 +96,9 @@ export function end(kind: End, n = 3) {
   }
 }
 
+/** Where a route starts for what is picked: one folder, one sheet, or a pile of them. */
+export const pile = (items: { dir?: boolean }[]) => end(items.length > 1 ? 'sheets' : items[0]?.dir ? 'folder' : 'sheet', items.length);
+
 /** The small sheet that flies along a route. */
 export const flier = () => picture([0, 0, 80, 100], part('sheet', 0, kit('sheet', 40, 50, 74)));
 

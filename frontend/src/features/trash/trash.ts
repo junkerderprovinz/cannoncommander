@@ -1,6 +1,6 @@
 // Deleting into the trash or for good, and restoring or purging what waits in it. Every one of these runs as a job;
 // its toast comes once the job is through, and a delete shows its job in a window until that goes to the background.
-import { reactive, watch } from 'vue';
+import { reactive } from 'vue';
 import { type Job, type JobItem, ops, type TrashItem } from '@/api/ops';
 import { fmtSize } from '@/core/format';
 import { host, windowsPaths } from '@/core/host';
@@ -8,19 +8,19 @@ import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { cancelBtn, win, type WinEntry } from '@/core/windows';
 import type { Entry } from '@/files/entries';
-import { nativePath } from '@/files/paths';
+import { nativePath, parent } from '@/files/paths';
 import { plural, t } from '@/i18n';
 import { answeredBy, elevationAnswers } from '@/features/elevate/answers';
 import { followJob, inWindow, jobWindow } from '@/features/jobs/follow';
-import { objects } from '@/features/jobs/label';
+import { objects, placeName } from '@/features/jobs/label';
 import { pathOf } from '@/features/transfer/paths';
 import { undoAct } from '@/features/undo/act';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import { useTrash } from '@/stores/trash';
 import { houseAsk } from '@/ui/house/ask';
-import { scene } from '@/ui/house/scenes';
-import DeleteBody from './DeleteBody.vue';
+import HouseBody, { type Route } from '@/ui/house/HouseBody.vue';
+import { end, pile, scene } from '@/ui/house/scenes';
 
 const failed = (j: Job) => toast(t('trash.failed', { error: j.error || j.state }), 'fault');
 
@@ -51,10 +51,16 @@ async function trashFailed(j: Job, after?: () => void) {
   });
 }
 
+// Where a delete goes: into the trash, or into nothing for one that cannot be taken back.
+function way(from: string, start: string, toTrash: boolean): Route {
+  const bin = useTrash().system ? binName() : t('trash.title');
+  return { from: start, to: end(toTrash ? 'bin' : 'void'), fromLabel: placeName(from), toLabel: toTrash ? bin : t('trash.void') };
+}
+
 async function removeForGood(paths: string[], what: string, after?: () => void) {
   try {
     const job = await useJobs().start({ kind: 'delete', params: { paths } });
-    followJob(jobWindow(t('trash.delete')), job);
+    followJob(jobWindow(t('trash.delete')), job, way(parent(paths[0]!), end(paths.length > 1 ? 'sheets' : 'sheet', paths.length), false));
     whenThrough(job, (j) => {
       after?.();
       if (!inWindow(j)) toast(t('trash.deleted', { what }), 'ok');
@@ -68,13 +74,14 @@ async function removeForGood(paths: string[], what: string, after?: () => void) 
 // that listed them.
 export function deleteItems(sel: Entry[], path: string, { forever = false, after }: { forever?: boolean; after?: () => void } = {}) {
   const { days, system } = useTrash();
+  const what = sel.length === 1 ? sel[0]!.name : objects(sel.length);
+  const start = pile(sel);
   // The confirm window shows the job it started; a delete that asks nothing first opens one for it.
   const doIt = async (toTrash: boolean, w?: WinEntry) => {
-    const what = sel.length === 1 ? sel[0]!.name : objects(sel.length);
     try {
       const job = await useJobs().start({ kind: toTrash ? 'trash' : 'delete', params: { paths: sel.map((k) => pathOf(k, path)) } });
       usePanels().T().marked = new Set();
-      followJob(w ?? jobWindow(t('trash.delete')), job, path);
+      followJob(w ?? jobWindow(t('trash.delete')), job, way(path, start, toTrash));
       whenThrough(job, (j) => {
         after?.();
         if (!inWindow(j)) toast(toTrash ? t('trash.inTrash', { what }) : t('trash.deleted', { what }), 'ok', toTrash && j.undo ? undoAct(j.undo) : undefined);
@@ -89,19 +96,27 @@ export function deleteItems(sel: Entry[], path: string, { forever = false, after
     void doIt(trash);
     return;
   }
-  const st = reactive({ trash });
-  const primary = () => ({ label: st.trash ? t('trash.toTrash') : t('trash.forever'), g: 'IconTrash', primary: true, run: () => {
-    stop();
-    void doIt(st.trash, w);
-    return false;
-  } });
-  const w = win({
-    title: t('trash.delete'), cls: st.trash ? 'xwin' : 'xwin forever', body: DeleteBody, props: { items: sel, days, st, bin: system ? binName() : undefined }, foot: [cancelBtn(), primary()],
-    onClose: () => stop(),
+  const size = fmtSize(sel.reduce((a, k) => a + (k.size || 0), 0)) || '0 B';
+  const ask = reactive<Record<string, unknown>>({});
+  const show = (toTrash: boolean) => Object.assign(ask, {
+    head: toTrash ? t('trash.trashAsk', { what }) : t('trash.purgeAsk', { what }),
+    sub: !toTrash ? t('trash.whereGone', { size }) : system ? t('trash.whereSystem', { size, bin: binName() }) : t('trash.whereTrash', { size, days }),
+    route: way(path, start, toTrash),
   });
-  const stop = watch(() => st.trash, () => {
-    w.cls = st.trash ? 'xwin' : 'xwin forever';
-    w.foot = w.foot.map((f) => (f.primary ? primary() : f));
+  show(trash);
+  const go = (toTrash: boolean) => () => {
+    show(toTrash);
+    void doIt(toTrash, w);
+    return false;
+  };
+  // Waiting for its second click, the delete for good already shows where it leads.
+  const w = win({
+    title: t('trash.delete'), house: 'route', body: HouseBody, props: ask,
+    foot: [
+      cancelBtn(),
+      { label: t('trash.forever'), g: 'IconTrash', sure: t('core.sureDelete'), onArm: (on) => show(!on && trash), run: go(false) },
+      { label: t('trash.toTrash'), g: 'IconTrash', primary: true, run: go(true) },
+    ],
   });
 }
 

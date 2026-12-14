@@ -2285,7 +2285,42 @@
       "h": "{n} uur"
     },
     "settingsFailed": "De taakinstellingen konden niet worden opgeslagen. Alleen admins mogen ze wijzigen.",
-    "via": "via {name}"
+    "via": "via {name}",
+    "route": {
+      "copy": {
+        "going": "Bezig met kopiëren",
+        "done": "{what} gekopieerd",
+        "stopped": "Kopiëren gestopt"
+      },
+      "move": {
+        "going": "Bezig met verplaatsen",
+        "done": "{what} verplaatst",
+        "stopped": "Verplaatsen gestopt"
+      },
+      "trash": {
+        "going": "Gaat naar de prullenbak",
+        "done": "{what} in de prullenbak",
+        "stopped": "Verwijderen gestopt"
+      },
+      "delete": {
+        "going": "Bezig met verwijderen",
+        "done": "{what} verwijderd",
+        "stopped": "Verwijderen gestopt"
+      },
+      "pack": {
+        "going": "Bezig met inpakken",
+        "done": "{what} ingepakt",
+        "stopped": "Inpakken gestopt"
+      },
+      "unpack": {
+        "going": "Bezig met uitpakken",
+        "done": "{what} uitgepakt",
+        "stopped": "Uitpakken gestopt"
+      },
+      "paused": "Gepauzeerd",
+      "waiting": "Wacht",
+      "took": "{what} in {took}"
+    }
   },
   "keys": {
     "title": "Sneltoetsen",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Verwijderen",
     "deleteNow": "Definitief verwijderen",
-    "askTrash": "Naar de prullenbak?",
-    "askForever": "Definitief verwijderen?",
     "toTrash": "Naar de prullenbak",
-    "toTrashTip": "Blijft {days} dagen in de prullenbak en is terug te zetten. Zonder deze schakelaar is het meteen weg.",
-    "toTrashTipSystem": "Gaat naar de {bin} en is terug te zetten. Zonder deze schakelaar is het meteen weg.",
+    "trashAsk": "{what} naar de prullenbak verplaatsen?",
+    "void": "Definitief weg",
     "whereTrash": "{size}, gaat naar de prullenbak en blijft {days} dagen terug te zetten",
     "whereSystem": "{size}, gaat naar de {bin} en is terug te zetten",
     "whereGone": "{size}, is daarna definitief weg",

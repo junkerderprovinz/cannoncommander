@@ -2431,7 +2431,42 @@
       "h": "{n} godz."
     },
     "settingsFailed": "Nie udało się zapisać ustawień zadań. Mogą to robić tylko administratorzy.",
-    "via": "przez {name}"
+    "via": "przez {name}",
+    "route": {
+      "copy": {
+        "going": "Kopiowanie",
+        "done": "Skopiowano {what}",
+        "stopped": "Kopiowanie przerwane"
+      },
+      "move": {
+        "going": "Przenoszenie",
+        "done": "Przeniesiono {what}",
+        "stopped": "Przenoszenie przerwane"
+      },
+      "trash": {
+        "going": "Trafia do kosza",
+        "done": "{what} w koszu",
+        "stopped": "Usuwanie przerwane"
+      },
+      "delete": {
+        "going": "Usuwanie",
+        "done": "Usunięto {what}",
+        "stopped": "Usuwanie przerwane"
+      },
+      "pack": {
+        "going": "Pakowanie",
+        "done": "Spakowano {what}",
+        "stopped": "Pakowanie przerwane"
+      },
+      "unpack": {
+        "going": "Rozpakowywanie",
+        "done": "Rozpakowano {what}",
+        "stopped": "Rozpakowywanie przerwane"
+      },
+      "paused": "Wstrzymane",
+      "waiting": "Czeka",
+      "took": "{what} w {took}"
+    }
   },
   "keys": {
     "title": "Skróty klawiszowe",
@@ -3504,11 +3539,9 @@
   "trash": {
     "delete": "Usuń",
     "deleteNow": "Usuń na zawsze",
-    "askTrash": "Do kosza?",
-    "askForever": "Usunąć na zawsze?",
     "toTrash": "Do kosza",
-    "toTrashTip": "Zostaje w koszu przez {days} dni i można to przywrócić. Bez tego przełącznika znika od razu.",
-    "toTrashTipSystem": "Przechowa to {bin} i można to przywrócić. Bez tego przełącznika znika od razu.",
+    "trashAsk": "Przenieść {what} do kosza?",
+    "void": "Usunięte na zawsze",
     "whereTrash": "{size}, trafia do kosza i przez {days} dni można to przywrócić",
     "whereSystem": "{size}, przechowa to {bin} i można to przywrócić",
     "whereGone": "{size}, potem znika na zawsze",

@@ -2358,7 +2358,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Uzdevumu iestatījumus neizdevās saglabāt. To drīkst tikai administratori.",
-    "via": "caur {name}"
+    "via": "caur {name}",
+    "route": {
+      "copy": {
+        "going": "Kopē",
+        "done": "{what} nokopēts",
+        "stopped": "Kopēšana apturēta"
+      },
+      "move": {
+        "going": "Pārvieto",
+        "done": "{what} pārvietots",
+        "stopped": "Pārvietošana apturēta"
+      },
+      "trash": {
+        "going": "Pārvieto uz atkritni",
+        "done": "{what} atkritnē",
+        "stopped": "Dzēšana apturēta"
+      },
+      "delete": {
+        "going": "Dzēš",
+        "done": "{what} dzēsts",
+        "stopped": "Dzēšana apturēta"
+      },
+      "pack": {
+        "going": "Arhivē",
+        "done": "{what} arhivēts",
+        "stopped": "Arhivēšana apturēta"
+      },
+      "unpack": {
+        "going": "Izpako",
+        "done": "{what} izpakots",
+        "stopped": "Izpakošana apturēta"
+      },
+      "paused": "Pauzēts",
+      "waiting": "Gaida",
+      "took": "{what} {took} laikā"
+    }
   },
   "keys": {
     "title": "Īsinājumtaustiņi",
@@ -3395,11 +3430,9 @@
   "trash": {
     "delete": "Dzēst",
     "deleteNow": "Dzēst neatgriezeniski",
-    "askTrash": "Uz atkritni?",
-    "askForever": "Dzēst neatgriezeniski?",
     "toTrash": "Uz atkritni",
-    "toTrashTip": "Paliek atkritnē {days} dienas, un to var atjaunot. Bez šī slēdža tas pazūd uzreiz.",
-    "toTrashTipSystem": "To glabā {bin}, un to var atjaunot. Bez šī slēdža tas pazūd uzreiz.",
+    "trashAsk": "Pārvietot {what} uz atkritni?",
+    "void": "Neatgriezeniski pazudis",
     "whereTrash": "{size}, nonāk atkritnē un {days} dienas ir atjaunojams",
     "whereSystem": "{size}, to glabā {bin}, un to var atjaunot",
     "whereGone": "{size}, pēc tam pazūd neatgriezeniski",

@@ -38,10 +38,10 @@ beforeEach(() => {
 });
 
 describe('a copy or move', () => {
-  it('pasted or dropped, shows its job in a window named after what it does', async () => {
+  it('pasted or dropped, shows its job on its way in a window named after what it does', async () => {
     await transfer(move);
     expect(winStack).toHaveLength(1);
-    expect(winStack[0]).toMatchObject({ title: 'Verschieben', props: { id: 'j2', from: '/mnt/user/fotos' } });
+    expect(winStack[0]).toMatchObject({ title: 'Verschieben', house: 'route', props: { id: 'j2', route: { fromLabel: 'fotos', toLabel: 'backups' } } });
   });
 
   it('shows its job in the window that asked for it', async () => {

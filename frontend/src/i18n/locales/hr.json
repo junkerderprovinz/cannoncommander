@@ -2358,7 +2358,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Postavke zadataka nisu se mogle spremiti. To smiju samo administratori.",
-    "via": "preko {name}"
+    "via": "preko {name}",
+    "route": {
+      "copy": {
+        "going": "Kopira se",
+        "done": "{what} kopirano",
+        "stopped": "Kopiranje zaustavljeno"
+      },
+      "move": {
+        "going": "Premješta se",
+        "done": "{what} premješteno",
+        "stopped": "Premještanje zaustavljeno"
+      },
+      "trash": {
+        "going": "Ide u smeće",
+        "done": "{what} u smeću",
+        "stopped": "Brisanje zaustavljeno"
+      },
+      "delete": {
+        "going": "Briše se",
+        "done": "{what} izbrisano",
+        "stopped": "Brisanje zaustavljeno"
+      },
+      "pack": {
+        "going": "Pakira se",
+        "done": "{what} zapakirano",
+        "stopped": "Pakiranje zaustavljeno"
+      },
+      "unpack": {
+        "going": "Raspakirava se",
+        "done": "{what} raspakirano",
+        "stopped": "Raspakiravanje zaustavljeno"
+      },
+      "paused": "Pauzirano",
+      "waiting": "Čeka",
+      "took": "{what} za {took}"
+    }
   },
   "keys": {
     "title": "Tipkovnički prečaci",
@@ -3395,11 +3430,9 @@
   "trash": {
     "delete": "Izbriši",
     "deleteNow": "Trajno izbriši",
-    "askTrash": "U smeće?",
-    "askForever": "Trajno izbrisati?",
     "toTrash": "U smeće",
-    "toTrashTip": "Ostaje {days} dana u smeću i može se vratiti. Bez prekidača odmah nestaje.",
-    "toTrashTipSystem": "Ide u {bin} i može se vratiti. Bez prekidača odmah nestaje.",
+    "trashAsk": "Premjestiti {what} u smeće?",
+    "void": "Trajno nestalo",
     "whereTrash": "{size}, ide u smeće i može se vratiti {days} dana",
     "whereSystem": "{size}, ide u {bin} i može se vratiti",
     "whereGone": "{size}, nakon toga trajno nestaje",

@@ -1,11 +1,9 @@
 {
   "delete": "Löschen",
   "deleteNow": "Endgültig löschen",
-  "askTrash": "In den Papierkorb legen?",
-  "askForever": "Endgültig löschen?",
   "toTrash": "In den Papierkorb",
-  "toTrashTip": "Bleibt {days} Tage im Papierkorb und lässt sich wiederherstellen. Ohne den Schalter ist es sofort weg.",
-  "toTrashTipSystem": "Landet im {bin} und lässt sich wiederherstellen. Ohne den Schalter ist es sofort weg.",
+  "trashAsk": "{what} in den Papierkorb legen?",
+  "void": "Endgültig weg",
   "whereTrash": "{size}, landet im Papierkorb und bleibt {days} Tage wiederherstellbar",
   "whereSystem": "{size}, landet im {bin} und lässt sich wiederherstellen",
   "whereGone": "{size}, ist danach endgültig weg",

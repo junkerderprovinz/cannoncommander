@@ -2431,7 +2431,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Nastavenia úloh sa nepodarilo uložiť. To smú len administrátori.",
-    "via": "cez {name}"
+    "via": "cez {name}",
+    "route": {
+      "copy": {
+        "going": "Kopíruje sa",
+        "done": "{what} skopírované",
+        "stopped": "Kopírovanie zastavené"
+      },
+      "move": {
+        "going": "Presúva sa",
+        "done": "{what} presunuté",
+        "stopped": "Presun zastavený"
+      },
+      "trash": {
+        "going": "Presúva sa do koša",
+        "done": "{what} v koši",
+        "stopped": "Mazanie zastavené"
+      },
+      "delete": {
+        "going": "Maže sa",
+        "done": "{what} zmazané",
+        "stopped": "Mazanie zastavené"
+      },
+      "pack": {
+        "going": "Balí sa",
+        "done": "{what} zbalené",
+        "stopped": "Balenie zastavené"
+      },
+      "unpack": {
+        "going": "Rozbaľuje sa",
+        "done": "{what} rozbalené",
+        "stopped": "Rozbaľovanie zastavené"
+      },
+      "paused": "Pozastavené",
+      "waiting": "Čaká",
+      "took": "{what} za {took}"
+    }
   },
   "keys": {
     "title": "Klávesové skratky",
@@ -3504,11 +3539,9 @@
   "trash": {
     "delete": "Zmazať",
     "deleteNow": "Natrvalo zmazať",
-    "askTrash": "Do koša?",
-    "askForever": "Natrvalo zmazať?",
     "toTrash": "Do koša",
-    "toTrashTip": "Zostane {days} dní v koši a dá sa obnoviť. Bez tohto prepínača je to hneď preč.",
-    "toTrashTipSystem": "Uchová to {bin} a dá sa to obnoviť. Bez tohto prepínača je to hneď preč.",
+    "trashAsk": "Presunúť {what} do koša?",
+    "void": "Natrvalo preč",
     "whereTrash": "{size}, ide do koša a {days} dní sa dá obnoviť",
     "whereSystem": "{size}, uchová to {bin} a dá sa to obnoviť",
     "whereGone": "{size}, potom je to natrvalo preč",

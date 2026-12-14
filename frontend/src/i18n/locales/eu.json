@@ -2285,7 +2285,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Ezin izan dira lanen ezarpenak gorde. Administratzaileek bakarrik alda ditzakete.",
-    "via": "{name} bidez"
+    "via": "{name} bidez",
+    "route": {
+      "copy": {
+        "going": "Kopiatzen",
+        "done": "{what} kopiatuta",
+        "stopped": "Kopiatzea gelditu da"
+      },
+      "move": {
+        "going": "Mugitzen",
+        "done": "{what} mugituta",
+        "stopped": "Mugitzea gelditu da"
+      },
+      "trash": {
+        "going": "Zakarrontzira doa",
+        "done": "{what} zakarrontzian",
+        "stopped": "Ezabatzea gelditu da"
+      },
+      "delete": {
+        "going": "Ezabatzen",
+        "done": "{what} ezabatuta",
+        "stopped": "Ezabatzea gelditu da"
+      },
+      "pack": {
+        "going": "Konprimatzen",
+        "done": "{what} konprimatuta",
+        "stopped": "Konprimatzea gelditu da"
+      },
+      "unpack": {
+        "going": "Erauzten",
+        "done": "{what} erauzita",
+        "stopped": "Erauztea gelditu da"
+      },
+      "paused": "Pausatuta",
+      "waiting": "Zain",
+      "took": "{what}, {took}"
+    }
   },
   "keys": {
     "title": "Lasterbide-teklak",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Ezabatu",
     "deleteNow": "Ezabatu betiko",
-    "askTrash": "Zakarrontzira?",
-    "askForever": "Betiko ezabatu?",
     "toTrash": "Zakarrontzira",
-    "toTrashTip": "{days} egun geratzen da zakarrontzian eta leheneratu daiteke. Etengailu hau gabe berehala desagertzen da.",
-    "toTrashTipSystem": "Helmuga {bin} da, eta leheneratu daiteke. Etengailu hau gabe berehala desagertzen da.",
+    "trashAsk": "{what} zakarrontzira bota?",
+    "void": "Betiko desagertuta",
     "whereTrash": "{size}, zakarrontzira doa eta {days} egunez leheneratu daiteke",
     "whereSystem": "{size}, helmuga {bin} da eta leheneratu daiteke",
     "whereGone": "{size}, gero betiko desagertzen da",

@@ -2212,7 +2212,42 @@
       "h": "{n}시간"
     },
     "settingsFailed": "작업 설정을 저장할 수 없었습니다. 관리자만 바꿀 수 있습니다.",
-    "via": "{name} 경유"
+    "via": "{name} 경유",
+    "route": {
+      "copy": {
+        "going": "복사 중",
+        "done": "{what} 복사함",
+        "stopped": "복사 중단됨"
+      },
+      "move": {
+        "going": "이동 중",
+        "done": "{what} 이동함",
+        "stopped": "이동 중단됨"
+      },
+      "trash": {
+        "going": "휴지통으로 이동 중",
+        "done": "{what} 휴지통으로 이동함",
+        "stopped": "삭제 중단됨"
+      },
+      "delete": {
+        "going": "삭제 중",
+        "done": "{what} 삭제함",
+        "stopped": "삭제 중단됨"
+      },
+      "pack": {
+        "going": "압축 중",
+        "done": "{what} 압축함",
+        "stopped": "압축 중단됨"
+      },
+      "unpack": {
+        "going": "압축 푸는 중",
+        "done": "{what} 압축 풀기 완료",
+        "stopped": "압축 풀기 중단됨"
+      },
+      "paused": "일시 정지됨",
+      "waiting": "대기 중",
+      "took": "{what}, {took}"
+    }
   },
   "keys": {
     "title": "키보드 단축키",
@@ -3177,11 +3212,9 @@
   "trash": {
     "delete": "삭제",
     "deleteNow": "영구 삭제",
-    "askTrash": "휴지통으로 이동할까요?",
-    "askForever": "영구 삭제할까요?",
     "toTrash": "휴지통으로 이동",
-    "toTrashTip": "휴지통에 {days}일 동안 남아 복원할 수 있습니다. 끄면 바로 사라집니다.",
-    "toTrashTipSystem": "{bin}으로 이동하며 복원할 수 있습니다. 끄면 바로 사라집니다.",
+    "trashAsk": "{what}을(를) 휴지통으로 옮길까요?",
+    "void": "영구 삭제됨",
     "whereTrash": "{size}, 휴지통으로 이동하며 {days}일 동안 복원할 수 있음",
     "whereSystem": "{size}, {bin}으로 이동하며 복원할 수 있음",
     "whereGone": "{size}, 삭제하면 되돌릴 수 없음",

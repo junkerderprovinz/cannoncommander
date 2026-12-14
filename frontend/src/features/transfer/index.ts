@@ -18,6 +18,7 @@ import { useClipboard } from '@/stores/clipboard';
 import { useJobs } from '@/stores/jobs';
 import { useListing } from '@/stores/listing';
 import { type Transfer, usePanels } from '@/stores/panels';
+import { end, pile } from '@/ui/house/scenes';
 import { ask } from './ask';
 import { entriesOf, keep } from './clip';
 import { askRunning, resolveConflicts } from './conflicts';
@@ -111,9 +112,11 @@ export function doneText(done: Job, kind: 'copy' | 'move', what: string, to: str
   return t(kind === 'copy' ? 'transfer.copiedSame' : 'transfer.movedSame', { files: plural(done.doneFiles, 'jobs.files'), to, same: plural(same, 'transfer.sameSkipped') });
 }
 
-// The window that asked, or a new one for a paste or a drop, shows the job; the corner hears of it once that is gone.
+// The window that asked, or a new one for a paste or a drop, shows the job on its way; the corner hears of it once that
+// is gone.
 function follow(job: Job, asked: Transfer, kind: 'copy' | 'move') {
-  followJob(asked.win ?? jobWindow(verbOf(kind)), job, asked.from);
+  const route = { from: pile(asked.items), to: end('folder'), fromLabel: placeName(asked.from), toLabel: placeName(asked.dest) };
+  followJob(asked.win ?? jobWindow(verbOf(kind)), job, route);
   const what = job.count === 1 ? job.name : objects(job.count), to = placeName(job.dest);
   useJobs().whenDone(job, (done) => {
     if (done.state === 'done') {

@@ -1,11 +1,9 @@
 {
   "delete": "Delete",
   "deleteNow": "Delete for good",
-  "askTrash": "Move to the trash?",
-  "askForever": "Delete for good?",
   "toTrash": "Into the trash",
-  "toTrashTip": "Stays in the trash for {days} days and can be restored. Without the switch it is gone at once.",
-  "toTrashTipSystem": "Goes to the {bin} and can be restored. Without the switch it is gone at once.",
+  "trashAsk": "Put {what} in the trash?",
+  "void": "Gone for good",
   "whereTrash": "{size}, goes into the trash and can be restored for {days} days",
   "whereSystem": "{size}, goes to the {bin} and can be restored",
   "whereGone": "{size}, is gone for good afterwards",

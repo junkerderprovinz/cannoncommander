@@ -2285,7 +2285,42 @@
       "h": "{n} t"
     },
     "settingsFailed": "Töiden asetuksia ei voitu tallentaa. Vain ylläpitäjät voivat muuttaa niitä.",
-    "via": "avaimella {name}"
+    "via": "avaimella {name}",
+    "route": {
+      "copy": {
+        "going": "Kopioidaan",
+        "done": "{what} kopioitu",
+        "stopped": "Kopiointi keskeytyi"
+      },
+      "move": {
+        "going": "Siirretään",
+        "done": "{what} siirretty",
+        "stopped": "Siirto keskeytyi"
+      },
+      "trash": {
+        "going": "Siirretään roskakoriin",
+        "done": "{what} roskakorissa",
+        "stopped": "Poisto keskeytyi"
+      },
+      "delete": {
+        "going": "Poistetaan",
+        "done": "{what} poistettu",
+        "stopped": "Poisto keskeytyi"
+      },
+      "pack": {
+        "going": "Pakataan",
+        "done": "{what} pakattu",
+        "stopped": "Pakkaus keskeytyi"
+      },
+      "unpack": {
+        "going": "Puretaan",
+        "done": "{what} purettu",
+        "stopped": "Purku keskeytyi"
+      },
+      "paused": "Keskeytetty",
+      "waiting": "Odottaa",
+      "took": "{what} ajassa {took}"
+    }
   },
   "keys": {
     "title": "Pikanäppäimet",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Poista",
     "deleteNow": "Poista lopullisesti",
-    "askTrash": "Roskakoriin?",
-    "askForever": "Poistetaanko lopullisesti?",
     "toTrash": "Roskakoriin",
-    "toTrashTip": "Säilyy roskakorissa {days} päivää ja on palautettavissa. Ilman kytkintä se katoaa heti.",
-    "toTrashTipSystem": "Sen säilyttää {bin}, ja sen voi palauttaa. Ilman kytkintä se katoaa heti.",
+    "trashAsk": "Siirretäänkö {what} roskakoriin?",
+    "void": "Poissa lopullisesti",
     "whereTrash": "{size}, menee roskakoriin ja on palautettavissa {days} päivää",
     "whereSystem": "{size}, sen säilyttää {bin} ja sen voi palauttaa",
     "whereGone": "{size}, katoaa sen jälkeen lopullisesti",

@@ -2285,7 +2285,42 @@
       "h": "{n} sa"
     },
     "settingsFailed": "İş ayarları kaydedilemedi. Bunu yalnızca yöneticiler değiştirebilir.",
-    "via": "{name} üzerinden"
+    "via": "{name} üzerinden",
+    "route": {
+      "copy": {
+        "going": "Kopyalanıyor",
+        "done": "{what} kopyalandı",
+        "stopped": "Kopyalama durdu"
+      },
+      "move": {
+        "going": "Taşınıyor",
+        "done": "{what} taşındı",
+        "stopped": "Taşıma durdu"
+      },
+      "trash": {
+        "going": "Çöp kutusuna gidiyor",
+        "done": "{what} çöp kutusunda",
+        "stopped": "Silme durdu"
+      },
+      "delete": {
+        "going": "Siliniyor",
+        "done": "{what} silindi",
+        "stopped": "Silme durdu"
+      },
+      "pack": {
+        "going": "Paketleniyor",
+        "done": "{what} paketlendi",
+        "stopped": "Paketleme durdu"
+      },
+      "unpack": {
+        "going": "Açılıyor",
+        "done": "{what} açıldı",
+        "stopped": "Açma durdu"
+      },
+      "paused": "Duraklatıldı",
+      "waiting": "Bekliyor",
+      "took": "{what}, {took} içinde"
+    }
   },
   "keys": {
     "title": "Klavye kısayolları",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Sil",
     "deleteNow": "Kalıcı olarak sil",
-    "askTrash": "Çöp kutusuna mı?",
-    "askForever": "Kalıcı olarak silinsin mi?",
     "toTrash": "Çöp kutusuna",
-    "toTrashTip": "{days} gün çöp kutusunda kalır ve geri yüklenebilir. Bu anahtar kapalıyken hemen yok olur.",
-    "toTrashTipSystem": "Silinenleri {bin} saklar ve geri yüklenebilir. Bu anahtar kapalıyken hemen yok olur.",
+    "trashAsk": "{what} çöp kutusuna taşınsın mı?",
+    "void": "Kalıcı olarak gitti",
     "whereTrash": "{size}, çöp kutusuna gider ve {days} gün geri yüklenebilir",
     "whereSystem": "{size}, {bin} saklar ve geri yüklenebilir",
     "whereGone": "{size}, sonra kalıcı olarak gider",

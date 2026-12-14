@@ -2358,7 +2358,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "No se han podido guardar los ajustes de tareas. Solo los administradores pueden cambiarlos.",
-    "via": "mediante {name}"
+    "via": "mediante {name}",
+    "route": {
+      "copy": {
+        "going": "Copiando",
+        "done": "{what} copiado",
+        "stopped": "Copia detenida"
+      },
+      "move": {
+        "going": "Moviendo",
+        "done": "{what} movido",
+        "stopped": "Movimiento detenido"
+      },
+      "trash": {
+        "going": "Yendo a la papelera",
+        "done": "{what} en la papelera",
+        "stopped": "Eliminación detenida"
+      },
+      "delete": {
+        "going": "Eliminando",
+        "done": "{what} eliminado",
+        "stopped": "Eliminación detenida"
+      },
+      "pack": {
+        "going": "Comprimiendo",
+        "done": "{what} comprimido",
+        "stopped": "Compresión detenida"
+      },
+      "unpack": {
+        "going": "Extrayendo",
+        "done": "{what} extraído",
+        "stopped": "Extracción detenida"
+      },
+      "paused": "En pausa",
+      "waiting": "En espera",
+      "took": "{what} en {took}"
+    }
   },
   "keys": {
     "title": "Atajos de teclado",
@@ -3395,11 +3430,9 @@
   "trash": {
     "delete": "Eliminar",
     "deleteNow": "Eliminar definitivamente",
-    "askTrash": "¿A la papelera?",
-    "askForever": "¿Eliminar definitivamente?",
     "toTrash": "A la papelera",
-    "toTrashTip": "Se queda {days} días en la papelera y se puede restaurar. Sin esta opción desaparece al instante.",
-    "toTrashTipSystem": "Va a la {bin} y se puede restaurar. Sin esta opción desaparece al instante.",
+    "trashAsk": "¿Mover {what} a la papelera?",
+    "void": "Eliminado para siempre",
     "whereTrash": "{size}, va a la papelera y se puede restaurar durante {days} días",
     "whereSystem": "{size}, va a la {bin} y se puede restaurar",
     "whereGone": "{size}, después desaparece para siempre",

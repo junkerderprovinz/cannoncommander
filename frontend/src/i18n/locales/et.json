@@ -2285,7 +2285,42 @@
       "h": "{n} t"
     },
     "settingsFailed": "Tööde seadeid ei õnnestunud salvestada. Neid tohivad muuta ainult administraatorid.",
-    "via": "{name} kaudu"
+    "via": "{name} kaudu",
+    "route": {
+      "copy": {
+        "going": "Kopeerimine käib",
+        "done": "{what} kopeeritud",
+        "stopped": "Kopeerimine peatus"
+      },
+      "move": {
+        "going": "Teisaldamine käib",
+        "done": "{what} teisaldatud",
+        "stopped": "Teisaldamine peatus"
+      },
+      "trash": {
+        "going": "Läheb prügikasti",
+        "done": "{what} prügikastis",
+        "stopped": "Kustutamine peatus"
+      },
+      "delete": {
+        "going": "Kustutamine käib",
+        "done": "{what} kustutatud",
+        "stopped": "Kustutamine peatus"
+      },
+      "pack": {
+        "going": "Pakkimine käib",
+        "done": "{what} pakitud",
+        "stopped": "Pakkimine peatus"
+      },
+      "unpack": {
+        "going": "Lahtipakkimine käib",
+        "done": "{what} lahti pakitud",
+        "stopped": "Lahtipakkimine peatus"
+      },
+      "paused": "Peatatud",
+      "waiting": "Ootab",
+      "took": "{what} ajaga {took}"
+    }
   },
   "keys": {
     "title": "Kiirklahvid",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Kustuta",
     "deleteNow": "Kustuta jäädavalt",
-    "askTrash": "Prügikasti?",
-    "askForever": "Kustutada jäädavalt?",
     "toTrash": "Prügikasti",
-    "toTrashTip": "Jääb {days} päevaks prügikasti ja seda saab taastada. Ilma lülitita kaob see kohe.",
-    "toTrashTipSystem": "Seda hoiab alles {bin} ja seda saab taastada. Ilma lülitita kaob see kohe.",
+    "trashAsk": "Kas viia {what} prügikasti?",
+    "void": "Jäädavalt kadunud",
     "whereTrash": "{size}, läheb prügikasti ja on {days} päeva taastatav",
     "whereSystem": "{size}, seda hoiab alles {bin} ja seda saab taastada",
     "whereGone": "{size}, kaob seejärel jäädavalt",

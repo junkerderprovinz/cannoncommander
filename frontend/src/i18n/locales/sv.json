@@ -2285,7 +2285,42 @@
       "h": "{n} tim"
     },
     "settingsFailed": "Jobbinställningarna kunde inte sparas. Bara admins får ändra dem.",
-    "via": "via {name}"
+    "via": "via {name}",
+    "route": {
+      "copy": {
+        "going": "Kopierar",
+        "done": "{what} kopierat",
+        "stopped": "Kopieringen stoppades"
+      },
+      "move": {
+        "going": "Flyttar",
+        "done": "{what} flyttat",
+        "stopped": "Flytten stoppades"
+      },
+      "trash": {
+        "going": "Flyttas till papperskorgen",
+        "done": "{what} i papperskorgen",
+        "stopped": "Borttagningen stoppades"
+      },
+      "delete": {
+        "going": "Tar bort",
+        "done": "{what} borttaget",
+        "stopped": "Borttagningen stoppades"
+      },
+      "pack": {
+        "going": "Packar",
+        "done": "{what} packat",
+        "stopped": "Packningen stoppades"
+      },
+      "unpack": {
+        "going": "Packar upp",
+        "done": "{what} uppackat",
+        "stopped": "Uppackningen stoppades"
+      },
+      "paused": "Pausat",
+      "waiting": "Väntar",
+      "took": "{what} på {took}"
+    }
   },
   "keys": {
     "title": "Kortkommandon",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Ta bort",
     "deleteNow": "Ta bort permanent",
-    "askTrash": "Till papperskorgen?",
-    "askForever": "Ta bort permanent?",
     "toTrash": "Till papperskorgen",
-    "toTrashTip": "Ligger kvar i papperskorgen i {days} dagar och kan återställas. Utan reglaget är det borta direkt.",
-    "toTrashTipSystem": "Hamnar i {bin} och kan återställas. Utan reglaget är det borta direkt.",
+    "trashAsk": "Lägga {what} i papperskorgen?",
+    "void": "Borta för gott",
     "whereTrash": "{size}, hamnar i papperskorgen och kan återställas i {days} dagar",
     "whereSystem": "{size}, hamnar i {bin} och kan återställas",
     "whereGone": "{size}, är sedan borta för gott",

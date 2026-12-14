@@ -2431,7 +2431,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Nastavitev opravil ni bilo mogoče shraniti. To smejo samo skrbniki.",
-    "via": "prek {name}"
+    "via": "prek {name}",
+    "route": {
+      "copy": {
+        "going": "Kopiranje",
+        "done": "{what} kopirano",
+        "stopped": "Kopiranje ustavljeno"
+      },
+      "move": {
+        "going": "Premikanje",
+        "done": "{what} premaknjeno",
+        "stopped": "Premikanje ustavljeno"
+      },
+      "trash": {
+        "going": "Gre v koš",
+        "done": "{what} v košu",
+        "stopped": "Brisanje ustavljeno"
+      },
+      "delete": {
+        "going": "Brisanje",
+        "done": "{what} izbrisano",
+        "stopped": "Brisanje ustavljeno"
+      },
+      "pack": {
+        "going": "Stiskanje",
+        "done": "{what} stisnjeno",
+        "stopped": "Stiskanje ustavljeno"
+      },
+      "unpack": {
+        "going": "Razširjanje",
+        "done": "{what} razširjeno",
+        "stopped": "Razširjanje ustavljeno"
+      },
+      "paused": "Zaustavljeno",
+      "waiting": "Čaka",
+      "took": "{what} v {took}"
+    }
   },
   "keys": {
     "title": "Bližnjice na tipkovnici",
@@ -3504,11 +3539,9 @@
   "trash": {
     "delete": "Izbriši",
     "deleteNow": "Dokončno izbriši",
-    "askTrash": "V koš?",
-    "askForever": "Dokončno izbrišem?",
     "toTrash": "V koš",
-    "toTrashTip": "Ostane {days} dni v košu in ga je mogoče obnoviti. Brez tega stikala je takoj izgubljeno.",
-    "toTrashTipSystem": "Gre v {bin} in ga je mogoče obnoviti. Brez tega stikala je takoj izgubljeno.",
+    "trashAsk": "Premaknem {what} v koš?",
+    "void": "Dokončno izgubljeno",
     "whereTrash": "{size}, gre v koš in ga je {days} dni mogoče obnoviti",
     "whereSystem": "{size}, gre v {bin} in ga je mogoče obnoviti",
     "whereGone": "{size}, nato je dokončno izgubljeno",

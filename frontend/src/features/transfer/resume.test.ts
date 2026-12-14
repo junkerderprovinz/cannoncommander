@@ -32,7 +32,7 @@ describe('the same copy again after a cancel', () => {
     await transfer({ kind: 'copy', items: [album], dest: '/mnt/user/backups', from: '/mnt/user/fotos' });
     expect(retried).toHaveBeenCalledWith('j1', 'retry');
     expect(started).not.toHaveBeenCalled();
-    expect(winStack.map((w) => w.props)).toEqual([{ id: 'j1', from: '/mnt/user/fotos' }]);
+    expect(winStack.map((w) => w.props)).toMatchObject([{ id: 'j1', route: { fromLabel: 'fotos', toLabel: 'backups' } }]);
   });
 
   it('starts a job of its own when there is nothing to take up', async () => {

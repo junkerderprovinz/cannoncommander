@@ -2212,7 +2212,42 @@
       "h": "{n} jam"
     },
     "settingsFailed": "Tetapan tugas tidak dapat disimpan. Hanya pentadbir boleh mengubahnya.",
-    "via": "melalui {name}"
+    "via": "melalui {name}",
+    "route": {
+      "copy": {
+        "going": "Menyalin",
+        "done": "{what} disalin",
+        "stopped": "Penyalinan dihentikan"
+      },
+      "move": {
+        "going": "Mengalih",
+        "done": "{what} dialih",
+        "stopped": "Pengalihan dihentikan"
+      },
+      "trash": {
+        "going": "Ke tong sampah",
+        "done": "{what} dalam tong sampah",
+        "stopped": "Pemadaman dihentikan"
+      },
+      "delete": {
+        "going": "Memadam",
+        "done": "{what} dipadam",
+        "stopped": "Pemadaman dihentikan"
+      },
+      "pack": {
+        "going": "Memampatkan",
+        "done": "{what} dimampatkan",
+        "stopped": "Pemampatan dihentikan"
+      },
+      "unpack": {
+        "going": "Mengekstrak",
+        "done": "{what} diekstrak",
+        "stopped": "Pengekstrakan dihentikan"
+      },
+      "paused": "Dijeda",
+      "waiting": "Menunggu",
+      "took": "{what} dalam {took}"
+    }
   },
   "keys": {
     "title": "Pintasan papan kekunci",
@@ -3177,11 +3212,9 @@
   "trash": {
     "delete": "Padam",
     "deleteNow": "Padam terus",
-    "askTrash": "Ke tong sampah?",
-    "askForever": "Padam terus?",
     "toTrash": "Ke tong sampah",
-    "toTrashTip": "Kekal dalam tong sampah selama {days} hari dan boleh dipulihkan. Tanpa suis ini, ia terus hilang.",
-    "toTrashTipSystem": "Masuk ke {bin} dan boleh dipulihkan. Tanpa suis ini, ia terus hilang.",
+    "trashAsk": "Alih {what} ke tong sampah?",
+    "void": "Hilang terus",
     "whereTrash": "{size}, masuk ke tong sampah dan boleh dipulihkan selama {days} hari",
     "whereSystem": "{size}, masuk ke {bin} dan boleh dipulihkan",
     "whereGone": "{size}, selepas itu hilang terus",

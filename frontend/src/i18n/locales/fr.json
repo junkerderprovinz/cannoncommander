@@ -2358,7 +2358,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Impossible d'enregistrer les réglages des tâches. Seuls les admins peuvent les modifier.",
-    "via": "via {name}"
+    "via": "via {name}",
+    "route": {
+      "copy": {
+        "going": "Copie en cours",
+        "done": "{what} copié",
+        "stopped": "Copie interrompue"
+      },
+      "move": {
+        "going": "Déplacement en cours",
+        "done": "{what} déplacé",
+        "stopped": "Déplacement interrompu"
+      },
+      "trash": {
+        "going": "Part dans la corbeille",
+        "done": "{what} dans la corbeille",
+        "stopped": "Suppression interrompue"
+      },
+      "delete": {
+        "going": "Suppression en cours",
+        "done": "{what} supprimé",
+        "stopped": "Suppression interrompue"
+      },
+      "pack": {
+        "going": "Compression en cours",
+        "done": "{what} compressé",
+        "stopped": "Compression interrompue"
+      },
+      "unpack": {
+        "going": "Extraction en cours",
+        "done": "{what} extrait",
+        "stopped": "Extraction interrompue"
+      },
+      "paused": "En pause",
+      "waiting": "En attente",
+      "took": "{what} en {took}"
+    }
   },
   "keys": {
     "title": "Raccourcis clavier",
@@ -3395,11 +3430,9 @@
   "trash": {
     "delete": "Supprimer",
     "deleteNow": "Supprimer définitivement",
-    "askTrash": "Mettre à la corbeille ?",
-    "askForever": "Supprimer définitivement ?",
     "toTrash": "Dans la corbeille",
-    "toTrashTip": "Reste {days} jours dans la corbeille et peut être restauré. Sans cette option, c'est perdu aussitôt.",
-    "toTrashTipSystem": "Va dans la {bin} et peut être restauré. Sans cette option, c'est perdu aussitôt.",
+    "trashAsk": "Mettre {what} à la corbeille ?",
+    "void": "Définitivement perdu",
     "whereTrash": "{size}, va dans la corbeille et reste restaurable {days} jours",
     "whereSystem": "{size}, va dans la {bin} et peut être restauré",
     "whereGone": "{size}, sera définitivement perdu ensuite",

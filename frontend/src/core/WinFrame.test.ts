@@ -47,6 +47,22 @@ describe('a foot button that wants a second click', () => {
     await nextTick();
     expect(run).not.toHaveBeenCalled();
   });
+
+  it('tells its window while the question stands, so the window can show what the second click does', async () => {
+    const onArm = vi.fn();
+    win({ title: 'Löschen', body: 'x', foot: [{ label: 'Endgültig löschen', sure: 'Wirklich löschen?', onArm }, { label: 'In den Papierkorb', primary: true }] });
+    await nextTick();
+    button('Endgültig löschen')!.click();
+    await nextTick();
+    expect(onArm).toHaveBeenLastCalledWith(true);
+    vi.advanceTimersByTime(4000);
+    expect(onArm).toHaveBeenLastCalledWith(false);
+    await nextTick();
+    button('Endgültig löschen')!.click();
+    await nextTick();
+    button('In den Papierkorb')!.click();
+    expect(onArm).toHaveBeenLastCalledWith(false);
+  });
 });
 
 describe('a house window', () => {

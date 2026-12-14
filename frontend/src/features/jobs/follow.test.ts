@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
 import { type Job, ops } from '@/api/ops';
 import { prefs } from '@/core/prefs';
@@ -28,7 +28,7 @@ function started(over: Partial<Job> = {}) {
   const J = useJobs(), j = job(over);
   J.upsert(j);
   const w = win({ title: 'Kopieren', body: 'confirm', foot: [] });
-  followJob(w, j, '/mnt/user/fotos');
+  followJob(w, j);
   return { J, w, j };
 }
 
@@ -41,11 +41,12 @@ beforeEach(() => {
 });
 
 describe('a window that started a job', () => {
-  it('stays and shows the job running, with the background, a pause and a cancel, and the details switch at the start', () => {
+  it('stays and shows the job running, with the background, a cancel and the pause ahead, and the details switch at the start', () => {
     const { w } = started();
     expect(winStack).toEqual([w]);
-    expect(w.props).toMatchObject({ id: 'j1', from: '/mnt/user/fotos' });
-    expect(buttons()).toEqual(['Im Hintergrund', 'Anhalten', 'Abbrechen']);
+    expect(w.props).toMatchObject({ id: 'j1' });
+    expect(buttons()).toEqual(['Im Hintergrund', 'Abbrechen', 'Anhalten']);
+    expect(top().foot.find((f) => f.primary)?.label).toBe('Anhalten');
     expect(w.startBody).toBeTruthy();
   });
 
@@ -84,16 +85,17 @@ describe('a window that started a job', () => {
     const { J } = started();
     J.upsert(job({ state: 'failed', error: 'kein Platz' }));
     expect(winStack).toHaveLength(1);
-    expect(buttons()).toEqual(['Wiederholen', 'Schließen']);
+    expect(buttons()).toEqual(['Schließen', 'Wiederholen']);
+    expect(top().foot.find((f) => f.primary)?.label).toBe('Wiederholen');
     vi.spyOn(ops, 'jobStep').mockResolvedValue(job({ state: 'running' }));
     press('Wiederholen');
-    await vi.waitFor(() => expect(buttons()).toEqual(['Im Hintergrund', 'Anhalten', 'Abbrechen']));
+    await vi.waitFor(() => expect(buttons()).toEqual(['Im Hintergrund', 'Abbrechen', 'Anhalten']));
   });
 
   it('can take up a cancelled job again', () => {
     const { J } = started();
     J.upsert(job({ state: 'cancelled' }));
-    expect(buttons()).toEqual(['Wiederholen', 'Schließen']);
+    expect(buttons()).toEqual(['Schließen', 'Wiederholen']);
   });
 
   it('goes to the background and leaves the job running', () => {
@@ -132,10 +134,10 @@ describe('a job started without a window', () => {
   it('gets a window of its own that shows it running', () => {
     const J = useJobs(), j = job();
     J.upsert(j);
-    followJob(jobWindow('Kopieren'), j, '/mnt/user/fotos');
+    followJob(jobWindow('Kopieren'), j);
     expect(winStack).toHaveLength(1);
-    expect(top()).toMatchObject({ title: 'Kopieren', props: { id: 'j1', from: '/mnt/user/fotos' } });
-    expect(buttons()).toEqual(['Im Hintergrund', 'Anhalten', 'Abbrechen']);
+    expect(top()).toMatchObject({ title: 'Kopieren', props: { id: 'j1' } });
+    expect(buttons()).toEqual(['Im Hintergrund', 'Abbrechen', 'Anhalten']);
     expect(inWindow(j)).toBe(true);
   });
 
@@ -192,5 +194,60 @@ describe('a job window', () => {
     expect(winStack).toHaveLength(1);
     app.unmount();
     vi.unstubAllGlobals();
+  });
+});
+
+describe('a route window', () => {
+  const route = { from: '<svg/>', to: '<svg/>', fromLabel: 'Fotos', toLabel: 'backups' };
+  let app: ReturnType<typeof createApp> | undefined;
+  async function shown(over: Partial<Job> = {}) {
+    vi.stubGlobal('matchMedia', (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
+    const J = useJobs(), j = job(over);
+    J.upsert(j);
+    const w = win({ title: 'Kopieren', house: 'route', body: 'ask', props: { route }, foot: [] });
+    followJob(w, j);
+    app = createApp({ render: () => h(WindowHost) });
+    app.mount(document.body.appendChild(document.createElement('div')));
+    await nextTick();
+    return { J, w, text: (sel: string) => document.querySelector(sel)?.textContent?.trim() };
+  }
+  afterEach(() => {
+    app?.unmount();
+    app = undefined;
+    document.body.innerHTML = '';
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps its way and fills it as the job runs', async () => {
+    const { w, text } = await shown();
+    expect(w).toMatchObject({ house: 'route', props: { id: 'j1', route } });
+    expect(inWindow(job())).toBe(true);
+    expect(text('.house-head')).toBe('Wird kopiert');
+    expect(document.querySelector('.house-fill')!.getAttribute('style')).toContain('--pct: 40%');
+    expect(text('.house-facts')).toContain('40 %');
+  });
+
+  it('lets the source fade while a move takes it away', async () => {
+    await shown({ kind: 'move' });
+    expect(document.querySelector('.house-tile--leaving')).not.toBeNull();
+  });
+
+  it('says it stopped where it broke, with the reason', async () => {
+    const { J, text } = await shown();
+    J.upsert(job({ state: 'failed', error: 'disk3 antwortet nicht mehr' }));
+    await nextTick();
+    expect(text('.house-head')).toBe('Kopieren abgebrochen');
+    expect(text('.house-sub')).toBe('disk3 antwortet nicht mehr');
+    expect(document.querySelector('.house-break')).not.toBeNull();
+  });
+
+  it('lands a seal on the goal once it is through and the window stays', async () => {
+    prefs.keepJobWindow = true;
+    const { J, text } = await shown();
+    J.upsert(job({ state: 'done', doneBytes: 100, startedAt: '2026-11-20T09:30:00Z', finishedAt: '2026-11-20T09:30:48Z' }));
+    await nextTick();
+    expect(text('.house-head')).toBe('Urlaub kopiert');
+    expect(text('.house-sub')).toBe('100 B in 48 s');
+    expect(document.querySelector('.house-end:last-child [data-part="seal"]')).not.toBeNull();
   });
 });

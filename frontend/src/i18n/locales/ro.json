@@ -2358,7 +2358,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Setările sarcinilor nu au putut fi salvate. Doar adminii le pot schimba.",
-    "via": "prin {name}"
+    "via": "prin {name}",
+    "route": {
+      "copy": {
+        "going": "Se copiază",
+        "done": "{what} copiat",
+        "stopped": "Copierea s-a oprit"
+      },
+      "move": {
+        "going": "Se mută",
+        "done": "{what} mutat",
+        "stopped": "Mutarea s-a oprit"
+      },
+      "trash": {
+        "going": "Merge în coș",
+        "done": "{what} în coș",
+        "stopped": "Ștergerea s-a oprit"
+      },
+      "delete": {
+        "going": "Se șterge",
+        "done": "{what} șters",
+        "stopped": "Ștergerea s-a oprit"
+      },
+      "pack": {
+        "going": "Se arhivează",
+        "done": "{what} arhivat",
+        "stopped": "Arhivarea s-a oprit"
+      },
+      "unpack": {
+        "going": "Se dezarhivează",
+        "done": "{what} dezarhivat",
+        "stopped": "Dezarhivarea s-a oprit"
+      },
+      "paused": "Oprită",
+      "waiting": "Așteaptă",
+      "took": "{what} în {took}"
+    }
   },
   "keys": {
     "title": "Comenzi rapide de la tastatură",
@@ -3395,11 +3430,9 @@
   "trash": {
     "delete": "Șterge",
     "deleteNow": "Șterge definitiv",
-    "askTrash": "În coș?",
-    "askForever": "Ștergi definitiv?",
     "toTrash": "În coș",
-    "toTrashTip": "Rămâne {days} zile în coș și poate fi restaurat. Fără acest comutator dispare imediat.",
-    "toTrashTipSystem": "Ajunge în {bin} și poate fi restaurat. Fără acest comutator dispare imediat.",
+    "trashAsk": "Muți {what} în coș?",
+    "void": "Dispărut definitiv",
     "whereTrash": "{size}, ajunge în coș și poate fi restaurat timp de {days} zile",
     "whereSystem": "{size}, ajunge în {bin} și poate fi restaurat",
     "whereGone": "{size}, dispare apoi definitiv",

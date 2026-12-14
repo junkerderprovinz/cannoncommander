@@ -2358,7 +2358,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Não foi possível guardar as definições de tarefas. Só os administradores as podem alterar.",
-    "via": "através de {name}"
+    "via": "através de {name}",
+    "route": {
+      "copy": {
+        "going": "A copiar",
+        "done": "{what} copiado",
+        "stopped": "Cópia interrompida"
+      },
+      "move": {
+        "going": "A mover",
+        "done": "{what} movido",
+        "stopped": "Movimento interrompido"
+      },
+      "trash": {
+        "going": "A ir para a reciclagem",
+        "done": "{what} na reciclagem",
+        "stopped": "Eliminação interrompida"
+      },
+      "delete": {
+        "going": "A eliminar",
+        "done": "{what} eliminado",
+        "stopped": "Eliminação interrompida"
+      },
+      "pack": {
+        "going": "A comprimir",
+        "done": "{what} comprimido",
+        "stopped": "Compressão interrompida"
+      },
+      "unpack": {
+        "going": "A extrair",
+        "done": "{what} extraído",
+        "stopped": "Extração interrompida"
+      },
+      "paused": "Em pausa",
+      "waiting": "Em espera",
+      "took": "{what} em {took}"
+    }
   },
   "keys": {
     "title": "Atalhos de teclado",
@@ -3395,11 +3430,9 @@
   "trash": {
     "delete": "Eliminar",
     "deleteNow": "Eliminar definitivamente",
-    "askTrash": "Para a reciclagem?",
-    "askForever": "Eliminar definitivamente?",
     "toTrash": "Para a reciclagem",
-    "toTrashTip": "Fica {days} dias na reciclagem e pode ser restaurado. Sem esta opção desaparece de imediato.",
-    "toTrashTipSystem": "Vai para a {bin} e pode ser restaurado. Sem esta opção desaparece de imediato.",
+    "trashAsk": "Mover {what} para a reciclagem?",
+    "void": "Eliminado para sempre",
     "whereTrash": "{size}, vai para a reciclagem e pode ser restaurado durante {days} dias",
     "whereSystem": "{size}, vai para a {bin} e pode ser restaurado",
     "whereGone": "{size}, depois desaparece para sempre",

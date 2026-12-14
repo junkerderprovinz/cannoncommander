@@ -66,5 +66,16 @@
   "notifyBody": "{label}, after {took}",
   "took": { "s": "{n} s", "min": "{n} min", "h": "{n} h" },
   "settingsFailed": "The job settings could not be saved. Only admins can change them.",
-  "via": "via {name}"
+  "via": "via {name}",
+  "route": {
+    "copy": { "going": "Copying", "done": "{what} copied", "stopped": "Copy stopped" },
+    "move": { "going": "Moving", "done": "{what} moved", "stopped": "Move stopped" },
+    "trash": { "going": "Moving to the trash", "done": "{what} in the trash", "stopped": "Delete stopped" },
+    "delete": { "going": "Deleting", "done": "{what} deleted", "stopped": "Delete stopped" },
+    "pack": { "going": "Packing", "done": "{what} packed", "stopped": "Packing stopped" },
+    "unpack": { "going": "Unpacking", "done": "{what} unpacked", "stopped": "Unpacking stopped" },
+    "paused": "Paused",
+    "waiting": "Waiting",
+    "took": "{what} in {took}"
+  }
 }

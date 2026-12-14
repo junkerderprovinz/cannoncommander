@@ -2212,7 +2212,42 @@
       "h": "{n} jam"
     },
     "settingsFailed": "Pengaturan tugas tidak bisa disimpan. Hanya admin yang boleh mengubahnya.",
-    "via": "lewat {name}"
+    "via": "lewat {name}",
+    "route": {
+      "copy": {
+        "going": "Menyalin",
+        "done": "{what} disalin",
+        "stopped": "Penyalinan dihentikan"
+      },
+      "move": {
+        "going": "Memindahkan",
+        "done": "{what} dipindahkan",
+        "stopped": "Pemindahan dihentikan"
+      },
+      "trash": {
+        "going": "Masuk ke Tempat Sampah",
+        "done": "{what} di Tempat Sampah",
+        "stopped": "Penghapusan dihentikan"
+      },
+      "delete": {
+        "going": "Menghapus",
+        "done": "{what} dihapus",
+        "stopped": "Penghapusan dihentikan"
+      },
+      "pack": {
+        "going": "Mengemas",
+        "done": "{what} dikemas",
+        "stopped": "Pengemasan dihentikan"
+      },
+      "unpack": {
+        "going": "Mengekstrak",
+        "done": "{what} diekstrak",
+        "stopped": "Ekstraksi dihentikan"
+      },
+      "paused": "Dijeda",
+      "waiting": "Menunggu",
+      "took": "{what} dalam {took}"
+    }
   },
   "keys": {
     "title": "Pintasan keyboard",
@@ -3177,11 +3212,9 @@
   "trash": {
     "delete": "Hapus",
     "deleteNow": "Hapus permanen",
-    "askTrash": "Ke Tempat Sampah?",
-    "askForever": "Hapus permanen?",
     "toTrash": "Ke Tempat Sampah",
-    "toTrashTip": "Tetap di Tempat Sampah selama {days} hari dan bisa dipulihkan. Tanpa sakelar ini, langsung hilang.",
-    "toTrashTipSystem": "Masuk ke {bin} dan bisa dipulihkan. Tanpa sakelar ini, langsung hilang.",
+    "trashAsk": "Pindahkan {what} ke Tempat Sampah?",
+    "void": "Hilang permanen",
     "whereTrash": "{size}, masuk ke Tempat Sampah dan bisa dipulihkan selama {days} hari",
     "whereSystem": "{size}, masuk ke {bin} dan bisa dipulihkan",
     "whereGone": "{size}, setelah itu hilang permanen",

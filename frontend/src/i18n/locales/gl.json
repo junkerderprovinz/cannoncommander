@@ -2285,7 +2285,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Non se puideron gardar os axustes das tarefas. Só os admins poden cambialos.",
-    "via": "mediante {name}"
+    "via": "mediante {name}",
+    "route": {
+      "copy": {
+        "going": "Copiando",
+        "done": "{what} copiado",
+        "stopped": "Copia detida"
+      },
+      "move": {
+        "going": "Movendo",
+        "done": "{what} movido",
+        "stopped": "Movemento detido"
+      },
+      "trash": {
+        "going": "Indo ao lixo",
+        "done": "{what} no lixo",
+        "stopped": "Borrado detido"
+      },
+      "delete": {
+        "going": "Borrando",
+        "done": "{what} borrado",
+        "stopped": "Borrado detido"
+      },
+      "pack": {
+        "going": "Comprimindo",
+        "done": "{what} comprimido",
+        "stopped": "Compresión detida"
+      },
+      "unpack": {
+        "going": "Extraendo",
+        "done": "{what} extraído",
+        "stopped": "Extracción detida"
+      },
+      "paused": "En pausa",
+      "waiting": "Agardando",
+      "took": "{what} en {took}"
+    }
   },
   "keys": {
     "title": "Atallos de teclado",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Borrar",
     "deleteNow": "Borrar definitivamente",
-    "askTrash": "Ao lixo?",
-    "askForever": "Borrar definitivamente?",
     "toTrash": "Ao lixo",
-    "toTrashTip": "Queda {days} días no lixo e pódese restaurar. Sen este interruptor desaparece ao momento.",
-    "toTrashTipSystem": "Vai ao {bin} e pódese restaurar. Sen este interruptor desaparece ao momento.",
+    "trashAsk": "Mover {what} ao lixo?",
+    "void": "Borrado para sempre",
     "whereTrash": "{size}, vai ao lixo e pódese restaurar durante {days} días",
     "whereSystem": "{size}, vai ao {bin} e pódese restaurar",
     "whereGone": "{size}, despois desaparece para sempre",

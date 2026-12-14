@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type End, end, made, scene, SCENES } from './scenes';
+import { type End, end, made, pile, scene, SCENES } from './scenes';
 
 const parse = (svg: string) => new DOMParser().parseFromString(svg, 'text/html').querySelector('svg')!;
 const ENDS: End[] = ['sheets', 'sheet', 'folder', 'bin', 'void', 'zip', 'disk'];
@@ -16,6 +16,12 @@ describe('the pictures of the house windows', () => {
   it('stacks as many sheets as are moving, up to three', () => {
     expect(parse(end('sheets', 1)).querySelectorAll('[data-part^="sheet"]')).toHaveLength(1);
     expect(parse(end('sheets', 7)).querySelectorAll('[data-part^="sheet"]')).toHaveLength(3);
+  });
+
+  it('starts a route at a folder, a sheet or a pile, after what is picked', () => {
+    expect(parse(pile([{ dir: true }])).querySelector('[data-part="folder"]')).not.toBeNull();
+    expect(parse(pile([{ dir: false }])).querySelector('[data-part="sheet"]')).not.toBeNull();
+    expect(parse(pile([{}, {}, {}, {}])).querySelectorAll('[data-part^="sheet"]')).toHaveLength(3);
   });
 
   it('shows what a name would make, and a warning beside it once the name is taken', () => {

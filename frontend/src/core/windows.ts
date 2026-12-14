@@ -9,6 +9,8 @@ export interface FootButton {
   label?: string; g?: string; primary?: boolean; disabled?: boolean; wayOut?: boolean; start?: string; tone?: 'ok' | 'danger'; attrs?: Record<string, string>;
   // What the button asks on its first click; only a second click runs it.
   sure?: string;
+  // Told when that question goes up and when it calms down again.
+  onArm?: (on: boolean) => void;
   run?: (el: HTMLElement) => unknown;
 }
 export interface WinOptions {

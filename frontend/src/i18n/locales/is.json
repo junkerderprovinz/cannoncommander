@@ -2285,7 +2285,42 @@
       "h": "{n} klst."
     },
     "settingsFailed": "Ekki tókst að vista verkstillingarnar. Aðeins stjórnendur mega breyta þeim.",
-    "via": "í gegnum {name}"
+    "via": "í gegnum {name}",
+    "route": {
+      "copy": {
+        "going": "Afritar",
+        "done": "{what} afritað",
+        "stopped": "Afritun stöðvuð"
+      },
+      "move": {
+        "going": "Færir",
+        "done": "{what} fært",
+        "stopped": "Flutningur stöðvaður"
+      },
+      "trash": {
+        "going": "Fer í ruslið",
+        "done": "{what} í ruslinu",
+        "stopped": "Eyðing stöðvuð"
+      },
+      "delete": {
+        "going": "Eyðir",
+        "done": "{what} eytt",
+        "stopped": "Eyðing stöðvuð"
+      },
+      "pack": {
+        "going": "Þjappar",
+        "done": "{what} þjappað",
+        "stopped": "Þjöppun stöðvuð"
+      },
+      "unpack": {
+        "going": "Afþjappar",
+        "done": "{what} afþjappað",
+        "stopped": "Afþjöppun stöðvuð"
+      },
+      "paused": "Í hléi",
+      "waiting": "Bíður",
+      "took": "{what} á {took}"
+    }
   },
   "keys": {
     "title": "Flýtilyklar",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Eyða",
     "deleteNow": "Eyða endanlega",
-    "askTrash": "Í ruslið?",
-    "askForever": "Eyða endanlega?",
     "toTrash": "Í ruslið",
-    "toTrashTip": "Verður í ruslinu í {days} daga og hægt er að endurheimta það. Án rofans hverfur það strax.",
-    "toTrashTipSystem": "Fer í {bin} og hægt er að endurheimta það. Án rofans hverfur það strax.",
+    "trashAsk": "Setja {what} í ruslið?",
+    "void": "Horfið endanlega",
     "whereTrash": "{size}, fer í ruslið og hægt er að endurheimta það í {days} daga",
     "whereSystem": "{size}, fer í {bin} og hægt er að endurheimta það",
     "whereGone": "{size}, hverfur endanlega á eftir",

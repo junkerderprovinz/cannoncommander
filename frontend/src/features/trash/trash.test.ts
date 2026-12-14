@@ -3,7 +3,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Job, ops, type TrashItem } from '@/api/ops';
 import { prefs } from '@/core/prefs';
 import { toasts } from '@/core/toast';
-import { winStack } from '@/core/windows';
+import { type WinEntry, winStack } from '@/core/windows';
 import type { Entry } from '@/files/entries';
 import { addMessages } from '@/i18n';
 import jobsDe from '@/features/jobs/de.json';
@@ -43,15 +43,61 @@ async function deleteUnasked() {
 }
 
 describe('the delete window', () => {
-  it('stays after the confirm and shows the job it started', async () => {
+  const ask = (forever = false) => {
     vi.spyOn(ops, 'startJob').mockResolvedValue(running);
-    vi.spyOn(ops, 'trash').mockResolvedValue({ items: [], days: 30 } as never);
-    deleteItems([{ name: 'a.txt' } as Entry], '/mnt/user/dokumente');
-    const w = winStack.at(-1)!, go = w.foot.find((f) => f.primary)!;
+    deleteItems([{ name: 'a.txt', size: 1024 } as Entry, { name: 'b.txt', size: 1024 } as Entry], '/mnt/user/dokumente', { forever });
+    return winStack.at(-1)!;
+  };
+  const button = (w: WinEntry, label: string) => w.foot.find((f) => f.label === label)!;
+  const route = (w: WinEntry) => (w.props as { route: { fromLabel: string; toLabel: string } }).route;
+
+  it('shows the way from the folder to the trash and leads with the trash', () => {
+    const w = ask();
+    expect(w.house).toBe('route');
+    expect(w.props).toMatchObject({ head: '2 Objekte in den Papierkorb legen?', sub: '2 KB, landet im Papierkorb und bleibt 30 Tage wiederherstellbar' });
+    expect(route(w)).toMatchObject({ fromLabel: 'dokumente', toLabel: 'Papierkorb' });
+    expect(w.foot.map((f) => f.label)).toEqual(['Abbrechen', 'Endgültig löschen', 'In den Papierkorb']);
+    expect(w.foot.find((f) => f.primary)!.label).toBe('In den Papierkorb');
+  });
+
+  it('wants a second click to delete for good, and never shows a red button', () => {
+    const w = ask();
+    expect(button(w, 'Endgültig löschen')).toMatchObject({ sure: 'Wirklich löschen?' });
+    expect(button(w, 'Endgültig löschen').primary).toBeFalsy();
+    expect(w.foot.some((f) => f.tone === 'danger')).toBe(false);
+  });
+
+  it('shows the way into nothing while the question for good stands', () => {
+    const w = ask(), forever = button(w, 'Endgültig löschen');
+    forever.onArm!(true);
+    expect(route(w).toLabel).toBe('Endgültig weg');
+    expect(w.props).toMatchObject({ head: '2 Objekte endgültig löschen?' });
+    forever.onArm!(false);
+    expect(route(w).toLabel).toBe('Papierkorb');
+  });
+
+  it('asks for good with Umschalt+Entf, and still offers the trash first', () => {
+    const w = ask(true);
+    expect(w.props).toMatchObject({ head: '2 Objekte endgültig löschen?', sub: '2 KB, ist danach endgültig weg' });
+    expect(route(w).toLabel).toBe('Endgültig weg');
+    expect(w.foot.find((f) => f.primary)!.label).toBe('In den Papierkorb');
+  });
+
+  it('stays after the confirm and shows the job it started on its way', async () => {
+    const w = ask(), go = w.foot.find((f) => f.primary)!;
     expect(go.run!(w.el!)).toBe(false);
-    await new Promise((r) => setTimeout(r, 0));
+    await settle();
     expect(winStack).toEqual([w]);
     expect(w.props).toMatchObject({ id: 't1' });
+    expect(route(w).toLabel).toBe('Papierkorb');
+  });
+
+  it('deletes for good on the way into nothing', async () => {
+    const w = ask(), start = vi.mocked(ops.startJob);
+    expect(button(w, 'Endgültig löschen').run!(w.el!)).toBe(false);
+    await settle();
+    expect(start.mock.calls[0]![0]).toMatchObject({ kind: 'delete' });
+    expect(route(w).toLabel).toBe('Endgültig weg');
   });
 });
 
@@ -59,7 +105,7 @@ describe('a delete that asks nothing first', () => {
   it('shows its job in a window of its own', async () => {
     await deleteUnasked();
     expect(winStack).toHaveLength(1);
-    expect(winStack[0]).toMatchObject({ title: 'Löschen', props: { id: 't1', from: '/mnt/user/dokumente' } });
+    expect(winStack[0]).toMatchObject({ title: 'Löschen', house: 'route', props: { id: 't1', route: { fromLabel: 'dokumente', toLabel: 'Papierkorb' } } });
     expect(said()).toHaveLength(0);
   });
 

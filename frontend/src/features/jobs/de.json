@@ -66,5 +66,16 @@
   "notifyBody": "{label}, nach {took}",
   "took": { "s": "{n} s", "min": "{n} Min.", "h": "{n} Std." },
   "settingsFailed": "Die Aufgaben-Einstellungen ließen sich nicht speichern. Das dürfen nur Admins.",
-  "via": "über {name}"
+  "via": "über {name}",
+  "route": {
+    "copy": { "going": "Wird kopiert", "done": "{what} kopiert", "stopped": "Kopieren abgebrochen" },
+    "move": { "going": "Wird verschoben", "done": "{what} verschoben", "stopped": "Verschieben abgebrochen" },
+    "trash": { "going": "Wandert in den Papierkorb", "done": "{what} im Papierkorb", "stopped": "Löschen abgebrochen" },
+    "delete": { "going": "Wird gelöscht", "done": "{what} gelöscht", "stopped": "Löschen abgebrochen" },
+    "pack": { "going": "Wird verpackt", "done": "{what} verpackt", "stopped": "Verpacken abgebrochen" },
+    "unpack": { "going": "Wird entpackt", "done": "{what} entpackt", "stopped": "Entpacken abgebrochen" },
+    "paused": "Angehalten",
+    "waiting": "Wartet",
+    "took": "{what} in {took}"
+  }
 }

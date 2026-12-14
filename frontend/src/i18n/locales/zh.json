@@ -2212,7 +2212,42 @@
       "h": "{n} 小时"
     },
     "settingsFailed": "无法保存任务设置。只有管理员可以修改。",
-    "via": "通过 {name}"
+    "via": "通过 {name}",
+    "route": {
+      "copy": {
+        "going": "正在复制",
+        "done": "已复制 {what}",
+        "stopped": "复制已停止"
+      },
+      "move": {
+        "going": "正在移动",
+        "done": "已移动 {what}",
+        "stopped": "移动已停止"
+      },
+      "trash": {
+        "going": "正在移到回收站",
+        "done": "{what} 已移到回收站",
+        "stopped": "删除已停止"
+      },
+      "delete": {
+        "going": "正在删除",
+        "done": "已删除 {what}",
+        "stopped": "删除已停止"
+      },
+      "pack": {
+        "going": "正在压缩",
+        "done": "已压缩 {what}",
+        "stopped": "压缩已停止"
+      },
+      "unpack": {
+        "going": "正在解压",
+        "done": "已解压 {what}",
+        "stopped": "解压已停止"
+      },
+      "paused": "已暂停",
+      "waiting": "等待中",
+      "took": "{what}，用时 {took}"
+    }
   },
   "keys": {
     "title": "键盘快捷键",
@@ -3177,11 +3212,9 @@
   "trash": {
     "delete": "删除",
     "deleteNow": "永久删除",
-    "askTrash": "移到回收站？",
-    "askForever": "永久删除？",
     "toTrash": "移到回收站",
-    "toTrashTip": "在回收站中保留 {days} 天，可以还原。关闭时会立即删除。",
-    "toTrashTipSystem": "移到{bin}，可以还原。关闭时会立即删除。",
+    "trashAsk": "将 {what} 移到回收站？",
+    "void": "已永久删除",
     "whereTrash": "{size}，移到回收站，{days} 天内可还原",
     "whereSystem": "{size}，移到{bin}，可以还原",
     "whereGone": "{size}，之后将永久删除",

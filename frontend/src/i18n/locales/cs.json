@@ -2431,7 +2431,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "Nastavení úloh se nepodařilo uložit. To smějí jen administrátoři.",
-    "via": "přes {name}"
+    "via": "přes {name}",
+    "route": {
+      "copy": {
+        "going": "Kopíruje se",
+        "done": "{what} zkopírováno",
+        "stopped": "Kopírování zastaveno"
+      },
+      "move": {
+        "going": "Přesouvá se",
+        "done": "{what} přesunuto",
+        "stopped": "Přesun zastaven"
+      },
+      "trash": {
+        "going": "Přesouvá se do koše",
+        "done": "{what} v koši",
+        "stopped": "Mazání zastaveno"
+      },
+      "delete": {
+        "going": "Maže se",
+        "done": "{what} smazáno",
+        "stopped": "Mazání zastaveno"
+      },
+      "pack": {
+        "going": "Balí se",
+        "done": "{what} zabaleno",
+        "stopped": "Balení zastaveno"
+      },
+      "unpack": {
+        "going": "Rozbaluje se",
+        "done": "{what} rozbaleno",
+        "stopped": "Rozbalování zastaveno"
+      },
+      "paused": "Pozastaveno",
+      "waiting": "Čeká",
+      "took": "{what} za {took}"
+    }
   },
   "keys": {
     "title": "Klávesové zkratky",
@@ -3504,11 +3539,9 @@
   "trash": {
     "delete": "Smazat",
     "deleteNow": "Trvale smazat",
-    "askTrash": "Přesunout do koše?",
-    "askForever": "Trvale smazat?",
     "toTrash": "Do koše",
-    "toTrashTip": "Zůstane {days} dní v koši a dá se obnovit. Bez tohoto přepínače je to hned pryč.",
-    "toTrashTipSystem": "Uchová to {bin} a dá se to obnovit. Bez tohoto přepínače je to hned pryč.",
+    "trashAsk": "Přesunout {what} do koše?",
+    "void": "Nadobro pryč",
     "whereTrash": "{size}, jde do koše a {days} dní se dá obnovit",
     "whereSystem": "{size}, uchová to {bin} a dá se to obnovit",
     "whereGone": "{size}, potom je to nadobro pryč",

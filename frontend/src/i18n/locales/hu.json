@@ -2285,7 +2285,42 @@
       "h": "{n} óra"
     },
     "settingsFailed": "A feladatbeállításokat nem sikerült menteni. Ezt csak rendszergazdák tehetik meg.",
-    "via": "{name} által"
+    "via": "{name} által",
+    "route": {
+      "copy": {
+        "going": "Másolás folyamatban",
+        "done": "{what} átmásolva",
+        "stopped": "A másolás leállt"
+      },
+      "move": {
+        "going": "Áthelyezés folyamatban",
+        "done": "{what} áthelyezve",
+        "stopped": "Az áthelyezés leállt"
+      },
+      "trash": {
+        "going": "Úton a kukába",
+        "done": "{what} a kukában",
+        "stopped": "A törlés leállt"
+      },
+      "delete": {
+        "going": "Törlés folyamatban",
+        "done": "{what} törölve",
+        "stopped": "A törlés leállt"
+      },
+      "pack": {
+        "going": "Tömörítés folyamatban",
+        "done": "{what} tömörítve",
+        "stopped": "A tömörítés leállt"
+      },
+      "unpack": {
+        "going": "Kibontás folyamatban",
+        "done": "{what} kibontva",
+        "stopped": "A kibontás leállt"
+      },
+      "paused": "Szüneteltetve",
+      "waiting": "Várakozik",
+      "took": "{what}, {took} alatt"
+    }
   },
   "keys": {
     "title": "Billentyűparancsok",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Törlés",
     "deleteNow": "Végleges törlés",
-    "askTrash": "A kukába?",
-    "askForever": "Végleges törlés?",
     "toTrash": "A kukába",
-    "toTrashTip": "{days} napig a kukában marad, és visszaállítható. A kapcsoló nélkül azonnal eltűnik.",
-    "toTrashTipSystem": "Megőrzi {bin}, és visszaállítható. A kapcsoló nélkül azonnal eltűnik.",
+    "trashAsk": "Áthelyezed a kukába: {what}?",
+    "void": "Végleg eltűnt",
     "whereTrash": "{size}, a kukába kerül, és {days} napig visszaállítható",
     "whereSystem": "{size}, megőrzi {bin}, és visszaállítható",
     "whereGone": "{size}, utána végleg eltűnik",

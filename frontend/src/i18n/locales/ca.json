@@ -2358,7 +2358,42 @@
       "h": "{n} h"
     },
     "settingsFailed": "No s'ha pogut desar la configuració de les tasques. Només els administradors la poden canviar.",
-    "via": "mitjançant {name}"
+    "via": "mitjançant {name}",
+    "route": {
+      "copy": {
+        "going": "Copiant",
+        "done": "{what} copiat",
+        "stopped": "Còpia aturada"
+      },
+      "move": {
+        "going": "Movent",
+        "done": "{what} mogut",
+        "stopped": "Moviment aturat"
+      },
+      "trash": {
+        "going": "Anant a la paperera",
+        "done": "{what} a la paperera",
+        "stopped": "Supressió aturada"
+      },
+      "delete": {
+        "going": "Suprimint",
+        "done": "{what} suprimit",
+        "stopped": "Supressió aturada"
+      },
+      "pack": {
+        "going": "Comprimint",
+        "done": "{what} comprimit",
+        "stopped": "Compressió aturada"
+      },
+      "unpack": {
+        "going": "Extraient",
+        "done": "{what} extret",
+        "stopped": "Extracció aturada"
+      },
+      "paused": "En pausa",
+      "waiting": "En espera",
+      "took": "{what} en {took}"
+    }
   },
   "keys": {
     "title": "Dreceres de teclat",
@@ -3395,11 +3430,9 @@
   "trash": {
     "delete": "Suprimeix",
     "deleteNow": "Suprimeix definitivament",
-    "askTrash": "A la paperera?",
-    "askForever": "Suprimir definitivament?",
     "toTrash": "A la paperera",
-    "toTrashTip": "Es queda {days} dies a la paperera i es pot restaurar. Sense aquesta opció desapareix a l'instant.",
-    "toTrashTipSystem": "Va a la {bin} i es pot restaurar. Sense aquesta opció desapareix a l'instant.",
+    "trashAsk": "Vols posar {what} a la paperera?",
+    "void": "Eliminat per sempre",
     "whereTrash": "{size}, va a la paperera i es pot restaurar durant {days} dies",
     "whereSystem": "{size}, va a la {bin} i es pot restaurar",
     "whereGone": "{size}, després desapareix per sempre",

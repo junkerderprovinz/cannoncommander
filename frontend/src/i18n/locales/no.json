@@ -2285,7 +2285,42 @@
       "h": "{n} t"
     },
     "settingsFailed": "Jobbinnstillingene kunne ikke lagres. Bare administratorer kan endre dem.",
-    "via": "via {name}"
+    "via": "via {name}",
+    "route": {
+      "copy": {
+        "going": "Kopierer",
+        "done": "{what} kopiert",
+        "stopped": "Kopiering stoppet"
+      },
+      "move": {
+        "going": "Flytter",
+        "done": "{what} flyttet",
+        "stopped": "Flytting stoppet"
+      },
+      "trash": {
+        "going": "Flyttes til papirkurven",
+        "done": "{what} i papirkurven",
+        "stopped": "Sletting stoppet"
+      },
+      "delete": {
+        "going": "Sletter",
+        "done": "{what} slettet",
+        "stopped": "Sletting stoppet"
+      },
+      "pack": {
+        "going": "Pakker",
+        "done": "{what} pakket",
+        "stopped": "Pakking stoppet"
+      },
+      "unpack": {
+        "going": "Pakker ut",
+        "done": "{what} pakket ut",
+        "stopped": "Utpakking stoppet"
+      },
+      "paused": "Satt på pause",
+      "waiting": "Venter",
+      "took": "{what} på {took}"
+    }
   },
   "keys": {
     "title": "Hurtigtaster",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Slett",
     "deleteNow": "Slett for godt",
-    "askTrash": "Til papirkurven?",
-    "askForever": "Slette for godt?",
     "toTrash": "Til papirkurven",
-    "toTrashTip": "Blir liggende i papirkurven i {days} dager og kan gjenopprettes. Uten bryteren er det borte med en gang.",
-    "toTrashTipSystem": "Havner i {bin} og kan gjenopprettes. Uten bryteren er det borte med en gang.",
+    "trashAsk": "Legge {what} i papirkurven?",
+    "void": "Borte for godt",
     "whereTrash": "{size}, havner i papirkurven og kan gjenopprettes i {days} dager",
     "whereSystem": "{size}, havner i {bin} og kan gjenopprettes",
     "whereGone": "{size}, er borte for godt etterpå",

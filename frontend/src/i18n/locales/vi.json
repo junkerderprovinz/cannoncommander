@@ -2212,7 +2212,42 @@
       "h": "{n} giờ"
     },
     "settingsFailed": "Không lưu được cài đặt công việc. Chỉ quản trị viên mới được đổi.",
-    "via": "qua {name}"
+    "via": "qua {name}",
+    "route": {
+      "copy": {
+        "going": "Đang sao chép",
+        "done": "Đã sao chép {what}",
+        "stopped": "Đã dừng sao chép"
+      },
+      "move": {
+        "going": "Đang di chuyển",
+        "done": "Đã di chuyển {what}",
+        "stopped": "Đã dừng di chuyển"
+      },
+      "trash": {
+        "going": "Đang chuyển vào thùng rác",
+        "done": "{what} trong thùng rác",
+        "stopped": "Đã dừng xóa"
+      },
+      "delete": {
+        "going": "Đang xóa",
+        "done": "Đã xóa {what}",
+        "stopped": "Đã dừng xóa"
+      },
+      "pack": {
+        "going": "Đang nén",
+        "done": "Đã nén {what}",
+        "stopped": "Đã dừng nén"
+      },
+      "unpack": {
+        "going": "Đang giải nén",
+        "done": "Đã giải nén {what}",
+        "stopped": "Đã dừng giải nén"
+      },
+      "paused": "Tạm dừng",
+      "waiting": "Đang chờ",
+      "took": "{what} trong {took}"
+    }
   },
   "keys": {
     "title": "Phím tắt",
@@ -3177,11 +3212,9 @@
   "trash": {
     "delete": "Xóa",
     "deleteNow": "Xóa vĩnh viễn",
-    "askTrash": "Vào thùng rác?",
-    "askForever": "Xóa vĩnh viễn?",
     "toTrash": "Vào thùng rác",
-    "toTrashTip": "Nằm trong thùng rác {days} ngày và có thể khôi phục. Nếu tắt, nó sẽ mất ngay.",
-    "toTrashTipSystem": "Vào {bin} và có thể khôi phục. Nếu tắt, nó sẽ mất ngay.",
+    "trashAsk": "Chuyển {what} vào thùng rác?",
+    "void": "Mất vĩnh viễn",
     "whereTrash": "{size}, vào thùng rác và có thể khôi phục trong {days} ngày",
     "whereSystem": "{size}, vào {bin} và có thể khôi phục",
     "whereGone": "{size}, sau đó sẽ mất vĩnh viễn",

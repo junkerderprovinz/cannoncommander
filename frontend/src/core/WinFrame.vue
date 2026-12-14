@@ -30,12 +30,19 @@ const text = computed(() => ({ cancel: t('core.cancel'), close: t('core.close') 
 function press(f: FootButton, k: number) {
   clearTimeout(calm);
   if (f.sure && armed.value !== k) {
+    disarm();
     armed.value = k;
-    calm = setTimeout(() => { armed.value = null; }, 4000);
+    f.onArm?.(true);
+    calm = setTimeout(disarm, 4000);
     return;
   }
-  armed.value = null;
+  disarm();
   if (!f.run || f.run(props.w.el!) !== false) props.w.close();
+}
+function disarm() {
+  if (armed.value === null) return;
+  props.w.foot[armed.value]?.onArm?.(false);
+  armed.value = null;
 }
 function asked() {
   if (!props.w.locked) props.w.close();

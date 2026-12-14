@@ -2285,7 +2285,42 @@
       "h": "{n} t."
     },
     "settingsFailed": "Jobindstillingerne kunne ikke gemmes. Kun administratorer må ændre dem.",
-    "via": "via {name}"
+    "via": "via {name}",
+    "route": {
+      "copy": {
+        "going": "Kopierer",
+        "done": "{what} kopieret",
+        "stopped": "Kopiering stoppet"
+      },
+      "move": {
+        "going": "Flytter",
+        "done": "{what} flyttet",
+        "stopped": "Flytning stoppet"
+      },
+      "trash": {
+        "going": "Flyttes til papirkurven",
+        "done": "{what} i papirkurven",
+        "stopped": "Sletning stoppet"
+      },
+      "delete": {
+        "going": "Sletter",
+        "done": "{what} slettet",
+        "stopped": "Sletning stoppet"
+      },
+      "pack": {
+        "going": "Pakker",
+        "done": "{what} pakket",
+        "stopped": "Pakning stoppet"
+      },
+      "unpack": {
+        "going": "Pakker ud",
+        "done": "{what} pakket ud",
+        "stopped": "Udpakning stoppet"
+      },
+      "paused": "På pause",
+      "waiting": "Venter",
+      "took": "{what} på {took}"
+    }
   },
   "keys": {
     "title": "Tastaturgenveje",
@@ -3286,11 +3321,9 @@
   "trash": {
     "delete": "Slet",
     "deleteNow": "Slet for altid",
-    "askTrash": "Læg i papirkurven?",
-    "askForever": "Slet for altid?",
     "toTrash": "I papirkurven",
-    "toTrashTip": "Bliver i papirkurven i {days} dage og kan gendannes. Uden kontakten er det væk med det samme.",
-    "toTrashTipSystem": "Havner i {bin} og kan gendannes. Uden kontakten er det væk med det samme.",
+    "trashAsk": "Læg {what} i papirkurven?",
+    "void": "Væk for altid",
     "whereTrash": "{size}, havner i papirkurven og kan gendannes i {days} dage",
     "whereSystem": "{size}, havner i {bin} og kan gendannes",
     "whereGone": "{size}, er derefter væk for altid",
