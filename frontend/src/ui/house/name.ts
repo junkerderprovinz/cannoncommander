@@ -36,7 +36,7 @@ export function houseName({ head, sub, value, old, stem, field, label, kind = 'n
     onClose: () => { stop(); closed?.(); },
   });
   const stop = watchEffect(() => {
-    const name = st.name.trim(), bad = name !== old && taken(name);
+    const name = st.name.trim(), bad = !!name && name !== old && taken(name);
     st.taken = !!bad;
     st.why = typeof bad === 'string' ? bad : takenText;
     w.foot = foot(!name || !!bad);

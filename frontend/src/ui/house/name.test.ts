@@ -83,6 +83,12 @@ describe('a house name window', () => {
     expect(document.querySelector('.house-tag--bad')).toBeNull();
   });
 
+  it('finds no fault with a field that is still empty', async () => {
+    await open({ value: '', taken: () => 'Das passt so nicht' });
+    expect(document.querySelector('[data-glim="FieldError"]')).toBeNull();
+    expect(verb().disabled).toBe(true);
+  });
+
   it('holds the verb back while the field is empty', async () => {
     await open();
     await type('   ');
