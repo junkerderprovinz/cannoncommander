@@ -28,7 +28,7 @@ RUN go build -tags mupdf,musl -ldflags="-w -s \
 
 # The interface is the same for every platform, so it builds once on the
 # runner's own one instead of under emulation.
-FROM --platform=$BUILDPLATFORM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS nbuild
+FROM --platform=$BUILDPLATFORM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS nbuild
 WORKDIR /build/frontend
 COPY ./frontend/package.json ./frontend/package-lock.json ./
 RUN npm ci
