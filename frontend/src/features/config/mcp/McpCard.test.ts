@@ -48,6 +48,7 @@ async function server(url: string, init: RequestInit = {}) {
     if (list.signIn && !fresh) return stale();
     return answer(201, { key: 'ccmcp_fresh', item: key('c', String(body.label), { canWrite: body.canWrite }) });
   }
+  if (/^\/mcp\/keys\/\w+\/rotate$/.test(path)) return answer(200, { key: 'ccmcp_rotated', item: key('a', 'Claude Code') });
   if (/^\/mcp\/keys\/\w+$/.test(path) && method === 'PATCH') {
     if (body.canWrite && list.signIn && !fresh) return stale();
     return answer(200, key('a', 'Claude Code', { canWrite: body.canWrite }));
@@ -192,6 +193,7 @@ describe('the MCP server card', () => {
     await click(others.querySelector('.glim-list-row-more'));
     await click([...document.querySelectorAll('.glim-menu [role="menuitem"]')].find((m) => m.textContent?.includes('Widerrufen')) ?? null);
     await click(primary());
+    await click(primary());
     expect(sent).toEqual([{ method: 'POST', path: '/mcp/keys/b0000000000000000000000000000000/revoke', body: {} }]);
   });
 
@@ -224,5 +226,60 @@ describe('the MCP server card', () => {
     } finally {
       sheets.forEach((s) => s.remove());
     }
+  });
+});
+
+describe('the questions of the MCP server card', () => {
+  const pick = async (row: Element | null, item: string) => {
+    await click(row!.querySelector('.glim-list-row-more'));
+    await click([...document.querySelectorAll('.glim-menu [role="menuitem"]')].find((m) => m.textContent?.includes(item)) ?? null);
+  };
+  const asked = () => ({ head: q('.house-head')?.textContent, sub: q('.house-sub')?.textContent });
+
+  it('asks in a house window before a key is revoked, and revokes it on the second click', async () => {
+    await mount();
+    await pick(q('[data-mcp="keys"]'), 'Widerrufen');
+    expect(q('.win-house--scene [data-part="void"]')).not.toBeNull();
+    expect(asked()).toEqual({ head: 'Claude Code widerrufen?', sub: 'Der Schlüssel gilt danach nicht mehr, gestartete Aufgaben behalten seinen Namen.' });
+    await click(primary());
+    expect(primary().textContent?.trim()).toBe('Wirklich widerrufen?');
+    expect(sent).toEqual([]);
+    await click(primary());
+    expect(sent).toEqual([{ method: 'POST', path: '/mcp/keys/a0000000000000000000000000000000/revoke', body: {} }]);
+  });
+
+  it('asks in a house window before a revoked key leaves the list, and removes it on the second click', async () => {
+    list = settings({ revoked: [key('r', 'Altes Notebook', { revokedAt: 1_700_000_500 })] });
+    await mount();
+    await click(q('[data-mcp="revoked"]'));
+    await pick(q('[data-mcp="revoked"]')!.closest('.a-foot')!.nextElementSibling, 'Entfernen');
+    expect(q('.win-house--scene [data-part="log"]')).not.toBeNull();
+    expect(asked()).toEqual({ head: 'Altes Notebook entfernen?', sub: 'Der Schlüssel verschwindet mit seinem Protokoll aus der Liste.' });
+    await click(primary());
+    expect(primary().textContent?.trim()).toBe('Wirklich entfernen?');
+    await click(primary());
+    expect(sent).toEqual([{ method: 'DELETE', path: '/mcp/keys/r0000000000000000000000000000000', body: {} }]);
+  });
+
+  it('asks in a house window before a key may write', async () => {
+    await mount();
+    await click(q('[data-mcp="write"]'));
+    expect(q('.win-house--scene [data-part="pencil"]')).not.toBeNull();
+    expect(asked()).toEqual({ head: 'Claude Code schreiben lassen?', sub: 'Jede Änderung lässt sich rückgängig machen, endgültig gelöscht wird nie etwas.' });
+  });
+
+  it('asks in a house window before a key is replaced, then shows the new key once', async () => {
+    list = settings({ signIn: false });
+    await mount();
+    await pick(q('[data-mcp="keys"]'), 'Ersetzen');
+    expect(q('.win-house--scene [data-part="turn"]')).not.toBeNull();
+    expect(asked()).toEqual({ head: 'Schlüssel für Claude Code ersetzen?', sub: 'Der alte gilt sofort nicht mehr, trag den neuen danach in jedem Client ein, der ihn nutzt.' });
+    await click(primary());
+    expect(primary().textContent?.trim()).toBe('Wirklich ersetzen?');
+    expect(sent).toEqual([]);
+    await click(primary());
+    expect(sent).toEqual([{ method: 'POST', path: '/mcp/keys/a0000000000000000000000000000000/rotate', body: {} }]);
+    expect(q('.house-head')?.textContent).toBe('Neuer Schlüssel');
+    expect(document.querySelector('.win-house')?.innerHTML).toContain('ccmcp_rotated');
   });
 });

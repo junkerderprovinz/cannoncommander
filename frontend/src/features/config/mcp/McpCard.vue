@@ -9,8 +9,11 @@ import { on } from '@/api/sse';
 import { fmtDate } from '@/core/format';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
-import { ago, attempt, c, cn, confirmWin } from '@/features/config/shared';
+import { ago, attempt, c, cn } from '@/features/config/shared';
+import { t } from '@/i18n';
 import { useUser } from '@/stores/user';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { copyWords, rowAction, rowMenu } from '@/ui/kit';
 import ClientMark from './ClientMark.vue';
 import ClientWin from './ClientWin.vue';
@@ -47,7 +50,6 @@ const base = () => new URL(import.meta.env.BASE_URL, location.href).pathname;
 const endpointParts = computed(() => ({ origin: location.origin + base(), endpointPath: data.value?.endpointPath ?? 'mcp' }));
 const endpoint = computed(() => mcpUrl(endpointParts.value));
 const connector = computed(() => (data.value?.oauth.issuer ? mcpUrl({ origin: data.value.oauth.issuer + base(), endpointPath: data.value.endpointPath }) : ''));
-const limits = computed(() => ({ perCall: data.value?.writeLimits.entriesPerCall ?? 0, perHour: data.value?.writeLimits.entriesPerHour ?? 0 }));
 
 function facts(k: McpKey) {
   const client = clientById(k.client);
@@ -72,22 +74,26 @@ function connect(client: McpClient) {
 }
 const choose = () => win({ title: c('mcp.choose'), house: 'tool', wide: true, body: PickWin, props: { cloud: !data.value?.desktop, pick: connect } });
 
-function proof(title: string, text: string[], verb: string, glyph: string, run: () => Promise<string | void>, done: () => void) {
-  win({ title, body: ProofWin, props: { text, verb, glyph, run, done } });
-}
+interface Proof { head: string; sub: string; art: string; verb: string; glyph: string; sure?: string; run: () => Promise<string | void>; done: () => void }
+const proof = (p: Proof) => win({ title: p.head, house: 'scene', body: ProofWin, props: { ...p } });
 function setWrite(k: McpKey, allow: boolean) {
   if (!allow) {
     void attempt(mcp.update(k.id, { canWrite: false })).then((ok) => { if (ok) toast(c('mcp.writeOff', { name: k.label })); return load(); });
     return;
   }
-  proof(c('mcp.writeTitle'), [c('mcp.writeAsk', { name: k.label }), c('mcp.writeTip', limits.value)], c('mcp.consent.allow'), 'IconUnlock',
-    async () => { await mcp.update(k.id, { canWrite: true }); },
-    () => { toast(c('mcp.writeOn', { name: k.label })); void load(); });
+  proof({
+    head: c('mcp.writeHead', { name: k.label }), sub: c('mcp.writeSub'), art: scene('mcpwrite'), verb: c('mcp.consent.allow'), glyph: 'IconUnlock',
+    run: async () => { await mcp.update(k.id, { canWrite: true }); },
+    done: () => { toast(c('mcp.writeOn', { name: k.label })); void load(); },
+  });
 }
 function replace(k: McpKey) {
-  proof(c('mcp.replaceTitle'), [c('mcp.replaceText', { name: k.label })], c('mcp.replace'), 'IconRetry',
-    async () => (await mcp.rotate(k.id)).key,
-    () => { toast(c('mcp.replaced', { name: k.label })); void load(); });
+  proof({
+    head: c('mcp.replaceAsk', { name: k.label }), sub: c('mcp.replaceSub'), art: scene('mcpreplace'), verb: c('mcp.replace'), glyph: 'IconRetry',
+    sure: t('core.sureReplace'),
+    run: async () => (await mcp.rotate(k.id)).key,
+    done: () => { toast(c('mcp.replaced', { name: k.label })); void load(); },
+  });
 }
 const rename = (k: McpKey) => win({
   title: c('mcp.rename'), body: NameWin,
@@ -102,12 +108,18 @@ const keyMenu = (k: McpKey) => rowMenu(
   [c('security.revoke'), 'IconKeyRevoke', () => revoke(k)],
 );
 function revoke(k: McpKey) {
-  confirmWin({ title: c('mcp.revokeTitle'), verb: c('security.revoke'), glyph: 'IconKeyRevoke', text: [c('mcp.revokeText', { name: k.label })],
-    run: async () => { if (!(await attempt(mcp.revoke(k.id)))) return; toast(c('mcp.revoked', { name: k.label })); await load(); } });
+  houseAsk({
+    art: scene('revoke'), head: c('mcp.revokeAsk', { name: k.label }), sub: c('mcp.revokeSub'),
+    verb: c('security.revoke'), g: 'IconKeyRevoke', sure: t('core.sureRevoke'),
+    run: async () => { if (!(await attempt(mcp.revoke(k.id)))) return; toast(c('mcp.revoked', { name: k.label })); await load(); },
+  });
 }
 function purge(k: McpKey) {
-  confirmWin({ title: c('mcp.purgeTitle'), verb: c('remove'), glyph: 'IconTrash', text: [c('mcp.purgeText', { name: k.label })],
-    run: async () => { if (!(await attempt(mcp.purge(k.id)))) return; toast(c('removed', { name: k.label })); await load(); } });
+  houseAsk({
+    art: scene('purgekey'), head: c('mcp.purgeAsk', { name: k.label }), sub: c('mcp.purgeSub'),
+    verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
+    run: async () => { if (!(await attempt(mcp.purge(k.id)))) return; toast(c('removed', { name: k.label })); await load(); },
+  });
 }
 
 let stop = () => {};

@@ -9,10 +9,12 @@ import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { go } from '@/core/views';
 import { win } from '@/core/windows';
-import { ago, attempt, c, cn, confirmWin, fail, soon } from '@/features/config/shared';
+import { ago, attempt, c, cn, fail, soon } from '@/features/config/shared';
 import DriveNameField from '@/files/DriveNameField.vue';
 import { namingDrive, renameDrive, sourceDrive } from '@/files/driveNames';
 import { t } from '@/i18n';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { rowAction, rowMenu } from '@/ui/kit';
 import SourceWin from '../wins/SourceWin.vue';
 import { emptyArt } from '@/ui/art/empty';
@@ -88,9 +90,9 @@ function edit(s: Source | null) {
 }
 function remove(s: Source) {
   if (sources.value.length === 1) return fail(c('sources.keepOne'));
-  confirmWin({
-    title: c('sources.remove'), verb: c('remove'), glyph: 'IconTrash',
-    text: [c('sources.removeText1', { name: s.name }), c('sources.removeText2', { path: s.path })],
+  houseAsk({
+    art: scene('removesource'), head: c('sources.removeAsk', { name: s.name }), sub: c('sources.removeSub', { path: s.path }),
+    verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
     run: async () => {
       if (!(await attempt(admin.saveSources(sources.value.filter((x) => x !== s))))) return;
       await load();

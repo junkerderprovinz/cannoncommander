@@ -1,12 +1,11 @@
-// Shared pieces for the settings and admin tabs: relative times, the warning shake, copying, confirmations and keys
+// Shared pieces for the settings and admin tabs: relative times, the warning shake, stepped windows and keys
 // that a popover or a recording row must see before the app's keyboard service does.
 import { ApiError } from '@/api/client';
 import { DAY, now } from '@/core/format';
 import { type Prefs, prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
-import { cancelBtn, type FootButton, win, type WinEntry } from '@/core/windows';
+import type { FootButton, WinEntry } from '@/core/windows';
 import { plural, serverText, t } from '@/i18n';
-import ConfirmBody from '@/ui/ConfirmBody.vue';
 import { shake } from '@/ui/kit';
 
 export const c = (key: string, params?: Record<string, string | number>) => t('config.' + key, params);
@@ -53,10 +52,6 @@ export function soon(at: number) {
   if (d < 2 * min) return c('soon.now');
   if (d < 2 * h) return cn(Math.round(d / min), 'soon.minutes');
   return cn(Math.round(d / h), 'soon.hours');
-}
-
-export function confirmWin({ title, text, verb, glyph = 'IconCheck', run }: { title: string; text: string[]; verb: string; glyph?: string; run: () => unknown }) {
-  win({ title, body: ConfirmBody, props: { text }, foot: [cancelBtn(), { label: verb, g: glyph, primary: true, run: () => { run(); } }] });
 }
 
 // The foot of a window that walks through steps, set without the automatic way out, as each step names its own.

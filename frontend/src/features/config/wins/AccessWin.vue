@@ -7,7 +7,10 @@ import { admin, type Passkey, type Session, type Token, type User } from '@/api/
 import { fmtDate } from '@/core/format';
 import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
-import { attempt, ago, c, confirmWin } from '@/features/config/shared';
+import { attempt, ago, c } from '@/features/config/shared';
+import { t } from '@/i18n';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { rowAction } from '@/ui/kit';
 import { device } from '../sessions';
 import { emptyArt } from '@/ui/art/empty';
@@ -33,20 +36,32 @@ async function after(done: Promise<unknown>, note: string) {
 }
 function signOut(s: Session) {
   const name = device(s.userAgent).name;
-  confirmWin({ title: c('access.signOut'), verb: c('security.signOut'), glyph: 'IconSignOut', text: [c('access.signOutText', { device: name, who })],
-    run: () => after(admin.endUserSession(props.user.name, s.id), c('security.signedOut', { device: name })) });
+  houseAsk({
+    art: scene('signout'), head: c('access.signOutAsk', { who, device: name }), sub: c('access.signOutSub', { who }),
+    verb: c('access.signOutVerb'), g: 'IconSignOut', sure: t('core.sureSignOut'),
+    run: () => after(admin.endUserSession(props.user.name, s.id), c('security.signedOut', { device: name })),
+  });
 }
-function revoke(t: Token) {
-  confirmWin({ title: c('security.revokeToken'), verb: c('security.revoke'), glyph: 'IconKeyRevoke', text: [c('security.revokeText', { name: t.name })],
-    run: () => after(admin.revokeUserToken(props.user.name, t.id), c('security.tokenRevoked', { name: t.name })) });
+function revoke(token: Token) {
+  houseAsk({
+    art: scene('revoke'), head: c('security.revokeTokenAsk', { name: token.name }), sub: c('security.revokeTokenSub'),
+    verb: c('security.revoke'), g: 'IconKeyRevoke', sure: t('core.sureRevoke'),
+    run: () => after(admin.revokeUserToken(props.user.name, token.id), c('security.tokenRevoked', { name: token.name })),
+  });
 }
 function removePasskey(p: Passkey) {
-  confirmWin({ title: c('security.removePasskey'), verb: c('remove'), glyph: 'IconTrash', text: [c('access.removePasskeyText', { name: p.name, who })],
-    run: () => after(admin.removeUserPasskey(props.user.name, p.id), c('security.passkeyRemoved', { name: p.name })) });
+  houseAsk({
+    art: scene('removepasskey'), head: c('access.removePasskeyAsk', { name: p.name }), sub: c('access.removePasskeySub', { who }),
+    verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
+    run: () => after(admin.removeUserPasskey(props.user.name, p.id), c('security.passkeyRemoved', { name: p.name })),
+  });
 }
 function endAll() {
-  confirmWin({ title: c('access.endAll'), verb: c('access.end'), glyph: 'IconKeyRevoke', text: [c('access.endAllText', { who }), c('access.passwordStays')],
-    run: () => after(admin.updateUser(props.user.name, { revoke: true }), c('access.allEnded', { who })) });
+  houseAsk({
+    art: scene('endall'), head: c('access.endAllAsk', { who }), sub: c('access.endAllSub'),
+    verb: c('access.end'), g: 'IconKeyRevoke', sure: t('core.sureEnd'),
+    run: () => after(admin.updateUser(props.user.name, { revoke: true }), c('access.allEnded', { who })),
+  });
 }
 const tokenTip = (t: Token) => c('security.tokenCreated', { date: fmtDate(t.created) }) + (t.expires ? c('security.tokenExpires', { date: fmtDate(t.expires) }) : c('security.tokenNoExpiry'));
 </script>
@@ -55,7 +70,7 @@ const tokenTip = (t: Token) => c('security.tokenCreated', { date: fmtDate(t.crea
   <SubCard :title="c('security.sessions')">
     <div v-if="sessions.length" class="a-rows">
       <ListRow v-for="s in sessions" :key="s.id" steady :name="device(s.userAgent).name" :meta="[s.ip, ago(s.seen)].join(' · ')" :tip="c('access.since', { date: fmtDate(s.created) })"
-        :action="rowAction([c('security.signOut'), 'IconSignOut', () => signOut(s)])">
+        :action="rowAction([c('access.signOutVerb'), 'IconSignOut', () => signOut(s)])">
         <template #tile><G :n="device(s.userAgent).g" /></template>
       </ListRow>
     </div>

@@ -6,7 +6,10 @@ import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { useUser } from '@/stores/user';
-import { ago, attempt, c, cn, confirmWin, fail } from '@/features/config/shared';
+import { ago, attempt, c, cn, fail } from '@/features/config/shared';
+import { t } from '@/i18n';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { rowAction, rowMenu } from '@/ui/kit';
 import { roleName } from '../roles';
 import GroupWin from '../wins/GroupWin.vue';
@@ -36,16 +39,18 @@ const editGroup = (g: Group | null) => win({ title: g ? c('users.editGroup') : c
 function removeUser(u: User) {
   if (u.role === 'admin' && admins().length === 1) return fail(c('users.lastAdmin'));
   const n = shares.value.filter((s) => s.owner === u.name).length;
-  const first = n ? c('users.removeTextShares', { full: u.full, shares: cn(n, 'users.theShares'), name: u.name }) : c('users.removeText', { full: u.full });
-  confirmWin({
-    title: c('users.remove'), verb: c('remove'), glyph: 'IconTrash', text: [first, c('users.filesStay')],
+  houseAsk({
+    art: scene('removeuser'), head: c('users.removeAsk', { full: u.full }),
+    sub: n ? c('users.removeSubShares', { shares: cn(n, 'users.theShares') }) : c('users.removeSub'),
+    verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
     run: async () => { if (!(await attempt(admin.deleteUser(u.name)))) return; await load(); toast(c('removed', { name: u.full })); },
   });
 }
 function removeGroup(g: Group) {
-  confirmWin({
-    title: c('users.removeGroup'), verb: c('remove'), glyph: 'IconTrash',
-    text: [c('users.removeGroupText', { name: g.name }), g.members.length ? c('users.membersStay') : c('users.noMembers')],
+  houseAsk({
+    art: scene('removegroup'), head: c('users.removeGroupAsk', { name: g.name }),
+    sub: c(g.members.length ? 'users.removeGroupSub' : 'users.removeGroupSubEmpty'),
+    verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
     run: async () => { if (!(await attempt(admin.deleteGroup(g.name)))) return; await load(); toast(c('users.groupRemoved', { name: g.name })); },
   });
 }
