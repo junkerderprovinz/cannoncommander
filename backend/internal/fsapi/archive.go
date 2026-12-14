@@ -98,6 +98,26 @@ func WriteArchive(ctx context.Context, w io.Writer, fsys *ccfs.Resolver, entries
 		})
 		a = &zipArchiver{zw: zw}
 	}
+	return walkArchive(ctx, fsys, entries, opts, a)
+}
+
+// ArchiveFile is a file an archive of the entries would hold. Real is where
+// it lies, which for a link is the link itself.
+type ArchiveFile struct {
+	Name string
+	Real string
+	Size int64
+}
+
+// ArchiveFiles lists the files WriteArchive would pack, by the same rules,
+// for work that hands them on one by one.
+func ArchiveFiles(ctx context.Context, fsys *ccfs.Resolver, entries []ArchiveEntry, opts ArchiveOptions) ([]ArchiveFile, error) {
+	var l lister
+	err := walkArchive(ctx, fsys, entries, opts, &l)
+	return l.files, err
+}
+
+func walkArchive(ctx context.Context, fsys *ccfs.Resolver, entries []ArchiveEntry, opts ArchiveOptions, a archiver) error {
 	walk := archiveWalk{ctx: ctx, fs: fsys, a: a, visible: opts.Visible, follows: opts.Follows}
 	for _, e := range entries {
 		bound := e.Bound
@@ -118,9 +138,20 @@ func WriteArchive(ctx context.Context, w io.Writer, fsys *ccfs.Resolver, entries
 
 type archiver interface {
 	Dir(name string, info fs.FileInfo) error
-	File(name string, info fs.FileInfo, r io.Reader) error
+	File(name string, info fs.FileInfo, f *os.File) error
 	Close() error
 }
+
+type lister struct{ files []ArchiveFile }
+
+func (l *lister) Dir(string, fs.FileInfo) error { return nil }
+
+func (l *lister) File(name string, info fs.FileInfo, f *os.File) error {
+	l.files = append(l.files, ArchiveFile{Name: name, Real: f.Name(), Size: info.Size()})
+	return nil
+}
+
+func (l *lister) Close() error { return nil }
 
 type archiveWalk struct {
 	ctx     context.Context
@@ -202,7 +233,7 @@ func (z *zipArchiver) Dir(name string, info fs.FileInfo) error {
 	return err
 }
 
-func (z *zipArchiver) File(name string, info fs.FileInfo, r io.Reader) error {
+func (z *zipArchiver) File(name string, info fs.FileInfo, f *os.File) error {
 	hdr := &zip.FileHeader{Name: name, Modified: info.ModTime(), Method: zip.Deflate}
 	hdr.SetMode(info.Mode().Perm())
 	if packed(name) {
@@ -212,7 +243,7 @@ func (z *zipArchiver) File(name string, info fs.FileInfo, r io.Reader) error {
 	if err != nil {
 		return err
 	}
-	_, err = io.Copy(out, r)
+	_, err = io.Copy(out, f)
 	return err
 }
 
@@ -244,7 +275,7 @@ func (t *tarArchiver) Dir(name string, info fs.FileInfo) error {
 	return t.tw.WriteHeader(hdr)
 }
 
-func (t *tarArchiver) File(name string, info fs.FileInfo, r io.Reader) error {
+func (t *tarArchiver) File(name string, info fs.FileInfo, f *os.File) error {
 	hdr, err := t.header(name, info)
 	if err != nil {
 		return err
@@ -253,7 +284,7 @@ func (t *tarArchiver) File(name string, info fs.FileInfo, r io.Reader) error {
 		return err
 	}
 	// A file that grows while it is read must not overrun its header.
-	_, err = io.Copy(t.tw, io.LimitReader(r, info.Size()))
+	_, err = io.Copy(t.tw, io.LimitReader(f, info.Size()))
 	return err
 }
 

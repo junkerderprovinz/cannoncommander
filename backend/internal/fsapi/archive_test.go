@@ -5,8 +5,10 @@ import (
 	"archive/zip"
 	"bytes"
 	"compress/gzip"
+	"context"
 	"encoding/json"
 	"io"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -167,4 +169,28 @@ func keys(m map[string]string) []string {
 	}
 	slices.Sort(out)
 	return out
+}
+
+func TestArchiveFilesListsWhatTheArchiveWouldHold(t *testing.T) {
+	f := newFixture(t)
+	write(t, filepath.Join(f.share, "fotos", "2025", "sommer", "IMG_0002.jpg"), 3)
+	loc, err := f.fs.Resolve("/mnt/user/fotos")
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := ArchiveFiles(context.Background(), f.fs, []ArchiveEntry{{Name: "Bilder", Loc: loc}}, ArchiveOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]int64{}
+	for _, file := range files {
+		got[file.Name] = file.Size
+		if info, err := os.Stat(file.Real); err != nil || info.Size() != file.Size {
+			t.Errorf("%s at %s: %v", file.Name, file.Real, err)
+		}
+	}
+	want := map[string]int64{"Bilder/2025/IMG_0001.jpg": 10, "Bilder/2025/sommer/IMG_0002.jpg": 3}
+	if !maps.Equal(got, want) {
+		t.Errorf("files %v", got)
+	}
 }
