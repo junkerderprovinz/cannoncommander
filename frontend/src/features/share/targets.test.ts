@@ -1,7 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Remote, ShareTarget } from '@/api/admin';
+import type { Job } from '@/api/ops';
 import { ApiError } from '@/api/client';
 import { loadMarks } from '@/features/config/remotes';
+import { jobError } from '@/features/jobs/label';
 import { addMessages, setLanguage } from '@/i18n';
 import de from './de.json';
 import en from './en.json';
@@ -61,5 +63,12 @@ describe('share targets', () => {
   it('lists the self-hosted sharers and the clouds rclone links to as tiles to connect', () => {
     expect(CONNECTABLE.map((c) => c.id)).toEqual(['castleparcel', 'nextcloud', 'zipline', 'gokapi', 'gdrive', 'dropbox', 'onedrive', 'pcloud', 'mega', 'box', 'rclone']);
     expect(CONNECTABLE.filter((c) => c.kind === 'rclone')).toHaveLength(7);
+  });
+});
+
+describe('a share job that failed', () => {
+  it('says why in the jobs list in the words the share window uses', () => {
+    const job = { error: 'storage full on target', errorCode: 'storageFull' } as Job;
+    expect(jobError(job)).toBe('Auf dem Server ist kein Platz mehr frei.');
   });
 });

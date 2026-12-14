@@ -132,9 +132,10 @@ export const byText = (a: string, b: string) => collator(false).compare(a, b);
 
 // What the server said as a code with parameters, in the interface's language. A code this interface does not know
 // gives nothing, and the caller shows the server's own sentence instead. The sign-in's codes reach the API as well,
-// through the users' tab, and read the same as on the sign-in's own pages.
+// through the users' tab, and read the same as on the sign-in's own pages. A share that failed on another server
+// reads as the share window explains it.
 export function serverText(code?: string, params: Record<string, unknown> = {}): string | undefined {
-  const key = code && ['server.' + code, 'signin.errors.' + code].find((k) => chain(state.lang).some((lang) => lookup(tables[lang], k) !== undefined));
+  const key = code && ['server.' + code, 'signin.errors.' + code, 'share.why.' + code].find((k) => chain(state.lang).some((lang) => lookup(tables[lang], k) !== undefined));
   if (!key) return undefined;
   const { n, ...rest } = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, typeof v === 'number' ? v : String(v)]));
   return typeof n === 'number' && typeof lookup(tables.de, key) === 'object' ? plural(n, key, rest) : t(key, n === undefined ? rest : { n, ...rest });
