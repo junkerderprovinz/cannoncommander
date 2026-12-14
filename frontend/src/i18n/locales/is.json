@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Sækja af vistfangi",
+    "head": "Sækja skrá af netinu",
+    "ask": "Sækja {name}?",
+    "web": "Á netinu",
     "address": "Vistfang",
     "addressTip": "Þjónninn sækir skrána sjálfur. Tækið þitt þarf ekki að vera nettengt á meðan.",
     "fileName": "Skráarheiti",
     "fileNameTip": "Kemur úr vistfanginu, þú getur breytt því. Ef heitið er þegar til í möppunni fær nýja skráin númer.",
     "target": "Áfangastaður",
-    "targetTip": "Mappan sem er opin í virka glugganum.",
     "load": "Sækja",
     "badUrl": "Þetta er ekki gilt vistfang. Það byrjar á https:// eða http://",
     "badName": "Skráarheitið vantar eða inniheldur skástrik",
@@ -2351,6 +2353,11 @@
         "going": "Sameinar",
         "done": "{what} sameinað",
         "stopped": "Sameining stöðvuð"
+      },
+      "fetchUrl": {
+        "going": "Sækir",
+        "done": "{what} sótt",
+        "stopped": "Niðurhal stöðvað"
       },
       "paused": "Í hléi",
       "waiting": "Bíður",

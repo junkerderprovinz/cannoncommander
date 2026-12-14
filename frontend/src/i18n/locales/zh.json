@@ -1913,12 +1913,14 @@
   },
   "fetch": {
     "title": "从网址下载",
+    "head": "从网上下载文件",
+    "ask": "下载 {name}？",
+    "web": "网上",
     "address": "网址",
     "addressTip": "由服务器自己下载文件。你的设备不必一直在线。",
     "fileName": "文件名",
     "fileNameTip": "取自网址，你可以修改。如果文件夹中已有同名文件，新文件会加上编号。",
     "target": "目标",
-    "targetTip": "当前面板中打开的文件夹。",
     "load": "下载",
     "badUrl": "这不是有效的网址。网址应以 https:// 或 http:// 开头",
     "badName": "文件名为空或包含斜杠",
@@ -2275,6 +2277,11 @@
         "going": "正在合并",
         "done": "已合并 {what}",
         "stopped": "合并已停止"
+      },
+      "fetchUrl": {
+        "going": "正在下载",
+        "done": "已下载 {what}",
+        "stopped": "下载已停止"
       },
       "paused": "已暂停",
       "waiting": "等待中",

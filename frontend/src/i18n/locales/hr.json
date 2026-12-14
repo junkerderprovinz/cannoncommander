@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Učitaj s adrese",
+    "head": "Učitaj datoteku s mreže",
+    "ask": "Učitati {name}?",
+    "web": "Na mreži",
     "address": "Adresa",
     "addressTip": "Poslužitelj sam preuzima datoteku. Vaš uređaj za to ne mora ostati na mreži.",
     "fileName": "Naziv datoteke",
     "fileNameTip": "Dolazi iz adrese, možete ga promijeniti. Ako naziv u mapi već postoji, nova datoteka dobiva broj.",
     "target": "Odredište",
-    "targetTip": "Mapa koja je otvorena u aktivnom panelu.",
     "load": "Učitaj",
     "badUrl": "To nije valjana adresa. Počinje s https:// ili http://",
     "badName": "Naziv datoteke nedostaje ili sadrži kosu crtu",
@@ -2427,6 +2429,11 @@
         "going": "Spaja se",
         "done": "{what} spojeno",
         "stopped": "Spajanje zaustavljeno"
+      },
+      "fetchUrl": {
+        "going": "Učitava se",
+        "done": "{what} učitano",
+        "stopped": "Učitavanje zaustavljeno"
       },
       "paused": "Pauzirano",
       "waiting": "Čeka",

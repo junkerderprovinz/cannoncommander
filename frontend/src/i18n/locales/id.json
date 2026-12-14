@@ -1913,12 +1913,14 @@
   },
   "fetch": {
     "title": "Muat dari alamat",
+    "head": "Muat berkas dari web",
+    "ask": "Muat {name}?",
+    "web": "Di web",
     "address": "Alamat",
     "addressTip": "Server mengunduh berkas itu sendiri. Perangkat Anda tidak perlu tetap online.",
     "fileName": "Nama berkas",
     "fileNameTip": "Diambil dari alamat, Anda bisa mengubahnya. Jika nama itu sudah ada di folder, berkas baru mendapat nomor.",
     "target": "Tujuan",
-    "targetTip": "Folder yang terbuka di panel aktif.",
     "load": "Muat",
     "badUrl": "Itu bukan alamat yang valid. Alamat diawali https:// atau http://",
     "badName": "Nama berkas kosong atau berisi garis miring",
@@ -2275,6 +2277,11 @@
         "going": "Menggabungkan",
         "done": "{what} digabungkan",
         "stopped": "Penggabungan dihentikan"
+      },
+      "fetchUrl": {
+        "going": "Memuat",
+        "done": "{what} dimuat",
+        "stopped": "Pemuatan dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",

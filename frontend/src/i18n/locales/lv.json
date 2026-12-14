@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Lejupielādēt no adreses",
+    "head": "Lejupielādēt failu no tīmekļa",
+    "ask": "Lejupielādēt {name}?",
+    "web": "Tīmeklī",
     "address": "Adrese",
     "addressTip": "Serveris pats lejupielādē failu. Tavai ierīcei nav jāpaliek tiešsaistē.",
     "fileName": "Faila nosaukums",
     "fileNameTip": "Ņemts no adreses, vari to mainīt. Ja mapē šāds nosaukums jau ir, jaunais fails saņem numuru.",
     "target": "Galamērķis",
-    "targetTip": "Mape, kas atvērta aktīvajā panelī.",
     "load": "Lejupielādēt",
     "badUrl": "Tā nav derīga adrese. Tā sākas ar https:// vai http://",
     "badName": "Trūkst faila nosaukuma vai tajā ir slīpsvītra",
@@ -2427,6 +2429,11 @@
         "going": "Apvieno",
         "done": "{what} apvienots",
         "stopped": "Apvienošana apturēta"
+      },
+      "fetchUrl": {
+        "going": "Lejupielādē",
+        "done": "{what} lejupielādēts",
+        "stopped": "Lejupielāde apturēta"
       },
       "paused": "Pauzēts",
       "waiting": "Gaida",

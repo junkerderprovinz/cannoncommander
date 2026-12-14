@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Carica da un indirizzo",
+    "head": "Carica un file dalla rete",
+    "ask": "Caricare {name}?",
+    "web": "In rete",
     "address": "Indirizzo",
     "addressTip": "Il server scarica il file da solo. Il tuo dispositivo non deve restare online.",
     "fileName": "Nome file",
     "fileNameTip": "Viene dall'indirizzo, puoi cambiarlo. Se il nome esiste già nella cartella, il nuovo file riceve un numero.",
     "target": "Destinazione",
-    "targetTip": "La cartella aperta nel pannello attivo.",
     "load": "Carica",
     "badUrl": "Questo non è un indirizzo valido. Inizia con https:// o http://",
     "badName": "Il nome del file manca o contiene una barra",
@@ -2427,6 +2429,11 @@
         "going": "Unione in corso",
         "done": "{what} unito",
         "stopped": "Unione interrotta"
+      },
+      "fetchUrl": {
+        "going": "Caricamento in corso",
+        "done": "{what} caricato",
+        "stopped": "Caricamento interrotto"
       },
       "paused": "In pausa",
       "waiting": "In attesa",

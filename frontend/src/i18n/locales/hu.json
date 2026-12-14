@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Letöltés címről",
+    "head": "Fájl letöltése a netről",
+    "ask": "Letöltöd: {name}?",
+    "web": "A neten",
     "address": "Cím",
     "addressTip": "A szerver maga tölti le a fájlt. Az eszközének ehhez nem kell online maradnia.",
     "fileName": "Fájlnév",
     "fileNameTip": "A címből származik, módosíthatja. Ha a név már szerepel a mappában, az új fájl számot kap.",
     "target": "Cél",
-    "targetTip": "Az aktív ablakban nyitott mappa.",
     "load": "Letöltés",
     "badUrl": "Ez nem érvényes cím. https:// vagy http:// előtaggal kezdődik",
     "badName": "A fájlnév hiányzik, vagy perjelet tartalmaz",
@@ -2351,6 +2353,11 @@
         "going": "Összefűzés folyamatban",
         "done": "{what} összefűzve",
         "stopped": "Az összefűzés leállt"
+      },
+      "fetchUrl": {
+        "going": "Letöltés folyamatban",
+        "done": "{what} letöltve",
+        "stopped": "A letöltés leállt"
       },
       "paused": "Szüneteltetve",
       "waiting": "Várakozik",

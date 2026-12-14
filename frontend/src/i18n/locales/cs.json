@@ -2123,12 +2123,14 @@
   },
   "fetch": {
     "title": "Stáhnout z adresy",
+    "head": "Stáhnout soubor z internetu",
+    "ask": "Stáhnout {name}?",
+    "web": "Na internetu",
     "address": "Adresa",
     "addressTip": "Server stáhne soubor sám. Vaše zařízení kvůli tomu nemusí zůstat online.",
     "fileName": "Název souboru",
     "fileNameTip": "Pochází z adresy, můžete ho změnit. Když už ve složce takový název je, nový soubor dostane číslo.",
     "target": "Cíl",
-    "targetTip": "Složka otevřená v aktivním okně.",
     "load": "Stáhnout",
     "badUrl": "To není platná adresa. Začíná na https:// nebo http://",
     "badName": "Název souboru chybí nebo obsahuje lomítko",
@@ -2503,6 +2505,11 @@
         "going": "Spojuje se",
         "done": "{what} spojeno",
         "stopped": "Spojování zastaveno"
+      },
+      "fetchUrl": {
+        "going": "Stahuje se",
+        "done": "{what} staženo",
+        "stopped": "Stahování zastaveno"
       },
       "paused": "Pozastaveno",
       "waiting": "Čeká",

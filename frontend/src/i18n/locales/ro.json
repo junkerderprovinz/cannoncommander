@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Descarcă de la o adresă",
+    "head": "Descarcă un fișier de pe web",
+    "ask": "Descarci {name}?",
+    "web": "Pe web",
     "address": "Adresă",
     "addressTip": "Serverul descarcă singur fișierul. Dispozitivul tău nu trebuie să rămână online.",
     "fileName": "Nume fișier",
     "fileNameTip": "Vine din adresă, îl poți schimba. Dacă numele există deja în dosar, fișierul nou primește un număr.",
     "target": "Destinație",
-    "targetTip": "Dosarul deschis în panoul activ.",
     "load": "Descarcă",
     "badUrl": "Aceasta nu este o adresă validă. Începe cu https:// sau http://",
     "badName": "Numele fișierului lipsește sau conține o bară",
@@ -2427,6 +2429,11 @@
         "going": "Se combină",
         "done": "{what} combinat",
         "stopped": "Combinarea s-a oprit"
+      },
+      "fetchUrl": {
+        "going": "Se descarcă",
+        "done": "{what} descărcat",
+        "stopped": "Descărcarea s-a oprit"
       },
       "paused": "Oprită",
       "waiting": "Așteaptă",

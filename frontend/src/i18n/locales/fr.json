@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Charger depuis une adresse",
+    "head": "Charger un fichier depuis le web",
+    "ask": "Charger {name} ?",
+    "web": "Sur le web",
     "address": "Adresse",
     "addressTip": "Le serveur télécharge le fichier lui-même. Votre appareil n'a pas besoin de rester en ligne.",
     "fileName": "Nom du fichier",
     "fileNameTip": "Vient de l'adresse, vous pouvez le modifier. Si le nom existe déjà dans le dossier, le nouveau fichier reçoit un numéro.",
     "target": "Destination",
-    "targetTip": "Le dossier ouvert dans le panneau actif.",
     "load": "Charger",
     "badUrl": "Ce n'est pas une adresse valide. Elle commence par https:// ou http://",
     "badName": "Le nom du fichier manque ou contient une barre oblique",
@@ -2427,6 +2429,11 @@
         "going": "Assemblage en cours",
         "done": "{what} assemblé",
         "stopped": "Assemblage interrompu"
+      },
+      "fetchUrl": {
+        "going": "Chargement en cours",
+        "done": "{what} chargé",
+        "stopped": "Chargement interrompu"
       },
       "paused": "En pause",
       "waiting": "En attente",

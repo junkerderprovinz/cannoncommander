@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Laden van een adres",
+    "head": "Een bestand van het web laden",
+    "ask": "{name} laden?",
+    "web": "Op het web",
     "address": "Adres",
     "addressTip": "De server downloadt het bestand zelf. Je apparaat hoeft daarvoor niet online te blijven.",
     "fileName": "Bestandsnaam",
     "fileNameTip": "Komt uit het adres, je kunt hem wijzigen. Staat de naam al in de map, dan krijgt het nieuwe bestand er een nummer bij.",
     "target": "Doel",
-    "targetTip": "De map die in het actieve paneel open is.",
     "load": "Laden",
     "badUrl": "Dat is geen geldig adres. Het begint met https:// of http://",
     "badName": "De bestandsnaam ontbreekt of bevat een schuine streep",
@@ -2351,6 +2353,11 @@
         "going": "Bezig met samenvoegen",
         "done": "{what} samengevoegd",
         "stopped": "Samenvoegen gestopt"
+      },
+      "fetchUrl": {
+        "going": "Bezig met laden",
+        "done": "{what} geladen",
+        "stopped": "Laden gestopt"
       },
       "paused": "Gepauzeerd",
       "waiting": "Wacht",

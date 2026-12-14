@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Carregar de um endereço",
+    "head": "Carregar um ficheiro da rede",
+    "ask": "Carregar {name}?",
+    "web": "Na rede",
     "address": "Endereço",
     "addressTip": "O servidor transfere o ficheiro sozinho. O seu dispositivo não precisa de ficar online.",
     "fileName": "Nome do ficheiro",
     "fileNameTip": "Vem do endereço, pode alterá-lo. Se o nome já existir na pasta, o ficheiro novo recebe um número.",
     "target": "Destino",
-    "targetTip": "A pasta aberta no painel ativo.",
     "load": "Carregar",
     "badUrl": "Isto não é um endereço válido. Começa por https:// ou http://",
     "badName": "O nome do ficheiro falta ou contém uma barra",
@@ -2427,6 +2429,11 @@
         "going": "A juntar",
         "done": "{what} juntado",
         "stopped": "Junção interrompida"
+      },
+      "fetchUrl": {
+        "going": "A carregar",
+        "done": "{what} carregado",
+        "stopped": "Carregamento interrompido"
       },
       "paused": "Em pausa",
       "waiting": "Em espera",

@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Lataa osoitteesta",
+    "head": "Lataa tiedosto verkosta",
+    "ask": "Ladataanko {name}?",
+    "web": "Verkossa",
     "address": "Osoite",
     "addressTip": "Palvelin lataa tiedoston itse. Laitteesi ei tarvitse olla verkossa sillä aikaa.",
     "fileName": "Tiedostonimi",
     "fileNameTip": "Otetaan osoitteesta, voit muuttaa sitä. Jos nimi on jo kansiossa, uusi tiedosto saa numeron.",
     "target": "Kohde",
-    "targetTip": "Aktiivisessa paneelissa auki oleva kansio.",
     "load": "Lataa",
     "badUrl": "Tämä ei ole kelvollinen osoite. Se alkaa https:// tai http://",
     "badName": "Tiedostonimi puuttuu tai siinä on kauttaviiva",
@@ -2351,6 +2353,11 @@
         "going": "Yhdistetään",
         "done": "{what} yhdistetty",
         "stopped": "Yhdistäminen keskeytyi"
+      },
+      "fetchUrl": {
+        "going": "Ladataan",
+        "done": "{what} ladattu",
+        "stopped": "Lataus keskeytyi"
       },
       "paused": "Keskeytetty",
       "waiting": "Odottaa",

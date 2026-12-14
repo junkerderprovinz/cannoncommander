@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Adresten indir",
+    "head": "Web’den dosya indir",
+    "ask": "{name} indirilsin mi?",
+    "web": "Web’de",
     "address": "Adres",
     "addressTip": "Dosyayı sunucu kendisi indirir. Cihazının bunun için çevrimiçi kalması gerekmez.",
     "fileName": "Dosya adı",
     "fileNameTip": "Adresten gelir, değiştirebilirsin. Klasörde bu ad zaten varsa yeni dosyaya bir numara eklenir.",
     "target": "Hedef",
-    "targetTip": "Etkin panelde açık olan klasör.",
     "load": "İndir",
     "badUrl": "Bu geçerli bir adres değil. https:// ya da http:// ile başlar",
     "badName": "Dosya adı eksik ya da eğik çizgi içeriyor",
@@ -2351,6 +2353,11 @@
         "going": "Birleştiriliyor",
         "done": "{what} birleştirildi",
         "stopped": "Birleştirme durdu"
+      },
+      "fetchUrl": {
+        "going": "İndiriliyor",
+        "done": "{what} indirildi",
+        "stopped": "İndirme durdu"
       },
       "paused": "Duraklatıldı",
       "waiting": "Bekliyor",

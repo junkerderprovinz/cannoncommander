@@ -2123,12 +2123,14 @@
   },
   "fetch": {
     "title": "Atsisiųsti iš adreso",
+    "head": "Atsisiųsti failą iš interneto",
+    "ask": "Atsisiųsti {name}?",
+    "web": "Internete",
     "address": "Adresas",
     "addressTip": "Serveris pats atsisiunčia failą. Tavo įrenginiui nereikia likti prisijungusiam prie tinklo.",
     "fileName": "Failo pavadinimas",
     "fileNameTip": "Paimtas iš adreso, gali jį pakeisti. Jei aplanke toks pavadinimas jau yra, naujas failas gauna numerį.",
     "target": "Paskirtis",
-    "targetTip": "Aplankas, atvertas aktyviame skydelyje.",
     "load": "Atsisiųsti",
     "badUrl": "Tai netinkamas adresas. Jis prasideda https:// arba http://",
     "badName": "Trūksta failo pavadinimo arba jame yra pasvirasis brūkšnys",
@@ -2503,6 +2505,11 @@
         "going": "Jungiama",
         "done": "{what} sujungta",
         "stopped": "Jungimas sustabdytas"
+      },
+      "fetchUrl": {
+        "going": "Atsisiunčiama",
+        "done": "{what} atsisiųsta",
+        "stopped": "Atsisiuntimas sustabdytas"
       },
       "paused": "Pristabdyta",
       "waiting": "Laukia",

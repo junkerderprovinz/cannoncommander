@@ -102,7 +102,8 @@ describe('a tool window that starts a job', () => {
   it('Von Adresse laden turns into the window that shows the download', async () => {
     run('fetchUrl');
     Object.assign(st<object>(), { url: 'https://example.org/Urlaub.jpg', name: 'Urlaub.jpg' });
-    await startsIn('Laden', 'fetchUrl');
+    const w = await startsIn('Laden', 'fetchUrl');
+    expect(w.props!.route).toMatchObject({ fromLabel: 'example.org', toLabel: 'Fotos' });
   });
 
   it('Synchronisieren shows the sync in its own window', async () => {
@@ -200,6 +201,19 @@ describe('the split and combine windows', () => {
     const el = await body();
     expect(el.querySelector('#j-check')).not.toBeNull();
     expect(st<{ check: boolean }>().check).toBe(true);
+  });
+});
+
+describe('the fetch window', () => {
+  it('shows the way from the web to the folder and asks about the file the address names', async () => {
+    run('fetchUrl');
+    expect(top().house).toBe('route');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Eine Datei aus dem Netz laden');
+    Object.assign(st<object>(), { url: 'https://example.org/Urlaub.jpg', name: 'Urlaub.jpg' });
+    await nextTick();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Urlaub.jpg laden?');
+    expect(el.querySelector('figcaption')!.textContent).toBe('example.org');
   });
 });
 

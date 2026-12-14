@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Descargar dun enderezo",
+    "head": "Descargar un ficheiro da rede",
+    "ask": "Descargar {name}?",
+    "web": "Na rede",
     "address": "Enderezo",
     "addressTip": "O servidor descarga o ficheiro por si mesmo. O teu dispositivo non ten que seguir conectado.",
     "fileName": "Nome do ficheiro",
     "fileNameTip": "Sae do enderezo, podes cambialo. Se o cartafol xa ten ese nome, o ficheiro novo leva un número.",
     "target": "Destino",
-    "targetTip": "O cartafol aberto no panel activo.",
     "load": "Descargar",
     "badUrl": "Este non é un enderezo válido. Comeza por https:// ou http://",
     "badName": "Falta o nome do ficheiro ou contén unha barra",
@@ -2351,6 +2353,11 @@
         "going": "Unindo",
         "done": "{what} unido",
         "stopped": "Unión detida"
+      },
+      "fetchUrl": {
+        "going": "Descargando",
+        "done": "{what} descargado",
+        "stopped": "Descarga detida"
       },
       "paused": "En pausa",
       "waiting": "Agardando",

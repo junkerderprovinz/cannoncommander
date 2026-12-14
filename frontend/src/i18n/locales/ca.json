@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Carrega des d'una adreça",
+    "head": "Carrega un fitxer de la xarxa",
+    "ask": "Vols carregar {name}?",
+    "web": "A la xarxa",
     "address": "Adreça",
     "addressTip": "El servidor baixa el fitxer tot sol. El vostre dispositiu no cal que continuï connectat.",
     "fileName": "Nom del fitxer",
     "fileNameTip": "Surt de l'adreça, el podeu canviar. Si el nom ja existeix a la carpeta, el fitxer nou rep un número.",
     "target": "Destinació",
-    "targetTip": "La carpeta oberta al panell actiu.",
     "load": "Carrega",
     "badUrl": "Aquesta adreça no és vàlida. Comença per https:// o http://",
     "badName": "Falta el nom del fitxer o conté una barra",
@@ -2427,6 +2429,11 @@
         "going": "Unint",
         "done": "{what} unit",
         "stopped": "Unió aturada"
+      },
+      "fetchUrl": {
+        "going": "Carregant",
+        "done": "{what} carregat",
+        "stopped": "Càrrega aturada"
       },
       "paused": "En pausa",
       "waiting": "En espera",

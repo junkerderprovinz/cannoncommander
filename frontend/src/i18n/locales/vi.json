@@ -1913,12 +1913,14 @@
   },
   "fetch": {
     "title": "Tải từ địa chỉ",
+    "head": "Tải tệp từ web",
+    "ask": "Tải {name}?",
+    "web": "Trên web",
     "address": "Địa chỉ",
     "addressTip": "Máy chủ tự tải tệp xuống. Thiết bị của bạn không cần trực tuyến suốt.",
     "fileName": "Tên tệp",
     "fileNameTip": "Lấy từ địa chỉ, bạn có thể đổi. Nếu thư mục đã có tên này, tệp mới sẽ được thêm số.",
     "target": "Đích",
-    "targetTip": "Thư mục đang mở trong khung hiện hoạt.",
     "load": "Tải",
     "badUrl": "Đây không phải địa chỉ hợp lệ. Địa chỉ bắt đầu bằng https:// hoặc http://",
     "badName": "Tên tệp bị thiếu hoặc có dấu gạch chéo",
@@ -2275,6 +2277,11 @@
         "going": "Đang ghép",
         "done": "Đã ghép {what}",
         "stopped": "Đã dừng ghép"
+      },
+      "fetchUrl": {
+        "going": "Đang tải",
+        "done": "Đã tải {what}",
+        "stopped": "Đã dừng tải"
       },
       "paused": "Tạm dừng",
       "waiting": "Đang chờ",

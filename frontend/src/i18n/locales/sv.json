@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Hämta från adress",
+    "head": "Hämta en fil från webben",
+    "ask": "Hämta {name}?",
+    "web": "På webben",
     "address": "Adress",
     "addressTip": "Servern laddar ned filen själv. Din enhet behöver inte vara online under tiden.",
     "fileName": "Filnamn",
     "fileNameTip": "Tas från adressen, du kan ändra det. Om namnet redan finns i mappen får den nya filen ett nummer.",
     "target": "Mål",
-    "targetTip": "Mappen som är öppen i den aktiva panelen.",
     "load": "Hämta",
     "badUrl": "Det är ingen giltig adress. Den börjar med https:// eller http://",
     "badName": "Filnamnet saknas eller innehåller ett snedstreck",
@@ -2351,6 +2353,11 @@
         "going": "Slår ihop",
         "done": "{what} ihopslagen",
         "stopped": "Hopslagningen stoppades"
+      },
+      "fetchUrl": {
+        "going": "Hämtar",
+        "done": "{what} hämtad",
+        "stopped": "Hämtningen stoppades"
       },
       "paused": "Pausat",
       "waiting": "Väntar",

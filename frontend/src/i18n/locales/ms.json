@@ -1913,12 +1913,14 @@
   },
   "fetch": {
     "title": "Muat dari alamat",
+    "head": "Muat fail dari web",
+    "ask": "Muat {name}?",
+    "web": "Di web",
     "address": "Alamat",
     "addressTip": "Pelayan memuat turun fail itu sendiri. Peranti anda tidak perlu kekal dalam talian.",
     "fileName": "Nama fail",
     "fileNameTip": "Diambil daripada alamat, anda boleh mengubahnya. Jika folder sudah ada nama itu, fail baharu diberi nombor.",
     "target": "Destinasi",
-    "targetTip": "Folder yang terbuka dalam panel aktif.",
     "load": "Muat",
     "badUrl": "Itu bukan alamat yang sah. Alamat bermula dengan https:// atau http://",
     "badName": "Nama fail kosong atau mengandungi garis condong",
@@ -2275,6 +2277,11 @@
         "going": "Menggabungkan",
         "done": "{what} digabungkan",
         "stopped": "Penggabungan dihentikan"
+      },
+      "fetchUrl": {
+        "going": "Memuatkan",
+        "done": "{what} dimuatkan",
+        "stopped": "Pemuatan dihentikan"
       },
       "paused": "Dijeda",
       "waiting": "Menunggu",

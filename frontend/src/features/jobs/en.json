@@ -76,6 +76,7 @@
     "unpack": { "going": "Unpacking", "done": "{what} unpacked", "stopped": "Unpacking stopped" },
     "split": { "going": "Splitting", "done": "{what} split", "stopped": "Splitting stopped" },
     "combine": { "going": "Combining", "done": "{what} combined", "stopped": "Combining stopped" },
+    "fetchUrl": { "going": "Downloading", "done": "{what} downloaded", "stopped": "Download stopped" },
     "paused": "Paused",
     "waiting": "Waiting",
     "took": "{what} in {took}"

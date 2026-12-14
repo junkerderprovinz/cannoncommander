@@ -2053,12 +2053,14 @@
   },
   "fetch": {
     "title": "Cargar desde una dirección",
+    "head": "Cargar un archivo de la red",
+    "ask": "¿Cargar {name}?",
+    "web": "En la red",
     "address": "Dirección",
     "addressTip": "El servidor descarga el archivo por sí mismo. Tu dispositivo no tiene que seguir conectado.",
     "fileName": "Nombre de archivo",
     "fileNameTip": "Sale de la dirección, puedes cambiarlo. Si el nombre ya existe en la carpeta, el archivo nuevo recibe un número.",
     "target": "Destino",
-    "targetTip": "La carpeta abierta en el panel activo.",
     "load": "Cargar",
     "badUrl": "No es una dirección válida. Empieza por https:// o http://",
     "badName": "Falta el nombre de archivo o contiene una barra",
@@ -2427,6 +2429,11 @@
         "going": "Uniendo",
         "done": "{what} unido",
         "stopped": "Unión detenida"
+      },
+      "fetchUrl": {
+        "going": "Cargando",
+        "done": "{what} cargado",
+        "stopped": "Carga detenida"
       },
       "paused": "En pausa",
       "waiting": "En espera",

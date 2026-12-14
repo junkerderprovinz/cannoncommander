@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Kargatu helbide batetik",
+    "head": "Kargatu fitxategi bat saretik",
+    "ask": "{name} kargatu?",
+    "web": "Sarean",
     "address": "Helbidea",
     "addressTip": "Zerbitzariak berak deskargatzen du fitxategia. Zure gailuak ez du linean egon beharrik.",
     "fileName": "Fitxategi-izena",
     "fileNameTip": "Helbidetik dator, alda dezakezu. Karpetan izen hori badago jada, fitxategi berriak zenbaki bat jasotzen du.",
     "target": "Helburua",
-    "targetTip": "Panel aktiboan irekita dagoen karpeta.",
     "load": "Kargatu",
     "badUrl": "Hau ez da helbide baliodun bat. https:// edo http:// aurrizkiarekin hasten da",
     "badName": "Fitxategi-izena falta da edo barra bat du",
@@ -2351,6 +2353,11 @@
         "going": "Elkartzen",
         "done": "{what} elkartuta",
         "stopped": "Elkartzea gelditu da"
+      },
+      "fetchUrl": {
+        "going": "Kargatzen",
+        "done": "{what} kargatuta",
+        "stopped": "Karga gelditu da"
       },
       "paused": "Pausatuta",
       "waiting": "Zain",

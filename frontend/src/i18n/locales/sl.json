@@ -2123,12 +2123,14 @@
   },
   "fetch": {
     "title": "Prenesi z naslova",
+    "head": "Prenesi datoteko s spleta",
+    "ask": "Prenesem {name}?",
+    "web": "Na spletu",
     "address": "Naslov",
     "addressTip": "Strežnik sam prenese datoteko. Vaši napravi zato ni treba ostati na spletu.",
     "fileName": "Ime datoteke",
     "fileNameTip": "Izhaja iz naslova, lahko ga spremenite. Če to ime v mapi že obstaja, nova datoteka dobi številko.",
     "target": "Cilj",
-    "targetTip": "Mapa, odprta v aktivnem oknu.",
     "load": "Prenesi",
     "badUrl": "To ni veljaven naslov. Začne se s https:// ali http://",
     "badName": "Ime datoteke manjka ali vsebuje poševnico",
@@ -2503,6 +2505,11 @@
         "going": "Združevanje",
         "done": "{what} združeno",
         "stopped": "Združevanje ustavljeno"
+      },
+      "fetchUrl": {
+        "going": "Prenašanje",
+        "done": "{what} preneseno",
+        "stopped": "Prenašanje ustavljeno"
       },
       "paused": "Zaustavljeno",
       "waiting": "Čaka",

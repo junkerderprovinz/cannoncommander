@@ -1983,12 +1983,14 @@
   },
   "fetch": {
     "title": "Hent fra en adresse",
+    "head": "Hent en fil fra nettet",
+    "ask": "Hent {name}?",
+    "web": "På nettet",
     "address": "Adresse",
     "addressTip": "Serveren downloader selv filen. Din enhed behøver ikke at forblive online.",
     "fileName": "Filnavn",
     "fileNameTip": "Kommer fra adressen, du kan ændre det. Hvis mappen allerede har navnet, får den nye fil et nummer.",
     "target": "Mål",
-    "targetTip": "Den mappe, der er åben i det aktive panel.",
     "load": "Hent",
     "badUrl": "Det er ikke en gyldig adresse. Den starter med https:// eller http://",
     "badName": "Filnavnet mangler eller indeholder en skråstreg",
@@ -2351,6 +2353,11 @@
         "going": "Samler",
         "done": "{what} samlet",
         "stopped": "Samling stoppet"
+      },
+      "fetchUrl": {
+        "going": "Henter",
+        "done": "{what} hentet",
+        "stopped": "Hentning stoppet"
       },
       "paused": "På pause",
       "waiting": "Venter",

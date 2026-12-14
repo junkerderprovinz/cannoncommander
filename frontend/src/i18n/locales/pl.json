@@ -2123,12 +2123,14 @@
   },
   "fetch": {
     "title": "Pobierz z adresu",
+    "head": "Pobierz plik z sieci",
+    "ask": "Pobrać {name}?",
+    "web": "W sieci",
     "address": "Adres",
     "addressTip": "Serwer sam pobiera plik. Twoje urządzenie nie musi w tym czasie być online.",
     "fileName": "Nazwa pliku",
     "fileNameTip": "Pochodzi z adresu, możesz ją zmienić. Jeśli taka nazwa już jest w folderze, nowy plik dostaje numer.",
     "target": "Cel",
-    "targetTip": "Folder otwarty w aktywnym oknie.",
     "load": "Pobierz",
     "badUrl": "To nie jest prawidłowy adres. Zaczyna się od https:// albo http://",
     "badName": "Brakuje nazwy pliku albo zawiera ukośnik",
@@ -2503,6 +2505,11 @@
         "going": "Łączenie",
         "done": "Połączono {what}",
         "stopped": "Łączenie przerwane"
+      },
+      "fetchUrl": {
+        "going": "Pobieranie",
+        "done": "Pobrano {what}",
+        "stopped": "Pobieranie przerwane"
       },
       "paused": "Wstrzymane",
       "waiting": "Czeka",

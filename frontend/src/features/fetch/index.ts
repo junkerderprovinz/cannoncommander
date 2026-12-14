@@ -1,5 +1,5 @@
 // Von Adresse laden: the server fetches a file from a web address into a folder, as a job with progress.
-import { reactive } from 'vue';
+import { computed, reactive } from 'vue';
 import type { PackResult } from '@/api/tools';
 import { action } from '@/core/actions';
 import { MENUS } from '@/core/menus';
@@ -7,10 +7,11 @@ import { toast } from '@/core/toast';
 import { cancelBtn, win } from '@/core/windows';
 import { split } from '@/files/paths';
 import { inWindow } from '@/features/jobs/follow';
-import { kindLabels } from '@/features/jobs/label';
+import { kindLabels, placeName } from '@/features/jobs/label';
 import { t, tl } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
+import { end } from '@/ui/house/scenes';
 import { clean, reveal, startJob } from '@/ui/tools';
 import FetchBody, { type FetchState } from './FetchBody.vue';
 import { jobText, parseUrl } from './url';
@@ -19,9 +20,11 @@ function fetchWindow() {
   const F = usePanels(), listing = useListing();
   const st: FetchState = reactive({ url: '', name: '', typed: false, dest: F.T().path });
   const focus = (el: HTMLElement, id: string) => el.querySelector<HTMLInputElement>(id)?.focus();
+  const ends = { from: end('cloud'), to: end('folder') };
+  const route = computed(() => ({ ...ends, fromLabel: parseUrl(st.url)?.hostname || t('fetch.web'), toLabel: placeName(clean(st.dest)) }));
   const w = win({
-    title: t('fetch.title'), cls: 'bk', body: FetchBody, props: { st },
-    foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('fetch.load'), g: 'IconImport', primary: true, run: (el) => {
+    title: t('fetch.title'), house: 'route', body: FetchBody, props: reactive({ st, route }),
+    foot: [cancelBtn(), { label: t('fetch.load'), g: 'IconImport', primary: true, run: (el) => {
       const u = parseUrl(st.url), name = st.name.trim(), dest = clean(st.dest);
       if (!u) { toast(t('fetch.badUrl'), 'warn'); focus(el, '#fu-url'); return false; }
       if (!name || /[/\0]/.test(name)) { toast(t('fetch.badName'), 'warn'); focus(el, '#fu-name'); return false; }

@@ -141,7 +141,7 @@ function page(cx: number, cy: number) {
     + part('line', 2, pop(rect(x + w * 0.1, y + h * 0.56 - 3, w * 0.8, 10, 5, 'accent'), 'idle'));
 }
 
-export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet';
+export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet' | 'cloud';
 
 /** One end of a route, as a tile picture. */
 export function end(kind: End, n = 3) {
@@ -152,6 +152,7 @@ export function end(kind: End, n = 3) {
     case 'bin': return picture(BOX, part('bin-body', 1, kit('bin', 60, 50, 66, ['bin-body'])) + part('bin-lid', 2, `<g class="dg-lid">${kit('bin', 60, 50, 66, ['bin-lid'])}</g>`));
     case 'zip': return picture(BOX, part('zip', 1, kit('zip', 60, 48, 58)));
     case 'disk': return picture(BOX, part('disk', 1, kit('cylinder', 60, 48, 76)));
+    case 'cloud': return picture(BOX, part('cloud', 1, kit('cloud', 60, 50, 100)));
     case 'void': return picture(BOX, part('gone', 1, pop(badge(60, 48, 26, 'cross', 'stone'))) + part('sparks', 2, pop(glint(30, 26, 8) + glint(94, 22, 6) + glint(98, 74, 7) + glint(24, 72, 5), 'twinkle')));
   }
 }
