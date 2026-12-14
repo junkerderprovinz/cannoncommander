@@ -1,9 +1,10 @@
 // Dragging rows onto a folder, a tab, a piece of the path, the sidebar or the other panel copies them. Shift moves and
 // Alt links, and a badge at the pointer says which, following the keys while the drag goes on. A folder under the drag
-// only lights up as the target and never opens. Folders dropped on the shortcuts card become shortcuts, put between
-// two of them where they land on the edge of a row. Files dragged in from outside go to the upload. In the
-// desktop app they are files on the same computer instead: they go onto the folder under the pointer, and rows dragged
-// out of the window reach the desktop or any other program as the files themselves.
+// only lights up as the target and never opens. Folders dropped on the shortcuts card become shortcuts, put between two
+// of them where they land on the edge of a row, and a shortcut dragged along the card moves there. Files dragged in
+// from outside go to the upload. In the desktop app they are files on the same computer instead: they go onto the
+// folder under the pointer, and rows dragged out of the window reach the desktop or any other program as the files
+// themselves.
 import { tools } from '@/api/tools';
 import { run } from '@/core/actions';
 import { glyph } from '@/core/glyphs';
@@ -14,7 +15,7 @@ import { view } from '@/core/views';
 import { plural, t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
 import { useUser } from '@/stores/user';
-import { pinFolders } from './bookmarks';
+import { pinFolders, placeBookmark } from './bookmarks';
 import type { Entry } from './entries';
 import { inArchive, join, nativePath } from './paths';
 import { carriesLink, linkIn, saveLink } from './weblink';
@@ -54,6 +55,8 @@ const shellOf = () => window as unknown as { _wails?: WailsHooks; chrome?: { web
 export function installDragDrop() {
   const F = usePanels();
   let drag: Drag | null = null;
+  // The place of the shortcut that is being dragged to another spot in the card.
+  let shift: number | null = null;
   // A drag that just ended, for the drop of its own files that the window on Linux reports a moment later.
   let ended: { drag: Drag; at: number } | null = null;
   // Drops on Windows wait here for their paths, which come back from the window after the page passed it the files.
@@ -134,7 +137,15 @@ export function installDragDrop() {
     tgt.el.classList.add(look);
     tgt.line?.[0].classList.add(tgt.line[1]);
   }
+  // The pointer's half of a shortcut's row says whether the dragged one goes above it or below it.
+  function slot(el: Element, y: number) {
+    const row = el.closest?.('.bm-row');
+    if (!row) return null;
+    const r = row.getBoundingClientRect(), i = +row.querySelector<HTMLElement>('[data-bm]')!.dataset.bm!;
+    return y < r.top + r.height / 2 ? { row, at: i, side: 'pin-before' } : { row, at: i + 1, side: 'pin-after' };
+  }
   function endDrag() {
+    shift = null;
     if (drag && !drag.native) ended = { drag, at: Date.now() };
     drag = null;
     clearDrop();
@@ -143,6 +154,13 @@ export function installDragDrop() {
   const paths = (d: Drag) => d.items.map((k) => join(k.at || d.folder, k.name));
 
   document.addEventListener('dragstart', (e) => {
+    const pinned = (e.target as Element).closest?.('.bm-row');
+    if (pinned) {
+      shift = +pinned.querySelector<HTMLElement>('[data-bm]')!.dataset.bm!;
+      e.dataTransfer!.effectAllowed = 'move';
+      e.dataTransfer!.setData('text/plain', useUser().bookmarks[shift]!.path);
+      return;
+    }
     const row = (e.target as Element).closest?.<HTMLElement>('.row');
     const panelEl = row?.closest<HTMLElement>('.panel[data-panel]');
     if (!row || !panelEl || view.id !== 'files') return;
@@ -168,6 +186,15 @@ export function installDragDrop() {
     if (onDisk) e.dataTransfer!.setData('text/uri-list', paths(drag).map((p) => 'file://' + encodeURI(nativePath(p, false)).replace(/[?#]/g, encodeURIComponent)).join('\r\n'));
   });
   document.addEventListener('dragover', (e) => {
+    if (shift !== null) {
+      const s = slot(e.target as Element, e.clientY);
+      clearDrop();
+      if (!s) return;
+      e.preventDefault();
+      e.dataTransfer!.dropEffect = 'move';
+      s.row.classList.add(s.side);
+      return;
+    }
     const files = [...(e.dataTransfer?.types || [])].includes('Files');
     if (!drag && files && !host.desktop) {
       const list = (e.target as Element).closest?.('.list');
@@ -200,6 +227,14 @@ export function installDragDrop() {
   document.addEventListener('dragend', endDrag);
   document.addEventListener('drop', (e) => {
     clearDrop();
+    if (shift !== null) {
+      const from = shift, s = slot(e.target as Element, e.clientY);
+      shift = null;
+      if (!s) return;
+      e.preventDefault();
+      placeBookmark(from, s.at);
+      return;
+    }
     const files = e.dataTransfer?.files, shell = shellOf().chrome?.webview;
     if (host.desktop && !drag && files?.length && shell?.postMessageWithAdditionalObjects) {
       e.preventDefault();

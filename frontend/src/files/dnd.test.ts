@@ -283,6 +283,44 @@ describe('the shortcuts card', () => {
     expect(useUser().bookmarks).toHaveLength(2);
   });
 
+  it('moves a shortcut dragged onto the lower half of another below it', () => {
+    const { rows } = card();
+    rows[0]!.firstElementChild!.dispatchEvent(ev('dragstart', 20));
+    const over = ev('dragover', 70);
+    rows[1]!.firstElementChild!.dispatchEvent(over);
+    expect([over.defaultPrevented, over.dataTransfer.dropEffect, rows[1]!.classList.contains('pin-after')]).toEqual([true, 'move', true]);
+    rows[1]!.firstElementChild!.dispatchEvent(ev('drop', 70));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Texte', '/home/jdp/Musik']);
+    expect(document.querySelector('.pin-after')).toBeNull();
+  });
+
+  it('moves a shortcut dragged onto the upper half of another above it', () => {
+    const { rows } = card();
+    rows[1]!.firstElementChild!.dispatchEvent(ev('dragstart', 60));
+    rows[0]!.firstElementChild!.dispatchEvent(ev('dragover', 10));
+    expect(rows[0]!.classList.contains('pin-before')).toBe(true);
+    rows[0]!.firstElementChild!.dispatchEvent(ev('drop', 10));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Texte', '/home/jdp/Musik']);
+  });
+
+  it('keeps the order when a shortcut is dropped back beside itself', () => {
+    const { rows } = card();
+    rows[0]!.firstElementChild!.dispatchEvent(ev('dragstart', 20));
+    rows[1]!.firstElementChild!.dispatchEvent(ev('drop', 50));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte']);
+  });
+
+  it('copies nothing when a shortcut is dragged onto a folder', () => {
+    const { folder, rows } = card();
+    rows[0]!.firstElementChild!.dispatchEvent(ev('dragstart', 20));
+    const over = ev('dragover', 20);
+    folder.dispatchEvent(over);
+    expect([over.defaultPrevented, folder.classList.contains('drop')]).toEqual([false, false]);
+    folder.dispatchEvent(ev('drop', 20));
+    expect(moved).toEqual([]);
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte']);
+  });
+
   it('turns files away', () => {
     const { file, trash, pins } = card();
     file.dispatchEvent(ev('dragstart'));

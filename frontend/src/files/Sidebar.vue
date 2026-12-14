@@ -105,7 +105,7 @@ function addOrRestore(e: MouseEvent) {
       <button class="ptab add side-add" data-run="addBookmark" :data-tip="t(hiddenRows().length ? 'side.addOrRestore' : 'side.addBookmark')" @click="addOrRestore"><G n="IconAdd" /></button>
       <div id="shortcuts">
         <Render v-for="(row, k) in extend.sideTop" :key="'top' + k" :node="row()" />
-        <SidebarRow v-for="(s, i) in user.bookmarks" :key="s.path" class="bm-row" :label="s.name" :glyph="glyphComponent(s.g)" :active="cur === s.path" :data-go="s.path" :data-bm="i" @click="F.reach(s.path)" @contextmenu.prevent.stop="bookmarkMenu($event, s)">
+        <SidebarRow v-for="(s, i) in user.bookmarks" :key="s.path" class="bm-row" :label="s.name" :glyph="glyphComponent(s.g)" :active="cur === s.path" :data-go="s.path" :data-bm="i" draggable="true" @click="F.reach(s.path)" @contextmenu.prevent.stop="bookmarkMenu($event, s)">
           <template #after><button class="unpin" :data-unpin="i" :data-tip="t('side.unpin')" :aria-label="t('side.unpinLabel', { name: s.name })" @click.stop="unpin(s)"><G n="IconPin" /></button></template>
         </SidebarRow>
         <SidebarRow v-if="!isHidden('trash')" :label="t('side.trash')" :glyph="glyphComponent('IconTrash')" data-run="openTrash" @click="run('openTrash')"

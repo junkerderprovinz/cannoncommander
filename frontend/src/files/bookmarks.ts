@@ -56,6 +56,14 @@ export function moveBookmark(b: Bookmark, d: number) {
   save();
 }
 
+// The shortcut at from goes in before the one that stands at to.
+export function placeBookmark(from: number, to: number) {
+  const list = useUser().bookmarks, at = to > from ? to - 1 : to;
+  if (at === from) return;
+  list.splice(at, 0, list.splice(from, 1)[0]!);
+  save();
+}
+
 export function renameBookmark(b: Bookmark, name: string) {
   b.name = name;
   save();
