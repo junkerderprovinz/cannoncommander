@@ -637,6 +637,13 @@
       "paletteReset": "Réinitialiser la palette"
     },
     "list": {
+      "media": "Vidéos et images",
+      "thumbs": "Miniatures",
+      "thumbsTip": "Petites images des photos et vidéos dans l'aperçu. ffmpeg les crée en arrière-plan.",
+      "video": "Lire les vidéos dans le navigateur",
+      "videoTip": "Même des formats comme MKV. ffmpeg les convertit pendant la lecture, ce qui demande du temps de calcul.",
+      "ffmpegTip": "Fourni avec le conteneur.",
+      "ffmpegDesktopTip": "Fourni avec l'application.",
       "list": "Liste",
       "hidden": "Afficher les fichiers cachés",
       "hiddenTip": "Les fichiers dont le nom commence par un point, comme .DS_Store. Ctrl+H les affiche ou les masque aussi dans la liste.",
@@ -729,6 +736,7 @@
       "patternStar": "Une étoile ne fonctionne qu'au début ou à la fin d'un nom, comme *.tmp ou backup-*"
     },
     "remotes": {
+      "rcloneTip": "Monte les stockages distants. Le programme est fourni avec le conteneur.",
       "title": "Stockages distants",
       "add": "Ajouter un stockage distant",
       "edit": "Modifier le stockage distant",
@@ -1081,6 +1089,9 @@
       "readOnlySource": "Toute la source est en lecture seule."
     },
     "shares": {
+      "webdav": "Serveur WebDAV",
+      "webdavTip": "Permet de monter les fichiers comme un lecteur, dans l'Explorateur Windows ou une application mobile par exemple. Les mêmes utilisateurs et règles s'appliquent.",
+      "address": "Adresse",
       "title": "Partages",
       "share": "Partage",
       "none": "Aucun partage. Vous pouvez partager via Fichier, Partager.",
@@ -1176,24 +1187,7 @@
       "rejected": "Refusé",
       "wantsSecret": "Le serveur répond, mais demande la clé JWT",
       "unreachable": "Aucun serveur Office ne répond à cette adresse",
-      "media": "Vidéos et images",
-      "thumbs": "Miniatures",
-      "thumbsTip": "Petites images des photos et vidéos dans l'aperçu. ffmpeg les crée en arrière-plan.",
-      "video": "Lire les vidéos dans le navigateur",
-      "videoTip": "Même des formats comme MKV. ffmpeg les convertit pendant la lecture, ce qui demande du temps de calcul.",
-      "ffmpegTip": "Fourni avec le conteneur.",
-      "ffmpegDesktopTip": "Fourni avec l'application.",
-      "webdavRclone": "WebDAV et rclone",
-      "webdav": "Serveur WebDAV",
-      "webdavTip": "Permet de monter les fichiers comme un lecteur, dans l'Explorateur Windows ou une application mobile par exemple. Les mêmes utilisateurs et règles s'appliquent.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal dans le navigateur",
-      "terminalTip": "Les admins y ouvrent un shell dans le dossier qu'ils regardent, aussi en tapant cmd ou bash dans la barre de chemin. Il tourne dans le conteneur avec les droits de CannonCommander. Qui l'ouvre peut faire sur le serveur tout ce que CannonCommander a le droit de faire.",
       "address": "Adresse",
-      "rcloneTip": "Monte les stockages distants. Le programme est fourni avec le conteneur.",
-      "rcloneDesktopTip": "Monte les stockages distants. Installez rclone sur votre ordinateur et CannonCommander le trouvera au prochain démarrage.",
-      "terminalDesktop": "Le terminal de votre ordinateur",
-      "terminalDesktopTip": "Tapez par exemple terminal, cmd ou powershell dans le champ du chemin et appuyez sur Entrée. Le terminal de votre ordinateur s'ouvre alors dans le dossier que vous regardez.",
       "notFound": "Introuvable",
       "checking": "Recherche en cours",
       "kept": "Enregistré",
@@ -1227,6 +1221,11 @@
       "macosSub": "Apple et Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal dans le navigateur",
+      "terminalTip": "Les admins y ouvrent un shell dans le dossier qu'ils regardent, aussi en tapant cmd ou bash dans la barre de chemin. Il tourne dans le conteneur avec les droits de CannonCommander. Qui l'ouvre peut faire sur le serveur tout ce que CannonCommander a le droit de faire.",
+      "terminalDesktop": "Le terminal de votre ordinateur",
+      "terminalDesktopTip": "Tapez par exemple terminal, cmd ou powershell dans le champ du chemin et appuyez sur Entrée. Le terminal de votre ordinateur s'ouvre alors dans le dossier que vous regardez.",
       "autoUpdateTip": "Un conteneur ne peut pas se remplacer lui-même de l'intérieur. Mettez-le plutôt à jour sur Unraid dans l'onglet Docker, avec docker pull ou avec Watchtower.",
       "autoUpdateFlatpakTip": "Le Flatpak reçoit ses mises à jour de la logithèque ou avec flatpak update.",
       "backup": "Sauvegarder les réglages",

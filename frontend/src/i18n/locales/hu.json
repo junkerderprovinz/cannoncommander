@@ -601,6 +601,13 @@
       "paletteReset": "Színpaletta visszaállítása"
     },
     "list": {
+      "media": "Videók és képek",
+      "thumbs": "Bélyegképek",
+      "thumbsTip": "Kis képek a fotókhoz és videókhoz az előnézetben. Az ffmpeg készíti őket a háttérben.",
+      "video": "Videók lejátszása a böngészőben",
+      "videoTip": "Olyan formátumok is, mint az MKV. Az ffmpeg ehhez lejátszás közben átalakítja őket, ami számítási időbe kerül.",
+      "ffmpegTip": "A konténer része.",
+      "ffmpegDesktopTip": "Az alkalmazással érkezik.",
       "list": "Lista",
       "hidden": "Rejtett fájlok megjelenítése",
       "hiddenTip": "Ponttal kezdődő nevű fájlok, például .DS_Store. A Ctrl+H a listában is ki-be kapcsolja őket.",
@@ -690,6 +697,7 @@
       "patternStar": "Csillag csak a név elején vagy végén állhat, például *.tmp vagy backup-*"
     },
     "remotes": {
+      "rcloneTip": "Csatolja a távoli célokat. A program a konténer része.",
       "title": "Távoli célok",
       "add": "Távoli cél hozzáadása",
       "edit": "Távoli cél szerkesztése",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "A teljes forrás Csak olvasható."
     },
     "shares": {
+      "webdav": "WebDAV-szerver",
+      "webdavTip": "Ezzel meghajtóként csatolhatja a fájlokat, például a Windows Intézőben vagy egy telefonos alkalmazásban. Ugyanazok a felhasználók és szabályok érvényesek.",
+      "address": "Cím",
       "title": "Megosztások",
       "share": "Megosztás",
       "none": "Nincsenek megosztások. Megosztani a Fájl, Megosztás menüben lehet.",
@@ -1131,24 +1142,7 @@
       "rejected": "Elutasítva",
       "wantsSecret": "A szerver válaszol, de JWT-kulcsot kér",
       "unreachable": "Ezen a címen nem válaszol Office-szerver",
-      "media": "Videók és képek",
-      "thumbs": "Bélyegképek",
-      "thumbsTip": "Kis képek a fotókhoz és videókhoz az előnézetben. Az ffmpeg készíti őket a háttérben.",
-      "video": "Videók lejátszása a böngészőben",
-      "videoTip": "Olyan formátumok is, mint az MKV. Az ffmpeg ehhez lejátszás közben átalakítja őket, ami számítási időbe kerül.",
-      "ffmpegTip": "A konténer része.",
-      "ffmpegDesktopTip": "Az alkalmazással érkezik.",
-      "webdavRclone": "WebDAV és rclone",
-      "webdav": "WebDAV-szerver",
-      "webdavTip": "Ezzel meghajtóként csatolhatja a fájlokat, például a Windows Intézőben vagy egy telefonos alkalmazásban. Ugyanazok a felhasználók és szabályok érvényesek.",
-      "terminalCard": "Terminál",
-      "terminal": "Terminál a böngészőben",
-      "terminalTip": "Ezzel a rendszergazdák parancsértelmezőt nyitnak abban a mappában, amelyet éppen néznek, akkor is, ha az útvonalsorba cmd vagy bash kerül. A konténerben fut a CannonCommander jogaival. Aki megnyitja, mindent megtehet a szerveren, amit a CannonCommander megtehet.",
       "address": "Cím",
-      "rcloneTip": "Csatolja a távoli célokat. A program a konténer része.",
-      "rcloneDesktopTip": "Felcsatolja a távoli célokat. Telepítsd az rclone-t a számítógépedre, és a CannonCommander a következő indításkor megtalálja.",
-      "terminalDesktop": "A számítógéped terminálja",
-      "terminalDesktopTip": "Írd be például a terminal, cmd vagy powershell szót az útvonal mezőbe, és nyomj Entert. Ekkor a számítógéped terminálja abban a mappában nyílik meg, amelyet éppen nézel.",
       "notFound": "Nem található",
       "checking": "Keresés",
       "kept": "Mentve",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple és Intel"
     },
     "app": {
+      "terminalCard": "Terminál",
+      "terminal": "Terminál a böngészőben",
+      "terminalTip": "Ezzel a rendszergazdák parancsértelmezőt nyitnak abban a mappában, amelyet éppen néznek, akkor is, ha az útvonalsorba cmd vagy bash kerül. A konténerben fut a CannonCommander jogaival. Aki megnyitja, mindent megtehet a szerveren, amit a CannonCommander megtehet.",
+      "terminalDesktop": "A számítógéped terminálja",
+      "terminalDesktopTip": "Írd be például a terminal, cmd vagy powershell szót az útvonal mezőbe, és nyomj Entert. Ekkor a számítógéped terminálja abban a mappában nyílik meg, amelyet éppen nézel.",
       "autoUpdateTip": "Egy konténer nem tudja belülről lecserélni önmagát. Frissítse inkább az Unraidben a Docker lapon, docker pull paranccsal vagy Watchtowerrel.",
       "autoUpdateFlatpakTip": "A Flatpak a szoftverközpontból vagy a flatpak update paranccsal kapja a frissítéseit.",
       "backup": "Beállítások mentése",

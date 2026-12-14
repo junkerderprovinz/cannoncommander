@@ -637,6 +637,13 @@
       "paletteReset": "Restableix la paleta"
     },
     "list": {
+      "media": "Vídeos i imatges",
+      "thumbs": "Miniatures",
+      "thumbsTip": "Imatges petites de fotos i vídeos a la previsualització. L'ffmpeg les genera en segon pla.",
+      "video": "Reprodueix vídeos al navegador",
+      "videoTip": "També formats com MKV. L'ffmpeg els converteix mentre es reprodueixen, cosa que costa temps de càlcul.",
+      "ffmpegTip": "Ve amb el contenidor.",
+      "ffmpegDesktopTip": "Ve amb l'aplicació.",
       "list": "Llista",
       "hidden": "Mostra els fitxers ocults",
       "hiddenTip": "Fitxers el nom dels quals comença amb un punt, com .DS_Store. Ctrl+H també els mostra o amaga a la llista.",
@@ -729,6 +736,7 @@
       "patternStar": "L'asterisc només funciona al principi o al final d'un nom, com *.tmp o backup-*"
     },
     "remotes": {
+      "rcloneTip": "Munta els remots. El programa ve amb el contenidor.",
       "title": "Remots",
       "add": "Afegeix un remot",
       "edit": "Edita el remot",
@@ -1081,6 +1089,9 @@
       "readOnlySource": "Tot l'origen està en només lectura."
     },
     "shares": {
+      "webdav": "Servidor WebDAV",
+      "webdavTip": "Us permet connectar els fitxers com una unitat, per exemple a l'Explorador del Windows o en una aplicació del mòbil. S'apliquen els mateixos usuaris i regles.",
+      "address": "Adreça",
       "title": "Comparticions",
       "share": "Compartició",
       "none": "No hi ha comparticions. Podeu compartir des de Fitxer, Comparteix.",
@@ -1176,24 +1187,7 @@
       "rejected": "Rebutjat",
       "wantsSecret": "El servidor respon, però demana la clau JWT",
       "unreachable": "No respon cap servidor Office en aquesta adreça",
-      "media": "Vídeos i imatges",
-      "thumbs": "Miniatures",
-      "thumbsTip": "Imatges petites de fotos i vídeos a la previsualització. L'ffmpeg les genera en segon pla.",
-      "video": "Reprodueix vídeos al navegador",
-      "videoTip": "També formats com MKV. L'ffmpeg els converteix mentre es reprodueixen, cosa que costa temps de càlcul.",
-      "ffmpegTip": "Ve amb el contenidor.",
-      "ffmpegDesktopTip": "Ve amb l'aplicació.",
-      "webdavRclone": "WebDAV i rclone",
-      "webdav": "Servidor WebDAV",
-      "webdavTip": "Us permet connectar els fitxers com una unitat, per exemple a l'Explorador del Windows o en una aplicació del mòbil. S'apliquen els mateixos usuaris i regles.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal al navegador",
-      "terminalTip": "Els administradors hi obren un intèrpret d'ordres a la carpeta que estan mirant, també escrivint cmd o bash a la barra del camí. S'executa al contenidor amb els permisos de CannonCommander. Qui l'obre pot fer al servidor tot el que pot fer CannonCommander.",
       "address": "Adreça",
-      "rcloneTip": "Munta els remots. El programa ve amb el contenidor.",
-      "rcloneDesktopTip": "Munta els remots. Instal·la rclone al teu ordinador i CannonCommander el trobarà en la propera arrencada.",
-      "terminalDesktop": "El terminal del teu ordinador",
-      "terminalDesktopTip": "Escriu per exemple terminal, cmd o powershell al camp del camí i prem Enter. Aleshores s'obre el terminal del teu ordinador a la carpeta que estàs mirant.",
       "notFound": "No s'ha trobat",
       "checking": "S'està cercant",
       "kept": "Desat",
@@ -1227,6 +1221,11 @@
       "macosSub": "Apple i Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal al navegador",
+      "terminalTip": "Els administradors hi obren un intèrpret d'ordres a la carpeta que estan mirant, també escrivint cmd o bash a la barra del camí. S'executa al contenidor amb els permisos de CannonCommander. Qui l'obre pot fer al servidor tot el que pot fer CannonCommander.",
+      "terminalDesktop": "El terminal del teu ordinador",
+      "terminalDesktopTip": "Escriu per exemple terminal, cmd o powershell al camp del camí i prem Enter. Aleshores s'obre el terminal del teu ordinador a la carpeta que estàs mirant.",
       "autoUpdateTip": "Un contenidor no es pot reemplaçar a si mateix des de dins. Actualitzeu-lo a l'Unraid, a la pestanya Docker, amb docker pull o amb Watchtower.",
       "autoUpdateFlatpakTip": "El Flatpak rep les actualitzacions del centre de programari o amb flatpak update.",
       "backup": "Còpia de seguretat de la configuració",

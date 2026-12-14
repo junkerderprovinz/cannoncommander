@@ -565,6 +565,13 @@
       "paletteReset": "Đặt lại bảng màu"
     },
     "list": {
+      "media": "Video và hình ảnh",
+      "thumbs": "Ảnh thu nhỏ",
+      "thumbsTip": "Ảnh nhỏ cho ảnh chụp và video trong bản xem trước. ffmpeg tạo chúng trong nền.",
+      "video": "Phát video trong trình duyệt",
+      "videoTip": "Cả định dạng như MKV. ffmpeg chuyển đổi chúng trong lúc phát, việc này tốn sức xử lý.",
+      "ffmpegTip": "Có sẵn trong container.",
+      "ffmpegDesktopTip": "Đi kèm với ứng dụng.",
       "list": "Danh sách",
       "hidden": "Hiện tệp ẩn",
       "hiddenTip": "Tệp có tên bắt đầu bằng dấu chấm, ví dụ .DS_Store. Ctrl+H cũng bật tắt chúng ngay trong danh sách.",
@@ -651,6 +658,7 @@
       "patternStar": "Dấu sao chỉ dùng được ở đầu hoặc cuối tên, ví dụ *.tmp hoặc backup-*"
     },
     "remotes": {
+      "rcloneTip": "Gắn kết các đích từ xa. Chương trình có sẵn trong container.",
       "title": "Đích từ xa",
       "add": "Thêm đích từ xa",
       "edit": "Sửa đích từ xa",
@@ -997,6 +1005,9 @@
       "readOnlySource": "Toàn bộ nguồn đang ở chế độ chỉ đọc."
     },
     "shares": {
+      "webdav": "Máy chủ WebDAV",
+      "webdavTip": "Cho phép gắn các tệp thành ổ đĩa, ví dụ trong File Explorer của Windows hoặc một ứng dụng điện thoại. Áp dụng cùng người dùng và quy tắc.",
+      "address": "Địa chỉ",
       "title": "Chia sẻ",
       "share": "Chia sẻ",
       "none": "Chưa có chia sẻ nào. Bạn có thể chia sẻ qua Tệp, Chia sẻ.",
@@ -1086,24 +1097,7 @@
       "rejected": "Bị từ chối",
       "wantsSecret": "Máy chủ có phản hồi nhưng cần khóa JWT",
       "unreachable": "Không có máy chủ Office nào phản hồi ở địa chỉ này",
-      "media": "Video và hình ảnh",
-      "thumbs": "Ảnh thu nhỏ",
-      "thumbsTip": "Ảnh nhỏ cho ảnh chụp và video trong bản xem trước. ffmpeg tạo chúng trong nền.",
-      "video": "Phát video trong trình duyệt",
-      "videoTip": "Cả định dạng như MKV. ffmpeg chuyển đổi chúng trong lúc phát, việc này tốn sức xử lý.",
-      "ffmpegTip": "Có sẵn trong container.",
-      "ffmpegDesktopTip": "Đi kèm với ứng dụng.",
-      "webdavRclone": "WebDAV và rclone",
-      "webdav": "Máy chủ WebDAV",
-      "webdavTip": "Cho phép gắn các tệp thành ổ đĩa, ví dụ trong File Explorer của Windows hoặc một ứng dụng điện thoại. Áp dụng cùng người dùng và quy tắc.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal trong trình duyệt",
-      "terminalTip": "Quản trị viên dùng nó để mở shell trong thư mục đang xem, gõ cmd hoặc bash vào dòng đường dẫn cũng được. Shell chạy trong container với quyền của CannonCommander. Ai mở nó thì làm được mọi việc trên máy chủ mà CannonCommander được phép làm.",
       "address": "Địa chỉ",
-      "rcloneTip": "Gắn kết các đích từ xa. Chương trình có sẵn trong container.",
-      "rcloneDesktopTip": "Gắn các đích từ xa. Cài rclone trên máy tính của bạn, CannonCommander sẽ tìm thấy nó ở lần khởi động tiếp theo.",
-      "terminalDesktop": "Terminal của máy tính bạn",
-      "terminalDesktopTip": "Gõ ví dụ terminal, cmd hoặc powershell vào ô đường dẫn rồi nhấn Enter. Terminal của máy tính bạn sẽ mở trong thư mục bạn đang xem.",
       "notFound": "Không tìm thấy",
       "checking": "Đang tìm",
       "kept": "Đã lưu",
@@ -1137,6 +1131,11 @@
       "macosSub": "Apple và Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal trong trình duyệt",
+      "terminalTip": "Quản trị viên dùng nó để mở shell trong thư mục đang xem, gõ cmd hoặc bash vào dòng đường dẫn cũng được. Shell chạy trong container với quyền của CannonCommander. Ai mở nó thì làm được mọi việc trên máy chủ mà CannonCommander được phép làm.",
+      "terminalDesktop": "Terminal của máy tính bạn",
+      "terminalDesktopTip": "Gõ ví dụ terminal, cmd hoặc powershell vào ô đường dẫn rồi nhấn Enter. Terminal của máy tính bạn sẽ mở trong thư mục bạn đang xem.",
       "autoUpdateTip": "Một container không thể tự thay thế chính nó từ bên trong. Thay vào đó, hãy cập nhật nó trên Unraid trong thẻ Docker, bằng docker pull hoặc bằng Watchtower.",
       "autoUpdateFlatpakTip": "Bản Flatpak nhận bản cập nhật từ trung tâm phần mềm hoặc qua flatpak update.",
       "backup": "Sao lưu cài đặt",

@@ -565,6 +565,13 @@
       "paletteReset": "重置调色板"
     },
     "list": {
+      "media": "视频和图片",
+      "thumbs": "缩略图",
+      "thumbsTip": "预览中照片和视频的小图。由 ffmpeg 在后台生成。",
+      "video": "在浏览器中播放视频",
+      "videoTip": "包括 MKV 等格式。ffmpeg 会在播放时转码，这会占用计算资源。",
+      "ffmpegTip": "已包含在容器中。",
+      "ffmpegDesktopTip": "已包含在应用中。",
       "list": "列表",
       "hidden": "显示隐藏文件",
       "hiddenTip": "名称以句点开头的文件，例如 .DS_Store。在列表中按 Ctrl+H 也能切换。",
@@ -651,6 +658,7 @@
       "patternStar": "星号只能用在名称的开头或结尾，例如 *.tmp 或 backup-*"
     },
     "remotes": {
+      "rcloneTip": "用于挂载远程存储。该程序已包含在容器中。",
       "title": "远程存储",
       "add": "添加远程存储",
       "edit": "编辑远程存储",
@@ -997,6 +1005,9 @@
       "readOnlySource": "整个源都设为只读。"
     },
     "shares": {
+      "webdav": "WebDAV 服务器",
+      "webdavTip": "可以把文件挂载为驱动器，例如在 Windows 资源管理器或手机应用中。适用相同的用户和规则。",
+      "address": "地址",
       "title": "分享",
       "share": "分享",
       "none": "还没有分享。你可以通过“文件 > 分享”来分享。",
@@ -1086,24 +1097,7 @@
       "rejected": "被拒绝",
       "wantsSecret": "服务器有响应，但需要 JWT 密钥",
       "unreachable": "这个地址上没有 Office 服务器响应",
-      "media": "视频和图片",
-      "thumbs": "缩略图",
-      "thumbsTip": "预览中照片和视频的小图。由 ffmpeg 在后台生成。",
-      "video": "在浏览器中播放视频",
-      "videoTip": "包括 MKV 等格式。ffmpeg 会在播放时转码，这会占用计算资源。",
-      "ffmpegTip": "已包含在容器中。",
-      "ffmpegDesktopTip": "已包含在应用中。",
-      "webdavRclone": "WebDAV 和 rclone",
-      "webdav": "WebDAV 服务器",
-      "webdavTip": "可以把文件挂载为驱动器，例如在 Windows 资源管理器或手机应用中。适用相同的用户和规则。",
-      "terminalCard": "终端",
-      "terminal": "浏览器中的终端",
-      "terminalTip": "管理员可以在正在查看的文件夹中打开一个 shell，也可以在路径栏输入 cmd 或 bash 打开。它在容器中以 CannonCommander 的权限运行。打开它的人可以在服务器上做 CannonCommander 能做的一切。",
       "address": "地址",
-      "rcloneTip": "用于挂载远程存储。该程序已包含在容器中。",
-      "rcloneDesktopTip": "挂载远程存储。在你的电脑上安装 rclone，CannonCommander 下次启动时就会找到它。",
-      "terminalDesktop": "你电脑的终端",
-      "terminalDesktopTip": "在路径栏输入 terminal、cmd 或 powershell 等并按 Enter，你电脑的终端就会在你正在看的文件夹中打开。",
       "notFound": "未找到",
       "checking": "正在查找",
       "kept": "已保存",
@@ -1137,6 +1131,11 @@
       "macosSub": "Apple 和 Intel"
     },
     "app": {
+      "terminalCard": "终端",
+      "terminal": "浏览器中的终端",
+      "terminalTip": "管理员可以在正在查看的文件夹中打开一个 shell，也可以在路径栏输入 cmd 或 bash 打开。它在容器中以 CannonCommander 的权限运行。打开它的人可以在服务器上做 CannonCommander 能做的一切。",
+      "terminalDesktop": "你电脑的终端",
+      "terminalDesktopTip": "在路径栏输入 terminal、cmd 或 powershell 等并按 Enter，你电脑的终端就会在你正在看的文件夹中打开。",
       "autoUpdateTip": "容器无法从内部替换自己。请改为在 Unraid 的 Docker 标签页中、用 docker pull 或用 Watchtower 来更新。",
       "autoUpdateFlatpakTip": "Flatpak 版通过软件中心或 flatpak update 获取更新。",
       "backup": "备份设置",

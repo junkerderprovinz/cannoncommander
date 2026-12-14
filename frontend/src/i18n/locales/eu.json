@@ -601,6 +601,13 @@
       "paletteReset": "Berrezarri kolore-paleta"
     },
     "list": {
+      "media": "Bideoak eta irudiak",
+      "thumbs": "Koadro txikiak",
+      "thumbsTip": "Argazki eta bideoen irudi txikiak aurrebistan. ffmpeg-ek atzeko planoan sortzen ditu.",
+      "video": "Erreproduzitu bideoak nabigatzailean",
+      "videoTip": "MKV bezalako formatuak ere bai. ffmpeg-ek erreproduzitu bitartean bihurtzen ditu, eta horrek konputazio-denbora behar du.",
+      "ffmpegTip": "Edukiontzian dator.",
+      "ffmpegDesktopTip": "Aplikazioarekin dator.",
       "list": "Zerrenda",
       "hidden": "Erakutsi ezkutuko fitxategiak",
       "hiddenTip": "Izena puntu batekin hasten duten fitxategiak, adibidez .DS_Store. Ctrl+H-k zerrendan ere aktibatzen eta desaktibatzen ditu.",
@@ -690,6 +697,7 @@
       "patternStar": "Izartxoa izen baten hasieran edo amaieran bakarrik erabil daiteke, adibidez *.tmp edo backup-*"
     },
     "remotes": {
+      "rcloneTip": "Urrunekoak muntatzen ditu. Programa edukiontzian dator.",
       "title": "Urrunekoak",
       "add": "Gehitu urrunekoa",
       "edit": "Editatu urrunekoa",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "Iturburu osoa irakurtzeko soilik dago."
     },
     "shares": {
+      "webdav": "WebDAV zerbitzaria",
+      "webdavTip": "Fitxategiak unitate gisa muntatzeko aukera ematen du, adibidez Windows-eko Fitxategi-arakatzailean edo mugikorreko aplikazio batean. Erabiltzaile eta arau berek balio dute.",
+      "address": "Helbidea",
       "title": "Partekatzeak",
       "share": "Partekatzea",
       "none": "Ez dago partekatzerik. Fitxategia, Partekatu menutik parteka dezakezu.",
@@ -1131,24 +1142,7 @@
       "rejected": "Baztertuta",
       "wantsSecret": "Zerbitzariak erantzuten du, baina JWT gakoa nahi du",
       "unreachable": "Helbide honetan ez du Office zerbitzaririk erantzuten",
-      "media": "Bideoak eta irudiak",
-      "thumbs": "Koadro txikiak",
-      "thumbsTip": "Argazki eta bideoen irudi txikiak aurrebistan. ffmpeg-ek atzeko planoan sortzen ditu.",
-      "video": "Erreproduzitu bideoak nabigatzailean",
-      "videoTip": "MKV bezalako formatuak ere bai. ffmpeg-ek erreproduzitu bitartean bihurtzen ditu, eta horrek konputazio-denbora behar du.",
-      "ffmpegTip": "Edukiontzian dator.",
-      "ffmpegDesktopTip": "Aplikazioarekin dator.",
-      "webdavRclone": "WebDAV eta rclone",
-      "webdav": "WebDAV zerbitzaria",
-      "webdavTip": "Fitxategiak unitate gisa muntatzeko aukera ematen du, adibidez Windows-eko Fitxategi-arakatzailean edo mugikorreko aplikazio batean. Erabiltzaile eta arau berek balio dute.",
-      "terminalCard": "Terminala",
-      "terminal": "Terminala nabigatzailean",
-      "terminalTip": "Administratzaileek shell bat irekitzen dute ikusten ari diren karpetan, baita bide-barran cmd edo bash idatzita ere. Edukiontzian exekutatzen da, CannonCommander-en baimenekin. Irekitzen duenak CannonCommander-ek egin dezakeen guztia egin dezake zerbitzarian.",
       "address": "Helbidea",
-      "rcloneTip": "Urrunekoak muntatzen ditu. Programa edukiontzian dator.",
-      "rcloneDesktopTip": "Urrunekoak muntatzen ditu. Instalatu rclone zure ordenagailuan eta CannonCommanderrek hurrengo abiaraztean aurkituko du.",
-      "terminalDesktop": "Zure ordenagailuko terminala",
-      "terminalDesktopTip": "Idatzi adibidez terminal, cmd edo powershell bide-eremuan eta sakatu Enter. Orduan zure ordenagailuko terminala irekiko da ikusten ari zaren karpetan.",
       "notFound": "Ez da aurkitu",
       "checking": "Bilatzen",
       "kept": "Gordeta",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple eta Intel"
     },
     "app": {
+      "terminalCard": "Terminala",
+      "terminal": "Terminala nabigatzailean",
+      "terminalTip": "Administratzaileek shell bat irekitzen dute ikusten ari diren karpetan, baita bide-barran cmd edo bash idatzita ere. Edukiontzian exekutatzen da, CannonCommander-en baimenekin. Irekitzen duenak CannonCommander-ek egin dezakeen guztia egin dezake zerbitzarian.",
+      "terminalDesktop": "Zure ordenagailuko terminala",
+      "terminalDesktopTip": "Idatzi adibidez terminal, cmd edo powershell bide-eremuan eta sakatu Enter. Orduan zure ordenagailuko terminala irekiko da ikusten ari zaren karpetan.",
       "autoUpdateTip": "Edukiontzi batek ezin du bere burua barrutik ordezkatu. Eguneratu Unraid-en Docker fitxan, docker pull bidez edo Watchtower bidez.",
       "autoUpdateFlatpakTip": "Flatpak-ak software-zentrotik edo flatpak update bidez jasotzen ditu eguneraketak.",
       "backup": "Ezarpenen babeskopia",

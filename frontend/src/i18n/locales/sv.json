@@ -601,6 +601,13 @@
       "paletteReset": "Återställ färgpaletten"
     },
     "list": {
+      "media": "Video och bilder",
+      "thumbs": "Miniatyrer",
+      "thumbsTip": "Små bilder för foton och video i förhandsgranskningen. ffmpeg skapar dem i bakgrunden.",
+      "video": "Spela upp video i webbläsaren",
+      "videoTip": "Även format som MKV. ffmpeg konverterar dem medan de spelas, det kostar processorkraft.",
+      "ffmpegTip": "Ingår i containern.",
+      "ffmpegDesktopTip": "Följer med appen.",
       "list": "Lista",
       "hidden": "Visa dolda filer",
       "hiddenTip": "Filer vars namn börjar med en punkt, till exempel .DS_Store. Ctrl+H växlar dem också i listan.",
@@ -690,6 +697,7 @@
       "patternStar": "En stjärna fungerar bara i början eller slutet av ett namn, till exempel *.tmp eller backup-*"
     },
     "remotes": {
+      "rcloneTip": "Monterar fjärrmålen. Programmet ingår i containern.",
       "title": "Fjärrmål",
       "add": "Lägg till fjärrmål",
       "edit": "Redigera fjärrmål",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "Hela källan är skrivskyddad."
     },
     "shares": {
+      "webdav": "WebDAV-server",
+      "webdavTip": "Gör att du kan ansluta filerna som en enhet, till exempel i Utforskaren i Windows eller i en mobilapp. Samma användare och regler gäller.",
+      "address": "Adress",
       "title": "Delningar",
       "share": "Delning",
       "none": "Inga delningar. Du kan dela via Arkiv, Dela.",
@@ -1131,24 +1142,7 @@
       "rejected": "Avvisad",
       "wantsSecret": "Servern svarar men vill ha JWT-hemligheten",
       "unreachable": "Ingen Office-server svarar på den här adressen",
-      "media": "Video och bilder",
-      "thumbs": "Miniatyrer",
-      "thumbsTip": "Små bilder för foton och video i förhandsgranskningen. ffmpeg skapar dem i bakgrunden.",
-      "video": "Spela upp video i webbläsaren",
-      "videoTip": "Även format som MKV. ffmpeg konverterar dem medan de spelas, det kostar processorkraft.",
-      "ffmpegTip": "Ingår i containern.",
-      "ffmpegDesktopTip": "Följer med appen.",
-      "webdavRclone": "WebDAV och rclone",
-      "webdav": "WebDAV-server",
-      "webdavTip": "Gör att du kan ansluta filerna som en enhet, till exempel i Utforskaren i Windows eller i en mobilapp. Samma användare och regler gäller.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal i webbläsaren",
-      "terminalTip": "Med den öppnar admins ett skal i mappen de tittar på, även genom att skriva cmd eller bash i sökvägsraden. Det körs i containern med CannonCommanders rättigheter. Den som öppnar det kan göra allt på servern som CannonCommander får göra.",
       "address": "Adress",
-      "rcloneTip": "Monterar fjärrmålen. Programmet ingår i containern.",
-      "rcloneDesktopTip": "Monterar fjärrmålen. Installera rclone på din dator, så hittar CannonCommander det vid nästa start.",
-      "terminalDesktop": "Din dators terminal",
-      "terminalDesktopTip": "Skriv till exempel terminal, cmd eller powershell i sökvägsfältet och tryck Enter. Då öppnas din dators terminal i mappen du tittar på.",
       "notFound": "Hittades inte",
       "checking": "Söker",
       "kept": "Sparat",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple och Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal i webbläsaren",
+      "terminalTip": "Med den öppnar admins ett skal i mappen de tittar på, även genom att skriva cmd eller bash i sökvägsraden. Det körs i containern med CannonCommanders rättigheter. Den som öppnar det kan göra allt på servern som CannonCommander får göra.",
+      "terminalDesktop": "Din dators terminal",
+      "terminalDesktopTip": "Skriv till exempel terminal, cmd eller powershell i sökvägsfältet och tryck Enter. Då öppnas din dators terminal i mappen du tittar på.",
       "autoUpdateTip": "En container kan inte ersätta sig själv inifrån. Uppdatera den i stället i Unraid under fliken Docker, med docker pull eller med Watchtower.",
       "autoUpdateFlatpakTip": "Flatpaken får sina uppdateringar från programcentret eller med flatpak update.",
       "backup": "Säkerhetskopiera inställningarna",

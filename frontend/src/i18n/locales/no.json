@@ -601,6 +601,13 @@
       "paletteReset": "Tilbakestill fargepaletten"
     },
     "list": {
+      "media": "Video og bilder",
+      "thumbs": "Miniatyrbilder",
+      "thumbsTip": "Små bilder for foto og video i forhåndsvisningen. ffmpeg lager dem i bakgrunnen.",
+      "video": "Spill av video i nettleseren",
+      "videoTip": "Også formater som MKV. ffmpeg konverterer dem mens de spilles av, det koster regnekraft.",
+      "ffmpegTip": "Følger med containeren.",
+      "ffmpegDesktopTip": "Følger med appen.",
       "list": "Liste",
       "hidden": "Vis skjulte filer",
       "hiddenTip": "Filer med navn som begynner med punktum, for eksempel .DS_Store. Ctrl+H slår dem også av og på i listen.",
@@ -690,6 +697,7 @@
       "patternStar": "En stjerne fungerer bare i starten eller slutten av et navn, for eksempel *.tmp eller backup-*"
     },
     "remotes": {
+      "rcloneTip": "Monterer de eksterne målene. Programmet følger med containeren.",
       "title": "Eksterne mål",
       "add": "Legg til eksternt mål",
       "edit": "Rediger eksternt mål",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "Hele kilden er skrivebeskyttet."
     },
     "shares": {
+      "webdav": "WebDAV-server",
+      "webdavTip": "Lar deg koble til filene som en stasjon, for eksempel i Windows Utforsker eller i en mobilapp. De samme brukerne og reglene gjelder.",
+      "address": "Adresse",
       "title": "Delinger",
       "share": "Deling",
       "none": "Ingen delinger. Du kan dele via Fil, Del.",
@@ -1131,24 +1142,7 @@
       "rejected": "Avvist",
       "wantsSecret": "Serveren svarer, men vil ha JWT-hemmeligheten",
       "unreachable": "Ingen Office-server svarer på denne adressen",
-      "media": "Video og bilder",
-      "thumbs": "Miniatyrbilder",
-      "thumbsTip": "Små bilder for foto og video i forhåndsvisningen. ffmpeg lager dem i bakgrunnen.",
-      "video": "Spill av video i nettleseren",
-      "videoTip": "Også formater som MKV. ffmpeg konverterer dem mens de spilles av, det koster regnekraft.",
-      "ffmpegTip": "Følger med containeren.",
-      "ffmpegDesktopTip": "Følger med appen.",
-      "webdavRclone": "WebDAV og rclone",
-      "webdav": "WebDAV-server",
-      "webdavTip": "Lar deg koble til filene som en stasjon, for eksempel i Windows Utforsker eller i en mobilapp. De samme brukerne og reglene gjelder.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal i nettleseren",
-      "terminalTip": "Med den åpner administratorer et skall i mappen de ser på, også ved å skrive cmd eller bash i stilinjen. Det kjører i containeren med CannonCommanders rettigheter. Den som åpner det, kan gjøre alt på serveren som CannonCommander har lov til.",
       "address": "Adresse",
-      "rcloneTip": "Monterer de eksterne målene. Programmet følger med containeren.",
-      "rcloneDesktopTip": "Monterer de eksterne målene. Installer rclone på datamaskinen din, så finner CannonCommander det ved neste oppstart.",
-      "terminalDesktop": "Terminalen på datamaskinen din",
-      "terminalDesktopTip": "Skriv for eksempel terminal, cmd eller powershell i stifeltet og trykk Enter. Da åpnes terminalen på datamaskinen din i mappen du ser på.",
       "notFound": "Ikke funnet",
       "checking": "Søker",
       "kept": "Lagret",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple og Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal i nettleseren",
+      "terminalTip": "Med den åpner administratorer et skall i mappen de ser på, også ved å skrive cmd eller bash i stilinjen. Det kjører i containeren med CannonCommanders rettigheter. Den som åpner det, kan gjøre alt på serveren som CannonCommander har lov til.",
+      "terminalDesktop": "Terminalen på datamaskinen din",
+      "terminalDesktopTip": "Skriv for eksempel terminal, cmd eller powershell i stifeltet og trykk Enter. Da åpnes terminalen på datamaskinen din i mappen du ser på.",
       "autoUpdateTip": "En container kan ikke erstatte seg selv innenfra. Oppdater den i stedet i Unraid under fanen Docker, med docker pull eller med Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak-en får oppdateringene sine fra programvaresenteret eller med flatpak update.",
       "backup": "Sikkerhetskopier innstillingene",

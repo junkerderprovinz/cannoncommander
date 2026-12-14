@@ -673,6 +673,13 @@
       "paletteReset": "Atkurti spalvų paletę"
     },
     "list": {
+      "media": "Vaizdo įrašai ir paveikslėliai",
+      "thumbs": "Miniatiūros",
+      "thumbsTip": "Maži paveikslėliai nuotraukoms ir vaizdo įrašams peržiūroje. ffmpeg juos kuria fone.",
+      "video": "Leisti vaizdo įrašus naršyklėje",
+      "videoTip": "Taip pat tokius formatus kaip MKV. ffmpeg juos konvertuoja leidžiant, tam reikia skaičiavimo laiko.",
+      "ffmpegTip": "Yra konteineryje.",
+      "ffmpegDesktopTip": "Pateikiama su programėle.",
       "list": "Sąrašas",
       "hidden": "Rodyti paslėptus failus",
       "hiddenTip": "Failai, kurių pavadinimas prasideda tašku, pvz., .DS_Store. Ctrl+H juos perjungia ir sąraše.",
@@ -768,6 +775,7 @@
       "patternStar": "Žvaigždutė galima tik pavadinimo pradžioje arba gale, pvz., *.tmp ar backup-*"
     },
     "remotes": {
+      "rcloneTip": "Prijungia nuotolines vietas. Programa yra konteineryje.",
       "title": "Nuotolinės vietos",
       "add": "Pridėti nuotolinę vietą",
       "edit": "Redaguoti nuotolinę vietą",
@@ -1123,6 +1131,9 @@
       "readOnlySource": "Visas šaltinis nustatytas tik skaityti."
     },
     "shares": {
+      "webdav": "WebDAV serveris",
+      "webdavTip": "Leidžia prijungti failus kaip diską, pvz., Windows naršyklėje ar telefono programėlėje. Galioja tie patys naudotojai ir taisyklės.",
+      "address": "Adresas",
       "title": "Bendrinimai",
       "share": "Bendrinimas",
       "none": "Bendrinimų nėra. Bendrinti gali per Failas, Bendrinti.",
@@ -1221,24 +1232,7 @@
       "rejected": "Atmesta",
       "wantsSecret": "Serveris atsako, bet nori JWT rakto",
       "unreachable": "Šiuo adresu joks Office serveris neatsako",
-      "media": "Vaizdo įrašai ir paveikslėliai",
-      "thumbs": "Miniatiūros",
-      "thumbsTip": "Maži paveikslėliai nuotraukoms ir vaizdo įrašams peržiūroje. ffmpeg juos kuria fone.",
-      "video": "Leisti vaizdo įrašus naršyklėje",
-      "videoTip": "Taip pat tokius formatus kaip MKV. ffmpeg juos konvertuoja leidžiant, tam reikia skaičiavimo laiko.",
-      "ffmpegTip": "Yra konteineryje.",
-      "ffmpegDesktopTip": "Pateikiama su programėle.",
-      "webdavRclone": "WebDAV ir rclone",
-      "webdav": "WebDAV serveris",
-      "webdavTip": "Leidžia prijungti failus kaip diską, pvz., Windows naršyklėje ar telefono programėlėje. Galioja tie patys naudotojai ir taisyklės.",
-      "terminalCard": "Terminalas",
-      "terminal": "Terminalas naršyklėje",
-      "terminalTip": "Juo administratoriai atidaro apvalkalą aplanke, kurį žiūri, taip pat kelio eilutėje įvedę cmd arba bash. Jis veikia konteineryje su CannonCommander teisėmis. Kas jį atidaro, gali serveryje daryti viską, ką gali CannonCommander.",
       "address": "Adresas",
-      "rcloneTip": "Prijungia nuotolines vietas. Programa yra konteineryje.",
-      "rcloneDesktopTip": "Prijungia nuotolines vietas. Įdiek rclone savo kompiuteryje, ir CannonCommander jį ras kito paleidimo metu.",
-      "terminalDesktop": "Tavo kompiuterio terminalas",
-      "terminalDesktopTip": "Įrašyk kelio lauke, pavyzdžiui, terminal, cmd arba powershell ir paspausk Enter. Tada tavo kompiuterio terminalas atsidarys aplanke, kurį dabar žiūri.",
       "notFound": "Nerasta",
       "checking": "Ieškoma",
       "kept": "Įrašyta",
@@ -1272,6 +1266,11 @@
       "macosSub": "Apple ir Intel"
     },
     "app": {
+      "terminalCard": "Terminalas",
+      "terminal": "Terminalas naršyklėje",
+      "terminalTip": "Juo administratoriai atidaro apvalkalą aplanke, kurį žiūri, taip pat kelio eilutėje įvedę cmd arba bash. Jis veikia konteineryje su CannonCommander teisėmis. Kas jį atidaro, gali serveryje daryti viską, ką gali CannonCommander.",
+      "terminalDesktop": "Tavo kompiuterio terminalas",
+      "terminalDesktopTip": "Įrašyk kelio lauke, pavyzdžiui, terminal, cmd arba powershell ir paspausk Enter. Tada tavo kompiuterio terminalas atsidarys aplanke, kurį dabar žiūri.",
       "autoUpdateTip": "Konteineris negali pakeisti savęs iš vidaus. Vietoj to atnaujink jį Unraid skirtuke Docker, komanda docker pull arba su Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak atnaujinimus gauna iš programinės įrangos centro arba komanda flatpak update.",
       "backup": "Sukurti nustatymų atsarginę kopiją",

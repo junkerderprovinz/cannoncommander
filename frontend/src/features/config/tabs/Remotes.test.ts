@@ -33,6 +33,7 @@ async function server(url: string, init: RequestInit = {}) {
   if (path === '/remotes' && method === 'GET') return answer(200, { remotes, rclone: { installed: true, running: true } });
   if (path === '/remotes/types') return answer(200, CATALOG);
   if (path === '/admin/app') return answer(200, { remotes: { automount: true, cache: 'writes', cacheSize: 50 } });
+  if (path === '/system') return answer(200, { deployment: 'container', tools: { rclone: { available: true, version: 'v1.71.0', path: '/usr/bin/rclone' } } });
   if (path === '/remotes/test') {
     await answerTest;
     return answer(200, tested);
@@ -96,6 +97,14 @@ const click = async (el: Element) => {
   (el as HTMLElement).click();
   await settle();
 };
+
+describe('mounting', () => {
+  it('names the rclone that mounts the remotes', async () => {
+    await open();
+    const line = [...document.querySelectorAll('.glim-field-row')].find((r) => r.textContent?.includes('rclone'))!;
+    expect(line.textContent).toContain('v1.71.0, /usr/bin/rclone');
+  });
+});
 
 describe('the list of remotes', () => {
   it('shows each remote as a connection row with its logo, what it is and where it is mounted', async () => {

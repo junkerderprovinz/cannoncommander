@@ -1,8 +1,10 @@
-import { createPinia } from 'pinia';
+import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
 import type { AppSettings, FoundOffice } from '@/api/admin';
+import shareEn from '@/features/share/en.json';
 import { addMessages, setLanguage } from '@/i18n';
+import { useUser } from '@/stores/user';
 import en from '../en.json';
 import Integrations from './Integrations.vue';
 
@@ -31,12 +33,15 @@ async function server(url: string, init: RequestInit = {}) {
     settings.office = { kind: s.kind, url: s.url, secretSet: s.secret === 'found' };
     return answer(200, { result: { kind: s.kind, ok: true, reachable: true, token: 'ok' }, office: settings.office });
   }
+  if (path === '/share-targets') return answer(200, { targets: [{ id: 'own', kind: 'own', name: 'CannonCommander', address: '', account: '', default: true, caps: {} }] });
+  if (path === '/remotes') return answer(200, { remotes: [], rclone: { installed: true, running: true } });
   if (path === '/admin/integrations/test') return answer(200, { kind: body.kind, ok: false, reachable: true, token: 'missing' });
   return answer(404, { title: 'not found' });
 }
 
 beforeAll(() => {
   addMessages('config', { en });
+  addMessages('share', { en: shareEn });
   setLanguage('en');
 });
 beforeEach(() => {
@@ -70,8 +75,11 @@ const settle = async () => {
     await nextTick();
   }
 };
-async function open() {
-  app = createApp(Integrations).use(createPinia());
+async function open(role = 'admin') {
+  const pinia = createPinia();
+  setActivePinia(pinia);
+  useUser().me = { name: 'anna', full: 'Anna', role };
+  app = createApp(Integrations).use(pinia);
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
 }
@@ -146,5 +154,19 @@ describe('the office suite', () => {
     expect(sent.at(-1)).toMatchObject({ body: { office: { kind: 'none' } } });
     expect(document.querySelector('#a-oourl')).toBeNull();
     expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Pick an office server');
+  });
+});
+
+describe('the integrations tab', () => {
+  it('connects the places links go through, and leaves pictures, WebDAV and the terminal to their own tabs', async () => {
+    await open();
+    expect(document.querySelector('[data-target="own"]')).not.toBeNull();
+    expect(document.querySelector('[data-add]')).not.toBeNull();
+    for (const it of ['thumbs', 'videoPreview', 'webdav', 'terminal']) expect(document.querySelector(`[data-it="${it}"]`)).toBeNull();
+  });
+
+  it('leaves the places links go through to the admins', async () => {
+    await open('user');
+    expect(document.querySelector('[data-target]')).toBeNull();
   });
 });

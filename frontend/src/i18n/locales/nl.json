@@ -601,6 +601,13 @@
       "paletteReset": "Kleurenpalet herstellen"
     },
     "list": {
+      "media": "Video's en afbeeldingen",
+      "thumbs": "Miniaturen",
+      "thumbsTip": "Kleine afbeeldingen voor foto's en video's in het voorbeeld. ffmpeg maakt ze op de achtergrond.",
+      "video": "Video's in de browser afspelen",
+      "videoTip": "Ook formaten zoals MKV. ffmpeg zet ze daarvoor tijdens het afspelen om, dat kost rekenkracht.",
+      "ffmpegTip": "Zit in de container.",
+      "ffmpegDesktopTip": "Zit in de app.",
       "list": "Lijst",
       "hidden": "Verborgen bestanden tonen",
       "hiddenTip": "Bestanden waarvan de naam met een punt begint, zoals .DS_Store. Ctrl+H schakelt ze ook in de lijst om.",
@@ -690,6 +697,7 @@
       "patternStar": "Een ster werkt alleen aan het begin of eind van een naam, zoals *.tmp of backup-*"
     },
     "remotes": {
+      "rcloneTip": "Koppelt de externe doelen. Het programma zit in de container.",
       "title": "Externe doelen",
       "add": "Extern doel toevoegen",
       "edit": "Extern doel bewerken",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "De hele bron staat op alleen lezen."
     },
     "shares": {
+      "webdav": "WebDAV-server",
+      "webdavTip": "Hiermee koppel je de bestanden als station, bijvoorbeeld in Windows Verkenner of in een app op je telefoon. Dezelfde gebruikers en regels gelden.",
+      "address": "Adres",
       "title": "Gedeeld",
       "share": "Gedeelde link",
       "none": "Niets gedeeld. Delen kan via Bestand, Delen.",
@@ -1131,24 +1142,7 @@
       "rejected": "Geweigerd",
       "wantsSecret": "De server antwoordt, maar wil de JWT-sleutel",
       "unreachable": "Op dit adres antwoordt geen officeserver",
-      "media": "Video's en afbeeldingen",
-      "thumbs": "Miniaturen",
-      "thumbsTip": "Kleine afbeeldingen voor foto's en video's in het voorbeeld. ffmpeg maakt ze op de achtergrond.",
-      "video": "Video's in de browser afspelen",
-      "videoTip": "Ook formaten zoals MKV. ffmpeg zet ze daarvoor tijdens het afspelen om, dat kost rekenkracht.",
-      "ffmpegTip": "Zit in de container.",
-      "ffmpegDesktopTip": "Zit in de app.",
-      "webdavRclone": "WebDAV en rclone",
-      "webdav": "WebDAV-server",
-      "webdavTip": "Hiermee koppel je de bestanden als station, bijvoorbeeld in Windows Verkenner of in een app op je telefoon. Dezelfde gebruikers en regels gelden.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal in de browser",
-      "terminalTip": "Hiermee openen admins een shell in de map die ze bekijken, ook door cmd of bash in de padregel te typen. Die draait in de container met de rechten van CannonCommander. Wie hem opent, kan op de server alles doen wat CannonCommander mag.",
       "address": "Adres",
-      "rcloneTip": "Koppelt de externe doelen. Het programma zit in de container.",
-      "rcloneDesktopTip": "Koppelt de externe doelen. Installeer rclone op je computer, dan vindt CannonCommander het bij de volgende start.",
-      "terminalDesktop": "De terminal van je computer",
-      "terminalDesktopTip": "Typ bijvoorbeeld terminal, cmd of powershell in het padveld en druk op Enter. Dan opent de terminal van je computer in de map die je bekijkt.",
       "notFound": "Niet gevonden",
       "checking": "Wordt gezocht",
       "kept": "Opgeslagen",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple en Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal in de browser",
+      "terminalTip": "Hiermee openen admins een shell in de map die ze bekijken, ook door cmd of bash in de padregel te typen. Die draait in de container met de rechten van CannonCommander. Wie hem opent, kan op de server alles doen wat CannonCommander mag.",
+      "terminalDesktop": "De terminal van je computer",
+      "terminalDesktopTip": "Typ bijvoorbeeld terminal, cmd of powershell in het padveld en druk op Enter. Dan opent de terminal van je computer in de map die je bekijkt.",
       "autoUpdateTip": "Een container kan zichzelf niet van binnenuit vervangen. Werk hem in plaats daarvan bij op Unraid in het tabblad Docker, met docker pull of met Watchtower.",
       "autoUpdateFlatpakTip": "De Flatpak krijgt zijn updates uit het softwarecentrum of met flatpak update.",
       "backup": "Instellingen back-uppen",

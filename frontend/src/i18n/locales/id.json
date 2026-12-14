@@ -565,6 +565,13 @@
       "paletteReset": "Atur ulang palet warna"
     },
     "list": {
+      "media": "Video dan gambar",
+      "thumbs": "Gambar mini",
+      "thumbsTip": "Gambar kecil untuk foto dan video di pratinjau. ffmpeg membuatnya di latar belakang.",
+      "video": "Putar video di browser",
+      "videoTip": "Juga format seperti MKV. ffmpeg mengonversinya saat diputar, dan itu memakan daya komputasi.",
+      "ffmpegTip": "Sudah termasuk di container.",
+      "ffmpegDesktopTip": "Ikut bersama aplikasi.",
       "list": "Daftar",
       "hidden": "Tampilkan berkas tersembunyi",
       "hiddenTip": "Berkas yang namanya diawali titik, misalnya .DS_Store. Ctrl+H juga mengubahnya di daftar.",
@@ -651,6 +658,7 @@
       "patternStar": "Bintang hanya boleh di awal atau akhir nama, misalnya *.tmp atau backup-*"
     },
     "remotes": {
+      "rcloneTip": "Mengaitkan remote. Programnya sudah termasuk di container.",
       "title": "Remote",
       "add": "Tambah remote",
       "edit": "Edit remote",
@@ -997,6 +1005,9 @@
       "readOnlySource": "Seluruh sumber diatur hanya baca."
     },
     "shares": {
+      "webdav": "Server WebDAV",
+      "webdavTip": "Dengan ini Anda bisa memasang berkas sebagai drive, misalnya di Windows Explorer atau aplikasi ponsel. Pengguna dan aturan yang sama berlaku.",
+      "address": "Alamat",
       "title": "Tautan berbagi",
       "share": "Tautan berbagi",
       "none": "Belum ada tautan berbagi. Anda bisa berbagi lewat Berkas, Bagikan.",
@@ -1086,24 +1097,7 @@
       "rejected": "Ditolak",
       "wantsSecret": "Server menjawab, tetapi meminta kunci JWT",
       "unreachable": "Tidak ada server Office yang menjawab di alamat ini",
-      "media": "Video dan gambar",
-      "thumbs": "Gambar mini",
-      "thumbsTip": "Gambar kecil untuk foto dan video di pratinjau. ffmpeg membuatnya di latar belakang.",
-      "video": "Putar video di browser",
-      "videoTip": "Juga format seperti MKV. ffmpeg mengonversinya saat diputar, dan itu memakan daya komputasi.",
-      "ffmpegTip": "Sudah termasuk di container.",
-      "ffmpegDesktopTip": "Ikut bersama aplikasi.",
-      "webdavRclone": "WebDAV dan rclone",
-      "webdav": "Server WebDAV",
-      "webdavTip": "Dengan ini Anda bisa memasang berkas sebagai drive, misalnya di Windows Explorer atau aplikasi ponsel. Pengguna dan aturan yang sama berlaku.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal di browser",
-      "terminalTip": "Dengan ini admin membuka shell di folder yang sedang dilihat, juga dengan mengetik cmd atau bash di baris jalur. Shell berjalan di kontainer dengan hak CannonCommander. Siapa pun yang membukanya bisa melakukan apa saja di server yang boleh dilakukan CannonCommander.",
       "address": "Alamat",
-      "rcloneTip": "Mengaitkan remote. Programnya sudah termasuk di container.",
-      "rcloneDesktopTip": "Memasang remote. Pasang rclone di komputermu, lalu CannonCommander akan menemukannya saat dimulai berikutnya.",
-      "terminalDesktop": "Terminal komputermu",
-      "terminalDesktopTip": "Ketik misalnya terminal, cmd, atau powershell di kolom jalur lalu tekan Enter. Terminal komputermu akan terbuka di folder yang sedang kamu lihat.",
       "notFound": "Tidak ditemukan",
       "checking": "Sedang dicari",
       "kept": "Disimpan",
@@ -1137,6 +1131,11 @@
       "macosSub": "Apple dan Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal di browser",
+      "terminalTip": "Dengan ini admin membuka shell di folder yang sedang dilihat, juga dengan mengetik cmd atau bash di baris jalur. Shell berjalan di kontainer dengan hak CannonCommander. Siapa pun yang membukanya bisa melakukan apa saja di server yang boleh dilakukan CannonCommander.",
+      "terminalDesktop": "Terminal komputermu",
+      "terminalDesktopTip": "Ketik misalnya terminal, cmd, atau powershell di kolom jalur lalu tekan Enter. Terminal komputermu akan terbuka di folder yang sedang kamu lihat.",
       "autoUpdateTip": "Kontainer tidak bisa mengganti dirinya sendiri dari dalam. Sebagai gantinya, perbarui di Unraid pada tab Docker, dengan docker pull atau dengan Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak mendapat pembaruannya dari pusat perangkat lunak atau lewat flatpak update.",
       "backup": "Cadangkan pengaturan",

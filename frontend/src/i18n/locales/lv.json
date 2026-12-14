@@ -637,6 +637,13 @@
       "paletteReset": "Atiestatīt krāsu paleti"
     },
     "list": {
+      "media": "Video un attēli",
+      "thumbs": "Sīktēli",
+      "thumbsTip": "Mazi attēli fotoattēliem un video priekšskatījumā. ffmpeg tos veido fonā.",
+      "video": "Atskaņot video pārlūkā",
+      "videoTip": "Arī tādus formātus kā MKV. ffmpeg tos pārveido atskaņošanas laikā, tas prasa skaitļošanas laiku.",
+      "ffmpegTip": "Ir konteinerā.",
+      "ffmpegDesktopTip": "Nāk kopā ar lietotni.",
       "list": "Saraksts",
       "hidden": "Rādīt slēptos failus",
       "hiddenTip": "Faili, kuru nosaukums sākas ar punktu, piemēram, .DS_Store. Ctrl+H tos pārslēdz arī sarakstā.",
@@ -729,6 +736,7 @@
       "patternStar": "Zvaigznīte var būt tikai nosaukuma sākumā vai beigās, piemēram, *.tmp vai backup-*"
     },
     "remotes": {
+      "rcloneTip": "Uzmontē attālās vietas. Programma ir konteinerā.",
       "title": "Attālās vietas",
       "add": "Pievienot attālo vietu",
       "edit": "Rediģēt attālo vietu",
@@ -1081,6 +1089,9 @@
       "readOnlySource": "Viss avots ir iestatīts tikai lasīšanai."
     },
     "shares": {
+      "webdav": "WebDAV serveris",
+      "webdavTip": "Ļauj pievienot failus kā disku, piemēram, Windows pārlūkā vai tālruņa lietotnē. Darbojas tie paši lietotāji un noteikumi.",
+      "address": "Adrese",
       "title": "Koplietojumi",
       "share": "Koplietojums",
       "none": "Nav koplietojumu. Koplietot vari ar Fails, Koplietot.",
@@ -1176,24 +1187,7 @@
       "rejected": "Noraidīts",
       "wantsSecret": "Serveris atbild, bet grib JWT atslēgu",
       "unreachable": "Šajā adresē neatbild neviens Office serveris",
-      "media": "Video un attēli",
-      "thumbs": "Sīktēli",
-      "thumbsTip": "Mazi attēli fotoattēliem un video priekšskatījumā. ffmpeg tos veido fonā.",
-      "video": "Atskaņot video pārlūkā",
-      "videoTip": "Arī tādus formātus kā MKV. ffmpeg tos pārveido atskaņošanas laikā, tas prasa skaitļošanas laiku.",
-      "ffmpegTip": "Ir konteinerā.",
-      "ffmpegDesktopTip": "Nāk kopā ar lietotni.",
-      "webdavRclone": "WebDAV un rclone",
-      "webdav": "WebDAV serveris",
-      "webdavTip": "Ļauj pievienot failus kā disku, piemēram, Windows pārlūkā vai tālruņa lietotnē. Darbojas tie paši lietotāji un noteikumi.",
-      "terminalCard": "Terminālis",
-      "terminal": "Terminālis pārlūkā",
-      "terminalTip": "Ar to administratori atver čaulu mapē, ko viņi skatās, arī ierakstot ceļa rindā cmd vai bash. Tā darbojas konteinerā ar CannonCommander tiesībām. Kas to atver, var serverī darīt visu, ko drīkst CannonCommander.",
       "address": "Adrese",
-      "rcloneTip": "Uzmontē attālās vietas. Programma ir konteinerā.",
-      "rcloneDesktopTip": "Pievieno attālās vietas. Instalē rclone savā datorā, un CannonCommander to atradīs nākamajā palaišanā.",
-      "terminalDesktop": "Tava datora terminālis",
-      "terminalDesktopTip": "Ieraksti ceļa laukā, piemēram, terminal, cmd vai powershell un nospied Enter. Tad tava datora terminālis atveras mapē, kuru pašlaik skaties.",
       "notFound": "Nav atrasts",
       "checking": "Tiek meklēts",
       "kept": "Saglabāts",
@@ -1227,6 +1221,11 @@
       "macosSub": "Apple un Intel"
     },
     "app": {
+      "terminalCard": "Terminālis",
+      "terminal": "Terminālis pārlūkā",
+      "terminalTip": "Ar to administratori atver čaulu mapē, ko viņi skatās, arī ierakstot ceļa rindā cmd vai bash. Tā darbojas konteinerā ar CannonCommander tiesībām. Kas to atver, var serverī darīt visu, ko drīkst CannonCommander.",
+      "terminalDesktop": "Tava datora terminālis",
+      "terminalDesktopTip": "Ieraksti ceļa laukā, piemēram, terminal, cmd vai powershell un nospied Enter. Tad tava datora terminālis atveras mapē, kuru pašlaik skaties.",
       "autoUpdateTip": "Konteiners nevar aizstāt pats sevi no iekšpuses. Tā vietā atjaunini to Unraid cilnē Docker, ar docker pull vai ar Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak saņem atjauninājumus no programmatūras centra vai ar flatpak update.",
       "backup": "Dublēt iestatījumus",

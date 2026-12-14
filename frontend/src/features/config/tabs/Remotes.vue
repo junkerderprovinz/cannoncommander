@@ -2,10 +2,10 @@
 import { segItems } from '@/ui/kit';
 import { Button, Card, ConnectionRow, EmptyState, FieldRow, Pill, Selector, Toggle, type ConnectionAction, type ConnectionTest } from '@glimstone/vue';
 import { computed, onMounted, reactive, ref, shallowRef } from 'vue';
-import { admin, type AppSettings, type Provider, type Rclone, type Remote, type RemoteTest } from '@/api/admin';
+import { admin, type AppSettings, type Provider, type Rclone, type Remote, type RemoteTest, type Tool } from '@/api/admin';
 import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
-import { attempt, c } from '@/features/config/shared';
+import { attempt, c, toolLine } from '@/features/config/shared';
 import { t } from '@/i18n';
 import { houseAsk } from '@/ui/house/ask';
 import { scene } from '@/ui/house/scenes';
@@ -18,7 +18,7 @@ type Mounting = AppSettings['remotes'];
 const remotes = ref<Remote[]>([]);
 const mounting = ref<Mounting | null>(null);
 // The container brings rclone along. On a computer of one's own it has to be installed first.
-const rclone = ref<Rclone | null>(null);
+const rclone = ref<Rclone | null>(null), rcloneTool = ref<Tool | null>(null);
 // The products give each row its name and logo. Until rclone answers, a row says its rclone type.
 const providers = ref<Provider[]>([]);
 const load = async () => { ({ remotes: remotes.value, rclone: rclone.value } = await admin.remotes()); };
@@ -29,6 +29,7 @@ const markFor = (r: Remote) => {
 onMounted(() => {
   load().then(() => { if (rclone.value?.running) loadCatalog().then((c) => { providers.value = c.providers; }, () => {}); }, () => {});
   admin.app().then((a) => { mounting.value = a.remotes; }, () => {});
+  admin.system().then((s) => { rcloneTool.value = s.tools.rclone ?? null; }, () => {});
 });
 
 function saveRc(change: Partial<Mounting>) {
@@ -105,6 +106,7 @@ function remove(r: Remote) {
     <div :class="remotes.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('remotes.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('remotes.mounting')">
+    <FieldRow label="rclone" :hint="c('remotes.rcloneTip')"><Pill class="mono">{{ rcloneTool ? toolLine(rcloneTool) : '' }}</Pill></FieldRow>
     <FieldRow :label="c('remotes.automount')" :hint="c('remotes.automountTip')"><Toggle v-model="automount" /></FieldRow>
     <FieldRow :label="c('remotes.cache')" :hint="c('remotes.cacheTip')"><Selector v-model="cache" :items="segItems([['off', c('remotes.cacheOff')], ['writes', c('remotes.cacheWrites')], ['full', c('remotes.cacheFull')]])" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow v-if="cache !== 'off'" :label="c('remotes.atMost')" :hint="c('remotes.atMostTip')"><Selector v-model="cacheSize" :items="segItems([[10, '10 GB'], [50, '50 GB'], [200, '200 GB']])" size="sm" activation="manual" inline button-height /></FieldRow>

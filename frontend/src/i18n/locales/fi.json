@@ -601,6 +601,13 @@
       "paletteReset": "Palauta väripaletti"
     },
     "list": {
+      "media": "Videot ja kuvat",
+      "thumbs": "Pikkukuvat",
+      "thumbsTip": "Pienet kuvat valokuville ja videoille esikatselussa. ffmpeg luo ne taustalla.",
+      "video": "Toista videoita selaimessa",
+      "videoTip": "Myös MKV:n kaltaiset muodot. ffmpeg muuntaa ne toiston aikana, mikä vie laskentatehoa.",
+      "ffmpegTip": "Sisältyy konttiin.",
+      "ffmpegDesktopTip": "Tulee sovelluksen mukana.",
       "list": "Lista",
       "hidden": "Näytä piilotetut tiedostot",
       "hiddenTip": "Tiedostot, joiden nimi alkaa pisteellä, esimerkiksi .DS_Store. Ctrl+H vaihtaa niitä myös listassa.",
@@ -690,6 +697,7 @@
       "patternStar": "Tähti toimii vain nimen alussa tai lopussa, esimerkiksi *.tmp tai backup-*"
     },
     "remotes": {
+      "rcloneTip": "Liittää etäkohteet. Ohjelma sisältyy konttiin.",
       "title": "Etäkohteet",
       "add": "Lisää etäkohde",
       "edit": "Muokkaa etäkohdetta",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "Koko lähde on vain luku -tilassa."
     },
     "shares": {
+      "webdav": "WebDAV-palvelin",
+      "webdavTip": "Voit liittää tiedostot asemaksi, esimerkiksi Windowsin Resurssienhallinnassa tai puhelinsovelluksessa. Samat käyttäjät ja säännöt pätevät.",
+      "address": "Osoite",
       "title": "Jaot",
       "share": "Jako",
       "none": "Ei jakoja. Voit jakaa kohdasta Tiedosto, Jaa.",
@@ -1131,24 +1142,7 @@
       "rejected": "Hylätty",
       "wantsSecret": "Palvelin vastaa, mutta haluaa JWT-salaisuuden",
       "unreachable": "Tässä osoitteessa ei vastaa Office-palvelinta",
-      "media": "Videot ja kuvat",
-      "thumbs": "Pikkukuvat",
-      "thumbsTip": "Pienet kuvat valokuville ja videoille esikatselussa. ffmpeg luo ne taustalla.",
-      "video": "Toista videoita selaimessa",
-      "videoTip": "Myös MKV:n kaltaiset muodot. ffmpeg muuntaa ne toiston aikana, mikä vie laskentatehoa.",
-      "ffmpegTip": "Sisältyy konttiin.",
-      "ffmpegDesktopTip": "Tulee sovelluksen mukana.",
-      "webdavRclone": "WebDAV ja rclone",
-      "webdav": "WebDAV-palvelin",
-      "webdavTip": "Voit liittää tiedostot asemaksi, esimerkiksi Windowsin Resurssienhallinnassa tai puhelinsovelluksessa. Samat käyttäjät ja säännöt pätevät.",
-      "terminalCard": "Pääte",
-      "terminal": "Pääte selaimessa",
-      "terminalTip": "Ylläpitäjät avaavat sillä komentotulkin kansioon, jota he katsovat, myös kirjoittamalla polkuriville cmd tai bash. Se toimii kontissa CannonCommanderin oikeuksin. Joka sen avaa, voi tehdä palvelimella kaiken, mitä CannonCommander saa tehdä.",
       "address": "Osoite",
-      "rcloneTip": "Liittää etäkohteet. Ohjelma sisältyy konttiin.",
-      "rcloneDesktopTip": "Liittää etäkohteet. Asenna rclone tietokoneellesi, niin CannonCommander löytää sen seuraavalla käynnistyskerralla.",
-      "terminalDesktop": "Tietokoneesi pääte",
-      "terminalDesktopTip": "Kirjoita polkukenttään esimerkiksi terminal, cmd tai powershell ja paina Enter. Silloin tietokoneesi pääte avautuu kansioon, jota katsot.",
       "notFound": "Ei löytynyt",
       "checking": "Etsitään",
       "kept": "Tallennettu",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple ja Intel"
     },
     "app": {
+      "terminalCard": "Pääte",
+      "terminal": "Pääte selaimessa",
+      "terminalTip": "Ylläpitäjät avaavat sillä komentotulkin kansioon, jota he katsovat, myös kirjoittamalla polkuriville cmd tai bash. Se toimii kontissa CannonCommanderin oikeuksin. Joka sen avaa, voi tehdä palvelimella kaiken, mitä CannonCommander saa tehdä.",
+      "terminalDesktop": "Tietokoneesi pääte",
+      "terminalDesktopTip": "Kirjoita polkukenttään esimerkiksi terminal, cmd tai powershell ja paina Enter. Silloin tietokoneesi pääte avautuu kansioon, jota katsot.",
       "autoUpdateTip": "Kontti ei voi korvata itseään sisältäpäin. Päivitä se sen sijaan Unraidissa Docker-välilehdellä, docker pull -komennolla tai Watchtowerilla.",
       "autoUpdateFlatpakTip": "Flatpak saa päivityksensä ohjelmistokeskuksesta tai flatpak update -komennolla.",
       "backup": "Varmuuskopioi asetukset",

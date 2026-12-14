@@ -673,6 +673,13 @@
       "paletteReset": "Ponastavi barvno paleto"
     },
     "list": {
+      "media": "Videi in slike",
+      "thumbs": "Sličice",
+      "thumbsTip": "Majhne slike za fotografije in videe v predogledu. ffmpeg jih ustvari v ozadju.",
+      "video": "Predvajaj videe v brskalniku",
+      "videoTip": "Tudi oblike, kot je MKV. ffmpeg jih za to pretvarja med predvajanjem, kar porabi računsko moč.",
+      "ffmpegTip": "Je del vsebnika.",
+      "ffmpegDesktopTip": "Priložen je aplikaciji.",
       "list": "Seznam",
       "hidden": "Pokaži skrite datoteke",
       "hiddenTip": "Datoteke, katerih ime se začne s piko, na primer .DS_Store. Ctrl+H jih preklaplja tudi na seznamu.",
@@ -768,6 +775,7 @@
       "patternStar": "Zvezdica gre le na začetek ali konec imena, na primer *.tmp ali backup-*"
     },
     "remotes": {
+      "rcloneTip": "Priklopi oddaljene cilje. Program je del vsebnika.",
       "title": "Oddaljeni cilji",
       "add": "Dodaj oddaljeni cilj",
       "edit": "Uredi oddaljeni cilj",
@@ -1123,6 +1131,9 @@
       "readOnlySource": "Ves vir je nastavljen na Samo branje."
     },
     "shares": {
+      "webdav": "Strežnik WebDAV",
+      "webdavTip": "Z njim datoteke priklopite kot pogon, na primer v Raziskovalcu Windows ali v aplikaciji na telefonu. Veljajo isti uporabniki in pravila.",
+      "address": "Naslov",
       "title": "Deljenja",
       "share": "Deljenje",
       "none": "Ni deljenj. Delite lahko prek Datoteka, Deli.",
@@ -1221,24 +1232,7 @@
       "rejected": "Zavrnjeno",
       "wantsSecret": "Strežnik odgovarja, vendar želi ključ JWT",
       "unreachable": "Na tem naslovu ne odgovarja noben strežnik Office",
-      "media": "Videi in slike",
-      "thumbs": "Sličice",
-      "thumbsTip": "Majhne slike za fotografije in videe v predogledu. ffmpeg jih ustvari v ozadju.",
-      "video": "Predvajaj videe v brskalniku",
-      "videoTip": "Tudi oblike, kot je MKV. ffmpeg jih za to pretvarja med predvajanjem, kar porabi računsko moč.",
-      "ffmpegTip": "Je del vsebnika.",
-      "ffmpegDesktopTip": "Priložen je aplikaciji.",
-      "webdavRclone": "WebDAV in rclone",
-      "webdav": "Strežnik WebDAV",
-      "webdavTip": "Z njim datoteke priklopite kot pogon, na primer v Raziskovalcu Windows ali v aplikaciji na telefonu. Veljajo isti uporabniki in pravila.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal v brskalniku",
-      "terminalTip": "S tem skrbniki odprejo lupino v mapi, ki jo gledajo, tudi z vnosom cmd ali bash v vrstico poti. Teče v vsebniku s pravicami CannonCommanderja. Kdor jo odpre, lahko na strežniku počne vse, kar sme CannonCommander.",
       "address": "Naslov",
-      "rcloneTip": "Priklopi oddaljene cilje. Program je del vsebnika.",
-      "rcloneDesktopTip": "Priklopi oddaljene cilje. Namesti rclone na svoj računalnik in CannonCommander ga bo našel ob naslednjem zagonu.",
-      "terminalDesktop": "Terminal tvojega računalnika",
-      "terminalDesktopTip": "V polje poti vpiši na primer terminal, cmd ali powershell in pritisni Enter. Tedaj se terminal tvojega računalnika odpre v mapi, ki jo gledaš.",
       "notFound": "Ni najdeno",
       "checking": "Iskanje",
       "kept": "Shranjeno",
@@ -1272,6 +1266,11 @@
       "macosSub": "Apple in Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal v brskalniku",
+      "terminalTip": "S tem skrbniki odprejo lupino v mapi, ki jo gledajo, tudi z vnosom cmd ali bash v vrstico poti. Teče v vsebniku s pravicami CannonCommanderja. Kdor jo odpre, lahko na strežniku počne vse, kar sme CannonCommander.",
+      "terminalDesktop": "Terminal tvojega računalnika",
+      "terminalDesktopTip": "V polje poti vpiši na primer terminal, cmd ali powershell in pritisni Enter. Tedaj se terminal tvojega računalnika odpre v mapi, ki jo gledaš.",
       "autoUpdateTip": "Vsebnik se ne more sam zamenjati od znotraj. Namesto tega ga posodobite v Unraidu na zavihku Docker, z docker pull ali z Watchtowerjem.",
       "autoUpdateFlatpakTip": "Flatpak dobiva posodobitve iz programskega središča ali z ukazom flatpak update.",
       "backup": "Varnostna kopija nastavitev",

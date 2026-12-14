@@ -601,6 +601,13 @@
       "paletteReset": "Restablecer a paleta"
     },
     "list": {
+      "media": "Vídeos e imaxes",
+      "thumbs": "Miniaturas",
+      "thumbsTip": "Imaxes pequenas de fotos e vídeos na vista previa. ffmpeg xéraas en segundo plano.",
+      "video": "Reproducir vídeos no navegador",
+      "videoTip": "Tamén formatos como MKV. ffmpeg convérteos mentres se reproducen, e iso consome CPU.",
+      "ffmpegTip": "Vén incluído no contedor.",
+      "ffmpegDesktopTip": "Vén coa aplicación.",
       "list": "Lista",
       "hidden": "Amosar os ficheiros ocultos",
       "hiddenTip": "Ficheiros cuxo nome comeza cun punto, como .DS_Store. Ctrl+H tamén os activa e desactiva na lista.",
@@ -690,6 +697,7 @@
       "patternStar": "A estrela só vale ao principio ou ao final dun nome, como *.tmp ou backup-*"
     },
     "remotes": {
+      "rcloneTip": "Monta os remotos. O programa vén incluído no contedor.",
       "title": "Remotos",
       "add": "Engadir un remoto",
       "edit": "Editar o remoto",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "Toda a orixe está en só lectura."
     },
     "shares": {
+      "webdav": "Servidor WebDAV",
+      "webdavTip": "Permite montar os ficheiros como unha unidade, por exemplo no Explorador de Windows ou nunha aplicación do móbil. Valen os mesmos usuarios e regras.",
+      "address": "Enderezo",
       "title": "Compartidos",
       "share": "Ligazón compartida",
       "none": "Non hai nada compartido. Podes compartir desde Ficheiro, Compartir.",
@@ -1131,24 +1142,7 @@
       "rejected": "Rexeitado",
       "wantsSecret": "O servidor responde, pero quere a chave JWT",
       "unreachable": "Neste enderezo non responde ningún servidor de Office",
-      "media": "Vídeos e imaxes",
-      "thumbs": "Miniaturas",
-      "thumbsTip": "Imaxes pequenas de fotos e vídeos na vista previa. ffmpeg xéraas en segundo plano.",
-      "video": "Reproducir vídeos no navegador",
-      "videoTip": "Tamén formatos como MKV. ffmpeg convérteos mentres se reproducen, e iso consome CPU.",
-      "ffmpegTip": "Vén incluído no contedor.",
-      "ffmpegDesktopTip": "Vén coa aplicación.",
-      "webdavRclone": "WebDAV e rclone",
-      "webdav": "Servidor WebDAV",
-      "webdavTip": "Permite montar os ficheiros como unha unidade, por exemplo no Explorador de Windows ou nunha aplicación do móbil. Valen os mesmos usuarios e regras.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal no navegador",
-      "terminalTip": "Con el os admins abren unha shell no cartafol que están a ver, tamén escribindo cmd ou bash na barra de ruta. Execútase no contedor cos permisos de CannonCommander. Quen a abre pode facer no servidor todo o que pode CannonCommander.",
       "address": "Enderezo",
-      "rcloneTip": "Monta os remotos. O programa vén incluído no contedor.",
-      "rcloneDesktopTip": "Monta os remotos. Instala rclone no teu computador e CannonCommander atoparao no seguinte inicio.",
-      "terminalDesktop": "O terminal do teu computador",
-      "terminalDesktopTip": "Escribe por exemplo terminal, cmd ou powershell no campo da ruta e preme Intro. Así ábrese o terminal do teu computador no cartafol que estás a ver.",
       "notFound": "Non atopado",
       "checking": "Buscando",
       "kept": "Gardado",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple e Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal no navegador",
+      "terminalTip": "Con el os admins abren unha shell no cartafol que están a ver, tamén escribindo cmd ou bash na barra de ruta. Execútase no contedor cos permisos de CannonCommander. Quen a abre pode facer no servidor todo o que pode CannonCommander.",
+      "terminalDesktop": "O terminal do teu computador",
+      "terminalDesktopTip": "Escribe por exemplo terminal, cmd ou powershell no campo da ruta e preme Intro. Así ábrese o terminal do teu computador no cartafol que estás a ver.",
       "autoUpdateTip": "Un contedor non se pode substituír a si mesmo desde dentro. Actualízao en Unraid na pestana Docker, con docker pull ou con Watchtower.",
       "autoUpdateFlatpakTip": "O Flatpak recibe as actualizacións do centro de software ou con flatpak update.",
       "backup": "Copia dos axustes",

@@ -673,6 +673,13 @@
       "paletteReset": "Resetuj paletę kolorów"
     },
     "list": {
+      "media": "Filmy i obrazy",
+      "thumbs": "Miniatury",
+      "thumbsTip": "Małe obrazki dla zdjęć i filmów w podglądzie. ffmpeg tworzy je w tle.",
+      "video": "Odtwarzaj filmy w przeglądarce",
+      "videoTip": "Także formaty takie jak MKV. ffmpeg konwertuje je przy odtwarzaniu, co kosztuje moc obliczeniową.",
+      "ffmpegTip": "Jest w kontenerze.",
+      "ffmpegDesktopTip": "Jest dołączony do aplikacji.",
       "list": "Lista",
       "hidden": "Pokazuj ukryte pliki",
       "hiddenTip": "Pliki, których nazwa zaczyna się od kropki, np. .DS_Store. Ctrl+H przełącza je też na liście.",
@@ -768,6 +775,7 @@
       "patternStar": "Gwiazdka działa tylko na początku lub na końcu nazwy, np. *.tmp albo backup-*"
     },
     "remotes": {
+      "rcloneTip": "Montuje zdalne cele. Program jest w kontenerze.",
       "title": "Zdalne cele",
       "add": "Dodaj zdalny cel",
       "edit": "Edytuj zdalny cel",
@@ -1123,6 +1131,9 @@
       "readOnlySource": "Całe źródło jest ustawione na Tylko do odczytu."
     },
     "shares": {
+      "webdav": "Serwer WebDAV",
+      "webdavTip": "Pozwala podłączyć pliki jako dysk, np. w Eksploratorze Windows albo w aplikacji na telefonie. Obowiązują ci sami użytkownicy i te same reguły.",
+      "address": "Adres",
       "title": "Udostępnienia",
       "share": "Udostępnienie",
       "none": "Brak udostępnień. Udostępnić możesz przez Plik, Udostępnij.",
@@ -1221,24 +1232,7 @@
       "rejected": "Odrzucono",
       "wantsSecret": "Serwer odpowiada, ale chce klucza JWT",
       "unreachable": "Pod tym adresem nie odpowiada żaden serwer Office",
-      "media": "Filmy i obrazy",
-      "thumbs": "Miniatury",
-      "thumbsTip": "Małe obrazki dla zdjęć i filmów w podglądzie. ffmpeg tworzy je w tle.",
-      "video": "Odtwarzaj filmy w przeglądarce",
-      "videoTip": "Także formaty takie jak MKV. ffmpeg konwertuje je przy odtwarzaniu, co kosztuje moc obliczeniową.",
-      "ffmpegTip": "Jest w kontenerze.",
-      "ffmpegDesktopTip": "Jest dołączony do aplikacji.",
-      "webdavRclone": "WebDAV i rclone",
-      "webdav": "Serwer WebDAV",
-      "webdavTip": "Pozwala podłączyć pliki jako dysk, np. w Eksploratorze Windows albo w aplikacji na telefonie. Obowiązują ci sami użytkownicy i te same reguły.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal w przeglądarce",
-      "terminalTip": "Administratorzy otwierają nim powłokę w folderze, który właśnie oglądają, także wpisując cmd lub bash w wierszu ścieżki. Działa w kontenerze z uprawnieniami CannonCommandera. Kto go otworzy, może na serwerze zrobić wszystko, co wolno CannonCommanderowi.",
       "address": "Adres",
-      "rcloneTip": "Montuje zdalne cele. Program jest w kontenerze.",
-      "rcloneDesktopTip": "Montuje zdalne cele. Zainstaluj rclone na swoim komputerze, a CannonCommander znajdzie go przy następnym uruchomieniu.",
-      "terminalDesktop": "Terminal twojego komputera",
-      "terminalDesktopTip": "Wpisz w polu ścieżki na przykład terminal, cmd albo powershell i naciśnij Enter. Wtedy terminal twojego komputera otworzy się w folderze, który właśnie oglądasz.",
       "notFound": "Nie znaleziono",
       "checking": "Wyszukiwanie",
       "kept": "Zapisano",
@@ -1272,6 +1266,11 @@
       "macosSub": "Apple i Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal w przeglądarce",
+      "terminalTip": "Administratorzy otwierają nim powłokę w folderze, który właśnie oglądają, także wpisując cmd lub bash w wierszu ścieżki. Działa w kontenerze z uprawnieniami CannonCommandera. Kto go otworzy, może na serwerze zrobić wszystko, co wolno CannonCommanderowi.",
+      "terminalDesktop": "Terminal twojego komputera",
+      "terminalDesktopTip": "Wpisz w polu ścieżki na przykład terminal, cmd albo powershell i naciśnij Enter. Wtedy terminal twojego komputera otworzy się w folderze, który właśnie oglądasz.",
       "autoUpdateTip": "Kontener nie może zastąpić się sam od środka. Zamiast tego zaktualizuj go w Unraid na karcie Docker, przez docker pull albo przez Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak dostaje aktualizacje z centrum oprogramowania albo przez flatpak update.",
       "backup": "Kopia ustawień",

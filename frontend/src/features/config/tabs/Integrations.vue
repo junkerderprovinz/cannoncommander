@@ -1,22 +1,25 @@
 <script setup lang="ts">
 // The office server is a choice: none uses the built-in previews, OnlyOffice and Euro-Office share one connection,
 // Collabora speaks WOPI. Servers running next to this one are offered for one click. ArrowLoop takes folder pairs as recurring jobs and sees the shares under paths of its own.
-import { Button, Card, ConfirmButton, ConnectionRow, CopyField, FieldRow, FieldRowGroup, IconButton, PasswordField, Pill, TextField, Toggle, type ConnectionAction } from '@glimstone/vue';
+import { Button, Card, ConfirmButton, ConnectionRow, FieldRow, IconButton, PasswordField, Pill, TextField, type ConnectionAction } from '@glimstone/vue';
 import { computed, nextTick, onMounted, reactive, ref } from 'vue';
 import { lazyComponent } from '@/core/lazy';
-import { admin, type AppChange, type AppSettings, type FoundOffice, type IntegrationResult, type OfficeKind, type System, type Tool } from '@/api/admin';
+import { admin, type AppChange, type AppSettings, type FoundOffice, type IntegrationResult, type OfficeKind } from '@/api/admin';
 import { G, glyphComponent } from '@/core/glyphs';
+import { host } from '@/core/host';
 import { toast } from '@/core/toast';
 import { OFFICE_MARKS, OFFICE_NAMES as suites } from '@/features/config/officeMarks';
 import { c, fail } from '@/features/config/shared';
-import { terminalOn } from '@/features/terminal/state';
+import TargetsCard from '@/features/share/TargetsCard.vue';
+import { useUser } from '@/stores/user';
 import OfficeWin from '../wins/OfficeWin.vue';
-import { confirmWords, copyWords, eyeWords, shake } from '@/ui/kit';
+import { confirmWords, eyeWords, shake } from '@/ui/kit';
 
 type Test = 'idle' | 'busy' | 'ok' | 'bad';
 // The card carries the marks of thirty clients, which only this tab needs.
 const McpCard = lazyComponent(() => import('../mcp/McpCard.vue'));
-const app = ref<AppSettings | null>(null), sys = ref<System | null>(null);
+const app = ref<AppSettings | null>(null);
+const isAdmin = useUser().admin();
 const secret = ref(''), alToken = ref('');
 const paths = ref<{ here: string; there: string }[]>([]);
 const tests = reactive<Record<'office' | 'arrowloop', Test>>({ office: 'idle', arrowloop: 'idle' });
@@ -30,7 +33,6 @@ function take(a: AppSettings) {
 onMounted(() => {
   admin.app().then(take, () => {});
   admin.foundOffices().then((f) => { offices.value = f; }, () => {});
-  admin.system().then((s) => { sys.value = s; }, () => {});
 });
 
 async function save(change: AppChange, note = c('saved')) {
@@ -64,7 +66,7 @@ async function saveSecret() {
 
 // Without Docker the page asks the host the browser came from, which is where the office server usually runs too.
 const offices = ref<{ docker: boolean; servers: FoundOffice[] } | null>(null);
-const host = ref(location.hostname);
+const lookHost = ref(location.hostname);
 const looking = ref(false), joining = ref('');
 const lookBtn = ref<InstanceType<typeof Button> | null>(null);
 const picking = ref(false);
@@ -76,7 +78,7 @@ const foundActions = (s: FoundOffice): ConnectionAction[] => (isOurs(s) ? [] : [
 }]);
 
 async function look() {
-  const h = host.value.trim();
+  const h = lookHost.value.trim();
   if (!h) return fail(c('integrations.lookHost'), lookBtn.value?.el);
   looking.value = true;
   const got = await admin.probeOffices(h).catch(() => null);
@@ -118,18 +120,6 @@ async function join(s: FoundOffice) {
     joining.value = '';
   }
 }
-
-const flag = (k: 'thumbs' | 'video') => computed({ get: () => !!app.value?.previews[k], set: (v: boolean) => { app.value!.previews[k] = v; save({ previews: { [k]: v } }); } });
-const thumbs = flag('thumbs'), video = flag('video');
-const webdav = computed({ get: () => !!app.value?.webdav, set: (v: boolean) => { app.value!.webdav = v; save({ webdav: v }); } });
-// The terminal's commands follow the switch at once, without a fresh look at the server.
-const terminal = computed({ get: () => !!app.value?.terminal, set: (v: boolean) => {
-  app.value!.terminal = v;
-  void save({ terminal: v }).then((ok) => { if (ok) terminalOn.value = v; });
-} });
-const webdavUrl = new URL('dav/', location.origin + import.meta.env.BASE_URL).href;
-const desktop = computed(() => sys.value?.deployment === 'desktop');
-const tool = (t?: Tool) => (t?.checking ? c('integrations.checking') : t?.available ? [t.version, t.path].filter(Boolean).join(', ') : c('integrations.notFound'));
 
 const alAddress = computed({ get: () => app.value?.arrowloop.url ?? '', set: (url) => { app.value!.arrowloop.url = url; } });
 const alTest = computed(() => tests.arrowloop);
@@ -182,7 +172,7 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
 </script>
 
 <template>
-  <template v-if="app && office">
+  <template v-if="isAdmin && app && office">
     <Card :title="c('integrations.office')">
       <FieldRow :label="c('integrations.officeKind')" :hint="c('integrations.officeKindTip')">
         <ConfirmButton v-if="kind !== 'none'" data-office-off :label="c('remove')" label-key="IconTrash" :text="confirmWords()" @confirm="kind = 'none'" />
@@ -197,7 +187,7 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
       </template>
       <div v-if="offices" data-found>
         <FieldRow v-if="!offices.docker" :label="c('integrations.look')" :hint="c('integrations.lookTip')">
-          <TextField v-model="host" :aria-label="c('integrations.lookHost')" placeholder="tower.lan" width="medium" @keydown.enter="look" />
+          <TextField v-model="lookHost" :aria-label="c('integrations.lookHost')" placeholder="tower.lan" width="medium" @keydown.enter="look" />
           <Button ref="lookBtn" data-probe :label="c('integrations.lookButton')" label-key="IconSearch" :busy="looking" @click="look" />
         </FieldRow>
         <FieldRow v-if="offices.docker || offices.servers.length" :label="c('integrations.found')" :hint="c('integrations.foundTip')">
@@ -217,11 +207,8 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
       </div>
     </Card>
     <OfficeWin v-if="picking" :selected="kind" @pick="(k) => (kind = k)" @close="picking = false" />
-    <Card :title="c('integrations.media')">
-      <FieldRow :label="c('integrations.thumbs')" :hint="c('integrations.thumbsTip')"><Toggle v-model="thumbs" data-it="thumbs" /></FieldRow>
-      <FieldRow :label="c('integrations.video')" :hint="c('integrations.videoTip')"><Toggle v-model="video" data-it="videoPreview" /></FieldRow>
-      <FieldRow label="ffmpeg" :hint="c(desktop ? 'integrations.ffmpegDesktopTip' : 'integrations.ffmpegTip')"><Pill class="mono">{{ sys ? tool(sys.tools.ffmpeg) : '' }}</Pill></FieldRow>
-    </Card>
+    <!-- A link from the desktop app would lead to 127.0.0.1, so it shares through nobody. -->
+    <TargetsCard v-if="!host.desktop" />
     <Card title="ArrowLoop" :hint="c('integrations.alHint')">
       <FieldRow :label="c('integrations.address')" :hint="c('integrations.alUrlTip')">
         <TextField id="a-alurl" v-model="alAddress" placeholder="http://tower.lan:8095" width="wide" @input="alTouched" @change="saveAlUrl" />
@@ -235,18 +222,6 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
         </FieldRow>
       </div>
       <div class="a-foot"><Button :label="c('integrations.addPath')" label-key="IconAdd" @click="paths.push({ here: '', there: '' })" /></div>
-    </Card>
-    <Card :title="c('integrations.webdavRclone')">
-      <FieldRowGroup>
-        <FieldRow :label="c('integrations.webdav')" :hint="c('integrations.webdavTip')"><Toggle v-model="webdav" data-it="webdav" /></FieldRow>
-        <FieldRow v-if="webdav" :label="c('integrations.address')"><CopyField width="grow" :value="webdavUrl" :label="c('integrations.address')" :text="copyWords()" /></FieldRow>
-        <FieldRow label="rclone" :hint="c(desktop ? 'integrations.rcloneDesktopTip' : 'integrations.rcloneTip')"><Pill class="mono">{{ sys ? tool(sys.tools.rclone) : '' }}</Pill></FieldRow>
-      </FieldRowGroup>
-    </Card>
-    <Card :title="c('integrations.terminalCard')">
-      <!-- The desktop app runs on the user's own computer and opens its terminal without a switch. -->
-      <FieldRow v-if="desktop" :label="c('integrations.terminalDesktop')" :hint="c('integrations.terminalDesktopTip')" />
-      <FieldRow v-else :label="c('integrations.terminal')" :hint="c('integrations.terminalTip')"><Toggle v-model="terminal" data-it="terminal" /></FieldRow>
     </Card>
   </template>
   <!-- Every account has keys of its own, so the card does not wait for the settings only admins may read. -->

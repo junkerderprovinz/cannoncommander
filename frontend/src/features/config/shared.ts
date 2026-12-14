@@ -1,5 +1,6 @@
 // Shared pieces for the settings and admin tabs: relative times, the warning shake, stepped windows and keys
 // that a popover or a recording row must see before the app's keyboard service does.
+import type { Tool } from '@/api/admin';
 import { ApiError } from '@/api/client';
 import { DAY, now } from '@/core/format';
 import { type Prefs, prefs, setPref } from '@/core/prefs';
@@ -10,6 +11,7 @@ import { shake } from '@/ui/kit';
 
 export const c = (key: string, params?: Record<string, string | number>) => t('config.' + key, params);
 export const cn = (n: number, key: string, params?: Record<string, string | number>) => plural(n, 'config.' + key, params);
+export const toolLine = (x?: Tool) => (x?.checking ? c('integrations.checking') : x?.available ? [x.version, x.path].filter(Boolean).join(', ') : c('integrations.notFound'));
 
 export function ago(at: number) {
   const d = now() - at, min = 60000, h = 60 * min;

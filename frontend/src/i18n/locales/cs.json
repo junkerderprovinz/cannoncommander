@@ -673,6 +673,13 @@
       "paletteReset": "Obnovit paletu barev"
     },
     "list": {
+      "media": "Videa a obrázky",
+      "thumbs": "Miniatury",
+      "thumbsTip": "Malé obrázky pro fotky a videa v náhledu. ffmpeg je vytváří na pozadí.",
+      "video": "Přehrávat videa v prohlížeči",
+      "videoTip": "I formáty jako MKV. ffmpeg je k tomu při přehrávání převádí, což stojí výpočetní výkon.",
+      "ffmpegTip": "Je součástí kontejneru.",
+      "ffmpegDesktopTip": "Je součástí aplikace.",
       "list": "Seznam",
       "hidden": "Zobrazit skryté soubory",
       "hiddenTip": "Soubory, jejichž název začíná tečkou, třeba .DS_Store. Ctrl+H je přepíná i v seznamu.",
@@ -768,6 +775,7 @@
       "patternStar": "Hvězdička jde jen na začátku nebo na konci názvu, třeba *.tmp nebo backup-*"
     },
     "remotes": {
+      "rcloneTip": "Připojuje vzdálené cíle. Program je součástí kontejneru.",
       "title": "Vzdálené cíle",
       "add": "Přidat vzdálený cíl",
       "edit": "Upravit vzdálený cíl",
@@ -1123,6 +1131,9 @@
       "readOnlySource": "Celý zdroj je nastavený na Jen pro čtení."
     },
     "shares": {
+      "webdav": "Server WebDAV",
+      "webdavTip": "Díky tomu připojíte soubory jako jednotku, třeba v Průzkumníkovi Windows nebo v aplikaci v telefonu. Platí stejní uživatelé a pravidla.",
+      "address": "Adresa",
       "title": "Sdílení",
       "share": "Sdílení",
       "none": "Žádná sdílení. Sdílet můžete přes Soubor, Sdílet.",
@@ -1221,24 +1232,7 @@
       "rejected": "Odmítnuto",
       "wantsSecret": "Server odpovídá, ale chce klíč JWT",
       "unreachable": "Na této adrese neodpovídá žádný server Office",
-      "media": "Videa a obrázky",
-      "thumbs": "Miniatury",
-      "thumbsTip": "Malé obrázky pro fotky a videa v náhledu. ffmpeg je vytváří na pozadí.",
-      "video": "Přehrávat videa v prohlížeči",
-      "videoTip": "I formáty jako MKV. ffmpeg je k tomu při přehrávání převádí, což stojí výpočetní výkon.",
-      "ffmpegTip": "Je součástí kontejneru.",
-      "ffmpegDesktopTip": "Je součástí aplikace.",
-      "webdavRclone": "WebDAV a rclone",
-      "webdav": "Server WebDAV",
-      "webdavTip": "Díky tomu připojíte soubory jako jednotku, třeba v Průzkumníkovi Windows nebo v aplikaci v telefonu. Platí stejní uživatelé a pravidla.",
-      "terminalCard": "Terminál",
-      "terminal": "Terminál v prohlížeči",
-      "terminalTip": "Administrátoři v něm otevřou shell ve složce, kterou právě prohlížejí, také zadáním cmd nebo bash do řádku s cestou. Běží v kontejneru s právy CannonCommanderu. Kdo ho otevře, může na serveru dělat cokoli, co smí CannonCommander.",
       "address": "Adresa",
-      "rcloneTip": "Připojuje vzdálené cíle. Program je součástí kontejneru.",
-      "rcloneDesktopTip": "Připojuje vzdálené cíle. Nainstaluj si rclone a CannonCommander ho najde při příštím spuštění.",
-      "terminalDesktop": "Terminál tvého počítače",
-      "terminalDesktopTip": "Napiš do pole s cestou třeba terminal, cmd nebo powershell a stiskni Enter. Pak se terminál tvého počítače otevře ve složce, kterou právě prohlížíš.",
       "notFound": "Nenalezeno",
       "checking": "Hledá se",
       "kept": "Uloženo",
@@ -1272,6 +1266,11 @@
       "macosSub": "Apple a Intel"
     },
     "app": {
+      "terminalCard": "Terminál",
+      "terminal": "Terminál v prohlížeči",
+      "terminalTip": "Administrátoři v něm otevřou shell ve složce, kterou právě prohlížejí, také zadáním cmd nebo bash do řádku s cestou. Běží v kontejneru s právy CannonCommanderu. Kdo ho otevře, může na serveru dělat cokoli, co smí CannonCommander.",
+      "terminalDesktop": "Terminál tvého počítače",
+      "terminalDesktopTip": "Napiš do pole s cestou třeba terminal, cmd nebo powershell a stiskni Enter. Pak se terminál tvého počítače otevře ve složce, kterou právě prohlížíš.",
       "autoUpdateTip": "Kontejner se nemůže nahradit sám zevnitř. Aktualizujte ho místo toho v Unraidu na kartě Docker, přes docker pull nebo přes Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak dostává aktualizace ze softwarového centra nebo přes flatpak update.",
       "backup": "Zálohovat nastavení",

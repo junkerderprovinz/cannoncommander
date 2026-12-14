@@ -601,6 +601,13 @@
       "paletteReset": "Renk paletini sıfırla"
     },
     "list": {
+      "media": "Videolar ve resimler",
+      "thumbs": "Küçük resimler",
+      "thumbsTip": "Önizlemede fotoğraflar ve videolar için küçük resimler. ffmpeg bunları arka planda oluşturur.",
+      "video": "Videoları tarayıcıda oynat",
+      "videoTip": "MKV gibi biçimler de. ffmpeg bunları oynatırken dönüştürür, bu işlem gücü harcar.",
+      "ffmpegTip": "Konteynerle birlikte gelir.",
+      "ffmpegDesktopTip": "Uygulamayla birlikte gelir.",
       "list": "Liste",
       "hidden": "Gizli dosyaları göster",
       "hiddenTip": "Adı noktayla başlayan dosyalar, örneğin .DS_Store. Ctrl+H bunları listede de açıp kapatır.",
@@ -690,6 +697,7 @@
       "patternStar": "Yıldız yalnızca bir adın başında ya da sonunda olabilir, örneğin *.tmp ya da backup-*"
     },
     "remotes": {
+      "rcloneTip": "Uzak konumları bağlar. Program konteynerle birlikte gelir.",
       "title": "Uzak konumlar",
       "add": "Uzak konum ekle",
       "edit": "Uzak konumu düzenle",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "Kaynağın tamamı salt okunur."
     },
     "shares": {
+      "webdav": "WebDAV sunucusu",
+      "webdavTip": "Dosyaları bir sürücü olarak bağlamanı sağlar, örneğin Windows Gezgini'nde ya da bir telefon uygulamasında. Aynı kullanıcılar ve kurallar geçerlidir.",
+      "address": "Adres",
       "title": "Paylaşımlar",
       "share": "Paylaşım",
       "none": "Paylaşım yok. Dosya, Paylaş ile paylaşabilirsin.",
@@ -1131,24 +1142,7 @@
       "rejected": "Reddedildi",
       "wantsSecret": "Sunucu yanıt veriyor ama JWT anahtarını istiyor",
       "unreachable": "Bu adreste yanıt veren bir Office sunucusu yok",
-      "media": "Videolar ve resimler",
-      "thumbs": "Küçük resimler",
-      "thumbsTip": "Önizlemede fotoğraflar ve videolar için küçük resimler. ffmpeg bunları arka planda oluşturur.",
-      "video": "Videoları tarayıcıda oynat",
-      "videoTip": "MKV gibi biçimler de. ffmpeg bunları oynatırken dönüştürür, bu işlem gücü harcar.",
-      "ffmpegTip": "Konteynerle birlikte gelir.",
-      "ffmpegDesktopTip": "Uygulamayla birlikte gelir.",
-      "webdavRclone": "WebDAV ve rclone",
-      "webdav": "WebDAV sunucusu",
-      "webdavTip": "Dosyaları bir sürücü olarak bağlamanı sağlar, örneğin Windows Gezgini'nde ya da bir telefon uygulamasında. Aynı kullanıcılar ve kurallar geçerlidir.",
-      "terminalCard": "Terminal",
-      "terminal": "Tarayıcıda terminal",
-      "terminalTip": "Yöneticiler bununla baktıkları klasörde bir kabuk açar, yol satırına cmd veya bash yazarak da açılır. Kapsayıcıda CannonCommander'ın haklarıyla çalışır. Onu açan, sunucuda CannonCommander'ın yapabildiği her şeyi yapabilir.",
       "address": "Adres",
-      "rcloneTip": "Uzak konumları bağlar. Program konteynerle birlikte gelir.",
-      "rcloneDesktopTip": "Uzak konumları bağlar. Bilgisayarına rclone kur, CannonCommander bir sonraki açılışta onu bulur.",
-      "terminalDesktop": "Bilgisayarının terminali",
-      "terminalDesktopTip": "Yol alanına örneğin terminal, cmd ya da powershell yaz ve Enter'a bas. Bilgisayarının terminali o an baktığın klasörde açılır.",
       "notFound": "Bulunamadı",
       "checking": "Aranıyor",
       "kept": "Kaydedildi",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple ve Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Tarayıcıda terminal",
+      "terminalTip": "Yöneticiler bununla baktıkları klasörde bir kabuk açar, yol satırına cmd veya bash yazarak da açılır. Kapsayıcıda CannonCommander'ın haklarıyla çalışır. Onu açan, sunucuda CannonCommander'ın yapabildiği her şeyi yapabilir.",
+      "terminalDesktop": "Bilgisayarının terminali",
+      "terminalDesktopTip": "Yol alanına örneğin terminal, cmd ya da powershell yaz ve Enter'a bas. Bilgisayarının terminali o an baktığın klasörde açılır.",
       "autoUpdateTip": "Bir konteyner kendini içeriden değiştiremez. Bunun yerine onu Unraid'de Docker sekmesinde, docker pull ile ya da Watchtower ile güncelle.",
       "autoUpdateFlatpakTip": "Flatpak güncellemelerini yazılım merkezinden ya da flatpak update ile alır.",
       "backup": "Ayarları yedekle",

@@ -673,6 +673,13 @@
       "paletteReset": "Obnoviť paletu farieb"
     },
     "list": {
+      "media": "Videá a obrázky",
+      "thumbs": "Miniatúry",
+      "thumbsTip": "Malé obrázky pre fotky a videá v náhľade. ffmpeg ich vytvára na pozadí.",
+      "video": "Prehrávať videá v prehliadači",
+      "videoTip": "Aj formáty ako MKV. ffmpeg ich na to pri prehrávaní prevádza, čo stojí výpočtový výkon.",
+      "ffmpegTip": "Je súčasťou kontajnera.",
+      "ffmpegDesktopTip": "Je súčasťou aplikácie.",
       "list": "Zoznam",
       "hidden": "Zobraziť skryté súbory",
       "hiddenTip": "Súbory, ktorých názov začína bodkou, napríklad .DS_Store. Ctrl+H ich prepína aj v zozname.",
@@ -768,6 +775,7 @@
       "patternStar": "Hviezdička ide len na začiatku alebo na konci názvu, napríklad *.tmp alebo backup-*"
     },
     "remotes": {
+      "rcloneTip": "Pripája vzdialené ciele. Program je súčasťou kontajnera.",
       "title": "Vzdialené ciele",
       "add": "Pridať vzdialený cieľ",
       "edit": "Upraviť vzdialený cieľ",
@@ -1123,6 +1131,9 @@
       "readOnlySource": "Celý zdroj je nastavený na Len na čítanie."
     },
     "shares": {
+      "webdav": "Server WebDAV",
+      "webdavTip": "Vďaka tomu pripojíte súbory ako jednotku, napríklad v Prieskumníkovi Windows alebo v aplikácii v telefóne. Platia rovnakí používatelia a pravidlá.",
+      "address": "Adresa",
       "title": "Zdieľania",
       "share": "Zdieľanie",
       "none": "Žiadne zdieľania. Zdieľať môžete cez Súbor, Zdieľať.",
@@ -1221,24 +1232,7 @@
       "rejected": "Odmietnuté",
       "wantsSecret": "Server odpovedá, ale chce kľúč JWT",
       "unreachable": "Na tejto adrese neodpovedá žiadny server Office",
-      "media": "Videá a obrázky",
-      "thumbs": "Miniatúry",
-      "thumbsTip": "Malé obrázky pre fotky a videá v náhľade. ffmpeg ich vytvára na pozadí.",
-      "video": "Prehrávať videá v prehliadači",
-      "videoTip": "Aj formáty ako MKV. ffmpeg ich na to pri prehrávaní prevádza, čo stojí výpočtový výkon.",
-      "ffmpegTip": "Je súčasťou kontajnera.",
-      "ffmpegDesktopTip": "Je súčasťou aplikácie.",
-      "webdavRclone": "WebDAV a rclone",
-      "webdav": "Server WebDAV",
-      "webdavTip": "Vďaka tomu pripojíte súbory ako jednotku, napríklad v Prieskumníkovi Windows alebo v aplikácii v telefóne. Platia rovnakí používatelia a pravidlá.",
-      "terminalCard": "Terminál",
-      "terminal": "Terminál v prehliadači",
-      "terminalTip": "Administrátori ním otvoria shell v priečinku, ktorý si práve prezerajú, aj zadaním cmd alebo bash do riadka s cestou. Beží v kontajneri s právami CannonCommandera. Kto ho otvorí, môže na serveri robiť všetko, čo smie CannonCommander.",
       "address": "Adresa",
-      "rcloneTip": "Pripája vzdialené ciele. Program je súčasťou kontajnera.",
-      "rcloneDesktopTip": "Pripája vzdialené ciele. Nainštaluj si rclone a CannonCommander ho nájde pri ďalšom spustení.",
-      "terminalDesktop": "Terminál tvojho počítača",
-      "terminalDesktopTip": "Napíš do poľa s cestou napríklad terminal, cmd alebo powershell a stlač Enter. Potom sa terminál tvojho počítača otvorí v priečinku, ktorý práve pozeráš.",
       "notFound": "Nenájdené",
       "checking": "Hľadá sa",
       "kept": "Uložené",
@@ -1272,6 +1266,11 @@
       "macosSub": "Apple a Intel"
     },
     "app": {
+      "terminalCard": "Terminál",
+      "terminal": "Terminál v prehliadači",
+      "terminalTip": "Administrátori ním otvoria shell v priečinku, ktorý si práve prezerajú, aj zadaním cmd alebo bash do riadka s cestou. Beží v kontajneri s právami CannonCommandera. Kto ho otvorí, môže na serveri robiť všetko, čo smie CannonCommander.",
+      "terminalDesktop": "Terminál tvojho počítača",
+      "terminalDesktopTip": "Napíš do poľa s cestou napríklad terminal, cmd alebo powershell a stlač Enter. Potom sa terminál tvojho počítača otvorí v priečinku, ktorý práve pozeráš.",
       "autoUpdateTip": "Kontajner sa nemôže sám nahradiť zvnútra. Aktualizujte ho namiesto toho v Unraide na karte Docker, cez docker pull alebo cez Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak dostáva aktualizácie zo softvérového centra alebo cez flatpak update.",
       "backup": "Zálohovať nastavenia",

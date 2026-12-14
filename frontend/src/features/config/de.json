@@ -51,6 +51,13 @@
     "palette": "Farbpalette", "paletteN": "Palettenfarbe {n}", "paletteReset": "Farbpalette zurücksetzen"
   },
   "list": {
+    "media": "Videos und Bilder",
+    "thumbs": "Vorschaubilder",
+    "thumbsTip": "Kleine Bilder für Fotos und Videos in der Vorschau. ffmpeg erzeugt sie im Hintergrund.",
+    "video": "Videos im Browser abspielen",
+    "videoTip": "Auch Formate wie MKV. ffmpeg wandelt sie dafür beim Abspielen um, das kostet Rechenzeit.",
+    "ffmpegTip": "Ist im Container dabei.",
+    "ffmpegDesktopTip": "Ist in der App dabei.",
     "list": "Liste", "hidden": "Versteckte Dateien zeigen", "hiddenTip": "Dateien, deren Name mit einem Punkt beginnt, etwa .DS_Store. Strg+H schaltet sie auch in der Liste um.",
     "sizes": "Ordnergrößen berechnen", "sizesTip": "Zählt alles in einem Ordner zusammen. Ohne den Schalter steht dort nur, wie viele Objekte er enthält.",
     "foldersFirst": "Ordner zuerst", "foldersFirstTip": "Ordner stehen über den Dateien, egal wonach sortiert wird.", "date": "Datum",
@@ -80,6 +87,7 @@
     "patternAll": "Dieses Muster passt auf alles. Schalte das Einlesen dann lieber ganz aus", "patternPath": "In einem Pfad geht kein Stern. Nimm einen Namen wie *.tmp oder einen Pfad wie appdata/plex/cache", "patternStar": "Ein Stern geht nur am Anfang oder am Ende eines Namens, etwa *.tmp oder backup-*"
   },
   "remotes": {
+    "rcloneTip": "Hängt die Fernziele ein. Das Programm ist im Container dabei.",
     "title": "Fernziele", "add": "Fernziel hinzufügen", "edit": "Fernziel bearbeiten", "remove": "Fernziel entfernen", "removeAsk": "{name} entfernen?", "none": "Noch kein Fernziel",
     "noRclone": "rclone fehlt hier",
     "noRcloneHint": "Fernziele hängt CannonCommander mit rclone ein, das im Container mitkommt. Installiere rclone auf diesem Server und starte CannonCommander danach neu.",
@@ -163,6 +171,9 @@
     "readOnlySource": "Die ganze Quelle steht auf Nur lesen."
   },
   "shares": {
+    "webdav": "WebDAV-Server",
+    "webdavTip": "Damit bindest du die Dateien als Laufwerk ein, etwa im Windows-Explorer oder in einer Handy-App. Es gelten dieselben Benutzer und Regeln.",
+    "address": "Adresse",
     "title": "Freigaben", "share": "Freigabe", "none": "Keine Freigaben. Teilen kannst du über Datei, Freigeben.", "noExpiry": "Läuft nicht ab", "sub": "Stell ein, wie lange der Link gilt und ob er ein Passwort braucht.", "expired": "Abgelaufen", "password": "Passwort",
     "limit": { "one": "höchstens {n} Download", "other": "höchstens {n} Downloads" }, "views": { "one": "1 Aufruf", "other": "{n} Aufrufe" }, "copyLink": "Link kopieren", "revoke": "Widerrufen", "revoked": "Der Link zu {name} gilt nicht mehr",
     "link": "Link", "path": "Pfad", "created": "Erstellt", "createdBy": "{date} von {by}", "viewsLabel": "Aufrufe", "expires": "Läuft ab",
@@ -188,14 +199,7 @@
     "secret": "JWT-Schlüssel", "secretTip": "Steht in der Konfiguration des Office-Containers unter JWT_SECRET. Ohne ihn lehnt der Server jede Datei ab.",
     "needUrl": "Erst eine Adresse eintragen", "badUrl": "Die Adresse beginnt mit http:// oder https://", "rejected": "Abgelehnt",
     "wantsSecret": "Der Server antwortet, will aber den JWT-Schlüssel", "unreachable": "Unter dieser Adresse antwortet kein Office-Server",
-    "media": "Videos und Bilder", "thumbs": "Vorschaubilder", "thumbsTip": "Kleine Bilder für Fotos und Videos in der Vorschau. ffmpeg erzeugt sie im Hintergrund.",
-    "video": "Videos im Browser abspielen", "videoTip": "Auch Formate wie MKV. ffmpeg wandelt sie dafür beim Abspielen um, das kostet Rechenzeit.", "ffmpegTip": "Ist im Container dabei.",
-    "ffmpegDesktopTip": "Ist in der App dabei.",
-    "webdavRclone": "WebDAV und rclone", "webdav": "WebDAV-Server", "webdavTip": "Damit bindest du die Dateien als Laufwerk ein, etwa im Windows-Explorer oder in einer Handy-App. Es gelten dieselben Benutzer und Regeln.",
-    "terminalCard": "Terminal", "terminal": "Terminal im Browser", "terminalTip": "Admins öffnen damit eine Shell im Ordner, den sie gerade ansehen, auch mit cmd oder bash in der Pfadzeile. Sie läuft im Container mit den Rechten von CannonCommander. Wer sie öffnet, kann auf dem Server alles tun, was CannonCommander darf.",
-    "address": "Adresse", "rcloneTip": "Hängt die Fernziele ein. Das Programm ist im Container dabei.",
-    "rcloneDesktopTip": "Hängt die Fernziele ein. Installiere rclone auf deinem Rechner, dann findet CannonCommander es beim nächsten Start.",
-    "terminalDesktop": "Terminal deines Rechners", "terminalDesktopTip": "Tipp etwa terminal, cmd oder powershell in die Pfadzeile und drück Enter. Dann geht das Terminal deines Rechners im Ordner auf, den du gerade ansiehst.",
+    "address": "Adresse",
     "notFound": "Nicht gefunden", "checking": "Wird gesucht", "kept": "Gespeichert",
     "secretWrong": "Der Server lehnt diesen JWT-Schlüssel ab", "notWorking": "Der Server antwortet, die Verbindung klappt aber noch nicht", "alHint": "ArrowLoop plant wiederkehrende Abgleiche. CannonCommander gibt ihm Ordnerpaare aus dem Ordnervergleich.",
     "alUrlTip": "Die Adresse, unter der ArrowLoop im Browser erreichbar ist.", "alToken": "API-Token", "alTokenTip": "Ein Token aus den Einstellungen von ArrowLoop. Damit darf CannonCommander dort Aufgaben anlegen.",
@@ -214,6 +218,11 @@
     "macosSub": "Apple und Intel"
   },
   "app": {
+    "terminalCard": "Terminal",
+    "terminal": "Terminal im Browser",
+    "terminalTip": "Admins öffnen damit eine Shell im Ordner, den sie gerade ansehen, auch mit cmd oder bash in der Pfadzeile. Sie läuft im Container mit den Rechten von CannonCommander. Wer sie öffnet, kann auf dem Server alles tun, was CannonCommander darf.",
+    "terminalDesktop": "Terminal deines Rechners",
+    "terminalDesktopTip": "Tipp etwa terminal, cmd oder powershell in die Pfadzeile und drück Enter. Dann geht das Terminal deines Rechners im Ordner auf, den du gerade ansiehst.",
     "autoUpdateTip": "Ein Container kann sich nicht von innen selbst ersetzen. Aktualisiere ihn stattdessen im Docker-Tab von Unraid, mit docker pull oder mit Watchtower.",
     "autoUpdateFlatpakTip": "Das Flatpak bekommt seine Updates über dein Software-Center oder mit flatpak update.",
     "backup": "Einstellungen sichern", "toFile": "In eine Datei schreiben", "toFileTip": "Alle Einstellungen als JSON-Datei auf dem Server, ohne Passwörter.", "export": "Exportieren",

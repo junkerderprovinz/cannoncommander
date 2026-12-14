@@ -637,6 +637,13 @@
       "paletteReset": "Ripristina la tavolozza"
     },
     "list": {
+      "media": "Video e immagini",
+      "thumbs": "Miniature",
+      "thumbsTip": "Piccole immagini di foto e video nell'anteprima. ffmpeg le crea in background.",
+      "video": "Riproduci video nel browser",
+      "videoTip": "Anche formati come MKV. ffmpeg li converte durante la riproduzione, e questo richiede potenza di calcolo.",
+      "ffmpegTip": "Incluso nel container.",
+      "ffmpegDesktopTip": "Incluso nell'app.",
       "list": "Elenco",
       "hidden": "Mostra file nascosti",
       "hiddenTip": "File il cui nome inizia con un punto, come .DS_Store. Ctrl+H li mostra o nasconde anche nell'elenco.",
@@ -729,6 +736,7 @@
       "patternStar": "L'asterisco funziona solo all'inizio o alla fine di un nome, come *.tmp o backup-*"
     },
     "remotes": {
+      "rcloneTip": "Monta i remoti. Il programma è incluso nel container.",
       "title": "Remoti",
       "add": "Aggiungi remoto",
       "edit": "Modifica remoto",
@@ -1081,6 +1089,9 @@
       "readOnlySource": "L'intera origine è in sola lettura."
     },
     "shares": {
+      "webdav": "Server WebDAV",
+      "webdavTip": "Ti permette di collegare i file come un'unità, per esempio in Esplora file di Windows o in un'app per telefono. Valgono gli stessi utenti e le stesse regole.",
+      "address": "Indirizzo",
       "title": "Condivisioni",
       "share": "Condivisione",
       "none": "Nessuna condivisione. Puoi condividere da File, Condividi.",
@@ -1176,24 +1187,7 @@
       "rejected": "Rifiutato",
       "wantsSecret": "Il server risponde, ma vuole la chiave JWT",
       "unreachable": "A questo indirizzo non risponde nessun server Office",
-      "media": "Video e immagini",
-      "thumbs": "Miniature",
-      "thumbsTip": "Piccole immagini di foto e video nell'anteprima. ffmpeg le crea in background.",
-      "video": "Riproduci video nel browser",
-      "videoTip": "Anche formati come MKV. ffmpeg li converte durante la riproduzione, e questo richiede potenza di calcolo.",
-      "ffmpegTip": "Incluso nel container.",
-      "ffmpegDesktopTip": "Incluso nell'app.",
-      "webdavRclone": "WebDAV e rclone",
-      "webdav": "Server WebDAV",
-      "webdavTip": "Ti permette di collegare i file come un'unità, per esempio in Esplora file di Windows o in un'app per telefono. Valgono gli stessi utenti e le stesse regole.",
-      "terminalCard": "Terminale",
-      "terminal": "Terminale nel browser",
-      "terminalTip": "Con questo gli admin aprono una shell nella cartella che stanno guardando, anche scrivendo cmd o bash nella barra del percorso. Gira nel container con i permessi di CannonCommander. Chi lo apre può fare sul server tutto ciò che può fare CannonCommander.",
       "address": "Indirizzo",
-      "rcloneTip": "Monta i remoti. Il programma è incluso nel container.",
-      "rcloneDesktopTip": "Monta i remoti. Installa rclone sul tuo computer e CannonCommander lo troverà al prossimo avvio.",
-      "terminalDesktop": "Il terminale del tuo computer",
-      "terminalDesktopTip": "Scrivi per esempio terminal, cmd o powershell nel campo del percorso e premi Invio. Il terminale del tuo computer si apre nella cartella che stai guardando.",
       "notFound": "Non trovato",
       "checking": "Ricerca in corso",
       "kept": "Salvato",
@@ -1227,6 +1221,11 @@
       "macosSub": "Apple e Intel"
     },
     "app": {
+      "terminalCard": "Terminale",
+      "terminal": "Terminale nel browser",
+      "terminalTip": "Con questo gli admin aprono una shell nella cartella che stanno guardando, anche scrivendo cmd o bash nella barra del percorso. Gira nel container con i permessi di CannonCommander. Chi lo apre può fare sul server tutto ciò che può fare CannonCommander.",
+      "terminalDesktop": "Il terminale del tuo computer",
+      "terminalDesktopTip": "Scrivi per esempio terminal, cmd o powershell nel campo del percorso e premi Invio. Il terminale del tuo computer si apre nella cartella che stai guardando.",
       "autoUpdateTip": "Un container non può sostituirsi da solo dall'interno. Aggiornalo invece su Unraid nella scheda Docker, con docker pull o con Watchtower.",
       "autoUpdateFlatpakTip": "Il Flatpak riceve gli aggiornamenti dal centro software o con flatpak update.",
       "backup": "Backup delle impostazioni",

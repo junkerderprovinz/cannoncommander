@@ -637,6 +637,13 @@
       "paletteReset": "Vrati paletu na zadano"
     },
     "list": {
+      "media": "Videozapisi i slike",
+      "thumbs": "Minijature",
+      "thumbsTip": "Male slike za fotografije i videozapise u pregledu. ffmpeg ih izrađuje u pozadini.",
+      "video": "Reproduciraj videozapise u pregledniku",
+      "videoTip": "I formate poput MKV-a. ffmpeg ih pri reprodukciji pretvara, što troši procesorsko vrijeme.",
+      "ffmpegTip": "Uključen je u kontejner.",
+      "ffmpegDesktopTip": "Dolazi s aplikacijom.",
       "list": "Popis",
       "hidden": "Prikaži skrivene datoteke",
       "hiddenTip": "Datoteke čiji naziv počinje točkom, npr. .DS_Store. Ctrl+H ih uključuje i isključuje i na popisu.",
@@ -729,6 +736,7 @@
       "patternStar": "Zvjezdica ide samo na početak ili kraj naziva, npr. *.tmp ili backup-*"
     },
     "remotes": {
+      "rcloneTip": "Montira udaljene pohrane. Program je uključen u kontejner.",
       "title": "Udaljene pohrane",
       "add": "Dodaj pohranu",
       "edit": "Uredi pohranu",
@@ -1081,6 +1089,9 @@
       "readOnlySource": "Cijeli je izvor postavljen samo za čitanje."
     },
     "shares": {
+      "webdav": "WebDAV poslužitelj",
+      "webdavTip": "Time datoteke povezujete kao pogon, npr. u Windows Exploreru ili u aplikaciji na telefonu. Vrijede isti korisnici i pravila.",
+      "address": "Adresa",
       "title": "Dijeljene poveznice",
       "share": "Poveznica",
       "none": "Nema dijeljenih poveznica. Dijeliti možete preko Datoteka, Dijeli.",
@@ -1176,24 +1187,7 @@
       "rejected": "Odbijeno",
       "wantsSecret": "Poslužitelj odgovara, ali traži JWT ključ",
       "unreachable": "Na ovoj adresi ne odgovara nijedan Office poslužitelj",
-      "media": "Videozapisi i slike",
-      "thumbs": "Minijature",
-      "thumbsTip": "Male slike za fotografije i videozapise u pregledu. ffmpeg ih izrađuje u pozadini.",
-      "video": "Reproduciraj videozapise u pregledniku",
-      "videoTip": "I formate poput MKV-a. ffmpeg ih pri reprodukciji pretvara, što troši procesorsko vrijeme.",
-      "ffmpegTip": "Uključen je u kontejner.",
-      "ffmpegDesktopTip": "Dolazi s aplikacijom.",
-      "webdavRclone": "WebDAV i rclone",
-      "webdav": "WebDAV poslužitelj",
-      "webdavTip": "Time datoteke povezujete kao pogon, npr. u Windows Exploreru ili u aplikaciji na telefonu. Vrijede isti korisnici i pravila.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal u pregledniku",
-      "terminalTip": "Administratori njime otvaraju ljusku u mapi koju gledaju, i upisivanjem cmd ili bash u redak putanje. Radi u spremniku s pravima CannonCommandera. Tko ga otvori, može na poslužitelju raditi sve što smije CannonCommander.",
       "address": "Adresa",
-      "rcloneTip": "Montira udaljene pohrane. Program je uključen u kontejner.",
-      "rcloneDesktopTip": "Montira udaljene pohrane. Instaliraj rclone na svoje računalo i CannonCommander će ga pronaći pri sljedećem pokretanju.",
-      "terminalDesktop": "Terminal tvog računala",
-      "terminalDesktopTip": "Upiši na primjer terminal, cmd ili powershell u polje putanje i pritisni Enter. Tada se terminal tvog računala otvara u mapi koju gledaš.",
       "notFound": "Nije pronađeno",
       "checking": "Traži se",
       "kept": "Spremljeno",
@@ -1227,6 +1221,11 @@
       "macosSub": "Apple i Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal u pregledniku",
+      "terminalTip": "Administratori njime otvaraju ljusku u mapi koju gledaju, i upisivanjem cmd ili bash u redak putanje. Radi u spremniku s pravima CannonCommandera. Tko ga otvori, može na poslužitelju raditi sve što smije CannonCommander.",
+      "terminalDesktop": "Terminal tvog računala",
+      "terminalDesktopTip": "Upiši na primjer terminal, cmd ili powershell u polje putanje i pritisni Enter. Tada se terminal tvog računala otvara u mapi koju gledaš.",
       "autoUpdateTip": "Kontejner ne može sam sebe zamijeniti iznutra. Umjesto toga ažurirajte ga na Unraidu na kartici Docker, naredbom docker pull ili Watchtowerom.",
       "autoUpdateFlatpakTip": "Flatpak dobiva ažuriranja iz centra za softver ili naredbom flatpak update.",
       "backup": "Sigurnosna kopija postavki",

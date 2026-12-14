@@ -565,6 +565,13 @@
       "paletteReset": "カラーパレットをリセット"
     },
     "list": {
+      "media": "動画と画像",
+      "thumbs": "サムネイル",
+      "thumbsTip": "プレビューで写真や動画を小さく表示する画像です。ffmpeg がバックグラウンドで作成します。",
+      "video": "ブラウザーで動画を再生",
+      "videoTip": "MKV などの形式にも対応します。再生中に ffmpeg が変換するので、処理能力を使います。",
+      "ffmpegTip": "コンテナーに含まれています。",
+      "ffmpegDesktopTip": "アプリに含まれています。",
       "list": "一覧",
       "hidden": "隠しファイルを表示",
       "hiddenTip": ".DS_Store のように名前がピリオドで始まるファイルです。一覧で Ctrl+H を押しても切り替えられます。",
@@ -651,6 +658,7 @@
       "patternStar": "* は名前の先頭か末尾にだけ使えます。例: *.tmp、backup-*"
     },
     "remotes": {
+      "rcloneTip": "リモートをマウントします。プログラムはコンテナーに含まれています。",
       "title": "リモート",
       "add": "リモートを追加",
       "edit": "リモートを編集",
@@ -997,6 +1005,9 @@
       "readOnlySource": "ソース全体が読み取り専用に設定されています。"
     },
     "shares": {
+      "webdav": "WebDAV サーバー",
+      "webdavTip": "Windows エクスプローラーやスマートフォンのアプリなどで、ファイルをドライブとしてマウントできます。同じユーザーとルールが適用されます。",
+      "address": "アドレス",
       "title": "共有リンク",
       "share": "共有リンク",
       "none": "共有リンクはありません。「ファイル」の「共有」から共有できます。",
@@ -1086,24 +1097,7 @@
       "rejected": "拒否されました",
       "wantsSecret": "サーバーは応答していますが、JWT シークレットが必要です",
       "unreachable": "このアドレスで応答する Office サーバーはありません",
-      "media": "動画と画像",
-      "thumbs": "サムネイル",
-      "thumbsTip": "プレビューで写真や動画を小さく表示する画像です。ffmpeg がバックグラウンドで作成します。",
-      "video": "ブラウザーで動画を再生",
-      "videoTip": "MKV などの形式にも対応します。再生中に ffmpeg が変換するので、処理能力を使います。",
-      "ffmpegTip": "コンテナーに含まれています。",
-      "ffmpegDesktopTip": "アプリに含まれています。",
-      "webdavRclone": "WebDAV と rclone",
-      "webdav": "WebDAV サーバー",
-      "webdavTip": "Windows エクスプローラーやスマートフォンのアプリなどで、ファイルをドライブとしてマウントできます。同じユーザーとルールが適用されます。",
-      "terminalCard": "ターミナル",
-      "terminal": "ブラウザーのターミナル",
-      "terminalTip": "管理者は表示中のフォルダーでシェルを開けます。パス欄に cmd や bash と入力しても開きます。シェルはコンテナー内で CannonCommander の権限で動きます。開いた人は、CannonCommander に許されていることをサーバー上ですべて行えます。",
       "address": "アドレス",
-      "rcloneTip": "リモートをマウントします。プログラムはコンテナーに含まれています。",
-      "rcloneDesktopTip": "リモートをマウントします。パソコンに rclone をインストールすると、次の起動で CannonCommander が見つけます。",
-      "terminalDesktop": "パソコンのターミナル",
-      "terminalDesktopTip": "パス欄に terminal、cmd、powershell などと入力して Enter を押すと、今見ているフォルダーでパソコンのターミナルが開きます。",
       "notFound": "見つかりません",
       "checking": "検索中",
       "kept": "保存しました",
@@ -1137,6 +1131,11 @@
       "macosSub": "Apple と Intel"
     },
     "app": {
+      "terminalCard": "ターミナル",
+      "terminal": "ブラウザーのターミナル",
+      "terminalTip": "管理者は表示中のフォルダーでシェルを開けます。パス欄に cmd や bash と入力しても開きます。シェルはコンテナー内で CannonCommander の権限で動きます。開いた人は、CannonCommander に許されていることをサーバー上ですべて行えます。",
+      "terminalDesktop": "パソコンのターミナル",
+      "terminalDesktopTip": "パス欄に terminal、cmd、powershell などと入力して Enter を押すと、今見ているフォルダーでパソコンのターミナルが開きます。",
       "autoUpdateTip": "コンテナーは内側から自分自身を置き換えられません。代わりに Unraid の Docker タブ、docker pull、または Watchtower で更新してください。",
       "autoUpdateFlatpakTip": "Flatpak 版はソフトウェアセンターか flatpak update で更新されます。",
       "backup": "設定をバックアップ",

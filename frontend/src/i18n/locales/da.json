@@ -601,6 +601,13 @@
       "paletteReset": "Nulstil farvepaletten"
     },
     "list": {
+      "media": "Video og billeder",
+      "thumbs": "Miniaturer",
+      "thumbsTip": "Små billeder til fotos og video i forhåndsvisningen. ffmpeg laver dem i baggrunden.",
+      "video": "Afspil video i browseren",
+      "videoTip": "Også formater som MKV. ffmpeg konverterer dem under afspilningen, og det koster regnekraft.",
+      "ffmpegTip": "Følger med containeren.",
+      "ffmpegDesktopTip": "Følger med appen.",
       "list": "Liste",
       "hidden": "Vis skjulte filer",
       "hiddenTip": "Filer, hvis navn starter med et punktum, fx .DS_Store. Ctrl+H skifter dem også i listen.",
@@ -690,6 +697,7 @@
       "patternStar": "En stjerne virker kun i starten eller slutningen af et navn, fx *.tmp eller backup-*"
     },
     "remotes": {
+      "rcloneTip": "Monterer fjernmålene. Programmet følger med containeren.",
       "title": "Fjernmål",
       "add": "Tilføj fjernmål",
       "edit": "Redigér fjernmål",
@@ -1039,6 +1047,9 @@
       "readOnlySource": "Hele kilden er skrivebeskyttet."
     },
     "shares": {
+      "webdav": "WebDAV-server",
+      "webdavTip": "Så kan du tilknytte filerne som et drev, fx i Windows Stifinder eller i en app på mobilen. De samme brugere og regler gælder.",
+      "address": "Adresse",
       "title": "Delinger",
       "share": "Deling",
       "none": "Ingen delinger. Du kan dele via Fil, Del.",
@@ -1131,24 +1142,7 @@
       "rejected": "Afvist",
       "wantsSecret": "Serveren svarer, men vil have JWT-nøglen",
       "unreachable": "Ingen Office-server svarer på denne adresse",
-      "media": "Video og billeder",
-      "thumbs": "Miniaturer",
-      "thumbsTip": "Små billeder til fotos og video i forhåndsvisningen. ffmpeg laver dem i baggrunden.",
-      "video": "Afspil video i browseren",
-      "videoTip": "Også formater som MKV. ffmpeg konverterer dem under afspilningen, og det koster regnekraft.",
-      "ffmpegTip": "Følger med containeren.",
-      "ffmpegDesktopTip": "Følger med appen.",
-      "webdavRclone": "WebDAV og rclone",
-      "webdav": "WebDAV-server",
-      "webdavTip": "Så kan du tilknytte filerne som et drev, fx i Windows Stifinder eller i en app på mobilen. De samme brugere og regler gælder.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal i browseren",
-      "terminalTip": "Administratorer åbner med den en shell i den mappe, de kigger på, også ved at skrive cmd eller bash i stilinjen. Den kører i containeren med CannonCommanders rettigheder. Den, der åbner den, kan gøre alt på serveren, som CannonCommander må.",
       "address": "Adresse",
-      "rcloneTip": "Monterer fjernmålene. Programmet følger med containeren.",
-      "rcloneDesktopTip": "Monterer fjernmålene. Installer rclone på din computer, så finder CannonCommander det ved næste start.",
-      "terminalDesktop": "Din computers terminal",
-      "terminalDesktopTip": "Skriv for eksempel terminal, cmd eller powershell i stifeltet og tryk Enter. Så åbner din computers terminal i den mappe, du kigger på.",
       "notFound": "Ikke fundet",
       "checking": "Søger",
       "kept": "Gemt",
@@ -1182,6 +1176,11 @@
       "macosSub": "Apple og Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal i browseren",
+      "terminalTip": "Administratorer åbner med den en shell i den mappe, de kigger på, også ved at skrive cmd eller bash i stilinjen. Den kører i containeren med CannonCommanders rettigheder. Den, der åbner den, kan gøre alt på serveren, som CannonCommander må.",
+      "terminalDesktop": "Din computers terminal",
+      "terminalDesktopTip": "Skriv for eksempel terminal, cmd eller powershell i stifeltet og tryk Enter. Så åbner din computers terminal i den mappe, du kigger på.",
       "autoUpdateTip": "En container kan ikke erstatte sig selv indefra. Opdater den i stedet på Unraid under fanen Docker, med docker pull eller med Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak'en får sine opdateringer fra softwarecenteret eller med flatpak update.",
       "backup": "Sikkerhedskopiér indstillingerne",

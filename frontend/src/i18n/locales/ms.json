@@ -565,6 +565,13 @@
       "paletteReset": "Tetapkan semula palet warna"
     },
     "list": {
+      "media": "Video dan gambar",
+      "thumbs": "Lakaran kecil",
+      "thumbsTip": "Gambar kecil untuk foto dan video dalam pratonton. ffmpeg menghasilkannya di latar belakang.",
+      "video": "Main video dalam pelayar",
+      "videoTip": "Termasuk format seperti MKV. ffmpeg menukarnya semasa dimainkan, dan itu menggunakan kuasa pemprosesan.",
+      "ffmpegTip": "Sudah tersedia dalam container.",
+      "ffmpegDesktopTip": "Disertakan dengan aplikasi.",
       "list": "Senarai",
       "hidden": "Tunjukkan fail tersembunyi",
       "hiddenTip": "Fail yang namanya bermula dengan titik, seperti .DS_Store. Ctrl+H juga menogolnya dalam senarai.",
@@ -651,6 +658,7 @@
       "patternStar": "Bintang hanya boleh di awal atau di hujung nama, seperti *.tmp atau backup-*"
     },
     "remotes": {
+      "rcloneTip": "Melekap storan jauh. Program ini sudah tersedia dalam container.",
       "title": "Storan jauh",
       "add": "Tambah storan jauh",
       "edit": "Sunting storan jauh",
@@ -997,6 +1005,9 @@
       "readOnlySource": "Seluruh sumber ditetapkan kepada baca sahaja."
     },
     "shares": {
+      "webdav": "Pelayan WebDAV",
+      "webdavTip": "Dengan ini anda boleh memasang fail sebagai pemacu, seperti dalam Windows Explorer atau aplikasi telefon. Pengguna dan peraturan yang sama terpakai.",
+      "address": "Alamat",
       "title": "Pautan kongsi",
       "share": "Pautan kongsi",
       "none": "Tiada pautan kongsi. Anda boleh berkongsi melalui Fail, Kongsi.",
@@ -1086,24 +1097,7 @@
       "rejected": "Ditolak",
       "wantsSecret": "Pelayan menjawab, tetapi memerlukan kunci JWT",
       "unreachable": "Tiada pelayan Office yang menjawab di alamat ini",
-      "media": "Video dan gambar",
-      "thumbs": "Lakaran kecil",
-      "thumbsTip": "Gambar kecil untuk foto dan video dalam pratonton. ffmpeg menghasilkannya di latar belakang.",
-      "video": "Main video dalam pelayar",
-      "videoTip": "Termasuk format seperti MKV. ffmpeg menukarnya semasa dimainkan, dan itu menggunakan kuasa pemprosesan.",
-      "ffmpegTip": "Sudah tersedia dalam container.",
-      "ffmpegDesktopTip": "Disertakan dengan aplikasi.",
-      "webdavRclone": "WebDAV dan rclone",
-      "webdav": "Pelayan WebDAV",
-      "webdavTip": "Dengan ini anda boleh memasang fail sebagai pemacu, seperti dalam Windows Explorer atau aplikasi telefon. Pengguna dan peraturan yang sama terpakai.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal dalam pelayar",
-      "terminalTip": "Dengan ini pentadbir membuka shell dalam folder yang sedang dilihat, juga dengan menaip cmd atau bash dalam baris laluan. Ia berjalan dalam bekas dengan hak CannonCommander. Sesiapa yang membukanya boleh melakukan apa sahaja pada pelayan yang dibenarkan untuk CannonCommander.",
       "address": "Alamat",
-      "rcloneTip": "Melekap storan jauh. Program ini sudah tersedia dalam container.",
-      "rcloneDesktopTip": "Melekapkan storan jauh. Pasang rclone pada komputer anda dan CannonCommander akan menemuinya pada permulaan seterusnya.",
-      "terminalDesktop": "Terminal komputer anda",
-      "terminalDesktopTip": "Taip contohnya terminal, cmd atau powershell dalam medan laluan dan tekan Enter. Terminal komputer anda akan dibuka dalam folder yang sedang anda lihat.",
       "notFound": "Tidak ditemui",
       "checking": "Sedang dicari",
       "kept": "Disimpan",
@@ -1137,6 +1131,11 @@
       "macosSub": "Apple dan Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal dalam pelayar",
+      "terminalTip": "Dengan ini pentadbir membuka shell dalam folder yang sedang dilihat, juga dengan menaip cmd atau bash dalam baris laluan. Ia berjalan dalam bekas dengan hak CannonCommander. Sesiapa yang membukanya boleh melakukan apa sahaja pada pelayan yang dibenarkan untuk CannonCommander.",
+      "terminalDesktop": "Terminal komputer anda",
+      "terminalDesktopTip": "Taip contohnya terminal, cmd atau powershell dalam medan laluan dan tekan Enter. Terminal komputer anda akan dibuka dalam folder yang sedang anda lihat.",
       "autoUpdateTip": "Bekas tidak boleh menggantikan dirinya dari dalam. Sebaliknya, kemas kini ia pada Unraid dalam tab Docker, dengan docker pull atau dengan Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak mendapat kemas kininya daripada pusat perisian atau dengan flatpak update.",
       "backup": "Sandarkan tetapan",

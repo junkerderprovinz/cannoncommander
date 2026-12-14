@@ -637,6 +637,13 @@
       "paletteReset": "Resetează paleta"
     },
     "list": {
+      "media": "Videoclipuri și imagini",
+      "thumbs": "Miniaturi",
+      "thumbsTip": "Imagini mici pentru fotografii și videoclipuri în previzualizare. ffmpeg le creează în fundal.",
+      "video": "Redă videoclipurile în browser",
+      "videoTip": "Și formate precum MKV. ffmpeg le convertește în timpul redării, ceea ce consumă putere de calcul.",
+      "ffmpegTip": "Vine cu containerul.",
+      "ffmpegDesktopTip": "Vine cu aplicația.",
       "list": "Listă",
       "hidden": "Arată fișierele ascunse",
       "hiddenTip": "Fișiere al căror nume începe cu punct, de exemplu .DS_Store. Ctrl+H le comută și în listă.",
@@ -729,6 +736,7 @@
       "patternStar": "Steaua merge doar la începutul sau la sfârșitul unui nume, de exemplu *.tmp sau backup-*"
     },
     "remotes": {
+      "rcloneTip": "Montează destinațiile remote. Programul vine cu containerul.",
       "title": "Destinații remote",
       "add": "Adaugă o destinație remote",
       "edit": "Editează destinația remote",
@@ -1081,6 +1089,9 @@
       "readOnlySource": "Toată sursa este setată pe doar citire."
     },
     "shares": {
+      "webdav": "Server WebDAV",
+      "webdavTip": "Îți permite să montezi fișierele ca unitate, de exemplu în Exploratorul Windows sau într-o aplicație de telefon. Se aplică aceiași utilizatori și aceleași reguli.",
+      "address": "Adresă",
       "title": "Partajări",
       "share": "Partajare",
       "none": "Nicio partajare. Poți partaja din Fișier, Partajează.",
@@ -1176,24 +1187,7 @@
       "rejected": "Respins",
       "wantsSecret": "Serverul răspunde, dar vrea cheia JWT",
       "unreachable": "La această adresă nu răspunde niciun server Office",
-      "media": "Videoclipuri și imagini",
-      "thumbs": "Miniaturi",
-      "thumbsTip": "Imagini mici pentru fotografii și videoclipuri în previzualizare. ffmpeg le creează în fundal.",
-      "video": "Redă videoclipurile în browser",
-      "videoTip": "Și formate precum MKV. ffmpeg le convertește în timpul redării, ceea ce consumă putere de calcul.",
-      "ffmpegTip": "Vine cu containerul.",
-      "ffmpegDesktopTip": "Vine cu aplicația.",
-      "webdavRclone": "WebDAV și rclone",
-      "webdav": "Server WebDAV",
-      "webdavTip": "Îți permite să montezi fișierele ca unitate, de exemplu în Exploratorul Windows sau într-o aplicație de telefon. Se aplică aceiași utilizatori și aceleași reguli.",
-      "terminalCard": "Terminal",
-      "terminal": "Terminal în browser",
-      "terminalTip": "Cu el adminii deschid un shell în folderul pe care îl văd, și scriind cmd sau bash în bara de cale. Rulează în container cu drepturile lui CannonCommander. Cine îl deschide poate face pe server tot ce are voie CannonCommander.",
       "address": "Adresă",
-      "rcloneTip": "Montează destinațiile remote. Programul vine cu containerul.",
-      "rcloneDesktopTip": "Montează destinațiile remote. Instalează rclone pe calculatorul tău și CannonCommander îl găsește la următoarea pornire.",
-      "terminalDesktop": "Terminalul calculatorului tău",
-      "terminalDesktopTip": "Scrie de exemplu terminal, cmd sau powershell în câmpul căii și apasă Enter. Atunci terminalul calculatorului tău se deschide în dosarul pe care îl vezi.",
       "notFound": "Negăsit",
       "checking": "Se caută",
       "kept": "Salvat",
@@ -1227,6 +1221,11 @@
       "macosSub": "Apple și Intel"
     },
     "app": {
+      "terminalCard": "Terminal",
+      "terminal": "Terminal în browser",
+      "terminalTip": "Cu el adminii deschid un shell în folderul pe care îl văd, și scriind cmd sau bash în bara de cale. Rulează în container cu drepturile lui CannonCommander. Cine îl deschide poate face pe server tot ce are voie CannonCommander.",
+      "terminalDesktop": "Terminalul calculatorului tău",
+      "terminalDesktopTip": "Scrie de exemplu terminal, cmd sau powershell în câmpul căii și apasă Enter. Atunci terminalul calculatorului tău se deschide în dosarul pe care îl vezi.",
       "autoUpdateTip": "Un container nu se poate înlocui singur din interior. Actualizează-l în schimb în Unraid, în fila Docker, cu docker pull sau cu Watchtower.",
       "autoUpdateFlatpakTip": "Flatpak-ul își primește actualizările din centrul de software sau cu flatpak update.",
       "backup": "Copie de rezervă a setărilor",

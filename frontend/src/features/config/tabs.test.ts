@@ -198,8 +198,8 @@ describe('the settings', () => {
     }
   });
 
-  it('keep the settings file and the service on the system tile', async () => {
-    expect(await cardsOf('system')).toEqual(['Einstellungen sichern', 'Dienst']);
+  it('keep the settings file, the service and the terminal on the system tile', async () => {
+    expect(await cardsOf('system')).toEqual(['Einstellungen sichern', 'Dienst', 'Terminal']);
   });
 
   it('make the info tile Version, Components, Help and About, the last titled without the app name', async () => {
