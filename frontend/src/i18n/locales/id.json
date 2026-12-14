@@ -28,6 +28,10 @@
   "archive": {
     "pack": "Kemas",
     "unpack": "Ekstrak",
+    "packAsk": "Kemas {what}?",
+    "unpackAsk": "Ekstrak {what}?",
+    "advanced": "Opsi lainnya",
+    "fewer": "Lebih sedikit opsi",
     "test": "Uji arsip",
     "testMany": {
       "other": "Uji {n} arsip"

@@ -34,6 +34,10 @@
   "archive": {
     "pack": "Arhivēt",
     "unpack": "Izpakot",
+    "packAsk": "Arhivēt {what}?",
+    "unpackAsk": "Izpakot {what}?",
+    "advanced": "Vairāk iespēju",
+    "fewer": "Mazāk iespēju",
     "test": "Pārbaudīt arhīvu",
     "testMany": {
       "zero": "Pārbaudīt {n} arhīvu",

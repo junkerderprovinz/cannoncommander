@@ -37,6 +37,10 @@
   "archive": {
     "pack": "Spakuj",
     "unpack": "Rozpakuj",
+    "packAsk": "Spakować {what}?",
+    "unpackAsk": "Rozpakować {what}?",
+    "advanced": "Więcej opcji",
+    "fewer": "Mniej opcji",
     "test": "Testuj archiwum",
     "testMany": {
       "one": "Testuj {n} archiwum",

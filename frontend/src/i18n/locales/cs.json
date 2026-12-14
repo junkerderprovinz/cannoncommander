@@ -37,6 +37,10 @@
   "archive": {
     "pack": "Zabalit",
     "unpack": "Rozbalit",
+    "packAsk": "Zabalit {what}?",
+    "unpackAsk": "Rozbalit {what}?",
+    "advanced": "Další možnosti",
+    "fewer": "Méně možností",
     "test": "Otestovat archiv",
     "testMany": {
       "one": "Otestovat {n} archiv",

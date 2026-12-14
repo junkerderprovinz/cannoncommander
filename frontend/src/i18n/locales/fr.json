@@ -34,6 +34,10 @@
   "archive": {
     "pack": "Compresser",
     "unpack": "Extraire",
+    "packAsk": "Compresser {what} ?",
+    "unpackAsk": "Extraire {what} ?",
+    "advanced": "Plus d’options",
+    "fewer": "Moins d’options",
     "test": "Tester l'archive",
     "testMany": {
       "one": "Tester {n} archive",

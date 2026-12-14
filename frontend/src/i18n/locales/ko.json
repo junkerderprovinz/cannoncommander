@@ -28,6 +28,10 @@
   "archive": {
     "pack": "압축",
     "unpack": "압축 풀기",
+    "packAsk": "{what}을(를) 압축할까요?",
+    "unpackAsk": "{what}의 압축을 풀까요?",
+    "advanced": "옵션 더 보기",
+    "fewer": "옵션 접기",
     "test": "압축 파일 검사",
     "testMany": {
       "other": "압축 파일 {n}개 검사"

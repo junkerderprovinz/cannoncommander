@@ -43,6 +43,10 @@
   "archive": {
     "pack": "ضغط",
     "unpack": "فك الضغط",
+    "packAsk": "ضغط {what}؟",
+    "unpackAsk": "فك ضغط {what}؟",
+    "advanced": "خيارات أكثر",
+    "fewer": "خيارات أقل",
     "test": "فحص الأرشيف",
     "testMany": {
       "zero": "فحص الأرشيفات",

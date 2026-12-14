@@ -28,6 +28,10 @@
   "archive": {
     "pack": "Nén",
     "unpack": "Giải nén",
+    "packAsk": "Nén {what}?",
+    "unpackAsk": "Giải nén {what}?",
+    "advanced": "Thêm tùy chọn",
+    "fewer": "Ít tùy chọn hơn",
     "test": "Kiểm tra tệp nén",
     "testMany": {
       "other": "Kiểm tra {n} tệp nén"

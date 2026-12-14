@@ -28,6 +28,10 @@
   "archive": {
     "pack": "圧縮",
     "unpack": "展開",
+    "packAsk": "{what} を圧縮しますか？",
+    "unpackAsk": "{what} を展開しますか？",
+    "advanced": "その他のオプション",
+    "fewer": "オプションを閉じる",
     "test": "アーカイブをテスト",
     "testMany": {
       "other": "{n} 個のアーカイブをテスト"

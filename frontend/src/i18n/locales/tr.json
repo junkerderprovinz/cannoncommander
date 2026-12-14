@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Paketle",
     "unpack": "Aç",
+    "packAsk": "{what} paketlensin mi?",
+    "unpackAsk": "{what} açılsın mı?",
+    "advanced": "Daha fazla seçenek",
+    "fewer": "Daha az seçenek",
     "test": "Arşivi sına",
     "testMany": {
       "one": "{n} arşivi sına",

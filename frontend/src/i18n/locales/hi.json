@@ -31,6 +31,10 @@
   "archive": {
     "pack": "पैक करें",
     "unpack": "अनपैक करें",
+    "packAsk": "{what} पैक करें?",
+    "unpackAsk": "{what} अनपैक करें?",
+    "advanced": "और विकल्प",
+    "fewer": "कम विकल्प",
     "test": "आर्काइव जाँचें",
     "testMany": {
       "one": "{n} आर्काइव जाँचें",

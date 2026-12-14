@@ -1,13 +1,13 @@
 // Verpacken, Entpacken and Archiv testen. All three run as jobs, each in its window; a damaged archive keeps a red mark
 // in the list until a test passes again.
-import { Pill } from '@glimstone/vue';
+import { Button, Checkbox, Pill } from '@glimstone/vue';
 import { h, reactive, watch } from 'vue';
 import { ApiError } from '@/api/client';
 import type { Job } from '@/api/ops';
 import { type PackResult, type TestedArchive, tools, type UnpackResult } from '@/api/tools';
 import { action } from '@/core/actions';
 import { addTo } from '@/core/extend';
-import { fmtSize } from '@/core/format';
+import { glyphComponent } from '@/core/glyphs';
 import { MENUS } from '@/core/menus';
 import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
@@ -38,18 +38,25 @@ function estimate(items: Entry[], fmt: string, level: number) {
   return Math.max(120, items.reduce((a, k) => a + per(k), 0));
 }
 
+const MoreToggle = ({ st }: { st: PackState }) => h(Button, {
+  label: st.more ? t('archive.fewer') : t('archive.advanced'), labelKey: null, glyph: glyphComponent(st.more ? 'IconCollapse' : 'IconExpand'), tone: 'subtle',
+  'aria-expanded': st.more, onClick: () => { st.more = !st.more; },
+});
+const OwnBox = ({ st }: { st: UnpackState }) => h(Checkbox, { id: 'x-own', modelValue: st.own, 'onUpdate:modelValue': (on: boolean) => { st.own = on; }, label: t('archive.own'), title: t('archive.ownTip') });
+
 function packWindow() {
   const F = usePanels(), src = F.T().path, sel = F.sel();
   const other = prefs.dual ? F.T(F.other()).path : src;
   const one = sel.length === 1 ? sel[0]! : null;
   const name = one ? (one.dir ? one.name : stripArchive(one.name.replace(/\.[^.]+$/, '')) || one.name) : (split(src).pop() || 'Archiv').replace('::', '');
   const st: PackState = reactive({
-    items: sel, name, format: 'zip', level: '6', password: '', dest: inArchive(other) ? parent(src) : other, formats: ['zip', 'tar.zst', '7z', 'rar'], file: '',
+    items: sel, from: src, name, format: 'zip', level: '6', password: '', dest: inArchive(other) ? parent(src) : other, formats: ['zip', 'tar.zst', '7z', 'rar'], file: '',
+    size: 0, more: false,
   });
   packFormats().then((can) => { if (can.length) st.formats = st.formats.filter((f) => can.includes(f)); });
   const w = win({
-    title: t('archive.pack'), wide: true, cls: 'bk xwin', body: PackBody, props: { st },
-    foot: [{ start: ' ' }, cancelBtn(), { label: t('archive.pack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
+    title: t('archive.pack'), house: 'route', body: PackBody, props: { st }, startBody: MoreToggle,
+    foot: [cancelBtn(), { label: t('archive.pack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.file) return false;
       const dest = clean(st.dest);
       void startJob(w, 'pack', {
@@ -64,7 +71,7 @@ function packWindow() {
     } }],
   });
   watch(() => [st.file, st.format, st.level], () => {
-    setStart(w, t('archive.about', { size: fmtSize(estimate(sel, st.format, Number(st.level))) }));
+    st.size = estimate(sel, st.format, Number(st.level));
     setPrimary(w, { disabled: !st.file });
   }, { immediate: true });
 }
@@ -91,8 +98,8 @@ function unpackWindow() {
     });
   }
   const w = win({
-    title: t('archive.unpack'), wide: true, cls: 'bk xwin', body: UnpackBody, props: { st },
-    foot: [{ start: t('ui.background') }, cancelBtn(), { label: t('archive.unpack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
+    title: t('archive.unpack'), house: 'route', body: UnpackBody, props: { st }, startBody: OwnBox,
+    foot: [cancelBtn(), { label: t('archive.unpack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
       if (!st.ok) return false;
       const dest = clean(st.dest);
       void startJob(w, 'unpack', {
@@ -107,10 +114,7 @@ function unpackWindow() {
       return false;
     } }],
   });
-  watch(() => [st.ok, st.size], () => {
-    setPrimary(w, { disabled: !st.ok });
-    setStart(w, st.size != null ? t('archive.yields', { size: fmtSize(st.size) || '0 B' }) : t('ui.background'));
-  }, { immediate: true });
+  watch(() => st.ok, () => { setPrimary(w, { disabled: !st.ok }); }, { immediate: true });
 }
 
 // Damage found by the last test, by path, until a test of the same archive passes.

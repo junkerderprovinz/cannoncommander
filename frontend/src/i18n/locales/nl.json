@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Inpakken",
     "unpack": "Uitpakken",
+    "packAsk": "{what} inpakken?",
+    "unpackAsk": "{what} uitpakken?",
+    "advanced": "Meer opties",
+    "fewer": "Minder opties",
     "test": "Archief testen",
     "testMany": {
       "one": "{n} archief testen",

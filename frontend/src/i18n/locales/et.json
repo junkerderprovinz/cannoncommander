@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Paki",
     "unpack": "Paki lahti",
+    "packAsk": "Kas pakkida {what}?",
+    "unpackAsk": "Kas pakkida {what} lahti?",
+    "advanced": "Rohkem valikuid",
+    "fewer": "Vähem valikuid",
     "test": "Testi arhiivi",
     "testMany": {
       "one": "Testi {n} arhiivi",

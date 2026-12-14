@@ -37,6 +37,10 @@
   "archive": {
     "pack": "Stisni",
     "unpack": "Razširi",
+    "packAsk": "Stisnem {what}?",
+    "unpackAsk": "Razširim {what}?",
+    "advanced": "Več možnosti",
+    "fewer": "Manj možnosti",
     "test": "Preizkusi arhiv",
     "testMany": {
       "one": "Preizkusi {n} arhiv",

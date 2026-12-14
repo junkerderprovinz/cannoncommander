@@ -28,6 +28,10 @@
   "archive": {
     "pack": "压缩",
     "unpack": "解压",
+    "packAsk": "压缩 {what}？",
+    "unpackAsk": "解压 {what}？",
+    "advanced": "更多选项",
+    "fewer": "收起选项",
     "test": "测试压缩包",
     "testMany": {
       "other": "测试 {n} 个压缩包"

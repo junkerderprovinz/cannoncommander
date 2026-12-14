@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Konprimatu",
     "unpack": "Erauzi",
+    "packAsk": "{what} konprimatu?",
+    "unpackAsk": "{what} erauzi?",
+    "advanced": "Aukera gehiago",
+    "fewer": "Aukera gutxiago",
     "test": "Probatu artxiboa",
     "testMany": {
       "one": "Probatu {n} artxibo",

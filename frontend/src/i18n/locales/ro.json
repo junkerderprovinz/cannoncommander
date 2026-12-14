@@ -34,6 +34,10 @@
   "archive": {
     "pack": "Arhivează",
     "unpack": "Dezarhivează",
+    "packAsk": "Arhivezi {what}?",
+    "unpackAsk": "Dezarhivezi {what}?",
+    "advanced": "Mai multe opțiuni",
+    "fewer": "Mai puține opțiuni",
     "test": "Testează arhiva",
     "testMany": {
       "one": "Testează {n} arhivă",

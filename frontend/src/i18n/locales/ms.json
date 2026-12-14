@@ -28,6 +28,10 @@
   "archive": {
     "pack": "Mampat",
     "unpack": "Ekstrak",
+    "packAsk": "Mampatkan {what}?",
+    "unpackAsk": "Ekstrak {what}?",
+    "advanced": "Lagi pilihan",
+    "fewer": "Kurang pilihan",
     "test": "Uji arkib",
     "testMany": {
       "other": "Uji {n} arkib"

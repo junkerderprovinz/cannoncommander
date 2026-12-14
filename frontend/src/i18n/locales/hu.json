@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Tömörítés",
     "unpack": "Kibontás",
+    "packAsk": "Tömöríted: {what}?",
+    "unpackAsk": "Kibontod: {what}?",
+    "advanced": "További beállítások",
+    "fewer": "Kevesebb beállítás",
     "test": "Archívum tesztelése",
     "testMany": {
       "one": "{n} archívum tesztelése",

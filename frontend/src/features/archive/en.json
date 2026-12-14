@@ -1,6 +1,10 @@
 {
   "pack": "Pack",
   "unpack": "Unpack",
+  "packAsk": "Pack {what}?",
+  "unpackAsk": "Unpack {what}?",
+  "advanced": "More options",
+  "fewer": "Fewer options",
   "test": "Test archive",
   "testMany": { "one": "Test {n} archive", "other": "Test {n} archives" },
   "name": "Name",

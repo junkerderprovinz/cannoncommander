@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Pakkaa",
     "unpack": "Pura",
+    "packAsk": "Pakataanko {what}?",
+    "unpackAsk": "Puretaanko {what}?",
+    "advanced": "Lisää valintoja",
+    "fewer": "Vähemmän valintoja",
     "test": "Testaa arkisto",
     "testMany": {
       "one": "Testaa {n} arkisto",

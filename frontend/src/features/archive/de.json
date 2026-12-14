@@ -1,6 +1,10 @@
 {
   "pack": "Verpacken",
   "unpack": "Entpacken",
+  "packAsk": "{what} verpacken?",
+  "unpackAsk": "{what} entpacken?",
+  "advanced": "Erweitert",
+  "fewer": "Weniger",
   "test": "Archiv testen",
   "testMany": { "one": "{n} Archiv testen", "other": "{n} Archive testen" },
   "name": "Name",

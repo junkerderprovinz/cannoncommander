@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Þjappa",
     "unpack": "Afþjappa",
+    "packAsk": "Þjappa {what}?",
+    "unpackAsk": "Afþjappa {what}?",
+    "advanced": "Fleiri valkostir",
+    "fewer": "Færri valkostir",
     "test": "Prófa safnskrá",
     "testMany": {
       "one": "Prófa {n} safnskrá",

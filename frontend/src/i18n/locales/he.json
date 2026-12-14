@@ -34,6 +34,10 @@
   "archive": {
     "pack": "דחיסה",
     "unpack": "חילוץ",
+    "packAsk": "לדחוס את {what}?",
+    "unpackAsk": "לחלץ את {what}?",
+    "advanced": "אפשרויות נוספות",
+    "fewer": "פחות אפשרויות",
     "test": "בדיקת ארכיון",
     "testMany": {
       "one": "בדיקת ארכיון אחד",

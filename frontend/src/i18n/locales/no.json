@@ -31,6 +31,10 @@
   "archive": {
     "pack": "Pakk",
     "unpack": "Pakk ut",
+    "packAsk": "Pakke {what}?",
+    "unpackAsk": "Pakke ut {what}?",
+    "advanced": "Flere valg",
+    "fewer": "Færre valg",
     "test": "Test arkiv",
     "testMany": {
       "one": "Test {n} arkiv",

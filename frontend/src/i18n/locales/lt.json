@@ -37,6 +37,10 @@
   "archive": {
     "pack": "Archyvuoti",
     "unpack": "Išskleisti",
+    "packAsk": "Archyvuoti {what}?",
+    "unpackAsk": "Išskleisti {what}?",
+    "advanced": "Daugiau parinkčių",
+    "fewer": "Mažiau parinkčių",
     "test": "Tikrinti archyvą",
     "testMany": {
       "one": "Tikrinti {n} archyvą",
