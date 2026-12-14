@@ -36,13 +36,17 @@ describe('share targets', () => {
   it('shows an rclone target as the cloud behind its remote, with that cloud\'s mark', () => {
     const shown = shownTarget(target({ kind: 'rclone', name: 'drive-privat', account: 'drive-privat' }), [remote('drive-privat', 'drive', 'gdrive')]);
     expect(shown).toMatchObject({ title: 'Google Drive', sub: 'drive-privat' });
-    expect(shown.brand.svg).toMatch(/^<svg /);
+    expect(shown.brand.mark?.svg).toMatch(/^<svg /);
     expect(shownTarget(target({ kind: 'rclone', name: 'weg', account: 'weg' }), []).title).toBe('weg');
   });
 
-  it('gives the self-hosted sharers their own pictures and this server the link glyph', () => {
-    for (const kind of ['castleparcel', 'gokapi', 'zipline'] as const) expect(brandOf(kind).img, kind).toBeTruthy();
-    expect(brandOf('nextcloud').svg).toMatch(/^<svg /);
+  it('gives every sharer its own mark with the colour its tile lights up in, and this server the link glyph', () => {
+    for (const kind of ['castleparcel', 'gokapi', 'zipline', 'nextcloud'] as const) {
+      const { mark } = brandOf(kind);
+      expect(mark?.svg, kind).toMatch(/^<svg /);
+      expect(mark?.tile, kind).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(mark?.ink, kind).toMatch(/^#[0-9a-f]{6}$/i);
+    }
     expect(brandOf('own')).toEqual({ glyph: 'IconLink' });
     expect(shownTarget(target({ kind: 'castleparcel', name: 'parcel.example.org' }), [])).toMatchObject({ title: 'CastleParcel', sub: 'parcel.example.org' });
   });

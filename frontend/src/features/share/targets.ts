@@ -4,30 +4,28 @@ import type { TileMark } from '@glimstone/core';
 import type { Remote, ShareTarget } from '@/api/admin';
 import { ApiError } from '@/api/client';
 import type { ShareTargetKind, ShareTargetRef } from '@/api/tools';
-import castleparcel from '@/assets/brands/castleparcel.svg?url';
-import gokapi from '@/assets/brands/gokapi.png?url';
-import zipline from '@/assets/brands/zipline.png?url';
 import { glyphComponent } from '@/core/glyphs';
 import { markOf, productName } from '@/features/config/remotes';
 import { locale, t } from '@/i18n';
 import { scene } from '@/ui/house/scenes';
+import { castleparcel, gokapi, zipline } from './marks';
 
 export type Caps = ShareTarget['caps'];
 // This server, until the list of targets arrives, and wherever there is no other.
 export const OWN: ShareTarget = { id: 'own', kind: 'own', name: '', address: '', account: '', default: true, caps: { expiry: true, limit: true, password: true } };
-// A brand's own drawing as markup, or a picture file where the catalog has none, and the glyph without either.
-export interface Brand { svg?: string; img?: string; glyph: string }
+// A brand's own mark with the colours its tile lights up in, and the glyph for a place without one.
+export interface Brand { mark?: TileMark; glyph: string }
 
-const PICTURES: Partial<Record<ShareTargetKind, string>> = { castleparcel, gokapi, zipline };
+const OWN_MARKS: Partial<Record<ShareTargetKind, TileMark>> = { castleparcel, gokapi, zipline };
 const NAMES: Partial<Record<ShareTargetKind, string>> = { castleparcel: 'CastleParcel', nextcloud: 'Nextcloud', zipline: 'Zipline', gokapi: 'Gokapi' };
 
 // product is the catalog's id of the cloud behind an rclone remote.
 export function brandOf(kind: ShareTargetKind, product = ''): Brand {
-  const img = PICTURES[kind];
-  if (img) return { img, glyph: 'IconLink' };
+  const own = OWN_MARKS[kind];
+  if (own) return { mark: own, glyph: 'IconLink' };
   if (kind === 'own') return { glyph: 'IconLink' };
   const m = markOf(kind === 'rclone' ? product : kind);
-  return m.mark ? { svg: m.mark.svg, glyph: m.glyph } : { glyph: m.glyph };
+  return m.mark ? { mark: m.mark, glyph: m.glyph } : { glyph: m.glyph };
 }
 
 const productOf = (r?: Remote) => r?.provider ?? r?.type ?? '';
@@ -48,18 +46,11 @@ export function shownTarget(target: ShareTarget, remotes: readonly Remote[]): Sh
 // A link names its target only by id, kind and name, which for rclone is the remote.
 export const shownRef = (ref: ShareTargetRef, remotes: readonly Remote[]) => shownTarget({ ...OWN, ...ref, account: ref.name, default: false }, remotes);
 
-// The tile of a picker, which takes a picture file as an image inside an svg of its own.
-export function tileMark(b: Brand): TileMark | ReturnType<typeof glyphComponent> {
-  if (b.svg) return { svg: b.svg };
-  if (b.img) return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><image href="${b.img}" width="24" height="24"/></svg>` };
-  return glyphComponent(b.glyph);
-}
+export const tileMark = (b: Brand): TileMark | ReturnType<typeof glyphComponent> => b.mark ?? glyphComponent(b.glyph);
 
 // The goal of a house route: the brand as it is drawn, or for this server the picture of a finished link.
 export function brandArt(b: Brand): string {
-  if (b.svg) return `<span class="cs-brand">${b.svg}</span>`;
-  if (b.img) return `<span class="cs-brand"><img src="${b.img}" alt=""></span>`;
-  return scene('sharedone');
+  return b.mark ? `<span class="cs-brand">${b.mark.svg}</span>` : scene('sharedone');
 }
 
 export function howItGoes(kind: ShareTargetKind, where: string) {

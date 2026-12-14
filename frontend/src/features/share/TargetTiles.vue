@@ -13,8 +13,7 @@ const emit = defineEmits<{ pick: [id: string] }>();
     <button v-for="x in items" :key="x.id" type="button" class="house-tg" role="radio" :aria-checked="picked === x.id"
       :class="{ 'house-tg--on': picked === x.id }" :data-target="x.id" @click="emit('pick', x.id)">
       <span class="house-tg-mark">
-        <BrandMark v-if="x.brand.svg" :svg="x.brand.svg" />
-        <img v-else-if="x.brand.img" :src="x.brand.img" alt="" />
+        <BrandMark v-if="x.brand.mark" :svg="x.brand.mark.svg" />
         <component :is="glyphComponent(x.brand.glyph)" v-else />
       </span>
       <span class="house-tg-name">{{ x.title }}</span>

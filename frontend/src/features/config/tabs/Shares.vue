@@ -98,8 +98,7 @@ const edit = (s: Share) => win({ title: c('shares.share'), house: 'form', body: 
         :action="rows.length > 1 && !x.default ? rowAction([t('share.targets.makeStandard'), 'IconStar', () => makeDefault(x)]) : undefined"
         :remove="x.kind === 'own' ? undefined : rowAction([t('share.targets.disconnect'), 'IconUnlink', () => disconnect(x)])">
         <template #tile>
-          <BrandMark v-if="x.brand.svg" :svg="x.brand.svg" />
-          <img v-else-if="x.brand.img" class="cs-mark" :src="x.brand.img" alt="" />
+          <BrandMark v-if="x.brand.mark" :svg="x.brand.mark.svg" />
           <component :is="glyphComponent(x.brand.glyph)" v-else />
         </template>
         <template #badges><Pill v-if="rows.length > 1 && x.default">{{ t('share.targets.standard') }}</Pill></template>

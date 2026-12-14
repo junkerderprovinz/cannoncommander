@@ -24,7 +24,7 @@
 .cs-vrow .muted { font-size: 12px; }
 /* A provider's own mark at the goal of a route, as it is drawn. */
 .house-pic > .cs-brand { position: absolute; inset: .3rem .6rem; display: flex; align-items: center; justify-content: center; }
-.cs-brand :is(svg, img), .cs-mark { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cs-brand svg { display: block; width: 100%; height: 100%; }
 .cs-note { margin: .2rem 0 0; color: var(--stone-text-sub); font-size: 13px; }
 .cs-none { color: var(--stone-text-sub); font-size: 13px; }
 @media (max-width: 760px) {
