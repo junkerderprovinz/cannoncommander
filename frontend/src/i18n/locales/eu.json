@@ -565,6 +565,8 @@
       "quietTip": "Zerbait egin dezakezun erroreak eta oharrak bakarrik erakusten ditu. «Kopiatuta» bezalako ohiko mezuak ez dira agertzen.",
       "order": "Ezarpen-orrien ordena",
       "orderTip": "Ezkerreko lauzak saguarekin beste leku batera arrasta daitezke.",
+      "notices": "Oharrak",
+      "noticesTip": "Txartel bateko oharra bere gurutzearekin itxi dezakezu. Hemengo botoiak denak itzultzen ditu.",
       "reset": "Berrezarri",
       "orderReset": "Ordena berrezarrita",
       "labels": "Etiketak",

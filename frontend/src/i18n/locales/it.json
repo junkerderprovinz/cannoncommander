@@ -597,6 +597,8 @@
       "quietTip": "Mostra solo errori e avvisi su cui puoi intervenire. I messaggi di routine come «Copiato» non compaiono più.",
       "order": "Ordine delle pagine delle impostazioni",
       "orderTip": "Trascina con il mouse i riquadri a sinistra in un'altra posizione.",
+      "notices": "Avvisi",
+      "noticesTip": "Puoi chiudere un avviso in una scheda con la sua croce. Il pulsante qui li riporta tutti.",
       "reset": "Ripristina",
       "orderReset": "Ordine ripristinato",
       "labels": "Etichette",

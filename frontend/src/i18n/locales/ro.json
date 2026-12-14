@@ -597,6 +597,8 @@
       "quietTip": "Arată doar erorile și indicațiile la care poți face ceva. Mesajele de rutină precum „Copiat” nu mai apar.",
       "order": "Ordinea paginilor de setări",
       "orderTip": "Plăcile din stânga se pot trage cu mouse-ul în alt loc.",
+      "notices": "Mesaje",
+      "noticesTip": "Poți închide un mesaj dintr-un card cu crucea lui. Butonul de aici le aduce pe toate înapoi.",
       "reset": "Resetează",
       "orderReset": "Ordinea a fost resetată",
       "labels": "Etichete",

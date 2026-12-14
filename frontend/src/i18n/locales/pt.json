@@ -597,6 +597,8 @@
       "quietTip": "Mostra apenas erros e avisos sobre os quais pode fazer algo. Mensagens de rotina como «Copiado» deixam de aparecer.",
       "order": "Ordem das páginas de definições",
       "orderTip": "Arraste com o rato os mosaicos da esquerda para outro sítio.",
+      "notices": "Avisos",
+      "noticesTip": "Pode fechar um aviso de um cartão com a sua cruz. O botão aqui volta a mostrá-los todos.",
       "reset": "Repor",
       "orderReset": "Ordem reposta",
       "labels": "Rótulos",

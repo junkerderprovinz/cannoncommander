@@ -533,6 +533,8 @@
       "quietTip": "Chỉ hiện lỗi và những lưu ý bạn cần xử lý. Các thông báo thường lệ như “Đã sao chép” sẽ không hiện.",
       "order": "Thứ tự các trang cài đặt",
       "orderTip": "Kéo các ô bên trái sang chỗ khác bằng chuột.",
+      "notices": "Thông báo",
+      "noticesTip": "Bạn có thể đóng thông báo trong thẻ bằng dấu X của nó. Nút này đưa tất cả trở lại.",
       "reset": "Đặt lại",
       "orderReset": "Đã đặt lại thứ tự",
       "labels": "Nhãn",

@@ -533,6 +533,8 @@
       "quietTip": "Hanya menunjukkan ralat dan petunjuk yang boleh anda tindak balas. Mesej rutin seperti “Disalin” tidak dipaparkan.",
       "order": "Susunan halaman tetapan",
       "orderTip": "Jubin di sebelah kiri boleh diseret ke tempat lain dengan tetikus.",
+      "notices": "Notis",
+      "noticesTip": "Anda boleh menutup notis dalam kad dengan pangkahnya. Butang ini memaparkan semuanya semula.",
       "reset": "Tetapkan semula",
       "orderReset": "Susunan ditetapkan semula",
       "labels": "Label",

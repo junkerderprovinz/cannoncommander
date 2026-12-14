@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { AccentChoice, Button, Card, ColorPicker, FieldRow, LanguagePicker, RegionPicker, Selector, Toggle, ToneChoice } from '@glimstone/vue';
-import { applyOled, COLOR_NAMES_DE, componentText, DEFAULT_ACCENT, oledRefusal, RAINBOW, settingsNavReordered, storedOled } from '@glimstone/core';
-import { computed, onMounted, ref } from 'vue';
+import { applyOled, COLOR_NAMES_DE, componentText, DEFAULT_ACCENT, dismissedNoticeCount, oledRefusal, RAINBOW, restoreNotices, settingsNavReordered, storedOled, subscribeNotices } from '@glimstone/core';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { lazyComponent, twice } from '@/core/lazy';
 import { G } from '@/core/glyphs';
 import { prefs, setPref } from '@/core/prefs';
@@ -51,6 +51,9 @@ const oledRefused = computed(() => oledRefusal(prefs.theme, { sentence: c('look.
 
 const ordered = computed(() => settingsNavReordered(settingsGroups(), prefs.tabOrder));
 
+const hiddenNotices = ref(dismissedNoticeCount());
+onBeforeUnmount(subscribeNotices(() => (hiddenNotices.value = dismissedNoticeCount())));
+
 // The picker floats beside the palette swatch it belongs to and paints the page live while it is dragged. What it
 // shows when it closes is saved, however it was closed.
 const pop = ref<{ anchor: HTMLElement; hex: string; live: (hex: string) => void; done: (hex: string) => void } | null>(null);
@@ -94,6 +97,7 @@ function resetOrder() {
     <FieldRow v-if="host.desktop" :label="t('shellmenu.icons')" :hint="t(host.os === 'linux' ? 'shellmenu.iconsTipLinux' : 'shellmenu.iconsTip')"><Toggle :model-value="prefs.systemIcons === true" data-pref="systemIcons" @update:model-value="(on: boolean) => setPref('systemIcons', on)" /></FieldRow>
     <SandboxRow v-if="SandboxRow && host.desktop && host.os === 'linux'" />
     <FieldRow :label="c('look.order')" :hint="c('look.orderTip')"><Button id="a-order-reset" :label="c('look.reset')" label-key="IconRefresh" :disabled="!ordered" @click="resetOrder" /></FieldRow>
+    <FieldRow :label="c('look.notices')" :hint="c('look.noticesTip')"><Button id="a-notices" :label="words.notice.restore" label-key="IconEye" :disabled="!hiddenNotices" @click="restoreNotices" /></FieldRow>
   </Card>
   <ListCard />
   <Card :title="c('look.labels')">

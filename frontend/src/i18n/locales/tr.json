@@ -565,6 +565,8 @@
       "quietTip": "Yalnızca hataları ve bir şey yapabileceğin uyarıları gösterir. “Kopyalandı” gibi sıradan mesajlar gösterilmez.",
       "order": "Ayar sayfalarının sırası",
       "orderTip": "Soldaki kutucukları fareyle başka bir yere sürükleyebilirsin.",
+      "notices": "Bildirimler",
+      "noticesTip": "Bir karttaki bildirimi çarpısıyla kapatabilirsin. Buradaki düğme hepsini geri getirir.",
       "reset": "Sıfırla",
       "orderReset": "Sıra sıfırlandı",
       "labels": "Etiketler",

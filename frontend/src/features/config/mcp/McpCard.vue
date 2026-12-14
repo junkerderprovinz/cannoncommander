@@ -2,11 +2,13 @@
 // Where an MCP key comes from, and the only place it is ever shown: the server keeps a fingerprint, so a key nobody
 // copied has to be replaced. Every account manages its own keys here. Admins also see everybody else's, may take
 // writing away or revoke them, and switch the sign-in through OAuth.
-import { Button, Card, CopyField, EmptyState, FieldRow, ListRow, Pill, SubCard, Toggle } from '@glimstone/vue';
+import { componentText } from '@glimstone/core';
+import { Button, Card, CopyField, EmptyState, FieldRow, ListRow, Notice, Pill, SubCard, Toggle, useDismissed } from '@glimstone/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { mcp, type McpKey, type McpKeys, type McpOAuth } from '@/api/mcp';
 import { on } from '@/api/sse';
 import { fmtDate } from '@/core/format';
+import { language } from '@/i18n';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { ago, attempt, c, cn } from '@/features/config/shared';
@@ -29,6 +31,7 @@ import { emptyArt } from '@/ui/art/empty';
 const user = useUser();
 const data = ref<McpKeys | null>(null), every = ref<McpKeys | null>(null);
 const showRevoked = ref(false);
+const portKnown = useDismissed('mcp-desktop-port');
 const admin = computed(() => user.admin());
 
 async function load() {
@@ -137,7 +140,7 @@ watch(admin, (yes) => { if (yes) void load(); });
     <FieldRow :label="c('mcp.status')"><Pill :tone="working ? 'ok' : 'neutral'" data-mcp="status">{{ status }}</Pill></FieldRow>
     <template v-if="data">
       <FieldRow :label="c('mcp.endpoint')" :hint="c('mcp.endpointTip')"><CopyField width="grow" :value="endpoint" :label="c('mcp.endpoint')" :text="copyWords()" data-mcp="endpoint" /></FieldRow>
-      <SubCard v-if="data.desktop" class="a-text" data-mcp="port"><p>{{ c('mcp.desktopPort') }}</p></SubCard>
+      <Notice v-if="data.desktop && !portKnown" :text="componentText(language()).notice" data-mcp="port" @dismiss="portKnown = true">{{ c('mcp.desktopPort') }}</Notice>
       <FieldRow v-if="data.oauth.active && connector" :label="c('mcp.connector')" :hint="c('mcp.connectorTip')"><CopyField width="grow" :value="connector" :label="c('mcp.connector')" :text="copyWords()" /></FieldRow>
       <FieldRow :label="c('mcp.connect')" :hint="c('mcp.connectTip')"><Button id="mcp-choose" :label="c('mcp.choose')" label-key="IconLink" @click="choose" /></FieldRow>
     </template>

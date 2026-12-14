@@ -565,6 +565,8 @@
       "quietTip": "Sýnir aðeins villur og ábendingar sem þú getur brugðist við. Hefðbundin boð eins og „Afritað“ birtast ekki.",
       "order": "Röð stillingasíðna",
       "orderTip": "Dragðu reitina vinstra megin á annan stað með músinni.",
+      "notices": "Tilkynningar",
+      "noticesTip": "Þú getur lokað tilkynningu á spjaldi með krossinum hennar. Hnappurinn hér sækir þær allar aftur.",
       "reset": "Endurstilla",
       "orderReset": "Röð endurstillt",
       "labels": "Merkingar",

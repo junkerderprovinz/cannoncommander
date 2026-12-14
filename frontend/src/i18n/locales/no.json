@@ -565,6 +565,8 @@
       "quietTip": "Viser bare feil og tips der du kan gjøre noe. Rutinemeldinger som «Kopiert» holdes borte.",
       "order": "Rekkefølgen på innstillingssidene",
       "orderTip": "Dra flisene til venstre til et annet sted med musen.",
+      "notices": "Meldinger",
+      "noticesTip": "Du kan lukke en melding i et kort med krysset. Knappen her henter alle tilbake.",
       "reset": "Tilbakestill",
       "orderReset": "Rekkefølgen er tilbakestilt",
       "labels": "Etiketter",

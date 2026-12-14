@@ -597,6 +597,8 @@
       "quietTip": "Solo muestra errores y avisos con los que puedes hacer algo. Los mensajes rutinarios como «Copiado» desaparecen.",
       "order": "Orden de las páginas de ajustes",
       "orderTip": "Arrastra con el ratón los mosaicos de la izquierda a otro sitio.",
+      "notices": "Avisos",
+      "noticesTip": "Puedes cerrar un aviso de una tarjeta con su cruz. El botón de aquí los vuelve a mostrar todos.",
       "reset": "Restablecer",
       "orderReset": "Orden restablecido",
       "labels": "Rótulos",

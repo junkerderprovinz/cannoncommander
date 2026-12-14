@@ -565,6 +565,8 @@
       "quietTip": "Visar bara fel och tips där du kan göra något. Rutinmeddelanden som ”Kopierat” hålls borta.",
       "order": "Ordning på inställningssidorna",
       "orderTip": "Dra brickorna till vänster till en annan plats med musen.",
+      "notices": "Meddelanden",
+      "noticesTip": "Du kan stänga ett meddelande i ett kort med dess kryss. Knappen här tar tillbaka alla.",
       "reset": "Återställ",
       "orderReset": "Ordningen har återställts",
       "labels": "Etiketter",

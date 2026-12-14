@@ -565,6 +565,8 @@
       "quietTip": "Toont alleen nog fouten en hints waar je iets mee kunt. Routinemeldingen zoals „Gekopieerd” blijven weg.",
       "order": "Volgorde van de instellingenpagina's",
       "orderTip": "De tegels links kun je met de muis naar een andere plek slepen.",
+      "notices": "Meldingen",
+      "noticesTip": "Een melding in een kaart sluit je met het kruisje. Met de knop hier komen ze allemaal terug.",
       "reset": "Herstellen",
       "orderReset": "Volgorde hersteld",
       "labels": "Labels",

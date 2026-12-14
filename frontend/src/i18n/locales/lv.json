@@ -597,6 +597,8 @@
       "quietTip": "Rāda tikai kļūdas un norādes, uz kurām vari reaģēt. Ikdienas ziņas, piemēram, „Nokopēts”, netiek rādītas.",
       "order": "Iestatījumu lapu secība",
       "orderTip": "Flīzes kreisajā pusē var ar peli pārvilkt citā vietā.",
+      "notices": "Paziņojumi",
+      "noticesTip": "Paziņojumu kartītē vari aizvērt ar tā krustiņu. Šī poga tos visus atgriež.",
       "reset": "Atiestatīt",
       "orderReset": "Secība atiestatīta",
       "labels": "Uzraksti",

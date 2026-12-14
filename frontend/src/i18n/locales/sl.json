@@ -629,6 +629,8 @@
       "quietTip": "Pokaže samo še napake in namige, pri katerih lahko nekaj storite. Rutinska sporočila, kot je „Kopirano“, izostanejo.",
       "order": "Vrstni red strani nastavitev",
       "orderTip": "Ploščice na levi lahko z miško povlečete na drugo mesto.",
+      "notices": "Obvestila",
+      "noticesTip": "Obvestilo na kartici lahko zaprete z njegovim križcem. Gumb tukaj jih vrne vse.",
       "reset": "Ponastavi",
       "orderReset": "Vrstni red ponastavljen",
       "labels": "Oznake",

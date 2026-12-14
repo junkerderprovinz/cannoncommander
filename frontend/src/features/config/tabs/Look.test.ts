@@ -1,3 +1,4 @@
+import { componentText, dismissedNoticeCount, restoreNotices, setNoticeDismissed } from '@glimstone/core';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
@@ -82,4 +83,25 @@ describe('the region row', () => {
 it('gives the language and the region the same width', () => {
   expect(field('LanguagePicker').className).toContain('glim-select--hug');
   expect(field('RegionPicker').className).toContain('glim-select--hug');
+});
+
+describe('the notices row', () => {
+  const button = () => document.querySelector<HTMLButtonElement>('#a-notices')!;
+
+  it('rests while no notice is hidden', () => {
+    expect(button().textContent?.trim()).toBe(componentText('en').notice.restore);
+    expect(button().disabled).toBe(true);
+  });
+
+  it('brings back every hidden notice', async () => {
+    setNoticeDismissed('mcp-desktop-port', true);
+    await nextTick();
+    expect(button().disabled).toBe(false);
+    button().click();
+    await nextTick();
+    expect(dismissedNoticeCount()).toBe(0);
+    expect(button().disabled).toBe(true);
+  });
+
+  afterEach(restoreNotices);
 });

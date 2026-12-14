@@ -565,6 +565,8 @@
       "quietTip": "Viser kun fejl og hints, du kan gøre noget ved. Rutinebeskeder som »Kopieret« udebliver.",
       "order": "Rækkefølge af indstillingssiderne",
       "orderTip": "Felterne til venstre kan trækkes til et andet sted med musen.",
+      "notices": "Meddelelser",
+      "noticesTip": "Du kan lukke en meddelelse i et kort med dens kryds. Knappen her henter dem alle tilbage.",
       "reset": "Nulstil",
       "orderReset": "Rækkefølgen er nulstillet",
       "labels": "Etiketter",

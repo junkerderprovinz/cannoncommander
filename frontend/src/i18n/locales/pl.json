@@ -629,6 +629,8 @@
       "quietTip": "Pokazuje już tylko błędy i wskazówki, przy których możesz coś zrobić. Rutynowe komunikaty, takie jak „Skopiowano”, znikają.",
       "order": "Kolejność stron ustawień",
       "orderTip": "Kafelki po lewej możesz przeciągnąć myszą w inne miejsce.",
+      "notices": "Komunikaty",
+      "noticesTip": "Komunikat na karcie zamkniesz jego krzyżykiem. Ten przycisk przywraca je wszystkie.",
       "reset": "Resetuj",
       "orderReset": "Zresetowano kolejność",
       "labels": "Etykiety",

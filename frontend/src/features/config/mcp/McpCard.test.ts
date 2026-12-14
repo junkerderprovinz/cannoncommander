@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { restoreNotices } from '@glimstone/core';
 import { SignInReauthWindow } from '@glimstone/vue';
 import { createApp, h, nextTick } from 'vue';
 import WindowHost from '@/core/WindowHost.vue';
@@ -207,6 +208,20 @@ describe('the MCP server card', () => {
     expect(q('[data-group="local"]')).not.toBeNull();
     await click(q('[data-client="zed"] button'));
     expect(q('#mcp-make')).not.toBeNull();
+  });
+
+  it('lets the port notice be dismissed until Settings brings it back', async () => {
+    list = settings({ signIn: false, desktop: true });
+    await mount();
+    expect(q('[data-mcp="port"]')?.matches('[data-glim="Notice"]')).toBe(true);
+    await click(q('[data-mcp="port"] .glim-notice-dismiss'));
+    expect(q('[data-mcp="port"]')).toBeNull();
+    app!.unmount();
+    await mount();
+    expect(q('[data-mcp="port"]')).toBeNull();
+    restoreNotices();
+    await settle();
+    expect(q('[data-mcp="port"]')).not.toBeNull();
   });
 
   it('shows one mark on every client tile, the single colour one waiting for the pointer', async () => {

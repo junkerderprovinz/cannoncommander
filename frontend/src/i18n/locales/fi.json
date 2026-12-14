@@ -565,6 +565,8 @@
       "quietTip": "Näyttää vain virheet ja vihjeet, joiden perusteella voit toimia. Rutiiniviestit kuten ”Kopioitu” jäävät pois.",
       "order": "Asetussivujen järjestys",
       "orderTip": "Vedä vasemmalla olevat ruudut hiirellä toiseen kohtaan.",
+      "notices": "Ilmoitukset",
+      "noticesTip": "Kortin ilmoituksen voi sulkea sen rististä. Tämä painike tuo ne kaikki takaisin.",
       "reset": "Palauta",
       "orderReset": "Järjestys palautettu",
       "labels": "Nimilaput",

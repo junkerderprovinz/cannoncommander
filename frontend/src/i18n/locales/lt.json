@@ -629,6 +629,8 @@
       "quietTip": "Rodo tik klaidas ir pastabas, į kurias gali reaguoti. Įprasti pranešimai, pvz., „Nukopijuota“, nerodomi.",
       "order": "Nustatymų puslapių tvarka",
       "orderTip": "Kairėje esančias plyteles galima pele nutempti į kitą vietą.",
+      "notices": "Pranešimai",
+      "noticesTip": "Pranešimą kortelėje gali uždaryti jo kryželiu. Šis mygtukas juos visus sugrąžina.",
       "reset": "Atkurti",
       "orderReset": "Tvarka atkurta",
       "labels": "Užrašai",

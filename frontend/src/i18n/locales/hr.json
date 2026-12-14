@@ -597,6 +597,8 @@
       "quietTip": "Prikazuje samo pogreške i napomene po kojima možete nešto učiniti. Rutinske poruke poput „Kopirano“ izostaju.",
       "order": "Redoslijed stranica postavki",
       "orderTip": "Pločice lijevo možete mišem povući na drugo mjesto.",
+      "notices": "Obavijesti",
+      "noticesTip": "Obavijest u kartici možete zatvoriti njezinim križićem. Gumb ovdje vraća ih sve.",
       "reset": "Vrati na zadano",
       "orderReset": "Redoslijed je vraćen na zadano",
       "labels": "Natpisi",

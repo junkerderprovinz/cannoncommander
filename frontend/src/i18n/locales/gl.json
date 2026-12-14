@@ -565,6 +565,8 @@
       "quietTip": "Só amosa erros e avisos cos que podes facer algo. As mensaxes rutineiras como «Copiado» non aparecen.",
       "order": "Orde das páxinas de axustes",
       "orderTip": "As tellas da esquerda pódense arrastrar co rato a outro sitio.",
+      "notices": "Avisos",
+      "noticesTip": "Podes pechar un aviso dunha tarxeta coa súa cruz. O botón de aquí volve mostralos todos.",
       "reset": "Restablecer",
       "orderReset": "Orde restablecida",
       "labels": "Etiquetas",

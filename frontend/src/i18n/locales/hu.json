@@ -565,6 +565,8 @@
       "quietTip": "Csak azokat a hibákat és tippeket mutatja, amelyekkel tehet valamit. Az olyan rutinüzenetek, mint a „Másolva”, elmaradnak.",
       "order": "A beállítási oldalak sorrendje",
       "orderTip": "A bal oldali csempéket egérrel máshová húzhatja.",
+      "notices": "Értesítések",
+      "noticesTip": "A kártyák értesítéseit az X-szel zárhatja be. Ez a gomb mindet visszahozza.",
       "reset": "Visszaállítás",
       "orderReset": "Sorrend visszaállítva",
       "labels": "Feliratok",

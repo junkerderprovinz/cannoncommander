@@ -629,6 +629,8 @@
       "quietTip": "Ukazuje už len chyby a upozornenia, s ktorými môžete niečo urobiť. Bežné správy ako „Skopírované“ odpadnú.",
       "order": "Poradie stránok nastavení",
       "orderTip": "Dlaždice vľavo môžete myšou presunúť na iné miesto.",
+      "notices": "Upozornenia",
+      "noticesTip": "Upozornenie v karte zavriete jeho krížikom. Tlačidlo tu ich všetky vráti späť.",
       "reset": "Obnoviť",
       "orderReset": "Poradie obnovené",
       "labels": "Popisy",

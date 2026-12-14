@@ -597,6 +597,8 @@
       "quietTip": "N'affiche plus que les erreurs et les indications qui demandent une action de votre part. Les messages de routine comme « Copié » disparaissent.",
       "order": "Ordre des pages de réglages",
       "orderTip": "Faites glisser les tuiles de gauche à une autre place avec la souris.",
+      "notices": "Messages",
+      "noticesTip": "Vous pouvez fermer un message d'une carte avec sa croix. Le bouton ci-contre les fait tous revenir.",
       "reset": "Réinitialiser",
       "orderReset": "Ordre réinitialisé",
       "labels": "Libellés",
