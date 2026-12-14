@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // The saved layouts with a button to load or drop each, and the name for the one to save next.
-import { Button, FieldRow, IconButton, SubCard, TextField } from '@glimstone/vue';
+import { Button, ConfirmButton, FieldRow, SubCard, TextField } from '@glimstone/vue';
 import type { Profile } from '@/api/tools';
-import { G, glyphComponent } from '@/core/glyphs';
+import { G } from '@/core/glyphs';
 import { split } from '@/files/paths';
 import { t } from '@/i18n';
 import HouseBody from '@/ui/house/HouseBody.vue';
 import { scene } from '@/ui/house/scenes';
+import { confirmWords } from '@/ui/kit';
 
 defineProps<{ st: { list: Profile[]; name: string }; load: (p: Profile) => void; drop: (p: Profile) => void; close?: () => void }>();
 const art = scene('profiles');
@@ -21,7 +22,7 @@ const enter = (e: KeyboardEvent) => (e.target as Element).closest('.win')?.query
         <FieldRow v-for="p in st.list" :key="p.id" :label="p.name">
           <template #label><span class="pf-name"><G n="IconDashboard" /><b>{{ p.name }}</b><small>{{ tabsOf(p) }}</small></span></template>
           <Button :label="t('profiles.load')" label-key="IconUpload" :data-pload="p.id" @click="load(p)" />
-          <IconButton :tip="t('profiles.delete')" :glyph="glyphComponent('IconTrash')" :data-pdel="p.id" @click="drop(p)" />
+          <ConfirmButton :label="t('profiles.delete')" label-key="IconTrash" compact :text="confirmWords()" :data-pdel="p.id" @confirm="drop(p)" />
         </FieldRow>
       </template>
       <div v-else class="muted">{{ t('profiles.none') }}</div>

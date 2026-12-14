@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // Mehrfach umbenennen: the pattern on the left, find and replace on the right, the preview of every name below.
 import { Select } from '@glimstone/vue/Select';
-import { FieldRow, FieldRowGroup, IconButton, Pill, SubCard, TextField, Toggle } from '@glimstone/vue';
+import { ConfirmButton, FieldRow, FieldRowGroup, IconButton, Pill, SubCard, TextField, Toggle } from '@glimstone/vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { RenameMask, RenamePreset, RenameRow } from '@/api/tools';
 import { G, glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
-import { plural, pressPrimary, selectOptions } from '@/ui/kit';
+import { confirmWords, plural, pressPrimary, selectOptions } from '@/ui/kit';
 import { BUILT_IN, CASES } from './presets';
 
 export interface RenameState { o: RenameMask; rows: RenameRow[]; bad: boolean; count: number; own: RenamePreset[]; preset: string }
@@ -49,7 +49,7 @@ const missingTip = (r: RenameRow) => t('rename.withoutTip', { names: r.missing!.
       <FieldRow :label="t('rename.preset')" :hint="t('rename.presetTip')">
         <span id="m-presets" class="bk-range"><Select id="m-preset" v-model="st.preset" :trigger-attrs="{ 'data-dd': JSON.stringify(presets) }" :options="selectOptions(presets)" />
           <IconButton id="m-psave" :tip="t('rename.savePreset')" :glyph="glyphComponent('IconSave')" @click="savePreset" />
-          <IconButton id="m-pdel" :tip="t('rename.dropPreset')" :glyph="glyphComponent('IconTrash')" :disabled="!st.preset.startsWith('own:')" @click="dropPreset" /></span>
+          <ConfirmButton id="m-pdel" :label="t('rename.dropPreset')" label-key="IconTrash" compact :text="confirmWords()" :disabled="!st.preset.startsWith('own:')" @confirm="dropPreset" /></span>
       </FieldRow>
       <FieldRowGroup>
         <FieldRow :label="t('rename.name')"><TextField id="m-name" :ref="fields.name" v-model="st.o.name" spellcheck="false" autocomplete="off" width="grow" mono @focus="focused = 'name'" /></FieldRow>

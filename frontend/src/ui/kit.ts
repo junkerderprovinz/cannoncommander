@@ -1,12 +1,12 @@
 // What the tool windows share, as the prototype's b-00-kit.js holds it for them: counted words, copying, back and
 // forward for a window that walks through folders, and the foot row that follows the window's state.
-import { copyText as writeClipboard } from '@glimstone/core';
+import { componentText, copyText as writeClipboard } from '@glimstone/core';
 import type { ListRowAction, ListRowMenu, MenuItem, SelectorItem, SelectOption } from '@glimstone/vue';
 import { glyphComponent } from '@/core/glyphs';
 import { winNav } from '@/core/nav';
 import { toast } from '@/core/toast';
 import { closeBtn, type FootButton, type WinEntry } from '@/core/windows';
-import { t } from '@/i18n';
+import { language, t } from '@/i18n';
 import './texts';
 import './bk.css';
 
@@ -39,6 +39,7 @@ export async function copyText(text: string, done = t('ui.copied')) {
 }
 export const copyWords = () => ({ copy: t('ui.copy'), copied: t('ui.copied') });
 export const eyeWords = () => ({ show: t('ui.show'), hide: t('ui.hide') });
+export const confirmWords = () => componentText(language()).confirmButton;
 export const pickerWords = () => ({ apply: t('ui.take'), hue: t('ui.hue'), area: t('ui.shade'), hex: t('ui.colourValue') });
 
 
