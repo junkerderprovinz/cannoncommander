@@ -2106,12 +2106,6 @@
       "many": "Text má {n} riadka. Stĺpec pridajte za dvojbodku, napríklad 12:5.",
       "other": "Text má {n} riadkov. Stĺpec pridajte za dvojbodku, napríklad 12:5."
     },
-    "gotoPast": {
-      "one": "Text má len jeden riadok",
-      "few": "Text má len {n} riadky",
-      "many": "Text má len {n} riadka",
-      "other": "Text má len {n} riadkov"
-    },
     "gotoNumber": "Zadajte číslo riadka, napríklad 12 alebo 12:5"
   },
   "elevate": {
@@ -2166,9 +2160,10 @@
     "templateHead": "Nový súbor zo šablóny",
     "templateSub": "Použije sa šablóna {name}.",
     "shortcutHead": "Kam má odkaz viesť?",
-    "shortcutSub": "Zadajte cestu tak, ako ju píše Windows. Názov dostane odkaz podľa cieľa.",
+    "shortcutSub": "Zadajte cestu tak, ako ju píše Windows. Názov sa vezme z cieľa a môžete ho zmeniť.",
     "wholePath": "Cesta sa začína jednotkou, napríklad C:\\",
-    "shortcutTaken": "Tento odkaz tu už existuje"
+    "shortcutTaken": "Tento odkaz tu už existuje",
+    "name": "Názov"
   },
   "gather": {
     "title": "Zlúčiť priečinok",
@@ -2868,7 +2863,11 @@
     "flagsSaved": "Atribúty uložené pre {objects}",
     "insideFlagsTip": "Nastaví atribúty aj pre každý súbor a priečinok vo vnútri.",
     "linkHead": "Ako sa má odkaz volať?",
-    "linkSub": "Ukazuje na {target} a uloží sa do {where}."
+    "linkSub": "Ukazuje na {target} a uloží sa do {where}.",
+    "pointsToTip": "Úplná cesta k súboru alebo priečinku. Odkaz smie ukazovať aj na niečo, čo ešte neexistuje.",
+    "lies": "Leží v",
+    "self": "Odkaz nemôže ukazovať sám na seba",
+    "noTarget": "Cieľ ešte neexistuje"
   },
   "quicklook": {
     "title": "Rýchly náhľad",

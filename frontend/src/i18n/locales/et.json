@@ -1966,10 +1966,6 @@
       "one": "Tekstis on üks rida.",
       "other": "Tekstis on {n} rida. Veeru saad lisada kooloni järele, näiteks 12:5."
     },
-    "gotoPast": {
-      "one": "Tekstis on ainult üks rida",
-      "other": "Tekstis on ainult {n} rida"
-    },
     "gotoNumber": "Sisesta reanumber, näiteks 12 või 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Uus fail mallist",
     "templateSub": "Mall on {name}.",
     "shortcutHead": "Kuhu peaks otsetee viima?",
-    "shortcutSub": "Sisesta tee nii, nagu Windows selle kirjutab. Otsetee saab oma nime sihtkohast.",
+    "shortcutSub": "Sisesta tee nii, nagu Windows selle kirjutab. Nimi tuleb sihtkohast ja sa saad seda muuta.",
     "wholePath": "Tee algab kettatähega, näiteks C:\\",
-    "shortcutTaken": "See otsetee on siin juba olemas"
+    "shortcutTaken": "See otsetee on siin juba olemas",
+    "name": "Nimi"
   },
   "gather": {
     "title": "Koonda kaust",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Atribuudid salvestatud: {objects}",
     "insideFlagsTip": "Määrab atribuudid ka igale failile ja kaustale selle all.",
     "linkHead": "Mis nime link saab?",
-    "linkSub": "See viitab kohale {target} ja läheb kausta {where}."
+    "linkSub": "See viitab kohale {target} ja läheb kausta {where}.",
+    "pointsToTip": "Faili või kausta täielik tee. Link võib viidata ka millelegi, mida veel pole.",
+    "lies": "Asukoht",
+    "self": "Link ei saa viidata iseendale",
+    "noTarget": "Sihtkohta veel pole"
   },
   "quicklook": {
     "title": "Kiirvaade",

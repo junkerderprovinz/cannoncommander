@@ -2106,12 +2106,6 @@
       "few": "Besedilo ima {n} vrstice. Stolpec dodajte za dvopičjem, na primer 12:5.",
       "other": "Besedilo ima {n} vrstic. Stolpec dodajte za dvopičjem, na primer 12:5."
     },
-    "gotoPast": {
-      "one": "Besedilo ima samo {n} vrstico",
-      "two": "Besedilo ima samo {n} vrstici",
-      "few": "Besedilo ima samo {n} vrstice",
-      "other": "Besedilo ima samo {n} vrstic"
-    },
     "gotoNumber": "Vnesite številko vrstice, na primer 12 ali 12:5"
   },
   "elevate": {
@@ -2166,9 +2160,10 @@
     "templateHead": "Nova datoteka iz predloge",
     "templateSub": "Uporabljena bo predloga {name}.",
     "shortcutHead": "Kam naj vodi bližnjica?",
-    "shortcutSub": "Vnesite pot tako, kot jo zapiše Windows. Ime dobi bližnjica po cilju.",
+    "shortcutSub": "Vnesite pot tako, kot jo zapiše Windows. Ime pride iz cilja in ga lahko spremenite.",
     "wholePath": "Pot se začne s pogonom, na primer C:\\",
-    "shortcutTaken": "Ta bližnjica tukaj že obstaja"
+    "shortcutTaken": "Ta bližnjica tukaj že obstaja",
+    "name": "Ime"
   },
   "gather": {
     "title": "Združi mapo",
@@ -2868,7 +2863,11 @@
     "flagsSaved": "Atributi shranjeni za {objects}",
     "insideFlagsTip": "Nastavi atribute tudi za vsako datoteko in mapo v njej.",
     "linkHead": "Kako naj se imenuje povezava?",
-    "linkSub": "Kaže na {target} in bo shranjena v {where}."
+    "linkSub": "Kaže na {target} in bo shranjena v {where}.",
+    "pointsToTip": "Polna pot do datoteke ali mape. Povezava lahko kaže tudi na nekaj, česar še ni.",
+    "lies": "Leži v",
+    "self": "Povezava ne more kazati sama nase",
+    "noTarget": "Cilj še ne obstaja"
   },
   "quicklook": {
     "title": "Hitri predogled",

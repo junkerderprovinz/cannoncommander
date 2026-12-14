@@ -1966,10 +1966,6 @@
       "one": "De tekst heeft één regel.",
       "other": "De tekst heeft {n} regels. Een kolom zet je erachter met een dubbele punt, bijvoorbeeld 12:5."
     },
-    "gotoPast": {
-      "one": "De tekst heeft maar één regel",
-      "other": "De tekst heeft maar {n} regels"
-    },
     "gotoNumber": "Typ een regelnummer, bijvoorbeeld 12 of 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Nieuw bestand uit een sjabloon",
     "templateSub": "De sjabloon is {name}.",
     "shortcutHead": "Waar moet de snelkoppeling naartoe leiden?",
-    "shortcutSub": "Typ het pad zoals Windows het schrijft. De naam komt van het doel.",
+    "shortcutSub": "Typ het pad zoals Windows het schrijft. De naam komt van het doel, en je kunt hem aanpassen.",
     "wholePath": "Een pad begint met de schijf, bijvoorbeeld C:\\",
-    "shortcutTaken": "Deze snelkoppeling staat hier al"
+    "shortcutTaken": "Deze snelkoppeling staat hier al",
+    "name": "Naam"
   },
   "gather": {
     "title": "Map bundelen",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Kenmerken opgeslagen voor {objects}",
     "insideFlagsTip": "Stelt de kenmerken ook in voor elk bestand en elke map eronder.",
     "linkHead": "Hoe moet de koppeling heten?",
-    "linkSub": "Ze wijst naar {target} en komt in {where}."
+    "linkSub": "Ze wijst naar {target} en komt in {where}.",
+    "pointsToTip": "Het volledige pad van het bestand of de map. Een koppeling mag ook wijzen naar iets wat nog niet bestaat.",
+    "lies": "Staat in",
+    "self": "Een koppeling kan niet naar zichzelf wijzen",
+    "noTarget": "Het doel bestaat nog niet"
   },
   "quicklook": {
     "title": "Snelle weergave",

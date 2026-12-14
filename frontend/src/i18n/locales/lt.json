@@ -2106,12 +2106,6 @@
       "many": "Tekste yra {n} eilutės. Stulpelį pridėk po dvitaškio, pvz., 12:5.",
       "other": "Tekste yra {n} eilučių. Stulpelį pridėk po dvitaškio, pvz., 12:5."
     },
-    "gotoPast": {
-      "one": "Tekste yra tik {n} eilutė",
-      "few": "Tekste yra tik {n} eilutės",
-      "many": "Tekste yra tik {n} eilutės",
-      "other": "Tekste yra tik {n} eilučių"
-    },
     "gotoNumber": "Įvesk eilutės numerį, pvz., 12 arba 12:5"
   },
   "elevate": {
@@ -2166,9 +2160,10 @@
     "templateHead": "Naujas failas iš šablono",
     "templateSub": "Naudojamas šablonas {name}.",
     "shortcutHead": "Kur turi vesti nuoroda?",
-    "shortcutSub": "Įvesk kelią taip, kaip jį rašo Windows. Pavadinimą nuoroda gaus iš tikslo.",
+    "shortcutSub": "Įvesk kelią taip, kaip jį rašo Windows. Pavadinimas paimamas iš tikslo, bet gali jį pakeisti.",
     "wholePath": "Kelias prasideda disku, pvz., C:\\",
-    "shortcutTaken": "Tokia nuoroda čia jau yra"
+    "shortcutTaken": "Tokia nuoroda čia jau yra",
+    "name": "Pavadinimas"
   },
   "gather": {
     "title": "Surinkti aplanką",
@@ -2868,7 +2863,11 @@
     "flagsSaved": "Atributai išsaugoti: {objects}",
     "insideFlagsTip": "Nustato atributus ir kiekvienam failui bei aplankui viduje.",
     "linkHead": "Kaip pavadinti nuorodą?",
-    "linkSub": "Ji rodys į {target} ir atsidurs aplanke {where}."
+    "linkSub": "Ji rodys į {target} ir atsidurs aplanke {where}.",
+    "pointsToTip": "Visas failo ar aplanko kelias. Nuoroda gali rodyti ir į tai, ko dar nėra.",
+    "lies": "Yra",
+    "self": "Nuoroda negali rodyti į save",
+    "noTarget": "Paskirties dar nėra"
   },
   "quicklook": {
     "title": "Greitoji peržiūra",

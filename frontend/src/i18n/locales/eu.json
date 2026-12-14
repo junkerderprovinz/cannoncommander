@@ -1966,10 +1966,6 @@
       "one": "Testuak lerro bat du.",
       "other": "Testuak {n} lerro ditu. Zutabe bat gehitzeko, idatzi bi puntuen ondoren, adibidez 12:5."
     },
-    "gotoPast": {
-      "one": "Testuak lerro bakarra du",
-      "other": "Testuak {n} lerro baino ez ditu"
-    },
     "gotoNumber": "Idatzi lerro-zenbaki bat, adibidez 12 edo 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Fitxategi berria txantiloi batetik",
     "templateSub": "{name} txantiloia erabiliko da.",
     "shortcutHead": "Nora eraman behar du lasterbideak?",
-    "shortcutSub": "Idatzi bidea Windowsek idazten duen bezala. Lasterbideak helburutik hartzen du izena.",
+    "shortcutSub": "Idatzi bidea Windowsek idazten duen bezala. Izena helburutik dator, eta alda dezakezu.",
     "wholePath": "Bide bat unitatearekin hasten da, adibidez C:\\",
-    "shortcutTaken": "Lasterbide hau badago jada hemen"
+    "shortcutTaken": "Lasterbide hau badago jada hemen",
+    "name": "Izena"
   },
   "gather": {
     "title": "Bildu karpeta bat",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Atributuak gordeta: {objects}",
     "insideFlagsTip": "Barruko fitxategi eta karpeta guztiei ere ezartzen dizkie atributuak.",
     "linkHead": "Nola deituko da esteka?",
-    "linkSub": "Helburua {target} da, eta {where} karpetan sortuko da."
+    "linkSub": "Helburua {target} da, eta {where} karpetan sortuko da.",
+    "pointsToTip": "Fitxategiaren edo karpetaren bide osoa. Esteka batek oraindik existitzen ez den zerbaitera ere eraman dezake.",
+    "lies": "Hemen dago",
+    "self": "Esteka batek ezin du bere burura eraman",
+    "noTarget": "Helburua ez dago oraindik"
   },
   "quicklook": {
     "title": "Bista azkarra",

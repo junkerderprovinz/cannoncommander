@@ -1966,10 +1966,6 @@
       "one": "Teksten har én linje.",
       "other": "Teksten har {n} linjer. En kolonne tilføjer du efter et kolon, fx 12:5."
     },
-    "gotoPast": {
-      "one": "Teksten har kun én linje",
-      "other": "Teksten har kun {n} linjer"
-    },
     "gotoNumber": "Indtast et linjenummer, fx 12 eller 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Ny fil fra en skabelon",
     "templateSub": "Skabelonen er {name}.",
     "shortcutHead": "Hvor skal genvejen føre hen?",
-    "shortcutSub": "Skriv stien, som Windows skriver den. Genvejen får sit navn fra målet.",
+    "shortcutSub": "Skriv stien, som Windows skriver den. Navnet kommer fra målet, og du kan ændre det.",
     "wholePath": "En sti begynder med drevet, fx C:\\",
-    "shortcutTaken": "Denne genvej findes allerede her"
+    "shortcutTaken": "Denne genvej findes allerede her",
+    "name": "Navn"
   },
   "gather": {
     "title": "Saml en mappe",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Attributter gemt for {objects}",
     "insideFlagsTip": "Sætter også attributterne for alle filer og mapper herunder.",
     "linkHead": "Hvad skal linket hedde?",
-    "linkSub": "Det peger på {target} og oprettes i {where}."
+    "linkSub": "Det peger på {target} og oprettes i {where}.",
+    "pointsToTip": "Den fulde sti til filen eller mappen. Et link må også pege på noget, der ikke findes endnu.",
+    "lies": "Ligger i",
+    "self": "Et link kan ikke pege på sig selv",
+    "noTarget": "Målet findes ikke endnu"
   },
   "quicklook": {
     "title": "Hurtigvisning",

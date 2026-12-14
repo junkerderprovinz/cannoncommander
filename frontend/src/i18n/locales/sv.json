@@ -1966,10 +1966,6 @@
       "one": "Texten har en rad.",
       "other": "Texten har {n} rader. Lägg till en kolumn efter ett kolon, till exempel 12:5."
     },
-    "gotoPast": {
-      "one": "Texten har bara en rad",
-      "other": "Texten har bara {n} rader"
-    },
     "gotoNumber": "Ange ett radnummer, till exempel 12 eller 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Ny fil från en mall",
     "templateSub": "Mallen är {name}.",
     "shortcutHead": "Vart ska genvägen leda?",
-    "shortcutSub": "Skriv sökvägen så som Windows skriver den. Genvägen får sitt namn från målet.",
+    "shortcutSub": "Skriv sökvägen så som Windows skriver den. Namnet kommer från målet, och du kan ändra det.",
     "wholePath": "En sökväg börjar med enheten, till exempel C:\\",
-    "shortcutTaken": "Den här genvägen finns redan här"
+    "shortcutTaken": "Den här genvägen finns redan här",
+    "name": "Namn"
   },
   "gather": {
     "title": "Samla en mapp",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Attribut sparade för {objects}",
     "insideFlagsTip": "Sätter attributen även för varje fil och mapp under.",
     "linkHead": "Vad ska länken heta?",
-    "linkSub": "Den pekar på {target} och hamnar i {where}."
+    "linkSub": "Den pekar på {target} och hamnar i {where}.",
+    "pointsToTip": "Den fullständiga sökvägen till filen eller mappen. En länk får också peka på något som inte finns än.",
+    "lies": "Ligger i",
+    "self": "En länk kan inte peka på sig själv",
+    "noTarget": "Målet finns inte än"
   },
   "quicklook": {
     "title": "Snabbvisning",

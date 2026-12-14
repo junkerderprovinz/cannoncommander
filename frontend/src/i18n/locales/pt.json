@@ -2036,11 +2036,6 @@
       "many": "O texto tem {n} linhas. Para indicar a coluna, acrescente-a depois de dois pontos, por exemplo 12:5.",
       "other": "O texto tem {n} linhas. Para indicar a coluna, acrescente-a depois de dois pontos, por exemplo 12:5."
     },
-    "gotoPast": {
-      "one": "O texto só tem {n} linha",
-      "many": "O texto só tem {n} linhas",
-      "other": "O texto só tem {n} linhas"
-    },
     "gotoNumber": "Introduza um número de linha, por exemplo 12 ou 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Novo ficheiro a partir de um modelo",
     "templateSub": "O modelo é {name}.",
     "shortcutHead": "Para onde deve levar o atalho?",
-    "shortcutSub": "Escreva o caminho tal como o Windows o escreve. O atalho recebe o nome do destino.",
+    "shortcutSub": "Escreva o caminho tal como o Windows o escreve. O nome vem do destino e pode alterá-lo.",
     "wholePath": "Um caminho começa pela unidade, por exemplo C:\\",
-    "shortcutTaken": "Este atalho já existe aqui"
+    "shortcutTaken": "Este atalho já existe aqui",
+    "name": "Nome"
   },
   "gather": {
     "title": "Agrupar pasta",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Atributos guardados para {objects}",
     "insideFlagsTip": "Aplica os atributos também a cada ficheiro e pasta lá dentro.",
     "linkHead": "Que nome quer dar à ligação?",
-    "linkSub": "Aponta para {target} e fica em {where}."
+    "linkSub": "Aponta para {target} e fica em {where}.",
+    "pointsToTip": "O caminho completo do ficheiro ou da pasta. Uma ligação também pode apontar para algo que ainda não existe.",
+    "lies": "Fica em",
+    "self": "Uma ligação não pode apontar para si própria",
+    "noTarget": "O destino ainda não existe"
   },
   "quicklook": {
     "title": "Vista rápida",

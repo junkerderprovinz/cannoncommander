@@ -2036,11 +2036,6 @@
       "many": "El text té {n} línies. Per afegir una columna, escriviu-la després de dos punts, per exemple 12:5.",
       "other": "El text té {n} línies. Per afegir una columna, escriviu-la després de dos punts, per exemple 12:5."
     },
-    "gotoPast": {
-      "one": "El text només té una línia",
-      "many": "El text només té {n} línies",
-      "other": "El text només té {n} línies"
-    },
     "gotoNumber": "Escriviu un número de línia, per exemple 12 o 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Fitxer nou a partir d'una plantilla",
     "templateSub": "La plantilla és {name}.",
     "shortcutHead": "On ha de portar la drecera?",
-    "shortcutSub": "Escriviu el camí tal com l'escriu Windows. La drecera pren el nom de la destinació.",
+    "shortcutSub": "Escriviu el camí tal com l'escriu Windows. El nom ve de la destinació i el podeu canviar.",
     "wholePath": "Un camí comença per la unitat, per exemple C:\\",
-    "shortcutTaken": "Aquesta drecera ja és aquí"
+    "shortcutTaken": "Aquesta drecera ja és aquí",
+    "name": "Nom"
   },
   "gather": {
     "title": "Agrupa una carpeta",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Atributs desats per a {objects}",
     "insideFlagsTip": "Aplica els atributs també a cada fitxer i carpeta de dins.",
     "linkHead": "Com s'ha de dir l'enllaç?",
-    "linkSub": "Apunta a {target} i es crearà a {where}."
+    "linkSub": "Apunta a {target} i es crearà a {where}.",
+    "pointsToTip": "El camí complet del fitxer o de la carpeta. Un enllaç també pot apuntar a una cosa que encara no existeix.",
+    "lies": "És a",
+    "self": "Un enllaç no pot apuntar a si mateix",
+    "noTarget": "La destinació encara no existeix"
   },
   "quicklook": {
     "title": "Vista ràpida",

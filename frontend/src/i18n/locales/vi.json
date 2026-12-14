@@ -1896,9 +1896,6 @@
     "gotoSub": {
       "other": "Văn bản có {n} dòng. Thêm cột sau dấu hai chấm, ví dụ 12:5."
     },
-    "gotoPast": {
-      "other": "Văn bản chỉ có {n} dòng"
-    },
     "gotoNumber": "Hãy nhập số dòng, ví dụ 12 hoặc 12:5"
   },
   "elevate": {
@@ -1953,9 +1950,10 @@
     "templateHead": "Tệp mới từ mẫu",
     "templateSub": "Mẫu được dùng là {name}.",
     "shortcutHead": "Lối tắt sẽ dẫn đến đâu?",
-    "shortcutSub": "Nhập đường dẫn theo cách Windows viết. Lối tắt lấy tên theo đích.",
+    "shortcutSub": "Nhập đường dẫn theo cách Windows viết. Tên lấy theo đích và bạn có thể đổi.",
     "wholePath": "Đường dẫn bắt đầu bằng ổ đĩa, ví dụ C:\\",
-    "shortcutTaken": "Lối tắt này đã có ở đây rồi"
+    "shortcutTaken": "Lối tắt này đã có ở đây rồi",
+    "name": "Tên"
   },
   "gather": {
     "title": "Gom thư mục",
@@ -2607,7 +2605,11 @@
     "flagsSaved": "Đã lưu thuộc tính cho {objects}",
     "insideFlagsTip": "Áp dụng thuộc tính cho mọi tệp và thư mục bên trong.",
     "linkHead": "Đặt tên liên kết là gì?",
-    "linkSub": "Liên kết trỏ đến {target} và được lưu vào {where}."
+    "linkSub": "Liên kết trỏ đến {target} và được lưu vào {where}.",
+    "pointsToTip": "Đường dẫn đầy đủ của tệp hoặc thư mục. Liên kết cũng có thể trỏ đến thứ chưa tồn tại.",
+    "lies": "Nằm trong",
+    "self": "Liên kết không thể trỏ đến chính nó",
+    "noTarget": "Đích chưa tồn tại"
   },
   "quicklook": {
     "title": "Xem nhanh",

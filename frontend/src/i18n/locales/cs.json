@@ -2106,12 +2106,6 @@
       "many": "Text má {n} řádku. Sloupec připíšete za dvojtečku, třeba 12:5.",
       "other": "Text má {n} řádků. Sloupec připíšete za dvojtečku, třeba 12:5."
     },
-    "gotoPast": {
-      "one": "Text má jen jeden řádek",
-      "few": "Text má jen {n} řádky",
-      "many": "Text má jen {n} řádku",
-      "other": "Text má jen {n} řádků"
-    },
     "gotoNumber": "Zadejte číslo řádku, třeba 12 nebo 12:5"
   },
   "elevate": {
@@ -2166,9 +2160,10 @@
     "templateHead": "Nový soubor ze šablony",
     "templateSub": "Použije se šablona {name}.",
     "shortcutHead": "Kam má zástupce vést?",
-    "shortcutSub": "Zadejte cestu tak, jak ji píše Windows. Název dostane zástupce podle cíle.",
+    "shortcutSub": "Zadejte cestu tak, jak ji píše Windows. Název se vezme z cíle a můžete ho změnit.",
     "wholePath": "Cesta začíná písmenem jednotky, třeba C:\\",
-    "shortcutTaken": "Tento zástupce tu už je"
+    "shortcutTaken": "Tento zástupce tu už je",
+    "name": "Název"
   },
   "gather": {
     "title": "Sloučit složku",
@@ -2868,7 +2863,11 @@
     "flagsSaved": "Atributy uloženy pro {objects}",
     "insideFlagsTip": "Nastaví atributy i pro každý soubor a složku uvnitř.",
     "linkHead": "Jak se má odkaz jmenovat?",
-    "linkSub": "Odkazuje na {target} a uloží se do {where}."
+    "linkSub": "Odkazuje na {target} a uloží se do {where}.",
+    "pointsToTip": "Úplná cesta k souboru nebo složce. Odkaz smí ukazovat i na něco, co ještě neexistuje.",
+    "lies": "Leží v",
+    "self": "Odkaz nemůže ukazovat sám na sebe",
+    "noTarget": "Cíl ještě neexistuje"
   },
   "quicklook": {
     "title": "Rychlý náhled",

@@ -1966,10 +1966,6 @@
       "one": "Teksten har én linje.",
       "other": "Teksten har {n} linjer. Legg til en kolonne etter et kolon, for eksempel 12:5."
     },
-    "gotoPast": {
-      "one": "Teksten har bare én linje",
-      "other": "Teksten har bare {n} linjer"
-    },
     "gotoNumber": "Skriv inn et linjenummer, for eksempel 12 eller 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Ny fil fra en mal",
     "templateSub": "Malen er {name}.",
     "shortcutHead": "Hvor skal snarveien føre?",
-    "shortcutSub": "Skriv inn stien slik Windows skriver den. Snarveien får navnet sitt fra målet.",
+    "shortcutSub": "Skriv inn stien slik Windows skriver den. Navnet kommer fra målet, og du kan endre det.",
     "wholePath": "En sti begynner med stasjonen, for eksempel C:\\",
-    "shortcutTaken": "Denne snarveien finnes allerede her"
+    "shortcutTaken": "Denne snarveien finnes allerede her",
+    "name": "Navn"
   },
   "gather": {
     "title": "Samle en mappe",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Attributter lagret for {objects}",
     "insideFlagsTip": "Setter attributtene også for alle filer og mapper under.",
     "linkHead": "Hva skal lenken hete?",
-    "linkSub": "Den peker til {target} og havner i {where}."
+    "linkSub": "Den peker til {target} og havner i {where}.",
+    "pointsToTip": "Den fullstendige stien til filen eller mappen. En lenke kan også peke på noe som ikke finnes ennå.",
+    "lies": "Ligger i",
+    "self": "En lenke kan ikke peke på seg selv",
+    "noTarget": "Målet finnes ikke ennå"
   },
   "quicklook": {
     "title": "Hurtigvisning",

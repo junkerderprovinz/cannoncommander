@@ -1896,9 +1896,6 @@
     "gotoSub": {
       "other": "텍스트는 {n}행입니다. 열은 12:5처럼 콜론 뒤에 붙이세요."
     },
-    "gotoPast": {
-      "other": "텍스트는 {n}행뿐입니다"
-    },
     "gotoNumber": "12나 12:5처럼 행 번호를 입력하세요"
   },
   "elevate": {
@@ -1953,9 +1950,10 @@
     "templateHead": "템플릿으로 새 파일 만들기",
     "templateSub": "템플릿은 {name}입니다.",
     "shortcutHead": "바로 가기가 어디로 연결될까요?",
-    "shortcutSub": "경로는 Windows에서 쓰는 형식 그대로 입력하세요. 바로 가기 이름은 대상에서 가져옵니다.",
+    "shortcutSub": "경로는 Windows에서 쓰는 형식 그대로 입력하세요. 이름은 대상에서 가져오며 바꿀 수 있습니다.",
     "wholePath": "경로는 C:\\처럼 드라이브로 시작합니다",
-    "shortcutTaken": "이 바로 가기는 여기에 이미 있습니다"
+    "shortcutTaken": "이 바로 가기는 여기에 이미 있습니다",
+    "name": "이름"
   },
   "gather": {
     "title": "폴더 모으기",
@@ -2607,7 +2605,11 @@
     "flagsSaved": "{objects}의 특성을 저장했습니다",
     "insideFlagsTip": "아래의 모든 파일과 폴더에도 특성을 적용합니다.",
     "linkHead": "링크 이름을 무엇으로 할까요?",
-    "linkSub": "{where}에 만들어지고 {target} 위치를 가리킵니다."
+    "linkSub": "{where}에 만들어지고 {target} 위치를 가리킵니다.",
+    "pointsToTip": "파일이나 폴더의 전체 경로입니다. 링크는 아직 없는 것을 가리킬 수도 있습니다.",
+    "lies": "위치",
+    "self": "링크는 자기 자신을 가리킬 수 없습니다",
+    "noTarget": "대상이 아직 없습니다"
   },
   "quicklook": {
     "title": "빠른 보기",

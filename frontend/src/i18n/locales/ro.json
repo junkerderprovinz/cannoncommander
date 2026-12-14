@@ -2036,11 +2036,6 @@
       "few": "Textul are {n} rânduri. Coloana o adaugi după două puncte, de exemplu 12:5.",
       "other": "Textul are {n} de rânduri. Coloana o adaugi după două puncte, de exemplu 12:5."
     },
-    "gotoPast": {
-      "one": "Textul are doar un rând",
-      "few": "Textul are doar {n} rânduri",
-      "other": "Textul are doar {n} de rânduri"
-    },
     "gotoNumber": "Scrie un număr de rând, de exemplu 12 sau 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Fișier nou dintr-un șablon",
     "templateSub": "Șablonul este {name}.",
     "shortcutHead": "Unde să ducă comanda rapidă?",
-    "shortcutSub": "Scrie calea așa cum o scrie Windows. Comanda rapidă își ia numele de la țintă.",
+    "shortcutSub": "Scrie calea așa cum o scrie Windows. Numele vine de la țintă și îl poți schimba.",
     "wholePath": "O cale începe cu unitatea, de exemplu C:\\",
-    "shortcutTaken": "Această comandă rapidă există deja aici"
+    "shortcutTaken": "Această comandă rapidă există deja aici",
+    "name": "Nume"
   },
   "gather": {
     "title": "Adună un dosar",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Atribute salvate pentru {objects}",
     "insideFlagsTip": "Setează atributele și pentru fiecare fișier și dosar din interior.",
     "linkHead": "Cum să se numească legătura?",
-    "linkSub": "Arată spre {target} și ajunge în {where}."
+    "linkSub": "Arată spre {target} și ajunge în {where}.",
+    "pointsToTip": "Calea completă a fișierului sau dosarului. O legătură poate trimite și la ceva ce nu există încă.",
+    "lies": "Se află în",
+    "self": "O legătură nu poate trimite la ea însăși",
+    "noTarget": "Ținta nu există încă"
   },
   "quicklook": {
     "title": "Previzualizare rapidă",

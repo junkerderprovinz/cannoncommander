@@ -79,5 +79,9 @@
   "flagsSaved": "Attributes saved for {objects}",
   "insideFlagsTip": "Also sets the attributes for every file and folder below.",
   "linkHead": "What should the link be called?",
-  "linkSub": "It points to {target} and goes into {where}."
+  "linkSub": "It points to {target} and goes into {where}.",
+  "pointsToTip": "The full path of the file or folder. A link may also point to something that does not exist yet.",
+  "lies": "Lies in",
+  "self": "A link cannot point to itself",
+  "noTarget": "The target does not exist yet"
 }

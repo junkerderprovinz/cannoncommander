@@ -1896,9 +1896,6 @@
     "gotoSub": {
       "other": "Teks ini punya {n} baris. Tambahkan kolom setelah titik dua, misalnya 12:5."
     },
-    "gotoPast": {
-      "other": "Teks ini hanya punya {n} baris"
-    },
     "gotoNumber": "Masukkan nomor baris, misalnya 12 atau 12:5"
   },
   "elevate": {
@@ -1953,9 +1950,10 @@
     "templateHead": "Berkas baru dari templat",
     "templateSub": "Templatnya {name}.",
     "shortcutHead": "Ke mana pintasan ini harus mengarah?",
-    "shortcutSub": "Ketik jalurnya seperti cara Windows menulisnya. Pintasan mendapat namanya dari tujuan.",
+    "shortcutSub": "Ketik jalurnya seperti cara Windows menulisnya. Namanya diambil dari tujuan, dan kamu bisa mengubahnya.",
     "wholePath": "Jalur diawali dengan drive, misalnya C:\\",
-    "shortcutTaken": "Pintasan ini sudah ada di sini"
+    "shortcutTaken": "Pintasan ini sudah ada di sini",
+    "name": "Nama"
   },
   "gather": {
     "title": "Kumpulkan folder",
@@ -2607,7 +2605,11 @@
     "flagsSaved": "Atribut disimpan untuk {objects}",
     "insideFlagsTip": "Juga menerapkan atribut ke setiap file dan folder di dalamnya.",
     "linkHead": "Apa nama tautannya?",
-    "linkSub": "Tautan ini menunjuk ke {target} dan disimpan di {where}."
+    "linkSub": "Tautan ini menunjuk ke {target} dan disimpan di {where}.",
+    "pointsToTip": "Path lengkap berkas atau folder. Tautan juga boleh menunjuk ke sesuatu yang belum ada.",
+    "lies": "Berada di",
+    "self": "Tautan tidak bisa menunjuk ke dirinya sendiri",
+    "noTarget": "Targetnya belum ada"
   },
   "quicklook": {
     "title": "Lihat cepat",

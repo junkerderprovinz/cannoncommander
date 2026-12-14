@@ -2106,12 +2106,6 @@
       "many": "Tekst ma {n} wierszy. Kolumnę dopisz po dwukropku, np. 12:5.",
       "other": "Tekst ma {n} wiersza. Kolumnę dopisz po dwukropku, np. 12:5."
     },
-    "gotoPast": {
-      "one": "Tekst ma tylko jeden wiersz",
-      "few": "Tekst ma tylko {n} wiersze",
-      "many": "Tekst ma tylko {n} wierszy",
-      "other": "Tekst ma tylko {n} wiersza"
-    },
     "gotoNumber": "Wpisz numer wiersza, np. 12 albo 12:5"
   },
   "elevate": {
@@ -2166,9 +2160,10 @@
     "templateHead": "Nowy plik z szablonu",
     "templateSub": "Szablon to {name}.",
     "shortcutHead": "Dokąd ma prowadzić skrót?",
-    "shortcutSub": "Wpisz ścieżkę tak, jak zapisuje ją Windows. Nazwę skrót dostanie od celu.",
+    "shortcutSub": "Wpisz ścieżkę tak, jak zapisuje ją Windows. Nazwa pochodzi od celu, ale możesz ją zmienić.",
     "wholePath": "Ścieżka zaczyna się od dysku, np. C:\\",
-    "shortcutTaken": "Ten skrót już tu jest"
+    "shortcutTaken": "Ten skrót już tu jest",
+    "name": "Nazwa"
   },
   "gather": {
     "title": "Zbierz folder",
@@ -2868,7 +2863,11 @@
     "flagsSaved": "Zapisano atrybuty dla: {objects}",
     "insideFlagsTip": "Ustawia atrybuty także dla każdego pliku i folderu poniżej.",
     "linkHead": "Jak ma się nazywać dowiązanie?",
-    "linkSub": "Wskazuje na {target} i trafi do {where}."
+    "linkSub": "Wskazuje na {target} i trafi do {where}.",
+    "pointsToTip": "Pełna ścieżka pliku lub folderu. Dowiązanie może też wskazywać na coś, czego jeszcze nie ma.",
+    "lies": "Leży w",
+    "self": "Dowiązanie nie może wskazywać na siebie",
+    "noTarget": "Cel jeszcze nie istnieje"
   },
   "quicklook": {
     "title": "Szybki podgląd",

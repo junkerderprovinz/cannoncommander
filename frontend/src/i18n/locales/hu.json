@@ -1966,10 +1966,6 @@
       "one": "A szöveg egy sorból áll.",
       "other": "A szöveg {n} sorból áll. Oszlopot kettőspont után adhat meg, például 12:5."
     },
-    "gotoPast": {
-      "one": "A szöveg csak egy sorból áll",
-      "other": "A szöveg csak {n} sorból áll"
-    },
     "gotoNumber": "Adjon meg egy sorszámot, például 12 vagy 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Új fájl sablonból",
     "templateSub": "A sablon: {name}.",
     "shortcutHead": "Hová mutasson a parancsikon?",
-    "shortcutSub": "Írja be az útvonalat úgy, ahogy a Windows írja. A parancsikon a céljáról kapja a nevét.",
+    "shortcutSub": "Írja be az útvonalat úgy, ahogy a Windows írja. A név a célból jön, de módosíthatja.",
     "wholePath": "Az útvonal a meghajtóval kezdődik, például C:\\",
-    "shortcutTaken": "Ez a parancsikon már itt van"
+    "shortcutTaken": "Ez a parancsikon már itt van",
+    "name": "Név"
   },
   "gather": {
     "title": "Mappa összegyűjtése",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Attribútumok mentve: {objects}",
     "insideFlagsTip": "Az attribútumokat minden alatta lévő fájlra és mappára is beállítja.",
     "linkHead": "Mi legyen a hivatkozás neve?",
-    "linkSub": "Erre mutat: {target}, és ide kerül: {where}."
+    "linkSub": "Erre mutat: {target}, és ide kerül: {where}.",
+    "pointsToTip": "A fájl vagy mappa teljes útvonala. Egy hivatkozás olyasmire is mutathat, ami még nem létezik.",
+    "lies": "Helye",
+    "self": "Egy hivatkozás nem mutathat önmagára",
+    "noTarget": "A cél még nem létezik"
   },
   "quicklook": {
     "title": "Gyorsnézet",

@@ -79,5 +79,9 @@
   "flagsSaved": "Attribute gespeichert für {objects}",
   "insideFlagsTip": "Setzt die Attribute auch für jede Datei und jeden Ordner darunter.",
   "linkHead": "Wie soll die Verknüpfung heißen?",
-  "linkSub": "Sie zeigt auf {target} und kommt nach {where}."
+  "linkSub": "Sie zeigt auf {target} und kommt nach {where}.",
+  "pointsToTip": "Der volle Pfad der Datei oder des Ordners. Eine Verknüpfung darf auch auf etwas zeigen, das es noch nicht gibt.",
+  "lies": "Liegt in",
+  "self": "Eine Verknüpfung kann nicht auf sich selbst zeigen",
+  "noTarget": "Das Ziel gibt es noch nicht"
 }

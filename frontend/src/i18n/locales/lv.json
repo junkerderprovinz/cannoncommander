@@ -2036,11 +2036,6 @@
       "one": "Tekstā ir {n} rinda. Kolonnu pievieno aiz kola, piem., 12:5.",
       "other": "Tekstā ir {n} rindas. Kolonnu pievieno aiz kola, piem., 12:5."
     },
-    "gotoPast": {
-      "zero": "Tekstā ir tikai {n} rindas",
-      "one": "Tekstā ir tikai {n} rinda",
-      "other": "Tekstā ir tikai {n} rindas"
-    },
     "gotoNumber": "Ievadi rindas numuru, piem., 12 vai 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Jauns fails no veidnes",
     "templateSub": "Veidne ir {name}.",
     "shortcutHead": "Uz kurieni jāved saīsnei?",
-    "shortcutSub": "Ievadi ceļu tā, kā to raksta Windows. Nosaukumu saīsne saņems no mērķa.",
+    "shortcutSub": "Ievadi ceļu tā, kā to raksta Windows. Nosaukums nāk no mērķa, un tu vari to mainīt.",
     "wholePath": "Ceļš sākas ar disku, piem., C:\\",
-    "shortcutTaken": "Šī saīsne šeit jau ir"
+    "shortcutTaken": "Šī saīsne šeit jau ir",
+    "name": "Nosaukums"
   },
   "gather": {
     "title": "Savākt mapi",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Atribūti saglabāti: {objects}",
     "insideFlagsTip": "Iestata atribūtus arī katram failam un mapei zem tās.",
     "linkHead": "Kā nosaukt saiti?",
-    "linkSub": "Tā norāda uz {target} un nonāks mapē {where}."
+    "linkSub": "Tā norāda uz {target} un nonāks mapē {where}.",
+    "pointsToTip": "Pilns faila vai mapes ceļš. Saite var norādīt arī uz kaut ko, kā vēl nav.",
+    "lies": "Atrodas",
+    "self": "Saite nevar norādīt uz sevi",
+    "noTarget": "Mērķa vēl nav"
   },
   "quicklook": {
     "title": "Ātrais skats",

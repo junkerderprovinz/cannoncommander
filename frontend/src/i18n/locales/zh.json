@@ -1896,9 +1896,6 @@
     "gotoSub": {
       "other": "文本共有 {n} 行。可在冒号后加上列号，例如 12:5。"
     },
-    "gotoPast": {
-      "other": "文本只有 {n} 行"
-    },
     "gotoNumber": "请输入行号，例如 12 或 12:5"
   },
   "elevate": {
@@ -1953,9 +1950,10 @@
     "templateHead": "从模板新建文件",
     "templateSub": "使用的模板是 {name}。",
     "shortcutHead": "快捷方式要指向哪里？",
-    "shortcutSub": "按 Windows 的写法输入路径。快捷方式会以目标命名。",
+    "shortcutSub": "按 Windows 的写法输入路径。名称取自目标，你也可以修改。",
     "wholePath": "路径以驱动器开头，例如 C:\\",
-    "shortcutTaken": "这里已有这个快捷方式"
+    "shortcutTaken": "这里已有这个快捷方式",
+    "name": "名称"
   },
   "gather": {
     "title": "集中文件夹",
@@ -2607,7 +2605,11 @@
     "flagsSaved": "已保存 {objects} 的属性",
     "insideFlagsTip": "同时为其下的每个文件和文件夹设置属性。",
     "linkHead": "给链接起什么名字？",
-    "linkSub": "它指向 {target}，将保存到 {where}。"
+    "linkSub": "它指向 {target}，将保存到 {where}。",
+    "pointsToTip": "文件或文件夹的完整路径。链接也可以指向尚不存在的目标。",
+    "lies": "位于",
+    "self": "链接不能指向自己",
+    "noTarget": "目标尚不存在"
   },
   "quicklook": {
     "title": "快速查看",

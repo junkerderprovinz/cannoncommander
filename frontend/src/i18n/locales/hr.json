@@ -2036,11 +2036,6 @@
       "few": "Tekst ima {n} retka. Stupac dodajte iza dvotočke, primjerice 12:5.",
       "other": "Tekst ima {n} redaka. Stupac dodajte iza dvotočke, primjerice 12:5."
     },
-    "gotoPast": {
-      "one": "Tekst ima samo {n} redak",
-      "few": "Tekst ima samo {n} retka",
-      "other": "Tekst ima samo {n} redaka"
-    },
     "gotoNumber": "Unesite broj retka, primjerice 12 ili 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Nova datoteka iz predloška",
     "templateSub": "Predložak je {name}.",
     "shortcutHead": "Kamo treba voditi prečac?",
-    "shortcutSub": "Upišite putanju onako kako je piše Windows. Prečac dobiva naziv prema cilju.",
+    "shortcutSub": "Upišite putanju onako kako je piše Windows. Naziv dolazi od cilja, a možete ga promijeniti.",
     "wholePath": "Putanja počinje pogonom, primjerice C:\\",
-    "shortcutTaken": "Taj prečac već postoji ovdje"
+    "shortcutTaken": "Taj prečac već postoji ovdje",
+    "name": "Naziv"
   },
   "gather": {
     "title": "Okupi mapu",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Atributi spremljeni za {objects}",
     "insideFlagsTip": "Postavlja atribute i za svaku datoteku i mapu ispod.",
     "linkHead": "Kako će se veza zvati?",
-    "linkSub": "Pokazuje na {target} i sprema se u {where}."
+    "linkSub": "Pokazuje na {target} i sprema se u {where}.",
+    "pointsToTip": "Puna putanja datoteke ili mape. Veza smije pokazivati i na nešto što još ne postoji.",
+    "lies": "Nalazi se u",
+    "self": "Veza ne može pokazivati na samu sebe",
+    "noTarget": "Odredište još ne postoji"
   },
   "quicklook": {
     "title": "Brzi pregled",

@@ -2036,11 +2036,6 @@
       "many": "Le texte compte {n} lignes. Ajoutez une colonne après deux-points, par exemple 12:5.",
       "other": "Le texte compte {n} lignes. Ajoutez une colonne après deux-points, par exemple 12:5."
     },
-    "gotoPast": {
-      "one": "Le texte ne compte que {n} ligne",
-      "many": "Le texte ne compte que {n} lignes",
-      "other": "Le texte ne compte que {n} lignes"
-    },
     "gotoNumber": "Saisissez un numéro de ligne, par exemple 12 ou 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Nouveau fichier à partir d'un modèle",
     "templateSub": "Le modèle choisi est {name}.",
     "shortcutHead": "Vers où le raccourci doit-il mener ?",
-    "shortcutSub": "Saisissez le chemin tel que Windows l'écrit. Le raccourci prend le nom de sa cible.",
+    "shortcutSub": "Saisissez le chemin tel que Windows l'écrit. Le nom vient de la cible, et vous pouvez le changer.",
     "wholePath": "Un chemin commence par le lecteur, par exemple C:\\",
-    "shortcutTaken": "Ce raccourci existe déjà ici"
+    "shortcutTaken": "Ce raccourci existe déjà ici",
+    "name": "Nom"
   },
   "gather": {
     "title": "Regrouper un dossier",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Attributs enregistrés pour {objects}",
     "insideFlagsTip": "Applique aussi les attributs à chaque fichier et dossier en dessous.",
     "linkHead": "Quel nom donner au lien ?",
-    "linkSub": "Il pointe vers {target} et sera placé dans {where}."
+    "linkSub": "Il pointe vers {target} et sera placé dans {where}.",
+    "pointsToTip": "Le chemin complet du fichier ou du dossier. Un lien peut aussi pointer vers quelque chose qui n'existe pas encore.",
+    "lies": "Se trouve dans",
+    "self": "Un lien ne peut pas pointer vers lui-même",
+    "noTarget": "La cible n'existe pas encore"
   },
   "quicklook": {
     "title": "Aperçu rapide",

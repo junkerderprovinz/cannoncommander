@@ -2036,11 +2036,6 @@
       "many": "El texto tiene {n} líneas. Para añadir una columna, escríbela tras dos puntos, por ejemplo 12:5.",
       "other": "El texto tiene {n} líneas. Para añadir una columna, escríbela tras dos puntos, por ejemplo 12:5."
     },
-    "gotoPast": {
-      "one": "El texto solo tiene una línea",
-      "many": "El texto solo tiene {n} líneas",
-      "other": "El texto solo tiene {n} líneas"
-    },
     "gotoNumber": "Escribe un número de línea, por ejemplo 12 o 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Nuevo archivo a partir de una plantilla",
     "templateSub": "La plantilla es {name}.",
     "shortcutHead": "¿Adónde debe llevar el acceso directo?",
-    "shortcutSub": "Escribe la ruta tal como la escribe Windows. El acceso directo toma su nombre del destino.",
+    "shortcutSub": "Escribe la ruta tal como la escribe Windows. El nombre sale del destino y puedes cambiarlo.",
     "wholePath": "Una ruta empieza por la unidad, por ejemplo C:\\",
-    "shortcutTaken": "Este acceso directo ya está aquí"
+    "shortcutTaken": "Este acceso directo ya está aquí",
+    "name": "Nombre"
   },
   "gather": {
     "title": "Agrupar carpeta",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Atributos guardados para {objects}",
     "insideFlagsTip": "También aplica los atributos a cada archivo y carpeta de dentro.",
     "linkHead": "¿Cómo se llamará el enlace?",
-    "linkSub": "Apunta a {target} y se creará en {where}."
+    "linkSub": "Apunta a {target} y se creará en {where}.",
+    "pointsToTip": "La ruta completa del archivo o la carpeta. Un enlace también puede apuntar a algo que aún no existe.",
+    "lies": "Está en",
+    "self": "Un enlace no puede apuntar a sí mismo",
+    "noTarget": "El destino aún no existe"
   },
   "quicklook": {
     "title": "Vista rápida",

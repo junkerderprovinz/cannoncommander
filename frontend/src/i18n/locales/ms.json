@@ -1896,9 +1896,6 @@
     "gotoSub": {
       "other": "Teks ini ada {n} baris. Tambah lajur selepas titik bertindih, contohnya 12:5."
     },
-    "gotoPast": {
-      "other": "Teks ini hanya ada {n} baris"
-    },
     "gotoNumber": "Masukkan nombor baris, contohnya 12 atau 12:5"
   },
   "elevate": {
@@ -1953,9 +1950,10 @@
     "templateHead": "Fail baharu daripada templat",
     "templateSub": "Templatnya ialah {name}.",
     "shortcutHead": "Ke mana pintasan ini menuju?",
-    "shortcutSub": "Taip laluan seperti yang ditulis oleh Windows. Pintasan mengambil namanya daripada sasaran.",
+    "shortcutSub": "Taip laluan seperti yang ditulis oleh Windows. Nama diambil daripada sasaran, dan anda boleh mengubahnya.",
     "wholePath": "Laluan bermula dengan pemacu, contohnya C:\\",
-    "shortcutTaken": "Pintasan ini sudah ada di sini"
+    "shortcutTaken": "Pintasan ini sudah ada di sini",
+    "name": "Nama"
   },
   "gather": {
     "title": "Himpunkan folder",
@@ -2607,7 +2605,11 @@
     "flagsSaved": "Atribut disimpan untuk {objects}",
     "insideFlagsTip": "Turut menetapkan atribut bagi setiap fail dan folder di bawahnya.",
     "linkHead": "Apakah nama pautan ini?",
-    "linkSub": "Ia menuju ke {target} dan disimpan dalam {where}."
+    "linkSub": "Ia menuju ke {target} dan disimpan dalam {where}.",
+    "pointsToTip": "Laluan penuh fail atau folder. Pautan juga boleh menghala ke sesuatu yang belum wujud.",
+    "lies": "Terletak dalam",
+    "self": "Pautan tidak boleh menghala ke dirinya sendiri",
+    "noTarget": "Sasaran belum wujud"
   },
   "quicklook": {
     "title": "Lihat pantas",

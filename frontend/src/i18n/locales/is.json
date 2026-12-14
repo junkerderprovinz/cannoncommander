@@ -1966,10 +1966,6 @@
       "one": "Í textanum er {n} lína. Bættu dálki við á eftir tvípunkti, til dæmis 12:5.",
       "other": "Í textanum eru {n} línur. Bættu dálki við á eftir tvípunkti, til dæmis 12:5."
     },
-    "gotoPast": {
-      "one": "Í textanum er aðeins {n} lína",
-      "other": "Í textanum eru aðeins {n} línur"
-    },
     "gotoNumber": "Sláðu inn línunúmer, til dæmis 12 eða 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Ný skrá út frá sniðmáti",
     "templateSub": "Sniðmátið er {name}.",
     "shortcutHead": "Hvert á flýtileiðin að vísa?",
-    "shortcutSub": "Sláðu inn slóðina eins og Windows skrifar hana. Flýtileiðin fær heiti sitt frá markinu.",
+    "shortcutSub": "Sláðu inn slóðina eins og Windows skrifar hana. Heitið kemur frá markinu og þú getur breytt því.",
     "wholePath": "Slóð byrjar á drifinu, til dæmis C:\\",
-    "shortcutTaken": "Þessi flýtileið er þegar hér"
+    "shortcutTaken": "Þessi flýtileið er þegar hér",
+    "name": "Nafn"
   },
   "gather": {
     "title": "Safna möppu saman",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Eigindi vistuð fyrir {objects}",
     "insideFlagsTip": "Setur eigindin líka á allar skrár og möppur fyrir neðan.",
     "linkHead": "Hvað á tengillinn að heita?",
-    "linkSub": "Hann vísar á {target} og fer í {where}."
+    "linkSub": "Hann vísar á {target} og fer í {where}.",
+    "pointsToTip": "Full slóð skrárinnar eða möppunnar. Tengill má líka vísa á eitthvað sem er ekki til enn.",
+    "lies": "Er í",
+    "self": "Tengill getur ekki vísað á sjálfan sig",
+    "noTarget": "Markið er ekki til enn"
   },
   "quicklook": {
     "title": "Flýtiskoðun",

@@ -1966,10 +1966,6 @@
       "one": "Metinde bir satır var.",
       "other": "Metinde {n} satır var. Sütunu iki noktadan sonra ekle, örneğin 12:5."
     },
-    "gotoPast": {
-      "one": "Metinde yalnızca bir satır var",
-      "other": "Metinde yalnızca {n} satır var"
-    },
     "gotoNumber": "Bir satır numarası gir, örneğin 12 ya da 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Şablondan yeni dosya",
     "templateSub": "Kullanılan şablon: {name}.",
     "shortcutHead": "Kısayol nereye gitsin?",
-    "shortcutSub": "Yolu Windows'un yazdığı gibi gir. Kısayol adını hedeften alır.",
+    "shortcutSub": "Yolu Windows'un yazdığı gibi gir. Ad hedeften gelir, istersen değiştirebilirsin.",
     "wholePath": "Yol sürücüyle başlar, örneğin C:\\",
-    "shortcutTaken": "Bu kısayol burada zaten var"
+    "shortcutTaken": "Bu kısayol burada zaten var",
+    "name": "Ad"
   },
   "gather": {
     "title": "Klasörü topla",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "{objects} için öznitelikler kaydedildi",
     "insideFlagsTip": "Öznitelikleri altındaki her dosya ve klasöre de uygular.",
     "linkHead": "Bağlantının adı ne olsun?",
-    "linkSub": "{target} hedefini gösterir ve {where} konumuna kaydedilir."
+    "linkSub": "{target} hedefini gösterir ve {where} konumuna kaydedilir.",
+    "pointsToTip": "Dosyanın ya da klasörün tam yolu. Bir bağlantı henüz var olmayan bir şeyi de gösterebilir.",
+    "lies": "Konum",
+    "self": "Bir bağlantı kendisini gösteremez",
+    "noTarget": "Hedef henüz yok"
   },
   "quicklook": {
     "title": "Hızlı bakış",

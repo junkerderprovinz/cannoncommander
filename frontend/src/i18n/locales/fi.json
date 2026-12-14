@@ -1966,10 +1966,6 @@
       "one": "Tekstissä on yksi rivi.",
       "other": "Tekstissä on {n} riviä. Sarakkeen voit lisätä kaksoispisteen perään, esimerkiksi 12:5."
     },
-    "gotoPast": {
-      "one": "Tekstissä on vain yksi rivi",
-      "other": "Tekstissä on vain {n} riviä"
-    },
     "gotoNumber": "Anna rivinumero, esimerkiksi 12 tai 12:5"
   },
   "elevate": {
@@ -2024,9 +2020,10 @@
     "templateHead": "Uusi tiedosto mallista",
     "templateSub": "Mallina on {name}.",
     "shortcutHead": "Mihin pikakuvakkeen pitäisi viedä?",
-    "shortcutSub": "Kirjoita polku niin kuin Windows sen kirjoittaa. Pikakuvake saa nimensä kohteesta.",
+    "shortcutSub": "Kirjoita polku niin kuin Windows sen kirjoittaa. Nimi tulee kohteesta, ja voit muuttaa sitä.",
     "wholePath": "Polku alkaa asemasta, esimerkiksi C:\\",
-    "shortcutTaken": "Tämä pikakuvake on jo täällä"
+    "shortcutTaken": "Tämä pikakuvake on jo täällä",
+    "name": "Nimi"
   },
   "gather": {
     "title": "Kokoa kansio",
@@ -2694,7 +2691,11 @@
     "flagsSaved": "Määritteet tallennettu: {objects}",
     "insideFlagsTip": "Asettaa määritteet myös jokaiselle alla olevalle tiedostolle ja kansiolle.",
     "linkHead": "Minkä nimen linkki saa?",
-    "linkSub": "Linkki osoittaa kohteeseen {target} ja tallennetaan kansioon {where}."
+    "linkSub": "Linkki osoittaa kohteeseen {target} ja tallennetaan kansioon {where}.",
+    "pointsToTip": "Tiedoston tai kansion koko polku. Linkki saa osoittaa myös johonkin, mitä ei vielä ole.",
+    "lies": "Sijainti",
+    "self": "Linkki ei voi osoittaa itseensä",
+    "noTarget": "Kohdetta ei vielä ole"
   },
   "quicklook": {
     "title": "Pikakatselu",

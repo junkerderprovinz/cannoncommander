@@ -2036,11 +2036,6 @@
       "many": "Il testo ha {n} righe. Aggiungi una colonna dopo i due punti, per esempio 12:5.",
       "other": "Il testo ha {n} righe. Aggiungi una colonna dopo i due punti, per esempio 12:5."
     },
-    "gotoPast": {
-      "one": "Il testo ha solo una riga",
-      "many": "Il testo ha solo {n} righe",
-      "other": "Il testo ha solo {n} righe"
-    },
     "gotoNumber": "Inserisci un numero di riga, per esempio 12 o 12:5"
   },
   "elevate": {
@@ -2095,9 +2090,10 @@
     "templateHead": "Nuovo file da un modello",
     "templateSub": "Il modello è {name}.",
     "shortcutHead": "Dove deve portare il collegamento?",
-    "shortcutSub": "Scrivi il percorso come lo scrive Windows. Il collegamento prende il nome dalla destinazione.",
+    "shortcutSub": "Scrivi il percorso come lo scrive Windows. Il nome viene dalla destinazione e puoi cambiarlo.",
     "wholePath": "Un percorso inizia con l'unità, per esempio C:\\",
-    "shortcutTaken": "Questo collegamento c'è già qui"
+    "shortcutTaken": "Questo collegamento c'è già qui",
+    "name": "Nome"
   },
   "gather": {
     "title": "Raggruppa cartella",
@@ -2781,7 +2777,11 @@
     "flagsSaved": "Attributi salvati per {objects}",
     "insideFlagsTip": "Imposta gli attributi anche per ogni file e cartella al suo interno.",
     "linkHead": "Come vuoi chiamare il collegamento?",
-    "linkSub": "Punta a {target} e va in {where}."
+    "linkSub": "Punta a {target} e va in {where}.",
+    "pointsToTip": "Il percorso completo del file o della cartella. Un collegamento può anche puntare a qualcosa che non esiste ancora.",
+    "lies": "Si trova in",
+    "self": "Un collegamento non può puntare a sé stesso",
+    "noTarget": "La destinazione non esiste ancora"
   },
   "quicklook": {
     "title": "Anteprima rapida",
