@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
+import type { OfficeKind } from '@/api/admin';
 import { addMessages, setLanguage } from '@/i18n';
 import en from '../en.json';
 import OfficeWin from './OfficeWin.vue';
@@ -15,7 +16,7 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-async function open(selected = 'none') {
+async function open(selected: OfficeKind = 'none') {
   const events = { pick: vi.fn(), close: vi.fn() };
   app = createApp({ render: () => h(OfficeWin, { selected, onPick: events.pick, onClose: events.close }) });
   app.mount(document.body.appendChild(document.createElement('div')));

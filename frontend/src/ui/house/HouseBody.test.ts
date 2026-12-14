@@ -5,7 +5,7 @@ import { end, scene } from './scenes';
 
 let app: App | undefined;
 afterEach(() => { app?.unmount(); app = undefined; });
-function mount(props: Record<string, unknown>, slot?: () => unknown) {
+function mount(props: InstanceType<typeof HouseBody>['$props'], slot?: () => unknown) {
   const root = document.body.appendChild(document.createElement('div'));
   app = createApp({ render: () => h(HouseBody, props, slot ? { default: slot } : undefined) });
   app.mount(root);
