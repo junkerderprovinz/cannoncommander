@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"io"
 	"maps"
 	"net/http"
 	"net/http/httptest"
@@ -70,6 +71,8 @@ type fakeRC struct {
 	calls         []string
 	lists         []string
 	unmountRefuse bool
+	// stored holds what was uploaded, by fs and path, as gdrive:a/b.txt.
+	stored map[string]string
 }
 
 // remoteOf reads the parameters and the path of an fs, a section name or a
@@ -92,7 +95,8 @@ func (f *fakeRC) remoteOf(fs string) (map[string]string, string) {
 }
 
 func newFakeRC(t *testing.T) (*fakeRC, *rcClient) {
-	f := &fakeRC{t: t, sections: map[string]map[string]string{}, mounts: map[string]string{}, vfs: map[string]map[string]any{}, opts: map[string]map[string]any{}}
+	f := &fakeRC{t: t, sections: map[string]map[string]string{}, mounts: map[string]string{}, vfs: map[string]map[string]any{}, opts: map[string]map[string]any{},
+		stored: map[string]string{}}
 	srv := httptest.NewServer(f)
 	t.Cleanup(srv.Close)
 	return f, &rcClient{http: srv.Client(), base: srv.URL + "/"}
@@ -121,6 +125,10 @@ func (f *fakeRC) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	defer f.mu.Unlock()
 	method := strings.TrimPrefix(r.URL.Path, "/")
 	f.calls = append(f.calls, method)
+	if method == "operations/uploadfile" {
+		f.upload(w, r)
+		return
+	}
 	var in rcIn
 	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
 		w.WriteHeader(http.StatusBadRequest)
@@ -222,10 +230,81 @@ func (f *fakeRC) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	case "operations/about":
 		reply(map[string]int64{"total": 100, "used": 40, "free": 60})
+	case "operations/fsinfo":
+		params, _ := f.remoteOf(in.Fs)
+		if params == nil {
+			f.fail(w, "didn't find section in config file")
+			return
+		}
+		reply(map[string]any{"Name": in.Fs, "Features": map[string]bool{"About": true, "PublicLink": params["type"] == "drive"}})
+	case "operations/stat":
+		key := in.Fs + in.Remote
+		var item any
+		if _, ok := f.stored[key]; ok {
+			item = map[string]any{"Path": in.Remote, "IsDir": false}
+		}
+		for k := range f.stored {
+			if strings.HasPrefix(k, key+"/") {
+				item = map[string]any{"Path": in.Remote, "IsDir": true}
+			}
+		}
+		reply(map[string]any{"item": item})
+	case "operations/publiclink":
+		reply(map[string]string{"url": "https://drive.example.org/" + in.Fs + in.Remote})
+	case "operations/deletefile":
+		if _, ok := f.stored[in.Fs+in.Remote]; !ok {
+			f.fail(w, "object not found")
+			return
+		}
+		delete(f.stored, in.Fs+in.Remote)
+		reply(map[string]any{})
+	case "operations/purge":
+		for k := range f.stored {
+			if strings.HasPrefix(k, in.Fs+in.Remote+"/") {
+				delete(f.stored, k)
+			}
+		}
+		reply(map[string]any{})
 	default:
 		f.t.Errorf("unexpected call %s", method)
 		f.fail(w, "unknown method")
 	}
+}
+
+// upload takes the files of a multipart form the way operations/uploadfile
+// does, into the folder remote of fs.
+func (f *fakeRC) upload(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
+	mr, err := r.MultipartReader()
+	if err != nil {
+		f.fail(w, "expecting multipart form: "+err.Error())
+		return
+	}
+	for {
+		part, err := mr.NextPart()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			f.fail(w, err.Error())
+			return
+		}
+		b, _ := io.ReadAll(part)
+		f.stored[q.Get("fs")+strings.TrimPrefix(q.Get("remote")+"/"+part.FileName(), "/")] = string(b)
+	}
+	_ = json.NewEncoder(w).Encode(map[string]any{})
+}
+
+func (f *fakeRC) count() int {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return len(f.stored)
+}
+
+func (f *fakeRC) file(key string) string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.stored[key]
 }
 
 // driveQuestions plays rclone's Google Drive config: confirm the token,

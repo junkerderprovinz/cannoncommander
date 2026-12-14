@@ -22,9 +22,7 @@ var contract []byte
 func Routes(r *v1.Router) {
 	r.Contract("remotes", contract)
 	d := r.Deps()
-	svc, _ := v1.Shared(d, "remotes", func() (*Service, error) {
-		return newService(ConfigFromEnv(), store{d.DB}, mountingOf(d)), nil
-	})
+	svc := For(d)
 	bind(r, svc)
 	fsapi.SetRemotes(svc.labelAt)
 	system.RegisterSection(svc.exportSection())
@@ -32,6 +30,15 @@ func Routes(r *v1.Router) {
 		system.OnShutdown(svc.Stop)
 		go svc.boot(context.Background())
 	}
+}
+
+// For returns the remotes of the database in d, for the share links that go
+// out through one of them.
+func For(d v1.Deps) *Service {
+	svc, _ := v1.Shared(d, "remotes", func() (*Service, error) {
+		return newService(ConfigFromEnv(), store{d.DB}, mountingOf(d)), nil
+	})
+	return svc
 }
 
 func mountingOf(d v1.Deps) func(context.Context) (system.Mounting, error) {

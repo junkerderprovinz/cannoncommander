@@ -7,8 +7,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"mime/multipart"
 	"net"
 	"net/http"
+	"net/url"
 )
 
 // errNotRunning means rclone rcd does not answer, because it is missing,
@@ -56,10 +58,38 @@ func (c *rcClient) call(ctx context.Context, method string, in, out any) error {
 		return err
 	}
 	req.Header.Set("Content-Type", "application/json")
+	return c.do(req, method, out)
+}
+
+// upload streams r as the file name to a method that takes its files as a
+// multipart form, such as operations/uploadfile, with params in the query.
+func (c *rcClient) upload(ctx context.Context, method string, params url.Values, name string, r io.Reader) error {
+	pr, pw := io.Pipe()
+	mw := multipart.NewWriter(pw)
+	go func() {
+		part, err := mw.CreateFormFile("file", name)
+		if err == nil {
+			_, err = io.Copy(part, r)
+		}
+		if err == nil {
+			err = mw.Close()
+		}
+		pw.CloseWithError(err)
+	}()
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.base+method+"?"+params.Encode(), pr)
+	if err != nil {
+		pr.Close()
+		return err
+	}
+	req.Header.Set("Content-Type", mw.FormDataContentType())
+	return c.do(req, method, nil)
+}
+
+func (c *rcClient) do(req *http.Request, method string, out any) error {
 	resp, err := c.http.Do(req)
 	if err != nil {
-		if ctx.Err() != nil {
-			return ctx.Err()
+		if req.Context().Err() != nil {
+			return req.Context().Err()
 		}
 		return fmt.Errorf("%w: %v", errNotRunning, err)
 	}
