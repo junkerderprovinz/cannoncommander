@@ -76,7 +76,7 @@ export interface ShareTarget {
 }
 // Only what the kind needs: address and token for most, user for Nextcloud, remote for rclone. A failed connection test
 // answers 400 with a code such as unreachable, tokenRejected, notAllowed or noPublicLinks.
-export interface ShareTargetInput { kind: Exclude<ShareTargetKind, 'own'>; address?: string; user?: string; token?: string; remote?: string }
+export interface ShareTargetInput { kind: ShareTargetKind; address?: string; user?: string; token?: string; remote?: string }
 export interface Rclone { installed: boolean; running: boolean; version?: string; error?: string }
 export interface Share extends Omit<WireShare, 'created' | 'expires'> { created: number; expires: number | null; url: string }
 export interface Session { id: string; created: number; seen: number; userAgent: string; ip: string; current: boolean }
@@ -159,7 +159,6 @@ export const admin = {
   testIntegration: (kind: Exclude<OfficeKind, 'none'> | 'arrowloop', url: string, key?: string) =>
     write<IntegrationResult>('POST', '/admin/integrations/test', { kind, url, ...(key ? (kind === 'arrowloop' ? { token: key } : { secret: key }) : {}) }),
   foundOffices: () => get<{ docker: boolean; servers: FoundOffice[] }>('/admin/office/found'),
-  probeOffices: (host: string) => write<{ servers: FoundOffice[] }>('POST', '/admin/office/probe', { host }),
   connectOffice: (id: string) => write<{ result: IntegrationResult; office: AppSettings['office'] }>('POST', '/admin/office/connect', { id }),
   restart: () => write('POST', '/admin/app/restart'),
   exportSettings: (path: string, users: boolean) => write<{ path: string; size: number }>('POST', '/admin/app/export', { path, users }),

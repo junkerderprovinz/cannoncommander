@@ -72,19 +72,16 @@ const checkWait = 30 * time.Second
 
 var (
 	errNoTarget     = v1.Coded(http.StatusNotFound, "noTarget", "there is no such share target")
-	errOwnStays     = v1.Coded(http.StatusBadRequest, "ownStays", "this server always stays a share target")
 	errTargetTaken  = v1.Coded(http.StatusConflict, "targetTaken", "this account is connected already")
 	errRevokeFailed = v1.Coded(http.StatusBadGateway, "revokeFailed", "the target did not take the link down")
 )
 
-func own() Target {
-	c, _ := targets.CapsOf(targets.Own)
-	return Target{ID: ownID, Kind: targets.Own, Name: "CannonCommander", Caps: c}
-}
-
 // targetName is the host of the address, or the remote for rclone.
 func targetName(kind, address, account string) string {
-	if kind == targets.Rclone {
+	switch kind {
+	case targets.Own:
+		return "CannonCommander"
+	case targets.Rclone:
 		return account
 	}
 	if u, err := url.Parse(address); err == nil && u.Host != "" {
@@ -93,15 +90,16 @@ func targetName(kind, address, account string) string {
 	return address
 }
 
-// allTargets lists own first, then the others as they were connected.
+// allTargets lists the targets as they were connected, own first while it
+// is there. Without a chosen default the first one is.
 func (s *Service) allTargets(ctx context.Context) ([]Target, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT id, kind, address, account, token, is_default FROM share_targets ORDER BY created_at, id`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	out := []Target{own()}
-	others := false
+	var out []Target
+	chosen := false
 	for rows.Next() {
 		var t Target
 		if err := rows.Scan(&t.ID, &t.Kind, &t.Address, &t.Account, &t.token, &t.Default); err != nil {
@@ -109,10 +107,12 @@ func (s *Service) allTargets(ctx context.Context) ([]Target, error) {
 		}
 		t.Name = targetName(t.Kind, t.Address, t.Account)
 		t.Caps, _ = targets.CapsOf(t.Kind)
-		others = others || t.Default
+		chosen = chosen || t.Default
 		out = append(out, t)
 	}
-	out[0].Default = !others
+	if len(out) > 0 && !chosen {
+		out[0].Default = true
+	}
 	return out, rows.Err()
 }
 
@@ -163,8 +163,11 @@ func (s *Service) addTarget(w http.ResponseWriter, r *http.Request) error {
 	if err := v1.DecodeJSON(r, &req); err != nil {
 		return err
 	}
-	if _, ok := targets.CapsOf(req.Kind); !ok || req.Kind == targets.Own {
+	if _, ok := targets.CapsOf(req.Kind); !ok {
 		return targets.ErrUnknownKind
+	}
+	if req.Kind == targets.Own {
+		return s.addOwn(w, r)
 	}
 	t := &Target{Kind: req.Kind, Account: strings.TrimSpace(req.User), token: req.Token}
 	if req.Kind == targets.Rclone {
@@ -203,6 +206,22 @@ func (s *Service) addTarget(w http.ResponseWriter, r *http.Request) error {
 	return v1.WriteJSON(w, r, http.StatusCreated, t)
 }
 
+// addOwn brings the own server back as the first target.
+func (s *Service) addOwn(w http.ResponseWriter, r *http.Request) error {
+	if _, err := s.target(r.Context(), ownID); err == nil {
+		return errTargetTaken
+	}
+	if _, err := s.db.ExecContext(r.Context(), `INSERT INTO share_targets (id, kind, address, account, token, is_default, created_at)
+		VALUES (?, ?, '', '', '', 0, 0)`, ownID, targets.Own); err != nil {
+		return err
+	}
+	t, err := s.target(r.Context(), ownID)
+	if err != nil {
+		return err
+	}
+	return v1.WriteJSON(w, r, http.StatusCreated, t)
+}
+
 // targetProblem gives an error of a target a code the settings page can
 // explain, also one that comes from deep inside a client.
 func targetProblem(err error) error {
@@ -214,16 +233,19 @@ func targetProblem(err error) error {
 }
 
 func (s *Service) removeTarget(w http.ResponseWriter, r *http.Request) error {
-	id := r.PathValue("id")
-	if id == ownID {
-		return errOwnStays
-	}
-	res, err := s.db.ExecContext(r.Context(), `DELETE FROM share_targets WHERE id = ?`, id)
+	res, err := s.db.ExecContext(r.Context(), `DELETE FROM share_targets WHERE id = ?`, r.PathValue("id"))
 	if err != nil {
 		return err
 	}
 	if n, err := res.RowsAffected(); err != nil || n == 0 {
 		return errNoTarget
+	}
+	// The default moves on for good, so a target added later does not take
+	// it over by standing first.
+	if _, err := s.db.ExecContext(r.Context(), `UPDATE share_targets SET is_default = 1
+		WHERE id = (SELECT id FROM share_targets ORDER BY created_at, id LIMIT 1)
+		AND NOT EXISTS (SELECT 1 FROM share_targets WHERE is_default = 1)`); err != nil {
+		return err
 	}
 	w.WriteHeader(http.StatusNoContent)
 	return nil

@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
-import type { OfficeKind } from '@/api/admin';
+import type { FoundOffice, OfficeKind } from '@/api/admin';
 import { addMessages, setLanguage } from '@/i18n';
 import en from '../en.json';
 import OfficeWin from './OfficeWin.vue';
@@ -16,13 +16,27 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-async function open(selected: OfficeKind = 'none') {
-  const events = { pick: vi.fn(), close: vi.fn() };
-  app = createApp({ render: () => h(OfficeWin, { selected, onPick: events.pick, onClose: events.close }) });
+const EURO: FoundOffice = { id: 'e1', kind: 'eurooffice', name: 'euro-office', url: 'http://tower.lan:9900', reachable: true, secret: 'found' };
+async function open(props: { selected?: OfficeKind; url?: string; edit?: boolean; found?: FoundOffice[] } = {}) {
+  const events = { join: vi.fn(), save: vi.fn(), close: vi.fn() };
+  app = createApp({ render: () => h(OfficeWin, { selected: 'none', found: [EURO], ...props, onJoin: events.join, onSave: events.save, onClose: events.close }) });
   app.mount(document.body.appendChild(document.createElement('div')));
-  await nextTick();
+  await settle();
   return events;
 }
+const settle = async () => {
+  for (let i = 0; i < 6; i++) {
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+  }
+};
+const footButton = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('.glim-modal-foot button')].find((b) => b.textContent?.trim() === label);
+const type = async (sel: string, text: string) => {
+  const input = document.querySelector<HTMLInputElement>(`${sel} input, input${sel}`)!;
+  input.value = text;
+  input.dispatchEvent(new Event('input'));
+  await settle();
+};
 const tile = (name: string) => [...document.querySelectorAll<HTMLButtonElement>('button.glim-readme-btn')].find((b) => b.querySelector('.glim-readme-btn-name')?.textContent === name);
 
 describe('the window that picks the office suite', () => {
@@ -39,10 +53,41 @@ describe('the window that picks the office suite', () => {
     expect(tile('Euro-Office')!.querySelector('svg')!.outerHTML).toContain('var(--mark-cut, #fc0)');
   });
 
-  it('hands over the suite picked', async () => {
+  it('connects a suite Docker runs here on the first click', async () => {
     const events = await open();
     tile('Euro-Office')!.click();
-    await nextTick();
-    expect(events.pick).toHaveBeenCalledWith('eurooffice');
+    await settle();
+    expect(events.join).toHaveBeenCalledWith(EURO);
+    expect(events.close).toHaveBeenCalled();
+  });
+
+  it('asks a suite nothing runs for here for its address and its secret, in the same window', async () => {
+    const events = await open();
+    tile('OnlyOffice')!.click();
+    await settle();
+    expect(document.querySelector('#a-oosecret')).not.toBeNull();
+    await type('#a-oourl', 'http://nas.lan:9900');
+    await type('#a-oosecret', 'geheim');
+    footButton('Connect')!.click();
+    await settle();
+    expect(events.save).toHaveBeenCalledWith({ kind: 'onlyoffice', url: 'http://nas.lan:9900', secret: 'geheim' });
+  });
+
+  it('does not go on without an address', async () => {
+    const events = await open();
+    tile('Collabora Online')!.click();
+    await settle();
+    expect(document.querySelector('#a-oosecret')).toBeNull();
+    footButton('Connect')!.click();
+    await settle();
+    expect(events.save).not.toHaveBeenCalled();
+  });
+
+  it('opens on the connected suite\'s address to edit it', async () => {
+    const events = await open({ selected: 'collabora', url: 'https://office.tower.lan', edit: true });
+    expect(document.querySelector<HTMLInputElement>('#a-oourl input, input#a-oourl')?.value).toBe('https://office.tower.lan');
+    footButton('Connect')!.click();
+    await settle();
+    expect(events.save).toHaveBeenCalledWith({ kind: 'collabora', url: 'https://office.tower.lan', secret: '' });
   });
 });

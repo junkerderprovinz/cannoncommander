@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // The office server is a choice: none uses the built-in previews, OnlyOffice and Euro-Office share one connection,
-// Collabora speaks WOPI. Servers running next to this one are offered for one click. ArrowLoop takes folder pairs as recurring jobs and sees the shares under paths of its own.
-import { Button, Card, ConfirmButton, ConnectionRow, FieldRow, IconButton, PasswordField, Pill, TextField, type ConnectionAction } from '@glimstone/vue';
-import { computed, nextTick, onMounted, reactive, ref } from 'vue';
+// Collabora speaks WOPI. A server Docker runs here connects from its tile. ArrowLoop takes folder pairs as recurring jobs and sees the shares under paths of its own.
+import { Button, Card, ConnectionRow, EmptyState, FieldRow, IconButton, PasswordField, Pill, TextField, type ConnectionTest } from '@glimstone/vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import { lazyComponent } from '@/core/lazy';
 import { admin, type AppChange, type AppSettings, type FoundOffice, type IntegrationResult, type OfficeKind } from '@/api/admin';
 import { G, glyphComponent } from '@/core/glyphs';
@@ -11,19 +11,23 @@ import { toast } from '@/core/toast';
 import { OFFICE_MARKS, OFFICE_NAMES as suites } from '@/features/config/officeMarks';
 import { c, fail } from '@/features/config/shared';
 import TargetsCard from '@/features/share/TargetsCard.vue';
+import { t } from '@/i18n';
 import { useUser } from '@/stores/user';
-import OfficeWin from '../wins/OfficeWin.vue';
-import { confirmWords, eyeWords, shake } from '@/ui/kit';
+import { emptyArt } from '@/ui/art/empty';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
+import OfficeWin, { type OfficeForm } from '../wins/OfficeWin.vue';
+import { eyeWords, shake } from '@/ui/kit';
 
 type Test = 'idle' | 'busy' | 'ok' | 'bad';
 // The card carries the marks of thirty clients, which only this tab needs.
 const McpCard = lazyComponent(() => import('../mcp/McpCard.vue'));
 const app = ref<AppSettings | null>(null);
 const isAdmin = useUser().admin();
-const secret = ref(''), alToken = ref('');
+const alToken = ref('');
 const paths = ref<{ here: string; there: string }[]>([]);
 const tests = reactive<Record<'office' | 'arrowloop', Test>>({ office: 'idle', arrowloop: 'idle' });
-const officeBtn = ref<InstanceType<typeof Button> | null>(null), alBtn = ref<InstanceType<typeof Button> | null>(null);
+const alBtn = ref<InstanceType<typeof Button> | null>(null);
 const pathsEl = ref<HTMLElement | null>(null);
 
 function take(a: AppSettings) {
@@ -32,7 +36,7 @@ function take(a: AppSettings) {
 }
 onMounted(() => {
   admin.app().then(take, () => {});
-  admin.foundOffices().then((f) => { offices.value = f; }, () => {});
+  admin.foundOffices().then((f) => { found.value = f.servers; }, () => {});
 });
 
 async function save(change: AppChange, note = c('saved')) {
@@ -48,77 +52,54 @@ async function save(change: AppChange, note = c('saved')) {
 }
 
 const office = computed(() => app.value?.office);
-const needsSecret = computed(() => office.value?.kind === 'onlyoffice' || office.value?.kind === 'eurooffice');
-// A server needs its address before it can be saved, so picking one waits for the address.
-const kind = computed({
-  get: () => office.value?.kind ?? 'none',
-  set: (k: OfficeKind) => {
-    app.value!.office.kind = k;
-    tests.office = 'idle';
-    if (k === 'none' || office.value!.url.trim()) save({ office: { kind: k, url: office.value!.url.trim() } });
-  },
-});
-const saveOffice = () => { if (office.value!.url.trim()) save({ office: { kind: office.value!.kind, url: office.value!.url.trim() } }); };
-async function saveSecret() {
-  if (!secret.value) return;
-  if (await save({ office: { secret: secret.value } })) secret.value = '';
-}
-
-// Without Docker the page asks the host the browser came from, which is where the office server usually runs too.
-const offices = ref<{ docker: boolean; servers: FoundOffice[] } | null>(null);
-const lookHost = ref(location.hostname);
-const looking = ref(false), joining = ref('');
-const lookBtn = ref<InstanceType<typeof Button> | null>(null);
-const picking = ref(false);
+const connected = computed(() => (office.value && office.value.kind !== 'none' ? office.value as { kind: Exclude<OfficeKind, 'none'>; url: string; secretSet: boolean } : null));
+// The servers Docker runs next to this one, which connect from their tile.
+const found = ref<FoundOffice[]>([]);
+// The window opens on the tiles, or on the connected server's address to edit it.
+const picking = ref<'pick' | 'edit' | null>(null);
 const rowText = computed(() => ({ test: c('test'), edit: c('edit'), remove: c('remove') }));
-const keyOf = (s: FoundOffice) => s.id ?? s.url;
-const isOurs = (s: FoundOffice) => office.value?.kind === s.kind && office.value?.url === s.url;
-const foundActions = (s: FoundOffice): ConnectionAction[] => (isOurs(s) ? [] : [{
-  id: 'connect', label: c('integrations.connect'), labelKey: 'IconLink', busy: joining.value === keyOf(s), onClick: () => { void join(s); },
-}]);
+const verdict = ref('');
+const officeTest = computed<ConnectionTest>(() => {
+  const s = tests.office;
+  return s === 'busy' ? { busy: true } : s === 'idle' ? {} : { tone: s === 'ok' ? 'ok' : 'danger', title: s === 'ok' ? c('remotes.connected') : verdict.value };
+});
 
-async function look() {
-  const h = lookHost.value.trim();
-  if (!h) return fail(c('integrations.lookHost'), lookBtn.value?.el);
-  looking.value = true;
-  const got = await admin.probeOffices(h).catch(() => null);
-  looking.value = false;
-  if (!got) return fail(c('integrations.hostOnly'), lookBtn.value?.el);
-  offices.value = { docker: false, servers: got.servers };
-  if (!got.servers.length) toast(c('integrations.lookNone', { host: h }));
+async function saveOffice(f: OfficeForm) {
+  const o = app.value!.office, name = suites[f.kind];
+  if (!(await save({ office: { kind: f.kind, url: f.url, ...(f.secret ? { secret: f.secret } : {}) } }, c('integrations.connectedTo', { name })))) return;
+  Object.assign(o, { kind: f.kind, url: f.url });
+  picking.value = null;
+  await test('office', f.secret);
 }
 
-async function askSecret() {
-  toast(c('integrations.enterSecret'));
-  await nextTick();
-  document.querySelector<HTMLInputElement>('#a-oosecret')?.focus();
-}
-
-// A container's secret travels from Docker into the settings on the server. A probe only knows the address, so the
-// secret is typed in afterwards.
+// A container's secret travels from Docker into the settings on the server. Where Docker does not know it, the
+// window asks for it.
 async function join(s: FoundOffice) {
   const o = app.value!.office, name = suites[s.kind];
-  joining.value = keyOf(s);
   try {
-    if (s.id) {
-      const got = await admin.connectOffice(s.id);
-      Object.assign(o, got.office);
-      tests.office = got.result.ok ? 'ok' : 'bad';
-      if (got.result.ok) toast(c('integrations.connectedTo', { name }));
-      else if (got.result.reachable && got.result.token === 'missing') await askSecret();
-      else toast(why(got.result, 'office'), 'warn');
-      return;
-    }
-    o.kind = s.kind;
-    o.url = s.url;
-    tests.office = 'idle';
-    if (!(await save({ office: { kind: s.kind, url: s.url } }, c('integrations.connectedTo', { name })))) return;
-    if (needsSecret.value && !o.secretSet) await askSecret();
+    const got = await admin.connectOffice(s.id!);
+    Object.assign(o, got.office);
+    tests.office = got.result.ok ? 'ok' : 'bad';
+    verdict.value = got.result.ok ? '' : why(got.result, 'office');
+    if (got.result.ok) toast(c('integrations.connectedTo', { name }));
+    else if (got.result.reachable && got.result.token === 'missing') picking.value = 'edit';
+    else toast(s.wopi === 'blocked' ? c('integrations.wopiBlocked', { address: s.allow ?? '' }) : verdict.value, 'warn');
   } catch {
     toast(c('notSaved'), 'warn');
-  } finally {
-    joining.value = '';
   }
+}
+
+function removeOffice() {
+  const name = suites[connected.value!.kind];
+  houseAsk({
+    art: scene('removeremote'), head: c('integrations.removeOfficeAsk', { name }), sub: c('integrations.removeOfficeText'),
+    verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
+    run: async () => {
+      if (!(await save({ office: { kind: 'none' } }, c('removed', { name })))) return;
+      app.value!.office.kind = 'none';
+      tests.office = 'idle';
+    },
+  });
 }
 
 const alAddress = computed({ get: () => app.value?.arrowloop.url ?? '', set: (url) => { app.value!.arrowloop.url = url; } });
@@ -153,17 +134,18 @@ const why = (r: IntegrationResult, what: 'office' | 'arrowloop') => {
   if (r.token === 'rejected') return what === 'office' ? c('integrations.secretWrong') : c('integrations.alTokenWrong');
   return c('integrations.notWorking');
 };
-async function test(what: 'office' | 'arrowloop') {
+async function test(what: 'office' | 'arrowloop', key = what === 'office' ? '' : alToken.value) {
   const url = what === 'office' ? office.value!.url.trim() : alUrl();
-  const btn = (what === 'office' ? officeBtn.value : alBtn.value)?.el;
+  const btn = what === 'office' ? null : alBtn.value?.el;
   if (!url) return fail(c('integrations.needUrl'), btn);
   if (!/^https?:\/\/[^/\s]+/.test(url)) return fail(c('integrations.badUrl'), btn);
   tests[what] = 'busy';
-  const k = what === 'office' ? office.value!.kind as Exclude<OfficeKind, 'none'> : 'arrowloop';
-  const got = await admin.testIntegration(k, url, what === 'office' ? secret.value : alToken.value).catch(() => null);
+  const k = what === 'office' ? connected.value!.kind : 'arrowloop';
+  const got = await admin.testIntegration(k, url, key).catch(() => null);
   tests[what] = got?.ok ? 'ok' : 'bad';
   if (got?.ok) return;
-  shake(btn);
+  if (what === 'office') verdict.value = got ? why(got, what) : c('notSaved');
+  else shake(btn);
   toast(got ? why(got, what) : c('notSaved'), 'warn');
 }
 const testTone = (s: Test) => (s === 'ok' ? 'ok' : s === 'bad' ? 'danger' : 'neutral');
@@ -173,40 +155,18 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
 
 <template>
   <template v-if="isAdmin && app && office">
-    <Card :title="c('integrations.office')">
-      <FieldRow :label="c('integrations.officeKind')" :hint="c('integrations.officeKindTip')">
-        <ConfirmButton v-if="kind !== 'none'" data-office-off :label="c('remove')" label-key="IconTrash" :text="confirmWords()" @confirm="kind = 'none'" />
-        <Button data-office-pick :label="kind === 'none' ? c('integrations.pickOffice') : suites[kind]" label-key="IconMore" @click="picking = true" />
-      </FieldRow>
-      <template v-if="kind !== 'none'">
-        <FieldRow :label="c('integrations.url')" :hint="c('integrations.urlTip')">
-          <TextField id="a-oourl" v-model="office.url" placeholder="https://office.tower.lan" width="wide" @input="tests.office = 'idle'" @change="saveOffice" />
-            <Button id="a-ootest" ref="officeBtn" :label="testWord(tests.office)" :label-key="testGlyph(tests.office)" :tone="testTone(tests.office)" :disabled="tests.office === 'busy'" @click="test('office')" />
-        </FieldRow>
-        <FieldRow v-if="needsSecret" :label="c('integrations.secret')" :hint="c('integrations.secretTip')"><PasswordField id="a-oosecret" v-model="secret" :placeholder="office.secretSet ? c('integrations.kept') : 'JWT_SECRET'" @change="saveSecret" width="wide" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
-      </template>
-      <div v-if="offices" data-found>
-        <FieldRow v-if="!offices.docker" :label="c('integrations.look')" :hint="c('integrations.lookTip')">
-          <TextField v-model="lookHost" :aria-label="c('integrations.lookHost')" placeholder="tower.lan" width="medium" @keydown.enter="look" />
-          <Button ref="lookBtn" data-probe :label="c('integrations.lookButton')" label-key="IconSearch" :busy="looking" @click="look" />
-        </FieldRow>
-        <FieldRow v-if="offices.docker || offices.servers.length" :label="c('integrations.found')" :hint="c('integrations.foundTip')">
-          <Pill v-if="!offices.servers.length">{{ c('integrations.foundNone') }}</Pill>
-        </FieldRow>
-        <div v-if="offices.servers.length" class="a-conns">
-          <ConnectionRow v-for="s in offices.servers" :key="keyOf(s)" :name="suites[s.kind]" :mark="OFFICE_MARKS[s.kind]" :status="s.url" :text="rowText" :actions="foundActions(s)">
-            <template #badges>
-              <Pill v-if="isOurs(s)" tone="ok">{{ c('remotes.connected') }}</Pill>
-              <Pill v-else-if="!s.reachable" tone="warn" :title="c('integrations.noAnswerTip')">{{ c('integrations.noAnswer') }}</Pill>
-            </template>
-            <p v-if="s.name" class="a-conn-path mono">{{ s.name }}</p>
-            <p v-if="s.wopi === 'blocked'" class="a-found-note">{{ c('integrations.wopiBlocked', { address: s.allow ?? '' }) }}</p>
-            <p v-else-if="s.secret === 'unknown' && !isOurs(s)" class="a-found-note">{{ c('integrations.ownSecret') }}</p>
-          </ConnectionRow>
-        </div>
+    <Card :title="c('integrations.office')" :hint="c('integrations.officeKindTip')" data-office>
+      <div v-if="connected" class="a-conns">
+        <ConnectionRow :name="suites[connected.kind]" :mark="OFFICE_MARKS[connected.kind]" :status="connected.url" :text="rowText" :test="officeTest"
+          @test="test('office')" @edit="picking = 'edit'" @remove="removeOffice" />
       </div>
+      <template v-else>
+        <EmptyState nested :glyph="emptyArt('files')" :title="c('integrations.noOffice')" />
+        <div class="glim-empty-foot"><Button data-office-pick :label="c('integrations.pickOffice')" label-key="IconAdd" @click="picking = 'pick'" /></div>
+      </template>
     </Card>
-    <OfficeWin v-if="picking" :selected="kind" @pick="(k) => (kind = k)" @close="picking = false" />
+    <OfficeWin v-if="picking" :selected="office.kind" :url="office.url" :secret-set="office.secretSet" :edit="picking === 'edit'" :found="found"
+      @join="join" @save="saveOffice" @close="picking = null" />
     <!-- A link from the desktop app would lead to 127.0.0.1, so it shares through nobody. -->
     <TargetsCard v-if="!host.desktop" />
     <Card title="ArrowLoop" :hint="c('integrations.alHint')">

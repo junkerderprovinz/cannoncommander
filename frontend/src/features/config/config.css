@@ -26,7 +26,6 @@
 .a-reset:hover:not(:disabled) { background: var(--hover); }
 .a-reset:disabled { color: color-mix(in oklab, var(--stone-text) 38%, transparent); cursor: default; }
 .glim-pill.run { background: var(--accent); color: var(--accent-contrast); }
-.a-pickhead { display: flex; justify-content: flex-end; }
 .a-hostkey { overflow-wrap: anywhere; }
 .a-totp { flex-direction: row; gap: 1.2rem; align-items: center; }
 .a-qr { width: 10rem; height: 10rem; flex: none; border-radius: var(--radius-control); overflow: hidden; }

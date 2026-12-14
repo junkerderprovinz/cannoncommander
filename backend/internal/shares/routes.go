@@ -186,14 +186,18 @@ func (s *Service) create(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
-	var t *Target
-	if req.Target != "" && req.Target != ownID {
-		if t, err = s.target(r.Context(), req.Target); err != nil {
-			return v1.Coded(http.StatusBadRequest, "noTarget", "there is no such share target")
-		}
-		if err := checkForTarget(t, req); err != nil {
-			return err
-		}
+	id := req.Target
+	if id == "" {
+		id = ownID
+	}
+	t, err := s.target(r.Context(), id)
+	if err != nil {
+		return v1.Coded(http.StatusBadRequest, "noTarget", "there is no such share target")
+	}
+	if t.ID == ownID {
+		t = nil
+	} else if err := checkForTarget(t, req); err != nil {
+		return err
 	}
 	if err := s.checkSettings(u, sh); err != nil {
 		return err

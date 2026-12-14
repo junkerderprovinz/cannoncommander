@@ -176,7 +176,7 @@ func TestConnectingTheSameAccountTwiceIsRefused(t *testing.T) {
 	if a := e.do("POST", "/share-targets", map[string]string{"kind": "rclone", "remote": "gdrive"}, "X-User", "jdp"); a.code != http.StatusConflict {
 		t.Errorf("the same remote again: %d %s", a.code, a.body)
 	}
-	if a := e.do("POST", "/share-targets", map[string]string{"kind": "own"}, "X-User", "jdp"); a.code != http.StatusBadRequest {
+	if a := e.do("POST", "/share-targets", map[string]string{"kind": "own"}, "X-User", "jdp"); a.code != http.StatusConflict {
 		t.Errorf("own once more: %d %s", a.code, a.body)
 	}
 }
@@ -206,11 +206,35 @@ func TestTheDefaultSwitchesAndFallsBackToOwn(t *testing.T) {
 	}
 }
 
-func TestOwnCannotBeRemoved(t *testing.T) {
+func TestOwnCanBeRemovedAndConnectedAgain(t *testing.T) {
 	e := newEnv(t)
-	a := e.do("DELETE", "/share-targets/own", nil, "X-User", "jdp")
-	if a.code != http.StatusBadRequest || code(t, a) != "ownStays" {
-		t.Errorf("delete own: %d %s", a.code, a.body)
+	withTargets(t)
+	tg := e.connect(map[string]string{"kind": "zipline", "address": "https://zip.example.org", "token": "tok"})
+	if a := e.do("DELETE", "/share-targets/own", nil, "X-User", "anna"); a.code != http.StatusForbidden {
+		t.Errorf("a user removes own: %d", a.code)
+	}
+	if a := e.do("DELETE", "/share-targets/own", nil, "X-User", "jdp"); a.code != http.StatusNoContent {
+		t.Fatalf("delete own: %d %s", a.code, a.body)
+	}
+	if list := e.targets("anna"); len(list) != 1 || list[0].ID != tg.ID || !list[0].Default {
+		t.Fatalf("without own: %+v", list)
+	}
+	a := e.do("POST", "/shares", map[string]any{"paths": []string{"/mnt/user/fotos/Urlaub"}, "target": "own"}, "X-User", "anna")
+	if a.code != http.StatusBadRequest || code(t, a) != "noTarget" {
+		t.Errorf("share through own while it is gone: %d %s", a.code, a.body)
+	}
+	if a := e.do("DELETE", "/share-targets/own", nil, "X-User", "jdp"); a.code != http.StatusNotFound {
+		t.Errorf("delete own twice: %d", a.code)
+	}
+	back := e.connect(map[string]string{"kind": "own"})
+	if back.ID != "own" {
+		t.Errorf("own came back as %+v", back)
+	}
+	if list := e.targets("anna"); len(list) != 2 || list[0].ID != "own" || list[0].Default || !list[1].Default {
+		t.Errorf("own back: %+v", list)
+	}
+	if a := e.do("POST", "/share-targets", map[string]string{"kind": "own"}, "X-User", "jdp"); a.code != http.StatusConflict {
+		t.Errorf("connect own while it is there: %d %s", a.code, a.body)
 	}
 	if a := e.do("DELETE", "/share-targets/weg", nil, "X-User", "jdp"); a.code != http.StatusNotFound {
 		t.Errorf("delete an unknown target: %d", a.code)

@@ -193,8 +193,11 @@
     "used": "Benutzt {ago}"
   },
   "integrations": {
-    "found": "Auf diesem Server gefunden", "foundTip": "Office-Server, die in einem Container neben CannonCommander laufen. Verbinden übernimmt die Adresse und bei OnlyOffice und Euro-Office auch den JWT-Schlüssel.", "foundNone": "Kein Office-Server gefunden", "look": "Office-Server suchen", "lookTip": "CannonCommander sieht hier keine Container. Gib den Rechner an, auf dem dein Office-Server läuft, dann fragt CannonCommander dort die Ports ab, auf denen Office-Server meist lauschen. Andere Rechner fragt es nicht.", "lookButton": "Suchen", "lookHost": "Gib einen Hostnamen oder eine Adresse ein", "lookNone": "Unter {host} hat nichts geantwortet", "hostOnly": "Gib nur den Hostnamen oder die Adresse ein, ohne http:// und ohne Port", "connect": "Verbinden", "connectedTo": "{name} ist verbunden", "enterSecret": "Verbunden. Gib jetzt noch den JWT-Schlüssel ein", "noAnswer": "Keine Antwort", "noAnswerTip": "Unter dieser Adresse bekommt CannonCommander keine Antwort. Prüf, ob der Container seinen Port freigibt oder im selben Netzwerk wie CannonCommander hängt.", "ownSecret": "Dieser Server hat sich einen eigenen JWT-Schlüssel ausgedacht. Trag ihn nach dem Verbinden unter JWT-Schlüssel ein.", "wopiBlocked": "Collabora öffnet Dokumente nur für die Adressen in seiner Einstellung aliasgroup1. Trag {address} dort ein und starte Collabora neu.",
-    "office": "Office", "officeKind": "Office-Server", "officeKindTip": "Damit öffnen sich Word-, Excel- und PowerPoint-Dateien zum Bearbeiten im Browser, in der Schnellansicht und mit F3. Ohne Server zeigt CannonCommander sie in der eingebauten Vorschau.",
+    "noOffice": "Kein Office-Server angebunden",
+    "removeOfficeAsk": "{name} entfernen?",
+    "removeOfficeText": "Word-, Excel- und PowerPoint-Dateien öffnen sich dann wieder in der eingebauten Vorschau. Der Server selbst läuft weiter.",
+    "connect": "Verbinden", "connectedTo": "{name} ist verbunden", "wopiBlocked": "Collabora öffnet Dokumente nur für die Adressen in seiner Einstellung aliasgroup1. Trag {address} dort ein und starte Collabora neu.",
+    "office": "Office", "officeKindTip": "Damit öffnen sich Word-, Excel- und PowerPoint-Dateien zum Bearbeiten im Browser, in der Schnellansicht und mit F3. Ohne Server zeigt CannonCommander sie in der eingebauten Vorschau.",
     "pickOffice": "Office-Server wählen", "officeSearch": "Office-Server suchen", "officeSearchNone": "Kein Office-Server heißt so.", "url": "Server-Adresse", "urlTip": "Die Adresse, unter der dein Office-Server im Browser erreichbar ist.",
     "secret": "JWT-Schlüssel", "secretTip": "Steht in der Konfiguration des Office-Containers unter JWT_SECRET. Ohne ihn lehnt der Server jede Datei ab.",
     "needUrl": "Erst eine Adresse eintragen", "badUrl": "Die Adresse beginnt mit http:// oder https://", "rejected": "Abgelehnt",
@@ -296,7 +299,7 @@
     "endpoint": "Endpunkt", "endpointTip": "Hier verbindet sich dein Assistent. Er spricht Streamable HTTP und schickt den Schlüssel im Header Authorization oder X-API-Key.",
     "desktopPort": "Die Desktop-App ist nur auf diesem Rechner erreichbar. Ist ihr Port beim Start schon belegt, nimmt sie einen anderen. Dann trägst du die neue Adresse einfach im Client nach.",
     "connect": "Client verbinden", "connectTip": "Wähl deinen Client, dann bekommt er einen eigenen Schlüssel und du die passende Konfiguration zum Kopieren. Was der Assistent liest, etwa Ordner, Dateinamen oder den Inhalt einer Textdatei, geht an den KI-Anbieter dahinter.",
-    "choose": "Client wählen", "search": "Clients suchen", "noMatch": "Kein Client passt. Jeder andere verbindet sich über Anderer Client.",
+    "choose": "Client wählen",
     "local": "Auf deinem Rechner", "cloud": "In der Cloud", "other": "Anderer Client",
     "cloudTip": "Diese Dienste rufen CannonCommander von den Servern ihres Anbieters auf. CannonCommander muss dafür aus dem Internet erreichbar sein, mit einem Zertifikat, dem Browser vertrauen, etwa hinter einem Reverse Proxy. Ein Login am Proxy darf die Oberfläche schützen, /mcp muss aber ohne ihn durchkommen.",
     "kind": { "terminal": "Terminal", "editor": "Editor", "desktop": "Desktop-App", "vscode": "VS-Code-Erweiterung", "localModels": "Lokale Modelle", "automation": "Automatisierung", "webChat": "Web-Chat" },

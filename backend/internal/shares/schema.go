@@ -79,5 +79,11 @@ func init() {
 			`ALTER TABLE share_links ADD COLUMN external_ref TEXT NOT NULL DEFAULT ''`,
 			`ALTER TABLE share_links ADD COLUMN job_id TEXT NOT NULL DEFAULT ''`,
 		),
+		// The own server becomes a row like the others, so it can be removed
+		// and connected again. Created at zero keeps it first.
+		migrate.SQL("shares/005_own_target",
+			`INSERT INTO share_targets (id, kind, address, account, token, is_default, created_at)
+				VALUES ('own', 'own', '', '', '', 0, 0)`,
+		),
 	)
 }

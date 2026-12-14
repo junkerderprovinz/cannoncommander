@@ -106,11 +106,18 @@ describe('the notices row', () => {
   afterEach(restoreNotices);
 });
 
-it('puts the ground tone with its strength in the first card, right under the theme', () => {
+it('sets the ground tone\'s strength in the first card, right under OLED', () => {
   const cards = [...document.querySelectorAll('[data-glim="Card"]')];
+  const strength = document.querySelector('#a-tone-strength')!;
+  const row = strength.closest('[data-glim="FieldRow"]')!;
+  expect(strength.closest('[data-glim="Card"]')).toBe(cards[0]);
+  expect(row.querySelector('#a-tone')).toBeNull();
+  expect(row.previousElementSibling?.querySelector('#a-oled')).not.toBeNull();
+});
+
+it('keeps the ground tone\'s colours in the colours card, under the accent', () => {
   const tone = document.querySelector('#a-tone')!;
   const row = tone.closest('[data-glim="FieldRow"]')!;
-  expect(tone.closest('[data-glim="Card"]')).toBe(cards[0]);
-  expect(row.querySelector('#a-tone-strength')).not.toBeNull();
-  expect(row.previousElementSibling?.querySelector('#a-oled')).not.toBeNull();
+  expect(tone.closest('[data-glim="Card"]')?.textContent).toContain('Accent colour');
+  expect(row.previousElementSibling?.querySelector('#a-accent')).not.toBeNull();
 });

@@ -103,6 +103,7 @@
     "hint": "New links go through the default first. You can pick another one when you share.",
     "isStandard": "New links now go through {name} first",
     "add": "Connect a provider",
+    "none": "No provider connected yet",
     "disconnect": "Disconnect",
     "disconnectAsk": "Disconnect {name}?",
     "disconnectText": "New links won't go through {name} any more. Links already made through it stay there.",

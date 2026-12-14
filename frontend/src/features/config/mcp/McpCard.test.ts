@@ -228,6 +228,13 @@ describe('the MCP server card', () => {
     expect(q('[data-mcp="port"]')).not.toBeNull();
   });
 
+  it('offers the clients as tiles without a search above them', async () => {
+    await mount();
+    await click(q('#mcp-choose'));
+    expect(q('[data-client]')).not.toBeNull();
+    expect(q('#mcp-q')).toBeNull();
+  });
+
   it('shows one mark on every client tile, the single colour one waiting for the pointer', async () => {
     // Vitest leaves the stylesheets out, and which mark shows is up to them.
     const sheet = (path: string) => document.head.appendChild(Object.assign(document.createElement('style'), { textContent: withoutLayers(readFileSync(path, 'utf8')) }));

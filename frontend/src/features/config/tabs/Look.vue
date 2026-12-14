@@ -89,7 +89,6 @@ function resetOrder() {
     <FieldRow :label="c('look.theme')" :hint="c('look.themeTip')"><Selector v-model="P.theme" :items="segItems([['dark', c('look.dark'), 'IconMoon'], ['light', c('look.light'), 'IconSun'], ['system', c('look.system'), 'IconThemeSystem']])" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('look.oled')" :hint="c('look.oledTip')"><Toggle id="a-oled" :model-value="oled" :refused="oledRefused" @update:model-value="setOled" /></FieldRow>
     <FieldRow :label="words.tone.label" :hint="words.tone.hint">
-      <ToneChoice id="a-tone" :label="words.tone.label" :text="words.toneChoice" :model-value="prefs.tone || undefined" @update:model-value="(v) => setPref('tone', v ?? '')" />
       <Selector id="a-tone-strength" :label="words.tone.strength" :model-value="prefs.toneStrength" :items="segItems(strengths)" size="sm" activation="manual" inline button-height @press="(v) => setPref('toneStrength', v)" />
     </FieldRow>
     <FieldRow :label="c('look.corners')" :hint="c('look.cornersTip')"><Selector id="a-shape" :model-value="prefs.shape" :items="segItems(shapes)" size="sm" activation="manual" inline button-height @press="(v) => setPref('shape', shapePressed(v, prefs.shape))" /></FieldRow>
@@ -115,6 +114,9 @@ function resetOrder() {
     <FieldRow class="a-accent" :class="{ dim: prefs.rainbow }" :label="c('look.accent')" :hint="prefs.rainbow ? c('look.accentDimTip') : undefined">
       <template #label><span class="a-dimmable">{{ c('look.accent') }}</span></template>
       <div class="a-dimmable" :inert="prefs.rainbow"><AccentChoice id="a-accent" :label="c('look.accent')" :text="words.accentChoice" :model-value="prefs.accent" @update:model-value="(v) => setPref('accent', v ?? DEFAULT_ACCENT)" /></div>
+    </FieldRow>
+    <FieldRow :label="words.tone.label">
+      <ToneChoice id="a-tone" :label="words.tone.label" :text="words.toneChoice" :model-value="prefs.tone || undefined" @update:model-value="(v) => setPref('tone', v ?? '')" />
     </FieldRow>
     <FieldRow :label="c('look.rainbow')" :hint="c('look.rainbowTip')"><Toggle id="a-rainbow" v-model="rainbow" /></FieldRow>
     <!-- Everything under the rainbow only shows while it is on: a palette editor under a rainbow that is not running offers edits with no effect. -->

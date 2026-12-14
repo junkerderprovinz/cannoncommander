@@ -52,9 +52,9 @@ const settle = async () => {
     await nextTick();
   }
 };
-async function open() {
+async function open(ownGone = false) {
   const events = { added: vi.fn(), close: vi.fn() };
-  app = createApp({ render: () => h(ConnectWin, { onAdded: events.added, onClose: events.close }) });
+  app = createApp({ render: () => h(ConnectWin, { ownGone, onAdded: events.added, onClose: events.close }) });
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
   return events;
@@ -82,6 +82,20 @@ describe('the window that connects a share provider', () => {
     expect(eyebrows()).toEqual(['Selbst betrieben', 'Clouds über rclone']);
     expect(tiles()).toEqual(expect.arrayContaining(['CastleParcel', 'Nextcloud', 'Zipline', 'Gokapi', 'Google Drive', 'Dropbox', 'Anderes Fernziel']));
     expect(tiles()).toHaveLength(11);
+  });
+
+  it('offers the own link again only while it is gone, and connects it on the first click', async () => {
+    await open();
+    expect(tiles()).not.toContain('Eigener Link');
+    app?.unmount();
+    document.body.innerHTML = '';
+    answer = { status: 201, body: { id: 'own', kind: 'own', name: 'CannonCommander', address: '', account: '', default: false, caps: { expiry: true, limit: true, password: true } } };
+    const events = await open(true);
+    expect(tiles()).toContain('Eigener Link');
+    await click(tile('Eigener Link'));
+    expect(sent.at(-1)).toEqual({ method: 'POST', path: '/share-targets', body: { kind: 'own' } });
+    expect(events.added).toHaveBeenCalled();
+    expect(events.close).toHaveBeenCalled();
   });
 
   it('lights every tile up in its brand colour and keeps the other remote last', async () => {

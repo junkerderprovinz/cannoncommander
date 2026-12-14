@@ -72,15 +72,16 @@ const row = (id: string) => document.querySelector<HTMLElement>(`[data-target="$
 const button = (el: HTMLElement, label: string) => [...el.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.getAttribute('aria-label') === label || b.textContent?.trim() === label);
 
 describe('the places links go through', () => {
-  it('lists every connected place with its mark, the default marked', async () => {
+  it('shows every connected place as a connection row with its mark, the default marked', async () => {
     await open();
     expect([...document.querySelectorAll('[data-target]')].map((r) => r.getAttribute('data-target'))).toEqual(['own', 'c1', 'n1']);
+    expect(row('c1').classList).toContain('glim-connection');
     expect(row('c1').textContent).toContain('CastleParcel');
     expect(row('c1').textContent).toContain('parcel.example.org');
     expect(row('c1').textContent).toContain('Standard');
     expect(row('n1').querySelector('svg')).not.toBeNull();
     expect(button(row('c1'), 'Als Standard')).toBeUndefined();
-    expect(button(row('own'), 'Trennen')).toBeUndefined();
+    expect(button(row('own'), 'Als Standard')).toBeDefined();
   });
 
   it('makes another place the default', async () => {
@@ -101,5 +102,21 @@ describe('the places links go through', () => {
     await settle();
     expect(sent.at(-1)).toMatchObject({ method: 'DELETE', path: '/share-targets/n1' });
     expect(document.querySelector('[data-target="n1"]')).toBeNull();
+  });
+
+  it('lets the own link go like any other place', async () => {
+    await open();
+    await (button(row('own'), 'Trennen')!.click(), settle());
+    await winStack.at(-1)!.foot.find((f) => f.primary)!.run?.(document.body);
+    await settle();
+    expect(sent.at(-1)).toMatchObject({ method: 'DELETE', path: '/share-targets/own' });
+    expect(document.querySelector('[data-target="own"]')).toBeNull();
+  });
+
+  it('shows an empty card with the connect button under it once nothing is left', async () => {
+    targets = [];
+    await open();
+    expect(document.querySelector('.glim-empty')?.textContent).toContain('Noch kein Anbieter angebunden');
+    expect(document.querySelector('.glim-empty-foot [data-add]')?.textContent).toContain('Anbieter anbinden');
   });
 });

@@ -1,18 +1,17 @@
 <script setup lang="ts">
 // The places links can go through, which only an admin connects. The default carries its pill once there is a choice.
-import { BrandMark, Button, Card, ListRow, Pill } from '@glimstone/vue';
+import { Button, Card, ConnectionRow, EmptyState, Pill, type ConnectionAction } from '@glimstone/vue';
 import { computed, onMounted, ref } from 'vue';
 import { admin, type ShareTarget } from '@/api/admin';
-import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { loadMarks } from '@/features/config/remotes';
 import { remotes } from '@/features/remotes/store';
 import { t } from '@/i18n';
+import { emptyArt } from '@/ui/art/empty';
 import { houseAsk } from '@/ui/house/ask';
 import { scene } from '@/ui/house/scenes';
-import { rowAction } from '@/ui/kit';
 import ConnectWin from './ConnectWin.vue';
-import { shownTarget, whyNot } from './targets';
+import { shownTarget, tileMark, whyNot } from './targets';
 
 const targets = ref<ShareTarget[]>([]);
 const load = async () => {
@@ -20,18 +19,25 @@ const load = async () => {
   targets.value = list;
 };
 const rows = computed(() => targets.value.map((x) => ({ ...x, ...shownTarget(x, remotes.list) })));
+type Row = (typeof rows.value)[number];
+const ownGone = computed(() => !targets.value.some((x) => x.kind === 'own'));
 const connecting = ref(false);
 onMounted(() => { load().catch(() => {}); });
 
+const rowText = computed(() => ({ test: '', edit: '', remove: t('share.targets.disconnect') }));
+const actionsOf = (x: Row): ConnectionAction[] => (rows.value.length > 1 && !x.default
+  ? [{ id: 'default', label: t('share.targets.makeStandard'), labelKey: 'IconStar', onClick: () => { void makeDefault(x); } }]
+  : []);
+
 // A refusal reads in the words the share window uses for the same code.
 const tried = <T>(p: Promise<T>) => p.catch((e: unknown) => { toast(whyNot(e), 'warn'); return null; });
-async function makeDefault(x: ShareTarget & { title: string }) {
+async function makeDefault(x: Row) {
   const list = await tried(admin.defaultShareTarget(x.id));
   if (!list) return;
   targets.value = list;
   toast(t('share.targets.isStandard', { name: x.title }));
 }
-function disconnect(x: ShareTarget & { title: string }) {
+function disconnect(x: Row) {
   houseAsk({
     art: scene('removeremote'), head: t('share.targets.disconnectAsk', { name: x.title }), sub: t('share.targets.disconnectText', { name: x.title }),
     verb: t('share.targets.disconnect'), g: 'IconUnlink', sure: t('share.targets.sure'),
@@ -46,18 +52,14 @@ function disconnect(x: ShareTarget & { title: string }) {
 
 <template>
   <Card :title="t('share.targets.title')" :hint="t('share.targets.hint')">
-    <div class="a-list">
-      <ListRow v-for="x in rows" :key="x.id" :name="x.title" :meta="x.sub" steady :data-target="x.id"
-        :action="rows.length > 1 && !x.default ? rowAction([t('share.targets.makeStandard'), 'IconStar', () => makeDefault(x)]) : undefined"
-        :remove="x.kind === 'own' ? undefined : rowAction([t('share.targets.disconnect'), 'IconUnlink', () => disconnect(x)])">
-        <template #tile>
-          <BrandMark v-if="x.brand.mark" :svg="x.brand.mark.svg" />
-          <component :is="glyphComponent(x.brand.glyph)" v-else />
-        </template>
+    <div v-if="rows.length" class="a-conns">
+      <ConnectionRow v-for="x in rows" :key="x.id" :name="x.title" :mark="tileMark(x.brand)" :status="x.sub" :data-target="x.id"
+        :text="rowText" :actions="actionsOf(x)" @remove="disconnect(x)">
         <template #badges><Pill v-if="rows.length > 1 && x.default">{{ t('share.targets.standard') }}</Pill></template>
-      </ListRow>
+      </ConnectionRow>
     </div>
-    <div class="a-foot"><Button data-add :label="t('share.targets.add')" label-key="IconAdd" @click="connecting = true" /></div>
+    <EmptyState v-else nested :glyph="emptyArt('link')" :title="t('share.targets.none')" />
+    <div :class="rows.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="t('share.targets.add')" label-key="IconAdd" @click="connecting = true" /></div>
   </Card>
-  <ConnectWin v-if="connecting" @added="load" @close="connecting = false" />
+  <ConnectWin v-if="connecting" :own-gone="ownGone" @added="load" @close="connecting = false" />
 </template>

@@ -13,16 +13,21 @@ import RemoteWin from '@/features/config/wins/RemoteWin.vue';
 import { reloadRemotes, remotes } from '@/features/remotes/store';
 import { t } from '@/i18n';
 import { eyeWords, keepLetters, PLAIN_PICKER, shake } from '@/ui/kit';
-import { brandOf, type Connectable, CONNECTABLE, kindName, remotesFor, tileMark, whyNot } from './targets';
+import { brandOf, type Connectable, CONNECTABLE, kindName, OWN, remotesFor, tileMark, whyNot } from './targets';
 
+const props = defineProps<{ ownGone?: boolean }>();
 const emit = defineEmits<{ added: [target: ShareTarget]; close: [] }>();
 
 const nameOf = (c: Connectable) => (c.kind !== 'rclone' ? kindName(c.kind) : c.id === 'rclone' ? t('share.connect.other') : productName(c.id));
 const groups = computed<PickGroup[]>(() => [{ id: 'self', title: t('share.connect.self') }, { id: 'cloud', title: t('share.connect.cloud') }]);
-const items = computed<PickerItem[]>(() => CONNECTABLE.map((c) => ({
-  id: c.id, label: nameOf(c), group: c.group, mark: tileMark(brandOf(c.kind, c.id === 'rclone' ? '' : c.id)),
-  sub: c.group === 'cloud' ? t('share.connect.viaRclone') : undefined, hint: c.id === 'rclone' ? t('share.connect.otherTip') : undefined, last: c.id === 'rclone',
-})));
+// The own link is offered while it is gone, and comes back without any fields.
+const items = computed<PickerItem[]>(() => [
+  ...(props.ownGone ? [{ id: OWN.id, label: t('share.targets.own'), group: 'self', mark: tileMark(brandOf('own')) }] : []),
+  ...CONNECTABLE.map((c) => ({
+    id: c.id, label: nameOf(c), group: c.group, mark: tileMark(brandOf(c.kind, c.id === 'rclone' ? '' : c.id)),
+    sub: c.group === 'cloud' ? t('share.connect.viaRclone') : undefined, hint: c.id === 'rclone' ? t('share.connect.otherTip') : undefined, last: c.id === 'rclone',
+  })),
+]);
 const text = computed(() => ({
   search: t('share.connect.search'), none: t('share.connect.none'), clear: t('share.connect.clear'), close: t('core.close'), cancel: t('core.cancel'), back: t('config.back'),
 }));
@@ -35,6 +40,10 @@ const SECRETS: Record<string, string> = { nextcloud: 'appPassword', gokapi: 'api
 const secret = computed(() => t(`share.connect.${SECRETS[picked.value?.kind ?? ''] ?? 'token'}`));
 
 function pick(id: string) {
+  if (id === OWN.id) {
+    void add({ kind: 'own' }, t('share.targets.own'));
+    return;
+  }
   picked.value = CONNECTABLE.find((c) => c.id === id) ?? null;
   Object.assign(form, { address: '', user: '', token: '', remote: offered.value[0]?.name ?? '' });
 }
@@ -61,10 +70,14 @@ async function connect() {
   const input: ShareTargetInput = c.kind === 'rclone'
     ? { kind: 'rclone', remote: form.remote }
     : { kind: c.kind, address: form.address.trim(), ...(c.kind === 'nextcloud' ? { user: form.user.trim() } : {}), token: form.token };
+  await add(input, name.value);
+}
+
+async function add(input: ShareTargetInput, what: string) {
   busy.value = true;
   try {
     const got = await admin.addShareTarget(input);
-    toast(t('share.connect.connected', { name: name.value }));
+    toast(t('share.connect.connected', { name: what }));
     emit('added', got);
     emit('close');
   } catch (e) {

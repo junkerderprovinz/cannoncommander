@@ -11,8 +11,8 @@ body { background: var(--stone-ground); color: var(--stone-text); font-family: v
 @layer base {
   button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
   input, select, textarea { font: inherit; color: inherit; }
+  svg { display: block; }
 }
-svg { display: block; }
 .glim-num { font-variant-numeric: tabular-nums lining-nums; }
 .mono { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: 13px; }
 .muted { color: var(--stone-text-muted); }

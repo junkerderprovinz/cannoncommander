@@ -103,6 +103,7 @@
     "hint": "Neue Links gehen zuerst über den Standard. Beim Teilen kannst du einen anderen wählen.",
     "isStandard": "Neue Links gehen jetzt zuerst über {name}",
     "add": "Anbieter anbinden",
+    "none": "Noch kein Anbieter angebunden",
     "disconnect": "Trennen",
     "disconnectAsk": "{name} trennen?",
     "disconnectText": "Neue Links gehen dann nicht mehr über {name}. Links, die schon darüber entstanden sind, bleiben dort bestehen.",

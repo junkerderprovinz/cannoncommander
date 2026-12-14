@@ -4,6 +4,7 @@ import { createApp, nextTick } from 'vue';
 import type { AppSettings, FoundOffice } from '@/api/admin';
 import shareEn from '@/features/share/en.json';
 import { addMessages, setLanguage } from '@/i18n';
+import { winStack } from '@/core/windows';
 import { useUser } from '@/stores/user';
 import en from '../en.json';
 import Integrations from './Integrations.vue';
@@ -12,7 +13,6 @@ type Sent = { method: string; path: string; body: Record<string, unknown> };
 let sent: Sent[] = [];
 let settings: AppSettings;
 let found: { docker: boolean; servers: FoundOffice[] };
-let probed: FoundOffice[];
 
 const answer = (status: number, body?: unknown) =>
   new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -27,7 +27,6 @@ async function server(url: string, init: RequestInit = {}) {
     return answer(200, settings);
   }
   if (path === '/admin/office/found') return answer(200, found);
-  if (path === '/admin/office/probe') return answer(200, { servers: probed });
   if (path === '/admin/office/connect') {
     const s = found.servers.find((f) => f.id === body.id)!;
     settings.office = { kind: s.kind, url: s.url, secretSet: s.secret === 'found' };
@@ -58,7 +57,6 @@ beforeEach(() => {
       { id: 'c1', kind: 'collabora', name: 'collabora', url: 'https://tower.lan:9980', reachable: false, wopi: 'blocked', allow: 'http://tower.lan:8480' },
     ],
   };
-  probed = [{ kind: 'onlyoffice', url: 'http://nas.lan:9900', reachable: true }];
   vi.stubGlobal('fetch', vi.fn(server));
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
 });
@@ -66,6 +64,7 @@ beforeEach(() => {
 let app: ReturnType<typeof createApp> | undefined;
 afterEach(() => {
   app?.unmount();
+  winStack.splice(0);
   document.body.innerHTML = '';
 });
 
@@ -83,77 +82,70 @@ async function open(role = 'admin') {
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
 }
-const rows = () => [...document.querySelectorAll<HTMLElement>('[data-found] [data-glim="ConnectionRow"]')];
-const row = (name: string) => rows().find((r) => r.getAttribute('aria-label') === name)!;
-const connectOf = (name: string) => row(name).querySelector<HTMLButtonElement>('[data-connection="connect"]');
+const conn = () => document.querySelector<HTMLElement>('[data-office] [data-glim="ConnectionRow"]');
+const button = (id: string) => conn()?.querySelector<HTMLButtonElement>(`[data-connection="${id}"]`);
+const tile = (name: string) => [...document.querySelectorAll<HTMLButtonElement>('button.glim-readme-btn')].find((b) => b.querySelector('.glim-readme-btn-name')?.textContent === name)!;
+const footButton = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('.glim-modal-foot button')].find((b) => b.textContent?.trim() === label)!;
 const click = async (el: Element) => {
   (el as HTMLElement).click();
   await settle();
 };
 
-describe('office servers found on this server', () => {
-  it('shows every suite Docker runs with its logo and address', async () => {
+describe('the office card', () => {
+  it('is an empty card with the pick button under it while no server is connected', async () => {
     await open();
-    expect(rows().map((r) => r.getAttribute('aria-label'))).toEqual(['Euro-Office', 'Collabora Online']);
-    expect(row('Euro-Office').querySelector('.glim-connection-status')?.textContent).toBe('http://tower.lan:9900');
-    expect(row('Euro-Office').querySelector('.glim-connection-tile svg')).not.toBeNull();
-    expect(row('Collabora Online').querySelector('.glim-connection-badges')?.textContent).toContain('No answer');
+    expect(document.querySelector('[data-office] .glim-empty')?.textContent).toContain('No office server connected');
+    expect(document.querySelector('[data-office] .glim-empty-foot [data-office-pick]')?.textContent).toContain('Pick an office server');
+    expect(document.querySelector('[data-probe]')).toBeNull();
+    expect(conn()).toBeNull();
   });
 
-  it('names the address Collabora still has to allow', async () => {
-    await open();
-    expect(row('Collabora Online').textContent).toContain('aliasgroup1');
-    expect(row('Collabora Online').textContent).toContain('http://tower.lan:8480');
-  });
-
-  it('connects a container with one click and shows it as connected', async () => {
-    await open();
-    await click(connectOf('Euro-Office')!);
-    expect(sent.at(-1)).toMatchObject({ path: '/admin/office/connect', body: { id: 'e1' } });
-    expect(connectOf('Euro-Office')).toBeNull();
-    expect(row('Euro-Office').querySelector('.glim-connection-badges')?.textContent).toContain('Connected');
-    expect(document.querySelector<HTMLInputElement>('#a-oourl')?.value).toBe('http://tower.lan:9900');
-  });
-
-  it('without Docker asks a host the admin names and fills in what answered there', async () => {
-    found = { docker: false, servers: [] };
-    await open();
-    const host = document.querySelector<HTMLInputElement>('[data-found] input')!;
-    host.value = 'nas.lan';
-    host.dispatchEvent(new Event('input'));
-    await click(document.querySelector('[data-found] [data-probe]')!);
-    expect(sent.at(-1)).toMatchObject({ path: '/admin/office/probe', body: { host: 'nas.lan' } });
-    await click(connectOf('OnlyOffice')!);
-    expect(sent.find((s) => s.path === '/admin/app')).toMatchObject({ body: { office: { kind: 'onlyoffice', url: 'http://nas.lan:9900' } } });
-    expect(document.querySelector<HTMLInputElement>('#a-oourl')?.value).toBe('http://nas.lan:9900');
-  });
-});
-
-describe('the office suite', () => {
-  it('is picked from tiles in a window of its own', async () => {
-    await open();
-    expect(document.querySelector('#a-oourl')).toBeNull();
-    await click(document.querySelector('[data-office-pick]')!);
-    const tile = [...document.querySelectorAll<HTMLButtonElement>('button.glim-readme-btn')].find((b) => b.querySelector('.glim-readme-btn-name')?.textContent === 'Collabora Online')!;
-    await click(tile);
-    expect(document.querySelector('.glim-provider-pick')).toBeNull();
-    expect(document.querySelector('#a-oourl')).not.toBeNull();
-    expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Collabora Online');
-  });
-
-  it('asks to pick a server while there is none, and goes back to none with a second click', async () => {
-    await open();
-    expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Pick an office server');
-    expect(document.querySelector('[data-office-off]')).toBeNull();
-    app?.unmount();
+  it('shows the connected server as a row to test, edit and remove', async () => {
     settings.office = { kind: 'collabora', url: 'https://office.tower.lan', secretSet: false };
     await open();
-    await click(document.querySelector('[data-office-off] button')!);
+    expect(conn()?.getAttribute('aria-label')).toBe('Collabora Online');
+    expect(conn()?.querySelector('.glim-connection-status')?.textContent).toBe('https://office.tower.lan');
+    expect(conn()?.querySelector('.glim-connection-tile svg')).not.toBeNull();
+    for (const id of ['test', 'edit', 'remove']) expect(button(id)).not.toBeNull();
+    expect(document.querySelector('[data-office] .glim-empty')).toBeNull();
+  });
+
+  it('connects a server Docker runs here with one click on its tile', async () => {
+    await open();
+    await click(document.querySelector('[data-office-pick]')!);
+    await click(tile('Euro-Office'));
+    expect(sent.at(-1)).toMatchObject({ path: '/admin/office/connect', body: { id: 'e1' } });
+    expect(conn()?.getAttribute('aria-label')).toBe('Euro-Office');
+    expect(conn()?.querySelector('.glim-connection-status')?.textContent).toBe('http://tower.lan:9900');
+  });
+
+  it('saves the address typed for a suite nothing runs for here, then tests it', async () => {
+    await open();
+    await click(document.querySelector('[data-office-pick]')!);
+    await click(tile('OnlyOffice'));
+    const url = document.querySelector<HTMLInputElement>('#a-oourl input, input#a-oourl')!;
+    url.value = 'http://nas.lan:9900';
+    url.dispatchEvent(new Event('input'));
+    await settle();
+    await click(footButton('Connect'));
+    expect(sent.find((x) => x.path === '/admin/app')).toMatchObject({ body: { office: { kind: 'onlyoffice', url: 'http://nas.lan:9900' } } });
+    expect(sent.at(-1)).toMatchObject({ path: '/admin/integrations/test', body: { kind: 'onlyoffice', url: 'http://nas.lan:9900' } });
+    expect(document.querySelector('.glim-provider-pick')).toBeNull();
+    expect(conn()?.getAttribute('aria-label')).toBe('OnlyOffice');
+  });
+
+  it('removes the server only on the second click in its window', async () => {
+    settings.office = { kind: 'collabora', url: 'https://office.tower.lan', secretSet: false };
+    await open();
+    await click(button('remove')!);
     expect(sent.some((x) => x.body?.office)).toBe(false);
-    await click(document.querySelector('[data-office-off] button')!);
+    const verb = winStack.at(-1)!.foot.find((f) => f.primary)!;
+    expect(verb.sure).toBeTruthy();
+    await verb.run?.(document.body);
+    await settle();
     expect(sent.at(-1)).toMatchObject({ body: { office: { kind: 'none' } } });
-    expect(document.querySelector('#a-oourl')).toBeNull();
-    expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Pick an office server');
+    expect(conn()).toBeNull();
+    expect(document.querySelector('[data-office] .glim-empty')).not.toBeNull();
   });
 });
 
