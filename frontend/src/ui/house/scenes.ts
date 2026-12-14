@@ -129,14 +129,10 @@ export function scene(id: Scene | string): string {
 }
 
 /** The picture of a name dialog: the thing that comes into being, with a plus. */
-export function made(id: string, taken: boolean) {
-  const behind = taken ? part('there', 1, `<g class="dg-there">${kit(id === 'newfile' ? 'sheet' : 'folder', 44, 46, id === 'newfile' ? 44 : 84)}</g>`) : '';
+export function made(id: string, taken: boolean, folder = id !== 'newfile' && id !== 'rename') {
+  const behind = taken ? part('there', 1, `<g class="dg-there">${folder ? kit('folder', 44, 46, 84) : kit('sheet', 44, 46, 44)}</g>`) : '';
   const x = taken ? 70 : 60;
-  const thing = id === 'newfile' || id === 'rename'
-    ? part('sheet', 2, kit('sheet', x, 50, 52))
-    : id === 'withsel'
-      ? part('folder', 2, kit('folder', x, 52, 100))
-      : part('folder', 2, kit('folder', x, 52, 100));
+  const thing = folder ? part('folder', 2, kit('folder', x, 52, 100)) : part('sheet', 2, kit('sheet', x, 50, 52));
   const extra = id === 'rename'
     ? part('pencil', 3, pop(pencil(x + 2, 74, 46, -40), 'idle'))
     : id === 'withsel'

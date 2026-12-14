@@ -1504,8 +1504,8 @@
   },
   "desktop": {
     "launch": "Mở",
-    "runTitle": "Chạy chương trình?",
-    "runText": "{name} là một chương trình. Bạn muốn chạy nó hay chỉ xem qua?",
+    "runAsk": "{name} là một chương trình",
+    "runSub": "Bạn muốn chạy hay chỉ xem qua?",
     "run": "Chạy",
     "show": "Xem qua",
     "fmLabel": "Đặt làm trình quản lý tệp mặc định",
@@ -1759,7 +1759,6 @@
     "edit": "Sửa",
     "newFile": "Tệp mới",
     "newName": "Tệp mới.txt",
-    "name": "Tên",
     "create": "Tạo",
     "exists": "Ở đây đã có tên này",
     "createFailed": "Rất tiếc, không tạo được {name}.",
@@ -1792,8 +1791,12 @@
     "conflict": "Tệp đã thay đổi trên máy chủ trong lúc này. Bản của bạn vẫn còn trong trình soạn thảo, hãy tải lại tệp trước khi lưu.",
     "tooLong": "Tệp quá lớn cho trình soạn thảo. Nó chỉ hiện phần đầu nên sẽ không lưu tệp.",
     "readFailed": "Không mở được {name}.",
-    "askTitle": "Chưa lưu",
-    "askText": "Các thay đổi của bạn với {name} chưa được lưu.",
+    "unsavedOne": "{name} chưa được lưu",
+    "unsavedMany": {
+      "other": "{n} tệp chưa được lưu"
+    },
+    "unsavedLose": "Nếu bỏ đi, thay đổi của bạn sẽ mất.",
+    "sureDiscard": "Thật sự bỏ đi?",
     "keepEditing": "Tiếp tục sửa",
     "discard": "Bỏ đi",
     "tabList": "Tệp đang mở",
@@ -1806,9 +1809,6 @@
     "wholeWord": "Chỉ nguyên từ",
     "regex": "Biểu thức chính quy",
     "saveAll": "Lưu tất cả",
-    "askMany": {
-      "other": "Các thay đổi của bạn trong {n} tệp chưa được lưu."
-    },
     "readOnly": "Chỉ đọc",
     "readOnlyTip": "Bạn chỉ có thể đọc tệp này.",
     "onlyStart": "Chỉ phần đầu",
@@ -3051,8 +3051,6 @@
     },
     "into": "{what} · {size} tới {to}",
     "bigger": "lớn hơn",
-    "size": "Kích thước",
-    "changed": "Đã sửa",
     "to": "Đến",
     "linkWay": "Tạo liên kết cứng",
     "linkTip": "Liên kết cứng là một tên thứ hai cho cùng một tệp và không tốn chỗ. Chỉ dùng được khi nguồn và đích nằm trên cùng một Disk hoặc cùng một Pool.",
@@ -3073,16 +3071,22 @@
       "newer": "Chỉ thay bản mới hơn"
     },
     "conflicts": "Xung đột",
+    "conflictAsk": "{name} đã có ở đích",
+    "conflictStep": "Tên {at}/{n}.",
+    "conflictFile": "Đích là {dest}. Bạn muốn làm gì với tệp này?",
+    "conflictDir": "Đích là {dest}. Bạn muốn làm gì với thư mục này?",
+    "bothFile": "“Thay thế” ghi đè tệp đang có. “Giữ cả hai” lưu tệp mới thành {both}.",
+    "bothDir": "“Thay thế” gộp hai thư mục lại. “Giữ cả hai” lưu thư mục mới thành {both}.",
+    "forRest": {
+      "other": "Làm tương tự cho {n} tên còn lại"
+    },
     "forAll": "Áp dụng cho tất cả",
-    "step": "{at} trên {n}",
-    "taken": "Đã có ở đích",
     "sideNew": "Mới",
     "sideOld": "Đang có",
     "newer": "mới hơn",
     "entries": {
       "other": "{n} mục"
     },
-    "target": "Đích: {dest}",
     "copied": "Đã sao chép: {what} sang {to}",
     "moved": "Đã di chuyển: {what} sang {to}",
     "failed": "{label} không thành công: {error}",

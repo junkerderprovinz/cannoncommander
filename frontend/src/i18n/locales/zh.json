@@ -1504,8 +1504,8 @@
   },
   "desktop": {
     "launch": "打开",
-    "runTitle": "启动程序?",
-    "runText": "{name} 是一个程序。要启动它，还是只看看内容?",
+    "runAsk": "{name} 是一个程序",
+    "runSub": "要启动它，还是只查看内容？",
     "run": "启动",
     "show": "查看",
     "fmLabel": "设为默认文件管理器",
@@ -1759,7 +1759,6 @@
     "edit": "编辑",
     "newFile": "新建文件",
     "newName": "新建文件.txt",
-    "name": "名称",
     "create": "新建",
     "exists": "这里已有同名文件",
     "createFailed": "抱歉，无法创建 {name}。",
@@ -1792,8 +1791,12 @@
     "conflict": "这个文件在服务器上已被修改。你的版本仍在编辑器中，请先重新加载文件再保存。",
     "tooLong": "文件太大，编辑器只显示开头部分，因此不会保存它。",
     "readFailed": "无法打开 {name}。",
-    "askTitle": "未保存",
-    "askText": "你对 {name} 的修改尚未保存。",
+    "unsavedOne": "{name} 尚未保存",
+    "unsavedMany": {
+      "other": "{n} 个文件尚未保存"
+    },
+    "unsavedLose": "放弃后，你的更改将丢失。",
+    "sureDiscard": "确定放弃？",
     "keepEditing": "继续编辑",
     "discard": "放弃",
     "tabList": "打开的文件",
@@ -1806,9 +1809,6 @@
     "wholeWord": "全字匹配",
     "regex": "正则表达式",
     "saveAll": "全部保存",
-    "askMany": {
-      "other": "你对 {n} 个文件的修改尚未保存。"
-    },
     "readOnly": "只读",
     "readOnlyTip": "这个文件你只能阅读。",
     "onlyStart": "仅显示开头",
@@ -3051,8 +3051,6 @@
     },
     "into": "{what} · {size} 到 {to}",
     "bigger": "更大",
-    "size": "大小",
-    "changed": "修改时间",
     "to": "到",
     "linkWay": "创建为硬链接",
     "linkTip": "硬链接是同一个文件的第二个名称，不占用额外空间。只有源和目标在同一块磁盘或同一个 Pool 上时才可以。",
@@ -3073,16 +3071,22 @@
       "newer": "仅当较新时替换"
     },
     "conflicts": "冲突",
+    "conflictAsk": "目标位置已有 {name}",
+    "conflictStep": "第 {at} 个，共 {n} 个。",
+    "conflictFile": "目标是 {dest}。这个文件要怎么处理？",
+    "conflictDir": "目标是 {dest}。这个文件夹要怎么处理？",
+    "bothFile": "“替换”会覆盖现有文件。“保留两者”会把新文件存为 {both}。",
+    "bothDir": "“替换”会合并两个文件夹。“保留两者”会把新文件夹存为 {both}。",
+    "forRest": {
+      "other": "其余 {n} 个也这样处理"
+    },
     "forAll": "全部应用",
-    "step": "第 {at} 个，共 {n} 个",
-    "taken": "目标中已存在",
     "sideNew": "新",
     "sideOld": "已有",
     "newer": "较新",
     "entries": {
       "other": "{n} 项"
     },
-    "target": "目标：{dest}",
     "copied": "已复制：{what} 到 {to}",
     "moved": "已移动：{what} 到 {to}",
     "failed": "{label} 失败：{error}",

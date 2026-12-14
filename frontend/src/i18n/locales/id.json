@@ -1504,8 +1504,8 @@
   },
   "desktop": {
     "launch": "Buka",
-    "runTitle": "Jalankan program?",
-    "runText": "{name} adalah program. Mau menjalankannya atau hanya melihatnya?",
+    "runAsk": "{name} adalah program",
+    "runSub": "Mau dijalankan atau cuma dilihat?",
     "run": "Jalankan",
     "show": "Lihat",
     "fmLabel": "Jadikan pengelola berkas bawaan",
@@ -1759,7 +1759,6 @@
     "edit": "Edit",
     "newFile": "Berkas baru",
     "newName": "Berkas baru.txt",
-    "name": "Nama",
     "create": "Buat",
     "exists": "Nama ini sudah ada di sini",
     "createFailed": "Maaf, {name} tidak bisa dibuat.",
@@ -1792,8 +1791,12 @@
     "conflict": "Berkas ini sudah berubah di server sementara itu. Versi Anda masih ada di editor, jadi muat ulang berkasnya sebelum menyimpan.",
     "tooLong": "Berkas ini terlalu besar untuk editor. Editor hanya menampilkan bagian awalnya, karena itu tidak menyimpannya.",
     "readFailed": "{name} tidak bisa dibuka.",
-    "askTitle": "Belum disimpan",
-    "askText": "Perubahan Anda pada {name} belum disimpan.",
+    "unsavedOne": "{name} belum disimpan",
+    "unsavedMany": {
+      "other": "{n} berkas belum disimpan"
+    },
+    "unsavedLose": "Perubahanmu akan hilang kalau dibuang.",
+    "sureDiscard": "Yakin buang?",
     "keepEditing": "Lanjut mengedit",
     "discard": "Buang",
     "tabList": "Berkas terbuka",
@@ -1806,9 +1809,6 @@
     "wholeWord": "Hanya kata utuh",
     "regex": "Ekspresi reguler",
     "saveAll": "Simpan semua",
-    "askMany": {
-      "other": "Perubahan Anda pada {n} berkas belum disimpan."
-    },
     "readOnly": "Hanya baca",
     "readOnlyTip": "Berkas ini hanya bisa Anda baca.",
     "onlyStart": "Hanya bagian awal",
@@ -3051,8 +3051,6 @@
     },
     "into": "{what} · {size} ke {to}",
     "bigger": "lebih besar",
-    "size": "Ukuran",
-    "changed": "Diubah",
     "to": "Ke",
     "linkWay": "Buat sebagai hard link",
     "linkTip": "Hard link adalah nama kedua untuk berkas yang sama dan tidak memakan ruang. Ini hanya bisa jika sumber dan tujuan berada di disk yang sama atau di Pool yang sama.",
@@ -3073,16 +3071,22 @@
       "newer": "Hanya ganti yang lebih baru"
     },
     "conflicts": "Konflik",
+    "conflictAsk": "{name} sudah ada di tujuan",
+    "conflictStep": "Nama {at} dari {n}.",
+    "conflictFile": "Tujuannya {dest}. Mau diapakan berkas ini?",
+    "conflictDir": "Tujuannya {dest}. Mau diapakan folder ini?",
+    "bothFile": "\"Ganti\" menimpa berkas yang sudah ada. \"Simpan keduanya\" menyimpan yang baru sebagai {both}.",
+    "bothDir": "\"Ganti\" menggabungkan kedua folder. \"Simpan keduanya\" menyimpan yang baru sebagai {both}.",
+    "forRest": {
+      "other": "Sama untuk {n} nama sisanya"
+    },
     "forAll": "Terapkan untuk semua",
-    "step": "{at} dari {n}",
-    "taken": "Sudah ada di tujuan",
     "sideNew": "Baru",
     "sideOld": "Sudah ada",
     "newer": "lebih baru",
     "entries": {
       "other": "{n} item"
     },
-    "target": "Tujuan: {dest}",
     "copied": "Disalin: {what} ke {to}",
     "moved": "Dipindahkan: {what} ke {to}",
     "failed": "{label} gagal: {error}",

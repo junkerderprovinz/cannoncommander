@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Ireki",
-    "runTitle": "Programa abiarazi?",
-    "runText": "{name} programa bat da. Abiarazi nahi duzu ala begiratu bat eman besterik ez?",
+    "runAsk": "{name} programa bat da",
+    "runSub": "Abiarazi nahi duzu, ala begiratu bakarrik?",
     "run": "Abiarazi",
     "show": "Begiratu",
     "fmLabel": "Ezarri fitxategi-kudeatzaile lehenetsi gisa",
@@ -1823,7 +1823,6 @@
     "edit": "Editatu",
     "newFile": "Fitxategi berria",
     "newName": "Fitxategi berria.txt",
-    "name": "Izena",
     "create": "Sortu",
     "exists": "Izen hori badago jada hemen",
     "createFailed": "Barkatu, ezin izan da {name} sortu.",
@@ -1858,8 +1857,13 @@
     "conflict": "Fitxategia aldatu egin da bitartean zerbitzarian. Zure bertsioa editorean dago oraindik, kargatu berriro fitxategia gorde aurretik.",
     "tooLong": "Fitxategia handiegia da editorerako. Hasiera bakarrik erakusten du, eta horregatik ez du gordetzen.",
     "readFailed": "Ezin izan da {name} ireki.",
-    "askTitle": "Gorde gabe",
-    "askText": "{name} fitxategiko zure aldaketak oraindik ez daude gordeta.",
+    "unsavedOne": "{name} ez dago gordeta oraindik",
+    "unsavedMany": {
+      "one": "{n} fitxategi ez dago gordeta oraindik",
+      "other": "{n} fitxategi ez daude gordeta oraindik"
+    },
+    "unsavedLose": "Aldaketak baztertzen badituzu, galdu egingo dira.",
+    "sureDiscard": "Benetan baztertu?",
     "keepEditing": "Jarraitu editatzen",
     "discard": "Baztertu",
     "tabList": "Fitxategi irekiak",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Hitz osoak soilik",
     "regex": "Adierazpen erregularra",
     "saveAll": "Gorde guztiak",
-    "askMany": {
-      "one": "Fitxategi bateko zure aldaketak oraindik ez daude gordeta.",
-      "other": "{n} fitxategitako zure aldaketak oraindik ez daude gordeta."
-    },
     "readOnly": "Irakurtzeko soilik",
     "readOnlyTip": "Fitxategi hau irakurri bakarrik egin dezakezu.",
     "onlyStart": "Hasiera bakarrik",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} → {to}",
     "bigger": "handiagoa",
-    "size": "Tamaina",
-    "changed": "Aldatua",
     "to": "Nora",
     "linkWay": "Sortu esteka gogor gisa",
     "linkTip": "Esteka gogorra fitxategi beraren bigarren izen bat da, eta ez du lekurik hartzen. Iturburua eta helburua disko berean edo Pool berean daudenean bakarrik dabil.",
@@ -3172,9 +3170,17 @@
       "newer": "Ordeztu berriagoak bakarrik"
     },
     "conflicts": "Gatazkak",
+    "conflictAsk": "{name} badago helburuan",
+    "conflictStep": "{at}/{n} izena.",
+    "conflictFile": "Helburua {dest} da. Zer egin fitxategiarekin?",
+    "conflictDir": "Helburua {dest} da. Zer egin karpetarekin?",
+    "bothFile": "«Ordeztu» aukerak dagoen fitxategia gainidazten du. «Gorde biak» aukerak berria {both} izenarekin gordetzen du.",
+    "bothDir": "«Ordeztu» aukerak bi karpetak bateratzen ditu. «Gorde biak» aukerak berria {both} izenarekin gordetzen du.",
+    "forRest": {
+      "one": "Berdin hurrengo {n} izenarekin",
+      "other": "Berdin gainerako {n} izenekin"
+    },
     "forAll": "Aplikatu guztiei",
-    "step": "{at}/{n}",
-    "taken": "Helmugan badago dagoeneko",
     "sideNew": "Berria",
     "sideOld": "Dagoena",
     "newer": "berriagoa",
@@ -3182,7 +3188,6 @@
       "one": "{n} elementu",
       "other": "{n} elementu"
     },
-    "target": "Helburua: {dest}",
     "copied": "Kopiatuta: {what} → {to}",
     "moved": "Mugituta: {what} → {to}",
     "failed": "{label} ez da ondo atera: {error}",

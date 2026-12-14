@@ -1,0 +1,125 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type App, createApp, h, nextTick } from 'vue';
+import WindowHost from '@/core/WindowHost.vue';
+import { winStack } from '@/core/windows';
+import { houseName, type NameAsk } from './name';
+import { made } from './scenes';
+
+let app: App;
+const field = () => document.querySelector<HTMLInputElement>('.win-house--name input')!;
+const verb = () => [...document.querySelectorAll<HTMLButtonElement>('.glim-window button')].find((b) => b.textContent?.trim() === 'Anlegen')!;
+async function type(value: string) {
+  field().value = value;
+  field().dispatchEvent(new Event('input'));
+  await nextTick();
+}
+const open = async (more: Partial<NameAsk> = {}) => {
+  const run = vi.fn();
+  houseName({
+    head: 'Neuer Ordner', value: 'Neuer Ordner', art: (taken) => made('newfolder', taken), verb: 'Anlegen', g: 'IconFolderAdd',
+    taken: (name) => name === 'Rechnungen', takenText: 'Diesen Namen gibt es hier schon', run, ...more,
+  });
+  await nextTick();
+  return run;
+};
+
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
+  winStack.splice(0);
+  app = createApp({ render: () => h(WindowHost) });
+  app.mount(document.body.appendChild(document.createElement('div')));
+});
+afterEach(() => {
+  app.unmount();
+  document.body.innerHTML = '';
+  vi.unstubAllGlobals();
+});
+
+describe('a house name window', () => {
+  it('shows what it makes with the name on it as it is typed', async () => {
+    await open({ sub: '5 Objekte kommen gleich hinein.' });
+    expect(document.querySelector('.house-head')!.textContent?.trim()).toBe('Neuer Ordner');
+    expect(document.querySelector('.house-sub')!.textContent?.trim()).toBe('5 Objekte kommen gleich hinein.');
+    expect(document.querySelector('.house-stage svg')).not.toBeNull();
+    await type('Sommer');
+    expect(document.querySelector('.house-tag')!.textContent?.trim()).toBe('Sommer');
+  });
+
+  it('runs with the trimmed name once the verb is pressed', async () => {
+    const run = await open();
+    await type('  Sommer ');
+    verb().click();
+    await nextTick();
+    expect(run).toHaveBeenCalledWith('Sommer');
+    expect(winStack).toHaveLength(0);
+  });
+
+  it('takes the name on Enter in the field', async () => {
+    const run = await open();
+    await type('Sommer');
+    field().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await nextTick();
+    expect(run).toHaveBeenCalledWith('Sommer');
+  });
+
+  it('crosses a taken name out, says why at the field and holds the verb back', async () => {
+    const run = await open();
+    await type('Rechnungen');
+    expect(document.querySelector('.house-tag--bad')).not.toBeNull();
+    expect(document.querySelector('.house-stage [data-part="taken"]')).not.toBeNull();
+    expect(document.querySelector('[data-glim="FieldError"]')!.textContent?.trim()).toBe('Diesen Namen gibt es hier schon');
+    expect(verb().disabled).toBe(true);
+    field().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await nextTick();
+    expect(run).not.toHaveBeenCalled();
+    await type('Rechnungen 2026');
+    expect(verb().disabled).toBe(false);
+    expect(document.querySelector('.house-tag--bad')).toBeNull();
+  });
+
+  it('lets a rename keep the name the entry already has', async () => {
+    await open({ value: 'Rechnungen', old: 'Rechnungen' });
+    expect(verb().disabled).toBe(false);
+    expect(document.querySelector('.house-tag--bad')).toBeNull();
+  });
+
+  it('holds the verb back while the field is empty', async () => {
+    await open();
+    await type('   ');
+    expect(verb().disabled).toBe(true);
+  });
+
+  it('closes from the cross without running', async () => {
+    const run = await open();
+    document.querySelector<HTMLButtonElement>('.house-x')!.click();
+    await nextTick();
+    expect(run).not.toHaveBeenCalled();
+    expect(winStack).toHaveLength(0);
+  });
+});
+
+describe('the name field', () => {
+  const selected = async (value: string, stem?: boolean) => {
+    await open({ value, stem });
+    await new Promise((r) => setTimeout(r, 0));
+    return [field().selectionStart, field().selectionEnd];
+  };
+
+  it('starts with the whole name selected', async () => {
+    expect(await selected('Brief an Oma.odt')).toEqual([0, 16]);
+  });
+
+  it('selects the part before the extension when asked to', async () => {
+    expect(await selected('Citizen Vigilante (2026).mkv', true)).toEqual([0, 24]);
+  });
+
+  it('keeps a name without a real extension selected as a whole', async () => {
+    expect(await selected('Mr. Robot (2015)', true)).toEqual([0, 16]);
+  });
+
+  it('starts with the focus in the field', async () => {
+    await open();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.activeElement).toBe(field());
+  });
+});

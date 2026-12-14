@@ -27,6 +27,12 @@ beforeEach(() => {
 });
 
 describe('the conflict window', () => {
+  it('asks in a house window that weighs the two versions', () => {
+    void resolveConflicts([conflict('album.flac')], '/mnt/user/musik');
+    expect(top()).toMatchObject({ house: 'choice', title: 'Konflikte' });
+    expect(top().foot.some((f) => f.start !== undefined)).toBe(false);
+  });
+
   it('answers a single name with one of the buttons in its foot', async () => {
     const answer = resolveConflicts([conflict('album.flac')], '/mnt/user/musik');
     expect(buttons()).toEqual(['Abbrechen', 'Ersetzen', 'Überspringen', 'Beide behalten']);
@@ -100,32 +106,50 @@ describe('the body of the conflict window', () => {
     app = createApp(ConflictsBody, { conflicts, dest: '/mnt/user/filme', st: reactive({ at, all: false }), later });
     app.mount(document.body.appendChild(document.createElement('div')));
   };
+  const text = (sel: string) => document.querySelector(sel)?.textContent?.trim();
+  const folder = (key: string): JobConflict => ({ key, source: { path: '', dir: true, size: 0, entries: 12, mtime: '2026-04-16T13:18:00Z' }, target: { path: '', dir: true, size: 0, entries: 9, mtime: '2026-04-16T13:18:00Z' } });
 
-  it('shows the name it asks about and how far along it is', () => {
+  it('asks about one name and says where it goes and how far along it is', () => {
     mount([conflict('a.mkv'), conflict('b.mkv'), conflict('c.mkv')], 1);
-    expect(document.querySelector('.cf-name b')?.textContent).toBe('b.mkv');
-    expect(document.body.textContent).toContain('2 von 3');
-    expect(document.querySelectorAll('.cf-row')).toHaveLength(1);
+    expect(text('.house-head')).toBe('b.mkv gibt es im Ziel schon');
+    expect(text('.house-sub')).toBe('2 von 3 Namen. Ziel ist /mnt/user/filme. Was soll mit der Datei passieren?');
+    expect(text('.house-hint')).toBe('Ersetzen überschreibt die vorhandene Datei. Beide behalten legt die neue als b (1).mkv ab.');
   });
 
-  it('says what is wrong in a red badge beside the name, without a card or a tile around it', () => {
+  it('leaves the count out for a single name', () => {
     mount([conflict('a.mkv')], 0);
-    const badge = document.querySelector('.cf-name [data-glim="Badge"]');
-    expect(badge?.textContent?.trim()).toBe('Gibt es im Ziel schon');
-    expect(badge?.className).toMatch(/fail/);
-    expect(document.querySelector('[data-glim="SubCard"], [data-glim="GlyphTile"]')).toBeNull();
+    expect(text('.house-sub')).toBe('Ziel ist /mnt/user/filme. Was soll mit der Datei passieren?');
   });
 
-  it('offers Für alle übernehmen only while more than one name is left', () => {
-    mount([conflict('a.mkv'), conflict('b.mkv')], 0);
-    expect(document.querySelector('[role="checkbox"]')?.textContent).toContain('Für alle übernehmen');
+  it('says what Ersetzen does to a folder', () => {
+    mount([folder('album')], 0);
+    expect(text('.house-sub')).toBe('Ziel ist /mnt/user/filme. Was soll mit dem Ordner passieren?');
+    expect(text('.house-hint')).toBe('Ersetzen führt beide Ordner zusammen. Beide behalten legt den neuen als album (1) ab.');
+  });
+
+  it('puts the new and the existing version side by side and calls out the larger and the newer one', () => {
+    const c = conflict('a.mkv');
+    c.source = { ...c.source, size: 52_000_000, mtime: '2026-12-12T10:00:00Z' };
+    mount([c], 0);
+    const sides = [...document.querySelectorAll('.house-versus .house-side')];
+    expect(sides.map((s) => s.querySelector('b')?.textContent)).toEqual(['Neu', 'Vorhanden']);
+    expect([...sides[0]!.querySelectorAll('em')].map((e) => e.textContent?.trim())).toEqual(['größer', 'neuer']);
+    expect(sides[1]!.querySelectorAll('em')).toHaveLength(0);
+  });
+
+  it('offers to answer the rest the same way only while more than one name is left', () => {
+    mount([conflict('a.mkv'), conflict('b.mkv'), conflict('c.mkv')], 0);
+    expect(text('[data-glim="Toggle"]')).toBe('Für die übrigen 2 Namen genauso');
+    app!.unmount();
+    mount([conflict('a.mkv'), conflict('b.mkv'), conflict('c.mkv')], 1);
+    expect(text('[data-glim="Toggle"]')).toBe('Für den nächsten Namen genauso');
     app!.unmount();
     mount([conflict('a.mkv'), conflict('b.mkv')], 1);
-    expect(document.querySelector('[role="checkbox"]')).toBeNull();
+    expect(document.querySelector('[role="switch"]')).toBeNull();
   });
 
   it('offers Für alle übernehmen for the one name a running job asks about', () => {
     mount([conflict('a.mkv')], 0, true);
-    expect(document.querySelector('[role="checkbox"]')).not.toBeNull();
+    expect(text('[data-glim="Toggle"]')).toBe('Für alle übernehmen');
   });
 });

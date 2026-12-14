@@ -1,7 +1,7 @@
 {
   "launch": "Open",
-  "runTitle": "Start the program?",
-  "runText": "{name} is a program. Would you like to start it, or just have a look at it?",
+  "runAsk": "{name} is a program",
+  "runSub": "Would you like to start it, or just have a look?",
   "run": "Start",
   "show": "Look at it",
   "fmLabel": "Make it the default file manager",

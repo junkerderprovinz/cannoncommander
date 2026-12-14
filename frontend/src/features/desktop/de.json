@@ -1,7 +1,7 @@
 {
   "launch": "Öffnen",
-  "runTitle": "Programm starten?",
-  "runText": "{name} ist ein Programm. Möchtest du es starten oder lieber nur anschauen?",
+  "runAsk": "{name} ist ein Programm",
+  "runSub": "Magst du es starten oder nur anschauen?",
   "run": "Starten",
   "show": "Anschauen",
   "fmLabel": "Als Standard-Dateimanager festlegen",

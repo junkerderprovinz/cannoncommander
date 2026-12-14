@@ -162,6 +162,7 @@
 .house-side .win { color: var(--status-ok-text); }
 .house-side em { font-style: normal; font-weight: 650; }
 .house-photo { display: block; width: 100%; max-width: 11rem; height: auto; border-radius: 10px; }
+img.house-photo { aspect-ratio: 120 / 84; object-fit: cover; background: var(--stone-surface3); }
 .house-photo-sky { fill: color-mix(in oklab, var(--accent) 30%, var(--stone-surface)); }
 .house-photo-sun { fill: var(--accent); }
 .house-photo-hill { fill: color-mix(in oklab, var(--stone-text-muted) 70%, var(--stone-surface)); }

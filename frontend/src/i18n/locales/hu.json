@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Megnyitás",
-    "runTitle": "Elindítod a programot?",
-    "runText": "{name} egy program. Elindítanád, vagy csak megnéznéd?",
+    "runAsk": "{name} egy program",
+    "runSub": "Elindítod, vagy csak megnézed?",
     "run": "Indítás",
     "show": "Megnézem",
     "fmLabel": "Legyen az alapértelmezett fájlkezelő",
@@ -1823,7 +1823,6 @@
     "edit": "Szerkesztés",
     "newFile": "Új fájl",
     "newName": "Új fájl.txt",
-    "name": "Név",
     "create": "Létrehozás",
     "exists": "Ez a név itt már foglalt",
     "createFailed": "Sajnos nem sikerült létrehozni: {name}.",
@@ -1858,8 +1857,13 @@
     "conflict": "A fájl időközben megváltozott a szerveren. Az Ön változata még a szerkesztőben van, mentés előtt töltse be újra a fájlt.",
     "tooLong": "A fájl túl nagy a szerkesztőnek. Csak az elejét mutatja, ezért nem menti.",
     "readFailed": "Nem sikerült megnyitni: {name}.",
-    "askTitle": "Nincs mentve",
-    "askText": "A módosításai még nincsenek mentve: {name}.",
+    "unsavedOne": "{name} még nincs mentve",
+    "unsavedMany": {
+      "one": "{n} fájl még nincs mentve",
+      "other": "{n} fájl még nincs mentve"
+    },
+    "unsavedLose": "Ha elveted, a módosítások elvesznek.",
+    "sureDiscard": "Biztosan elveted?",
     "keepEditing": "Szerkesztés folytatása",
     "discard": "Elvetés",
     "tabList": "Megnyitott fájlok",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Csak egész szavak",
     "regex": "Reguláris kifejezés",
     "saveAll": "Összes mentése",
-    "askMany": {
-      "one": "Egy fájlban végzett módosításai még nincsenek mentve.",
-      "other": "{n} fájlban végzett módosításai még nincsenek mentve."
-    },
     "readOnly": "Csak olvasható",
     "readOnlyTip": "Ezt a fájlt csak olvasni tudja.",
     "onlyStart": "Csak az eleje",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} ide: {to}",
     "bigger": "nagyobb",
-    "size": "Méret",
-    "changed": "Módosítva",
     "to": "Cél",
     "linkWay": "Létrehozás kemény hivatkozásként",
     "linkTip": "A kemény hivatkozás ugyanannak a fájlnak egy második neve, és nem foglal helyet. Csak akkor működik, ha a forrás és a cél ugyanazon a lemezen vagy ugyanabban a Poolban van.",
@@ -3172,9 +3170,17 @@
       "newer": "Csak újabbra cserél"
     },
     "conflicts": "Ütközések",
+    "conflictAsk": "{name} már megvan a célhelyen",
+    "conflictStep": "Név: {at}/{n}.",
+    "conflictFile": "A cél: {dest}. Mi legyen a fájllal?",
+    "conflictDir": "A cél: {dest}. Mi legyen a mappával?",
+    "bothFile": "A „Csere” felülírja a meglévő fájlt. A „Mindkettő megtartása” {both} néven menti az újat.",
+    "bothDir": "A „Csere” egyesíti a két mappát. A „Mindkettő megtartása” {both} néven menti az újat.",
+    "forRest": {
+      "one": "Ugyanígy a következő {n} névnél",
+      "other": "Ugyanígy a maradék {n} névnél"
+    },
     "forAll": "Mindegyikre",
-    "step": "{at}/{n}",
-    "taken": "Már létezik a célban",
     "sideNew": "Új",
     "sideOld": "Meglévő",
     "newer": "újabb",
@@ -3182,7 +3188,6 @@
       "one": "{n} elem",
       "other": "{n} elem"
     },
-    "target": "Cél: {dest}",
     "copied": "Másolva: {what}, ide: {to}",
     "moved": "Áthelyezve: {what}, ide: {to}",
     "failed": "{label} nem sikerült: {error}",

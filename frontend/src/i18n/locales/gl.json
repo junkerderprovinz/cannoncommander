@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Abrir",
-    "runTitle": "Iniciar o programa?",
-    "runText": "{name} é un programa. Queres inicialo ou só botarlle unha ollada?",
+    "runAsk": "{name} é un programa",
+    "runSub": "Queres inicialo ou só botarlle unha ollada?",
     "run": "Iniciar",
     "show": "Botar unha ollada",
     "fmLabel": "Usar como xestor de ficheiros predeterminado",
@@ -1823,7 +1823,6 @@
     "edit": "Editar",
     "newFile": "Ficheiro novo",
     "newName": "Ficheiro novo.txt",
-    "name": "Nome",
     "create": "Crear",
     "exists": "Ese nome xa existe aquí",
     "createFailed": "Vaia, non se puido crear {name}.",
@@ -1858,8 +1857,13 @@
     "conflict": "O ficheiro cambiou mentres tanto no servidor. A túa versión segue no editor, recarga o ficheiro antes de gardar.",
     "tooLong": "O ficheiro é grande de máis para o editor. Só amosa o comezo e por iso non o garda.",
     "readFailed": "Non se puido abrir {name}.",
-    "askTitle": "Sen gardar",
-    "askText": "Os teus cambios en {name} aínda non están gardados.",
+    "unsavedOne": "{name} aínda non está gardado",
+    "unsavedMany": {
+      "one": "{n} ficheiro aínda non está gardado",
+      "other": "{n} ficheiros aínda non están gardados"
+    },
+    "unsavedLose": "Se os descartas, perderás os cambios.",
+    "sureDiscard": "Seguro que queres descartar?",
     "keepEditing": "Seguir editando",
     "discard": "Descartar",
     "tabList": "Ficheiros abertos",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Só palabras completas",
     "regex": "Expresión regular",
     "saveAll": "Gardar todo",
-    "askMany": {
-      "one": "Os teus cambios nun ficheiro aínda non están gardados.",
-      "other": "Os teus cambios en {n} ficheiros aínda non están gardados."
-    },
     "readOnly": "Só lectura",
     "readOnlyTip": "Este ficheiro só o podes ler.",
     "onlyStart": "Só o comezo",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} a {to}",
     "bigger": "máis grande",
-    "size": "Tamaño",
-    "changed": "Modificado",
     "to": "A",
     "linkWay": "Crear como ligazón dura",
     "linkTip": "Unha ligazón dura é un segundo nome para o mesmo ficheiro e non ocupa espazo. Só funciona se a orixe e o destino están no mesmo disco ou no mesmo Pool.",
@@ -3172,9 +3170,17 @@
       "newer": "Substituír só os máis novos"
     },
     "conflicts": "Conflitos",
+    "conflictAsk": "{name} xa existe no destino",
+    "conflictStep": "Nome {at} de {n}.",
+    "conflictFile": "O destino é {dest}. Que queres facer co ficheiro?",
+    "conflictDir": "O destino é {dest}. Que queres facer co cartafol?",
+    "bothFile": "«Substituír» sobrescribe o ficheiro que xa está. «Manter os dous» garda o novo como {both}.",
+    "bothDir": "«Substituír» xunta os dous cartafoles. «Manter os dous» garda o novo como {both}.",
+    "forRest": {
+      "one": "O mesmo para {n} nome máis",
+      "other": "O mesmo para os {n} nomes restantes"
+    },
     "forAll": "Aplicar a todos",
-    "step": "{at} de {n}",
-    "taken": "Xa existe no destino",
     "sideNew": "Novo",
     "sideOld": "Existente",
     "newer": "máis novo",
@@ -3182,7 +3188,6 @@
       "one": "{n} elemento",
       "other": "{n} elementos"
     },
-    "target": "Destino: {dest}",
     "copied": "Copiado: {what} a {to}",
     "moved": "Movido: {what} a {to}",
     "failed": "{label} non funcionou: {error}",

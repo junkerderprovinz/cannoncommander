@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Ava",
-    "runTitle": "Kas käivitada programm?",
-    "runText": "{name} on programm. Kas soovid selle käivitada või lihtsalt vaadata?",
+    "runAsk": "{name} on programm",
+    "runSub": "Kas soovid selle käivitada või ainult vaadata?",
     "run": "Käivita",
     "show": "Vaata",
     "fmLabel": "Määra vaikimisi failihalduriks",
@@ -1823,7 +1823,6 @@
     "edit": "Muuda",
     "newFile": "Uus fail",
     "newName": "Uus fail.txt",
-    "name": "Nimi",
     "create": "Loo",
     "exists": "See nimi on siin juba olemas",
     "createFailed": "Faili {name} ei õnnestunud kahjuks luua.",
@@ -1858,8 +1857,13 @@
     "conflict": "Fail on vahepeal serveris muutunud. Sinu versioon on endiselt redaktoris, seega laadi fail enne salvestamist uuesti.",
     "tooLong": "Fail on redaktori jaoks liiga suur. See näitab ainult algust ega salvesta seda seetõttu.",
     "readFailed": "Faili {name} ei õnnestunud avada.",
-    "askTitle": "Salvestamata",
-    "askText": "Sinu muudatused failis {name} pole veel salvestatud.",
+    "unsavedOne": "{name} pole veel salvestatud",
+    "unsavedMany": {
+      "one": "{n} fail pole veel salvestatud",
+      "other": "{n} faili pole veel salvestatud"
+    },
+    "unsavedLose": "Kui muudatustest loobud, lähevad need kaotsi.",
+    "sureDiscard": "Kas tõesti loobuda?",
     "keepEditing": "Jätka muutmist",
     "discard": "Loobu",
     "tabList": "Avatud failid",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Ainult terved sõnad",
     "regex": "Regulaaravaldis",
     "saveAll": "Salvesta kõik",
-    "askMany": {
-      "one": "Sinu muudatused ühes failis pole veel salvestatud.",
-      "other": "Sinu muudatused {n} failis pole veel salvestatud."
-    },
     "readOnly": "Kirjutuskaitstud",
     "readOnlyTip": "Seda faili saad ainult lugeda.",
     "onlyStart": "Ainult algus",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} kausta {to}",
     "bigger": "suurem",
-    "size": "Suurus",
-    "changed": "Muudetud",
     "to": "Sihtkoht",
     "linkWay": "Loo kõva lingina",
     "linkTip": "Kõva link on sama faili teine nimi ega võta ruumi. See töötab ainult siis, kui allikas ja sihtkoht on samal kettal või samas Poolis.",
@@ -3172,9 +3170,17 @@
       "newer": "Asenda ainult uuemad"
     },
     "conflicts": "Konfliktid",
+    "conflictAsk": "{name} on sihtkohas juba olemas",
+    "conflictStep": "Nimi {at}/{n}.",
+    "conflictFile": "Sihtkoht on {dest}. Mis failiga teha?",
+    "conflictDir": "Sihtkoht on {dest}. Mis kaustaga teha?",
+    "bothFile": "„Asenda“ kirjutab olemasoleva faili üle. „Hoia mõlemad“ salvestab uue nimega {both}.",
+    "bothDir": "„Asenda“ ühendab kaks kausta. „Hoia mõlemad“ salvestab uue nimega {both}.",
+    "forRest": {
+      "one": "Sama ka {n} järgmise nime puhul",
+      "other": "Sama ka ülejäänud {n} nime puhul"
+    },
     "forAll": "Kasuta kõigile",
-    "step": "{at}/{n}",
-    "taken": "Sihtkohas juba olemas",
     "sideNew": "Uus",
     "sideOld": "Olemasolev",
     "newer": "uuem",
@@ -3182,7 +3188,6 @@
       "one": "{n} üksus",
       "other": "{n} üksust"
     },
-    "target": "Sihtkoht: {dest}",
     "copied": "Kopeeritud: {what} → {to}",
     "moved": "Teisaldatud: {what} → {to}",
     "failed": "{label} ebaõnnestus: {error}",

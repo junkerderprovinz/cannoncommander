@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Åpne",
-    "runTitle": "Starte programmet?",
-    "runText": "{name} er et program. Vil du starte det eller bare se på det?",
+    "runAsk": "{name} er et program",
+    "runSub": "Vil du starte det eller bare se på det?",
     "run": "Start",
     "show": "Se på det",
     "fmLabel": "Gjør til standard filbehandler",
@@ -1823,7 +1823,6 @@
     "edit": "Rediger",
     "newFile": "Ny fil",
     "newName": "Ny fil.txt",
-    "name": "Navn",
     "create": "Opprett",
     "exists": "Det navnet finnes allerede her",
     "createFailed": "{name} kunne dessverre ikke opprettes.",
@@ -1858,8 +1857,13 @@
     "conflict": "Filen er endret på serveren i mellomtiden. Versjonen din ligger fortsatt i redigeringsprogrammet, så last inn filen på nytt før du lagrer.",
     "tooLong": "Filen er for stor for redigeringsprogrammet. Det viser bare begynnelsen og lagrer den derfor ikke.",
     "readFailed": "{name} kunne ikke åpnes.",
-    "askTitle": "Ikke lagret",
-    "askText": "Endringene dine i {name} er ikke lagret ennå.",
+    "unsavedOne": "{name} er ikke lagret ennå",
+    "unsavedMany": {
+      "one": "{n} fil er ikke lagret ennå",
+      "other": "{n} filer er ikke lagret ennå"
+    },
+    "unsavedLose": "Endringene dine går tapt hvis du forkaster dem.",
+    "sureDiscard": "Vil du virkelig forkaste?",
     "keepEditing": "Fortsett å redigere",
     "discard": "Forkast",
     "tabList": "Åpne filer",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Bare hele ord",
     "regex": "Regulært uttrykk",
     "saveAll": "Lagre alle",
-    "askMany": {
-      "one": "Endringene dine i én fil er ikke lagret ennå.",
-      "other": "Endringene dine i {n} filer er ikke lagret ennå."
-    },
     "readOnly": "Skrivebeskyttet",
     "readOnlyTip": "Denne filen kan du bare lese.",
     "onlyStart": "Bare begynnelsen",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} til {to}",
     "bigger": "større",
-    "size": "Størrelse",
-    "changed": "Endret",
     "to": "Til",
     "linkWay": "Opprett som hard lenke",
     "linkTip": "En hard lenke er et andre navn for den samme filen og tar ingen plass. Det fungerer bare når kilde og mål ligger på samme disk eller i samme pool.",
@@ -3172,9 +3170,17 @@
       "newer": "Erstatt bare nyere"
     },
     "conflicts": "Konflikter",
+    "conflictAsk": "{name} finnes allerede i målet",
+    "conflictStep": "Navn {at} av {n}.",
+    "conflictFile": "Målet er {dest}. Hva skal skje med filen?",
+    "conflictDir": "Målet er {dest}. Hva skal skje med mappen?",
+    "bothFile": "«Erstatt» overskriver filen som ligger der. «Behold begge» lagrer den nye som {both}.",
+    "bothDir": "«Erstatt» slår sammen de to mappene. «Behold begge» lagrer den nye som {both}.",
+    "forRest": {
+      "one": "Det samme for {n} navn til",
+      "other": "Det samme for de {n} andre navnene"
+    },
     "forAll": "Bruk for alle",
-    "step": "{at} av {n}",
-    "taken": "Finnes allerede i målet",
     "sideNew": "Ny",
     "sideOld": "Eksisterende",
     "newer": "nyere",
@@ -3182,7 +3188,6 @@
       "one": "{n} element",
       "other": "{n} elementer"
     },
-    "target": "Mål: {dest}",
     "copied": "Kopiert: {what} til {to}",
     "moved": "Flyttet: {what} til {to}",
     "failed": "{label} mislyktes: {error}",

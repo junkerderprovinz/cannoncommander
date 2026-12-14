@@ -1504,8 +1504,8 @@
   },
   "desktop": {
     "launch": "Buka",
-    "runTitle": "Mulakan program?",
-    "runText": "{name} ialah program. Mahu memulakannya atau hanya melihatnya?",
+    "runAsk": "{name} ialah program",
+    "runSub": "Mahu jalankan atau lihat sahaja?",
     "run": "Mulakan",
     "show": "Lihat",
     "fmLabel": "Jadikan pengurus fail lalai",
@@ -1759,7 +1759,6 @@
     "edit": "Sunting",
     "newFile": "Fail baharu",
     "newName": "Fail baharu.txt",
-    "name": "Nama",
     "create": "Cipta",
     "exists": "Nama ini sudah ada di sini",
     "createFailed": "Maaf, {name} tidak dapat dicipta.",
@@ -1792,8 +1791,12 @@
     "conflict": "Fail ini telah berubah pada pelayan sementara itu. Versi anda masih ada dalam editor, jadi muat semula fail sebelum menyimpan.",
     "tooLong": "Fail ini terlalu besar untuk editor. Editor hanya menunjukkan bahagian awalnya dan oleh itu tidak akan menyimpannya.",
     "readFailed": "{name} tidak dapat dibuka.",
-    "askTitle": "Belum disimpan",
-    "askText": "Perubahan anda pada {name} belum disimpan.",
+    "unsavedOne": "{name} belum disimpan",
+    "unsavedMany": {
+      "other": "{n} fail belum disimpan"
+    },
+    "unsavedLose": "Perubahan anda akan hilang jika dibuang.",
+    "sureDiscard": "Betul-betul buang?",
     "keepEditing": "Teruskan menyunting",
     "discard": "Buang",
     "tabList": "Fail terbuka",
@@ -1806,9 +1809,6 @@
     "wholeWord": "Perkataan penuh sahaja",
     "regex": "Ungkapan nalar",
     "saveAll": "Simpan semua",
-    "askMany": {
-      "other": "Perubahan anda pada {n} fail belum disimpan."
-    },
     "readOnly": "Baca sahaja",
     "readOnlyTip": "Anda hanya boleh membaca fail ini.",
     "onlyStart": "Bahagian awal sahaja",
@@ -3051,8 +3051,6 @@
     },
     "into": "{what} · {size} ke {to}",
     "bigger": "lebih besar",
-    "size": "Saiz",
-    "changed": "Diubah",
     "to": "Ke",
     "linkWay": "Cipta sebagai pautan keras",
     "linkTip": "Pautan keras ialah nama kedua bagi fail yang sama dan tidak menggunakan ruang. Ini hanya boleh jika sumber dan destinasi berada pada cakera yang sama atau dalam Pool yang sama.",
@@ -3073,16 +3071,22 @@
       "newer": "Ganti yang lebih baharu sahaja"
     },
     "conflicts": "Percanggahan",
+    "conflictAsk": "{name} sudah ada di sasaran",
+    "conflictStep": "Nama {at} daripada {n}.",
+    "conflictFile": "Sasarannya {dest}. Apa yang patut dibuat dengan fail ini?",
+    "conflictDir": "Sasarannya {dest}. Apa yang patut dibuat dengan folder ini?",
+    "bothFile": "\"Ganti\" menulis ganti fail yang sedia ada. \"Simpan kedua-duanya\" menyimpan yang baharu sebagai {both}.",
+    "bothDir": "\"Ganti\" menggabungkan kedua-dua folder. \"Simpan kedua-duanya\" menyimpan yang baharu sebagai {both}.",
+    "forRest": {
+      "other": "Sama untuk {n} nama yang tinggal"
+    },
     "forAll": "Guna untuk semua",
-    "step": "{at} daripada {n}",
-    "taken": "Sudah ada di destinasi",
     "sideNew": "Baharu",
     "sideOld": "Sedia ada",
     "newer": "lebih baharu",
     "entries": {
       "other": "{n} item"
     },
-    "target": "Destinasi: {dest}",
     "copied": "Disalin: {what} ke {to}",
     "moved": "Dialihkan: {what} ke {to}",
     "failed": "{label} gagal: {error}",

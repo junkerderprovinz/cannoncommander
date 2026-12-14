@@ -8,9 +8,9 @@ import { useJobs } from '@/stores/jobs';
 import ConflictsBody from './ConflictsBody.vue';
 import { CHOICES, pick } from './rules';
 
-// One name at a time: a button in the foot answers it and goes on to the next. With Für alle übernehmen ticked, the
+// One name at a time: a button in the foot answers it and goes on to the next. With the switch for the rest on, the
 // button answers every name left, and Nur Neuere ersetzen joins the buttons. A running job may still meet names
-// later, so it offers the box for its only one too. A move offers Ersetzen first, since what is moved usually comes
+// later, so it offers the switch for its only one too. A move offers Ersetzen first, since what is moved usually comes
 // to take the place of what is there.
 function conflictWindow(conflicts: JobConflict[], dest: string, kind: string, onAnswer: (choice: Record<string, Choice>, all: Choice | null) => void, onLeave: () => void, later = false) {
   const first: Choice = kind === 'move' ? 'replace' : 'both';
@@ -29,12 +29,12 @@ function conflictWindow(conflicts: JobConflict[], dest: string, kind: string, on
   }
   const button = ([v, label, g]: readonly [Choice, string, string]): FootButton => ({ label, g, primary: v === first, run: () => answer(v) });
   const foot = (): FootButton[] => [
-    { start: t('transfer.target', { dest }) }, cancelBtn(),
+    cancelBtn(),
     ...(forAll() ? [button(['newer', t('transfer.choice.newer'), 'IconUpdate'])] : []),
     ...CHOICES().map(button),
   ];
   const w = win({
-    title: t('transfer.conflicts'), wide: true, cls: 'cf-win', body: ConflictsBody, props: { conflicts, dest, st, later }, foot: foot(),
+    title: t('transfer.conflicts'), house: 'choice', cls: 'cf-win', body: ConflictsBody, props: { conflicts, dest, st, later }, foot: foot(),
     onClose: () => { if (!answered) onLeave(); },
   });
   watch(() => [st.at, st.all], () => { w.foot = foot(); }, { flush: 'sync' });

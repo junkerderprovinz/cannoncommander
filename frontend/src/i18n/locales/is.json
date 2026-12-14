@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Opna",
-    "runTitle": "Ræsa forritið?",
-    "runText": "{name} er forrit. Viltu ræsa það eða bara skoða það?",
+    "runAsk": "{name} er forrit",
+    "runSub": "Viltu ræsa það eða bara skoða?",
     "run": "Ræsa",
     "show": "Skoða",
     "fmLabel": "Gera að sjálfgefnum skráastjóra",
@@ -1823,7 +1823,6 @@
     "edit": "Breyta",
     "newFile": "Ný skrá",
     "newName": "Ný skrá.txt",
-    "name": "Heiti",
     "create": "Búa til",
     "exists": "Þetta heiti er þegar til hér",
     "createFailed": "Því miður tókst ekki að búa til {name}.",
@@ -1858,8 +1857,13 @@
     "conflict": "Skránni hefur verið breytt á þjóninum í millitíðinni. Þín útgáfa er enn í ritlinum, svo endurhlaðaðu skránni áður en þú vistar.",
     "tooLong": "Skráin er of stór fyrir ritilinn. Hann sýnir aðeins upphafið og vistar hana því ekki.",
     "readFailed": "Ekki tókst að opna {name}.",
-    "askTitle": "Ekki vistað",
-    "askText": "Breytingarnar þínar á {name} hafa ekki verið vistaðar enn.",
+    "unsavedOne": "{name} hefur ekki verið vistað enn",
+    "unsavedMany": {
+      "one": "{n} skrá hefur ekki verið vistuð enn",
+      "other": "{n} skrár hafa ekki verið vistaðar enn"
+    },
+    "unsavedLose": "Breytingarnar tapast ef þú hendir þeim.",
+    "sureDiscard": "Viltu örugglega henda?",
     "keepEditing": "Halda áfram að breyta",
     "discard": "Henda",
     "tabList": "Opnar skrár",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Aðeins heil orð",
     "regex": "Regluleg segð",
     "saveAll": "Vista allt",
-    "askMany": {
-      "one": "Breytingarnar þínar á {n} skrá hafa ekki verið vistaðar enn.",
-      "other": "Breytingarnar þínar á {n} skrám hafa ekki verið vistaðar enn."
-    },
     "readOnly": "Aðeins lestur",
     "readOnlyTip": "Þú getur aðeins lesið þessa skrá.",
     "onlyStart": "Aðeins upphafið",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} í {to}",
     "bigger": "stærra",
-    "size": "Stærð",
-    "changed": "Breytt",
     "to": "Í",
     "linkWay": "Búa til harðan tengil",
     "linkTip": "Harður tengill er annað heiti fyrir sömu skrá og tekur ekkert pláss. Það virkar aðeins þegar uppruni og áfangastaður eru á sama diski eða í sama Pool.",
@@ -3172,9 +3170,17 @@
       "newer": "Skipta aðeins út nýrri"
     },
     "conflicts": "Árekstrar",
+    "conflictAsk": "{name} er þegar til á áfangastaðnum",
+    "conflictStep": "Nafn {at} af {n}.",
+    "conflictFile": "Áfangastaðurinn er {dest}. Hvað á að gera við skrána?",
+    "conflictDir": "Áfangastaðurinn er {dest}. Hvað á að gera við möppuna?",
+    "bothFile": "„Skipta út“ skrifar yfir skrána sem er þar. „Halda báðum“ vistar þá nýju sem {both}.",
+    "bothDir": "„Skipta út“ sameinar möppurnar tvær. „Halda báðum“ vistar þá nýju sem {both}.",
+    "forRest": {
+      "one": "Eins fyrir {n} nafn í viðbót",
+      "other": "Eins fyrir hin {n} nöfnin"
+    },
     "forAll": "Nota fyrir allt",
-    "step": "{at} af {n}",
-    "taken": "Er þegar til í markinu",
     "sideNew": "Nýtt",
     "sideOld": "Fyrir",
     "newer": "nýrra",
@@ -3182,7 +3188,6 @@
       "one": "{n} atriði",
       "other": "{n} atriði"
     },
-    "target": "Áfangastaður: {dest}",
     "copied": "Afritað: {what} í {to}",
     "moved": "Fært: {what} í {to}",
     "failed": "{label} tókst ekki: {error}",

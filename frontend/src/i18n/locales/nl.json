@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Openen",
-    "runTitle": "Programma starten?",
-    "runText": "{name} is een programma. Wil je het starten of er alleen even naar kijken?",
+    "runAsk": "{name} is een programma",
+    "runSub": "Wil je het starten of alleen bekijken?",
     "run": "Starten",
     "show": "Bekijken",
     "fmLabel": "Instellen als standaard bestandsbeheerder",
@@ -1823,7 +1823,6 @@
     "edit": "Bewerken",
     "newFile": "Nieuw bestand",
     "newName": "Nieuw bestand.txt",
-    "name": "Naam",
     "create": "Aanmaken",
     "exists": "Deze naam bestaat hier al",
     "createFailed": "{name} kon helaas niet worden aangemaakt.",
@@ -1858,8 +1857,13 @@
     "conflict": "Het bestand is intussen op de server gewijzigd. Jouw versie staat nog in de editor, laad het bestand opnieuw voordat je opslaat.",
     "tooLong": "Het bestand is te groot voor de editor. Die toont alleen het begin en slaat het daarom niet op.",
     "readFailed": "{name} kon niet worden geopend.",
-    "askTitle": "Niet opgeslagen",
-    "askText": "Je wijzigingen aan {name} zijn nog niet opgeslagen.",
+    "unsavedOne": "{name} is nog niet opgeslagen",
+    "unsavedMany": {
+      "one": "{n} bestand is nog niet opgeslagen",
+      "other": "{n} bestanden zijn nog niet opgeslagen"
+    },
+    "unsavedLose": "Je wijzigingen gaan verloren als je ze weggooit.",
+    "sureDiscard": "Echt weggooien?",
     "keepEditing": "Verder bewerken",
     "discard": "Weggooien",
     "tabList": "Geopende bestanden",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Alleen hele woorden",
     "regex": "Reguliere expressie",
     "saveAll": "Alles opslaan",
-    "askMany": {
-      "one": "Je wijzigingen aan één bestand zijn nog niet opgeslagen.",
-      "other": "Je wijzigingen aan {n} bestanden zijn nog niet opgeslagen."
-    },
     "readOnly": "Alleen-lezen",
     "readOnlyTip": "Dit bestand kun je alleen lezen.",
     "onlyStart": "Alleen het begin",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} naar {to}",
     "bigger": "groter",
-    "size": "Grootte",
-    "changed": "Gewijzigd",
     "to": "Naar",
     "linkWay": "Als harde koppeling aanmaken",
     "linkTip": "Een harde koppeling is een tweede naam voor hetzelfde bestand en neemt geen ruimte in. Dat werkt alleen als bron en doel op dezelfde schijf of in dezelfde Pool staan.",
@@ -3172,9 +3170,17 @@
       "newer": "Alleen nieuwere vervangen"
     },
     "conflicts": "Conflicten",
+    "conflictAsk": "{name} bestaat al in het doel",
+    "conflictStep": "Naam {at} van {n}.",
+    "conflictFile": "Het doel is {dest}. Wat moet er met het bestand gebeuren?",
+    "conflictDir": "Het doel is {dest}. Wat moet er met de map gebeuren?",
+    "bothFile": "‘Vervangen’ overschrijft het bestaande bestand. ‘Allebei houden’ slaat het nieuwe op als {both}.",
+    "bothDir": "‘Vervangen’ voegt de twee mappen samen. ‘Allebei houden’ slaat de nieuwe op als {both}.",
+    "forRest": {
+      "one": "Hetzelfde voor nog {n} naam",
+      "other": "Hetzelfde voor de overige {n} namen"
+    },
     "forAll": "Voor alle gebruiken",
-    "step": "{at} van {n}",
-    "taken": "Bestaat al in het doel",
     "sideNew": "Nieuw",
     "sideOld": "Bestaand",
     "newer": "nieuwer",
@@ -3182,7 +3188,6 @@
       "one": "{n} item",
       "other": "{n} items"
     },
-    "target": "Doel: {dest}",
     "copied": "Gekopieerd: {what} naar {to}",
     "moved": "Verplaatst: {what} naar {to}",
     "failed": "{label} is niet gelukt: {error}",

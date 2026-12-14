@@ -1,10 +1,8 @@
 // Neuer Ordner (F7), Neue Datei (Umschalt+F4) and Umbenennen (F2). The server keeps each as an undo step, so Strg+Z
 // takes it back without a toast asking first.
-import { reactive } from 'vue';
 import { type FsChanged, ops } from '@/api/ops';
 import { action, actions, run } from '@/core/actions';
 import { toast } from '@/core/toast';
-import { cancelBtn, win } from '@/core/windows';
 import { isDrive, panelPlace, renameDrive } from '@/files/driveNames';
 import { onInlineSave, startInline } from '@/files/inline';
 import { join } from '@/files/paths';
@@ -15,7 +13,8 @@ import { useJobs } from '@/stores/jobs';
 import { jobError } from '@/features/jobs/label';
 import { undoAct } from '@/features/undo/act';
 import { freeName, namesIn, reveal } from '@/ui/tools';
-import NameBody from './NameBody.vue';
+import { houseName } from '@/ui/house/name';
+import { made } from '@/ui/house/scenes';
 
 // A duplicate sits next to its original under a free "Kopie" name, as on a Mac.
 export function copyName(name: string, taken: Set<string>, word: string) {
@@ -47,20 +46,16 @@ async function renameInline(folder: string, from: string, to: string, panel: num
 // The row shows the field only where the entry is drawn as a row of its own, not in the column view.
 const drawnRow = (panel: number, idx: number) => !!document.querySelector(`.panel[data-panel="${panel}"] .list:not(.view-columns) > .row[data-idx="${idx}"] .t`);
 
-function nameWindow(title: string, value: string, verb: string, glyph: string, stem: boolean, apply: (name: string) => Promise<FsChanged | void>, old?: string, hint?: string, field?: string) {
+function nameWindow(pic: string, title: string, value: string, verb: string, glyph: string, stem: boolean, apply: (name: string) => Promise<FsChanged | void>, old?: string, hint?: string, field?: string) {
   const F = usePanels(), listing = useListing(), folder = F.T().path, panel = F.active;
-  const taken = (name: string) => !!listing.lists.get(folder)?.items.some((k) => k.name === name);
-  const st = reactive({ name: value });
-  win({
-    title, body: NameBody, props: { st, hint, field, stem },
-    foot: [cancelBtn(), { label: verb, g: glyph, primary: true, run: () => {
-      const name = st.name.trim();
-      if (!name) return false;
-      if (name !== old && taken(name)) { toast(t('names.taken'), 'warn'); return false; }
-      if (name === old) return true;
+  houseName({
+    head: title, sub: hint, value, old, stem, field, verb, g: glyph, takenText: t('names.taken'),
+    art: (taken) => made(pic, taken, !stem),
+    taken: (name) => !!listing.lists.get(folder)?.items.some((k) => k.name === name),
+    run: (name) => {
+      if (name === old) return;
       apply(name).then(() => follow(folder, panel, name), (e) => toast(e.message, 'warn'));
-      return true;
-    } }],
+    },
   });
 }
 
@@ -71,20 +66,20 @@ export default function setup() {
 
   action('newFolder', { label: tl('names.newFolder'), g: 'IconFolderAdd', key: 'F7', needs: 'writable', run: () => {
     const folder = here();
-    nameWindow(t('names.newFolder'), t('names.newFolder'), t('names.create'), 'IconFolderAdd', false, (name) => ops.mkdir(join(folder, name)));
+    nameWindow('newfolder', t('names.newFolder'), t('names.newFolder'), t('names.create'), 'IconFolderAdd', false, (name) => ops.mkdir(join(folder, name)));
   } });
   // The editor brings its own Neue Datei, which opens the file right away; this one only makes it.
   if (!actions.newFile) {
     action('newFile', { label: tl('names.newFile'), g: 'IconFileText', key: 'Shift+F4', needs: 'writable', run: () => {
       const folder = here();
-      nameWindow(t('names.newFile'), t('names.newFileName'), t('names.create'), 'IconFileText', true, (name) => ops.touch(join(folder, name)));
+      nameWindow('newfile', t('names.newFile'), t('names.newFileName'), t('names.create'), 'IconFileText', true, (name) => ops.touch(join(folder, name)));
     } });
   }
   action('folderWithSel', { label: tl('names.folderWithSel'), g: 'IconFolderAdd', key: 'Shift+F7', needs: ['sel', 'writable'], run: () => {
     const folder = here(), picked = F.sel().filter((k) => !k.at || k.at === folder);
     if (!picked.length) return toast(t('names.onlyHere'), 'warn');
     const hint = plural(picked.length, 'names.goIn');
-    return nameWindow(t('names.folderWithSel'), freeName(namesIn(folder), t('names.newFolder')), t('names.create'), 'IconFolderAdd', false, async (name) => {
+    return nameWindow('withsel', t('names.folderWithSel'), freeName(namesIn(folder), t('names.newFolder')), t('names.create'), 'IconFolderAdd', false, async (name) => {
       const box = join(folder, name);
       F.T().marked = new Set();
       const job = await useJobs().start({ kind: 'move', params: { sources: picked.map((k) => join(folder, k.name)), dest: box, rule: 'skip', newFolder: true } });
@@ -118,6 +113,6 @@ export default function setup() {
     const k = sel[0]!, folder = k.at || here(), idx = F.entries().indexOf(k);
     if (isDrive(join(folder, k.name))) return renameDrive(join(folder, k.name), panelPlace(F.active));
     if (drawnRow(F.active, idx)) return startInline(F.active, folder, k.name);
-    return nameWindow(t('names.rename'), k.name, t('names.rename'), 'IconPencil', !k.dir, (name) => ops.rename(join(folder, k.name), name), k.name);
+    return nameWindow('rename', t('names.rename'), k.name, t('names.rename'), 'IconPencil', !k.dir, (name) => ops.rename(join(folder, k.name), name), k.name);
   } });
 }

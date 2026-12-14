@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Åbn",
-    "runTitle": "Start programmet?",
-    "runText": "{name} er et program. Vil du starte det eller bare kigge på det?",
+    "runAsk": "{name} er et program",
+    "runSub": "Vil du starte det eller bare kigge på det?",
     "run": "Start",
     "show": "Kig på det",
     "fmLabel": "Gør til standard-filhåndtering",
@@ -1823,7 +1823,6 @@
     "edit": "Redigér",
     "newFile": "Ny fil",
     "newName": "Ny fil.txt",
-    "name": "Navn",
     "create": "Opret",
     "exists": "Det navn findes allerede her",
     "createFailed": "{name} kunne desværre ikke oprettes.",
@@ -1858,8 +1857,13 @@
     "conflict": "Filen er ændret på serveren i mellemtiden. Din version er stadig i editoren, så genindlæs filen, før du gemmer.",
     "tooLong": "Filen er for stor til editoren. Den viser kun begyndelsen og gemmer den derfor ikke.",
     "readFailed": "{name} kunne ikke åbnes.",
-    "askTitle": "Ikke gemt",
-    "askText": "Dine ændringer i {name} er ikke gemt endnu.",
+    "unsavedOne": "{name} er ikke gemt endnu",
+    "unsavedMany": {
+      "one": "{n} fil er ikke gemt endnu",
+      "other": "{n} filer er ikke gemt endnu"
+    },
+    "unsavedLose": "Dine ændringer går tabt, hvis du kasserer dem.",
+    "sureDiscard": "Vil du virkelig kassere?",
     "keepEditing": "Redigér videre",
     "discard": "Kassér",
     "tabList": "Åbne filer",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Kun hele ord",
     "regex": "Regulært udtryk",
     "saveAll": "Gem alle",
-    "askMany": {
-      "one": "Dine ændringer i en fil er ikke gemt endnu.",
-      "other": "Dine ændringer i {n} filer er ikke gemt endnu."
-    },
     "readOnly": "Skrivebeskyttet",
     "readOnlyTip": "Denne fil kan du kun læse.",
     "onlyStart": "Kun begyndelsen",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} til {to}",
     "bigger": "større",
-    "size": "Størrelse",
-    "changed": "Ændret",
     "to": "Til",
     "linkWay": "Opret som hårdt link",
     "linkTip": "Et hårdt link er et andet navn for den samme fil og fylder ingenting. Det virker kun, når kilde og mål ligger på samme disk eller i samme Pool.",
@@ -3172,9 +3170,17 @@
       "newer": "Erstat kun nyere"
     },
     "conflicts": "Konflikter",
+    "conflictAsk": "{name} findes allerede i målet",
+    "conflictStep": "Navn {at} af {n}.",
+    "conflictFile": "Målet er {dest}. Hvad skal der ske med filen?",
+    "conflictDir": "Målet er {dest}. Hvad skal der ske med mappen?",
+    "bothFile": "»Erstat« overskriver den fil, der ligger der. »Behold begge« gemmer den nye som {both}.",
+    "bothDir": "»Erstat« fletter de to mapper sammen. »Behold begge« gemmer den nye som {both}.",
+    "forRest": {
+      "one": "Det samme for {n} navn mere",
+      "other": "Det samme for de {n} andre navne"
+    },
     "forAll": "Brug for alle",
-    "step": "{at} af {n}",
-    "taken": "Findes allerede i målet",
     "sideNew": "Ny",
     "sideOld": "Eksisterende",
     "newer": "nyere",
@@ -3182,7 +3188,6 @@
       "one": "{n} element",
       "other": "{n} elementer"
     },
-    "target": "Mål: {dest}",
     "copied": "Kopieret: {what} til {to}",
     "moved": "Flyttet: {what} til {to}",
     "failed": "{label} lykkedes ikke: {error}",

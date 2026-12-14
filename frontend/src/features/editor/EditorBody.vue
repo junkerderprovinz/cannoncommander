@@ -14,7 +14,7 @@ import { prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { win, type WinEntry } from '@/core/windows';
 import { editable, type FileNode, joinPath } from '@/features/viewer/kinds';
-import { esc, glyphSvg, md } from '@/features/viewer/markdown';
+import { md } from '@/features/viewer/markdown';
 import { winKeys } from '@/features/viewer/winkeys';
 import { byName, plural, t } from '@/i18n';
 import { useListing } from '@/stores/listing';
@@ -27,6 +27,7 @@ import { detect } from './languages';
 import { actionId, commandOf, setEditorHost } from './session';
 import { opts } from './state';
 import StatusBar from './StatusBar.vue';
+import { askUnsaved } from './unsaved';
 
 const props = defineProps<{ docs: Doc[]; close?: () => void; win?: WinEntry }>();
 
@@ -229,15 +230,10 @@ async function saveAll(list: Doc[]) {
 }
 
 function ask(list: Doc[], then: () => void) {
-  const what = list.length === 1 ? t('editor.askText', { name: `<b>${esc(list[0]!.name)}</b>` }) : plural(list.length, 'editor.askMany');
-  win({
-    title: t('editor.askTitle'),
-    body: `<div class="glim-subcard"><div class="ce-ask">${glyphSvg('IconWarning')}<span>${what}</span></div></div>`,
-    foot: [
-      { label: t('editor.keepEditing'), g: 'IconPencil', run: () => { setTimeout(() => view?.focus(), 0); } },
-      { label: t('editor.discard'), g: 'IconUndo', run: () => { setTimeout(then, 0); } },
-      { label: t(list.length === 1 ? 'editor.save' : 'editor.saveAll'), g: 'IconSave', primary: true, run: () => { void saveAll(list).then((ok) => ok && setTimeout(then, 0)); } },
-    ],
+  askUnsaved(list.map((d) => d.name), {
+    keep: () => { setTimeout(() => view?.focus(), 0); },
+    discard: () => { setTimeout(then, 0); },
+    save: () => { void saveAll(list).then((ok) => ok && setTimeout(then, 0)); },
   });
 }
 

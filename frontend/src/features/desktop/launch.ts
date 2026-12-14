@@ -4,8 +4,9 @@ import { ApiError, call, json } from '@/api/client';
 import { run } from '@/core/actions';
 import { toast } from '@/core/toast';
 import { cancelBtn, win } from '@/core/windows';
-import { esc, glyphSvg } from '@/features/viewer/markdown';
 import { t } from '@/i18n';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { scene } from '@/ui/house/scenes';
 
 export async function launch(path: string, start = false) {
   try {
@@ -17,10 +18,9 @@ export async function launch(path: string, start = false) {
 }
 
 function askRun(path: string) {
-  const name = path.split('/').pop()!;
+  const head = t('desktop.runAsk', { name: path.split('/').pop()! });
   win({
-    title: t('desktop.runTitle'),
-    body: `<div class="glim-subcard"><div class="dk-ask">${glyphSvg('IconFileProgram')}<span>${t('desktop.runText', { name: `<b>${esc(name)}</b>` })}</span></div></div>`,
+    title: head, house: 'scene', body: HouseBody, props: { head, sub: t('desktop.runSub'), art: scene('runprogram') },
     foot: [
       cancelBtn(),
       { label: t('desktop.show'), g: 'IconEye', run: () => { run('view'); } },

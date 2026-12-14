@@ -25,6 +25,16 @@ describe('the pictures of the house windows', () => {
     expect(taken.querySelector('[data-part="there"]')).not.toBeNull();
   });
 
+  it('draws a file or a folder for a rename, whichever is renamed, and the same kind behind it once the name is taken', () => {
+    expect(parse(made('rename', false)).querySelector('[data-part="sheet"]')).not.toBeNull();
+    const folder = parse(made('rename', true, true));
+    expect(folder.querySelector('[data-part="folder"]')).not.toBeNull();
+    expect(folder.querySelector('[data-part="sheet"]')).toBeNull();
+    const behind = (svg: string) => parse(svg).querySelector('.dg-there > g')!.getAttribute('transform');
+    expect(behind(made('rename', true))).toBe(behind(made('newfile', true)));
+    expect(behind(made('rename', true, true))).toBe(behind(made('newfolder', true)));
+  });
+
   it('keeps the ids of two copies of one picture apart', () => {
     const one = parse(scene('restart')), two = parse(scene('restart'));
     const ids = [...one.querySelectorAll('[id]'), ...two.querySelectorAll('[id]')].map((el) => el.id);

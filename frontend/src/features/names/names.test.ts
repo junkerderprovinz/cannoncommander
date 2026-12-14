@@ -1,5 +1,4 @@
 import { createPinia, setActivePinia } from 'pinia';
-import { createApp, reactive } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, api, toItem } from '@/api/client';
 import { ops } from '@/api/ops';
@@ -14,7 +13,6 @@ import { usePanels } from '@/stores/panels';
 import de from './de.json';
 import en from './en.json';
 import setup, { copyName } from './index';
-import NameBody from './NameBody.vue';
 
 addMessages('names', { de, en });
 
@@ -147,35 +145,41 @@ describe('Umbenennen', () => {
     run('newFolder');
     expect(winStack.map((w) => !!w.props?.stem)).toEqual([true, false]);
   });
-});
 
-describe('the name field', () => {
-  let app: ReturnType<typeof createApp> | undefined;
-  afterEach(() => {
-    app?.unmount();
-    document.body.innerHTML = '';
-  });
-  const selected = async (name: string, stem?: boolean) => {
-    app = createApp(NameBody, { st: reactive({ name }), stem });
-    app.mount(document.body.appendChild(document.createElement('div')));
-    await new Promise((r) => setTimeout(r, 0));
-    const el = document.querySelector<HTMLInputElement>('#nm')!;
-    return [el.selectionStart, el.selectionEnd];
-  };
+  const verb = () => winStack.at(-1)!.foot.find((f) => f.primary)!;
+  const typed = (name: string) => { (winStack.at(-1)!.props!.st as { name: string }).name = name; };
 
-  it('starts with the whole name selected, as for a bookmark', async () => {
-    expect(await selected('Brief an Oma.odt')).toEqual([0, 16]);
-    app?.unmount();
-    expect(await selected('Citizen.Vigilante.2026.German.DTSHD.DL.2160p.UHD.BluRay.DV.HDR.x265-VECTOR')).toEqual([0, 74]);
+  it('asks for a new folder in a house window and holds Anlegen back for a name that is there', () => {
+    run('newFolder');
+    expect(winStack[0]).toMatchObject({ house: 'name', props: { head: 'Neuer Ordner' } });
+    expect(verb()).toMatchObject({ label: 'Anlegen', disabled: false });
+    typed('a.txt');
+    expect(verb().disabled).toBe(true);
+    expect(winStack[0]!.props!.st).toMatchObject({ taken: true });
   });
 
-  it('selects the part before the extension when asked to', async () => {
-    expect(await selected('Citizen Vigilante (2026).mkv', true)).toEqual([0, 24]);
-    app?.unmount();
-    expect(await selected('Citizen.Vigilante.2026.German.DTSHD.DL.2160p.UHD.BluRay.DV.HDR.x265-VECTOR.mkv', true)).toEqual([0, 74]);
-    app?.unmount();
-    expect(await selected('Mr. Robot (2015)', true)).toEqual([0, 16]);
-    app?.unmount();
-    expect(await selected('.bashrc', true)).toEqual([0, 7]);
+  it('makes the folder under the name typed', async () => {
+    const made = vi.spyOn(ops, 'mkdir').mockResolvedValue({ path: '/home/jdp/Sommer' });
+    run('newFolder');
+    typed('Sommer');
+    verb().run!(document.body);
+    expect(made).toHaveBeenCalledWith('/home/jdp/Sommer');
+  });
+
+  it('says how many entries go into a new folder with the selection', () => {
+    usePanels().T().marked = new Set(['a.txt', 'b.txt']);
+    run('folderWithSel');
+    expect(winStack[0]).toMatchObject({ house: 'name', props: { head: 'Neuer Ordner mit Auswahl', sub: '2 Objekte kommen gleich hinein.', field: 'fws-name' } });
+  });
+
+  it('lets a rename in the window keep its name but not take one that is there', () => {
+    row(cursorOn('b.txt'), 'columns');
+    run('rename');
+    expect(winStack[0]).toMatchObject({ house: 'name', props: { head: 'Umbenennen' } });
+    expect(verb().disabled).toBe(false);
+    typed('a.txt');
+    expect(verb().disabled).toBe(true);
+    typed('c.txt');
+    expect(verb().disabled).toBe(false);
   });
 });

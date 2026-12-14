@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Avaa",
-    "runTitle": "Käynnistetäänkö ohjelma?",
-    "runText": "{name} on ohjelma. Haluatko käynnistää sen vai vain katsoa sitä?",
+    "runAsk": "{name} on ohjelma",
+    "runSub": "Haluatko käynnistää sen vai vain katsoa?",
     "run": "Käynnistä",
     "show": "Katso",
     "fmLabel": "Aseta oletustiedostonhallinnaksi",
@@ -1823,7 +1823,6 @@
     "edit": "Muokkaa",
     "newFile": "Uusi tiedosto",
     "newName": "Uusi tiedosto.txt",
-    "name": "Nimi",
     "create": "Luo",
     "exists": "Tämä nimi on jo käytössä täällä",
     "createFailed": "Tiedostoa {name} ei valitettavasti voitu luoda.",
@@ -1858,8 +1857,13 @@
     "conflict": "Tiedosto on sillä välin muuttunut palvelimella. Versiosi on yhä editorissa, joten lataa tiedosto uudelleen ennen tallentamista.",
     "tooLong": "Tiedosto on liian suuri editorille. Se näyttää vain alun eikä siksi tallenna sitä.",
     "readFailed": "Tiedostoa {name} ei voitu avata.",
-    "askTitle": "Tallentamatta",
-    "askText": "Muutoksiasi tiedostoon {name} ei ole vielä tallennettu.",
+    "unsavedOne": "{name} on vielä tallentamatta",
+    "unsavedMany": {
+      "one": "{n} tiedosto on vielä tallentamatta",
+      "other": "{n} tiedostoa on vielä tallentamatta"
+    },
+    "unsavedLose": "Muutokset menetetään, jos hylkäät ne.",
+    "sureDiscard": "Hylätäänkö varmasti?",
     "keepEditing": "Jatka muokkaamista",
     "discard": "Hylkää",
     "tabList": "Avoimet tiedostot",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Vain kokonaiset sanat",
     "regex": "Säännöllinen lauseke",
     "saveAll": "Tallenna kaikki",
-    "askMany": {
-      "one": "Muutoksiasi yhteen tiedostoon ei ole vielä tallennettu.",
-      "other": "Muutoksiasi {n} tiedostoon ei ole vielä tallennettu."
-    },
     "readOnly": "Vain luku",
     "readOnlyTip": "Tätä tiedostoa voit vain lukea.",
     "onlyStart": "Vain alku",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} kohteeseen {to}",
     "bigger": "suurempi",
-    "size": "Koko",
-    "changed": "Muokattu",
     "to": "Kohde",
     "linkWay": "Luo kovana linkkinä",
     "linkTip": "Kova linkki on toinen nimi samalle tiedostolle eikä vie tilaa. Se toimii vain, kun lähde ja kohde ovat samalla levyllä tai samassa Poolissa.",
@@ -3172,9 +3170,17 @@
       "newer": "Korvaa vain uudemmat"
     },
     "conflicts": "Ristiriidat",
+    "conflictAsk": "{name} on jo kohteessa",
+    "conflictStep": "Nimi {at}/{n}.",
+    "conflictFile": "Kohde on {dest}. Mitä tiedostolle tehdään?",
+    "conflictDir": "Kohde on {dest}. Mitä kansiolle tehdään?",
+    "bothFile": "”Korvaa” kirjoittaa olemassa olevan tiedoston päälle. ”Säilytä molemmat” tallentaa uuden nimellä {both}.",
+    "bothDir": "”Korvaa” yhdistää kansiot. ”Säilytä molemmat” tallentaa uuden nimellä {both}.",
+    "forRest": {
+      "one": "Sama myös {n} seuraavalle nimelle",
+      "other": "Sama myös jäljellä oleville {n} nimelle"
+    },
     "forAll": "Käytä kaikille",
-    "step": "{at}/{n}",
-    "taken": "Löytyy jo kohteesta",
     "sideNew": "Uusi",
     "sideOld": "Olemassa oleva",
     "newer": "uudempi",
@@ -3182,7 +3188,6 @@
       "one": "{n} kohde",
       "other": "{n} kohdetta"
     },
-    "target": "Kohde: {dest}",
     "copied": "Kopioitu: {what} → {to}",
     "moved": "Siirretty: {what} → {to}",
     "failed": "{label} epäonnistui: {error}",

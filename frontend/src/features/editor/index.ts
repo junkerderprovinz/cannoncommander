@@ -16,8 +16,9 @@ import { textInside } from '@/files/sniff';
 import { t, tl } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
+import { houseName } from '@/ui/house/name';
+import { made } from '@/ui/house/scenes';
 import { type Doc, makeDoc, newFile, readFile } from './docs';
-import NameBody from './NameBody.vue';
 import { actionId, EDITOR_COMMANDS, editorHost } from './session';
 
 // CodeMirror comes in a chunk of its own, fetched right after start, so the first paint does not wait for it and
@@ -90,26 +91,18 @@ export default function setup() {
     const F = usePanels(), listing = useListing();
     // In the editor a new file goes beside the one in front, else into the panel's folder.
     const folder = editorHost()?.folder() ?? F.T().path;
-    const value = t('editor.newName');
-    win({
-      title: t('editor.newFile'), body: NameBody, props: { value },
-      foot: [{ label: t('editor.create'), g: 'IconFileText', primary: true, run: (el) => {
-        const name = (el.querySelector<HTMLInputElement>('#nm')?.value || '').trim();
-        if (!name) return false;
-        if (listing.lists.get(folder)?.items.some((k) => k.name === name)) {
-          toast(t('editor.exists'), 'warn');
-          return false;
-        }
-        touch(joinPath(folder, name)).then(async () => {
-          listing.invalidate(folder);
-          await listing.load(folder).catch(() => null);
-          const idx = F.entries().findIndex((k) => k.name === name);
-          if (idx >= 0 && F.T().path === folder) F.T().cursor = idx;
-          if (!editorHost() && (await programHooks.edit?.(joinPath(folder, name)))) return;
-          void openEditor([{ name, size: 0, time: Date.now() }], folder, true);
-        }, () => toast(t('editor.createFailed', { name }), 'fault'));
-        return undefined;
-      } }],
+    houseName({
+      head: t('editor.newFile'), value: t('editor.newName'), stem: true, verb: t('editor.create'), g: 'IconFileText',
+      art: (taken) => made('newfile', taken), takenText: t('editor.exists'),
+      taken: (name) => !!listing.lists.get(folder)?.items.some((k) => k.name === name),
+      run: (name) => touch(joinPath(folder, name)).then(async () => {
+        listing.invalidate(folder);
+        await listing.load(folder).catch(() => null);
+        const idx = F.entries().findIndex((k) => k.name === name);
+        if (idx >= 0 && F.T().path === folder) F.T().cursor = idx;
+        if (!editorHost() && (await programHooks.edit?.(joinPath(folder, name)))) return;
+        void openEditor([{ name, size: 0, time: Date.now() }], folder, true);
+      }, () => toast(t('editor.createFailed', { name }), 'fault')),
     });
   } });
 

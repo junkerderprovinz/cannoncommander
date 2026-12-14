@@ -83,8 +83,8 @@ describe('launch', () => {
   it('asks before it starts a program, and starts it once told to', async () => {
     answer = problem(409, 'askRun');
     await launch('/home/jdp/bin/backup.sh');
-    expect(winStack.map((w) => w.title)).toEqual(['Programm starten?']);
-    expect(String(winStack[0]!.body)).toContain('<b>backup.sh</b>');
+    expect(winStack[0]).toMatchObject({ house: 'scene', props: { head: 'backup.sh ist ein Programm', sub: 'Magst du es starten oder nur anschauen?' } });
+    expect(winStack[0]!.foot.map((f) => f.label)).toEqual(['Abbrechen', 'Anschauen', 'Starten']);
     answer = null;
     winStack[0]!.foot.find((f) => f.label === 'Starten')!.run!(document.body);
     await settle();

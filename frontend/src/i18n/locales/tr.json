@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Aç",
-    "runTitle": "Program başlatılsın mı?",
-    "runText": "{name} bir program. Başlatmak mı istersin, yoksa sadece göz atmak mı?",
+    "runAsk": "{name} bir program",
+    "runSub": "Başlatmak mı istersin, yoksa sadece göz atmak mı?",
     "run": "Başlat",
     "show": "Göz at",
     "fmLabel": "Varsayılan dosya yöneticisi yap",
@@ -1823,7 +1823,6 @@
     "edit": "Düzenle",
     "newFile": "Yeni dosya",
     "newName": "Yeni dosya.txt",
-    "name": "Ad",
     "create": "Oluştur",
     "exists": "Bu ad burada zaten var",
     "createFailed": "Maalesef {name} oluşturulamadı.",
@@ -1858,8 +1857,13 @@
     "conflict": "Dosya bu arada sunucuda değişti. Senin sürümün hâlâ düzenleyicide, kaydetmeden önce dosyayı yeniden yükle.",
     "tooLong": "Dosya düzenleyici için çok büyük. Yalnızca başını gösterir, bu yüzden kaydetmez.",
     "readFailed": "{name} açılamadı.",
-    "askTitle": "Kaydedilmedi",
-    "askText": "{name} üzerindeki değişikliklerin henüz kaydedilmedi.",
+    "unsavedOne": "{name} henüz kaydedilmedi",
+    "unsavedMany": {
+      "one": "{n} dosya henüz kaydedilmedi",
+      "other": "{n} dosya henüz kaydedilmedi"
+    },
+    "unsavedLose": "Vazgeçersen değişikliklerin kaybolur.",
+    "sureDiscard": "Gerçekten vazgeçilsin mi?",
     "keepEditing": "Düzenlemeye devam et",
     "discard": "Vazgeç",
     "tabList": "Açık dosyalar",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Yalnızca tam sözcükler",
     "regex": "Düzenli ifade",
     "saveAll": "Tümünü kaydet",
-    "askMany": {
-      "one": "Bir dosyadaki değişikliklerin henüz kaydedilmedi.",
-      "other": "{n} dosyadaki değişikliklerin henüz kaydedilmedi."
-    },
     "readOnly": "Salt okunur",
     "readOnlyTip": "Bu dosyayı yalnızca okuyabilirsin.",
     "onlyStart": "Yalnızca başı",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} → {to}",
     "bigger": "daha büyük",
-    "size": "Boyut",
-    "changed": "Değiştirilme",
     "to": "Hedef",
     "linkWay": "Sabit bağlantı olarak oluştur",
     "linkTip": "Sabit bağlantı aynı dosyanın ikinci adıdır ve yer kaplamaz. Yalnızca kaynak ve hedef aynı diskte ya da aynı Pool'da ise olur.",
@@ -3172,9 +3170,17 @@
       "newer": "Yalnızca daha yenileri değiştir"
     },
     "conflicts": "Çakışmalar",
+    "conflictAsk": "{name} hedefte zaten var",
+    "conflictStep": "Ad {at}/{n}.",
+    "conflictFile": "Hedef {dest}. Dosyaya ne olsun?",
+    "conflictDir": "Hedef {dest}. Klasöre ne olsun?",
+    "bothFile": "\"Değiştir\" var olan dosyanın üzerine yazar. \"İkisini de tut\" yenisini {both} adıyla kaydeder.",
+    "bothDir": "\"Değiştir\" iki klasörü birleştirir. \"İkisini de tut\" yenisini {both} adıyla kaydeder.",
+    "forRest": {
+      "one": "Sonraki {n} ad için de aynısı",
+      "other": "Kalan {n} ad için de aynısı"
+    },
     "forAll": "Hepsine uygula",
-    "step": "{at}/{n}",
-    "taken": "Hedefte zaten var",
     "sideNew": "Yeni",
     "sideOld": "Mevcut",
     "newer": "daha yeni",
@@ -3182,7 +3188,6 @@
       "one": "{n} öğe",
       "other": "{n} öğe"
     },
-    "target": "Hedef: {dest}",
     "copied": "Kopyalandı: {what} → {to}",
     "moved": "Taşındı: {what} → {to}",
     "failed": "{label} başarısız oldu: {error}",

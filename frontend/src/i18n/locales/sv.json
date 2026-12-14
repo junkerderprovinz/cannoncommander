@@ -1550,8 +1550,8 @@
   },
   "desktop": {
     "launch": "Öppna",
-    "runTitle": "Starta programmet?",
-    "runText": "{name} är ett program. Vill du starta det eller bara titta på det?",
+    "runAsk": "{name} är ett program",
+    "runSub": "Vill du starta det eller bara titta på det?",
     "run": "Starta",
     "show": "Titta på det",
     "fmLabel": "Gör till standardfilhanterare",
@@ -1823,7 +1823,6 @@
     "edit": "Redigera",
     "newFile": "Ny fil",
     "newName": "Ny fil.txt",
-    "name": "Namn",
     "create": "Skapa",
     "exists": "Det namnet finns redan här",
     "createFailed": "{name} kunde tyvärr inte skapas.",
@@ -1858,8 +1857,13 @@
     "conflict": "Filen har ändrats på servern under tiden. Din version finns kvar i redigeraren, så läs in filen igen innan du sparar.",
     "tooLong": "Filen är för stor för redigeraren. Den visar bara början och sparar den därför inte.",
     "readFailed": "{name} kunde inte öppnas.",
-    "askTitle": "Inte sparat",
-    "askText": "Dina ändringar i {name} har inte sparats än.",
+    "unsavedOne": "{name} är inte sparad ännu",
+    "unsavedMany": {
+      "one": "{n} fil är inte sparad ännu",
+      "other": "{n} filer är inte sparade ännu"
+    },
+    "unsavedLose": "Dina ändringar försvinner om du förkastar dem.",
+    "sureDiscard": "Vill du verkligen förkasta?",
     "keepEditing": "Fortsätt redigera",
     "discard": "Förkasta",
     "tabList": "Öppna filer",
@@ -1872,10 +1876,6 @@
     "wholeWord": "Bara hela ord",
     "regex": "Reguljärt uttryck",
     "saveAll": "Spara alla",
-    "askMany": {
-      "one": "Dina ändringar i en fil har inte sparats än.",
-      "other": "Dina ändringar i {n} filer har inte sparats än."
-    },
     "readOnly": "Skrivskyddad",
     "readOnlyTip": "Den här filen kan du bara läsa.",
     "onlyStart": "Bara början",
@@ -3150,8 +3150,6 @@
     },
     "into": "{what} · {size} till {to}",
     "bigger": "större",
-    "size": "Storlek",
-    "changed": "Ändrad",
     "to": "Till",
     "linkWay": "Skapa som hård länk",
     "linkTip": "En hård länk är ett andra namn för samma fil och tar ingen plats. Det fungerar bara när källa och mål ligger på samma disk eller i samma pool.",
@@ -3172,9 +3170,17 @@
       "newer": "Ersätt bara nyare"
     },
     "conflicts": "Konflikter",
+    "conflictAsk": "{name} finns redan i målet",
+    "conflictStep": "Namn {at} av {n}.",
+    "conflictFile": "Målet är {dest}. Vad ska hända med filen?",
+    "conflictDir": "Målet är {dest}. Vad ska hända med mappen?",
+    "bothFile": "”Ersätt” skriver över den befintliga filen. ”Behåll båda” sparar den nya som {both}.",
+    "bothDir": "”Ersätt” slår ihop de två mapparna. ”Behåll båda” sparar den nya som {both}.",
+    "forRest": {
+      "one": "Samma för {n} namn till",
+      "other": "Samma för de övriga {n} namnen"
+    },
     "forAll": "Använd för alla",
-    "step": "{at} av {n}",
-    "taken": "Finns redan i målet",
     "sideNew": "Ny",
     "sideOld": "Befintlig",
     "newer": "nyare",
@@ -3182,7 +3188,6 @@
       "one": "{n} objekt",
       "other": "{n} objekt"
     },
-    "target": "Mål: {dest}",
     "copied": "Kopierat: {what} till {to}",
     "moved": "Flyttat: {what} till {to}",
     "failed": "{label} misslyckades: {error}",

@@ -36,8 +36,6 @@
 .ce-frow .glim-pill { min-width: 4.5rem; justify-content: center; }
 .ce-fopts { gap: .4rem 1.1rem; flex-wrap: wrap; padding: .15rem .2rem 0; font-size: 13px; }
 .ce-preview { min-width: 0; overflow: auto; border-radius: var(--radius-card); background: var(--stone-surface2); }
-.ce-ask { display: flex; gap: .75rem; align-items: flex-start; line-height: 1.5; }
-.ce-ask svg { width: 1.2rem; height: 1.2rem; color: var(--accent-glyph); flex: none; margin-top: .1rem; }
 
 /* The status bar: where the caret is on the left, how the file is written on the right. */
 .ce-status { display: flex; align-items: center; gap: .35rem .9rem; min-height: 2.1rem; padding: .3rem .2rem 0; flex: none; font-size: 12px; color: var(--stone-text-sub); font-variant-numeric: tabular-nums; }
