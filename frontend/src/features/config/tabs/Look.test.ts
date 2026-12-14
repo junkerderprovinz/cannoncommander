@@ -105,3 +105,12 @@ describe('the notices row', () => {
 
   afterEach(restoreNotices);
 });
+
+it('puts the ground tone with its strength in the first card, right under the theme', () => {
+  const cards = [...document.querySelectorAll('[data-glim="Card"]')];
+  const tone = document.querySelector('#a-tone')!;
+  const row = tone.closest('[data-glim="FieldRow"]')!;
+  expect(tone.closest('[data-glim="Card"]')).toBe(cards[0]);
+  expect(row.querySelector('#a-tone-strength')).not.toBeNull();
+  expect(row.previousElementSibling?.querySelector('#a-oled')).not.toBeNull();
+});

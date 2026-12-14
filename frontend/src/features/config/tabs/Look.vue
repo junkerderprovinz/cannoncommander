@@ -88,6 +88,10 @@ function resetOrder() {
     <FieldRow :label="words.region.label" :hint="words.region.hint"><RegionPicker v-model="region" :lang="ownLocale()" :text="words.region" width="hug" list-id="a-regions" /></FieldRow>
     <FieldRow :label="c('look.theme')" :hint="c('look.themeTip')"><Selector v-model="P.theme" :items="segItems([['dark', c('look.dark'), 'IconMoon'], ['light', c('look.light'), 'IconSun'], ['system', c('look.system'), 'IconThemeSystem']])" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('look.oled')" :hint="c('look.oledTip')"><Toggle id="a-oled" :model-value="oled" :refused="oledRefused" @update:model-value="setOled" /></FieldRow>
+    <FieldRow :label="words.tone.label" :hint="words.tone.hint">
+      <ToneChoice id="a-tone" :label="words.tone.label" :text="words.toneChoice" :model-value="prefs.tone || undefined" @update:model-value="(v) => setPref('tone', v ?? '')" />
+      <Selector id="a-tone-strength" :label="words.tone.strength" :model-value="prefs.toneStrength" :items="segItems(strengths)" size="sm" activation="manual" inline button-height @press="(v) => setPref('toneStrength', v)" />
+    </FieldRow>
     <FieldRow :label="c('look.corners')" :hint="c('look.cornersTip')"><Selector id="a-shape" :model-value="prefs.shape" :items="segItems(shapes)" size="sm" activation="manual" inline button-height @press="(v) => setPref('shape', shapePressed(v, prefs.shape))" /></FieldRow>
     <FieldRow :label="c('look.motion')" :hint="c('look.motionTip')"><Selector id="a-motion" :model-value="prefs.motion" :items="segItems(motions)" size="sm" activation="manual" inline button-height @press="(v) => setPref('motion', motionPressed(v, prefs.motion))" /></FieldRow>
     <FieldRow :label="c('look.lighting')" :hint="c('look.lightingTip')"><Selector id="a-light" :model-value="prefs.light" :items="segItems(lights)" size="sm" activation="manual" inline button-height @press="(v) => setPref('light', lightPressed(v, prefs.light))" /></FieldRow>
@@ -112,8 +116,6 @@ function resetOrder() {
       <template #label><span class="a-dimmable">{{ c('look.accent') }}</span></template>
       <div class="a-dimmable" :inert="prefs.rainbow"><AccentChoice id="a-accent" :label="c('look.accent')" :text="words.accentChoice" :model-value="prefs.accent" @update:model-value="(v) => setPref('accent', v ?? DEFAULT_ACCENT)" /></div>
     </FieldRow>
-    <FieldRow :label="words.tone.label" :hint="words.tone.hint"><ToneChoice id="a-tone" :label="words.tone.label" :text="words.toneChoice" :model-value="prefs.tone || undefined" @update:model-value="(v) => setPref('tone', v ?? '')" /></FieldRow>
-    <FieldRow :label="words.tone.strength"><Selector id="a-tone-strength" :model-value="prefs.toneStrength" :items="segItems(strengths)" size="sm" activation="manual" inline button-height @press="(v) => setPref('toneStrength', v)" /></FieldRow>
     <FieldRow :label="c('look.rainbow')" :hint="c('look.rainbowTip')"><Toggle id="a-rainbow" v-model="rainbow" /></FieldRow>
     <!-- Everything under the rainbow only shows while it is on: a palette editor under a rainbow that is not running offers edits with no effect. -->
     <template v-if="prefs.rainbow">
