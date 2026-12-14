@@ -14,6 +14,7 @@ import (
 	"time"
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/castleparcel"
 )
 
 // Kinds of targets. Own is CannonCommander's own server, which serves the
@@ -133,8 +134,8 @@ var (
 // until they expire.
 var ErrNoRevoke = errors.New("the target cannot take its links down")
 
-// Dialer opens targets. Remotes stays nil on a server without rclone, and
-// Parcel until the CastleParcel client is built in.
+// Dialer opens targets. Remotes stays nil on a server without rclone.
+// Parcel builds the CastleParcel client, package castleparcel's when nil.
 type Dialer struct {
 	Client  *http.Client
 	Remotes Remotes
@@ -161,7 +162,7 @@ func (d Dialer) Open(a Account) (Target, error) {
 	switch a.Kind {
 	case CastleParcel:
 		if d.Parcel == nil {
-			return nil, ErrUnavailable
+			return parcel{castle{&castleparcel.Client{Base: base, Token: a.Token, HTTP: d.Client}}}, nil
 		}
 		return parcel{d.Parcel(base, a.Token)}, nil
 	case Nextcloud:

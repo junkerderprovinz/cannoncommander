@@ -3,9 +3,14 @@ package targets
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
+
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/castleparcel"
 )
 
 // fakeParcel plays the CastleParcel client. It reads every file it gets,
@@ -94,9 +99,47 @@ func TestCastleParcelRevokesWithTheManageToken(t *testing.T) {
 	}
 }
 
-func TestCastleParcelIsUnavailableWithoutItsClient(t *testing.T) {
-	_, err := Dialer{}.Open(Account{Kind: CastleParcel, Address: "https://parcel.example.org"})
-	wantCode(t, err, "unavailable")
+func TestCastleParcelGoesThroughTheRealClientByDefault(t *testing.T) {
+	srv := httptest.NewServer(http.NotFoundHandler())
+	srv.Close()
+	tg, err := Dialer{Client: http.DefaultClient}.Open(Account{Kind: CastleParcel, Address: srv.URL, Token: "tok"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantCode(t, tg.Check(context.Background()), "unreachable")
+}
+
+func TestCastleParcelErrorsGetCodes(t *testing.T) {
+	for err, code := range map[error]string{
+		castleparcel.ErrUnreachable:   "unreachable",
+		castleparcel.ErrTokenRejected: "tokenRejected",
+		castleparcel.ErrTooLarge:      "tooLarge",
+		castleparcel.ErrStorageFull:   "storageFull",
+		castleparcel.ErrRateLimited:   "rateLimited",
+		castleparcel.ErrExpiryTooLong: "expiryTooLong",
+	} {
+		wantCode(t, castleProblem(fmt.Errorf("upload: %w", err)), code)
+	}
+	if err := castleProblem(nil); err != nil {
+		t.Errorf("nil became %v", err)
+	}
+}
+
+func TestCastleParcelExpiryRoundsUpToTheNextStepItKnows(t *testing.T) {
+	for d, want := range map[time.Duration]string{
+		0:                   "never",
+		10 * time.Minute:    "1h",
+		time.Hour:           "1h",
+		5 * time.Hour:       "6h",
+		23 * time.Hour:      "1d",
+		72 * time.Hour:      "7d",
+		29 * 24 * time.Hour: "30d",
+		90 * 24 * time.Hour: "30d",
+	} {
+		if got := castleExpiry(d); got != want {
+			t.Errorf("%v: %s, want %s", d, got, want)
+		}
+	}
 }
 
 func TestAnAddressHasToBeAWebAddress(t *testing.T) {

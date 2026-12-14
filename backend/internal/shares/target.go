@@ -51,16 +51,12 @@ func (t *Target) account() targets.Account {
 // Connect opens the target an account names. The server reaches out with
 // the clients of package targets, tests set their own.
 var Connect = func(d v1.Deps, a targets.Account) (targets.Target, error) {
-	dial := targets.Dialer{Client: targetClient, Parcel: Parcel}
+	dial := targets.Dialer{Client: targetClient}
 	if a.Kind == targets.Rclone {
 		dial.Remotes = remotes.For(d)
 	}
 	return dial.Open(a)
 }
-
-// Parcel builds the CastleParcel client for a server. It stays nil until
-// that client is built in, and CastleParcel targets answer unavailable.
-var Parcel func(address, token string) targets.Parcel
 
 // targetClient gives up on a server that does not answer, but never on an
 // upload that takes long.

@@ -212,8 +212,8 @@ paths:
         target only when that works. The token never comes back. A failed
         test answers 400 with a code: unreachable, tokenRejected,
         notAllowed, noPublicLinks, notTheServer, badAddress, noRemote,
-        unavailable, unknownKind, targetRefused, tooLarge, storageFull or
-        rateLimited.
+        unavailable, unknownKind, targetRefused, tooLarge, storageFull,
+        rateLimited or expiryTooLong.
       x-access: admin
       requestBody:
         required: true
