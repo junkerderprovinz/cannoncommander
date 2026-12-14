@@ -2,7 +2,7 @@
 // and a yellow mark or two that drift on once they have landed, a round spark circling in place. A plus stands where the way out is adding something.
 // They sit in the empty state's picture slot (.glim-empty-art) in place of the page glyph.
 import { type Component, defineComponent, h } from 'vue';
-import { arc, body, disc, dot, kit, orbit, part, picture, plus, pop, rect, rim, shape, uid } from './art';
+import { arc, body, disc, dot, kit, orbit, part, picture, plus, pop, rect, rim, shape } from './art';
 
 export type EmptyKind =
   | 'apps' | 'box' | 'broken' | 'browser' | 'clean' | 'cloud' | 'database' | 'files' | 'filter' | 'folder' | 'jobs'
@@ -41,14 +41,17 @@ const person = (x: number, y: number, s: number, tone: 'stone' | 'accent') =>
   shape(`M${x - s} ${y + s * 2.1}V${y + s * 1.7}Q${x - s} ${y + s * .9} ${x} ${y + s * .9}Q${x + s} ${y + s * .9} ${x + s} ${y + s * 1.7}V${y + s * 2.1}Z`, [x - s, y + s * .9, s * 2, s * 1.2], tone)
   + disc(x, y + s * .25, s * .55, tone);
 
-// A link of a chain, as a thick rounded ring tilted on its axis.
-const ring = (x: number, y: number, tone: 'stone' | 'accent') => {
-  const d = `M${x - 34} ${y - 16}A16 16 0 0 1 ${x - 18} ${y - 32}H${x + 18}A16 16 0 0 1 ${x + 34} ${y - 16}V${y + 16}A16 16 0 0 1 ${x + 18} ${y + 32}H${x - 18}A16 16 0 0 1 ${x - 34} ${y + 16}Z`
-    + `M${x - 20} ${y - 6}A6 6 0 0 1 ${x - 14} ${y - 12}H${x + 14}A6 6 0 0 1 ${x + 20} ${y - 6}V${y + 6}A6 6 0 0 1 ${x + 14} ${y + 12}H${x - 14}A6 6 0 0 1 ${x - 20} ${y + 6}Z`;
-  const id = uid('ring');
-  return `<g transform="rotate(-30 ${x} ${y})"><clipPath id="${id}"><path d="${d}" clip-rule="evenodd"/></clipPath>`
-    + `<path d="${d}" fill-rule="evenodd" class="glim-art-fill-${tone}-shade"/><path d="M${x - 34} ${y - 32}H${x + 34}L${x - 34} ${y + 32}Z" clip-path="url(#${id})" class="glim-art-fill-${tone}"/></g>`;
-};
+// The share mark: one node handing on to two, joined by broad bands that run under the nodes.
+const SOURCE = [66, 72] as const;
+const SINKS = [[136, 34], [136, 110]] as const;
+function band([ax, ay]: readonly number[], [bx, by]: readonly number[], w: number) {
+  const len = Math.hypot(bx - ax, by - ay);
+  const [nx, ny] = [((by - ay) / len) * w, ((ax - bx) / len) * w];
+  const at = (x: number, y: number) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  return `M${at(ax + nx, ay + ny)}L${at(bx + nx, by + ny)}L${at(bx - nx, by - ny)}L${at(ax - nx, ay - ny)}Z`;
+}
+const shareMark = () => shape(SINKS.map((b) => band(SOURCE, b, 8)).join(''), [46, 14, 110, 116])
+  + SINKS.map(([x, y]) => disc(x, y, 21)).join('');
 
 // The torn halves of a sheet, its tear running down the middle.
 function torn() {
@@ -78,7 +81,7 @@ const DRAW: Record<EmptyKind, () => string> = {
     + part('slot', 2, rect(56, 96, 88, 16, 8, 'deep') + rect(68, 101, 22, 6, 3, 'detail')) + adding(162, 30),
   shield: () => part('shield', 1, shape('M100 16L146 32V72Q146 114 100 136Q54 114 54 72V32Z', [54, 16, 92, 120]))
     + part('band', 2, pop(shape('M100 34L128 44V72Q128 98 100 114Z', [100, 34, 28, 80], 'accent'))) + adding(166, 30),
-  link: () => part('back', 1, ring(80, 84, 'stone')) + part('front', 2, ring(122, 66, 'accent')) + motes([40, 34], [170, 116]),
+  link: () => part('back', 1, shareMark()) + part('front', 2, disc(SOURCE[0], SOURCE[1], 23, 'accent')) + motes([36, 28], [176, 72]),
   database: () => part('base', 1, kit('cylinder', 98, 78, 96)) + motes([156, 26], [172, 48]),
   browser: () => part('computer', 1, kit('computer', 96, 78, 128))
     + part('window', 2, body(64, 42, 64, 44, 6, 'accent') + rect(64, 42, 64, 10, 4, 'accent-shade')) + motes([166, 28], [178, 52]),
