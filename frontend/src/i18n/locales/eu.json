@@ -1,67 +1,4 @@
 {
-  "trash": {
-    "delete": "Ezabatu",
-    "deleteNow": "Ezabatu betiko",
-    "toTrash": "Zakarrontzira",
-    "askTrash": "Zakarrontzira?",
-    "askForever": "Betiko ezabatu?",
-    "toTrashTip": "{days} egun geratzen da zakarrontzian eta leheneratu daiteke. Etengailu hau gabe berehala desagertzen da.",
-    "toTrashTipSystem": "Helmuga {bin} da, eta leheneratu daiteke. Etengailu hau gabe berehala desagertzen da.",
-    "whereTrash": "{size}, zakarrontzira doa eta {days} egunez leheneratu daiteke",
-    "whereSystem": "{size}, helmuga {bin} da eta leheneratu daiteke",
-    "whereGone": "{size}, gero betiko desagertzen da",
-    "forever": "Ezabatu betiko",
-    "inTrash": "{what} zakarrontzian",
-    "deleted": "{what} ezabatuta",
-    "title": "Zakarrontzia",
-    "binWindows": "Windowsen zakarrontzia",
-    "binSystem": "sistemaren zakarrontzia",
-    "emptyTitle": "Zakarrontzia hutsik dago",
-    "toFiles": "Joan fitxategietara",
-    "content": "Edukia",
-    "contentPill": "{what}, {size}",
-    "next": "Hurrengo betiko ezabatzea",
-    "nextOn": "{date}",
-    "nextTip": "Zakarrontziko guztia betiko kentzen da ezabatu eta {days} egunera. Epea Ezarpenak, Fitxategiak atalean ezartzen duzu.",
-    "where": "Kokapena",
-    "whereTip": "Mahaigaineko aplikazioan, CannonCommanderrek sistemaren zakarrontzia erabiltzen du. Sistemak erabakitzen du gauzak zenbat denboraz gordetzen dituen.",
-    "listTitle": "Ezabatutako elementuak",
-    "col": {
-      "name": "Izena",
-      "from": "Jatorria",
-      "size": "Tamaina",
-      "deleted": "Ezabatuta"
-    },
-    "more": "Gehiago",
-    "mark": "Hautatu",
-    "byTip": "{by} erabiltzaileak ezabatua, betiko desagertuko da {date} egunean",
-    "restore": "Leheneratu",
-    "restoreMany": {
-      "one": "Leheneratu {n}",
-      "other": "Leheneratu {n}"
-    },
-    "purge": "Ezabatu betiko",
-    "restoreSel": "Leheneratu hautapena ({n})",
-    "purgeSel": "Ezabatu hautapena betiko ({n})",
-    "selectAll": "Hautatu dena",
-    "empty": "Hustu zakarrontzia",
-    "emptySystem": {
-      "one": "Honek {bin} osorik husten du, bere sarrera bakarrarekin.",
-      "other": "Honek {bin} osorik husten du: {n} sarrera guztiak, beste programenak ere bai."
-    },
-    "andMore": {
-      "one": "eta beste {n}",
-      "other": "eta beste {n}"
-    },
-    "gone": "Gero desagertu egiten da eta ezin da leheneratu.",
-    "restored": "{what} leheneratuta",
-    "restoredTo": "{what} leheneratuta hemen: {from}",
-    "go": "Joan hara",
-    "purged": "{what} betiko ezabatuta, {size} libre",
-    "failed": "Ez du funtzionatu: {error}",
-    "noBinTitle": "Ez dago zakarrontzirik unitate honetan",
-    "noBinText": "{what} zakarrontzirik gabeko unitate batean dago, sareko unitate batean adibidez. Betiko ezabatu nahi duzu horren ordez? Gero ezin izango da leheneratu."
-  },
   "access": {
     "left": "Ezkerreko panela",
     "right": "Eskuineko panela",
@@ -89,37 +26,6 @@
     "focusLeft": "Joan ezkerreko panelera",
     "focusRight": "Joan eskuineko panelera",
     "focusJobs": "Joan lanetara"
-  },
-  "undo": {
-    "undo": "Desegin",
-    "list": "Azken ekintzak",
-    "head": "Desegin",
-    "empty": "Oraindik ez dago desegiteko ezer",
-    "nothing": "Hemen ez dago desegiteko ezer",
-    "taken": "Desegina: {label}",
-    "items": {
-      "one": "{n} elementu",
-      "other": "{n} elementu"
-    },
-    "justNow": "oraintxe",
-    "minutes": {
-      "one": "duela {n} min",
-      "other": "duela {n} min"
-    },
-    "hours": {
-      "one": "duela {n} h",
-      "other": "duela {n} h"
-    },
-    "kind": {
-      "rename": "«{name}» izena «{to}» bihurtu da",
-      "mkdir": "«{name}» karpeta sortuta",
-      "touch": "«{name}» fitxategia sortuta",
-      "copy": "{what} kopiatuta → {to}",
-      "move": "{what} mugituta → {to}",
-      "trash": "{what} zakarrontzira bidalita",
-      "renameBatch": "{what}: izena aldatuta",
-      "link": "«{name}» esteka sortuta"
-    }
   },
   "archive": {
     "pack": "Konprimatu",
@@ -199,122 +105,6 @@
     "lockedTip": "Artxiboa zifratuta dago. Erauztean pasahitza eskatuko du.",
     "inArchive": "Ezin da ezer konprimatu artxibo baten barrutik"
   },
-  "unraid": {
-    "and": " eta ",
-    "cache": "Cache",
-    "array": "Array",
-    "theCache": "Cache",
-    "wakesOne": "{disks} lotan dago eta orain esnatzen ari da, segundo batzuk behar ditu",
-    "wakesMany": "{disks} lotan daude eta orain esnatzen ari dira, segundo batzuk behar dituzte",
-    "parity": {
-      "check": "Parity egiaztapena",
-      "rebuild": "Rebuild",
-      "clear": "Disko berria prestatzen"
-    },
-    "parityTip": "Zerbitzarian exekutatzen da, lan handiak itxaroten ari dira bitartean",
-    "parityPausedTip": "Pausatuta dago orain, zure lanak ohi bezala dabiltza bitartean",
-    "parityDone": "Parity egiaztapena amaitu da, zain zeuden lanek jarraitzen dute orain",
-    "pct": "% {pct}",
-    "diskShare": "Disk share",
-    "diskShareTip": "Zuzenean {disk} diskoan zaude. Ez kopiatu edo mugitu hemendik /mnt/user-era edo alderantziz, bestela Unraid-ek fitxategiak 0 bytera moztu ditzake.",
-    "diskAsleep": " Diskoa lotan dago, zerrenda indizetik dator.",
-    "only": "{store} bakarrik",
-    "shareTip": "{share} share-a: biltegi nagusia {first}{second}. ",
-    "secondary": ", bigarren biltegia {second}",
-    "noSecondary": ", bigarren biltegirik ez",
-    "stays": "Dena hemen geratzen da: {pool}.",
-    "straight": "Fitxategi berriak zuzenean hona doaz: {disks}.",
-    "toPrimary": "Fitxategi berriak {pool} biltegira doaz, eta Mover-ek Array-ean ({disks}) geratzen dena hara eramaten du.",
-    "toSecondary": "Fitxategi berriak {pool} biltegira doaz, eta Mover-ek {disks} diskoetara eramaten ditu, {when}.",
-    "waiting": {
-      "one": " Hemen fitxategi bat dago oraindik, {size}, {pool} biltegian.",
-      "other": " Hemen {n} fitxategi daude oraindik, {size}, {pool} biltegian."
-    },
-    "when": {
-      "at": "{time}etan",
-      "hourly": "orduro",
-      "hours": {
-        "one": "orduro",
-        "other": "{n} orduro"
-      },
-      "next": "hurrengo exekuzioan"
-    },
-    "cacheFile": "Oraindik {pool} biltegian dago, Mover-ek Array-era eramango du fitxategia",
-    "cacheDir": "Hemen barruan zerbait dago oraindik {pool} biltegian",
-    "cacheOnly": "Cache-n bakarrik",
-    "cachePill": "Cache bakarrik",
-    "filterOff": "Desaktibatu iragazkia",
-    "onCache": {
-      "one": "{n} Cache-n",
-      "other": "{n} Cache-n"
-    },
-    "moonTip": "{disk} lotan dago. CannonCommander-ek bere karpetak indizetik erakusten ditu, fitxategi bat irekitzeak bakarrik esnatzen du.",
-    "spinDown": "Lokartu diskoak",
-    "sleepsOne": "{disks} lotan dago orain",
-    "sleepsMany": "{disks} lotan daude orain",
-    "perms": {
-      "title": "Ezarri baimenak Unraid-en eran",
-      "folder": "Karpeta",
-      "owner": "Jabea",
-      "ownerValue": "nobody:users (99:100)",
-      "ownerTip": "Horrela, Unraid-eko fitxategiak share-enak, Docker edukiontzienak eta sarearenak dira, denenak berdin.",
-      "rights": "Baimenak",
-      "rightsValue": "Karpetak 0777, fitxategiak 0666",
-      "rightsTip": "Denek irakurri eta idatz dezakete, karpetak ireki daitezke. Gero ez da fitxategirik exekutagarria izango.",
-      "affects": "Eragina du",
-      "affectsValue": "{files}, {dirs}",
-      "atLeast": "gutxienez {what}",
-      "counting": "zenbatzen",
-      "files": {
-        "one": "Fitxategi 1",
-        "other": "{n} fitxategi"
-      },
-      "dirs": {
-        "one": "Karpeta 1",
-        "other": "{n} karpeta"
-      },
-      "warnTitle": "Hau ezin da desegin",
-      "warnText": "{name} barruko guztiak baimen hauek jasotzen ditu, baita nahita bestela ezarri dituzun fitxategiek ere.",
-      "keptSome": " Karpeta hauek dauden bezala geratzen dira:",
-      "keptNone": " Hemen ez dago kanpoan utzi behar den ezer.",
-      "blockedTitle": "CannonCommander-ek ez du hemen baimenik ezartzen",
-      "blockedArchive": "Artxibo baten barruan ezin da ezer aldatu.",
-      "blockedText": "{path} honi dagokio: {own}. Han edukiontziek, VMek edo USB memoriak beren jabe eta baimenak behar dituzte.",
-      "reason": {
-        "appdata": "Edukiontzien datuak",
-        "system": "Docker eta VMak",
-        "domains": "VM irudiak",
-        "flash": "USB memoria"
-      },
-      "background": "Lan gisa exekutatzen da atzeko planoan",
-      "start": "Ezarri baimenak",
-      "running": "Baimenak ezartzen hemen: {name}",
-      "toJobs": "Lanak",
-      "objects": {
-        "one": "Elementu 1",
-        "other": "{n} elementu"
-      },
-      "kept": {
-        "one": "Karpeta 1",
-        "other": "{n} karpeta"
-      },
-      "done": "Baimenak ezarrita: {what}",
-      "doneKept": "Baimenak ezarrita: {what}, {kept} kanpoan utzita",
-      "failed": "Ezin izan dira baimenak ezarri hemen: {name}: {error}",
-      "server": "Zerbitzaria"
-    },
-    "where": {
-      "title": "Kokapena",
-      "on": "Hemen dago",
-      "onTip": "Datuak benetan dauden diskoa edo Pool-a. /mnt/user azpiko user share-ak disko guztiak batera erakusten ditu.",
-      "nothing": "ezer ez",
-      "links": "Esteka gogorrak",
-      "linksNone": "bat ere ez, bide hau bakarrik",
-      "linksTip": "Fitxategi bera bide hauetan ere badago. Behin bakarrik hartzen du lekua. Share muga batetik kopiatzeak edo mugitzeak fitxategi bereizi bihurtzen ditu.",
-      "copyPath": "Kopiatu bidea",
-      "copied": "Bidea kopiatuta"
-    }
-  },
   "arrowloop": {
     "title": "Programatu ArrowLoop-en",
     "name": "Izena",
@@ -334,47 +124,6 @@
     "notSet": "ArrowLoop ez dago oraindik konfiguratuta. Ezarpenak eta Integrazioak atalean idatz ditzakezu helbidea eta tokena.",
     "noAnswer": "ArrowLoop-ek ez du lana onartzen orain: {why}",
     "taken": "ArrowLoop-ek badu izen hori duen lan bat"
-  },
-  "upload": {
-    "title": "Igo",
-    "dropHere": "Arrastatu fitxategiak hona",
-    "orClick": "edo egin klik aukeratzeko",
-    "target": "Helburua",
-    "targetTip": "Igotako fitxategiak panel aktiboan irekita dagoen karpetara doaz. Izen bereko fitxategiak badaude, CannonCommander-ek lehenik galdetzen du.",
-    "queue": "Ilara",
-    "queueTip": "Fitxategi handiak 10 MBko zatitan igotzen dira. Konexioa eteten bada, igoerak amaitutako azken zatitik jarraitzen du, baita orria berriro kargatu ondoren ere, fitxategia berriro aukeratzen duzunean.",
-    "pauseAll": "Pausatu guztiak",
-    "resumeAll": "Jarraitu guztiak",
-    "clear": "Kendu amaitutakoak",
-    "progress": "{done}/{all} eginda",
-    "bytes": "{done}/{total}",
-    "files": {
-      "one": "Fitxategi 1",
-      "other": "{n} fitxategi"
-    },
-    "nothing": "Oraindik ez dago ezer ilaran",
-    "pause": "Pausatu",
-    "resume": "Jarraitu",
-    "cancel": "Utzi",
-    "state": {
-      "waiting": "zain",
-      "running": "martxan",
-      "paused": "pausatuta",
-      "done": "eginda",
-      "cancelled": "bertan behera",
-      "failed": "huts egin du"
-    },
-    "keepsRunning": "Martxan jarraitzen du leihoa itxi arren",
-    "pickFolder": "Aukeratu karpeta",
-    "pickFiles": "Aukeratu fitxategiak",
-    "notHere": "Ezin da ezer igo karpeta honetara",
-    "done": "{what} igota hona: {path}",
-    "go": "Joan hara",
-    "failed": {
-      "one": "Ezin izan da fitxategi bat igo. Aukeratu berriro, eta igoerak azken zatitik jarraituko du.",
-      "other": "Ezin izan dira {n} fitxategi igo. Aukeratu berriro, eta igoerak azken zatitik jarraituko du."
-    },
-    "oneFailed": "Ezin izan da {name} igo: {error}"
   },
   "checksum": {
     "make": "Sortu kontrol-baturak",
@@ -478,222 +227,6 @@
     "combinedChecked": "Elkartuta eta egiaztatuta: {path}",
     "sumWrong": "{file} fitxategiaren kontrol-batura ez dator bat. Zatiak dauden lekuan geratzen dira."
   },
-  "viewer": {
-    "title": "Ikusi",
-    "quickview": "Aurrebista beste panelean",
-    "download": "Deskargatu",
-    "edit": "Editatu",
-    "share": "Partekatu",
-    "unpack": "Erauzi",
-    "openIn": "Ireki {name} bidez",
-    "changed": "aldatuta: {time}",
-    "preview": "Aurrebista",
-    "pickFile": "Aukeratu fitxategi bat ezkerrean",
-    "failed": "Une honetan ezin da fitxategi hau irakurri.",
-    "and": "eta {rest}",
-    "img": {
-      "of": "{i}/{n}",
-      "fit": "Doitu",
-      "prev": "Aurreko irudia",
-      "prevTip": "Aurreko irudia (ezkerreko gezia)",
-      "next": "Hurrengo irudia",
-      "nextTip": "Hurrengo irudia (eskuineko gezia)"
-    },
-    "media": {
-      "play": "Erreproduzitu",
-      "playTip": "Erreproduzitu (zuriunea)",
-      "pause": "Pausatu",
-      "pauseTip": "Pausatu (zuriunea)",
-      "position": "Posizioa",
-      "subs": "Azpitituluak",
-      "audio": "Audio-pista",
-      "off": "Desaktibatuta",
-      "track": "{n}. pista",
-      "subFile": "Azpititulu-fitxategia",
-      "playBig": "Erreproduzitu leiho handian (F3)",
-      "prevTrack": "Aurreko pista",
-      "nextTrack": "Hurrengo pista",
-      "cantPlay": "Barkatu, nabigatzaileak ezin du fitxategi hau erreproduzitu. Deskargatzeak beti funtzionatzen du, ordea.",
-      "noPlay": "Barkatu, bideo hau ezin da hemen erreproduzitu.",
-      "noPlayOpen": "Zure bideo-erreproduzitzaileak ireki dezake, ordea.",
-      "noPlayDownload": "Deskargatu eta ireki zure bideo-erreproduzitzailean."
-    },
-    "langs": {
-      "de": "Alemana",
-      "en": "Ingelesa",
-      "fr": "Frantsesa",
-      "es": "Gaztelania",
-      "it": "Italiera",
-      "nl": "Nederlandera",
-      "pl": "Poloniera",
-      "cs": "Txekiera",
-      "hu": "Hungariera",
-      "tr": "Turkiera",
-      "pt": "Portugesa",
-      "ru": "Errusiera",
-      "ja": "Japoniera"
-    },
-    "text": {
-      "wrap": "Doitu lerroak",
-      "truncated": "Hasiera bakarrik",
-      "cut": "laburtuta"
-    },
-    "md": {
-      "rendered": "Errendatuta",
-      "source": "Iturburua"
-    },
-    "pages": {
-      "of": "{i}/{n} orria",
-      "page": "{n}. orria",
-      "prev": "Aurreko orria",
-      "prevTip": "Aurreko orria (PgUp)",
-      "next": "Hurrengo orria",
-      "nextTip": "Hurrengo orria (PgDn)"
-    },
-    "slides": {
-      "of": "{i}/{n} diapositiba",
-      "slide": "{n}. diapositiba",
-      "prev": "Aurreko diapositiba",
-      "next": "Hurrengo diapositiba"
-    },
-    "office": {
-      "doc": "Testu-dokumentua",
-      "sheet": "Kalkulu-orria",
-      "none": "Formatu honen aurrebistak Office zerbitzari bat behar du. Ezarpenak, Integrazioak atalean gehi dezakezu.",
-      "unreachable": "{name} ez dago eskuragarri une honetan. Hala ere, fitxategia deskarga dezakezu.",
-      "kinds": {
-        "none": "Office",
-        "onlyoffice": "OnlyOffice",
-        "eurooffice": "Euro-Office",
-        "collabora": "Collabora"
-      }
-    },
-    "arch": {
-      "browse": "Ireki karpeta bat bezala",
-      "unpacked": "{size} erauzita",
-      "unreadable": "Aurrebistak ezin du artxibo honen barrura begiratu une honetan.",
-      "limit": {
-        "one": "Aurrebistak lehen sarrera erakusten du ({n}).",
-        "other": "Aurrebistak lehen {n} sarrerak erakusten ditu."
-      }
-    },
-    "hex": {
-      "first": {
-        "one": "Lehen {n} bytea",
-        "other": "Lehen {n} byteak"
-      },
-      "tip": "Fitxategi mota honetarako ez dago aurrebistarik. Bista hamaseitarrak fitxategiaren hasiera erakusten du, diskoan dagoen bezala.",
-      "sqlite": "SQLite datu-basea",
-      "program": "Programa",
-      "binary": "Fitxategi bitarra"
-    },
-    "disk": {
-      "eyebrow": "Irudia",
-      "format": "Formatua",
-      "iso": "ISO 9660",
-      "raw": "Disko-irudi gordina",
-      "label": "Etiketa",
-      "boot": "Honekin abiarazten da",
-      "used": "Okupatuta",
-      "usedTip": "Irudia sakabanatua da. Diskoan benetan barruan duena bakarrik hartzen du.",
-      "sum": "Kontrol-batura",
-      "sumThere": "ondoan dago",
-      "sumNone": "bat ere ez",
-      "sumTip": "Irudiaren ondoan .sha256 fitxategi bat dago. Fitxategia, Egiaztatu kontrol-baturak menuan biak konparatzen dituzu.",
-      "parts": "Partizioak",
-      "content": "Edukia"
-    },
-    "dir": {
-      "none": "hutsik",
-      "empty": "Karpeta hau hutsik dago"
-    },
-    "details": {
-      "size": "Tamaina",
-      "content": "Edukia",
-      "format": "Formatua",
-      "changed": "Aldatuta",
-      "owner": "Jabea",
-      "rights": "Baimenak"
-    },
-    "design": {
-      "none": "Fitxategi honek ez du aurrebistarik. Sortu zen programarekin ireki dezakezu."
-    },
-    "mail": {
-      "info": "Posta",
-      "from": "Nork",
-      "to": "Nori",
-      "cc": "Kopia",
-      "date": "Bidalia",
-      "files": "Eranskinak"
-    },
-    "epub": {
-      "book": "Liburu elektronikoa",
-      "prev": "Aurreko orria",
-      "next": "Hurrengo orria"
-    },
-    "model": {
-      "info": "3D eredua, {format}",
-      "hint": "Arrastatu eredua biratzeko, saguaren gurpilarekin hurbiltzen da"
-    },
-    "font": {
-      "sample": "Azeri marroi azkarrak txakur alferraren gainetik jauzi egiten du",
-      "own": "Idatzi zure testua",
-      "reset": "Itzuli adibide-esaldira",
-      "truetype": "TrueType letra-tipoa",
-      "opentype": "OpenType letra-tipoa",
-      "web": "Web letra-tipoa"
-    },
-    "web": {
-      "open": "Ireki nabigatzailean",
-      "unreachable": "Orria ezin da kargatu une honetan."
-    },
-    "lang": {
-      "nginx": "Nginx",
-      "config": "Konfigurazioa",
-      "log": "Erregistroa",
-      "subtitle": "Azpitituluak",
-      "checksum": "Kontrol-batura",
-      "text": "Testua"
-    },
-    "n": {
-      "lines": {
-        "one": "{n} lerro",
-        "other": "{n} lerro"
-      },
-      "pages": {
-        "one": "{n} orri",
-        "other": "{n} orri"
-      },
-      "sheets": {
-        "one": "{n} orri",
-        "other": "{n} orri"
-      },
-      "slides": {
-        "one": "{n} diapositiba",
-        "other": "{n} diapositiba"
-      },
-      "files": {
-        "one": "{n} fitxategi",
-        "other": "{n} fitxategi"
-      },
-      "dirs": {
-        "one": "{n} karpeta",
-        "other": "{n} karpeta"
-      },
-      "morePictures": {
-        "one": "Beste irudi {n}",
-        "other": "Beste {n} irudi"
-      },
-      "moreObjects": {
-        "one": "Beste elementu {n}",
-        "other": "Beste {n} elementu"
-      },
-      "moreEntries": {
-        "one": "Beste sarrera {n}",
-        "other": "Beste {n} sarrera"
-      }
-    }
-  },
   "cleanup": {
     "title": "Garbitu",
     "searchIn": "Bilatu hemen",
@@ -774,25 +307,6 @@
       "gif": "GIF irudia",
       "zip": "ZIP artxiboa"
     }
-  },
-  "remotes": {
-    "title": "Urrunekoak",
-    "failed": "Errorea",
-    "unmounted": "Desmuntatuta",
-    "mountedTip": "Muntatuta, klik batek irekitzen du",
-    "unmountedTip": "Une honetan ez dago muntatuta",
-    "failedTip": "Ezin izan da muntatu: {error}",
-    "nowMounted": "{name} muntatuta dago",
-    "nowUnmounted": "{name} desmuntatuta dago",
-    "askAdmin": "{name} ez dago une honetan muntatuta. Administratzaile batek ezarpenetan munta dezake.",
-    "open": "Ireki",
-    "pin": "Ainguratu sarbide azkarrean",
-    "unpin": "Kendu sarbide azkarretik",
-    "pinLabel": "Ainguratu {name} sarbide azkarrean",
-    "unpinLabel": "Kendu {name} sarbide azkarretik",
-    "mount": "Muntatu",
-    "unmount": "Desmuntatu",
-    "settings": "Kudeatu urrunekoak"
   },
   "compare": {
     "title": "Konparatu karpetak",
@@ -1172,6 +686,7 @@
       "add": "Gehitu urrunekoa",
       "edit": "Editatu urrunekoa",
       "remove": "Kendu urrunekoa",
+      "removeAsk": "{name} kendu?",
       "none": "Oraindik ez dago urrunekorik",
       "noRclone": "rclone falta da ordenagailu honetan",
       "noRcloneHint": "CannonCommander-ek rclone-rekin muntatzen ditu urrunekoak, eta rclone edukiontziarekin batera dator. Instalatu rclone zerbitzari honetan eta abiarazi berriro CannonCommander.",
@@ -1675,6 +1190,7 @@
       "verbose": "Xehatua",
       "running": "Martxan",
       "restart": "Berrabiarazi",
+      "restartAsk": "CannonCommander berrabiarazi?",
       "restartText": "CannonCommander segundo batzuetan ez da eskuragarri egongo, eta gero orria berriro kargatuko du.",
       "restartJobs": {
         "one": "Martxan dagoen lan bat eten egingo da.",
@@ -1727,12 +1243,12 @@
       "about1": "Zaldun bakarra, kanpaina bakarra: itxura oneko kode irekiko tresnak, nik nahi nuen eran existitzen ez zirenak, ezer falta ez zaien arte eraikiak. Dena doan, konturik gabe, telemetriarik gabe, iragarkirik gabe, ordainpeko mailarik gabe. Izartxorik ez inon. Irakur daitekeen ezer ez da inoiz zure harresietatik ateratzen. Arratsetan eta asteburuetan forjatua, bihotzez eta buru gogorrez.",
       "about2": "CannonCommander(e)k zure zerbitzarian edo ordenagailuan lekua irabazi badu, bota txanpon bat zure zaldunari: kostuak estaltzen laguntzen du eta proiektua bizirik mantentzen. Eta zaldun honen bihotza pixka bat azkarrago taupadaka jartzen du. Behean hiru bide daude, hartu ondoen datorkizuna.",
       "coffeeButton": "Erosi kafe bat",
+      "appeal": "Bota txanpon bat zure zaldunari: kostuen zati bat estaltzen du eta proiektua bizirik mantentzen du. Egiten dudan guztia doakoa da eta ez du iragarkirik.",
+      "coffeeIntro": "Ordainketa Buy Me a Coffee bidez egiten da. Ez duzu konturik behar.",
       "crypto": "Kripto",
       "cryptoTitle": "Eman kriptoarekin",
       "cryptoIntro": "Aukeratu kriptomoneta bat eta sare bat, gero eskaneatu kodea edo kopiatu helbidea.",
       "networks": "Sareak",
-      "appeal": "Bota txanpon bat zure zaldunari: kostuen zati bat estaltzen du eta proiektua bizirik mantentzen du. Egiten dudan guztia doakoa da eta ez du iragarkirik.",
-      "coffeeIntro": "Ordainketa Buy Me a Coffee bidez egiten da. Ez duzu konturik behar.",
       "often": "Zenbatero",
       "once": "Behin",
       "monthly": "Hilero",
@@ -3117,6 +2633,25 @@
     "title": "Bista azkarra",
     "of": "{i}/{n}"
   },
+  "remotes": {
+    "title": "Urrunekoak",
+    "failed": "Errorea",
+    "unmounted": "Desmuntatuta",
+    "mountedTip": "Muntatuta, klik batek irekitzen du",
+    "unmountedTip": "Une honetan ez dago muntatuta",
+    "failedTip": "Ezin izan da muntatu: {error}",
+    "nowMounted": "{name} muntatuta dago",
+    "nowUnmounted": "{name} desmuntatuta dago",
+    "askAdmin": "{name} ez dago une honetan muntatuta. Administratzaile batek ezarpenetan munta dezake.",
+    "open": "Ireki",
+    "pin": "Ainguratu sarbide azkarrean",
+    "unpin": "Kendu sarbide azkarretik",
+    "pinLabel": "Ainguratu {name} sarbide azkarrean",
+    "unpinLabel": "Kendu {name} sarbide azkarretik",
+    "mount": "Muntatu",
+    "unmount": "Desmuntatu",
+    "settings": "Kudeatu urrunekoak"
+  },
   "rename": {
     "multi": "Aldatu hainbat izen",
     "editor": "Aldatu izenak editorean",
@@ -3739,6 +3274,484 @@
       "other": "Ez da ezer mugitu. Helburuko {n} fitxategiak berak dira eta dauden bezala geratzen dira"
     }
   },
+  "trash": {
+    "delete": "Ezabatu",
+    "deleteNow": "Ezabatu betiko",
+    "askTrash": "Zakarrontzira?",
+    "askForever": "Betiko ezabatu?",
+    "toTrash": "Zakarrontzira",
+    "toTrashTip": "{days} egun geratzen da zakarrontzian eta leheneratu daiteke. Etengailu hau gabe berehala desagertzen da.",
+    "toTrashTipSystem": "Helmuga {bin} da, eta leheneratu daiteke. Etengailu hau gabe berehala desagertzen da.",
+    "whereTrash": "{size}, zakarrontzira doa eta {days} egunez leheneratu daiteke",
+    "whereSystem": "{size}, helmuga {bin} da eta leheneratu daiteke",
+    "whereGone": "{size}, gero betiko desagertzen da",
+    "forever": "Ezabatu betiko",
+    "inTrash": "{what} zakarrontzian",
+    "deleted": "{what} ezabatuta",
+    "title": "Zakarrontzia",
+    "binWindows": "Windowsen zakarrontzia",
+    "binSystem": "sistemaren zakarrontzia",
+    "emptyTitle": "Zakarrontzia hutsik dago",
+    "toFiles": "Joan fitxategietara",
+    "content": "Edukia",
+    "contentPill": "{what}, {size}",
+    "next": "Hurrengo betiko ezabatzea",
+    "nextOn": "{date}",
+    "nextTip": "Zakarrontziko guztia betiko kentzen da ezabatu eta {days} egunera. Epea Ezarpenak, Fitxategiak atalean ezartzen duzu.",
+    "where": "Kokapena",
+    "whereTip": "Mahaigaineko aplikazioan, CannonCommanderrek sistemaren zakarrontzia erabiltzen du. Sistemak erabakitzen du gauzak zenbat denboraz gordetzen dituen.",
+    "listTitle": "Ezabatutako elementuak",
+    "col": {
+      "name": "Izena",
+      "from": "Jatorria",
+      "size": "Tamaina",
+      "deleted": "Ezabatuta"
+    },
+    "more": "Gehiago",
+    "mark": "Hautatu",
+    "byTip": "{by} erabiltzaileak ezabatua, betiko desagertuko da {date} egunean",
+    "restore": "Leheneratu",
+    "restoreMany": {
+      "one": "Leheneratu {n}",
+      "other": "Leheneratu {n}"
+    },
+    "purge": "Ezabatu betiko",
+    "restoreSel": "Leheneratu hautapena ({n})",
+    "purgeSel": "Ezabatu hautapena betiko ({n})",
+    "selectAll": "Hautatu dena",
+    "empty": "Hustu zakarrontzia",
+    "emptyAsk": "Zakarrontzia hustu?",
+    "purgeAsk": "{what} betiko ezabatu?",
+    "emptySystem": {
+      "one": "Honek {bin} osorik husten du, bere sarrera bakarrarekin.",
+      "other": "Honek {bin} osorik husten du: {n} sarrera guztiak, beste programenak ere bai."
+    },
+    "andMore": {
+      "one": "eta beste {n}",
+      "other": "eta beste {n}"
+    },
+    "gone": "Gero desagertu egiten da eta ezin da leheneratu.",
+    "restored": "{what} leheneratuta",
+    "restoredTo": "{what} leheneratuta hemen: {from}",
+    "go": "Joan hara",
+    "purged": "{what} betiko ezabatuta, {size} libre",
+    "failed": "Ez du funtzionatu: {error}",
+    "noBinTitle": "Ez dago zakarrontzirik unitate honetan",
+    "noBinText": "{what} zakarrontzirik gabeko unitate batean dago, sareko unitate batean adibidez. Betiko ezabatu nahi duzu horren ordez? Gero ezin izango da leheneratu."
+  },
+  "undo": {
+    "undo": "Desegin",
+    "list": "Azken ekintzak",
+    "head": "Desegin",
+    "empty": "Oraindik ez dago desegiteko ezer",
+    "nothing": "Hemen ez dago desegiteko ezer",
+    "taken": "Desegina: {label}",
+    "items": {
+      "one": "{n} elementu",
+      "other": "{n} elementu"
+    },
+    "justNow": "oraintxe",
+    "minutes": {
+      "one": "duela {n} min",
+      "other": "duela {n} min"
+    },
+    "hours": {
+      "one": "duela {n} h",
+      "other": "duela {n} h"
+    },
+    "kind": {
+      "rename": "«{name}» izena «{to}» bihurtu da",
+      "mkdir": "«{name}» karpeta sortuta",
+      "touch": "«{name}» fitxategia sortuta",
+      "copy": "{what} kopiatuta → {to}",
+      "move": "{what} mugituta → {to}",
+      "trash": "{what} zakarrontzira bidalita",
+      "renameBatch": "{what}: izena aldatuta",
+      "link": "«{name}» esteka sortuta"
+    }
+  },
+  "unraid": {
+    "and": " eta ",
+    "cache": "Cache",
+    "array": "Array",
+    "theCache": "Cache",
+    "wakesOne": "{disks} lotan dago eta orain esnatzen ari da, segundo batzuk behar ditu",
+    "wakesMany": "{disks} lotan daude eta orain esnatzen ari dira, segundo batzuk behar dituzte",
+    "parity": {
+      "check": "Parity egiaztapena",
+      "rebuild": "Rebuild",
+      "clear": "Disko berria prestatzen"
+    },
+    "parityTip": "Zerbitzarian exekutatzen da, lan handiak itxaroten ari dira bitartean",
+    "parityPausedTip": "Pausatuta dago orain, zure lanak ohi bezala dabiltza bitartean",
+    "parityDone": "Parity egiaztapena amaitu da, zain zeuden lanek jarraitzen dute orain",
+    "pct": "% {pct}",
+    "diskShare": "Disk share",
+    "diskShareTip": "Zuzenean {disk} diskoan zaude. Ez kopiatu edo mugitu hemendik /mnt/user-era edo alderantziz, bestela Unraid-ek fitxategiak 0 bytera moztu ditzake.",
+    "diskAsleep": " Diskoa lotan dago, zerrenda indizetik dator.",
+    "only": "{store} bakarrik",
+    "shareTip": "{share} share-a: biltegi nagusia {first}{second}. ",
+    "secondary": ", bigarren biltegia {second}",
+    "noSecondary": ", bigarren biltegirik ez",
+    "stays": "Dena hemen geratzen da: {pool}.",
+    "straight": "Fitxategi berriak zuzenean hona doaz: {disks}.",
+    "toPrimary": "Fitxategi berriak {pool} biltegira doaz, eta Mover-ek Array-ean ({disks}) geratzen dena hara eramaten du.",
+    "toSecondary": "Fitxategi berriak {pool} biltegira doaz, eta Mover-ek {disks} diskoetara eramaten ditu, {when}.",
+    "waiting": {
+      "one": " Hemen fitxategi bat dago oraindik, {size}, {pool} biltegian.",
+      "other": " Hemen {n} fitxategi daude oraindik, {size}, {pool} biltegian."
+    },
+    "when": {
+      "at": "{time}etan",
+      "hourly": "orduro",
+      "hours": {
+        "one": "orduro",
+        "other": "{n} orduro"
+      },
+      "next": "hurrengo exekuzioan"
+    },
+    "cacheFile": "Oraindik {pool} biltegian dago, Mover-ek Array-era eramango du fitxategia",
+    "cacheDir": "Hemen barruan zerbait dago oraindik {pool} biltegian",
+    "cacheOnly": "Cache-n bakarrik",
+    "cachePill": "Cache bakarrik",
+    "filterOff": "Desaktibatu iragazkia",
+    "onCache": {
+      "one": "{n} Cache-n",
+      "other": "{n} Cache-n"
+    },
+    "moonTip": "{disk} lotan dago. CannonCommander-ek bere karpetak indizetik erakusten ditu, fitxategi bat irekitzeak bakarrik esnatzen du.",
+    "spinDown": "Lokartu diskoak",
+    "sleepsOne": "{disks} lotan dago orain",
+    "sleepsMany": "{disks} lotan daude orain",
+    "perms": {
+      "title": "Ezarri baimenak Unraid-en eran",
+      "folder": "Karpeta",
+      "owner": "Jabea",
+      "ownerValue": "nobody:users (99:100)",
+      "ownerTip": "Horrela, Unraid-eko fitxategiak share-enak, Docker edukiontzienak eta sarearenak dira, denenak berdin.",
+      "rights": "Baimenak",
+      "rightsValue": "Karpetak 0777, fitxategiak 0666",
+      "rightsTip": "Denek irakurri eta idatz dezakete, karpetak ireki daitezke. Gero ez da fitxategirik exekutagarria izango.",
+      "affects": "Eragina du",
+      "affectsValue": "{files}, {dirs}",
+      "atLeast": "gutxienez {what}",
+      "counting": "zenbatzen",
+      "files": {
+        "one": "Fitxategi 1",
+        "other": "{n} fitxategi"
+      },
+      "dirs": {
+        "one": "Karpeta 1",
+        "other": "{n} karpeta"
+      },
+      "warnTitle": "Hau ezin da desegin",
+      "warnText": "{name} barruko guztiak baimen hauek jasotzen ditu, baita nahita bestela ezarri dituzun fitxategiek ere.",
+      "keptSome": " Karpeta hauek dauden bezala geratzen dira:",
+      "keptNone": " Hemen ez dago kanpoan utzi behar den ezer.",
+      "blockedTitle": "CannonCommander-ek ez du hemen baimenik ezartzen",
+      "blockedArchive": "Artxibo baten barruan ezin da ezer aldatu.",
+      "blockedText": "{path} honi dagokio: {own}. Han edukiontziek, VMek edo USB memoriak beren jabe eta baimenak behar dituzte.",
+      "reason": {
+        "appdata": "Edukiontzien datuak",
+        "system": "Docker eta VMak",
+        "domains": "VM irudiak",
+        "flash": "USB memoria"
+      },
+      "background": "Lan gisa exekutatzen da atzeko planoan",
+      "start": "Ezarri baimenak",
+      "running": "Baimenak ezartzen hemen: {name}",
+      "toJobs": "Lanak",
+      "objects": {
+        "one": "Elementu 1",
+        "other": "{n} elementu"
+      },
+      "kept": {
+        "one": "Karpeta 1",
+        "other": "{n} karpeta"
+      },
+      "done": "Baimenak ezarrita: {what}",
+      "doneKept": "Baimenak ezarrita: {what}, {kept} kanpoan utzita",
+      "failed": "Ezin izan dira baimenak ezarri hemen: {name}: {error}",
+      "server": "Zerbitzaria"
+    },
+    "where": {
+      "title": "Kokapena",
+      "on": "Hemen dago",
+      "onTip": "Datuak benetan dauden diskoa edo Pool-a. /mnt/user azpiko user share-ak disko guztiak batera erakusten ditu.",
+      "nothing": "ezer ez",
+      "links": "Esteka gogorrak",
+      "linksNone": "bat ere ez, bide hau bakarrik",
+      "linksTip": "Fitxategi bera bide hauetan ere badago. Behin bakarrik hartzen du lekua. Share muga batetik kopiatzeak edo mugitzeak fitxategi bereizi bihurtzen ditu.",
+      "copyPath": "Kopiatu bidea",
+      "copied": "Bidea kopiatuta"
+    }
+  },
+  "upload": {
+    "title": "Igo",
+    "dropHere": "Arrastatu fitxategiak hona",
+    "orClick": "edo egin klik aukeratzeko",
+    "target": "Helburua",
+    "targetTip": "Igotako fitxategiak panel aktiboan irekita dagoen karpetara doaz. Izen bereko fitxategiak badaude, CannonCommander-ek lehenik galdetzen du.",
+    "queue": "Ilara",
+    "queueTip": "Fitxategi handiak 10 MBko zatitan igotzen dira. Konexioa eteten bada, igoerak amaitutako azken zatitik jarraitzen du, baita orria berriro kargatu ondoren ere, fitxategia berriro aukeratzen duzunean.",
+    "pauseAll": "Pausatu guztiak",
+    "resumeAll": "Jarraitu guztiak",
+    "clear": "Kendu amaitutakoak",
+    "progress": "{done}/{all} eginda",
+    "bytes": "{done}/{total}",
+    "files": {
+      "one": "Fitxategi 1",
+      "other": "{n} fitxategi"
+    },
+    "nothing": "Oraindik ez dago ezer ilaran",
+    "pause": "Pausatu",
+    "resume": "Jarraitu",
+    "cancel": "Utzi",
+    "state": {
+      "waiting": "zain",
+      "running": "martxan",
+      "paused": "pausatuta",
+      "done": "eginda",
+      "cancelled": "bertan behera",
+      "failed": "huts egin du"
+    },
+    "keepsRunning": "Martxan jarraitzen du leihoa itxi arren",
+    "pickFolder": "Aukeratu karpeta",
+    "pickFiles": "Aukeratu fitxategiak",
+    "notHere": "Ezin da ezer igo karpeta honetara",
+    "done": "{what} igota hona: {path}",
+    "go": "Joan hara",
+    "failed": {
+      "one": "Ezin izan da fitxategi bat igo. Aukeratu berriro, eta igoerak azken zatitik jarraituko du.",
+      "other": "Ezin izan dira {n} fitxategi igo. Aukeratu berriro, eta igoerak azken zatitik jarraituko du."
+    },
+    "oneFailed": "Ezin izan da {name} igo: {error}"
+  },
+  "viewer": {
+    "title": "Ikusi",
+    "quickview": "Aurrebista beste panelean",
+    "download": "Deskargatu",
+    "edit": "Editatu",
+    "share": "Partekatu",
+    "unpack": "Erauzi",
+    "openIn": "Ireki {name} bidez",
+    "changed": "aldatuta: {time}",
+    "preview": "Aurrebista",
+    "pickFile": "Aukeratu fitxategi bat ezkerrean",
+    "failed": "Une honetan ezin da fitxategi hau irakurri.",
+    "and": "eta {rest}",
+    "img": {
+      "of": "{i}/{n}",
+      "fit": "Doitu",
+      "prev": "Aurreko irudia",
+      "prevTip": "Aurreko irudia (ezkerreko gezia)",
+      "next": "Hurrengo irudia",
+      "nextTip": "Hurrengo irudia (eskuineko gezia)"
+    },
+    "media": {
+      "play": "Erreproduzitu",
+      "playTip": "Erreproduzitu (zuriunea)",
+      "pause": "Pausatu",
+      "pauseTip": "Pausatu (zuriunea)",
+      "position": "Posizioa",
+      "subs": "Azpitituluak",
+      "audio": "Audio-pista",
+      "off": "Desaktibatuta",
+      "track": "{n}. pista",
+      "subFile": "Azpititulu-fitxategia",
+      "playBig": "Erreproduzitu leiho handian (F3)",
+      "prevTrack": "Aurreko pista",
+      "nextTrack": "Hurrengo pista",
+      "cantPlay": "Barkatu, nabigatzaileak ezin du fitxategi hau erreproduzitu. Deskargatzeak beti funtzionatzen du, ordea.",
+      "noPlay": "Barkatu, bideo hau ezin da hemen erreproduzitu.",
+      "noPlayOpen": "Zure bideo-erreproduzitzaileak ireki dezake, ordea.",
+      "noPlayDownload": "Deskargatu eta ireki zure bideo-erreproduzitzailean."
+    },
+    "langs": {
+      "de": "Alemana",
+      "en": "Ingelesa",
+      "fr": "Frantsesa",
+      "es": "Gaztelania",
+      "it": "Italiera",
+      "nl": "Nederlandera",
+      "pl": "Poloniera",
+      "cs": "Txekiera",
+      "hu": "Hungariera",
+      "tr": "Turkiera",
+      "pt": "Portugesa",
+      "ru": "Errusiera",
+      "ja": "Japoniera"
+    },
+    "text": {
+      "wrap": "Doitu lerroak",
+      "truncated": "Hasiera bakarrik",
+      "cut": "laburtuta"
+    },
+    "md": {
+      "rendered": "Errendatuta",
+      "source": "Iturburua"
+    },
+    "pages": {
+      "of": "{i}/{n} orria",
+      "page": "{n}. orria",
+      "prev": "Aurreko orria",
+      "prevTip": "Aurreko orria (PgUp)",
+      "next": "Hurrengo orria",
+      "nextTip": "Hurrengo orria (PgDn)"
+    },
+    "slides": {
+      "of": "{i}/{n} diapositiba",
+      "slide": "{n}. diapositiba",
+      "prev": "Aurreko diapositiba",
+      "next": "Hurrengo diapositiba"
+    },
+    "office": {
+      "doc": "Testu-dokumentua",
+      "sheet": "Kalkulu-orria",
+      "none": "Formatu honen aurrebistak Office zerbitzari bat behar du. Ezarpenak, Integrazioak atalean gehi dezakezu.",
+      "unreachable": "{name} ez dago eskuragarri une honetan. Hala ere, fitxategia deskarga dezakezu.",
+      "kinds": {
+        "none": "Office",
+        "onlyoffice": "OnlyOffice",
+        "eurooffice": "Euro-Office",
+        "collabora": "Collabora"
+      }
+    },
+    "arch": {
+      "browse": "Ireki karpeta bat bezala",
+      "unpacked": "{size} erauzita",
+      "unreadable": "Aurrebistak ezin du artxibo honen barrura begiratu une honetan.",
+      "limit": {
+        "one": "Aurrebistak lehen sarrera erakusten du ({n}).",
+        "other": "Aurrebistak lehen {n} sarrerak erakusten ditu."
+      }
+    },
+    "hex": {
+      "first": {
+        "one": "Lehen {n} bytea",
+        "other": "Lehen {n} byteak"
+      },
+      "tip": "Fitxategi mota honetarako ez dago aurrebistarik. Bista hamaseitarrak fitxategiaren hasiera erakusten du, diskoan dagoen bezala.",
+      "sqlite": "SQLite datu-basea",
+      "program": "Programa",
+      "binary": "Fitxategi bitarra"
+    },
+    "disk": {
+      "eyebrow": "Irudia",
+      "format": "Formatua",
+      "iso": "ISO 9660",
+      "raw": "Disko-irudi gordina",
+      "label": "Etiketa",
+      "boot": "Honekin abiarazten da",
+      "used": "Okupatuta",
+      "usedTip": "Irudia sakabanatua da. Diskoan benetan barruan duena bakarrik hartzen du.",
+      "sum": "Kontrol-batura",
+      "sumThere": "ondoan dago",
+      "sumNone": "bat ere ez",
+      "sumTip": "Irudiaren ondoan .sha256 fitxategi bat dago. Fitxategia, Egiaztatu kontrol-baturak menuan biak konparatzen dituzu.",
+      "parts": "Partizioak",
+      "content": "Edukia"
+    },
+    "dir": {
+      "none": "hutsik",
+      "empty": "Karpeta hau hutsik dago"
+    },
+    "details": {
+      "size": "Tamaina",
+      "content": "Edukia",
+      "format": "Formatua",
+      "changed": "Aldatuta",
+      "owner": "Jabea",
+      "rights": "Baimenak"
+    },
+    "design": {
+      "none": "Fitxategi honek ez du aurrebistarik. Sortu zen programarekin ireki dezakezu."
+    },
+    "mail": {
+      "info": "Posta",
+      "from": "Nork",
+      "to": "Nori",
+      "cc": "Kopia",
+      "date": "Bidalia",
+      "files": "Eranskinak"
+    },
+    "epub": {
+      "book": "Liburu elektronikoa",
+      "prev": "Aurreko orria",
+      "next": "Hurrengo orria"
+    },
+    "model": {
+      "info": "3D eredua, {format}",
+      "hint": "Arrastatu eredua biratzeko, saguaren gurpilarekin hurbiltzen da"
+    },
+    "font": {
+      "sample": "Azeri marroi azkarrak txakur alferraren gainetik jauzi egiten du",
+      "own": "Idatzi zure testua",
+      "reset": "Itzuli adibide-esaldira",
+      "truetype": "TrueType letra-tipoa",
+      "opentype": "OpenType letra-tipoa",
+      "web": "Web letra-tipoa"
+    },
+    "web": {
+      "open": "Ireki nabigatzailean",
+      "unreachable": "Orria ezin da kargatu une honetan."
+    },
+    "lang": {
+      "nginx": "Nginx",
+      "config": "Konfigurazioa",
+      "log": "Erregistroa",
+      "subtitle": "Azpitituluak",
+      "checksum": "Kontrol-batura",
+      "text": "Testua"
+    },
+    "n": {
+      "lines": {
+        "one": "{n} lerro",
+        "other": "{n} lerro"
+      },
+      "pages": {
+        "one": "{n} orri",
+        "other": "{n} orri"
+      },
+      "sheets": {
+        "one": "{n} orri",
+        "other": "{n} orri"
+      },
+      "slides": {
+        "one": "{n} diapositiba",
+        "other": "{n} diapositiba"
+      },
+      "files": {
+        "one": "{n} fitxategi",
+        "other": "{n} fitxategi"
+      },
+      "dirs": {
+        "one": "{n} karpeta",
+        "other": "{n} karpeta"
+      },
+      "morePictures": {
+        "one": "Beste irudi {n}",
+        "other": "Beste {n} irudi"
+      },
+      "moreObjects": {
+        "one": "Beste elementu {n}",
+        "other": "Beste {n} elementu"
+      },
+      "moreEntries": {
+        "one": "Beste sarrera {n}",
+        "other": "Beste {n} sarrera"
+      }
+    }
+  },
+  "welcome": {
+    "title": "Ongi etorri CannonCommanderrera",
+    "lead": "Pozten gara hemen izateaz! Nola egin nahi duzu lan?",
+    "singleHow": "Karpeta bat zabalera osoan, karpeta-zuhaitza eta lasterbideak ondoan.",
+    "dualHow": "Bi karpeta elkarren ondoan, karpeta-zuhaitza eta lasterbideak ondoan.",
+    "hint": "Edozein unetan alda dezakezu Ikusi menuan edo Ctrl+1 eta Ctrl+2 erabilita.",
+    "start": "Goazen",
+    "action": "Ongietorri-leihoa"
+  },
   "core": {
     "notBuilt": "Oraindik ez dago eginda: {id}",
     "needSel": "Aukeratu lehenik fitxategi edo karpeta bat",
@@ -3748,6 +3761,9 @@
     "archiveOnly": "Artxibo baten barruan ikusi eta erauzi bakarrik egin daiteke",
     "cancel": "Utzi",
     "close": "Itxi",
+    "sureDelete": "Benetan ezabatu?",
+    "sureEmpty": "Benetan hustu?",
+    "sureRemove": "Benetan kendu?",
     "done": "Eginda",
     "undo": "Desegin",
     "loadFailed": "Zati hau ez da kargatu.",
@@ -4906,14 +4922,5 @@
     "hue": "Ñabardura",
     "shade": "Saturazioa eta distira",
     "colourValue": "Kolore-balioa"
-  },
-  "welcome": {
-    "title": "Ongi etorri CannonCommanderrera",
-    "lead": "Pozten gara hemen izateaz! Nola egin nahi duzu lan?",
-    "singleHow": "Karpeta bat zabalera osoan, karpeta-zuhaitza eta lasterbideak ondoan.",
-    "dualHow": "Bi karpeta elkarren ondoan, karpeta-zuhaitza eta lasterbideak ondoan.",
-    "hint": "Edozein unetan alda dezakezu Ikusi menuan edo Ctrl+1 eta Ctrl+2 erabilita.",
-    "start": "Goazen",
-    "action": "Ongietorri-leihoa"
   }
 }

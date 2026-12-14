@@ -11,6 +11,7 @@ import './house.css';
 export type Phase = 'ask' | 'running' | 'paused' | 'done' | 'failed';
 export interface Route { from: string; to: string; fromLabel: string; toLabel: string }
 
+defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
   head: string;
   sub?: string;

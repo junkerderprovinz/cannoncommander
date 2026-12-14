@@ -6,7 +6,9 @@ import { G } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { win } from '@/core/windows';
 import { shell } from '@/shell/state';
-import { c, cn, confirmWin, since } from '@/features/config/shared';
+import { c, cn, since } from '@/features/config/shared';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { segItems } from '@/ui/kit';
 import ExportWin from '../wins/ExportWin.vue';
 import ImportWin from '../wins/ImportWin.vue';
@@ -21,9 +23,9 @@ const logLevel = computed({ get: () => app.value?.logLevel ?? 'info', set: (v: A
 
 function restart() {
   const n = shell.jobCount;
-  confirmWin({
-    title: c('app.restart'), verb: c('app.restart'), glyph: 'IconRefresh',
-    text: [c('app.restartText'), ...(n ? [cn(n, 'app.restartJobs')] : [])],
+  houseAsk({
+    art: scene('restart'), head: c('app.restartAsk'), verb: c('app.restart'), g: 'IconRefresh',
+    sub: [c('app.restartText'), ...(n ? [cn(n, 'app.restartJobs')] : [])].join(' '),
     run: async () => {
       restarting.value = true;
       await admin.restart().catch(() => {});

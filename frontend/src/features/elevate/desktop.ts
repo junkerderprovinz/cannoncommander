@@ -6,7 +6,8 @@
 import { type Job, type JobItem, ops } from '@/api/ops';
 import { host } from '@/core/host';
 import { toast } from '@/core/toast';
-import { confirmWin } from '@/features/config/shared';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { objects } from '@/features/jobs/label';
 import { t } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
@@ -39,11 +40,12 @@ async function offer(j: Job) {
   const denied = refusedBy('denied');
   if (!denied.length) return;
   const what = whatOf(denied);
-  confirmWin({
-    title: t('elevate.title'),
-    text: [t(`elevate.text.${j.kind}`, { what }), t(host.os === 'windows' ? 'elevate.howWindows' : 'elevate.howLinux')],
+  houseAsk({
+    art: scene('elevate'),
+    head: t('elevate.title'),
+    sub: `${t(`elevate.text.${j.kind}`, { what })} ${t(host.os === 'windows' ? 'elevate.howWindows' : 'elevate.howLinux')}`,
     verb: t('elevate.go'),
-    glyph: 'IconShieldOn',
+    g: 'IconShieldOn',
     run: async () => {
       try {
         useJobs().upsert(await ops.jobStep(j.id, 'elevate'));

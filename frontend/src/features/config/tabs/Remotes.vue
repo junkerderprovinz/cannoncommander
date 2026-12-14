@@ -5,7 +5,10 @@ import { computed, onMounted, reactive, ref, shallowRef } from 'vue';
 import { admin, type AppSettings, type Provider, type Rclone, type Remote, type RemoteTest } from '@/api/admin';
 import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
-import { attempt, c, confirmWin } from '@/features/config/shared';
+import { attempt, c } from '@/features/config/shared';
+import { t } from '@/i18n';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { reloadRemotes } from '@/features/remotes/store';
 import { loadCatalog, markOf, remoteKind, testVerdict } from '../remotes';
 import RemoteWin from '../wins/RemoteWin.vue';
@@ -71,9 +74,10 @@ function saved() {
   void reloadRemotes();
 }
 function remove(r: Remote) {
-  confirmWin({
-    title: c('remotes.remove'), verb: c('remove'), glyph: 'IconTrash',
-    text: [c('remotes.removeText1', { name: r.name }), c('remotes.removeText2', { type: remoteKind(r, providers.value) })],
+  houseAsk({
+    art: scene('removeremote'), head: c('remotes.removeAsk', { name: r.name }),
+    sub: [c('remotes.removeText1', { name: r.name }), c('remotes.removeText2', { type: remoteKind(r, providers.value) })].join(' '),
+    verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
     run: async () => {
       if (!(await attempt(admin.deleteRemote(r.name)))) return;
       await load();

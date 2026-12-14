@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type Job, ops } from '@/api/ops';
+import { type Job, ops, type TrashItem } from '@/api/ops';
 import { prefs } from '@/core/prefs';
 import { toasts } from '@/core/toast';
 import { winStack } from '@/core/windows';
@@ -11,7 +11,7 @@ import jobsEn from '@/features/jobs/en.json';
 import { useJobs } from '@/stores/jobs';
 import de from './de.json';
 import en from './en.json';
-import { deleteItems } from './trash';
+import { deleteItems, purge } from './trash';
 
 beforeAll(() => {
   addMessages('trash', { de, en });
@@ -88,5 +88,15 @@ describe('a delete that asks nothing first', () => {
     if (verb.run!(ask.el!) !== false) ask.close();
     await vi.waitFor(() => expect(winStack.at(-1)!.props).toMatchObject({ id: 't2' }));
     expect(winStack.at(-1)!.title).toBe('Löschen');
+  });
+});
+
+describe('emptying the trash', () => {
+  it('asks in a house window and wants the empty confirmed by a second click', () => {
+    purge([{ name: 'a.txt', size: 1024 } as TrashItem, { name: 'b.txt', size: 2048 } as TrashItem], true);
+    const w = winStack.at(-1)!, go = w.foot.find((f) => f.primary)!;
+    expect(w.house).toBe('scene');
+    expect(w.props).toMatchObject({ head: 'Papierkorb leeren?' });
+    expect(go.sure).toBe('Wirklich leeren?');
   });
 });

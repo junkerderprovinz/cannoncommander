@@ -80,7 +80,7 @@
     "patternAll": "This pattern matches everything. Better switch indexing off altogether", "patternPath": "A path takes no star. Use a name such as *.tmp or a path such as appdata/plex/cache", "patternStar": "A star works only at the start or the end of a name, such as *.tmp or backup-*"
   },
   "remotes": {
-    "title": "Remotes", "add": "Add a remote", "edit": "Edit remote", "remove": "Remove remote", "none": "No remote yet", "noRclone": "rclone is missing here",
+    "title": "Remotes", "add": "Add a remote", "edit": "Edit remote", "remove": "Remove remote", "removeAsk": "Remove {name}?", "none": "No remote yet", "noRclone": "rclone is missing here",
     "noRcloneHint": "CannonCommander mounts remotes with rclone, which comes with the container. Install rclone on this server and start CannonCommander again.",
     "removeText1": "{name} is unmounted and forgotten, along with its credentials.", "removeText2": "The files at {type} stay where they are.", "mount": "Mount",
     "unmount": "Unmount", "mounted": "{name} is mounted", "unmounted": "{name} is unmounted", "unmountedPill": "Unmounted", "mounting": "Mounting",
@@ -225,7 +225,7 @@
     "backup": "Back up the settings", "toFile": "Write to a file", "toFileTip": "All settings as a JSON file on the server, without passwords.", "export": "Export",
     "fromFile": "Get from a file", "fromFileTip": "Replaces the settings here with the ones from the file.", "import": "Import",
     "service": "Service", "log": "Log", "logTip": "How much CannonCommander writes to the container log. On Unraid: Docker tab, CannonCommander, Logs.",
-    "errors": "Errors only", "normal": "Normal", "verbose": "Detailed", "running": "Running", "restart": "Restart",
+    "errors": "Errors only", "normal": "Normal", "verbose": "Detailed", "running": "Running", "restart": "Restart", "restartAsk": "Restart CannonCommander?",
     "restartText": "CannonCommander is out of reach for a few seconds and reloads the page afterwards.", "restartJobs": { "one": "One running job stops with it.", "other": "{n} running jobs stop with it." },
     "restarting": "CannonCommander is restarting", "back": "CannonCommander is running again",
     "exportTitle": "Export settings", "exportDirTip": "The server writes the file here, not into your browser's downloads.", "fileName": "File name",

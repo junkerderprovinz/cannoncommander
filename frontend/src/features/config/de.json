@@ -80,7 +80,7 @@
     "patternAll": "Dieses Muster passt auf alles. Schalte das Einlesen dann lieber ganz aus", "patternPath": "In einem Pfad geht kein Stern. Nimm einen Namen wie *.tmp oder einen Pfad wie appdata/plex/cache", "patternStar": "Ein Stern geht nur am Anfang oder am Ende eines Namens, etwa *.tmp oder backup-*"
   },
   "remotes": {
-    "title": "Fernziele", "add": "Fernziel hinzufügen", "edit": "Fernziel bearbeiten", "remove": "Fernziel entfernen", "none": "Noch kein Fernziel",
+    "title": "Fernziele", "add": "Fernziel hinzufügen", "edit": "Fernziel bearbeiten", "remove": "Fernziel entfernen", "removeAsk": "{name} entfernen?", "none": "Noch kein Fernziel",
     "noRclone": "rclone fehlt hier",
     "noRcloneHint": "Fernziele hängt CannonCommander mit rclone ein, das im Container mitkommt. Installiere rclone auf diesem Server und starte CannonCommander danach neu.",
     "removeText1": "{name} wird ausgehängt und vergessen, mit den Zugangsdaten.", "removeText2": "Die Dateien bei {type} bleiben, wo sie sind.",
@@ -222,7 +222,7 @@
     "backup": "Einstellungen sichern", "toFile": "In eine Datei schreiben", "toFileTip": "Alle Einstellungen als JSON-Datei auf dem Server, ohne Passwörter.", "export": "Exportieren",
     "fromFile": "Aus einer Datei holen", "fromFileTip": "Ersetzt die Einstellungen hier durch die aus der Datei.", "import": "Importieren",
     "service": "Dienst", "log": "Protokoll", "logTip": "Wie viel CannonCommander ins Container-Log schreibt. Auf Unraid: Docker-Tab, CannonCommander, Logs.",
-    "errors": "Nur Fehler", "normal": "Normal", "verbose": "Ausführlich", "running": "Läuft", "restart": "Neu starten",
+    "errors": "Nur Fehler", "normal": "Normal", "verbose": "Ausführlich", "running": "Läuft", "restart": "Neu starten", "restartAsk": "CannonCommander neu starten?",
     "restartText": "CannonCommander ist ein paar Sekunden nicht erreichbar und lädt die Seite danach neu.", "restartJobs": { "one": "Eine laufende Aufgabe bricht dabei ab.", "other": "{n} laufende Aufgaben brechen dabei ab." },
     "restarting": "CannonCommander startet neu", "back": "CannonCommander läuft wieder",
     "exportTitle": "Einstellungen exportieren", "exportDirTip": "Der Server schreibt die Datei hierhin, nicht in die Downloads deines Browsers.", "fileName": "Dateiname",

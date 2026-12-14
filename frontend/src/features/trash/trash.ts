@@ -10,7 +10,6 @@ import { cancelBtn, win, type WinEntry } from '@/core/windows';
 import type { Entry } from '@/files/entries';
 import { nativePath } from '@/files/paths';
 import { plural, t } from '@/i18n';
-import { confirmWin } from '@/features/config/shared';
 import { answeredBy, elevationAnswers } from '@/features/elevate/answers';
 import { followJob, inWindow, jobWindow } from '@/features/jobs/follow';
 import { objects } from '@/features/jobs/label';
@@ -19,8 +18,9 @@ import { undoAct } from '@/features/undo/act';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import { useTrash } from '@/stores/trash';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import DeleteBody from './DeleteBody.vue';
-import PurgeBody from './PurgeBody.vue';
 
 const failed = (j: Job) => toast(t('trash.failed', { error: j.error || j.state }), 'fault');
 
@@ -44,8 +44,9 @@ async function trashFailed(j: Job, after?: () => void) {
     return;
   }
   const what = homeless.length === 1 ? homeless[0]!.name || homeless[0]!.path : objects(homeless.length);
-  confirmWin({
-    title: t('trash.noBinTitle'), text: [t('trash.noBinText', { what })], verb: t('trash.forever'), glyph: 'IconTrash',
+  houseAsk({
+    art: scene('nobin'), head: t('trash.noBinTitle'), sub: t('trash.noBinText', { what }),
+    verb: t('trash.forever'), g: 'IconTrash', sure: t('core.sureDelete'),
     run: () => { void removeForGood(homeless.map((i) => i.path), what, after); },
   });
 }
@@ -125,14 +126,16 @@ export function purge(list: TrashItem[], all = false, done?: () => void) {
   const size = sizeOf(list), what = objects(list.length);
   // Emptying the trash of the system takes what other programs put there too, so the window says so.
   const whole = all && useTrash().system ? plural(list.length, 'trash.emptySystem', { bin: binName() }) : undefined;
-  win({
-    title: all ? t('trash.empty') : t('trash.purge'), body: PurgeBody, props: { list, what, size, whole },
-    foot: [cancelBtn(), { label: all ? t('trash.empty') : t('trash.purge'), g: all ? 'IconEmpty' : 'IconTrash', primary: true, run: () => {
+  houseAsk({
+    art: scene('purge'), head: all ? t('trash.emptyAsk') : t('trash.purgeAsk', { what }),
+    sub: [whole ?? `${what}, ${fmtSize(size) || '0 B'}.`, t('trash.gone')].join(' '),
+    verb: all ? t('trash.empty') : t('trash.purge'), g: all ? 'IconEmpty' : 'IconTrash', sure: t(all ? 'core.sureEmpty' : 'core.sureDelete'),
+    run: () => {
       const trash = useTrash();
       (all ? trash.empty() : trash.purge(list)).then((job) => {
         done?.();
         whenThrough(job, () => toast(t('trash.purged', { what, size: fmtSize(size) || '0 B' })));
       }, (e) => toast(e.message, 'warn'));
-    } }],
+    },
   });
 }

@@ -10,7 +10,9 @@ import { ext } from '@/core/glyphs';
 import type { Entry } from '@/files/entries';
 import { inArchive, join } from '@/files/paths';
 import { t } from '@/i18n';
-import { c, cn, confirmWin } from '@/features/config/shared';
+import { c, cn } from '@/features/config/shared';
+import { houseAsk } from '@/ui/house/ask';
+import { scene } from '@/ui/house/scenes';
 import { shell as app } from '@/shell/state';
 import { usePanels } from '@/stores/panels';
 
@@ -163,5 +165,5 @@ export function restartApp() {
   const run = () => admin.restart().catch(warn);
   const n = app.jobCount;
   if (!n) return void run();
-  confirmWin({ title: c('app.restart'), verb: c('app.restart'), glyph: 'IconRefresh', text: [c('app.restartText'), cn(n, 'app.restartJobs')], run });
+  houseAsk({ art: scene('restart'), head: c('app.restartAsk'), sub: `${c('app.restartText')} ${cn(n, 'app.restartJobs')}`, verb: c('app.restart'), g: 'IconRefresh', run });
 }
