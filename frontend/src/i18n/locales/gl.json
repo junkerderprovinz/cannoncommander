@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Subir ficheiros compartidos",
+    "ask": "Subir {what}?",
     "files": {
       "one": "1 ficheiro",
       "other": "{n} ficheiros"
-    },
-    "more": {
-      "one": "e {n} máis",
-      "other": "e {n} máis"
     },
     "target": "Destino",
     "targetTip": "Os ficheiros van a este cartafol. Se hai ficheiros co mesmo nome, CannonCommander pregunta antes.",
@@ -2994,6 +2991,8 @@
     "collection": "Colección",
     "collectionCount": "Colección ({n})",
     "download": "Descargar",
+    "downloadAsk": "Descargar {what}?",
+    "downloadSub": "{size}, o servidor empaquétaos nun arquivo mentres os envía",
     "pickFirst": "Escolle primeiro un ficheiro ou un cartafol",
     "inArchive": "Non se pode compartir nada desde dentro dun arquivo",
     "newLink": "Ligazón nova",
@@ -3082,13 +3081,9 @@
     "opened": "Alguén abriu a túa ligazón a {name}",
     "toShares": "Compartidos",
     "downloading": "Descargando {name}, {size}",
-    "archive": "Arquivo",
     "format": "Formato",
     "formatTip": "ZIP ábreo calquera sistema operativo sen programas extra. TAR.GZ mantén permisos e propietarios, ideal para Linux.",
     "fileName": "Nome do ficheiro",
-    "savesIn": "Gárdase en",
-    "savesInTip": "O servidor comprime mentres envía, e non queda ningún ficheiro no servidor. Onde garda o navegador indícalo nos seus axustes.",
-    "browserFolder": "Cartafol de descargas do teu navegador",
     "packing": "Comprimindo e descargando {file}",
     "shareName": "Compartir {name}",
     "targets": {

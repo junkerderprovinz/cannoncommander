@@ -1,25 +1,19 @@
 <script setup lang="ts">
-import { FieldRow, ListRow, PathField, Pill, SubCard } from '@glimstone/vue';
+// Files shared from another app: the way from the phone to the folder they go to, asked before the upload starts.
+import { FieldRow, PathField } from '@glimstone/vue';
+import { computed } from 'vue';
 import { fmtSize } from '@/core/format';
-import { G, glyphOf } from '@/core/glyphs';
 import { plural, t } from '@/i18n';
+import HouseBody, { type Route } from '@/ui/house/HouseBody.vue';
 import { pathField } from '@/ui/picker';
 
-const SHOWN = 8;
-defineProps<{ files: File[]; st: { path: string } }>();
+const props = defineProps<{ files: File[]; st: { path: string }; route: Route; close?: () => void }>();
+const what = computed(() => (props.files.length === 1 ? props.files[0]!.name : plural(props.files.length, 'incoming.files')));
+const size = computed(() => fmtSize(props.files.reduce((a, f) => a + f.size, 0)) || '0 B');
 </script>
 
 <template>
-  <SubCard :title="plural(files.length, 'incoming.files')">
-    <div class="ci-list">
-      <ListRow v-for="(f, k) in files.slice(0, SHOWN)" :key="k" :name="f.name">
-        <template #tile><G :n="glyphOf(f)" /></template>
-        <template #badges><Pill class="glim-num">{{ fmtSize(f.size) || '0 B' }}</Pill></template>
-      </ListRow>
-    </div>
-    <p v-if="files.length > SHOWN" class="muted">{{ plural(files.length - SHOWN, 'incoming.more') }}</p>
-  </SubCard>
-  <SubCard>
-    <FieldRow :label="t('incoming.target')" :hint="t('incoming.targetTip')"><PathField v-model="st.path" v-bind="pathField('ci-target')" /></FieldRow>
-  </SubCard>
+  <HouseBody :head="t('incoming.ask', { what })" :sub="size" :route="route" :close="close">
+    <FieldRow :label="t('incoming.target')" :hint="t('incoming.targetTip')" class="house-field"><PathField v-model="st.path" v-bind="pathField('ci-target')" /></FieldRow>
+  </HouseBody>
 </template>

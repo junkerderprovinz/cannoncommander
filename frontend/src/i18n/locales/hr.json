@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Prenesi dijeljene datoteke",
+    "ask": "Prenijeti {what}?",
     "files": {
       "one": "{n} datoteka",
       "few": "{n} datoteke",
       "other": "{n} datoteka"
-    },
-    "more": {
-      "one": "i još {n}",
-      "few": "i još {n}",
-      "other": "i još {n}"
     },
     "target": "Odredište",
     "targetTip": "U ovu mapu idu datoteke. Za datoteke istog naziva CannonCommander najprije pita.",
@@ -3089,6 +3085,8 @@
     "collection": "Zbirka",
     "collectionCount": "Zbirka ({n})",
     "download": "Preuzmi",
+    "downloadAsk": "Preuzeti {what}?",
+    "downloadSub": "{size}, poslužitelj ih pri slanju pakira u jednu arhivu",
     "pickFirst": "Najprije odaberite datoteku ili mapu",
     "inArchive": "Iz arhive se ništa ne može dijeliti",
     "newLink": "Nova poveznica",
@@ -3181,13 +3179,9 @@
     "opened": "Netko je otvorio vašu poveznicu na {name}",
     "toShares": "Dijeljene poveznice",
     "downloading": "{name} se preuzima, {size}",
-    "archive": "Arhiva",
     "format": "Format",
     "formatTip": "ZIP se otvara na svakom operacijskom sustavu bez dodatnog programa. TAR.GZ čuva dozvole i vlasnike, što odgovara Linuxu.",
     "fileName": "Naziv datoteke",
-    "savesIn": "Sprema u",
-    "savesInTip": "Poslužitelj pakira tijekom slanja, na poslužitelju ne ostaje nijedna datoteka. Gdje preglednik sprema, postavljate u njegovim postavkama.",
-    "browserFolder": "Mapa za preuzimanja vašeg preglednika",
     "packing": "{file} se pakira i preuzima",
     "shareName": "Dijeli {name}",
     "targets": {

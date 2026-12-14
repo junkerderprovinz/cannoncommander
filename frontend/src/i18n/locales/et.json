@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Laadi jagatud failid üles",
+    "ask": "Kas laadida üles {what}?",
     "files": {
       "one": "{n} fail",
       "other": "{n} faili"
-    },
-    "more": {
-      "one": "ja veel {n}",
-      "other": "ja veel {n}"
     },
     "target": "Sihtkoht",
     "targetTip": "Failid lähevad sellesse kausta. Sama nimega failide kohta küsib CannonCommander enne.",
@@ -2994,6 +2991,8 @@
     "collection": "Kogumik",
     "collectionCount": "Kogumik ({n})",
     "download": "Laadi alla",
+    "downloadAsk": "Kas laadida alla {what}?",
+    "downloadSub": "{size}, server pakib need saatmise ajal ühte arhiivi",
     "pickFirst": "Vali kõigepealt fail või kaust",
     "inArchive": "Arhiivi seest ei saa midagi jagada",
     "newLink": "Uus link",
@@ -3082,13 +3081,9 @@
     "opened": "Keegi avas sinu lingi: {name}",
     "toShares": "Jagamised",
     "downloading": "Laadin alla {name}, {size}",
-    "archive": "Arhiiv",
     "format": "Vorming",
     "formatTip": "ZIP avaneb igas operatsioonisüsteemis ilma lisaprogrammita. TAR.GZ säilitab õigused ja omanikud, see sobib Linuxile.",
     "fileName": "Failinimi",
-    "savesIn": "Salvestatakse asukohta",
-    "savesInTip": "Server pakib saatmise ajal, serverisse faili ei jää. Kuhu brauser salvestab, määrad brauseri seadetes.",
-    "browserFolder": "Sinu brauseri allalaadimiste kaust",
     "packing": "{file} pakitakse ja laaditakse alla",
     "shareName": "Jaga: {name}",
     "targets": {

@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Subir archivos compartidos",
+    "ask": "¿Subir {what}?",
     "files": {
       "one": "1 archivo",
       "many": "{n} archivos",
       "other": "{n} archivos"
-    },
-    "more": {
-      "one": "y {n} más",
-      "many": "y {n} más",
-      "other": "y {n} más"
     },
     "target": "Destino",
     "targetTip": "Los archivos van a esta carpeta. Si hay archivos con el mismo nombre, CannonCommander pregunta antes.",
@@ -3089,6 +3085,8 @@
     "collection": "Carpeta de recogida",
     "collectionCount": "Carpeta de recogida ({n})",
     "download": "Descargar",
+    "downloadAsk": "¿Descargar {what}?",
+    "downloadSub": "{size}, el servidor los empaqueta en un archivo mientras los envía",
     "pickFirst": "Elige primero un archivo o una carpeta",
     "inArchive": "No se puede compartir nada desde dentro de un archivo comprimido",
     "newLink": "Enlace nuevo",
@@ -3181,13 +3179,9 @@
     "opened": "Alguien ha abierto tu enlace a {name}",
     "toShares": "Compartidos",
     "downloading": "Descargando {name}, {size}",
-    "archive": "Archivo comprimido",
     "format": "Formato",
     "formatTip": "ZIP se abre en cualquier sistema operativo sin programas adicionales. TAR.GZ conserva permisos y propietarios, ideal para Linux.",
     "fileName": "Nombre de archivo",
-    "savesIn": "Se guarda en",
-    "savesInTip": "El servidor comprime mientras envía, no queda ningún archivo en el servidor. Dónde guarda el navegador lo decides en su configuración.",
-    "browserFolder": "Carpeta de descargas de tu navegador",
     "packing": "Comprimiendo y descargando {file}",
     "shareName": "Compartir {name}",
     "targets": {

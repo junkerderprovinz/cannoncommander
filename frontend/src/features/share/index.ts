@@ -1,7 +1,7 @@
 // Freigeben: one public link per file or folder, or one for a collection, which the other side sees as a folder. Die
 // Sammelmappe gathers entries from several folders for such a link. Herunterladen sends a file, or a packed folder.
 import { SidebarRow } from '@glimstone/vue';
-import { h, reactive, watch } from 'vue';
+import { computed, h, reactive, watch } from 'vue';
 import { on } from '@/api/sse';
 import { admin } from '@/api/admin';
 import { type Share, tools } from '@/api/tools';
@@ -17,8 +17,10 @@ import { loadMarks } from '@/features/config/remotes';
 import { kindLabels } from '@/features/jobs/label';
 import type { Entry } from '@/files/entries';
 import { inArchive, join, split } from '@/files/paths';
+import { placeName } from '@/features/jobs/label';
 import { locale, t, tl } from '@/i18n';
 import { usePanels } from '@/stores/panels';
+import { end, pile } from '@/ui/house/scenes';
 import { plural, setPrimary } from '@/ui/kit';
 import BasketBody from './BasketBody.vue';
 import { basket, type Collected } from './basket';
@@ -139,8 +141,10 @@ function download() {
   }
   const base = (sel.length === 1 ? sel[0]!.name : split(folder).pop() || 'dateien').replace(/::$/, '');
   const st: DownloadState = reactive({ items: sel, base, format: 'zip', name: `${base}.zip` });
+  const ends = { from: pile(sel), to: end('computer') };
+  const route = computed(() => ({ ...ends, fromLabel: placeName(folder), toLabel: st.name.trim() || base }));
   win({
-    title: t('share.download'), body: DownloadBody, props: { st },
+    title: t('share.download'), house: 'route', body: DownloadBody, props: reactive({ st, route }),
     foot: [cancelBtn(), { label: t('share.download'), g: 'IconDownload', primary: true, run: () => {
       const file = st.name.trim() || `${base}.${st.format === 'zip' ? 'zip' : 'tar.gz'}`;
       tools.archiveStream(paths, st.format, file);

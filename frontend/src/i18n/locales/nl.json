@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Gedeelde bestanden uploaden",
+    "ask": "{what} uploaden?",
     "files": {
       "one": "1 bestand",
       "other": "{n} bestanden"
-    },
-    "more": {
-      "one": "en nog {n}",
-      "other": "en nog {n}"
     },
     "target": "Doel",
     "targetTip": "De bestanden komen in deze map. Bij bestanden met dezelfde naam vraagt CannonCommander het eerst.",
@@ -2994,6 +2991,8 @@
     "collection": "Verzamelmap",
     "collectionCount": "Verzamelmap ({n})",
     "download": "Downloaden",
+    "downloadAsk": "{what} downloaden?",
+    "downloadSub": "{size}, de server pakt ze tijdens het verzenden in één archief",
     "pickFirst": "Kies eerst een bestand of een map",
     "inArchive": "Vanuit een archief kan niets worden gedeeld",
     "newLink": "Nieuwe link",
@@ -3082,13 +3081,9 @@
     "opened": "Iemand heeft je link naar {name} geopend",
     "toShares": "Gedeeld",
     "downloading": "{name} wordt gedownload, {size}",
-    "archive": "Archief",
     "format": "Formaat",
     "formatTip": "ZIP opent op elk besturingssysteem zonder extra programma. TAR.GZ behoudt rechten en eigenaars, dat past bij Linux.",
     "fileName": "Bestandsnaam",
-    "savesIn": "Slaat op in",
-    "savesInTip": "De server pakt in tijdens het versturen, op de server blijft geen bestand achter. Waar de browser opslaat, stel je in zijn instellingen in.",
-    "browserFolder": "Downloadmap van je browser",
     "packing": "{file} wordt ingepakt en gedownload",
     "shareName": "{name} delen",
     "targets": {

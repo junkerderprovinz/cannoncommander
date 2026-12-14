@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Upload delte filer",
+    "ask": "Upload {what}?",
     "files": {
       "one": "1 fil",
       "other": "{n} filer"
-    },
-    "more": {
-      "one": "og {n} mere",
-      "other": "og {n} mere"
     },
     "target": "Mål",
     "targetTip": "Filerne kommer i denne mappe. Ved filer med samme navn spørger CannonCommander først.",
@@ -2994,6 +2991,8 @@
     "collection": "Samlemappe",
     "collectionCount": "Samlemappe ({n})",
     "download": "Download",
+    "downloadAsk": "Download {what}?",
+    "downloadSub": "{size}, serveren pakker dem i ét arkiv, mens den sender",
     "pickFirst": "Vælg først en fil eller en mappe",
     "inArchive": "Man kan ikke dele noget inde fra et arkiv",
     "newLink": "Nyt link",
@@ -3082,13 +3081,9 @@
     "opened": "Nogen har åbnet dit link til {name}",
     "toShares": "Delinger",
     "downloading": "{name} downloades, {size}",
-    "archive": "Arkiv",
     "format": "Format",
     "formatTip": "ZIP kan åbnes på alle styresystemer uden ekstra program. TAR.GZ bevarer rettigheder og ejere, det passer til Linux.",
     "fileName": "Filnavn",
-    "savesIn": "Gemmer i",
-    "savesInTip": "Serveren pakker, mens den sender, og der bliver ingen fil tilbage på serveren. Hvor browseren gemmer, indstiller du i dens indstillinger.",
-    "browserFolder": "Din browsers downloadmappe",
     "packing": "{file} pakkes og downloades",
     "shareName": "Del {name}",
     "targets": {

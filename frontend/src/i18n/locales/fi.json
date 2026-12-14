@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Lataa jaetut tiedostot palvelimelle",
+    "ask": "Lähetetäänkö {what}?",
     "files": {
       "one": "{n} tiedosto",
       "other": "{n} tiedostoa"
-    },
-    "more": {
-      "one": "ja {n} muu",
-      "other": "ja {n} muuta"
     },
     "target": "Kohde",
     "targetTip": "Tiedostot tulevat tähän kansioon. Samannimisistä tiedostoista CannonCommander kysyy ensin.",
@@ -2994,6 +2991,8 @@
     "collection": "Kokoelma",
     "collectionCount": "Kokoelma ({n})",
     "download": "Lataa",
+    "downloadAsk": "Ladataanko {what}?",
+    "downloadSub": "{size}, palvelin pakkaa ne yhteen arkistoon lähettäessään",
     "pickFirst": "Valitse ensin tiedosto tai kansio",
     "inArchive": "Arkiston sisältä ei voi jakaa mitään",
     "newLink": "Uusi linkki",
@@ -3082,13 +3081,9 @@
     "opened": "Joku avasi linkkisi kohteeseen {name}",
     "toShares": "Jaot",
     "downloading": "Ladataan {name}, {size}",
-    "archive": "Arkisto",
     "format": "Muoto",
     "formatTip": "ZIP aukeaa kaikissa käyttöjärjestelmissä ilman lisäohjelmaa. TAR.GZ säilyttää oikeudet ja omistajat, mikä sopii Linuxille.",
     "fileName": "Tiedostonimi",
-    "savesIn": "Tallennetaan kohteeseen",
-    "savesInTip": "Palvelin pakkaa lähettäessään, eikä palvelimelle jää tiedostoa. Sen, mihin selain tallentaa, asetat selaimen asetuksista.",
-    "browserFolder": "Selaimesi latauskansio",
     "packing": "{file} pakataan ja ladataan",
     "shareName": "Jaa {name}",
     "targets": {

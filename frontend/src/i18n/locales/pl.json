@@ -2333,17 +2333,12 @@
   },
   "incoming": {
     "title": "Prześlij udostępnione pliki",
+    "ask": "Przesłać {what}?",
     "files": {
       "one": "1 plik",
       "few": "{n} pliki",
       "many": "{n} plików",
       "other": "{n} pliku"
-    },
-    "more": {
-      "one": "i jeszcze {n}",
-      "few": "i jeszcze {n}",
-      "many": "i jeszcze {n}",
-      "other": "i jeszcze {n}"
     },
     "target": "Cel",
     "targetTip": "Pliki trafią do tego folderu. O pliki o tej samej nazwie CannonCommander najpierw zapyta.",
@@ -3184,6 +3179,8 @@
     "collection": "Zbiór",
     "collectionCount": "Zbiór ({n})",
     "download": "Pobierz",
+    "downloadAsk": "Pobrać {what}?",
+    "downloadSub": "{size}, serwer pakuje je podczas wysyłania do jednego archiwum",
     "pickFirst": "Najpierw wybierz plik lub folder",
     "inArchive": "Z wnętrza archiwum nie da się nic udostępnić",
     "newLink": "Nowy link",
@@ -3280,13 +3277,9 @@
     "opened": "Ktoś otworzył twój link do {name}",
     "toShares": "Udostępnienia",
     "downloading": "Pobieranie {name}, {size}",
-    "archive": "Archiwum",
     "format": "Format",
     "formatTip": "ZIP otworzy każdy system bez dodatkowego programu. TAR.GZ zachowuje uprawnienia i właścicieli, to pasuje do Linuksa.",
     "fileName": "Nazwa pliku",
-    "savesIn": "Zapisuje w",
-    "savesInTip": "Serwer pakuje w trakcie wysyłania, na serwerze nie zostaje żaden plik. Gdzie zapisuje przeglądarka, ustawisz w jej ustawieniach.",
-    "browserFolder": "Folder pobranych plików twojej przeglądarki",
     "packing": "{file} jest pakowany i pobierany",
     "shareName": "Udostępnij {name}",
     "targets": {

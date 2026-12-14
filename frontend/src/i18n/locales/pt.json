@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Carregar ficheiros partilhados",
+    "ask": "Carregar {what}?",
     "files": {
       "one": "1 ficheiro",
       "many": "{n} ficheiros",
       "other": "{n} ficheiros"
-    },
-    "more": {
-      "one": "e mais {n}",
-      "many": "e mais {n}",
-      "other": "e mais {n}"
     },
     "target": "Destino",
     "targetTip": "Os ficheiros vão para esta pasta. Para ficheiros com o mesmo nome, o CannonCommander pergunta antes.",
@@ -3089,6 +3085,8 @@
     "collection": "Pasta de recolha",
     "collectionCount": "Pasta de recolha ({n})",
     "download": "Transferir",
+    "downloadAsk": "Transferir {what}?",
+    "downloadSub": "{size}, o servidor junta-os num arquivo enquanto os envia",
     "pickFirst": "Escolha primeiro um ficheiro ou uma pasta",
     "inArchive": "Não é possível partilhar nada a partir de dentro de um arquivo",
     "newLink": "Nova ligação",
@@ -3181,13 +3179,9 @@
     "opened": "Alguém abriu a sua ligação para {name}",
     "toShares": "Partilhas",
     "downloading": "A transferir {name}, {size}",
-    "archive": "Arquivo",
     "format": "Formato",
     "formatTip": "O ZIP abre em qualquer sistema operativo sem programas extra. O TAR.GZ mantém permissões e proprietários, o que convém ao Linux.",
     "fileName": "Nome do ficheiro",
-    "savesIn": "Guarda em",
-    "savesInTip": "O servidor comprime enquanto envia, não fica nenhum ficheiro no servidor. Onde o navegador guarda define-se nas definições dele.",
-    "browserFolder": "Pasta de transferências do seu navegador",
     "packing": "{file} está a ser comprimido e transferido",
     "shareName": "Partilhar {name}",
     "targets": {

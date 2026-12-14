@@ -2117,11 +2117,9 @@
   },
   "incoming": {
     "title": "Tải lên tệp được chia sẻ",
+    "ask": "Tải lên {what}?",
     "files": {
       "other": "{n} tệp"
-    },
-    "more": {
-      "other": "và {n} tệp khác"
     },
     "target": "Đích",
     "targetTip": "Các tệp sẽ vào thư mục này. Với tệp trùng tên, CannonCommander sẽ hỏi trước.",
@@ -2899,6 +2897,8 @@
     "collection": "Bộ sưu tập",
     "collectionCount": "Bộ sưu tập ({n})",
     "download": "Tải xuống",
+    "downloadAsk": "Tải xuống {what}?",
+    "downloadSub": "{size}, máy chủ đóng gói vào một tệp nén trong lúc gửi",
     "pickFirst": "Hãy chọn một tệp hoặc thư mục trước",
     "inArchive": "Không thể chia sẻ thứ gì từ bên trong tệp nén",
     "newLink": "Liên kết mới",
@@ -2983,13 +2983,9 @@
     "opened": "Có người đã mở liên kết của bạn đến {name}",
     "toShares": "Chia sẻ",
     "downloading": "Đang tải xuống {name}, {size}",
-    "archive": "Tệp nén",
     "format": "Định dạng",
     "formatTip": "ZIP mở được trên mọi hệ điều hành mà không cần thêm chương trình. TAR.GZ giữ quyền và chủ sở hữu, hợp với Linux.",
     "fileName": "Tên tệp",
-    "savesIn": "Lưu vào",
-    "savesInTip": "Máy chủ nén trong lúc gửi, không để lại tệp nào trên máy chủ. Trình duyệt lưu vào đâu là do bạn đặt trong cài đặt của nó.",
-    "browserFolder": "Thư mục tải xuống của trình duyệt",
     "packing": "Đang nén và tải xuống {file}",
     "shareName": "Chia sẻ {name}",
     "targets": {

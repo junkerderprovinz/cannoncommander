@@ -2117,11 +2117,9 @@
   },
   "incoming": {
     "title": "Muat naik fail yang dikongsi",
+    "ask": "Muat naik {what}?",
     "files": {
       "other": "{n} fail"
-    },
-    "more": {
-      "other": "dan {n} lagi"
     },
     "target": "Destinasi",
     "targetTip": "Fail masuk ke folder ini. Untuk fail dengan nama yang sama, CannonCommander bertanya dahulu.",
@@ -2899,6 +2897,8 @@
     "collection": "Himpunan",
     "collectionCount": "Himpunan ({n})",
     "download": "Muat turun",
+    "downloadAsk": "Muat turun {what}?",
+    "downloadSub": "{size}, pelayan membungkusnya dalam satu arkib sambil menghantar",
     "pickFirst": "Pilih fail atau folder dahulu",
     "inArchive": "Tiada apa yang boleh dikongsi dari dalam arkib",
     "newLink": "Pautan baharu",
@@ -2983,13 +2983,9 @@
     "opened": "Seseorang membuka pautan anda ke {name}",
     "toShares": "Pautan kongsi",
     "downloading": "{name} sedang dimuat turun, {size}",
-    "archive": "Arkib",
     "format": "Format",
     "formatTip": "ZIP boleh dibuka pada mana-mana sistem pengendalian tanpa program tambahan. TAR.GZ mengekalkan kebenaran dan pemilik, sesuai untuk Linux.",
     "fileName": "Nama fail",
-    "savesIn": "Disimpan dalam",
-    "savesInTip": "Pelayan memampatkan sambil menghantar, tiada fail yang tertinggal pada pelayan. Tempat pelayar menyimpan ditetapkan dalam tetapan pelayar.",
-    "browserFolder": "Folder muat turun pelayar anda",
     "packing": "{file} sedang dimampatkan dan dimuat turun",
     "shareName": "Kongsi {name}",
     "targets": {

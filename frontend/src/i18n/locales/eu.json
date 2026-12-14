@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Igo partekatutako fitxategiak",
+    "ask": "{what} igo?",
     "files": {
       "one": "Fitxategi 1",
       "other": "{n} fitxategi"
-    },
-    "more": {
-      "one": "eta beste {n}",
-      "other": "eta beste {n}"
     },
     "target": "Helburua",
     "targetTip": "Fitxategiak karpeta honetara doaz. Izen bereko fitxategiak badaude, CannonCommander-ek lehenik galdetzen du.",
@@ -2994,6 +2991,8 @@
     "collection": "Bilduma-karpeta",
     "collectionCount": "Bilduma-karpeta ({n})",
     "download": "Deskargatu",
+    "downloadAsk": "{what} deskargatu?",
+    "downloadSub": "{size}, zerbitzariak artxibo batean biltzen ditu bidaltzen dituen bitartean",
     "pickFirst": "Aukeratu lehenik fitxategi edo karpeta bat",
     "inArchive": "Ezin da ezer partekatu artxibo baten barrutik",
     "newLink": "Esteka berria",
@@ -3082,13 +3081,9 @@
     "opened": "Norbaitek {name} elementuaren esteka ireki du",
     "toShares": "Partekatzeak",
     "downloading": "{name} deskargatzen, {size}",
-    "archive": "Artxiboa",
     "format": "Formatua",
     "formatTip": "ZIP edozein sistema eragiletan irekitzen da programa gehigarririk gabe. TAR.GZ-k baimenak eta jabeak gordetzen ditu, Linux-erako egokia.",
     "fileName": "Fitxategi-izena",
-    "savesIn": "Hemen gordetzen da",
-    "savesInTip": "Zerbitzariak bidaltzean konprimatzen du, eta ez da fitxategirik geratzen zerbitzarian. Nabigatzaileak non gordetzen duen bere ezarpenetan erabakitzen duzu.",
-    "browserFolder": "Zure nabigatzailearen deskarga-karpeta",
     "packing": "{file} konprimatzen eta deskargatzen",
     "shareName": "Partekatu {name}",
     "targets": {

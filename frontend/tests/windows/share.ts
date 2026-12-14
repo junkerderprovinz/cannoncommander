@@ -61,8 +61,8 @@ check('the app opens after two files were shared', await share({ titel: 'Urlaub'
 check('the address no longer says geteilt', !page.url().includes('geteilt'), page.url());
 const asking = (text: string) => until(`[...document.querySelectorAll('.scrim')].some((s) => (s.textContent ?? "").includes(${JSON.stringify(text)}))`);
 check('it asks where the files go', await asking('Geteilte Dateien hochladen'));
-const rows = await top().locator('.ci-list > *').allInnerTexts();
-check('it lists both files', rows.length === 2 && /strand\.jpg/.test(rows[0]!) && /notizen\.txt/.test(rows[1]!), rows);
+const head = await top().locator('.house-head').innerText();
+check('it counts both files', head === '2 Dateien hochladen?', head);
 await shot('ask-dark');
 await page.evaluate(() => (window as never as { CC: { setPref(k: string, v: string): void } }).CC.setPref('theme', 'light'));
 await wait(300);

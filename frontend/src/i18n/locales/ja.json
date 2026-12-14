@@ -2117,11 +2117,9 @@
   },
   "incoming": {
     "title": "共有されたファイルをアップロード",
+    "ask": "{what} をアップロードしますか？",
     "files": {
       "other": "{n} 個のファイル"
-    },
-    "more": {
-      "other": "ほか {n} 件"
     },
     "target": "保存先",
     "targetTip": "ファイルはこのフォルダーに入ります。同じ名前のファイルがあれば、CannonCommander が先に確認します。",
@@ -2899,6 +2897,8 @@
     "collection": "コレクション",
     "collectionCount": "コレクション ({n})",
     "download": "ダウンロード",
+    "downloadAsk": "{what} をダウンロードしますか？",
+    "downloadSub": "{size}、サーバーが送信しながら 1 つのアーカイブにまとめます",
     "pickFirst": "先にファイルかフォルダーを選んでください",
     "inArchive": "アーカイブの中からは共有できません",
     "newLink": "新しいリンク",
@@ -2983,13 +2983,9 @@
     "opened": "{name} へのリンクが開かれました",
     "toShares": "共有リンク",
     "downloading": "{name} をダウンロード中、{size}",
-    "archive": "アーカイブ",
     "format": "形式",
     "formatTip": "ZIP は追加のソフトなしでどの OS でも開けます。TAR.GZ は権限と所有者を保持するので Linux に向いています。",
     "fileName": "ファイル名",
-    "savesIn": "保存先",
-    "savesInTip": "サーバーは送信しながら圧縮するので、サーバーにファイルは残りません。保存先はブラウザーの設定で決まります。",
-    "browserFolder": "ブラウザーのダウンロードフォルダー",
     "packing": "{file} を圧縮してダウンロードしています",
     "shareName": "{name} を共有",
     "targets": {

@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Încarcă fișierele partajate",
+    "ask": "Încarci {what}?",
     "files": {
       "one": "1 fișier",
       "few": "{n} fișiere",
       "other": "{n} de fișiere"
-    },
-    "more": {
-      "one": "și încă {n}",
-      "few": "și încă {n}",
-      "other": "și încă {n}"
     },
     "target": "Destinație",
     "targetTip": "Fișierele ajung în acest dosar. Pentru fișierele cu același nume, CannonCommander întreabă înainte.",
@@ -3089,6 +3085,8 @@
     "collection": "Dosar de colecție",
     "collectionCount": "Dosar de colecție ({n})",
     "download": "Descarcă",
+    "downloadAsk": "Descarci {what}?",
+    "downloadSub": "{size}, serverul le pune într-o arhivă în timp ce le trimite",
     "pickFirst": "Alege mai întâi un fișier sau un dosar",
     "inArchive": "Nu se poate partaja nimic din interiorul unei arhive",
     "newLink": "Link nou",
@@ -3181,13 +3179,9 @@
     "opened": "Cineva a deschis linkul tău către {name}",
     "toShares": "Partajări",
     "downloading": "{name} se descarcă, {size}",
-    "archive": "Arhivă",
     "format": "Format",
     "formatTip": "ZIP se deschide pe orice sistem de operare fără program suplimentar. TAR.GZ păstrează drepturile și proprietarii, potrivit pentru Linux.",
     "fileName": "Nume fișier",
-    "savesIn": "Se salvează în",
-    "savesInTip": "Serverul arhivează în timp ce trimite, pe server nu rămâne niciun fișier. Unde salvează browserul stabilești în setările lui.",
-    "browserFolder": "Dosarul de descărcări al browserului",
     "packing": "{file} se arhivează și se descarcă",
     "shareName": "Partajează {name}",
     "targets": {

@@ -2333,17 +2333,12 @@
   },
   "incoming": {
     "title": "Įkelti bendrinamus failus",
+    "ask": "Įkelti {what}?",
     "files": {
       "one": "{n} failas",
       "few": "{n} failai",
       "many": "{n} failo",
       "other": "{n} failų"
-    },
-    "more": {
-      "one": "ir dar {n}",
-      "few": "ir dar {n}",
-      "many": "ir dar {n}",
-      "other": "ir dar {n}"
     },
     "target": "Paskirtis",
     "targetTip": "Failai patenka į šį aplanką. Dėl to paties pavadinimo failų CannonCommander pirma paklausia.",
@@ -3184,6 +3179,8 @@
     "collection": "Rinkinys",
     "collectionCount": "Rinkinys ({n})",
     "download": "Atsisiųsti",
+    "downloadAsk": "Atsisiųsti {what}?",
+    "downloadSub": "{size}, serveris siųsdamas sudeda juos į vieną archyvą",
     "pickFirst": "Pirma pasirink failą ar aplanką",
     "inArchive": "Iš archyvo vidaus nieko bendrinti negalima",
     "newLink": "Nauja nuoroda",
@@ -3280,13 +3277,9 @@
     "opened": "Kažkas atidarė tavo nuorodą į {name}",
     "toShares": "Bendrinimai",
     "downloading": "{name} atsisiunčiamas, {size}",
-    "archive": "Archyvas",
     "format": "Formatas",
     "formatTip": "ZIP atsidaro bet kurioje operacinėje sistemoje be papildomos programos. TAR.GZ išsaugo teises ir savininkus, tinka Linux.",
     "fileName": "Failo pavadinimas",
-    "savesIn": "Įrašoma į",
-    "savesInTip": "Serveris archyvuoja siųsdamas, serveryje failo nelieka. Kur naršyklė įrašo, nustatai jos nustatymuose.",
-    "browserFolder": "Tavo naršyklės atsisiuntimų aplankas",
     "packing": "{file} archyvuojamas ir atsisiunčiamas",
     "shareName": "Bendrinti {name}",
     "targets": {

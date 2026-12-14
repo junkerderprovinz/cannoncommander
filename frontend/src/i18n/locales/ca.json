@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Puja els fitxers compartits",
+    "ask": "Vols pujar {what}?",
     "files": {
       "one": "1 fitxer",
       "many": "{n} fitxers",
       "other": "{n} fitxers"
-    },
-    "more": {
-      "one": "i {n} més",
-      "many": "i {n} més",
-      "other": "i {n} més"
     },
     "target": "Destinació",
     "targetTip": "Els fitxers van a aquesta carpeta. Per als fitxers amb el mateix nom, el CannonCommander pregunta abans.",
@@ -3089,6 +3085,8 @@
     "collection": "Carpeta de recollida",
     "collectionCount": "Carpeta de recollida ({n})",
     "download": "Baixa",
+    "downloadAsk": "Vols baixar {what}?",
+    "downloadSub": "{size}, el servidor els empaqueta en un arxiu mentre els envia",
     "pickFirst": "Trieu primer un fitxer o una carpeta",
     "inArchive": "No es pot compartir res des de dins d'un arxiu",
     "newLink": "Enllaç nou",
@@ -3181,13 +3179,9 @@
     "opened": "Algú ha obert el vostre enllaç a {name}",
     "toShares": "Comparticions",
     "downloading": "S'està baixant {name}, {size}",
-    "archive": "Arxiu",
     "format": "Format",
     "formatTip": "El ZIP s'obre a qualsevol sistema operatiu sense programes addicionals. El TAR.GZ conserva els permisos i els propietaris, ideal per a Linux.",
     "fileName": "Nom del fitxer",
-    "savesIn": "Desa a",
-    "savesInTip": "El servidor comprimeix mentre envia, no queda cap fitxer al servidor. On desa el navegador ho decidiu a la seva configuració.",
-    "browserFolder": "Carpeta de baixades del vostre navegador",
     "packing": "S'està comprimint i baixant {file}",
     "shareName": "Comparteix {name}",
     "targets": {

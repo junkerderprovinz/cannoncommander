@@ -204,6 +204,20 @@ describe('the split and combine windows', () => {
   });
 });
 
+describe('the download window', () => {
+  it('shows the way from the folder to this device, with the format and the name of the archive', async () => {
+    usePanels().T().marked = new Set(['Urlaub.jpg', 'Urlaub.zip']);
+    run('download');
+    expect(top().house).toBe('route');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('2 Objekte herunterladen?');
+    expect([...el.querySelectorAll('figcaption')].map((f) => f.textContent)).toEqual(['Fotos', 'Fotos.zip']);
+    st<{ format: string }>().format = 'tgz';
+    await nextTick();
+    expect(el.querySelectorAll('figcaption')[1]!.textContent).toBe('Fotos.tar.gz');
+  });
+});
+
 describe('the fetch window', () => {
   it('shows the way from the web to the folder and asks about the file the address names', async () => {
     run('fetchUrl');

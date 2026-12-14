@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Carica i file condivisi",
+    "ask": "Caricare {what}?",
     "files": {
       "one": "1 file",
       "many": "{n} file",
       "other": "{n} file"
-    },
-    "more": {
-      "one": "e {n} altro",
-      "many": "e altri {n}",
-      "other": "e altri {n}"
     },
     "target": "Destinazione",
     "targetTip": "I file finiscono in questa cartella. Per i file con lo stesso nome CannonCommander chiede prima.",
@@ -3089,6 +3085,8 @@
     "collection": "Raccolta",
     "collectionCount": "Raccolta ({n})",
     "download": "Scarica",
+    "downloadAsk": "Scaricare {what}?",
+    "downloadSub": "{size}, il server li impacchetta in un archivio mentre li invia",
     "pickFirst": "Scegli prima un file o una cartella",
     "inArchive": "Non si può condividere nulla dall'interno di un archivio",
     "newLink": "Nuovo link",
@@ -3181,13 +3179,9 @@
     "opened": "Qualcuno ha aperto il tuo link a {name}",
     "toShares": "Condivisioni",
     "downloading": "Download di {name}, {size}",
-    "archive": "Archivio",
     "format": "Formato",
     "formatTip": "ZIP si apre su qualsiasi sistema operativo senza programmi aggiuntivi. TAR.GZ mantiene permessi e proprietari, adatto a Linux.",
     "fileName": "Nome file",
-    "savesIn": "Salva in",
-    "savesInTip": "Il server comprime durante l'invio, sul server non resta nessun file. Dove salva il browser lo decidi nelle sue impostazioni.",
-    "browserFolder": "Cartella download del tuo browser",
     "packing": "{file} viene compresso e scaricato",
     "shareName": "Condividi {name}",
     "targets": {

@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Paylaşılan dosyaları yükle",
+    "ask": "{what} yüklensin mi?",
     "files": {
       "one": "1 dosya",
       "other": "{n} dosya"
-    },
-    "more": {
-      "one": "ve {n} tane daha",
-      "other": "ve {n} tane daha"
     },
     "target": "Hedef",
     "targetTip": "Dosyalar bu klasöre gelir. Aynı adlı dosyalar için CannonCommander önce sorar.",
@@ -2994,6 +2991,8 @@
     "collection": "Toplama klasörü",
     "collectionCount": "Toplama klasörü ({n})",
     "download": "İndir",
+    "downloadAsk": "{what} indirilsin mi?",
+    "downloadSub": "{size}, sunucu gönderirken bunları tek bir arşivde toplar",
     "pickFirst": "Önce bir dosya ya da klasör seç",
     "inArchive": "Bir arşivin içinden hiçbir şey paylaşılamaz",
     "newLink": "Yeni bağlantı",
@@ -3082,13 +3081,9 @@
     "opened": "Biri {name} bağlantını açtı",
     "toShares": "Paylaşımlar",
     "downloading": "{name} indiriliyor, {size}",
-    "archive": "Arşiv",
     "format": "Biçim",
     "formatTip": "ZIP her işletim sisteminde ek program olmadan açılır. TAR.GZ izinleri ve sahipleri korur, Linux için uygundur.",
     "fileName": "Dosya adı",
-    "savesIn": "Kayıt yeri",
-    "savesInTip": "Sunucu gönderirken paketler, sunucuda hiçbir dosya kalmaz. Tarayıcının nereye kaydedeceğini onun ayarlarında belirlersin.",
-    "browserFolder": "Tarayıcının indirme klasörü",
     "packing": "{file} paketlenip indiriliyor",
     "shareName": "Paylaş: {name}",
     "targets": {

@@ -2117,11 +2117,9 @@
   },
   "incoming": {
     "title": "Unggah berkas yang dibagikan",
+    "ask": "Unggah {what}?",
     "files": {
       "other": "{n} berkas"
-    },
-    "more": {
-      "other": "dan {n} lainnya"
     },
     "target": "Tujuan",
     "targetTip": "Berkas masuk ke folder ini. Untuk berkas dengan nama yang sama, CannonCommander bertanya dulu.",
@@ -2899,6 +2897,8 @@
     "collection": "Map koleksi",
     "collectionCount": "Map koleksi ({n})",
     "download": "Unduh",
+    "downloadAsk": "Unduh {what}?",
+    "downloadSub": "{size}, server mengemasnya ke satu arsip sambil mengirim",
     "pickFirst": "Pilih berkas atau folder dulu",
     "inArchive": "Tidak ada yang bisa dibagikan dari dalam arsip",
     "newLink": "Tautan baru",
@@ -2983,13 +2983,9 @@
     "opened": "Seseorang membuka tautan Anda ke {name}",
     "toShares": "Tautan berbagi",
     "downloading": "{name} sedang diunduh, {size}",
-    "archive": "Arsip",
     "format": "Format",
     "formatTip": "ZIP terbuka di sistem operasi apa pun tanpa program tambahan. TAR.GZ mempertahankan izin dan pemilik, cocok untuk Linux.",
     "fileName": "Nama berkas",
-    "savesIn": "Disimpan di",
-    "savesInTip": "Server mengemas sambil mengirim, tidak ada berkas yang tertinggal di server. Tempat browser menyimpan diatur di pengaturan browser.",
-    "browserFolder": "Folder unduhan browser Anda",
     "packing": "{file} sedang dikemas dan diunduh",
     "shareName": "Bagikan {name}",
     "targets": {

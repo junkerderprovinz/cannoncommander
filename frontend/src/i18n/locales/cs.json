@@ -2333,17 +2333,12 @@
   },
   "incoming": {
     "title": "Nahrát sdílené soubory",
+    "ask": "Nahrát {what}?",
     "files": {
       "one": "1 soubor",
       "few": "{n} soubory",
       "many": "{n} souboru",
       "other": "{n} souborů"
-    },
-    "more": {
-      "one": "a ještě {n}",
-      "few": "a ještě {n}",
-      "many": "a ještě {n}",
-      "other": "a ještě {n}"
     },
     "target": "Cíl",
     "targetTip": "Do této složky přijdou soubory. Na soubory se stejným názvem se CannonCommander nejdřív zeptá.",
@@ -3184,6 +3179,8 @@
     "collection": "Sbírka",
     "collectionCount": "Sbírka ({n})",
     "download": "Stáhnout",
+    "downloadAsk": "Stáhnout {what}?",
+    "downloadSub": "{size}, server je při odesílání zabalí do jednoho archivu",
     "pickFirst": "Nejdřív vyberte soubor nebo složku",
     "inArchive": "Z archivu nelze nic sdílet",
     "newLink": "Nový odkaz",
@@ -3280,13 +3277,9 @@
     "opened": "Někdo otevřel váš odkaz na {name}",
     "toShares": "Sdílení",
     "downloading": "{name} se stahuje, {size}",
-    "archive": "Archiv",
     "format": "Formát",
     "formatTip": "ZIP otevře každý operační systém bez dalšího programu. TAR.GZ zachová práva a vlastníky, to se hodí pro Linux.",
     "fileName": "Název souboru",
-    "savesIn": "Ukládá do",
-    "savesInTip": "Server balí během odesílání, na serveru nezůstane žádný soubor. Kam prohlížeč ukládá, nastavíte v jeho nastavení.",
-    "browserFolder": "Složka stažených souborů vašeho prohlížeče",
     "packing": "{file} se balí a stahuje",
     "shareName": "Sdílet {name}",
     "targets": {

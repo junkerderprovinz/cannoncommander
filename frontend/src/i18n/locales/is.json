@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Hlaða upp deildum skrám",
+    "ask": "Hlaða upp {what}?",
     "files": {
       "one": "{n} skrá",
       "other": "{n} skrár"
-    },
-    "more": {
-      "one": "og {n} í viðbót",
-      "other": "og {n} í viðbót"
     },
     "target": "Áfangastaður",
     "targetTip": "Skrárnar fara í þessa möppu. CannonCommander spyr fyrst um skrár með sama heiti.",
@@ -2994,6 +2991,8 @@
     "collection": "Safnmappa",
     "collectionCount": "Safnmappa ({n})",
     "download": "Sækja",
+    "downloadAsk": "Sækja {what}?",
+    "downloadSub": "{size}, þjónninn pakkar þeim í eitt safn um leið og hann sendir",
     "pickFirst": "Veldu fyrst skrá eða möppu",
     "inArchive": "Ekki er hægt að deila neinu innan úr safnskrá",
     "newLink": "Nýr tengill",
@@ -3082,13 +3081,9 @@
     "opened": "Einhver opnaði tengilinn þinn á {name}",
     "toShares": "Deilingar",
     "downloading": "{name} er sótt, {size}",
-    "archive": "Safnskrá",
     "format": "Snið",
     "formatTip": "ZIP opnast í öllum stýrikerfum án aukaforrits. TAR.GZ heldur heimildum og eigendum, það hentar fyrir Linux.",
     "fileName": "Skráarheiti",
-    "savesIn": "Vistast í",
-    "savesInTip": "Þjónninn þjappar á meðan hann sendir, engin skrá verður eftir á þjóninum. Hvar vafrinn vistar stillirðu í stillingum hans.",
-    "browserFolder": "Niðurhalsmappa vafrans",
     "packing": "{file} er þjappað og sótt",
     "shareName": "Deila {name}",
     "targets": {

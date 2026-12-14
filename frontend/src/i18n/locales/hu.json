@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Megosztott fájlok feltöltése",
+    "ask": "Feltöltöd: {what}?",
     "files": {
       "one": "1 fájl",
       "other": "{n} fájl"
-    },
-    "more": {
-      "one": "és még {n}",
-      "other": "és még {n}"
     },
     "target": "Cél",
     "targetTip": "Ebbe a mappába kerülnek a fájlok. Az azonos nevű fájlokra a CannonCommander előbb rákérdez.",
@@ -2994,6 +2991,8 @@
     "collection": "Gyűjtő",
     "collectionCount": "Gyűjtő ({n})",
     "download": "Letöltés",
+    "downloadAsk": "Letöltöd: {what}?",
+    "downloadSub": "{size}, a szerver küldés közben egy archívumba csomagolja",
     "pickFirst": "Előbb válasszon egy fájlt vagy mappát",
     "inArchive": "Archívumon belülről semmit sem lehet megosztani",
     "newLink": "Új hivatkozás",
@@ -3082,13 +3081,9 @@
     "opened": "Valaki megnyitotta a hivatkozását ehhez: {name}",
     "toShares": "Megosztások",
     "downloading": "{name} letöltése, {size}",
-    "archive": "Archívum",
     "format": "Formátum",
     "formatTip": "A ZIP-et minden operációs rendszer megnyitja külön program nélkül. A TAR.GZ megtartja a jogokat és a tulajdonosokat, ez Linuxhoz illik.",
     "fileName": "Fájlnév",
-    "savesIn": "Mentés helye",
-    "savesInTip": "A szerver küldés közben tömörít, a szerveren nem marad fájl. Hogy a böngésző hová ment, azt a beállításaiban adhatja meg.",
-    "browserFolder": "A böngésző letöltési mappája",
     "packing": "{file} tömörítése és letöltése",
     "shareName": "{name} megosztása",
     "targets": {

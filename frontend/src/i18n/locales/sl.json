@@ -2333,17 +2333,12 @@
   },
   "incoming": {
     "title": "Naloži deljene datoteke",
+    "ask": "Naložim {what}?",
     "files": {
       "one": "{n} datoteka",
       "two": "{n} datoteki",
       "few": "{n} datoteke",
       "other": "{n} datotek"
-    },
-    "more": {
-      "one": "in še {n}",
-      "two": "in še {n}",
-      "few": "in še {n}",
-      "other": "in še {n}"
     },
     "target": "Cilj",
     "targetTip": "V to mapo pridejo datoteke. Za datoteke z enakim imenom CannonCommander najprej vpraša.",
@@ -3184,6 +3179,8 @@
     "collection": "Zbirka",
     "collectionCount": "Zbirka ({n})",
     "download": "Prenesi",
+    "downloadAsk": "Prenesem {what}?",
+    "downloadSub": "{size}, strežnik jih med pošiljanjem zapakira v en arhiv",
     "pickFirst": "Najprej izberite datoteko ali mapo",
     "inArchive": "Iz arhiva ni mogoče ničesar deliti",
     "newLink": "Nova povezava",
@@ -3280,13 +3277,9 @@
     "opened": "Nekdo je odprl vašo povezavo do {name}",
     "toShares": "Deljenja",
     "downloading": "{name} se prenaša, {size}",
-    "archive": "Arhiv",
     "format": "Oblika",
     "formatTip": "ZIP odpre vsak operacijski sistem brez dodatnega programa. TAR.GZ ohrani pravice in lastnike, kar ustreza Linuxu.",
     "fileName": "Ime datoteke",
-    "savesIn": "Shrani v",
-    "savesInTip": "Strežnik stiska med pošiljanjem, na strežniku ne ostane nobena datoteka. Kam brskalnik shranjuje, nastavite v njegovih nastavitvah.",
-    "browserFolder": "Mapa za prenose vašega brskalnika",
     "packing": "{file} se stiska in prenaša",
     "shareName": "Deli {name}",
     "targets": {

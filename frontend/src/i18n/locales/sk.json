@@ -2333,17 +2333,12 @@
   },
   "incoming": {
     "title": "Nahrať zdieľané súbory",
+    "ask": "Nahrať {what}?",
     "files": {
       "one": "1 súbor",
       "few": "{n} súbory",
       "many": "{n} súboru",
       "other": "{n} súborov"
-    },
-    "more": {
-      "one": "a ešte {n}",
-      "few": "a ešte {n}",
-      "many": "a ešte {n}",
-      "other": "a ešte {n}"
     },
     "target": "Cieľ",
     "targetTip": "Do tohto priečinka prídu súbory. Na súbory s rovnakým názvom sa CannonCommander najprv spýta.",
@@ -3184,6 +3179,8 @@
     "collection": "Zbierka",
     "collectionCount": "Zbierka ({n})",
     "download": "Stiahnuť",
+    "downloadAsk": "Stiahnuť {what}?",
+    "downloadSub": "{size}, server ich pri odosielaní zbalí do jedného archívu",
     "pickFirst": "Najprv vyberte súbor alebo priečinok",
     "inArchive": "Z archívu sa nedá nič zdieľať",
     "newLink": "Nový odkaz",
@@ -3280,13 +3277,9 @@
     "opened": "Niekto otvoril váš odkaz na {name}",
     "toShares": "Zdieľania",
     "downloading": "{name} sa sťahuje, {size}",
-    "archive": "Archív",
     "format": "Formát",
     "formatTip": "ZIP otvorí každý operačný systém bez ďalšieho programu. TAR.GZ zachová práva a vlastníkov, to sa hodí pre Linux.",
     "fileName": "Názov súboru",
-    "savesIn": "Ukladá do",
-    "savesInTip": "Server balí počas odosielania, na serveri nezostane žiadny súbor. Kam prehliadač ukladá, nastavíte v jeho nastaveniach.",
-    "browserFolder": "Priečinok stiahnutých súborov vášho prehliadača",
     "packing": "{file} sa balí a sťahuje",
     "shareName": "Zdieľať {name}",
     "targets": {

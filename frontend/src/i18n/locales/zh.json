@@ -2117,11 +2117,9 @@
   },
   "incoming": {
     "title": "上传分享来的文件",
+    "ask": "上传 {what}？",
     "files": {
       "other": "{n} 个文件"
-    },
-    "more": {
-      "other": "以及另外 {n} 项"
     },
     "target": "目标",
     "targetTip": "文件会放进这个文件夹。遇到同名文件时，CannonCommander 会先询问。",
@@ -2899,6 +2897,8 @@
     "collection": "收集夹",
     "collectionCount": "收集夹（{n}）",
     "download": "下载",
+    "downloadAsk": "下载 {what}？",
+    "downloadSub": "{size}，服务器发送时会打包成一个归档",
     "pickFirst": "请先选择一个文件或文件夹",
     "inArchive": "不能从压缩包内部分享",
     "newLink": "新链接",
@@ -2983,13 +2983,9 @@
     "opened": "有人打开了你指向 {name} 的链接",
     "toShares": "分享",
     "downloading": "正在下载 {name}，{size}",
-    "archive": "压缩包",
     "format": "格式",
     "formatTip": "ZIP 在任何操作系统上都能直接打开，无需额外程序。TAR.GZ 保留权限和所有者，适合 Linux。",
     "fileName": "文件名",
-    "savesIn": "保存到",
-    "savesInTip": "服务器边打包边发送，服务器上不会留下文件。浏览器保存的位置在其设置中设定。",
-    "browserFolder": "你的浏览器下载文件夹",
     "packing": "正在打包并下载 {file}",
     "shareName": "分享 {name}",
     "targets": {

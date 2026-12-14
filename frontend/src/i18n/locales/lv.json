@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Augšupielādēt koplietotos failus",
+    "ask": "Augšupielādēt {what}?",
     "files": {
       "zero": "{n} failu",
       "one": "{n} fails",
       "other": "{n} faili"
-    },
-    "more": {
-      "zero": "un vēl {n}",
-      "one": "un vēl {n}",
-      "other": "un vēl {n}"
     },
     "target": "Galamērķis",
     "targetTip": "Faili nonāk šajā mapē. Par vienāda nosaukuma failiem CannonCommander vispirms pajautā.",
@@ -3089,6 +3085,8 @@
     "collection": "Krājums",
     "collectionCount": "Krājums ({n})",
     "download": "Lejupielādēt",
+    "downloadAsk": "Lejupielādēt {what}?",
+    "downloadSub": "{size}, serveris sūtot tos saliek vienā arhīvā",
     "pickFirst": "Vispirms izvēlies failu vai mapi",
     "inArchive": "No arhīva iekšpuses neko nevar koplietot",
     "newLink": "Jauna saite",
@@ -3181,13 +3179,9 @@
     "opened": "Kāds atvēra tavu saiti uz {name}",
     "toShares": "Koplietojumi",
     "downloading": "{name} tiek lejupielādēts, {size}",
-    "archive": "Arhīvs",
     "format": "Formāts",
     "formatTip": "ZIP atveras jebkurā operētājsistēmā bez papildu programmas. TAR.GZ saglabā tiesības un īpašniekus, der Linux.",
     "fileName": "Faila nosaukums",
-    "savesIn": "Saglabā",
-    "savesInTip": "Serveris arhivē sūtīšanas laikā, serverī fails nepaliek. Kur pārlūks saglabā, nosaki tā iestatījumos.",
-    "browserFolder": "Tava pārlūka lejupielāžu mape",
     "packing": "{file} tiek arhivēts un lejupielādēts",
     "shareName": "Koplietot {name}",
     "targets": {

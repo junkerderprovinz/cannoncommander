@@ -2261,15 +2261,11 @@
   },
   "incoming": {
     "title": "Envoyer les fichiers partagés",
+    "ask": "Envoyer {what} ?",
     "files": {
       "one": "{n} fichier",
       "many": "{n} fichiers",
       "other": "{n} fichiers"
-    },
-    "more": {
-      "one": "et {n} autre",
-      "many": "et {n} autres",
-      "other": "et {n} autres"
     },
     "target": "Destination",
     "targetTip": "Les fichiers arrivent dans ce dossier. Pour les fichiers de même nom, CannonCommander demande d'abord.",
@@ -3089,6 +3085,8 @@
     "collection": "Panier",
     "collectionCount": "Panier ({n})",
     "download": "Télécharger",
+    "downloadAsk": "Télécharger {what} ?",
+    "downloadSub": "{size}, le serveur les met dans une archive pendant l’envoi",
     "pickFirst": "Choisissez d'abord un fichier ou un dossier",
     "inArchive": "Impossible de partager depuis l'intérieur d'une archive",
     "newLink": "Nouveau lien",
@@ -3181,13 +3179,9 @@
     "opened": "Quelqu'un a ouvert votre lien vers {name}",
     "toShares": "Partages",
     "downloading": "Téléchargement de {name}, {size}",
-    "archive": "Archive",
     "format": "Format",
     "formatTip": "ZIP s'ouvre sur tous les systèmes sans programme supplémentaire. TAR.GZ garde les droits et les propriétaires, ce qui convient à Linux.",
     "fileName": "Nom du fichier",
-    "savesIn": "Enregistre dans",
-    "savesInTip": "Le serveur compresse pendant l'envoi, aucun fichier ne reste sur le serveur. L'endroit où le navigateur enregistre se règle dans ses paramètres.",
-    "browserFolder": "Dossier de téléchargement de votre navigateur",
     "packing": "{file} est compressé et téléchargé",
     "shareName": "Partager {name}",
     "targets": {

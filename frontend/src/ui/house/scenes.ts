@@ -81,6 +81,13 @@ function appWindow(cx: number, cy: number, w: number) {
     + rect(x + w * 0.12, y + h * 0.46, w * 0.52, h * 0.1, h * 0.05, 'detail') + rect(x + w * 0.12, y + h * 0.66, w * 0.36, h * 0.1, h * 0.05, 'detail');
 }
 
+// A phone standing upright: a tall body with its dark screen and a button below it.
+function phone(cx: number, cy: number, h: number) {
+  const w = h * 0.56, x = cx - w / 2, y = cy - h / 2;
+  return body(x, y, w, h, w * 0.18, 'stone') + rect(x + w * 0.12, y + h * 0.1, w * 0.76, h * 0.72, w * 0.08, 'deep')
+    + rect(cx - w * 0.14, y + h * 0.87, w * 0.28, h * 0.05, h * 0.025, 'detail');
+}
+
 // A link: two rounded rings through each other.
 function chain(cx: number, cy: number, s: number) {
   const ring = (x: number, a: number) => `<rect x="${x - s * 0.5}" y="${cy - s * 0.22}" width="${s}" height="${s * 0.44}" rx="${s * 0.22}" fill="none" stroke-width="${s * 0.14}" transform="rotate(${a} ${x} ${cy})" class="glim-art-stroke-accent"/>`;
@@ -141,7 +148,7 @@ function page(cx: number, cy: number) {
     + part('line', 2, pop(rect(x + w * 0.1, y + h * 0.56 - 3, w * 0.8, 10, 5, 'accent'), 'idle'));
 }
 
-export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet' | 'cloud';
+export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet' | 'cloud' | 'phone' | 'computer';
 
 /** One end of a route, as a tile picture. */
 export function end(kind: End, n = 3) {
@@ -153,6 +160,8 @@ export function end(kind: End, n = 3) {
     case 'zip': return picture(BOX, part('zip', 1, kit('zip', 60, 48, 58)));
     case 'disk': return picture(BOX, part('disk', 1, kit('cylinder', 60, 48, 76)));
     case 'cloud': return picture(BOX, part('cloud', 1, kit('cloud', 60, 50, 100)));
+    case 'phone': return picture(BOX, part('phone', 1, phone(60, 48, 78)));
+    case 'computer': return picture(BOX, part('computer', 1, kit('computer', 60, 48, 92)));
     case 'void': return picture(BOX, part('gone', 1, pop(badge(60, 48, 26, 'cross', 'stone'))) + part('sparks', 2, pop(glint(30, 26, 8) + glint(94, 22, 6) + glint(98, 74, 7) + glint(24, 72, 5), 'twinkle')));
   }
 }

@@ -2189,13 +2189,10 @@
   },
   "incoming": {
     "title": "Ladda upp delade filer",
+    "ask": "Ladda upp {what}?",
     "files": {
       "one": "{n} fil",
       "other": "{n} filer"
-    },
-    "more": {
-      "one": "och {n} till",
-      "other": "och {n} till"
     },
     "target": "Mål",
     "targetTip": "Filerna hamnar i den här mappen. CannonCommander frågar först om filer med samma namn.",
@@ -2994,6 +2991,8 @@
     "collection": "Samling",
     "collectionCount": "Samling ({n})",
     "download": "Ladda ned",
+    "downloadAsk": "Ladda ned {what}?",
+    "downloadSub": "{size}, servern packar dem i ett arkiv medan den skickar",
     "pickFirst": "Välj en fil eller en mapp först",
     "inArchive": "Inget kan delas inifrån ett arkiv",
     "newLink": "Ny länk",
@@ -3082,13 +3081,9 @@
     "opened": "Någon har öppnat din länk till {name}",
     "toShares": "Delningar",
     "downloading": "{name} laddas ned, {size}",
-    "archive": "Arkiv",
     "format": "Format",
     "formatTip": "ZIP öppnas i alla operativsystem utan extra program. TAR.GZ behåller rättigheter och ägare, det passar för Linux.",
     "fileName": "Filnamn",
-    "savesIn": "Sparas i",
-    "savesInTip": "Servern packar medan den skickar, ingen fil blir kvar på servern. Var webbläsaren sparar ställer du in i dess inställningar.",
-    "browserFolder": "Webbläsarens nedladdningsmapp",
     "packing": "{file} packas och laddas ned",
     "shareName": "Dela {name}",
     "targets": {
