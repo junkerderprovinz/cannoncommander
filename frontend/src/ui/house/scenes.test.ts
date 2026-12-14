@@ -13,6 +13,12 @@ describe('the pictures of the house windows', () => {
     }
   });
 
+  it('draws every scene as a picture of its own rather than the plain sheet', () => {
+    const parts = (svg: string) => [...parse(svg).querySelectorAll<SVGElement>('[data-part]')].map((p) => p.dataset.part).join();
+    const plain = parts(scene('unknown'));
+    for (const id of SCENES) expect(parts(scene(id)), id).not.toBe(plain);
+  });
+
   it('stacks as many sheets as are moving, up to three', () => {
     expect(parse(end('sheets', 1)).querySelectorAll('[data-part^="sheet"]')).toHaveLength(1);
     expect(parse(end('sheets', 7)).querySelectorAll('[data-part^="sheet"]')).toHaveLength(3);

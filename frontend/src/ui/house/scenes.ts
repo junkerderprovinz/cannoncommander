@@ -2,6 +2,7 @@
 // left half, standing on nothing. A route window shows its two ends apart and the sheets travel between them in HTML,
 // so the travel and the progress can be one thing.
 import { body, disc, glint, kit, part, picture, pop, rect, shape, uid } from '@/ui/art/art';
+import { person } from '@/ui/art/empty';
 
 const BOX = [0, 0, 120, 96] as const;
 
@@ -68,6 +69,9 @@ function turn(cx: number, cy: number, r: number) {
   return `<g class="glim-art-turn" id="${id}"><path d="${arcPath(200, 320)}" class="glim-art-fill-accent"/><path d="${arcPath(20, 140)}" class="glim-art-fill-accent-shade"/></g>`;
 }
 
+// The kit draws the key level, and every picture leans it the same way.
+const key = (cx: number, cy: number, w: number) => `<g transform="rotate(-24 ${cx} ${cy})">${kit('key', cx, cy, w)}</g>`;
+
 // An app window: a body with a lit title bar and two lines of content, for CannonCommander itself.
 function appWindow(cx: number, cy: number, w: number) {
   const h = w * 0.72, x = cx - w / 2, y = cy - h / 2;
@@ -107,7 +111,9 @@ export const seal = () => picture(BOX, part('seal', 1, pop(badge(92, 70, 22, 'ti
 export const broke = () => picture(BOX, part('broke', 1, pop(badge(60, 48, 24, 'bang'))));
 export const full = () => picture(BOX, part('full', 1, pop(badge(92, 70, 22, 'cross'))));
 
-export const SCENES = ['nobin', 'purge', 'parity', 'elevate', 'unsaved', 'runprogram', 'removeremote', 'restart', 'links', 'samefile', 'connect', 'sharedone', 'conflicts'] as const;
+export const SCENES = ['nobin', 'purge', 'parity', 'elevate', 'unsaved', 'runprogram', 'removeremote', 'restart', 'links', 'samefile', 'connect', 'sharedone', 'conflicts',
+  'purgerow', 'storeaway', 'fetchback', 'discard', 'removesource', 'removeuser', 'removegroup', 'revoke', 'purgekey', 'signout',
+  'removepasskey', 'endall', 'mcpwrite', 'mcpreplace'] as const;
 export type Scene = (typeof SCENES)[number];
 
 /** The single picture of a window that asks without moving anything. */
@@ -127,6 +133,23 @@ export function scene(id: Scene | string): string {
     case 'connect': return picture(BOX, shareMark(60, 48, 92));
     case 'sharedone': return picture(BOX, part('sheet', 1, kit('sheet', 50, 48, 52)) + part('chain', 2, pop(chain(82, 60, 30), 'idle')) + part('seal', 3, pop(badge(90, 24, 13, 'tick', 'ok'))));
     case 'conflicts': return picture(BOX, part('there', 1, kit('sheet', 44, 50, 52)) + part('new', 2, kit('sheet', 76, 50, 52)) + part('ask', 3, pop(badge(60, 80, 13, 'bang'), 'idle')));
+    case 'purgerow': return picture(BOX, part('sheet', 1, kit('sheet', 54, 48, 54)) + part('gone', 2, pop(badge(86, 70, 16, 'cross'), 'idle'))
+      + part('sparks', 3, pop(glint(28, 22, 6) + glint(90, 18, 7) + glint(100, 42, 5), 'twinkle')));
+    case 'storeaway': return picture(BOX, part('box', 1, kit('box', 60, 64, 72)) + part('folder', 2, pop(kit('folder', 60, 26, 42), 'idle')));
+    case 'fetchback': return picture(BOX, part('box', 1, kit('box', 46, 60, 66)) + part('folder', 2, pop(kit('folder', 88, 34, 42), 'idle')));
+    case 'discard': return picture(BOX, part('box', 1, kit('box', 56, 52, 76)) + part('gone', 2, pop(badge(94, 72, 16, 'cross'), 'idle')));
+    case 'removesource': return picture(BOX, part('folder', 1, kit('folder', 56, 48, 92)) + part('minus', 2, pop(badge(92, 70, 16, 'minus', 'stone'), 'idle')));
+    case 'removeuser': return picture(BOX, part('person', 1, person(56, 20, 24, 'stone')) + part('minus', 2, pop(badge(92, 70, 16, 'minus', 'stone'), 'idle')));
+    case 'removegroup': return picture(BOX, part('back', 1, person(42, 22, 19, 'stone')) + part('front', 2, person(70, 30, 21, 'accent'))
+      + part('minus', 3, pop(badge(98, 72, 15, 'minus', 'stone'), 'idle')));
+    case 'revoke': return picture(BOX, part('key', 1, key(56, 50, 80)) + part('void', 2, pop(badge(92, 72, 16, 'cross'), 'idle')));
+    case 'purgekey': return picture(BOX, part('log', 1, kit('sheet', 44, 44, 46)) + part('key', 2, key(70, 62, 60)) + part('minus', 3, pop(badge(96, 24, 14, 'minus', 'stone'), 'idle')));
+    case 'signout': return picture(BOX, part('computer', 1, kit('computer', 52, 50, 66)) + part('padlock', 2, pop(kit('padlock', 92, 66, 30), 'idle')));
+    case 'removepasskey': return picture(BOX, part('person', 1, person(44, 20, 21, 'stone')) + part('key', 2, key(78, 64, 50))
+      + part('minus', 3, pop(badge(98, 26, 14, 'minus', 'stone'), 'idle')));
+    case 'endall': return picture(BOX, part('computer', 1, kit('computer', 40, 46, 54)) + part('key', 2, key(80, 64, 50)) + part('end', 3, pop(badge(96, 24, 15, 'cross'), 'idle')));
+    case 'mcpwrite': return picture(BOX, part('key', 1, key(50, 44, 70)) + part('pencil', 2, pop(pencil(60, 82, 48, -40), 'idle')));
+    case 'mcpreplace': return picture(BOX, part('key', 1, key(60, 48, 58)) + part('turn', 2, turn(60, 48, 40)));
     default: return picture(BOX, part('sheet', 1, kit('sheet', 60, 48, 56)));
   }
 }

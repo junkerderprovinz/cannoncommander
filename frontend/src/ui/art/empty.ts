@@ -37,7 +37,7 @@ const lens = (x: number, y: number, r: number) =>
   + dot(x, y, r, 'deep') + rim(x, y, r, r * .32, 'detail') + arc(x, y, r * .52, r * .16, 192, 264, 'stone');
 
 // A person from the front: a round head over rounded shoulders.
-const person = (x: number, y: number, s: number, tone: 'stone' | 'accent') =>
+export const person = (x: number, y: number, s: number, tone: 'stone' | 'accent') =>
   shape(`M${x - s} ${y + s * 2.1}V${y + s * 1.7}Q${x - s} ${y + s * .9} ${x} ${y + s * .9}Q${x + s} ${y + s * .9} ${x + s} ${y + s * 1.7}V${y + s * 2.1}Z`, [x - s, y + s * .9, s * 2, s * 1.2], tone)
   + disc(x, y + s * .25, s * .55, tone);
 
