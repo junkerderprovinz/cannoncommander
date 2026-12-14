@@ -3263,7 +3263,6 @@
     "sameTitle": "Sama tiedosto",
     "sameAlert": "Lähde ja kohde ovat sama tiedosto",
     "sameText": "{disk} on disk-share ja {user} sen yläpuolinen user-share. Molemmat osoittavat samoihin tiedostoihin. Jos valitset ”{verb}” niiden välillä, ne typistyvät 0 tavuun ja tiedot katoavat.",
-    "safeWay": "Turvallinen tapa",
     "wayLabel": "Tapa",
     "wayTip": "Turvallista on, kun molemmat puolet ovat disk-shareja tai molemmat user-shareja. Vain niiden sekoittaminen on vaarallista.",
     "diskToDisk": "Disk Diskille",

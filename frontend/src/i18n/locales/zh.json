@@ -3159,7 +3159,6 @@
     "sameTitle": "同一个文件",
     "sameAlert": "源和目标是同一个文件",
     "sameText": "{disk} 是 Disk Share，{user} 是其上层的 User Share。两者指向相同的文件。在两者之间{verb}会把文件截断为 0 字节，数据随之丢失。",
-    "safeWay": "安全的方式",
     "wayLabel": "方式",
     "wayTip": "两侧都是 Disk Share 或都是 User Share 时是安全的。只有混用才危险。",
     "diskToDisk": "磁盘到磁盘",

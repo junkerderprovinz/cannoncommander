@@ -3367,7 +3367,6 @@
     "sameTitle": "Același fișier",
     "sameAlert": "Sursa și destinația sunt același fișier",
     "sameText": "{disk} este un disk share, iar {user} user share-ul de deasupra lui. Amândouă arată aceleași fișiere. {verb} de la unul la celălalt le reduce la 0 octeți, iar datele se pierd.",
-    "safeWay": "Calea sigură",
     "wayLabel": "Cale",
     "wayTip": "E sigur când ambele părți sunt disk share-uri sau ambele sunt user share-uri. Doar amestecul e periculos.",
     "diskToDisk": "Disk la Disk",

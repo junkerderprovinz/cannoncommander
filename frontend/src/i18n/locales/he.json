@@ -3367,7 +3367,6 @@
     "sameTitle": "אותו קובץ",
     "sameAlert": "המקור והיעד הם אותו קובץ",
     "sameText": "{disk} הוא disk share, ו־{user} הוא ה־user share שמעליו. שניהם מצביעים על אותם קבצים. {verb} מאחד לשני מקצץ אותם ל־0 בתים, והנתונים נעלמים.",
-    "safeWay": "דרך בטוחה",
     "wayLabel": "דרך",
     "wayTip": "זה בטוח כששני הצדדים הם disk share או ששניהם user share. רק הערבוב מסוכן.",
     "diskToDisk": "Disk ל־Disk",

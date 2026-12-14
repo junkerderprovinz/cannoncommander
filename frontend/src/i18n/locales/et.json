@@ -3263,7 +3263,6 @@
     "sameTitle": "Sama fail",
     "sameAlert": "Allikas ja sihtkoht on sama fail",
     "sameText": "{disk} on disk-share ja {user} selle kohal olev user-share. Mõlemad viitavad samadele failidele. Kui valid nende vahel „{verb}“, kärbitakse need 0 baidini ja andmed on kadunud.",
-    "safeWay": "Turvaline viis",
     "wayLabel": "Viis",
     "wayTip": "Turvaline on, kui mõlemad pooled on disk-share'id või mõlemad user-share'id. Ohtlik on ainult nende segamine.",
     "diskToDisk": "Disk Diskile",

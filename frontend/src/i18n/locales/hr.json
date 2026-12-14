@@ -3367,7 +3367,6 @@
     "sameTitle": "Ista datoteka",
     "sameAlert": "Izvor i odredište su ista datoteka",
     "sameText": "{disk} je Disk Share, {user} je User Share iznad njega. Oba pokazuju na iste datoteke. {verb} iz jednog u drugi skraćuje ih na 0 bajtova i podaci nestaju.",
-    "safeWay": "Siguran način",
     "wayLabel": "Način",
     "wayTip": "Sigurno je kad su obje strane Disk Share ili obje User Share. Opasno je samo miješanje.",
     "diskToDisk": "Disk u Disk",

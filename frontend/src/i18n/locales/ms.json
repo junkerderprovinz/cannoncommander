@@ -3159,7 +3159,6 @@
     "sameTitle": "Fail yang sama",
     "sameAlert": "Sumber dan destinasi ialah fail yang sama",
     "sameText": "{disk} ialah disk share, {user} ialah user share di atasnya. Kedua-duanya menghala ke fail yang sama. {verb} dari satu ke yang lain memotongnya kepada 0 bait, dan datanya hilang.",
-    "safeWay": "Cara selamat",
     "wayLabel": "Cara",
     "wayTip": "Ia selamat jika kedua-dua belah ialah disk share atau kedua-duanya user share. Hanya mencampurkannya yang berbahaya.",
     "diskToDisk": "Cakera ke cakera",

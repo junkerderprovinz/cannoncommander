@@ -3471,7 +3471,6 @@
     "sameTitle": "Ista datoteka",
     "sameAlert": "Vir in cilj sta ista datoteka",
     "sameText": "{disk} je Disk Share, {user} pa User Share nad njim. Oba kažeta na iste datoteke. Dejanje „{verb}“ z enega na drugega jih skrajša na 0 bajtov in podatki so nato izgubljeni.",
-    "safeWay": "Varna pot",
     "wayLabel": "Pot",
     "wayTip": "Varno je, če sta obe strani Disk Share ali obe User Share. Nevarno je le mešanje.",
     "diskToDisk": "Disk na Disk",

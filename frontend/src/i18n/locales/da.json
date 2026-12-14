@@ -3263,7 +3263,6 @@
     "sameTitle": "Den samme fil",
     "sameAlert": "Kilde og mål er den samme fil",
     "sameText": "{disk} er en disk share, {user} er user share ovenover. Begge peger på de samme filer. {verb} fra den ene til den anden afkorter dem til 0 byte, og dataene er væk.",
-    "safeWay": "Sikker vej",
     "wayLabel": "Vej",
     "wayTip": "Det er sikkert, når begge sider er disk shares eller begge er user shares. Kun det at blande dem er farligt.",
     "diskToDisk": "Disk til Disk",

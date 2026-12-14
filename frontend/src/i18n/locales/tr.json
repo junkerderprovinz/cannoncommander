@@ -3263,7 +3263,6 @@
     "sameTitle": "Aynı dosya",
     "sameAlert": "Kaynak ve hedef aynı dosya",
     "sameText": "{disk} bir disk share'i, {user} onun üstündeki user share. İkisi de aynı dosyaları gösterir. Birinden diğerine {verb} onları 0 bayta kısaltır ve veriler gider.",
-    "safeWay": "Güvenli yol",
     "wayLabel": "Yol",
     "wayTip": "İki taraf da disk share'i ya da iki taraf da user share ise güvenlidir. Yalnızca karıştırmak tehlikelidir.",
     "diskToDisk": "Diskten diske",

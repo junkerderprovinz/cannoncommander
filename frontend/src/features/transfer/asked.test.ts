@@ -72,3 +72,35 @@ describe('a window that asks before a copy', () => {
     expect(winStack).toEqual([w]);
   });
 });
+
+describe('the questions before a copy', () => {
+  const asks = async (pf: Partial<Preflight>) => {
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight(pf));
+    void usePanels().transfer('copy', [{ name: 'Brief.txt' } as never], THERE, HERE);
+    await vi.waitFor(() => expect(winStack.length).toBeGreaterThan(0));
+    return top();
+  };
+  const labels = () => top().foot.filter((f) => f.label).map((f) => f.label);
+
+  it('asks about the parity check with its picture, now or after it', async () => {
+    const w = await asks({ parityBusy: true, bytes: 2 ** 30 });
+    expect(w.house).toBe('scene');
+    expect(w.props).toMatchObject({ head: 'Jetzt kopieren oder danach?' });
+    expect(w.props!.art).toContain('<svg');
+    expect(labels()).toEqual(['Danach', 'Jetzt']);
+  });
+
+  it('warns that the copy of a hard link is no link, and offers the link', async () => {
+    const links = { count: 1, extra: 2048, files: [{ path: 'Filme/Abend.mkv', size: 2048, others: ['/mnt/user/Archiv/Abend.mkv'] }] };
+    const w = await asks({ unraid: { links, linkable: true, wakes: [] } as never });
+    expect(w.house).toBe('warn');
+    expect(labels()).toEqual(['Abbrechen', 'Als harten Link anlegen', 'Trotzdem kopieren']);
+    expect(w.foot.find((f) => f.primary)!.label).toBe('Trotzdem kopieren');
+  });
+
+  it('warns about the same file on a disk and a share in the warning frame', async () => {
+    const trap = { device: 'disk1', count: 1, size: 1, files: [], targets: [{ disk: 'disk2', free: 100 }] };
+    const w = await asks({ unraid: { trap, linkable: false, wakes: [] } });
+    expect(w).toMatchObject({ title: 'Dieselbe Datei', house: 'warn' });
+  });
+});

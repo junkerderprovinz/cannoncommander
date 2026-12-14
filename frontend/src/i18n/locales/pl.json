@@ -3471,7 +3471,6 @@
     "sameTitle": "Ten sam plik",
     "sameAlert": "Źródło i cel to ten sam plik",
     "sameText": "{disk} to Disk Share, a {user} to User Share nad nim. Oba wskazują na te same pliki. „{verb}” z jednego do drugiego skraca je do 0 bajtów, a dane przepadają.",
-    "safeWay": "Bezpieczna droga",
     "wayLabel": "Droga",
     "wayTip": "Bezpiecznie jest, gdy obie strony to Disk Share albo obie to User Share. Groźne jest tylko mieszanie.",
     "diskToDisk": "Disk do Disk",

@@ -3263,7 +3263,6 @@
     "sameTitle": "Samma fil",
     "sameAlert": "Källa och mål är samma fil",
     "sameText": "{disk} är en disk-share, {user} är user-sharen ovanför. Båda pekar på samma filer. Väljer du ”{verb}” från den ena till den andra kortas de till 0 byte, och datan är borta.",
-    "safeWay": "Säkert sätt",
     "wayLabel": "Sätt",
     "wayTip": "Det är säkert när båda sidor är disk-shares eller båda är user-shares. Bara att blanda dem är farligt.",
     "diskToDisk": "Disk till disk",

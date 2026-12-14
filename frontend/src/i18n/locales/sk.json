@@ -3471,7 +3471,6 @@
     "sameTitle": "Ten istý súbor",
     "sameAlert": "Zdroj a cieľ sú ten istý súbor",
     "sameText": "{disk} je Disk Share, {user} je User Share nad ním. Oba ukazujú na rovnaké súbory. {verb} z jedného do druhého ich skráti na 0 bajtov a dáta sú potom preč.",
-    "safeWay": "Bezpečná cesta",
     "wayLabel": "Cesta",
     "wayTip": "Bezpečné je to, keď sú obe strany Disk Share alebo obe User Share. Nebezpečné je len miešanie.",
     "diskToDisk": "Disk na Disk",

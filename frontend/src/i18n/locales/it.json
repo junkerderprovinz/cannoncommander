@@ -3367,7 +3367,6 @@
     "sameTitle": "Lo stesso file",
     "sameAlert": "Origine e destinazione sono lo stesso file",
     "sameText": "{disk} è una Disk Share, {user} la User Share sopra di essa. Entrambe puntano agli stessi file. {verb} dall'una all'altra li riduce a 0 byte, e i dati vanno persi.",
-    "safeWay": "Modo sicuro",
     "wayLabel": "Modo",
     "wayTip": "È sicuro se entrambi i lati sono Disk Share o entrambi User Share. Solo mescolarli è pericoloso.",
     "diskToDisk": "Da disco a disco",

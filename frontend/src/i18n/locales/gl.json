@@ -3263,7 +3263,6 @@
     "sameTitle": "O mesmo ficheiro",
     "sameAlert": "A orixe e o destino son o mesmo ficheiro",
     "sameText": "{disk} é un disk share, e {user} o user share que hai por riba. Os dous apuntan aos mesmos ficheiros. {verb} dun ao outro déixaos en 0 bytes, e os datos pérdense.",
-    "safeWay": "Camiño seguro",
     "wayLabel": "Camiño",
     "wayTip": "É seguro cando os dous lados son disk shares ou os dous son user shares. Só mesturalos é perigoso.",
     "diskToDisk": "De Disk a Disk",

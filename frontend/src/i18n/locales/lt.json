@@ -3471,7 +3471,6 @@
     "sameTitle": "Tas pats failas",
     "sameAlert": "Šaltinis ir paskirtis yra tas pats failas",
     "sameText": "{disk} yra disk share, {user} virš jo esantis user share. Abu rodo į tuos pačius failus. {verb} iš vieno į kitą sutrumpina juos iki 0 baitų, ir duomenys dingsta.",
-    "safeWay": "Saugus būdas",
     "wayLabel": "Būdas",
     "wayTip": "Saugu, kai abi pusės yra disk share arba abi user share. Pavojinga tik juos maišyti.",
     "diskToDisk": "Diskas į diską",

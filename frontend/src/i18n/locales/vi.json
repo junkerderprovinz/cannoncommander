@@ -3159,7 +3159,6 @@
     "sameTitle": "Cùng một tệp",
     "sameAlert": "Nguồn và đích là cùng một tệp",
     "sameText": "{disk} là một disk share, {user} là user share phía trên nó. Cả hai trỏ đến cùng các tệp. {verb} từ bên này sang bên kia sẽ cắt chúng còn 0 byte, và dữ liệu sẽ mất.",
-    "safeWay": "Cách an toàn",
     "wayLabel": "Cách",
     "wayTip": "An toàn khi cả hai bên đều là disk share hoặc đều là user share. Chỉ trộn lẫn mới nguy hiểm.",
     "diskToDisk": "Disk sang Disk",

@@ -3159,7 +3159,6 @@
     "sameTitle": "같은 파일",
     "sameAlert": "원본과 대상이 같은 파일입니다",
     "sameText": "{disk} 경로는 Disk Share이고, {user} 경로는 그 위의 User Share입니다. 둘 다 같은 파일을 가리킵니다. 한쪽에서 다른 쪽으로 {verb} 작업을 하면 파일이 0바이트로 잘려 데이터가 사라집니다.",
-    "safeWay": "안전한 방법",
     "wayLabel": "방법",
     "wayTip": "양쪽이 모두 Disk Share이거나 모두 User Share면 안전합니다. 섞어 쓸 때만 위험합니다.",
     "diskToDisk": "디스크에서 디스크로",

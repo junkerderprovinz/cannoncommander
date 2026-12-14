@@ -3159,7 +3159,6 @@
     "sameTitle": "Berkas yang sama",
     "sameAlert": "Sumber dan tujuan adalah berkas yang sama",
     "sameText": "{disk} adalah disk share, {user} user share di atasnya. Keduanya menunjuk ke berkas yang sama. {verb} dari satu ke yang lain memangkasnya menjadi 0 byte, dan datanya hilang.",
-    "safeWay": "Cara aman",
     "wayLabel": "Cara",
     "wayTip": "Aman jika kedua sisi sama-sama disk share atau sama-sama user share. Hanya mencampurnya yang berbahaya.",
     "diskToDisk": "Disk ke disk",

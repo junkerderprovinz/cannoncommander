@@ -3263,7 +3263,6 @@
     "sameTitle": "Sama skráin",
     "sameAlert": "Uppruni og áfangastaður eru sama skráin",
     "sameText": "{disk} er disk-share, {user} er user-share fyrir ofan hann. Báðir vísa á sömu skrárnar. Ef þú velur „{verb}“ frá öðrum yfir í hinn styttast þær í 0 bæti og gögnin hverfa.",
-    "safeWay": "Örugg leið",
     "wayLabel": "Leið",
     "wayTip": "Það er öruggt þegar báðar hliðar eru disk-shares eða báðar eru user-shares. Aðeins að blanda þeim saman er hættulegt.",
     "diskToDisk": "Diskur í disk",

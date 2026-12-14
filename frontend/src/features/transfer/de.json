@@ -71,7 +71,6 @@
   "sameTitle": "Dieselbe Datei",
   "sameAlert": "Quelle und Ziel sind dieselbe Datei",
   "sameText": "{disk} ist ein Disk-Share, {user} der User-Share darüber. Beide zeigen auf dieselben Dateien. {verb} von einem zum anderen kürzt sie auf 0 Byte, die Daten sind danach weg.",
-  "safeWay": "Sicherer Weg",
   "wayLabel": "Weg",
   "wayTip": "Sicher ist es, wenn beide Seiten Disk-Shares sind oder beide User-Shares. Nur das Mischen ist gefährlich.",
   "diskToDisk": "Disk zu Disk",

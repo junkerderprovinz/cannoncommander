@@ -5,6 +5,7 @@ import { h, reactive, watch } from 'vue';
 import { ApiError } from '@/api/client';
 import { type Job, ops, type Preflight, type TransferParams } from '@/api/ops';
 import { action } from '@/core/actions';
+import { fmtSize } from '@/core/format';
 import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { cancelBtn, type FootButton, win, type WinEntry } from '@/core/windows';
@@ -19,13 +20,13 @@ import { useClipboard } from '@/stores/clipboard';
 import { useJobs } from '@/stores/jobs';
 import { useListing } from '@/stores/listing';
 import { type Transfer, usePanels } from '@/stores/panels';
-import { end, pile } from '@/ui/house/scenes';
+import HouseBody from '@/ui/house/HouseBody.vue';
+import { end, pile, scene } from '@/ui/house/scenes';
 import { ask } from './ask';
 import { entriesOf, keep } from './clip';
 import { askRunning, resolveConflicts } from './conflicts';
 import { followJob, inWindow, jobWindow } from '@/features/jobs/follow';
 import LinksBody from './LinksBody.vue';
-import ParityBody from './ParityBody.vue';
 import { ensureDir, pathOf, shareRel } from './paths';
 import SameFileBody, { type SafeWay } from './SameFileBody.vue';
 import TransferBody, { type TransferState } from './TransferBody.vue';
@@ -58,7 +59,8 @@ async function makeLinks(job: Transfer, files: number) {
 }
 
 function askParity(size: number) {
-  return ask<'now' | 'later'>({ title: t('transfer.parityTitle'), cls: 'xwin', body: ParityBody, props: { size } }, [
+  const props = { head: t('transfer.parityAsk'), sub: t('transfer.parityText', { size: fmtSize(size) || '0 B' }), art: scene('parity') };
+  return ask<'now' | 'later'>({ title: t('transfer.parityTitle'), house: 'scene', body: HouseBody, props }, [
     { label: t('transfer.parityLater'), g: 'IconQueued', answer: 'later' },
     { label: t('transfer.parityNow'), g: 'IconPlay', primary: true, answer: 'now' },
   ], false);
@@ -66,7 +68,7 @@ function askParity(size: number) {
 
 function linkWindow(job: Transfer, pf: Preflight) {
   const u = pf.unraid!, kind = job.kind as 'copy' | 'move';
-  return ask<'link' | 'go'>({ title: t('transfer.linksTitle'), wide: true, cls: 'bk u-win', body: LinksBody, props: { kind, dest: job.dest, links: u.links, linkable: u.linkable } }, [
+  return ask<'link' | 'go'>({ title: t('transfer.linksTitle'), house: 'warn', body: LinksBody, props: { kind, dest: job.dest, links: u.links, linkable: u.linkable } }, [
     ...(u.linkable ? [{ label: t('transfer.linkWay'), g: 'IconLink', answer: 'link' as const }] : []),
     { label: t(`transfer.anyway.${kind}`), g: kind === 'copy' ? 'IconCopy' : 'IconMove', primary: true, answer: 'go' as const },
   ]);
@@ -86,7 +88,7 @@ function sameFileWindow(job: Transfer, pf: Preflight) {
     void go().then((started) => started || w.close());
     return false;
   } };
-  const w: WinEntry = win({ title: t('transfer.sameTitle'), wide: true, cls: 'bk u-win', body: SameFileBody, props, foot: [{ start: t('transfer.background') }, primary] });
+  const w: WinEntry = win({ title: t('transfer.sameTitle'), house: 'warn', body: SameFileBody, props, foot: [{ start: t('transfer.background') }, primary] });
   watch(st, () => {
     const nothing = st.way === 'share' && shareFrom === shareTo;
     props.plan = st.way === 'disk' ? t('transfer.planWay', { verb, from: diskFrom, to: `/mnt/${st.disk}` + sub(relDest) })

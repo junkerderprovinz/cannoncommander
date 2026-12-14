@@ -3263,7 +3263,6 @@
     "sameTitle": "Hetzelfde bestand",
     "sameAlert": "Bron en doel zijn hetzelfde bestand",
     "sameText": "{disk} is een disk share, {user} de user share daarboven. Beide wijzen naar dezelfde bestanden. {verb} van de een naar de ander kort ze in tot 0 bytes, en de gegevens zijn weg.",
-    "safeWay": "Veilige weg",
     "wayLabel": "Weg",
     "wayTip": "Het is veilig als beide kanten disk shares zijn of beide user shares. Alleen mengen is gevaarlijk.",
     "diskToDisk": "Disk naar Disk",

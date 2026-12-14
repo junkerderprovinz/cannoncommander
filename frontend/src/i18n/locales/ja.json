@@ -3159,7 +3159,6 @@
     "sameTitle": "同じファイル",
     "sameAlert": "コピー元とコピー先が同じファイルです",
     "sameText": "{disk} は Disk Share、{user} はその上の User Share です。どちらも同じファイルを指しています。一方から他方へ{verb}すると、ファイルは 0 バイトに切り詰められ、データが失われます。",
-    "safeWay": "安全な方法",
     "wayLabel": "方法",
     "wayTip": "両側が Disk Share 同士か User Share 同士なら安全です。混在させると危険です。",
     "diskToDisk": "ディスクからディスク",

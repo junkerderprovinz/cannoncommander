@@ -71,7 +71,6 @@
   "sameTitle": "The same file",
   "sameAlert": "Source and target are the same file",
   "sameText": "{disk} is a disk share, {user} the user share above it. Both point at the same files. {verb} from one to the other cuts them to 0 bytes, and the data is gone.",
-  "safeWay": "Safe way",
   "wayLabel": "Way",
   "wayTip": "It is safe when both sides are disk shares or both are user shares. Only mixing them is dangerous.",
   "diskToDisk": "Disk to disk",

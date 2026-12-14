@@ -3367,7 +3367,6 @@
     "sameTitle": "El mateix fitxer",
     "sameAlert": "L'origen i la destinació són el mateix fitxer",
     "sameText": "{disk} és una Disk Share, {user} la User Share que hi ha a sobre. Totes dues apunten als mateixos fitxers. {verb} de l'una a l'altra els deixa a 0 bytes, i les dades es perden.",
-    "safeWay": "Mode segur",
     "wayLabel": "Mode",
     "wayTip": "És segur quan tots dos costats són Disk Shares o tots dos User Shares. Només barrejar-les és perillós.",
     "diskToDisk": "De disc a disc",

@@ -3263,7 +3263,6 @@
     "sameTitle": "Fitxategi bera",
     "sameAlert": "Iturburua eta helburua fitxategi bera dira",
     "sameText": "{disk} disk share bat da, eta {user} haren gaineko user share-a. Biek fitxategi berak erakusten dituzte. Batetik bestera egiten bada ({verb}), 0 bytera mozten dira, eta datuak galdu egiten dira.",
-    "safeWay": "Bide segurua",
     "wayLabel": "Bidea",
     "wayTip": "Segurua da bi aldeak disk share-ak direnean edo biak user share-ak direnean. Nahastea bakarrik da arriskutsua.",
     "diskToDisk": "Disk-etik Disk-era",

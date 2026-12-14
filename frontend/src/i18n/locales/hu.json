@@ -3263,7 +3263,6 @@
     "sameTitle": "Ugyanaz a fájl",
     "sameAlert": "A forrás és a cél ugyanaz a fájl",
     "sameText": "A(z) {disk} egy Disk Share, a(z) {user} a felette lévő User Share. Mindkettő ugyanazokra a fájlokra mutat. {verb} az egyikből a másikba 0 bájtosra vágja őket, és az adatok elvesznek.",
-    "safeWay": "Biztonságos út",
     "wayLabel": "Út",
     "wayTip": "Akkor biztonságos, ha mindkét oldal Disk Share vagy mindkettő User Share. Csak a keverés veszélyes.",
     "diskToDisk": "Diskről Diskre",

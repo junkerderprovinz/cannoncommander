@@ -3367,7 +3367,6 @@
     "sameTitle": "Tas pats fails",
     "sameAlert": "Avots un galamērķis ir viens un tas pats fails",
     "sameText": "{disk} ir disk share, {user} ir virs tā esošais user share. Abi norāda uz tiem pašiem failiem. {verb} no viena uz otru saīsina tos līdz 0 baitiem, un dati pazūd.",
-    "safeWay": "Drošs ceļš",
     "wayLabel": "Ceļš",
     "wayTip": "Droši ir tad, ja abas puses ir disk share vai abas ir user share. Bīstami ir tikai tos jaukt.",
     "diskToDisk": "No diska uz disku",
