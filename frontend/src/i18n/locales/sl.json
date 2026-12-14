@@ -3377,11 +3377,11 @@
     "symlink": "Poveži",
     "hardlink": "Trda povezava",
     "ask": {
-      "copy": "Kopiram?",
-      "move": "Premaknem?",
-      "link": "Trda povezava?"
+      "copy": "Kopiram {what}?",
+      "move": "Premaknem {what}?",
+      "link": "Ustvarim trdo povezavo za {what}?"
     },
-    "into": "{what} · {size} v {to}",
+    "fromWhere": "{size} iz {from}",
     "bigger": "večje",
     "to": "Kam",
     "linkWay": "Ustvari kot trdo povezavo",

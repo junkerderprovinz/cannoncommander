@@ -3278,11 +3278,11 @@
     "symlink": "Collega",
     "hardlink": "Hard link",
     "ask": {
-      "copy": "Copiare?",
-      "move": "Spostare?",
-      "link": "Hard link?"
+      "copy": "Copiare {what}?",
+      "move": "Spostare {what}?",
+      "link": "Creare un hard link per {what}?"
     },
-    "into": "{what} · {size} in {to}",
+    "fromWhere": "{size} da {from}",
     "bigger": "più grande",
     "to": "In",
     "linkWay": "Crea come hard link",

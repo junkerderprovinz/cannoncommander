@@ -3179,11 +3179,11 @@
     "symlink": "Ligar",
     "hardlink": "Ligazón dura",
     "ask": {
-      "copy": "Copiar?",
-      "move": "Mover?",
-      "link": "Ligazón dura?"
+      "copy": "Copiar {what}?",
+      "move": "Mover {what}?",
+      "link": "Crear unha ligazón dura de {what}?"
     },
-    "into": "{what} · {size} a {to}",
+    "fromWhere": "{size} de {from}",
     "bigger": "máis grande",
     "to": "A",
     "linkWay": "Crear como ligazón dura",

@@ -3179,11 +3179,11 @@
     "symlink": "Link",
     "hardlink": "Hårdt link",
     "ask": {
-      "copy": "Kopiér?",
-      "move": "Flyt?",
-      "link": "Hårdt link?"
+      "copy": "Kopiér {what}?",
+      "move": "Flyt {what}?",
+      "link": "Lav et hårdt link til {what}?"
     },
-    "into": "{what} · {size} til {to}",
+    "fromWhere": "{size} fra {from}",
     "bigger": "større",
     "to": "Til",
     "linkWay": "Opret som hårdt link",

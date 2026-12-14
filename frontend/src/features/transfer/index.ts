@@ -1,6 +1,7 @@
 // Kopieren and Verschieben: the transfer window (F5, F6), the clipboard, and the path every transfer takes, also one
 // dropped onto a folder: the check with ops/preflight, Unraid's warnings, the parity question, the conflicts, the job.
-import { reactive, watch } from 'vue';
+import { Checkbox } from '@glimstone/vue';
+import { h, reactive, watch } from 'vue';
 import { ApiError } from '@/api/client';
 import { type Job, ops, type Preflight, type TransferParams } from '@/api/ops';
 import { action } from '@/core/actions';
@@ -170,21 +171,27 @@ export async function transfer(job: Transfer) {
   } catch (e) { return warn(e); }
 }
 
+const VerifyBox = ({ st }: { st: TransferState }) => h(Checkbox, { modelValue: st.verify, 'onUpdate:modelValue': (on: boolean) => { st.verify = on; }, label: t('transfer.verify'), title: t('transfer.verifyTip') });
+
 function transferWindow(kind: 'copy' | 'move' | 'link') {
   const F = usePanels();
   const items = F.sel(), from = F.T().path;
   const st: TransferState = reactive({ kind, items, from, dest: prefs.dual ? F.T(F.other()).path : parent(from), rule: 'ask', verify: false, pf: null });
   const dest = () => st.dest.trim().replace(/(.)\/$/, '$1');
-  const primary = (): FootButton => kind === 'link'
+  // Where the target has no room, the window leads with a disk that has some, so going on anyway is a quiet choice.
+  const go = (): FootButton => kind === 'link'
     ? { label: t('transfer.linkWay'), g: 'IconLink', primary: true, run: () => { void F.transfer('link', items, dest(), from); } }
     : {
-      label: st.pf?.unraid?.space ? t(`transfer.anyway.${kind}`) : verbOf(kind), g: kind === 'copy' ? 'IconCopy' : 'IconMove', primary: true,
+      label: st.pf?.unraid?.space ? t(`transfer.anyway.${kind}`) : verbOf(kind), g: kind === 'copy' ? 'IconCopy' : 'IconMove', primary: !st.pf?.unraid?.space,
       run: () => {
         void F.transfer(kind, items, dest(), from, { rule: st.rule, verify: st.verify, win: w }).then((started) => started || w.close());
         return false;
       },
     };
-  const w = win({ title: kind === 'link' ? t('transfer.hardlink') : verbOf(kind), cls: 'xwin', body: TransferBody, props: { st }, foot: [cancelBtn(), primary()] });
+  const w = win({
+    title: kind === 'link' ? t('transfer.hardlink') : verbOf(kind), house: 'route', body: TransferBody, props: { st },
+    startBody: kind === 'link' ? undefined : VerifyBox, foot: [cancelBtn(), go()],
+  });
   if (kind === 'link') return;
   // The check runs again as the target changes, so the space warning follows it.
   let asked = 0, timer: ReturnType<typeof setTimeout> | undefined;
@@ -197,7 +204,7 @@ function transferWindow(kind: 'copy' | 'move' | 'link') {
         .then((pf) => { if (n === asked) st.pf = pf; }, () => { if (n === asked) st.pf = null; });
     }, 150);
   }, { immediate: true });
-  watch(() => st.pf, () => { w.foot = w.foot.map((f) => (f.primary ? primary() : f)); });
+  watch(() => st.pf, () => { w.foot = [cancelBtn(), go()]; });
 }
 
 // Ctrl+V and the menu: in the desktop app the files on the computer's clipboard, else the names in the app's own. It

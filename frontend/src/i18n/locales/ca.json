@@ -3278,11 +3278,11 @@
     "symlink": "Enllaça",
     "hardlink": "Enllaç dur",
     "ask": {
-      "copy": "Copiar?",
-      "move": "Moure?",
-      "link": "Enllaç dur?"
+      "copy": "Vols copiar {what}?",
+      "move": "Vols moure {what}?",
+      "link": "Vols crear un enllaç dur de {what}?"
     },
-    "into": "{what} · {size} a {to}",
+    "fromWhere": "{size} de {from}",
     "bigger": "més gran",
     "to": "A",
     "linkWay": "Crea com a enllaç dur",

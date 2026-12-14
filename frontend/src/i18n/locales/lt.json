@@ -3377,11 +3377,11 @@
     "symlink": "Susieti",
     "hardlink": "Kietoji nuoroda",
     "ask": {
-      "copy": "Kopijuoti?",
-      "move": "Perkelti?",
-      "link": "Kietoji nuoroda?"
+      "copy": "Kopijuoti {what}?",
+      "move": "Perkelti {what}?",
+      "link": "Sukurti kietąją nuorodą: {what}?"
     },
-    "into": "{what} · {size} į {to}",
+    "fromWhere": "{size} iš {from}",
     "bigger": "didesnis",
     "to": "Į",
     "linkWay": "Sukurti kaip kietąją nuorodą",

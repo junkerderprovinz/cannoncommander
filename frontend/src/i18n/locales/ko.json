@@ -3080,11 +3080,11 @@
     "symlink": "링크",
     "hardlink": "하드 링크",
     "ask": {
-      "copy": "복사할까요?",
-      "move": "이동할까요?",
-      "link": "하드 링크를 만들까요?"
+      "copy": "{what}을(를) 복사할까요?",
+      "move": "{what}을(를) 이동할까요?",
+      "link": "{what}의 하드 링크를 만들까요?"
     },
-    "into": "{what} · {size} → {to}",
+    "fromWhere": "{from}에서 {size}",
     "bigger": "더 큼",
     "to": "대상",
     "linkWay": "하드 링크로 만들기",

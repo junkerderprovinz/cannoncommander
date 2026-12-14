@@ -3377,11 +3377,11 @@
     "symlink": "Prepojiť",
     "hardlink": "Pevný odkaz",
     "ask": {
-      "copy": "Kopírovať?",
-      "move": "Presunúť?",
-      "link": "Pevný odkaz?"
+      "copy": "Kopírovať {what}?",
+      "move": "Presunúť {what}?",
+      "link": "Vytvoriť pevný odkaz na {what}?"
     },
-    "into": "{what} · {size} do {to}",
+    "fromWhere": "{size} z {from}",
     "bigger": "väčší",
     "to": "Kam",
     "linkWay": "Vytvoriť ako pevný odkaz",

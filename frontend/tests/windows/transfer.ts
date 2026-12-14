@@ -52,7 +52,7 @@ await wait();
 await page.keyboard.press('F5');
 await wait(700);
 check('copy window aims at the other panel', (await page.inputValue('#dest')) === '/mnt/user/backups', await page.inputValue('#dest'));
-check('copy window asks one question, the clashes come later', (await page.locator('.xsheet b').textContent()) === 'Kopieren?' && !(await page.locator('#clash').count()));
+check('copy window asks one question, the clashes come later', (await page.locator('.house-head').innerText()) === '2 Objekte kopieren?' && !(await page.locator('#clash').count()));
 await shot('copy');
 await primary();
 await wait(800);
@@ -151,12 +151,12 @@ await at('/mnt/user/dokumente', ['Einkaufsliste.md']);
 await wait();
 await page.keyboard.press('F8');
 await wait(300);
-check('the delete window says where it goes', /landet im Papierkorb/.test(await page.locator('#xwhere').innerText()));
-await page.click('#totrash');
+check('the delete window says where it goes', /landet im Papierkorb/.test(await page.locator('.house-sub').innerText()));
+await page.locator('.scrim').last().locator('.win-foot .btn', { hasText: 'Endgültig löschen' }).click();
 await wait(200);
-check('without the switch it deletes for good', (await page.locator('.scrim .win-foot .btn.primary').innerText()).includes('Endgültig löschen'));
+check('the delete for good asks first and shows the way into nothing', (await page.locator('.house-end figcaption').last().innerText()) === 'Endgültig weg'
+  && !!(await page.locator('.win-foot .btn', { hasText: 'Wirklich löschen?' }).count()));
 await shot('delete-forever');
-await page.click('#totrash');
 await primary();
 check('the file went into the trash', await until('DATA.trash.some((e) => e.name === "Einkaufsliste.md")'));
 await page.evaluate('CC.run("openTrash")');
@@ -172,13 +172,14 @@ await page.locator('button, [role=menuitem]', { hasText: 'Papierkorb leeren' }).
 await wait(300);
 await shot('trash-empty-ask');
 await primary();
+await primary();
 check('emptying leaves nothing', await until('DATA.trash.length === 0'));
 await page.evaluate('CC.go("files")');
 await at('/mnt/user/dokumente', ['notizen.txt']);
 await wait();
 await page.keyboard.press('Shift+Delete');
 await wait(300);
-check('Umschalt+Entf asks with the switch off', (await page.getAttribute('#totrash', 'aria-checked')) === 'false');
+check('Umschalt+Entf asks for good', /endgültig löschen\?/.test(await page.locator('.house-head').innerText()));
 await closeAll();
 
 // Upload with a clash.

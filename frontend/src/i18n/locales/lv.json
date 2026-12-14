@@ -3278,11 +3278,11 @@
     "symlink": "Saistīt",
     "hardlink": "Cietā saite",
     "ask": {
-      "copy": "Kopēt?",
-      "move": "Pārvietot?",
-      "link": "Cietā saite?"
+      "copy": "Kopēt {what}?",
+      "move": "Pārvietot {what}?",
+      "link": "Izveidot cieto saiti: {what}?"
     },
-    "into": "{what} · {size} uz {to}",
+    "fromWhere": "{size} no {from}",
     "bigger": "lielāks",
     "to": "Uz",
     "linkWay": "Izveidot kā cieto saiti",

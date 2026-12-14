@@ -395,7 +395,6 @@ button.psep:hover { background: var(--hover); color: var(--stone-text); }
 .xsheet-say b { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
 .xsheet-say span { font-size: 13px; color: var(--stone-text-sub); overflow-wrap: anywhere; }
 .xnote { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--stone-text-sub); max-width: 62ch; }
-.xverify, .xtrash { align-self: flex-start; margin-inline-start: -.45rem; }
 .xdel { display: flex; align-items: center; gap: 1rem; padding: .6rem .3rem; }
 .xbin { width: 3rem; display: grid; place-items: center; flex: none; }
 .xbin svg { width: 2.4rem; height: 2.4rem; color: var(--accent-glyph); }

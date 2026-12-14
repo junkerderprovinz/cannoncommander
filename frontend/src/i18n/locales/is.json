@@ -3179,11 +3179,11 @@
     "symlink": "Tengja",
     "hardlink": "Harður tengill",
     "ask": {
-      "copy": "Afrita?",
-      "move": "Færa?",
-      "link": "Harður tengill?"
+      "copy": "Afrita {what}?",
+      "move": "Færa {what}?",
+      "link": "Búa til harðan tengil fyrir {what}?"
     },
-    "into": "{what} · {size} í {to}",
+    "fromWhere": "{size} úr {from}",
     "bigger": "stærra",
     "to": "Í",
     "linkWay": "Búa til harðan tengil",

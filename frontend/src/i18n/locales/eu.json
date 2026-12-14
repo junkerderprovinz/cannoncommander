@@ -3179,11 +3179,11 @@
     "symlink": "Estekatu",
     "hardlink": "Esteka gogorra",
     "ask": {
-      "copy": "Kopiatu?",
-      "move": "Mugitu?",
-      "link": "Esteka gogorra?"
+      "copy": "{what} kopiatu?",
+      "move": "{what} mugitu?",
+      "link": "{what} esteka gogor gisa sortu?"
     },
-    "into": "{what} · {size} → {to}",
+    "fromWhere": "{size}, {from} karpetatik",
     "bigger": "handiagoa",
     "to": "Nora",
     "linkWay": "Sortu esteka gogor gisa",

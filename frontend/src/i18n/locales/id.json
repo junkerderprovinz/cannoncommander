@@ -3080,11 +3080,11 @@
     "symlink": "Tautkan",
     "hardlink": "Hard link",
     "ask": {
-      "copy": "Salin?",
-      "move": "Pindahkan?",
-      "link": "Hard link?"
+      "copy": "Salin {what}?",
+      "move": "Pindahkan {what}?",
+      "link": "Buat hard link untuk {what}?"
     },
-    "into": "{what} · {size} ke {to}",
+    "fromWhere": "{size} dari {from}",
     "bigger": "lebih besar",
     "to": "Ke",
     "linkWay": "Buat sebagai hard link",

@@ -3377,11 +3377,11 @@
     "symlink": "Połącz",
     "hardlink": "Twarde dowiązanie",
     "ask": {
-      "copy": "Kopiować?",
-      "move": "Przenieść?",
-      "link": "Twarde dowiązanie?"
+      "copy": "Skopiować {what}?",
+      "move": "Przenieść {what}?",
+      "link": "Utworzyć twarde dowiązanie do {what}?"
     },
-    "into": "{what} · {size} do {to}",
+    "fromWhere": "{size} z {from}",
     "bigger": "większy",
     "to": "Do",
     "linkWay": "Utwórz jako twarde dowiązanie",

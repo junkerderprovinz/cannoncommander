@@ -3080,11 +3080,11 @@
     "symlink": "链接",
     "hardlink": "硬链接",
     "ask": {
-      "copy": "复制？",
-      "move": "移动？",
-      "link": "创建硬链接？"
+      "copy": "复制 {what}？",
+      "move": "移动 {what}？",
+      "link": "为 {what} 创建硬链接？"
     },
-    "into": "{what} · {size} 到 {to}",
+    "fromWhere": "来自 {from}，{size}",
     "bigger": "更大",
     "to": "到",
     "linkWay": "创建为硬链接",

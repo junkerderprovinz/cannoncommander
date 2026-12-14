@@ -3080,11 +3080,11 @@
     "symlink": "リンク",
     "hardlink": "ハードリンク",
     "ask": {
-      "copy": "コピーしますか？",
-      "move": "移動しますか？",
-      "link": "ハードリンクを作成しますか？"
+      "copy": "{what} をコピーしますか？",
+      "move": "{what} を移動しますか？",
+      "link": "{what} のハードリンクを作成しますか？"
     },
-    "into": "{what} · {size} を {to} へ",
+    "fromWhere": "{from} から {size}",
     "bigger": "大きい",
     "to": "宛先",
     "linkWay": "ハードリンクとして作成",

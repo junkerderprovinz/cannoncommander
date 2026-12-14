@@ -4,7 +4,7 @@ import { createApp, h, nextTick } from 'vue';
 import { ops } from '@/api/ops';
 import { actions } from '@/core/actions';
 import { menuState } from '@/core/menu';
-import { winStack } from '@/core/windows';
+import { type WinEntry, winStack } from '@/core/windows';
 import { loadFeatures } from '@/features';
 import { registerFileActions } from '@/files/actions';
 import type { Entry } from '@/files/entries';
@@ -28,29 +28,52 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function open(id: string) {
+async function open(id: string, pf: object = { conflicts: [], bytes: 3072 }) {
   vi.spyOn(usePanels(), 'sel').mockReturnValue(files);
-  vi.spyOn(ops, 'preflight').mockResolvedValue({ conflicts: [], bytes: 3072 } as never);
+  vi.spyOn(ops, 'preflight').mockResolvedValue(pf as never);
   await actions[id]!.run();
   const w = winStack.at(-1)!;
-  app = createApp({ render: () => h(w.body as never, w.props) });
+  app = createApp({ render: () => h('div', [h(w.body as never, w.props), w.startBody ? h(w.startBody as never, w.props) : null]) });
   app.mount(document.body.appendChild(document.createElement('div')));
   for (let i = 0; i < 4; i++) await nextTick();
   return w;
 }
+const text = (sel: string) => document.querySelector(sel)?.textContent?.trim();
+const labels = (w: WinEntry) => w.foot.filter((f) => f.label).map((f) => f.label);
 
 describe('the copy window', () => {
-  it('asks what to copy and where, and nothing about names that exist or how to copy', async () => {
+  it('asks what to copy along the way to the target, and nothing about names that exist or how to copy', async () => {
     const w = await open('copy');
-    expect(document.body.textContent).toContain('Kopieren?');
+    expect(w.house).toBe('route');
+    expect(text('.house-head')).toBe('2 Objekte kopieren?');
+    expect([...document.querySelectorAll('.house-end figcaption')].map((f) => f.textContent?.trim())).toHaveLength(2);
+    expect(document.querySelector('.house-main #dest')).not.toBeNull();
     expect(document.querySelector('#clash, #how')).toBeNull();
     expect(w.props!.st).not.toHaveProperty('way');
-    expect(w.foot.filter((f) => f.label).map((f) => f.label)).toEqual(['Abbrechen', 'Kopieren']);
+    expect(labels(w)).toEqual(['Abbrechen', 'Kopieren']);
+  });
+
+  it('keeps the check after the copy at the start of its foot', async () => {
+    await open('copy');
+    expect(document.body.textContent).toContain('Danach prüfen');
   });
 
   it('asks the same for a move', async () => {
     await open('move');
-    expect(document.body.textContent).toContain('Verschieben?');
+    expect(text('.house-head')).toBe('2 Objekte verschieben?');
+  });
+
+  it('crosses out the disk that has no room, says why and offers one that has', async () => {
+    const space = { problem: 'bigFile', share: 'Fotos', allocator: 'highwater', floor: 0, total: 3072, biggest: { path: '/a.jpg', size: 2048 }, room: 0, disk: 'disk3', free: 1024, roomy: 'disk5', roomyFree: 2 ** 40 };
+    usePanels().T().path = '/mnt/user/Fotos';
+    const w = await open('copy', { conflicts: [], bytes: 3072, unraid: { space, linkable: false, wakes: [] } });
+    await vi.waitFor(() => expect((w.props!.st as { pf: unknown }).pf).toBeTruthy());
+    await nextTick();
+    expect(text('.house-head')).toBe('Das passt so nicht');
+    expect(document.querySelectorAll('.house-end:last-child .house-pic')).toHaveLength(2);
+    expect(document.querySelector('[data-space-disk="disk5"]')).not.toBeNull();
+    expect(labels(w)).toEqual(['Abbrechen', 'Trotzdem kopieren']);
+    expect(w.foot.some((f) => f.primary)).toBe(false);
   });
 });
 
@@ -61,9 +84,11 @@ describe('a hard link', () => {
     expect((menuState.list ?? []).some((e) => typeof e === 'object' && 'id' in e && e.id === 'hardlink')).toBe(true);
   });
 
-  it('opens its own window that says what a hard link is', async () => {
+  it('opens its own window along the way that says what a hard link is', async () => {
     const w = await open('hardlink');
     expect(w.title).toBe('Hart verlinken');
+    expect(w.house).toBe('route');
+    expect(text('.house-head')).toBe('2 Objekte hart verlinken?');
     expect(document.body.textContent).toContain('zweiter Name');
     expect(w.foot.find((f) => f.primary)?.label).toBe('Als harten Link anlegen');
   });

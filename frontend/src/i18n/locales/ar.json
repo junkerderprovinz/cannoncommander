@@ -3575,11 +3575,11 @@
     "symlink": "ربط",
     "hardlink": "رابط صلب",
     "ask": {
-      "copy": "نسخ؟",
-      "move": "نقل؟",
-      "link": "إنشاء رابط صلب؟"
+      "copy": "نسخ {what}؟",
+      "move": "نقل {what}؟",
+      "link": "إنشاء رابط صلب لـ {what}؟"
     },
-    "into": "{what} · {size} إلى {to}",
+    "fromWhere": "{size} من {from}",
     "bigger": "أكبر",
     "to": "إلى",
     "linkWay": "الإنشاء كرابط صلب",

@@ -3179,11 +3179,11 @@
     "symlink": "Hivatkozás",
     "hardlink": "Kemény hivatkozás",
     "ask": {
-      "copy": "Másolás?",
-      "move": "Áthelyezés?",
-      "link": "Kemény hivatkozás?"
+      "copy": "Átmásolod: {what}?",
+      "move": "Áthelyezed: {what}?",
+      "link": "Kemény hivatkozást készítesz: {what}?"
     },
-    "into": "{what} · {size} ide: {to}",
+    "fromWhere": "{size}, innen: {from}",
     "bigger": "nagyobb",
     "to": "Cél",
     "linkWay": "Létrehozás kemény hivatkozásként",

@@ -3179,11 +3179,11 @@
     "symlink": "Koppelen",
     "hardlink": "Harde koppeling",
     "ask": {
-      "copy": "Kopiëren?",
-      "move": "Verplaatsen?",
-      "link": "Harde koppeling?"
+      "copy": "{what} kopiëren?",
+      "move": "{what} verplaatsen?",
+      "link": "Harde koppeling maken voor {what}?"
     },
-    "into": "{what} · {size} naar {to}",
+    "fromWhere": "{size} uit {from}",
     "bigger": "groter",
     "to": "Naar",
     "linkWay": "Als harde koppeling aanmaken",

@@ -3278,11 +3278,11 @@
     "symlink": "Poveži",
     "hardlink": "Čvrsta veza",
     "ask": {
-      "copy": "Kopirati?",
-      "move": "Premjestiti?",
-      "link": "Čvrsta veza?"
+      "copy": "Kopirati {what}?",
+      "move": "Premjestiti {what}?",
+      "link": "Napraviti čvrstu vezu za {what}?"
     },
-    "into": "{what} · {size} u {to}",
+    "fromWhere": "{size} iz {from}",
     "bigger": "veće",
     "to": "U",
     "linkWay": "Stvori čvrstu vezu",

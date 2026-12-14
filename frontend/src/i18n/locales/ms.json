@@ -3080,11 +3080,11 @@
     "symlink": "Paut",
     "hardlink": "Pautan keras",
     "ask": {
-      "copy": "Salin?",
-      "move": "Alih?",
-      "link": "Pautan keras?"
+      "copy": "Salin {what}?",
+      "move": "Alih {what}?",
+      "link": "Buat pautan keras untuk {what}?"
     },
-    "into": "{what} · {size} ke {to}",
+    "fromWhere": "{size} dari {from}",
     "bigger": "lebih besar",
     "to": "Ke",
     "linkWay": "Cipta sebagai pautan keras",

@@ -3080,11 +3080,11 @@
     "symlink": "Liên kết",
     "hardlink": "Liên kết cứng",
     "ask": {
-      "copy": "Sao chép?",
-      "move": "Di chuyển?",
-      "link": "Liên kết cứng?"
+      "copy": "Sao chép {what}?",
+      "move": "Di chuyển {what}?",
+      "link": "Tạo liên kết cứng cho {what}?"
     },
-    "into": "{what} · {size} tới {to}",
+    "fromWhere": "{size} từ {from}",
     "bigger": "lớn hơn",
     "to": "Đến",
     "linkWay": "Tạo liên kết cứng",

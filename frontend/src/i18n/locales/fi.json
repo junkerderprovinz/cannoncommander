@@ -3179,11 +3179,11 @@
     "symlink": "Linkitä",
     "hardlink": "Kova linkki",
     "ask": {
-      "copy": "Kopioidaanko?",
-      "move": "Siirretäänkö?",
-      "link": "Kova linkki?"
+      "copy": "Kopioidaanko {what}?",
+      "move": "Siirretäänkö {what}?",
+      "link": "Luodaanko kova linkki: {what}?"
     },
-    "into": "{what} · {size} kohteeseen {to}",
+    "fromWhere": "{size} kohteesta {from}",
     "bigger": "suurempi",
     "to": "Kohde",
     "linkWay": "Luo kovana linkkinä",

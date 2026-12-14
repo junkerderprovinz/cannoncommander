@@ -3179,11 +3179,11 @@
     "symlink": "Bağla",
     "hardlink": "Sabit bağlantı",
     "ask": {
-      "copy": "Kopyalansın mı?",
-      "move": "Taşınsın mı?",
-      "link": "Sabit bağlantı?"
+      "copy": "{what} kopyalansın mı?",
+      "move": "{what} taşınsın mı?",
+      "link": "{what} için sabit bağlantı oluşturulsun mu?"
     },
-    "into": "{what} · {size} → {to}",
+    "fromWhere": "{from} konumundan {size}",
     "bigger": "daha büyük",
     "to": "Hedef",
     "linkWay": "Sabit bağlantı olarak oluştur",

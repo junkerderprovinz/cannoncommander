@@ -3278,11 +3278,11 @@
     "symlink": "Leagă",
     "hardlink": "Legătură fixă",
     "ask": {
-      "copy": "Copiezi?",
-      "move": "Muți?",
-      "link": "Legătură fixă?"
+      "copy": "Copiezi {what}?",
+      "move": "Muți {what}?",
+      "link": "Creezi o legătură fixă pentru {what}?"
     },
-    "into": "{what} · {size} în {to}",
+    "fromWhere": "{size} din {from}",
     "bigger": "mai mare",
     "to": "În",
     "linkWay": "Creează ca legătură fixă",

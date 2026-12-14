@@ -3179,11 +3179,11 @@
     "symlink": "Lenke",
     "hardlink": "Hard lenke",
     "ask": {
-      "copy": "Kopiere?",
-      "move": "Flytte?",
-      "link": "Hard lenke?"
+      "copy": "Kopiere {what}?",
+      "move": "Flytte {what}?",
+      "link": "Lage en hard lenke til {what}?"
     },
-    "into": "{what} · {size} til {to}",
+    "fromWhere": "{size} fra {from}",
     "bigger": "større",
     "to": "Til",
     "linkWay": "Opprett som hard lenke",

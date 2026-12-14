@@ -3179,11 +3179,11 @@
     "symlink": "Lingi",
     "hardlink": "Kõva link",
     "ask": {
-      "copy": "Kopeerida?",
-      "move": "Teisaldada?",
-      "link": "Kõva link?"
+      "copy": "Kas kopeerida {what}?",
+      "move": "Kas teisaldada {what}?",
+      "link": "Kas luua kõva link: {what}?"
     },
-    "into": "{what} · {size} kausta {to}",
+    "fromWhere": "{size} kaustast {from}",
     "bigger": "suurem",
     "to": "Sihtkoht",
     "linkWay": "Loo kõva lingina",

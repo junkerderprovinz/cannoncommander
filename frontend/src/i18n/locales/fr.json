@@ -3278,11 +3278,11 @@
     "symlink": "Lier",
     "hardlink": "Lien physique",
     "ask": {
-      "copy": "Copier ?",
-      "move": "Déplacer ?",
-      "link": "Lien physique ?"
+      "copy": "Copier {what} ?",
+      "move": "Déplacer {what} ?",
+      "link": "Créer un lien physique pour {what} ?"
     },
-    "into": "{what} · {size} vers {to}",
+    "fromWhere": "{size} depuis {from}",
     "bigger": "plus grand",
     "to": "Vers",
     "linkWay": "Créer un lien physique",
