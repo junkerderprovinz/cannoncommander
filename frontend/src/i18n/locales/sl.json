@@ -1209,7 +1209,6 @@
       "office": "Office",
       "officeKind": "Strežnik Office",
       "officeKindTip": "Z njim se datoteke Word, Excel in PowerPoint odpirajo za urejanje v brskalniku, v hitrem predogledu in s F3. Brez strežnika jih CannonCommander pokaže v vgrajenem predogledu.",
-      "none": "Brez",
       "pickOffice": "Izberite pisarniški strežnik",
       "officeSearch": "Iskanje pisarniških strežnikov",
       "officeSearchNone": "Noben pisarniški strežnik nima tega imena.",

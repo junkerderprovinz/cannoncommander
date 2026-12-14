@@ -187,7 +187,7 @@
     "noAnswer": "No answer", "noAnswerTip": "CannonCommander gets no answer at this address. Check that the container publishes its port or shares a network with CannonCommander.",
     "ownSecret": "This server made up its own JWT secret. After connecting, enter it under JWT secret.",
     "wopiBlocked": "Collabora only opens documents for the addresses in its aliasgroup1 setting. Add {address} there and restart Collabora.",
-    "none": "None", "pickOffice": "Pick an office server", "officeSearch": "Search office servers", "officeSearchNone": "No office server goes by that name.", "url": "Server address", "urlTip": "The address your office server answers at in the browser.",
+    "pickOffice": "Pick an office server", "officeSearch": "Search office servers", "officeSearchNone": "No office server goes by that name.", "url": "Server address", "urlTip": "The address your office server answers at in the browser.",
     "secret": "JWT secret", "secretTip": "Found in the office container's configuration as JWT_SECRET. Without it the server turns every file away.",
     "needUrl": "Enter an address first", "badUrl": "The address starts with http:// or https://", "rejected": "Rejected",
     "wantsSecret": "The server answers but wants the JWT secret", "unreachable": "No office server answers at this address",

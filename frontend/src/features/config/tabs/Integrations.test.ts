@@ -132,4 +132,19 @@ describe('the office suite', () => {
     expect(document.querySelector('#a-oourl')).not.toBeNull();
     expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Collabora Online');
   });
+
+  it('asks to pick a server while there is none, and goes back to none with a second click', async () => {
+    await open();
+    expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Pick an office server');
+    expect(document.querySelector('[data-office-off]')).toBeNull();
+    app?.unmount();
+    settings.office = { kind: 'collabora', url: 'https://office.tower.lan', secretSet: false };
+    await open();
+    await click(document.querySelector('[data-office-off] button')!);
+    expect(sent.some((x) => x.body?.office)).toBe(false);
+    await click(document.querySelector('[data-office-off] button')!);
+    expect(sent.at(-1)).toMatchObject({ body: { office: { kind: 'none' } } });
+    expect(document.querySelector('#a-oourl')).toBeNull();
+    expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Pick an office server');
+  });
 });

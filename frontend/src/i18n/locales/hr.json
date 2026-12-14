@@ -1164,7 +1164,6 @@
       "office": "Office",
       "officeKind": "Office poslužitelj",
       "officeKindTip": "Tada se datoteke Worda, Excela i PowerPointa otvaraju za uređivanje u pregledniku, u brzom pregledu i s F3. Bez poslužitelja CannonCommander ih prikazuje u ugrađenom pregledu.",
-      "none": "Nijedan",
       "pickOffice": "Odaberite uredski poslužitelj",
       "officeSearch": "Pretraži uredske poslužitelje",
       "officeSearchNone": "Nijedan uredski poslužitelj se ne zove tako.",

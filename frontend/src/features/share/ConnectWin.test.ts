@@ -84,6 +84,25 @@ describe('the window that connects a share provider', () => {
     expect(tiles()).toHaveLength(11);
   });
 
+  it('lights every tile up in its brand colour and keeps the other remote last', async () => {
+    await open();
+    const lit = (name: string) => tile(name).closest('[style*="--provider-tile"]')?.getAttribute('style') ?? '';
+    expect(lit('Dropbox')).toMatch(/--provider-tile:/);
+    expect(lit('Gokapi')).toContain('#ff8800');
+    expect(lit('CastleParcel')).toContain('#e8bc57');
+    expect(tile('Gokapi').querySelector('image')).toBeNull();
+    expect(tiles().at(-1)).toBe('Anderes Fernziel');
+  });
+
+  it('shows no search, and a typed letter does not narrow the tiles out of sight', async () => {
+    await open();
+    expect(q('.cc-pick-plain')).not.toBeNull();
+    const before = tiles().length;
+    tile('Dropbox').dispatchEvent(new KeyboardEvent('keydown', { key: 'g', bubbles: true }));
+    await settle();
+    expect(tiles()).toHaveLength(before);
+  });
+
   it('asks a Nextcloud for its address, user and app password and says what disconnecting leaves behind', async () => {
     const events = await open();
     await click(tile('Nextcloud'));

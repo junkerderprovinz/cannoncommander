@@ -1119,7 +1119,6 @@
       "office": "Office",
       "officeKind": "Офис сървър",
       "officeKindTip": "Тогава файловете на Word, Excel и PowerPoint се отварят за редактиране в браузъра, в бързия преглед и с F3. Без сървър CannonCommander ги показва във вградения преглед.",
-      "none": "Няма",
       "pickOffice": "Изберете Office сървър",
       "officeSearch": "Търсене на Office сървъри",
       "officeSearchNone": "Няма Office сървър с такова име.",

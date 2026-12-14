@@ -1299,7 +1299,6 @@
       "office": "Office",
       "officeKind": "خادم Office",
       "officeKindTip": "بهذا تُفتح ملفات Word وExcel وPowerPoint للتحرير في المتصفح وفي العرض السريع وبـF3. دون خادم يعرضها CannonCommander في المعاينة المدمجة.",
-      "none": "لا شيء",
       "pickOffice": "اختر خادم Office",
       "officeSearch": "ابحث عن خوادم Office",
       "officeSearchNone": "لا يوجد خادم Office بهذا الاسم.",

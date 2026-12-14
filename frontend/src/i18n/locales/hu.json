@@ -1119,7 +1119,6 @@
       "office": "Office",
       "officeKind": "Office-szerver",
       "officeKindTip": "Ezzel a Word-, Excel- és PowerPoint-fájlok szerkesztésre nyílnak meg a böngészőben, a gyorsnézetben és az F3-mal. Szerver nélkül a CannonCommander a beépített előnézetben mutatja őket.",
-      "none": "Nincs",
       "pickOffice": "Irodai szerver kiválasztása",
       "officeSearch": "Irodai szerverek keresése",
       "officeSearchNone": "Nincs ilyen nevű irodai szerver.",

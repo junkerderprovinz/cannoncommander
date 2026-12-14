@@ -1119,7 +1119,6 @@
       "office": "Office",
       "officeKind": "Office सर्वर",
       "officeKindTip": "इससे Word, Excel और PowerPoint फ़ाइलें ब्राउज़र में, झटपट झलक में और F3 से संपादन के लिए खुलती हैं। सर्वर के बिना CannonCommander उन्हें अपनी बिल्ट-इन झलक में दिखाता है।",
-      "none": "कोई नहीं",
       "pickOffice": "ऑफ़िस सर्वर चुनें",
       "officeSearch": "ऑफ़िस सर्वर खोजें",
       "officeSearchNone": "इस नाम का कोई ऑफ़िस सर्वर नहीं है।",

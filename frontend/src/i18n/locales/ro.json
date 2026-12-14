@@ -1164,7 +1164,6 @@
       "office": "Office",
       "officeKind": "Server Office",
       "officeKindTip": "Așa se deschid fișierele Word, Excel și PowerPoint pentru editare în browser, în previzualizarea rapidă și cu F3. Fără server, CannonCommander le arată în previzualizarea integrată.",
-      "none": "Niciunul",
       "pickOffice": "Alege un server office",
       "officeSearch": "Caută servere office",
       "officeSearchNone": "Niciun server office nu are acest nume.",

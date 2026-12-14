@@ -1119,7 +1119,6 @@
       "office": "Office",
       "officeKind": "Officeserver",
       "officeKindTip": "Dan openen Word-, Excel- en PowerPoint-bestanden om te bewerken in de browser, in de snelle weergave en met F3. Zonder server toont CannonCommander ze in het ingebouwde voorbeeld.",
-      "none": "Geen",
       "pickOffice": "Kies een officeserver",
       "officeSearch": "Officeservers zoeken",
       "officeSearchNone": "Geen officeserver heet zo.",

@@ -1074,7 +1074,6 @@
       "office": "Office",
       "officeKind": "Office 服务器",
       "officeKindTip": "有了它，Word、Excel 和 PowerPoint 文件就能在浏览器中、快速查看中以及按 F3 时打开编辑。没有服务器时，CannonCommander 用内置预览显示它们。",
-      "none": "无",
       "pickOffice": "选择 Office 服务器",
       "officeSearch": "搜索 Office 服务器",
       "officeSearchNone": "没有叫这个名字的 Office 服务器。",

@@ -12,7 +12,7 @@ import { productName } from '@/features/config/remotes';
 import RemoteWin from '@/features/config/wins/RemoteWin.vue';
 import { reloadRemotes, remotes } from '@/features/remotes/store';
 import { t } from '@/i18n';
-import { eyeWords, shake } from '@/ui/kit';
+import { eyeWords, keepLetters, PLAIN_PICKER, shake } from '@/ui/kit';
 import { brandOf, type Connectable, CONNECTABLE, kindName, remotesFor, tileMark, whyNot } from './targets';
 
 const emit = defineEmits<{ added: [target: ShareTarget]; close: [] }>();
@@ -21,7 +21,7 @@ const nameOf = (c: Connectable) => (c.kind !== 'rclone' ? kindName(c.kind) : c.i
 const groups = computed<PickGroup[]>(() => [{ id: 'self', title: t('share.connect.self') }, { id: 'cloud', title: t('share.connect.cloud') }]);
 const items = computed<PickerItem[]>(() => CONNECTABLE.map((c) => ({
   id: c.id, label: nameOf(c), group: c.group, mark: tileMark(brandOf(c.kind, c.id === 'rclone' ? '' : c.id)),
-  sub: c.group === 'cloud' ? t('share.connect.viaRclone') : undefined, hint: c.id === 'rclone' ? t('share.connect.otherTip') : undefined,
+  sub: c.group === 'cloud' ? t('share.connect.viaRclone') : undefined, hint: c.id === 'rclone' ? t('share.connect.otherTip') : undefined, last: c.id === 'rclone',
 })));
 const text = computed(() => ({
   search: t('share.connect.search'), none: t('share.connect.none'), clear: t('share.connect.clear'), close: t('core.close'), cancel: t('core.cancel'), back: t('config.back'),
@@ -94,8 +94,8 @@ async function remoteSaved() {
 </script>
 
 <template>
-  <PickerWindow :title="t('share.targets.add')" :items="items" :groups="groups" :text="text" :actions="actions" :start="verdict || undefined"
-    :selected="picked?.id" @pick="pick" @back="picked = null" @close="emit('close')">
+  <PickerWindow :class="PLAIN_PICKER" :title="t('share.targets.add')" :items="items" :groups="groups" :text="text" :actions="actions" :start="verdict || undefined"
+    :selected="picked?.id" @keydown.capture="keepLetters" @pick="pick" @back="picked = null" @close="emit('close')">
     <template v-if="picked" #default>
       <SubCard :title="name">
         <template v-if="picked.kind === 'rclone'">

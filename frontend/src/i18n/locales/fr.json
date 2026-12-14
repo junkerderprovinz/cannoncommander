@@ -1164,7 +1164,6 @@
       "office": "Office",
       "officeKind": "Serveur Office",
       "officeKindTip": "Les fichiers Word, Excel et PowerPoint s'ouvrent alors pour être modifiés dans le navigateur, dans l'aperçu rapide et avec F3. Sans serveur, CannonCommander les affiche dans son aperçu intégré.",
-      "none": "Aucun",
       "pickOffice": "Choisir un serveur bureautique",
       "officeSearch": "Rechercher des serveurs bureautiques",
       "officeSearchNone": "Aucun serveur bureautique ne porte ce nom.",

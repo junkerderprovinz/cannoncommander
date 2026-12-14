@@ -1119,7 +1119,6 @@
       "office": "Office",
       "officeKind": "Office-palvelin",
       "officeKindTip": "Silloin Word-, Excel- ja PowerPoint-tiedostot avautuvat muokattaviksi selaimessa, pikakatselussa ja F3:lla. Ilman palvelinta CannonCommander näyttää ne sisäänrakennetussa esikatselussa.",
-      "none": "Ei mitään",
       "pickOffice": "Valitse toimisto-ohjelmapalvelin",
       "officeSearch": "Hae toimisto-ohjelmapalvelimia",
       "officeSearchNone": "Sen nimistä toimisto-ohjelmapalvelinta ei ole.",

@@ -1119,7 +1119,6 @@
       "office": "Office",
       "officeKind": "Office-server",
       "officeKindTip": "Så åbner Word-, Excel- og PowerPoint-filer til redigering i browseren, i hurtigvisningen og med F3. Uden server viser CannonCommander dem i den indbyggede forhåndsvisning.",
-      "none": "Ingen",
       "pickOffice": "Vælg en office-server",
       "officeSearch": "Søg efter office-servere",
       "officeSearchNone": "Ingen office-server hedder sådan.",

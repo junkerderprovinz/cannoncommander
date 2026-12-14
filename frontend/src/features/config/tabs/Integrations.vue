@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The office server is a choice: none uses the built-in previews, OnlyOffice and Euro-Office share one connection,
 // Collabora speaks WOPI. Servers running next to this one are offered for one click. ArrowLoop takes folder pairs as recurring jobs and sees the shares under paths of its own.
-import { Button, Card, ConnectionRow, CopyField, FieldRow, FieldRowGroup, IconButton, PasswordField, Pill, TextField, Toggle, type ConnectionAction } from '@glimstone/vue';
+import { Button, Card, ConfirmButton, ConnectionRow, CopyField, FieldRow, FieldRowGroup, IconButton, PasswordField, Pill, TextField, Toggle, type ConnectionAction } from '@glimstone/vue';
 import { computed, nextTick, onMounted, reactive, ref } from 'vue';
 import { lazyComponent } from '@/core/lazy';
 import { admin, type AppChange, type AppSettings, type FoundOffice, type IntegrationResult, type OfficeKind, type System, type Tool } from '@/api/admin';
@@ -11,7 +11,7 @@ import { OFFICE_MARKS, OFFICE_NAMES as suites } from '@/features/config/officeMa
 import { c, fail } from '@/features/config/shared';
 import { terminalOn } from '@/features/terminal/state';
 import OfficeWin from '../wins/OfficeWin.vue';
-import { copyWords, eyeWords, shake } from '@/ui/kit';
+import { confirmWords, copyWords, eyeWords, shake } from '@/ui/kit';
 
 type Test = 'idle' | 'busy' | 'ok' | 'bad';
 // The card carries the marks of thirty clients, which only this tab needs.
@@ -185,7 +185,8 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
   <template v-if="app && office">
     <Card :title="c('integrations.office')">
       <FieldRow :label="c('integrations.officeKind')" :hint="c('integrations.officeKindTip')">
-        <Button data-office-pick :label="kind === 'none' ? c('integrations.none') : suites[kind]" label-key="IconMore" @click="picking = true" />
+        <ConfirmButton v-if="kind !== 'none'" data-office-off :label="c('remove')" label-key="IconTrash" :text="confirmWords()" @confirm="kind = 'none'" />
+        <Button data-office-pick :label="kind === 'none' ? c('integrations.pickOffice') : suites[kind]" label-key="IconMore" @click="picking = true" />
       </FieldRow>
       <template v-if="kind !== 'none'">
         <FieldRow :label="c('integrations.url')" :hint="c('integrations.urlTip')">

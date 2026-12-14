@@ -1119,7 +1119,6 @@
       "office": "Office",
       "officeKind": "Διακομιστής Office",
       "officeKindTip": "Έτσι τα αρχεία Word, Excel και PowerPoint ανοίγουν για επεξεργασία στο πρόγραμμα περιήγησης, στη γρήγορη προβολή και με F3. Χωρίς διακομιστή το CannonCommander τα δείχνει στην ενσωματωμένη προεπισκόπηση.",
-      "none": "Κανένας",
       "pickOffice": "Επιλέξτε διακομιστή Office",
       "officeSearch": "Αναζήτηση διακομιστών Office",
       "officeSearchNone": "Κανένας διακομιστής Office δεν έχει αυτό το όνομα.",

@@ -26,11 +26,17 @@ async function open(selected: OfficeKind = 'none') {
 const tile = (name: string) => [...document.querySelectorAll<HTMLButtonElement>('button.glim-readme-btn')].find((b) => b.querySelector('.glim-readme-btn-name')?.textContent === name);
 
 describe('the window that picks the office suite', () => {
-  it('shows every suite as a tile with its mark, and a way to go without', async () => {
+  it('shows every suite as a tile with its mark, without a search or a tile for none', async () => {
     await open();
     const names = [...document.querySelectorAll('.glim-readme-btn-name')].map((b) => b.textContent?.trim());
-    expect(names).toEqual(expect.arrayContaining(['OnlyOffice', 'Euro-Office', 'Collabora Online', 'None']));
+    expect(names.sort()).toEqual(['Collabora Online', 'Euro-Office', 'OnlyOffice']);
     expect(tile('Collabora Online')!.querySelector('svg')).not.toBeNull();
+    expect(document.querySelector('.cc-pick-plain')).not.toBeNull();
+  });
+
+  it('marks Euro-Office with the twelve stars of its own icon', async () => {
+    await open();
+    expect(tile('Euro-Office')!.querySelector('svg')!.outerHTML).toContain('var(--mark-cut, #fc0)');
   });
 
   it('hands over the suite picked', async () => {

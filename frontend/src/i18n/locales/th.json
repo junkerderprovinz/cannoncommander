@@ -1074,7 +1074,6 @@
       "office": "Office",
       "officeKind": "เซิร์ฟเวอร์ Office",
       "officeKindTip": "ไฟล์ Word, Excel และ PowerPoint จะเปิดแก้ไขในเบราว์เซอร์ ในการดูด่วน และด้วย F3 หากไม่มีเซิร์ฟเวอร์ CannonCommander จะแสดงไฟล์ในตัวอย่างที่มีมาให้",
-      "none": "ไม่มี",
       "pickOffice": "เลือกเซิร์ฟเวอร์ Office",
       "officeSearch": "ค้นหาเซิร์ฟเวอร์ Office",
       "officeSearchNone": "ไม่มีเซิร์ฟเวอร์ Office ชื่อนี้",

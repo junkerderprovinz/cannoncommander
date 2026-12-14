@@ -1074,7 +1074,6 @@
       "office": "Office",
       "officeKind": "Server Office",
       "officeKindTip": "Dengan ini berkas Word, Excel, dan PowerPoint terbuka untuk diedit di browser, di Lihat cepat, dan dengan F3. Tanpa server, CannonCommander menampilkannya di pratinjau bawaan.",
-      "none": "Tidak ada",
       "pickOffice": "Pilih server office",
       "officeSearch": "Cari server office",
       "officeSearchNone": "Tidak ada server office dengan nama itu.",

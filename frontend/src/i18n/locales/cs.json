@@ -1209,7 +1209,6 @@
       "office": "Office",
       "officeKind": "Server Office",
       "officeKindTip": "Díky němu se soubory Word, Excel a PowerPoint otevírají k úpravám v prohlížeči, v rychlém náhledu i pod F3. Bez serveru je CannonCommander ukáže ve vestavěném náhledu.",
-      "none": "Žádný",
       "pickOffice": "Vyberte kancelářský server",
       "officeSearch": "Hledat kancelářské servery",
       "officeSearchNone": "Žádný kancelářský server se tak nejmenuje.",

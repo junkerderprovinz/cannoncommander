@@ -1164,7 +1164,6 @@
       "office": "Office",
       "officeKind": "Servidor de Office",
       "officeKindTip": "Así los archivos de Word, Excel y PowerPoint se abren para editarlos en el navegador, en la vista rápida y con F3. Sin servidor, CannonCommander los muestra en su vista previa integrada.",
-      "none": "Ninguno",
       "pickOffice": "Elige un servidor de ofimática",
       "officeSearch": "Buscar servidores de ofimática",
       "officeSearchNone": "Ningún servidor de ofimática se llama así.",

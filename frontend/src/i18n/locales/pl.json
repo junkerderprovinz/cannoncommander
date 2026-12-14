@@ -1209,7 +1209,6 @@
       "office": "Office",
       "officeKind": "Serwer Office",
       "officeKindTip": "Dzięki niemu pliki Word, Excel i PowerPoint otwierają się do edycji w przeglądarce, w szybkim podglądzie i pod F3. Bez serwera CannonCommander pokazuje je we wbudowanym podglądzie.",
-      "none": "Brak",
       "pickOffice": "Wybierz serwer biurowy",
       "officeSearch": "Szukaj serwerów biurowych",
       "officeSearchNone": "Żaden serwer biurowy nie ma takiej nazwy.",

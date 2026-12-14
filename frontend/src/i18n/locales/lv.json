@@ -1164,7 +1164,6 @@
       "office": "Office",
       "officeKind": "Office serveris",
       "officeKindTip": "Tad Word, Excel un PowerPoint faili atveras rediģēšanai pārlūkā, ātrajā skatā un ar F3. Bez servera CannonCommander tos rāda iebūvētajā priekšskatījumā.",
-      "none": "Nav",
       "pickOffice": "Izvēlieties biroja serveri",
       "officeSearch": "Meklēt biroja serverus",
       "officeSearchNone": "Nav biroja servera ar šādu nosaukumu.",

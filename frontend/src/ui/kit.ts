@@ -77,3 +77,11 @@ export function pressPrimary(e: KeyboardEvent) {
   e.preventDefault();
   (e.target as HTMLElement).closest('.glim-window')?.querySelector<HTMLButtonElement>('.glim-modal-foot .glim-btn--accent:not(:disabled)')?.click();
 }
+
+// A picker of a handful of tiles goes without GlimStone's search. A typed letter stays on the tile, since the picker
+// would otherwise narrow the tiles by a query nobody can see.
+export const PLAIN_PICKER = 'cc-pick-plain';
+export function keepLetters(e: KeyboardEvent) {
+  if (e.key.length !== 1 || e.key === ' ' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ((e.target as Element).closest('.glim-provider-pick')) e.stopPropagation();
+}
