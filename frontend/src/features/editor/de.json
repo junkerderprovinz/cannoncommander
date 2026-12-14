@@ -64,7 +64,6 @@
   "spaces": "Leerzeichen: {n}",
   "tabWidth": "Tabs: {n}",
   "gotoField": "Zeile",
-  "gotoHint": "Von 1 bis {n}. Mit Spalte etwa so: 12:5",
   "go": "Hinspringen",
   "cmd": {
     "save": "Speichern", "find": "Suchen", "replace": "Ersetzen", "findNext": "Nächster Treffer", "findPrev": "Vorheriger Treffer",
@@ -82,5 +81,9 @@
   },
   "officeMissing": "Zum Bearbeiten von Office-Dateien braucht es einen Office-Server. Unter Einstellungen, Integrationen kannst du einen eintragen.",
   "officeOpens": "{suite} öffnet {name} in einem neuen Tab",
-  "viewOnly": "Diese Datei lässt sich nur ansehen (F3)"
+  "viewOnly": "Diese Datei lässt sich nur ansehen (F3)",
+  "gotoHead": "Zu welcher Zeile möchtest du?",
+  "gotoSub": { "one": "Der Text hat eine Zeile.", "other": "Der Text hat {n} Zeilen. Eine Spalte kommt nach einem Doppelpunkt, etwa 12:5." },
+  "gotoPast": { "one": "Der Text hat nur eine Zeile", "other": "Der Text hat nur {n} Zeilen" },
+  "gotoNumber": "Hier passt nur eine Zahl, etwa 12 oder 12:5"
 }

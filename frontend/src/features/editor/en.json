@@ -64,7 +64,6 @@
   "spaces": "Spaces: {n}",
   "tabWidth": "Tabs: {n}",
   "gotoField": "Line",
-  "gotoHint": "From 1 to {n}. With a column like this: 12:5",
   "go": "Go there",
   "cmd": {
     "save": "Save", "find": "Find", "replace": "Replace", "findNext": "Next match", "findPrev": "Previous match",
@@ -82,5 +81,9 @@
   },
   "officeMissing": "Editing office files needs an office server. You can add one under Settings, Integrations.",
   "officeOpens": "{suite} opens {name} in a new tab",
-  "viewOnly": "This file can only be viewed (F3)"
+  "viewOnly": "This file can only be viewed (F3)",
+  "gotoHead": "Which line do you want to go to?",
+  "gotoSub": { "one": "The text has one line.", "other": "The text has {n} lines. A column goes after a colon, like 12:5." },
+  "gotoPast": { "one": "The text has only one line", "other": "The text has only {n} lines" },
+  "gotoNumber": "Only a number fits here, like 12 or 12:5"
 }

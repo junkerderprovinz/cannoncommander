@@ -12,7 +12,7 @@ import { inScope, keymap } from '@/core/keymap';
 import { isMenuOpen, menu, type MenuEntry } from '@/core/menu';
 import { prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
-import { win, type WinEntry } from '@/core/windows';
+import type { WinEntry } from '@/core/windows';
 import { editable, type FileNode, joinPath } from '@/features/viewer/kinds';
 import { md } from '@/features/viewer/markdown';
 import { winKeys } from '@/features/viewer/winkeys';
@@ -22,7 +22,7 @@ import { COMMANDS, indentOf, languageOf, makeState, makeView, parts, setMatches,
 import { detectIndent } from './commands';
 import { type Doc, type Eol, encodingName, type Indent, makeDoc, readFile, writeDoc } from './docs';
 import { findAll, type FindOptions, nearest, type Range, replacement } from './find';
-import GotoBody from './GotoBody.vue';
+import { askLine } from './goto';
 import { detect } from './languages';
 import { actionId, commandOf, setEditorHost } from './session';
 import { opts } from './state';
@@ -271,18 +271,12 @@ function cycle(by: number) {
 
 function gotoLine() {
   if (!view) return;
-  const lines = view.state.doc.lines;
-  win({
-    title: t('editor.cmd.gotoLine'), body: GotoBody, props: { value: String(pos.line), lines },
-    foot: [{ label: t('editor.go'), g: 'IconForward', primary: true, run: (el) => {
-      const m = (el.querySelector<HTMLInputElement>('#ce-goto')?.value || '').trim().match(/^(\d+)(?:[:,.\s]+(\d+))?$/);
-      if (!m || !view) return false;
-      const line = view.state.doc.line(Math.min(Math.max(1, Number(m[1])), lines));
-      const at = line.from + Math.min(Math.max(0, Number(m[2] || 1) - 1), line.length);
-      view.dispatch({ selection: { anchor: at }, effects: EditorView.scrollIntoView(at, { y: 'center' }) });
-      setTimeout(() => view?.focus(), 0);
-      return undefined;
-    } }],
+  askLine(view.state.doc.lines, pos.line, (n, col) => {
+    if (!view) return;
+    const line = view.state.doc.line(n);
+    const at = line.from + Math.min(Math.max(0, col - 1), line.length);
+    view.dispatch({ selection: { anchor: at }, effects: EditorView.scrollIntoView(at, { y: 'center' }) });
+    setTimeout(() => view?.focus(), 0);
   });
 }
 
