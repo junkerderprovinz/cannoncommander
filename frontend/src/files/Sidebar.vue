@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Card, SidebarRow } from '@glimstone/vue';
-import { computed, reactive, watchEffect } from 'vue';
-import NameBody from '@/features/names/NameBody.vue';
+import { computed, watchEffect } from 'vue';
 import { run } from '@/core/actions';
 import { extend } from '@/core/extend';
 import { fmtSize } from '@/core/format';
@@ -10,7 +9,6 @@ import { windowsPaths } from '@/core/host';
 import { menu } from '@/core/menu';
 import { Render } from '@/core/Render';
 import { prefs } from '@/core/prefs';
-import { cancelBtn, win } from '@/core/windows';
 import { t } from '@/i18n';
 import type { Bookmark, TreeItem } from '@/api/types';
 import { useListing } from '@/stores/listing';
@@ -55,27 +53,12 @@ const glyphOf = (k: TreeItem, open: boolean) => k.kind ? driveGlyph(k.kind) : k.
   : k.remote ? 'IconNetwork' : k.free ? 'IconZFS' : open ? 'IconFolderOpen' : 'IconFolder';
 const toggle = (p: string) => (F.openTree.has(p) ? F.openTree.delete(p) : F.openTree.add(p));
 
-function rename(b: Bookmark) {
-  const st = reactive({ name: b.name });
-  win({
-    title: t('side.renameTitle'),
-    body: NameBody,
-    props: { st, field: 'bmn' },
-    foot: [cancelBtn(), { label: t('side.rename'), g: 'IconPencil', primary: true, run: () => {
-      const name = st.name.trim();
-      if (!name) return false;
-      renameBookmark(b, name);
-      return true;
-    } }],
-  });
-}
-
 function bookmarkMenu(e: MouseEvent, b: Bookmark) {
   const items = folderItems(b.path);
   menu(e.clientX, e.clientY, [
     items[0]!, items[2]!, items[3]!,
     '-',
-    { label: t('side.rename'), g: 'IconPencil', run: () => rename(b) },
+    { label: t('side.rename'), g: 'IconPencil', run: () => renameBookmark(b) },
     { label: t('side.moveUp'), g: 'IconMoveUp', run: () => moveBookmark(b, -1) },
     { label: t('side.moveDown'), g: 'IconMoveDown', run: () => moveBookmark(b, 1) },
     '-',

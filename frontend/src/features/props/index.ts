@@ -1,5 +1,5 @@
 // Symbolische Verknüpfung and Eigenschaften und Rechte: what an entry is, who owns it and who may do what with it.
-import { reactive, watch } from 'vue';
+import { reactive } from 'vue';
 import { api, type Item } from '@/api/client';
 import type { Job } from '@/api/ops';
 import { tools, type WinFlag } from '@/api/tools';
@@ -15,35 +15,28 @@ import { t, tl } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
-import { plural, setPrimary, setStart } from '@/ui/kit';
-import { clean, doneToast, reveal } from '@/ui/tools';
-import LinkBody, { type LinkState } from './LinkBody.vue';
+import { plural } from '@/ui/kit';
+import { houseName } from '@/ui/house/name';
+import { made } from '@/ui/house/scenes';
+import { doneToast, namesIn, reveal } from '@/ui/tools';
 import PropsBody, { type PropsState } from './PropsBody.vue';
 import './props.css';
 
 function symlinkWindow() {
   const F = usePanels(), dir = F.T().path, k = F.sel()[0]!;
-  const other = F.T(F.other()).path;
-  const st: LinkState = reactive({
-    target: inArchive(dir) ? '' : join(k.at || dir, k.name), where: prefs.dual && !inArchive(other) ? other : inArchive(dir) ? '/mnt/user' : dir,
-    name: k.name, ok: false, missing: false,
-  });
-  const w = win({
-    title: t('props.symlink'), cls: 'bk', body: LinkBody, props: { st },
-    foot: [{ start: ' ' }, cancelBtn(), { label: t('props.create'), g: 'IconLink', primary: true, disabled: true, run: () => {
-      if (!st.ok) return false;
-      const path = join(clean(st.where), st.name.trim());
-      tools.symlink(st.target.trim(), path).then(() => {
+  const other = F.T(F.other()).path, where = prefs.dual && !inArchive(other) ? other : dir, target = join(k.at || dir, k.name);
+  houseName({
+    head: t('props.linkHead'), sub: t('props.linkSub', { target, where }), value: k.name, verb: t('props.create'), g: 'IconLink',
+    art: (taken) => made('symlink', taken, !!k.dir), takenText: t('props.takenThere'),
+    taken: (name) => namesIn(where).has(name),
+    run: (name) => {
+      const path = join(where, name);
+      tools.symlink(target, path).then(() => {
         void reveal(path);
         doneToast(t('props.linked', { path }), path);
       }, (e) => toast(e.message, 'warn'));
-      return true;
-    } }],
+    },
   });
-  watch(() => [st.ok, st.missing], () => {
-    setPrimary(w, { disabled: !st.ok });
-    setStart(w, st.missing ? t('props.noTarget') : '');
-  }, { immediate: true });
 }
 
 // Windows keeps attributes instead of the nine rights, and the properties show those Explorer does.
@@ -144,7 +137,7 @@ function save(st: PropsState) {
 }
 
 export default function setup() {
-  action('symlink', { label: tl('props.symlink'), g: 'IconLink', needs: 'sel', run: symlinkWindow });
+  action('symlink', { label: tl('props.symlink'), g: 'IconLink', needs: ['sel', 'writable'], run: symlinkWindow });
   action('props', { label: tl('props.props'), g: 'IconSliders', key: 'Alt+Enter', run: () => { void propsWindow(); } });
   kindLabels.attrsRecursive = (_j, what) => t('props.jobAttrs', { what });
 }

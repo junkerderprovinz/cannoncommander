@@ -411,7 +411,9 @@
     "archiveNoBookmark": "Ein Ordner im Archiv kann keine Verknüpfung werden",
     "bookmarkExists": "Diese Verknüpfung gibt es schon",
     "bookmarkAdded": "Verknüpfung „{name}“ angelegt",
-    "renameTitle": "Verknüpfung umbenennen",
+    "renameHead": "Neuer Name für die Verknüpfung",
+    "renameSub": "Sie führt weiter nach {path}. Nur ihr Name in der Seitenleiste ändert sich.",
+    "nameTaken": "Eine Verknüpfung mit diesem Namen gibt es schon",
     "rename": "Umbenennen",
     "bookmarksAdded": "Verknüpfungen angelegt",
     "pinDrop": "Als Verknüpfung anlegen"

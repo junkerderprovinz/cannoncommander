@@ -14,7 +14,7 @@ import { jobError } from '@/features/jobs/label';
 import { undoAct } from '@/features/undo/act';
 import { freeName, namesIn, reveal } from '@/ui/tools';
 import { houseName } from '@/ui/house/name';
-import { made } from '@/ui/house/scenes';
+import { made, type Named } from '@/ui/house/scenes';
 
 // A duplicate sits next to its original under a free "Kopie" name, as on a Mac.
 export function copyName(name: string, taken: Set<string>, word: string) {
@@ -46,7 +46,7 @@ async function renameInline(folder: string, from: string, to: string, panel: num
 // The row shows the field only where the entry is drawn as a row of its own, not in the column view.
 const drawnRow = (panel: number, idx: number) => !!document.querySelector(`.panel[data-panel="${panel}"] .list:not(.view-columns) > .row[data-idx="${idx}"] .t`);
 
-function nameWindow(pic: string, title: string, value: string, verb: string, glyph: string, stem: boolean, apply: (name: string) => Promise<FsChanged | void>, old?: string, hint?: string, field?: string) {
+function nameWindow(pic: Named, title: string, value: string, verb: string, glyph: string, stem: boolean, apply: (name: string) => Promise<FsChanged | void>, old?: string, hint?: string, field?: string) {
   const F = usePanels(), listing = useListing(), folder = F.T().path, panel = F.active;
   houseName({
     head: title, sub: hint, value, old, stem, field, verb, g: glyph, takenText: t('names.taken'),

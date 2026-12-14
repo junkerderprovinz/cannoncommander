@@ -2,13 +2,7 @@
   "symlink": "Symbolische Verknüpfung",
   "props": "Eigenschaften und Rechte",
   "pointsTo": "Zeigt auf",
-  "pointsToTip": "Der volle Pfad der Datei oder des Ordners. Eine Verknüpfung darf auch auf etwas zeigen, das es noch nicht gibt.",
-  "lies": "Liegt in",
-  "name": "Name",
-  "yields": "Ergibt",
   "takenThere": "Den Namen gibt es dort schon",
-  "self": "Eine Verknüpfung kann nicht auf sich selbst zeigen",
-  "noTarget": "Das Ziel gibt es noch nicht",
   "create": "Anlegen",
   "linked": "Verknüpfung angelegt: {path}",
   "general": "Allgemein",
@@ -83,5 +77,7 @@
   "attributes": "Attribute",
   "flags": { "readOnly": "Schreibgeschützt", "hidden": "Versteckt", "archive": "Bereit zum Archivieren" },
   "flagsSaved": "Attribute gespeichert für {objects}",
-  "insideFlagsTip": "Setzt die Attribute auch für jede Datei und jeden Ordner darunter."
+  "insideFlagsTip": "Setzt die Attribute auch für jede Datei und jeden Ordner darunter.",
+  "linkHead": "Wie soll die Verknüpfung heißen?",
+  "linkSub": "Sie zeigt auf {target} und kommt nach {where}."
 }

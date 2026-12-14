@@ -7,6 +7,8 @@ import { toast } from '@/core/toast';
 import { t } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import { useUser } from '@/stores/user';
+import { houseName } from '@/ui/house/name';
+import { made } from '@/ui/house/scenes';
 import { copyText } from '@/ui/kit';
 import { inArchive, split } from './paths';
 
@@ -56,9 +58,17 @@ export function moveBookmark(b: Bookmark, d: number) {
   saveBookmarks();
 }
 
-export function renameBookmark(b: Bookmark, name: string) {
-  b.name = name;
-  saveBookmarks();
+export function renameBookmark(b: Bookmark) {
+  const user = useUser();
+  houseName({
+    head: t('side.renameHead'), sub: t('side.renameSub', { path: b.path }), value: b.name, old: b.name, verb: t('side.rename'), g: 'IconPencil',
+    art: (taken) => made('bookmark', taken), takenText: t('side.nameTaken'),
+    taken: (name) => user.bookmarks.some((o) => o !== b && o.name === name),
+    run: (name) => {
+      b.name = name;
+      saveBookmarks();
+    },
+  });
 }
 
 export function copyInternalLink(path: string) {

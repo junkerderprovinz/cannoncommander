@@ -9,9 +9,11 @@
   "shortcutName": "{name} - Verknüpfung",
   "new": "Neu",
   "shortcut": "Verknüpfung",
-  "newShortcut": "Neue Verknüpfung",
   "target": "Ziel",
-  "targetTip": "Der Pfad der Datei oder des Ordners, so wie Windows ihn schreibt, mit dem Laufwerk vorne.",
-  "name": "Name",
-  "noTarget": "Gib bitte an, wohin die Verknüpfung führen soll"
+  "templateHead": "Neue Datei aus einer Vorlage",
+  "templateSub": "Als Vorlage dient {name}.",
+  "shortcutHead": "Wohin soll die Verknüpfung führen?",
+  "shortcutSub": "Gib den Pfad so ein, wie Windows ihn schreibt. Ihren Namen bekommt sie vom Ziel.",
+  "wholePath": "Ein Pfad beginnt mit dem Laufwerk, etwa C:\\",
+  "shortcutTaken": "Diese Verknüpfung gibt es hier schon"
 }

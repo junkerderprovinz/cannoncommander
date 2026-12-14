@@ -1,13 +1,13 @@
 // The pictures of the house windows, drawn from the house kit: every symbol in the picture palette, lit on its upper
 // left half, standing on nothing. A route window shows its two ends apart and the sheets travel between them in HTML,
 // so the travel and the progress can be one thing.
-import { body, disc, dot, glint, kit, part, picture, pop, rect, shape, type Tone, uid } from '@/ui/art/art';
+import { body, disc, dot, glint, kit, part, picture, pop, rect, rim, shape, type Tone, uid } from '@/ui/art/art';
 import { person as bust } from '@/ui/art/empty';
 
 const BOX = [0, 0, 120, 96] as const;
 
 // A mark on a small disc in the corner of a picture: the verdict a picture carries.
-function badge(cx: number, cy: number, r: number, mark: 'tick' | 'cross' | 'bang' | 'minus' | 'equal' | 'plus', tone: 'ok' | 'accent' | 'stone' = 'accent') {
+function badge(cx: number, cy: number, r: number, mark: 'tick' | 'cross' | 'bang' | 'minus' | 'equal' | 'plus' | 'arrow' | 'out', tone: 'ok' | 'accent' | 'stone' = 'accent') {
   const w = r * 0.24;
   const line = (d: string) => `<path d="${d}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" class="glim-art-stroke-cut"/>`;
   const q = r * 0.42;
@@ -18,6 +18,8 @@ function badge(cx: number, cy: number, r: number, mark: 'tick' | 'cross' | 'bang
     minus: line(`M${cx - q} ${cy}H${cx + q}`),
     equal: line(`M${cx - q} ${cy - q * 0.4}H${cx + q}M${cx - q} ${cy + q * 0.4}H${cx + q}`),
     plus: line(`M${cx - q} ${cy}H${cx + q}M${cx} ${cy - q}V${cy + q}`),
+    arrow: line(`M${cx - q} ${cy}H${cx + q}M${cx + q * 0.2} ${cy - q * 0.75}L${cx + q} ${cy}L${cx + q * 0.2} ${cy + q * 0.75}`),
+    out: line(`M${cx - q * 0.7} ${cy + q * 0.7}L${cx + q * 0.7} ${cy - q * 0.7}M${cx - q * 0.15} ${cy - q * 0.7}H${cx + q * 0.7}V${cy + q * 0.15}`),
   };
   return `<g class="dg-badge${tone === 'accent' ? ' dg-badge--alarm' : ''}">${disc(cx, cy, r, tone)}${marks[mark]}</g>`;
 }
@@ -118,6 +120,27 @@ function table(cx: number, cy: number, w: number) {
   return body(x, y, w, h, w * 0.08, 'stone') + rows;
 }
 
+// A magnifying glass: a lit ring on a handle that leans to the lower right.
+function lens(cx: number, cy: number, r: number) {
+  const w = r * 0.42, len = r * 1.25;
+  return `<g transform="translate(${cx + r * 0.62} ${cy + r * 0.62}) rotate(45)">${body(0, -w / 2, len, w, w / 2, 'stone')}</g>` + rim(cx, cy, r, r * 0.34, 'accent');
+}
+
+// A bookmark ribbon with a notch at its foot, as it hangs out of a folder.
+function ribbon(x: number, y: number, w: number, h: number) {
+  const d = `M${x} ${y}H${x + w}V${y + h}L${x + w / 2} ${y + h - w * 0.45}L${x} ${y + h}Z`;
+  return shape(d, [x, y, w, h], 'stone');
+}
+
+// A page of text with one of its lines lit, as the cursor would land on it.
+function page(cx: number, cy: number) {
+  const w = 60, h = w * (206 / 160), x = cx - w / 2, y = cy - h / 2;
+  let lines = '';
+  [0.62, 0.48, 0.66, 0.4, 0.56].forEach((f, i) => { if (i !== 2) lines += rect(x + w * 0.15, y + h * (0.3 + i * 0.13), w * f, 4, 2, 'detail'); });
+  return part('page', 1, kit('sheet', cx, cy, w, ['sheet-body']) + lines)
+    + part('line', 2, pop(rect(x + w * 0.1, y + h * 0.56 - 3, w * 0.8, 10, 5, 'accent'), 'idle'));
+}
+
 export type End = 'sheets' | 'folder' | 'bin' | 'void' | 'zip' | 'disk' | 'sheet';
 
 /** One end of a route, as a tile picture. */
@@ -215,15 +238,36 @@ export function scene(id: Scene | Form | string): string {
   }
 }
 
+export const NAMED = ['newfolder', 'newfile', 'withsel', 'rename', 'shortcut', 'symlink', 'bookmark', 'preset', 'search', 'key'] as const;
+export type Named = (typeof NAMED)[number];
+
+const SHEETS: string[] = ['newfile', 'rename', 'shortcut', 'preset'];
+
 /** The picture of a name dialog: the thing that comes into being, with a plus. */
-export function made(id: string, taken: boolean, folder = id !== 'newfile' && id !== 'rename') {
-  const behind = taken ? part('there', 1, `<g class="dg-there">${folder ? kit('folder', 44, 46, 84) : kit('sheet', 44, 46, 44)}</g>`) : '';
-  const x = taken ? 70 : 60;
-  const thing = folder ? part('folder', 2, kit('folder', x, 52, 100)) : part('sheet', 2, kit('sheet', x, 50, 52));
-  const extra = id === 'rename'
-    ? part('pencil', 3, pop(pencil(x + 2, 74, 46, -40), 'idle'))
-    : id === 'withsel'
-      ? part('papers', 3, pop(kit('sheet', x - 22, 18, 26) + kit('sheet', x + 22, 14, 26), 'idle'))
-      : part('plus', 3, pop(badge(x + 38, 24, 17, 'plus', 'stone'), 'idle'));
+export function made(id: Named, taken: boolean, folder = !SHEETS.includes(id)) {
+  const key = id === 'key';
+  const behind = taken && !key ? part('there', 1, `<g class="dg-there">${folder ? kit('folder', 44, 46, 84) : kit('sheet', 44, 46, 44)}</g>`) : '';
+  const x = taken && !key ? 70 : 60;
+  const thing = key ? part('key', 2, kit('key', 58, 46, 92)) : folder ? part('folder', 2, kit('folder', x, 52, 100)) : part('sheet', 2, kit('sheet', x, 50, 52));
+  const pen = (at: number) => part('pencil', 3, pop(pencil(at, 74, 46, -40), 'idle'));
+  const extras: Partial<Record<Named, string>> = {
+    rename: pen(x + 2),
+    withsel: part('papers', 3, pop(kit('sheet', x - 22, 18, 26) + kit('sheet', x + 22, 14, 26), 'idle')),
+    shortcut: part('arrow', 3, pop(badge(x - 20, 72, 13, 'out', 'stone'), 'idle')),
+    symlink: part('chain', 3, pop(chain(x + 24, 78, 24), 'idle')),
+    bookmark: part('ribbon', 3, pop(ribbon(x + 22, 4, 14, 30), 'idle')),
+    preset: pen(x + 2) + part('plus', 4, pop(badge(x + 38, 24, 15, 'plus', 'stone'), 'idle')),
+    search: part('lens', 3, pop(lens(x + 26, 62, 13), 'idle')),
+    key: pen(64),
+  };
+  const extra = extras[id] ?? part('plus', 3, pop(badge(x + 38, 24, 17, 'plus', 'stone'), 'idle'));
   return picture(BOX, behind + thing + (taken ? part('taken', 4, pop(badge(x + 34, 74, 15, 'bang'), 'idle')) : extra));
+}
+
+/** The picture of a window that asks for a value to check rather than a name, with a warning once it will not do. */
+export function checked(id: 'gotoline' | 'reauth', bad: boolean) {
+  const what = id === 'gotoline'
+    ? page(64, 48) + part('arrow', 3, pop(badge(24, 54, 13, 'arrow', 'stone'), 'idle'))
+    : part('padlock', 1, kit('padlock', 82, 50, 50)) + part('key', 2, pop(`<g class="dg-key">${kit('key', 32, 62, 52)}</g>`, 'idle'));
+  return picture(BOX, what + (bad ? part('taken', 4, pop(badge(94, 74, 15, 'bang'), 'idle')) : ''));
 }

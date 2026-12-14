@@ -9,9 +9,11 @@
   "shortcutName": "{name} - Shortcut",
   "new": "New",
   "shortcut": "Shortcut",
-  "newShortcut": "New shortcut",
   "target": "Target",
-  "targetTip": "The path of the file or folder as Windows writes it, with the drive in front.",
-  "name": "Name",
-  "noTarget": "Please say where the shortcut should lead"
+  "templateHead": "New file from a template",
+  "templateSub": "It starts from {name}.",
+  "shortcutHead": "Where should the shortcut lead?",
+  "shortcutSub": "Type the path the way Windows writes it. The shortcut takes its name from the target.",
+  "wholePath": "A path starts with the drive, like C:\\",
+  "shortcutTaken": "This shortcut is already here"
 }

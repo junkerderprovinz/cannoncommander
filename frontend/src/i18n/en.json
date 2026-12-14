@@ -411,7 +411,9 @@
     "archiveNoBookmark": "A folder inside an archive can't become a shortcut",
     "bookmarkExists": "This shortcut is already there",
     "bookmarkAdded": "Shortcut “{name}” added",
-    "renameTitle": "Rename shortcut",
+    "renameHead": "A new name for the shortcut",
+    "renameSub": "It still leads to {path}. Only its name in the sidebar changes.",
+    "nameTaken": "There is already a shortcut with this name",
     "rename": "Rename",
     "bookmarksAdded": "Shortcuts added",
     "pinDrop": "Add as shortcut"

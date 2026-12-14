@@ -2,13 +2,7 @@
   "symlink": "Symbolic link",
   "props": "Properties and rights",
   "pointsTo": "Points to",
-  "pointsToTip": "The full path of the file or folder. A link may also point to something that does not exist yet.",
-  "lies": "Lies in",
-  "name": "Name",
-  "yields": "Makes",
   "takenThere": "That name exists there already",
-  "self": "A link cannot point to itself",
-  "noTarget": "The target does not exist yet",
   "create": "Create",
   "linked": "Link created: {path}",
   "general": "General",
@@ -83,5 +77,7 @@
   "attributes": "Attributes",
   "flags": { "readOnly": "Read-only", "hidden": "Hidden", "archive": "Ready for archiving" },
   "flagsSaved": "Attributes saved for {objects}",
-  "insideFlagsTip": "Also sets the attributes for every file and folder below."
+  "insideFlagsTip": "Also sets the attributes for every file and folder below.",
+  "linkHead": "What should the link be called?",
+  "linkSub": "It points to {target} and goes into {where}."
 }
