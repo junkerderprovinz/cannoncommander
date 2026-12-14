@@ -155,3 +155,22 @@ func TestTheCastleParcelClientCanTakeItsLinksDown(t *testing.T) {
 		t.Fatal("links made through CastleParcel could not be revoked")
 	}
 }
+
+func TestCastleParcelOffersExactlyTheExpiriesItKnows(t *testing.T) {
+	c, _ := CapsOf(CastleParcel)
+	want := []int64{3600, 6 * 3600, 86400, 7 * 86400, 30 * 86400, 0}
+	if fmt.Sprint(c.ExpirySteps) != fmt.Sprint(want) {
+		t.Fatalf("steps %v, want %v", c.ExpirySteps, want)
+	}
+	for _, s := range c.ExpirySteps[:len(c.ExpirySteps)-1] {
+		d := time.Duration(s) * time.Second
+		if key := castleExpiry(d - time.Second); castleExpiry(d) != key {
+			t.Errorf("%v lands on %s, a moment less on %s", d, castleExpiry(d), key)
+		}
+	}
+	for _, kind := range []string{Own, Rclone, Nextcloud, Zipline, Gokapi} {
+		if c, _ := CapsOf(kind); c.ExpirySteps != nil {
+			t.Errorf("%s has steps %v", kind, c.ExpirySteps)
+		}
+	}
+}

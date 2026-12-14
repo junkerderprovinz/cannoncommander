@@ -42,6 +42,15 @@ var castleSteps = []struct {
 	d   time.Duration
 }{{"1h", time.Hour}, {"6h", 6 * time.Hour}, {"1d", 24 * time.Hour}, {"7d", 7 * 24 * time.Hour}, {"30d", 30 * 24 * time.Hour}}
 
+// castleStepSeconds lists the steps for the caps, never last.
+func castleStepSeconds() []int64 {
+	out := make([]int64, 0, len(castleSteps)+1)
+	for _, s := range castleSteps {
+		out = append(out, int64(s.d/time.Second))
+	}
+	return append(out, 0)
+}
+
 // castleExpiry picks the shortest expiry CastleParcel knows that keeps the
 // link at least as long as asked, and its longest one beyond that.
 func castleExpiry(d time.Duration) string {

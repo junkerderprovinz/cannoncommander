@@ -33,11 +33,14 @@ type Caps struct {
 	Expiry   bool `json:"expiry"`
 	Limit    bool `json:"limit"`
 	Password bool `json:"password"`
+	// ExpirySteps are the only expiries a kind takes, in seconds, 0 for a
+	// link that never expires. Without steps any number of days goes.
+	ExpirySteps []int64 `json:"expirySteps,omitempty"`
 }
 
 var caps = map[string]Caps{
 	Own:          {Expiry: true, Limit: true, Password: true},
-	CastleParcel: {Expiry: true, Limit: true, Password: true},
+	CastleParcel: {Expiry: true, Limit: true, Password: true, ExpirySteps: castleStepSeconds()},
 	Rclone:       {},
 	Nextcloud:    {Expiry: true, Password: true},
 	Zipline:      {Expiry: true, Limit: true, Password: true},

@@ -10057,6 +10057,13 @@ components:
               type: boolean
             password:
               type: boolean
+            expirySteps:
+              type: array
+              description: >-
+                The only expiries the target takes, in seconds, 0 for a link that never expires. Missing when any number of days goes.
+              items:
+                type: integer
+                format: int64
     ShareTargetList:
       type: object
       required: [targets]
