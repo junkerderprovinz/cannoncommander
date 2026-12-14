@@ -27,7 +27,7 @@ export default function setup() {
     if (!pair) return toast(prefs.dual ? t('diff.pickTwoDual') : t('diff.pickTwo'), 'warn');
     try {
       const diff = await tools.diff(...pair);
-      win({ title: t('diff.title'), full: true, cls: 'bk bk-diff', body: DiffBody, props: { diff } });
+      win({ title: t('diff.title'), house: 'view', full: true, cls: 'bk bk-diff', body: DiffBody, props: { diff } });
     } catch (e) {
       toast((e as Error).message, 'warn');
     }

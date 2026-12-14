@@ -150,6 +150,7 @@ describe('Öffnen mit', () => {
     const sub = openWithRow(await menuFor('Bild.png'))!.sub!.filter(isRow);
     sub.at(-1)!.onSelect!();
     expect(winStack).toHaveLength(1);
+    expect(winStack[0]!.house).toBe('tool');
     const el = document.body.appendChild(document.createElement('div'));
     let closed = false;
     const app = createApp(ChooserBody, { path: HERE + '/Bild.png', close: () => { closed = true; } });

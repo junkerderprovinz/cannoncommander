@@ -50,7 +50,7 @@ function multiRename() {
     }
   }
   const w: WinEntry = win({
-    title: t('rename.multi'), wide: true, cls: 'bk bk-mren', body: RenameBody, props: { st, savePreset: () => savePreset(st), dropPreset: () => dropPreset(st) },
+    title: t('rename.multi'), house: 'tool', wide: true, cls: 'bk bk-mren', body: RenameBody, props: { st, savePreset: () => savePreset(st), dropPreset: () => dropPreset(st) },
     foot: [{ start: ' ' }, { label: t('rename.inEditor'), g: 'IconCode', run: () => { setTimeout(() => run('renameEditor')); } }, cancelBtn(),
       { label: t('rename.rename'), g: 'IconPencil', primary: true, disabled: true, run: () => { void apply(); } }],
   });
@@ -122,7 +122,7 @@ function renameEditor() {
   const F = usePanels(), panel = F.active, dir = F.T().path, sel = F.sel();
   const st: EditState = reactive({ dir, nodes: sel.map((k) => ({ name: k.name, at: k.at || dir })), text: sel.map((k) => k.name).join('\n'), rows: [], lines: sel.length });
   const w = win({
-    title: t('rename.editor'), wide: true, cls: 'bk re-win', body: EditBody, props: { st },
+    title: t('rename.editor'), house: 'tool', wide: true, cls: 'bk re-win', body: EditBody, props: { st },
     foot: [{ start: ' ' }, { label: t('rename.withMasks'), g: 'IconPencil', run: () => { setTimeout(() => run('multiRename')); } }, cancelBtn(),
       { label: t('rename.rename'), g: 'IconPencil', primary: true, disabled: true, run: () => {
         if (st.lines !== st.nodes.length || st.rows.some((r) => r.error)) return false;

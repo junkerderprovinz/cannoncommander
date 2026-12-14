@@ -27,7 +27,7 @@ export default function setup() {
     const here = F.T().path;
     const start = view.id === 'files' && !inArchive(here) ? here : '/mnt/user';
     const q = { ...BLANK, hidden: !!prefs.showHidden, ...(search.last ?? {}), in: start };
-    win({ title: t('search.title'), wide: true, cls: 'bk bk-search', body: SearchBody, props: { q } });
+    win({ title: t('search.title'), house: 'tool', wide: true, cls: 'bk bk-search', body: SearchBody, props: { q } });
   } });
   action('saveSearch', { label: tl('search.saveFilter'), g: 'IconSave', when: () => !!F.T().filter.trim(), run: saveFilter });
   kindLabels.contentSearch = (j) => t('search.job', { name: t('search.quoted', { text: j.name }), to: placeName(j.dest) });

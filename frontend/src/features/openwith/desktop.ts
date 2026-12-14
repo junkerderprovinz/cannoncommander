@@ -15,7 +15,7 @@ import ChooserBody from './ChooserBody.vue';
 
 async function chooseOther(path: string, dialog: boolean) {
   if (!dialog) {
-    win({ title: t('openwith.choose'), body: ChooserBody, props: { path } });
+    win({ title: t('openwith.choose'), house: 'tool', body: ChooserBody, props: { path } });
     return;
   }
   try {

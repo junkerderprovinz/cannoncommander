@@ -67,7 +67,7 @@ export function syncWindow() {
   if (!two) return;
   const [L, R] = two;
   if (inArchive(L) || inArchive(R)) return toast(t('ui.archiveOnly'), 'warn');
-  win({ title: t('compare.sync'), wide: true, cls: 'bk bk-sync', body: SyncBody, props: { left: L, right: R } });
+  win({ title: t('compare.sync'), house: 'tool', wide: true, cls: 'bk bk-sync', body: SyncBody, props: { left: L, right: R } });
 }
 
 export function startSync(L: string, R: string, todo: SyncStep[], w: WinEntry) {

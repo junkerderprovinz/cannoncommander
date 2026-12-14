@@ -22,7 +22,7 @@ const TerminalBody = lazyComponent(() => import('./TerminalBody.vue'));
 
 function openWindow(path: string) {
   win({
-    title: t('terminal.title'), full: true, cls: 'bk bk-term', body: TerminalBody, props: { path },
+    title: t('terminal.title'), house: 'view', full: true, cls: 'bk bk-term', body: TerminalBody, props: { path },
     foot: [{ start: path }, { label: t('terminal.another'), g: 'IconAdd', run: () => { void askTerminal(path); return false; } }],
   });
 }

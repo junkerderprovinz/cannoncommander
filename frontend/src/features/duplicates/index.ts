@@ -13,7 +13,7 @@ export default function setup() {
   action('duplicates', { label: tl('duplicates.title'), g: 'IconCopy', run: () => {
     const here = F.T().path;
     const root = view.id === 'files' && !inArchive(here) ? here : '/mnt/user';
-    win({ title: t('duplicates.title'), wide: true, cls: 'bk bk-dups', body: DupsBody, props: { root } });
+    win({ title: t('duplicates.title'), house: 'tool', wide: true, cls: 'bk bk-dups', body: DupsBody, props: { root } });
   } });
   kindLabels.duplicates = (j) => t('duplicates.job', { name: j.name });
 }

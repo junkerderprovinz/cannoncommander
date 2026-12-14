@@ -18,6 +18,6 @@ export default function setup() {
   action('diskUsage', { label: tl('diskusage.title'), g: 'IconDashboard', key: 'Alt+d', run: (start?: string) => {
     const here = F.T().path;
     const from = typeof start === 'string' && start ? start : view.id === 'files' && !inArchive(here) ? here : '/mnt/user';
-    win({ title: t('diskusage.title'), full: true, cls: 'bk bk-du', body: UsageBody, props: { start: from } });
+    win({ title: t('diskusage.title'), house: 'view', full: true, cls: 'bk bk-du', body: UsageBody, props: { start: from } });
   } });
 }

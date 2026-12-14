@@ -1,4 +1,5 @@
 .bk-term .glim-window-body { gap: 0; }
+.bk-term .house-bar { margin-block-end: .8rem; }
 .term-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
 .term-host { flex: 1; min-width: 0; padding: .5rem; border-radius: var(--radius-control); background: var(--stone-ground); }
 .term-host.dim { opacity: .55; }

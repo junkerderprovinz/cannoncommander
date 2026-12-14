@@ -57,7 +57,7 @@ function cleanupWindow() {
     else void start();
   }
   const w = win({
-    title: t('cleanup.title'), wide: true, cls: 'bk bk-clean', body: CleanBody, props: { st },
+    title: t('cleanup.title'), house: 'tool', wide: true, cls: 'bk bk-clean', body: CleanBody, props: { st },
     foot: [{ start: t('cleanup.toTrash') }, closeBtn(), { label: t('cleanup.title'), g: 'IconPrune', primary: true, disabled: true, run: () => { void apply(); return false; } }],
   });
   watch(() => [st.picked.size, st.scan], () => {

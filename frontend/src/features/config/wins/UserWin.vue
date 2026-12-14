@@ -60,7 +60,7 @@ async function countWays() {
   const lists = await Promise.all([admin.userSessions(u.name), admin.userTokens(u.name), admin.userPasskeys(u.name)]).catch(() => null);
   ways.value = lists ? lists.reduce((n, l) => n + l.length, 0) : null;
 }
-const showAccess = () => u && win({ title: c('access.title', { who: u.full || u.name }), wide: true, body: AccessWin, props: { user: u, changed: () => { countWays(); props.saved(); } } });
+const showAccess = () => u && win({ title: c('access.title', { who: u.full || u.name }), house: 'tool', wide: true, body: AccessWin, props: { user: u, changed: () => { countWays(); props.saved(); } } });
 
 onMounted(() => {
   stepFoot(props.win, [cancelBtn(), { label: isNew ? c('users.create') : c('save'), g: isNew ? 'IconAdd' : 'IconSave', primary: true, run: () => { save(); return false; } }]);

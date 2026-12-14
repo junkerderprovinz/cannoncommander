@@ -134,6 +134,17 @@ describe('the MCP server card', () => {
     expect(document.body.innerHTML).toContain('ccmcp_fresh');
   });
 
+  it('picks a client and reads a key\'s log in tool windows', async () => {
+    await mount();
+    await click(q('#mcp-choose'));
+    expect(winStack.at(-1)!.house).toBe('tool');
+    winStack.splice(0);
+    await nextTick();
+    const log = [...document.querySelectorAll<HTMLElement>('[data-key] button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent)?.includes('Protokoll'));
+    await click(log!);
+    expect(winStack.at(-1)).toMatchObject({ title: 'Claude Code', house: 'tool' });
+  });
+
   it('lets a key write once the password is confirmed, and keeps asking while it is wrong', async () => {
     await mount();
     await click(q('[data-mcp="write"]'));

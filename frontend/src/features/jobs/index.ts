@@ -50,8 +50,8 @@ export function jobsWindow() {
   const jobs = useJobs();
   jobs.load().catch(() => {});
   return win({
-    title: t('jobs.title'), wide: true, body: JobsBody,
-    foot: [{ start: t('jobs.start') }, { label: t('jobs.clear'), g: 'IconEmpty', run: () => { jobs.clear().catch(() => {}); return false; } }, closeBtn()],
+    title: t('jobs.title'), house: 'tool', wide: true, body: JobsBody,
+    foot: [{ start: t('jobs.start') }, { label: t('jobs.clear'), g: 'IconEmpty', sure: t('core.sureRemove'), run: () => { jobs.clear().catch(() => {}); return false; } }, closeBtn()],
   });
 }
 

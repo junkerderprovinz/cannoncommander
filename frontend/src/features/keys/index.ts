@@ -19,7 +19,7 @@ export { commit, layout, layoutKeys, useLayout } from './state';
 
 function open() {
   win({
-    title: t('keys.title'), wide: true, cls: 'kb-win', body: KeysWin,
+    title: t('keys.title'), house: 'tool', wide: true, cls: 'kb-win', body: KeysWin,
     props: {
       apply: (map: KeyMap, which: Preset) => {
         commit(map, which);

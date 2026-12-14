@@ -77,7 +77,7 @@ function viewer(node: FileNode, folder: string, kind: ViewKind) {
     ...(primary.label === save.label ? [] : [save]), primary,
   ];
   return win({
-    title: node.name, full: true, cls: `cv-win cvk-${kind}`, body: ViewerBody, foot,
+    title: node.name, house: 'view', full: true, cls: `cv-win cvk-${kind}`, body: ViewerBody, foot,
     props: { node, folder, sibs, onCurrent: (n: FileNode) => { cur = n; } },
   });
 }

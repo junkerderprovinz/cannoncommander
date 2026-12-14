@@ -54,9 +54,9 @@ export default function setup() {
   action('mounts', { label: tl('config.tabs.remotes'), g: 'IconCloud', when: () => !host.desktop, run: () => go('settings', 'remotes') });
   action('openShares', { label: tl('config.tabs.shares'), g: 'IconLink', when: () => !host.desktop, run: () => go('settings', 'shares') });
   action('openActivity', { label: tl('config.actions.activity'), g: 'IconLog', run: () => go('activity') });
-  action('docs', { label: tl('config.actions.docs'), g: 'IconManual', run: () => win({ title: c('actions.docs'), wide: true, body: DocsWin }) });
+  action('docs', { label: tl('config.actions.docs'), g: 'IconManual', run: () => win({ title: c('actions.docs'), house: 'view', wide: true, body: DocsWin }) });
   action('whatsNew', { label: tl('config.actions.whatsNew'), g: 'IconWhatsNew', run: async () => {
     const version = (await admin.system().catch(() => null))?.version ?? '';
-    win({ title: c('news.title', { v: version }), wide: true, body: NewsWin, props: { version } });
+    win({ title: c('news.title', { v: version }), house: 'view', wide: true, body: NewsWin, props: { version } });
   } });
 }

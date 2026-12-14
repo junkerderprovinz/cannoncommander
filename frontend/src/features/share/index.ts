@@ -114,8 +114,8 @@ function collect() {
 function collectionWindow() {
   let stop = () => {};
   const w = win({
-    title: t('share.collection'), wide: true, body: BasketBody,
-    foot: [{ start: t('share.stay') }, { label: t('share.clear'), g: 'IconEmpty', run: () => { basket.splice(0); return false; } }, closeBtn(),
+    title: t('share.collection'), house: 'tool', wide: true, body: BasketBody,
+    foot: [{ start: t('share.stay') }, { label: t('share.clear'), g: 'IconEmpty', sure: t('core.sureEmpty'), run: () => { basket.splice(0); return false; } }, closeBtn(),
       { label: t('share.shareAll'), g: 'IconLink', primary: true, disabled: !basket.length, run: () => {
         if (!basket.length) return false;
         const items = basket.slice();

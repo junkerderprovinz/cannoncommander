@@ -5,5 +5,5 @@ import { t, tl } from '@/i18n';
 import ShortcutsBody from './ShortcutsBody.vue';
 
 export default function setup() {
-  action('shortcuts', { label: tl('shortcuts.title'), g: 'IconKeyboard', key: 'F1', run: () => win({ title: t('shortcuts.title'), wide: true, body: ShortcutsBody, foot: [closeBtn()] }) });
+  action('shortcuts', { label: tl('shortcuts.title'), g: 'IconKeyboard', key: 'F1', run: () => win({ title: t('shortcuts.title'), house: 'tool', wide: true, body: ShortcutsBody, foot: [closeBtn()] }) });
 }

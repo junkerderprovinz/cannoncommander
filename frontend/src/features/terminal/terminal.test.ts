@@ -120,6 +120,13 @@ describe('askTerminal', () => {
     await askTerminal('/mnt/user/isos');
     expect(winStack.map((w) => w.props?.path)).toEqual(['/mnt/user', '/mnt/user/isos']);
   });
+
+  it('opens as a view that fills the screen and leads with its name', async () => {
+    as('admin');
+    terminalOn.value = true;
+    await askTerminal('/mnt/user');
+    expect(winStack[0]).toMatchObject({ house: 'view', full: true });
+  });
 });
 
 describe('in the desktop app', () => {

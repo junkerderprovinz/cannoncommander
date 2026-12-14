@@ -70,7 +70,7 @@ function connect(client: McpClient) {
     },
   });
 }
-const choose = () => win({ title: c('mcp.choose'), wide: true, body: PickWin, props: { cloud: !data.value?.desktop, pick: connect } });
+const choose = () => win({ title: c('mcp.choose'), house: 'tool', wide: true, body: PickWin, props: { cloud: !data.value?.desktop, pick: connect } });
 
 function proof(title: string, text: string[], verb: string, glyph: string, run: () => Promise<string | void>, done: () => void) {
   win({ title, body: ProofWin, props: { text, verb, glyph, run, done } });
@@ -93,7 +93,7 @@ const rename = (k: McpKey) => win({
   title: c('mcp.rename'), body: NameWin,
   props: { name: k.label, save: async (label: string) => { await mcp.update(k.id, { label }); toast(c('mcp.renamed')); await load(); } },
 });
-const log = (k: McpKey) => win({ title: k.label, body: LogWin, props: { k } });
+const log = (k: McpKey) => win({ title: k.label, house: 'tool', body: LogWin, props: { k } });
 const logAction = (k: McpKey) => rowAction([c('mcp.log'), 'IconLog', () => log(k)]);
 // A key that came through OAuth keeps its name and cannot be replaced, only revoked.
 const keyMenu = (k: McpKey) => rowMenu(

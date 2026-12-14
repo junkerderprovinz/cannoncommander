@@ -10,7 +10,7 @@ export function pickFolder({ start, exts }: { start: string; exts?: string[] }) 
   return new Promise<string | null>((resolve) => {
     let done = false;
     win({
-      title: exts ? t('ui.pickFile') : t('ui.pickFolder'), cls: 'a-picker', body: FolderPicker,
+      title: exts ? t('ui.pickFile') : t('ui.pickFolder'), house: 'tool', cls: 'a-picker', body: FolderPicker,
       props: { start, exts, done: (p: string) => { done = true; resolve(p); } },
       onClose: () => { if (!done) resolve(null); },
     });

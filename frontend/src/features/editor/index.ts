@@ -49,7 +49,7 @@ export async function openEditor(nodes: FileNode[], folder: string, fresh = fals
     return null;
   }
   return win({
-    title: docs[0]!.name, full: true, cls: 'ce-win', body: EditorBody, props: { docs },
+    title: docs[0]!.name, house: 'view', full: true, cls: 'ce-win', body: EditorBody, props: { docs },
     foot: [
       { start: ' ' },
       { label: t('core.close'), g: 'IconClose', wayOut: true, run: () => (editorHost()?.leave() === false ? false : undefined) },
