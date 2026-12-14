@@ -4,6 +4,24 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.7 (2026-12-14)
+
+The app's own pictures are drawn anew, and the shortcuts in the sidebar move by dragging.
+
+## ✨ Added
+
+- **Reorder shortcuts by dragging.** Drag a shortcut in the sidebar up or down and the others slide aside as it passes. The new order is kept when you let go, and dragging it out of the card puts every shortcut back where it was.
+
+## 🎨 Design
+
+- **Pictures in the house style.** The welcome screen, the job window, the stand-in cover of audio files and the pictures of empty folders and lists are drawn in flat fills, the way the other apps draw theirs. The cannon on the welcome screen is put together from the logo's own shapes and fires once as it lands.
+- **Fewer captions.** The empty basket and trash show only their picture, the job window draws the way from source to target without naming either end, and the empty list of shares shows the share mark.
+- **A tumbleweed of straw.** The tumbleweed that rolls through an empty folder is a nest of straw rings, sized like the folders it passes.
+
+## ⚡ Improved
+
+- **Fresh libraries.** Updated to ParleyPort 1.5.2, vite 8.4.3, klauspost/compress 1.21.0, go-sqlite3 1.14.55 and newer golang.org/x packages.
+
 ## v1.5.6 (2026-12-12)
 
 Fonts get a preview of their own.
