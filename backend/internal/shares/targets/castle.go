@@ -20,12 +20,21 @@ func (c castle) Check(ctx context.Context) error {
 }
 
 func (c castle) Share(ctx context.Context, files []File, opt Options, progress func(done, total int64)) (string, error) {
+	link, _, err := c.ShareManaged(ctx, files, opt, progress)
+	return link, err
+}
+
+func (c castle) ShareManaged(ctx context.Context, files []File, opt Options, progress func(done, total int64)) (string, string, error) {
 	out := make([]castleparcel.File, len(files))
 	for i, f := range files {
 		out[i] = castleparcel.File{Name: f.Name, Size: f.Size, Open: f.Open}
 	}
-	link, err := c.client.Share(ctx, out, castleparcel.Options{Expiry: castleExpiry(opt.Expiry), DownloadLimit: opt.DownloadLimit, Password: opt.Password}, progress)
-	return link, castleProblem(err)
+	sh, err := c.client.Share(ctx, out, castleparcel.Options{Expiry: castleExpiry(opt.Expiry), DownloadLimit: opt.DownloadLimit, Password: opt.Password}, progress)
+	return sh.Link, sh.Manage, castleProblem(err)
+}
+
+func (c castle) Delete(ctx context.Context, link, manage string) error {
+	return castleProblem(c.client.Delete(ctx, link, manage))
 }
 
 var castleSteps = []struct {

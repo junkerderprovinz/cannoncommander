@@ -7,11 +7,16 @@ package castleparcel
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"path"
 	"slices"
 	"strings"
 	"time"
@@ -98,41 +103,86 @@ func (c *Client) Check(ctx context.Context) error {
 	return nil
 }
 
-// Share encrypts files into one share, uploads it and returns the link. One
+// Shared is a share as the server took it. Manage is the secret that lets
+// Delete take it down before it expires; the server keeps only its hash.
+type Shared struct {
+	Link   string
+	Manage string
+}
+
+// Share encrypts files into one share, uploads it and returns its link. One
 // file makes a single-file share, several a bundle. progress, unless nil,
 // hears how many bytes of the encrypted upload went out.
-func (c *Client) Share(ctx context.Context, files []File, opt Options, progress func(done, total int64)) (string, error) {
+func (c *Client) Share(ctx context.Context, files []File, opt Options, progress func(done, total int64)) (Shared, error) {
 	if len(files) == 0 {
-		return "", errors.New("castleparcel: no files to share")
+		return Shared{}, errors.New("castleparcel: no files to share")
 	}
 	cfg, err := c.config(ctx)
 	if err != nil {
-		return "", err
+		return Shared{}, err
 	}
 	// The server checks the expiry only at finalize, after the whole upload.
 	if err = checkExpiry(opt.Expiry, cfg.MaxExpiry); err != nil {
-		return "", err
+		return Shared{}, err
 	}
 	token, verifier, b, err := sealFiles(files, opt.Password)
 	if err != nil {
-		return "", err
+		return Shared{}, err
 	}
 	if progress == nil {
 		progress = func(int64, int64) {}
 	}
 	id, err := c.upload(ctx, b, progress)
 	if err != nil {
-		return "", err
+		return Shared{}, err
 	}
-	slug, err := c.finalize(ctx, id, opt, verifier)
+	manage := newManageToken()
+	slug, err := c.finalize(ctx, id, opt, verifier, manageHash(manage))
 	if err != nil {
-		return "", err
+		return Shared{}, err
 	}
 	base := cfg.BaseURL
 	if base == "" {
 		base = c.base()
 	}
-	return strings.TrimRight(base, "/") + "/d/" + slug + "#k=" + token, nil
+	return Shared{Link: strings.TrimRight(base, "/") + "/d/" + slug + "#k=" + token, Manage: manage}, nil
+}
+
+// Delete takes down the share behind link. A share that is gone already,
+// expired or deleted, counts as taken down.
+func (c *Client) Delete(ctx context.Context, link, manage string) error {
+	u, err := url.Parse(link)
+	if err != nil {
+		return err
+	}
+	slug := path.Base(u.Path)
+	req, err := http.NewRequestWithContext(ctx, http.MethodDelete, c.base()+"/api/m/"+url.PathEscape(slug), nil)
+	if err != nil {
+		return err
+	}
+	// The token goes in a header, as the browser sends it, which keeps it
+	// out of access logs.
+	req.Header.Set("x-fd-manage-token", manage)
+	resp, err := c.do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusNoContent || resp.StatusCode == http.StatusNotFound {
+		return nil
+	}
+	return newStatusError("delete", resp)
+}
+
+func newManageToken() string {
+	b := make([]byte, 32)
+	rand.Read(b)
+	return base64.RawURLEncoding.EncodeToString(b)
+}
+
+func manageHash(token string) string {
+	sum := sha256.Sum256([]byte(token))
+	return base64.RawURLEncoding.EncodeToString(sum[:])
 }
 
 func checkExpiry(expiry, maxExpiry string) error {
@@ -149,14 +199,15 @@ func checkExpiry(expiry, maxExpiry string) error {
 	return nil
 }
 
-func (c *Client) finalize(ctx context.Context, uploadID string, opt Options, verifier string) (string, error) {
+func (c *Client) finalize(ctx context.Context, uploadID string, opt Options, verifier, manageHash string) (string, error) {
 	body := struct {
 		UploadID     string `json:"uploadId"`
 		Expiry       string `json:"expiry"`
 		MaxDownloads *int   `json:"maxDownloads"`
 		Format       int    `json:"format"`
 		KeyVerifier  string `json:"keyVerifier"`
-	}{UploadID: uploadID, Expiry: opt.Expiry, Format: 4, KeyVerifier: verifier}
+		ManageHash   string `json:"manageTokenHash"`
+	}{UploadID: uploadID, Expiry: opt.Expiry, Format: 4, KeyVerifier: verifier, ManageHash: manageHash}
 	if opt.DownloadLimit > 0 {
 		body.MaxDownloads = &opt.DownloadLimit
 	}

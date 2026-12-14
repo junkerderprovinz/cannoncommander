@@ -148,3 +148,10 @@ func TestAnAddressHasToBeAWebAddress(t *testing.T) {
 		wantCode(t, err, "badAddress")
 	}
 }
+
+func TestTheCastleParcelClientCanTakeItsLinksDown(t *testing.T) {
+	var p Parcel = castle{&castleparcel.Client{}}
+	if _, ok := p.(ManagedParcel); !ok {
+		t.Fatal("links made through CastleParcel could not be revoked")
+	}
+}

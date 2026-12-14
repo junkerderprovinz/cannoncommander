@@ -36,6 +36,7 @@ type fakeServer struct {
 	created   bool
 	deleted   bool
 	finalized map[string]any
+	revoked   string
 }
 
 func newFakeServer(t *testing.T) *fakeServer {
@@ -106,6 +107,16 @@ func newFakeServer(t *testing.T) *fakeServer {
 		}
 		writeJSON(w, http.StatusOK, map[string]string{"slug": "Xk3pQ9"})
 	}))
+	mux.HandleFunc("DELETE /api/m/{slug}", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if r.PathValue("slug") != "Xk3pQ9" || s.revoked != "" || s.finalized["manageTokenHash"] != manageHash(r.Header.Get("x-fd-manage-token")) {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+			return
+		}
+		s.revoked = r.PathValue("slug")
+		w.WriteHeader(http.StatusNoContent)
+	})
 	s.Server = httptest.NewServer(mux)
 	t.Cleanup(s.Close)
 	return s
@@ -152,11 +163,12 @@ func TestShareUploadsCiphertextThatOpensWithTheLink(t *testing.T) {
 	}
 	var done, total int64
 	c := &Client{Base: srv.URL + "/", Token: apiToken}
-	link, err := c.Share(context.Background(), files, Options{Expiry: "1d", DownloadLimit: 3, Password: "zweiter Faktor"},
+	sh, err := c.Share(context.Background(), files, Options{Expiry: "1d", DownloadLimit: 3, Password: "zweiter Faktor"},
 		func(d, tot int64) { done, total = d, tot })
 	if err != nil {
 		t.Fatal(err)
 	}
+	link := sh.Link
 	srv.Close()
 
 	m := linkShape.FindStringSubmatch(link)
@@ -190,7 +202,8 @@ func TestShareUploadsCiphertextThatOpensWithTheLink(t *testing.T) {
 		"expiry":       "1d",
 		"maxDownloads": float64(3),
 		"format":       float64(4),
-		"keyVerifier":  deriveKeys(mode, secret, "zweiter Faktor").verifier,
+		"keyVerifier":     deriveKeys(mode, secret, "zweiter Faktor").verifier,
+		"manageTokenHash": manageHash(sh.Manage),
 	}
 	if len(srv.finalized) != len(want) {
 		t.Errorf("finalize sent %v, want exactly %v", srv.finalized, want)
@@ -221,7 +234,8 @@ func TestShareLinksToTheServersPublicAddress(t *testing.T) {
 	srv := newFakeServer(t)
 	srv.baseURL = "https://parcel.example.org"
 	c := &Client{Base: srv.URL, Token: apiToken}
-	link, err := c.Share(context.Background(), []File{memFile("a.txt", "", []byte("a"))}, Options{}, nil)
+	sh, err := c.Share(context.Background(), []File{memFile("a.txt", "", []byte("a"))}, Options{}, nil)
+	link := sh.Link
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -302,5 +316,23 @@ func TestCheckNamesWhyUploadsWouldFail(t *testing.T) {
 				t.Errorf("got %v, want %v", err, tc.want)
 			}
 		})
+	}
+}
+
+func TestDeleteTakesTheShareDownWithItsManageToken(t *testing.T) {
+	srv := newFakeServer(t)
+	c := &Client{Base: srv.URL, Token: apiToken}
+	sh, err := c.Share(context.Background(), []File{memFile("a.txt", "", []byte("a"))}, Options{}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Delete(context.Background(), sh.Link, sh.Manage); err != nil {
+		t.Fatal(err)
+	}
+	if srv.revoked != "Xk3pQ9" {
+		t.Fatalf("revoked %q, want Xk3pQ9", srv.revoked)
+	}
+	if err := c.Delete(context.Background(), sh.Link, sh.Manage); err != nil {
+		t.Errorf("deleting a share that is gone already: %v", err)
 	}
 }
