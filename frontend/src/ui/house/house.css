@@ -1,0 +1,274 @@
+/* The house windows. The question is the headline, the picture above it shows what will happen, and the route
+   between its two ends is the progress once the job runs. GlimStone's Window is the frame; its notch stays for the
+   screen reader while the question takes its place on screen. */
+
+.win-house { max-width: 37rem; overflow: hidden; }
+.win-house > .glim-window-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.win-house > .glim-window-body { gap: 0; padding: 0; }
+.win-house > .glim-modal-foot { padding: 1rem 1.6rem 1.3rem; }
+.win-house .glim-window-actions > .glim-btn { min-width: var(--btn-w-xs); }
+.win-house--choice { max-width: 40rem; }
+
+.house { display: grid; grid-template-areas: 'stage' 'main'; }
+.house-x {
+  position: absolute;
+  inset-block-start: .6rem;
+  inset-inline-end: .6rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--stone-text-sub);
+  cursor: pointer;
+}
+.house-x:hover { background: var(--stone-surface3); color: var(--stone-text); }
+.house-x:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+.house-x svg { width: 1rem; height: 1rem; }
+
+.house-stage {
+  grid-area: stage;
+  display: grid;
+  place-items: center;
+  gap: .5rem;
+  min-height: 8.5rem;
+  padding: 1.4rem 1.6rem 1rem;
+  background: var(--stone-surface2);
+}
+/* The close button sits in the stage's corner, so a route keeps clear of it. */
+.house-stage:has(> .house-route) { padding-inline-end: 3rem; }
+.house--choice .house-stage { padding-block: 1.2rem; }
+
+.house-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  min-width: 0;
+  padding: 1.25rem 1.6rem .5rem;
+}
+.house-head {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.house-sub { margin: -.45rem 0 0; color: var(--stone-text-sub); line-height: 1.45; max-width: 60ch; text-wrap: pretty; }
+.house-hint { margin: -.3rem 0 0; color: var(--stone-text-sub); font-size: 13px; }
+.house-err { margin: -.4rem 0 0; color: var(--status-fail-text); font-size: 13px; font-weight: 600; }
+.house-facts { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: -.3rem 0 0; color: var(--stone-text-sub); font-size: 13px; }
+.house-facts span:first-child { color: var(--stone-text); font-weight: 650; }
+.house-field :is(.glim-textfield, .glim-field) { width: 100%; }
+
+.house-note { flex: 1 1 8rem; min-width: 0; color: var(--stone-text-muted); font-size: 13px; }
+
+.house-well {
+  display: grid;
+  gap: .6rem;
+  justify-items: start;
+  padding: .85rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--stone-surface2);
+}
+.house-well p { margin: 0; color: var(--stone-text-sub); }
+.house-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.house-table td { padding: .2rem 0; }
+.house-table td + td { text-align: end; color: var(--stone-text-sub); }
+
+/* The route: where it comes from, the way, where it goes. */
+.house-route {
+  display: grid;
+  grid-template-columns: max-content minmax(4rem, 1fr) max-content;
+  align-items: start;
+  gap: .4rem;
+  width: 100%;
+}
+.house-end { display: grid; justify-items: center; gap: .35rem; margin: 0; }
+.house-end figcaption {
+  max-width: 7.5rem;
+  overflow: hidden;
+  color: var(--stone-text-sub);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.house-tile { position: relative; display: block; width: 6rem; height: 4.8rem; transform-origin: 50% 100%; }
+.house-tile > svg, .house-pic, .house-pic svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.house-pic { position: absolute; inset: 0; }
+.house-tile--leaving { opacity: .6; transition: opacity calc(var(--motion-control-dur, .15s) * 8) ease; }
+
+.house-lane { position: relative; height: 4.8rem; }
+.house-track, .house-fill {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--radius-pill);
+}
+.house-track {
+  inset-inline-end: 0;
+  background: radial-gradient(circle, var(--stone-text-muted) 1.6px, transparent 2.1px) 0 50% / 11px 4px repeat-x;
+  opacity: .75;
+}
+.house-fill { inline-size: var(--pct, 0%); background: var(--accent); }
+.house-ph-done .house-fill { background: var(--status-ok-solid); }
+.house-ph-failed .house-fill { background: var(--status-fail-solid); }
+.house-break { position: absolute; top: 50%; inset-inline-start: var(--pct, 0%); width: 2.6rem; height: 2.1rem; translate: -50% -50%; }
+.house-break svg { width: 100%; height: 100%; overflow: visible; }
+/* A sheet starts in the middle of the source and ends in the middle of the goal, which is painted over it, so it
+   flies into the symbol rather than stopping in front of it. */
+.house-flight { position: absolute; inset-block: 0; inset-inline: -2.7rem -4.1rem; display: flex; align-items: center; justify-content: flex-end; pointer-events: none; }
+.house-flier { display: grid; opacity: 0; }
+.house-flier svg { display: block; width: 1.35rem; height: auto; overflow: visible; }
+
+/* A name dialog shows the thing it makes, with the name on it as it is typed. */
+.house-solo { display: block; width: 8.5rem; }
+.house-solo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.house-tag {
+  max-width: 100%;
+  padding: .2rem .7rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--stone-surface3);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.house-tag--bad { color: var(--status-fail-text); }
+/* A code needs its light quiet zone around it to scan, in every colour mode. */
+.house-qr { padding: .75rem; border-radius: 14px; background: #fff; line-height: 0; }
+.house-stage:has(.house-qr) { grid-auto-flow: column; gap: 1.4rem; }
+.house-link { display: flex; align-items: end; gap: .5rem; }
+.house-link > :first-child { flex: 1; }
+
+/* Conflicts: the two files side by side, and the three ways out as tiles. */
+.house-versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; width: 100%; max-width: 26rem; }
+.house-side { display: grid; gap: .2rem; font-size: 13px; color: var(--stone-text-sub); }
+.house-side b { margin-block-start: .35rem; color: var(--stone-text); font-size: 14px; }
+.house-side .win { color: var(--status-ok-text); }
+.house-side em { font-style: normal; font-weight: 650; }
+.house-photo { display: block; width: 100%; max-width: 11rem; height: auto; border-radius: 10px; }
+.house-photo-sky { fill: color-mix(in oklab, var(--accent) 30%, var(--stone-surface)); }
+.house-photo-sun { fill: var(--accent); }
+.house-photo-hill { fill: color-mix(in oklab, var(--stone-text-muted) 70%, var(--stone-surface)); }
+.house-photo-front { fill: color-mix(in oklab, var(--stone-text-sub) 80%, var(--stone-surface)); }
+.house-photo.there .house-photo-sky { fill: color-mix(in oklab, var(--stone-text-muted) 25%, var(--stone-surface)); }
+.house-photo.there .house-photo-sun { fill: color-mix(in oklab, var(--accent) 45%, var(--stone-surface)); }
+.house-more { align-self: flex-start; }
+.house-opts { display: flex; flex-direction: column; gap: .85rem; }
+
+/* Share targets: one tile per provider, the picked one ringed in the accent. */
+.house-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .5rem; }
+.house-tg {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .3rem;
+  min-width: 0;
+  padding: .75rem .4rem .6rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--stone-surface2);
+  color: var(--stone-text);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: background-color var(--motion-control-dur, .15s) ease, box-shadow var(--motion-control-dur, .15s) ease;
+}
+.house-tg:hover { background: var(--stone-surface3); }
+.house-tg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.house-tg--on, .house-tg--on:hover { background: color-mix(in oklab, var(--accent) 14%, var(--stone-surface2)); box-shadow: inset 0 0 0 2px var(--accent); }
+.house-tg-mark { display: flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; }
+.house-tg-mark :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.house-tg-mark .glim-brandmark { width: 100%; height: 100%; }
+.house-tg-name { max-width: 100%; overflow: hidden; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.house-tg-sub { max-width: 100%; margin-block-start: -.2rem; overflow: hidden; color: var(--stone-text-sub); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.house-tg-tick {
+  position: absolute;
+  inset-block-start: .35rem;
+  inset-inline-end: .35rem;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--status-ok-solid);
+  color: #fff;
+}
+.house-tg-tick svg { width: .7rem; height: .7rem; }
+.house-prov { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .7rem .9rem; border-radius: 12px; background: var(--stone-surface2); }
+.house-prov-mark { display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; }
+.house-prov-mark :is(svg, img), .house-prov-mark .glim-brandmark { display: block; width: 100%; height: 100%; object-fit: contain; }
+.house-prov-text { display: grid; flex: 1 1 8rem; min-width: 0; line-height: 1.3; }
+.house-prov-text span { color: var(--stone-text-sub); font-size: 13px; }
+.house-prov-where { color: var(--stone-text-muted); font-size: 12px; }
+.house-acc { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.house-acc li { display: flex; align-items: center; gap: .8rem; padding: .6rem .8rem; border-radius: 12px; background: var(--stone-surface2); }
+.house-acc li.house-acc--on { box-shadow: inset 0 0 0 2px var(--accent); }
+.house-acc-std { background: var(--accent); color: var(--accent-contrast, #1a1a1a); }
+.house-group { margin: 0 0 -.4rem; color: var(--stone-text-sub); font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+/* A provider's own mark stands as it is drawn, at the size of the pictures beside it. */
+.house-brand { display: flex; align-items: center; justify-content: center; }
+.house-tile.house-brand { width: 4.8rem; height: 4.8rem; }
+.house-solo.house-brand { width: 6.5rem; height: 6.5rem; }
+.house-brand :is(svg, img), .house-brand .glim-brandmark { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* A verdict that warns takes the warning colour, not the accent. */
+.dg-badge--alarm { --art-accent: var(--status-fail-solid); --art-accent-shade: color-mix(in oklab, var(--status-fail-solid), black 28%); }
+.dg-there { opacity: .5; }
+/* The key is metal, so it stays apart from the yellow lock it moves towards. */
+.dg-key { --art-accent: color-mix(in oklab, var(--stone-text) 72%, var(--stone-surface3)); --art-accent-shade: color-mix(in oklab, var(--stone-text) 42%, var(--stone-surface3)); }
+.dg-lid--up { transform: translate(-8px, -16px) rotate(-14deg); transform-origin: 30% 50%; transform-box: fill-box; }
+
+@keyframes house-fly-x {
+  from { transform: translateX(-100%) rotate(.02deg); }
+  to { transform: none; }
+}
+@keyframes house-hop {
+  0% { transform: scale(.7) rotate(.02deg); opacity: 0; }
+  12% { opacity: 1; }
+  50% { transform: translateY(calc(-1 * var(--motion-fly-lift, 6px))) rotate(.02deg); }
+  88% { transform: none; opacity: 1; }
+  96% { transform: scale(.45); opacity: 0; }
+  100% { transform: none; opacity: 0; }
+}
+@keyframes house-catch {
+  30% { transform: scale(1.08, .9) rotate(.02deg); }
+  65% { transform: scale(.97, 1.04) rotate(.02deg); }
+  to { transform: none; }
+}
+/* A provider's mark lands like the house pictures do, then floats as their payoffs do. */
+@keyframes house-brand-in {
+  from { transform: scale(.6) rotate(.02deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes house-brand-idle {
+  50% { translate: 0 calc(-5px * var(--motion-art-idle, 0)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .house-flight { animation: house-fly-x var(--motion-fly-dur, 2s) cubic-bezier(.45, 0, .25, 1) both; }
+  :root:not([data-motion="off"]) .house-flier { animation: house-hop var(--motion-fly-dur, 2s) cubic-bezier(.35, 0, .25, 1) both; }
+  .house-route.paused :is(.house-flight, .house-flier) { animation-play-state: paused; }
+  :root:not([data-motion="off"]) .house-caught { animation: house-catch var(--motion-land-dur, 380ms) cubic-bezier(.3, .7, .4, 1); }
+  .house-fill { transition: inline-size var(--motion-control-dur, .12s) linear, block-size var(--motion-control-dur, .12s) linear, background-color calc(var(--motion-control-dur, .15s) * 2) ease; }
+  :root:not([data-motion="off"]) .house-brand > * {
+    animation: house-brand-in var(--motion-art-dur, 600ms) var(--motion-spring, cubic-bezier(.3, 1.4, .5, 1)) backwards,
+      house-brand-idle calc(var(--motion-art-dur, 600ms) * 8) cubic-bezier(.37, 0, .63, 1) calc(var(--motion-art-dur, 600ms) * 1.6) infinite;
+  }
+}

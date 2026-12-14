@@ -7,6 +7,8 @@ import { closeMenu } from './menu';
 // a button that carries a verdict, such as a connection test that worked or failed.
 export interface FootButton {
   label?: string; g?: string; primary?: boolean; disabled?: boolean; wayOut?: boolean; start?: string; tone?: 'ok' | 'danger'; attrs?: Record<string, string>;
+  // What the button asks on its first click; only a second click runs it.
+  sure?: string;
   run?: (el: HTMLElement) => unknown;
 }
 export interface WinOptions {
@@ -22,6 +24,8 @@ export interface WinOptions {
   wide?: boolean;
   full?: boolean;
   cls?: string;
+  // A house window leads with a picture and its question instead of the notch, in the frame its layout needs.
+  house?: 'scene' | 'route' | 'name' | 'choice' | 'warn';
   // Off for a window that a stray click beside it must not put away; Escape and the foot still close it.
   closeOnBackdrop?: boolean;
   onOpen?: (el: HTMLElement, close: () => void) => void;
