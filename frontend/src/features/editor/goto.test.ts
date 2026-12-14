@@ -45,6 +45,6 @@ describe('Gehe zu Zeile', () => {
       typed(text);
       expect(verb().disabled).toBe(true);
     }
-    expect(top().props!.st).toMatchObject({ why: 'Hier passt nur eine Zahl, etwa 12 oder 12:5' });
+    expect(top().props!.st).toMatchObject({ why: 'Gib eine Zeilennummer ein, etwa 12 oder 12:5' });
   });
 });

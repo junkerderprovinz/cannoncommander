@@ -73,6 +73,6 @@
   "mark": "Mark",
   "matches": "Matches {n} of {total}",
   "presetHead": "What should the preset be called?",
-  "presetSub": "You will find the pattern under this name in the list of presets.",
+  "presetSub": "You'll find the pattern under this name in the preset list.",
   "presetTaken": "There is already a preset with this name"
 }

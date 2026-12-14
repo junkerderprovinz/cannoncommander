@@ -229,7 +229,7 @@
   },
   "reauth": {
     "head": "Please confirm your password",
-    "sub": "You signed in a while ago. Your password lets the change go on.",
+    "sub": "You signed in a while ago. Enter your password and the change goes ahead.",
     "confirm": "Continue"
   },
   "errors": {

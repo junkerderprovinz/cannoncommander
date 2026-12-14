@@ -74,8 +74,8 @@
   "unknownField": "“{f}:”",
   "quoted": "“{text}”",
   "saveHead": "What should the search be called?",
-  "saveSub": "It goes into the menu of the search field and always shows the latest hits there.",
+  "saveSub": "It goes into the search field's menu and always shows the latest hits.",
   "renameHead": "A new name for the search",
-  "renameSub": "This is its name in the menu of the search field.",
+  "renameSub": "This is what it's called in the search field's menu.",
   "nameTaken": "There is already a search with this name"
 }

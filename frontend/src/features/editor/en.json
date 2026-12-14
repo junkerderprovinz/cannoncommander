@@ -83,7 +83,7 @@
   "officeOpens": "{suite} opens {name} in a new tab",
   "viewOnly": "This file can only be viewed (F3)",
   "gotoHead": "Which line do you want to go to?",
-  "gotoSub": { "one": "The text has one line.", "other": "The text has {n} lines. A column goes after a colon, like 12:5." },
+  "gotoSub": { "one": "The text has one line.", "other": "The text has {n} lines. Add a column after a colon, like 12:5." },
   "gotoPast": { "one": "The text has only one line", "other": "The text has only {n} lines" },
-  "gotoNumber": "Only a number fits here, like 12 or 12:5"
+  "gotoNumber": "Enter a line number, like 12 or 12:5"
 }

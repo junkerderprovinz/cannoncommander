@@ -11,7 +11,7 @@
   "shortcut": "Verknüpfung",
   "target": "Ziel",
   "templateHead": "Neue Datei aus einer Vorlage",
-  "templateSub": "Als Vorlage dient {name}.",
+  "templateSub": "Die Vorlage ist {name}.",
   "shortcutHead": "Wohin soll die Verknüpfung führen?",
   "shortcutSub": "Gib den Pfad so ein, wie Windows ihn schreibt. Ihren Namen bekommt sie vom Ziel.",
   "wholePath": "Ein Pfad beginnt mit dem Laufwerk, etwa C:\\",
