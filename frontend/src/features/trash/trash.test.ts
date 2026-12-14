@@ -146,3 +146,14 @@ describe('emptying the trash', () => {
     expect(go.sure).toBe('Wirklich leeren?');
   });
 });
+
+describe('removing entries from the trash for good', () => {
+  it('asks in a house window of its own about the one entry, and wants the delete confirmed by a second click', () => {
+    purge([{ name: 'a.txt', size: 1024 } as TrashItem]);
+    const w = winStack.at(-1)!, go = w.foot.find((f) => f.primary)!;
+    expect(w.house).toBe('scene');
+    expect(w.props).toMatchObject({ head: 'a.txt endgültig löschen?', sub: '1 Objekt, 1 KB. Danach ist es weg und lässt sich nicht wiederherstellen.' });
+    expect(w.props!.art).toContain('data-part="gone"');
+    expect(go.sure).toBe('Wirklich löschen?');
+  });
+});

@@ -141,8 +141,9 @@ export function purge(list: TrashItem[], all = false, done?: () => void) {
   const size = sizeOf(list), what = objects(list.length);
   // Emptying the trash of the system takes what other programs put there too, so the window says so.
   const whole = all && useTrash().system ? plural(list.length, 'trash.emptySystem', { bin: binName() }) : undefined;
+  const named = list.length === 1 ? list[0]!.name : what;
   houseAsk({
-    art: scene('purge'), head: all ? t('trash.emptyAsk') : t('trash.purgeAsk', { what }),
+    art: scene(all ? 'purge' : 'purgerow'), head: all ? t('trash.emptyAsk') : t('trash.purgeAsk', { what: named }),
     sub: [whole ?? `${what}, ${fmtSize(size) || '0 B'}.`, t('trash.gone')].join(' '),
     verb: all ? t('trash.empty') : t('trash.purge'), g: all ? 'IconEmpty' : 'IconTrash', sure: t(all ? 'core.sureEmpty' : 'core.sureDelete'),
     run: () => {
