@@ -40,10 +40,7 @@
   "asTab": "Open as tab",
   "openFolder": "Open folder",
   "saveFilter": "Save this search",
-  "nameLabel": "Name",
-  "nameWinTip": "This is what the search is called in the menu of the search field.",
   "saveVerb": "Save",
-  "renameTitle": "Rename saved search",
   "renameVerb": "Rename",
   "suggestText": "Contains “{text}”",
   "suggestIn": "Search in {name}",
@@ -75,5 +72,10 @@
   "server": "Server",
   "unknownFields": "I do not know {fields}. I understand width, height, codec, artist, camera, size, modified, duration and every column name such as lens or year",
   "unknownField": "“{f}:”",
-  "quoted": "“{text}”"
+  "quoted": "“{text}”",
+  "saveHead": "What should the search be called?",
+  "saveSub": "It goes into the menu of the search field and always shows the latest hits there.",
+  "renameHead": "A new name for the search",
+  "renameSub": "This is its name in the menu of the search field.",
+  "nameTaken": "There is already a search with this name"
 }

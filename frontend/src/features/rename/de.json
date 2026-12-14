@@ -51,8 +51,6 @@
     "F": { "label": "Folge", "tip": "Folge aus dem Dateinamen, etwa aus S01E02. [F2] füllt auf zwei Stellen auf: 02" }
   },
   "builtIn": { "photos": "Fotos nach Datum", "music": "Interpret und Titel", "series": "Serie S01E02", "resolution": "Mit Auflösung" },
-  "saveTitle": "Als Vorlage speichern",
-  "saveTip": "Unter diesem Namen findest du das Muster in der Liste der Vorlagen wieder.",
   "save": "Speichern",
   "saved": "Vorlage „{name}“ gespeichert",
   "dropped": "Vorlage „{name}“ gelöscht",
@@ -73,5 +71,8 @@
   "add": "Dazunehmen",
   "replaceMarks": "Ersetzen",
   "mark": "Markieren",
-  "matches": "Passt auf {n} von {total}"
+  "matches": "Passt auf {n} von {total}",
+  "presetHead": "Wie soll die Vorlage heißen?",
+  "presetSub": "Unter diesem Namen findest du das Muster in der Liste der Vorlagen wieder.",
+  "presetTaken": "Eine Vorlage mit diesem Namen gibt es schon"
 }

@@ -13,10 +13,11 @@ import { t, tl } from '@/i18n';
 import { undoAct } from '@/features/undo/act';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
+import { houseName } from '@/ui/house/name';
+import { made } from '@/ui/house/scenes';
 import { plural, setPrimary, setStart } from '@/ui/kit';
 import EditBody, { type EditState } from './EditBody.vue';
 import PatternBody, { type PatternState } from './PatternBody.vue';
-import PresetNameBody from './PresetNameBody.vue';
 import RenameBody, { type RenameState } from './RenameBody.vue';
 import './rename.css';
 
@@ -89,22 +90,22 @@ async function storePresets(st: RenameState, items: RenamePreset[]) {
   }
 }
 
-function savePreset(st: RenameState) {
-  const ps = reactive({ name: st.o.name });
+// The preset in use comes up first, so saving it again keeps its name.
+export function savePreset(st: RenameState) {
   const options = { name: st.o.name, ext: st.o.ext, find: st.o.find, repl: st.o.repl, regex: st.o.regex, case: st.o.case };
-  win({
-    title: t('rename.saveTitle'), body: PresetNameBody, props: { ps },
-    foot: [cancelBtn(), { label: t('rename.save'), g: 'IconSave', primary: true, run: () => {
-      const name = ps.name.trim();
-      if (!name) return false;
+  const current = own(st, st.preset.startsWith('own:') ? st.preset.slice(4) : '')?.name;
+  houseName({
+    head: t('rename.presetHead'), sub: t('rename.presetSub'), value: current ?? st.o.name, old: current, verb: t('rename.save'), g: 'IconSave',
+    art: (taken) => made('preset', taken), takenText: t('rename.presetTaken'),
+    taken: (name) => !!own(st, name),
+    run: (name) => {
       const items = own(st, name) ? st.own.map((p) => (p.name === name ? { name, options } : p)) : [...st.own, { name, options }];
       storePresets(st, items).then((ok) => {
         if (!ok) return;
         st.preset = 'own:' + name;
         toast(t('rename.saved', { name }));
       });
-      return true;
-    } }],
+    },
   });
 }
 

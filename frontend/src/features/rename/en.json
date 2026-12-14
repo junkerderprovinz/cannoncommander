@@ -51,8 +51,6 @@
     "F": { "label": "Episode", "tip": "Episode from the file name, such as from S01E02. [F2] pads to two digits: 02" }
   },
   "builtIn": { "photos": "Photos by date", "music": "Artist and title", "series": "Series S01E02", "resolution": "With resolution" },
-  "saveTitle": "Save as a preset",
-  "saveTip": "You find the pattern under this name in the list of presets.",
   "save": "Save",
   "saved": "Preset “{name}” saved",
   "dropped": "Preset “{name}” deleted",
@@ -73,5 +71,8 @@
   "add": "Add",
   "replaceMarks": "Replace",
   "mark": "Mark",
-  "matches": "Matches {n} of {total}"
+  "matches": "Matches {n} of {total}",
+  "presetHead": "What should the preset be called?",
+  "presetSub": "You will find the pattern under this name in the list of presets.",
+  "presetTaken": "There is already a preset with this name"
 }

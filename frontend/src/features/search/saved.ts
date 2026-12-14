@@ -1,28 +1,25 @@
 // Saving a search under a name, opening one in the panel, and the right-click menu of its row in the search field.
-import { nextTick, reactive } from 'vue';
+import { nextTick } from 'vue';
 import type { Hit, SavedSearch, SearchQuery } from '@/api/tools';
 import { menu } from '@/core/menu';
 import { prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { go as goView, view } from '@/core/views';
 import { isHidden } from '@/files/entries';
-import { cancelBtn, win, winStack } from '@/core/windows';
+import { winStack } from '@/core/windows';
 import { inArchive, split } from '@/files/paths';
 import { t } from '@/i18n';
 import { newTab, usePanels } from '@/stores/panels';
 import { BLANK, useSearch } from '@/stores/search';
-import NameBody from './NameBody.vue';
+import { houseName } from '@/ui/house/name';
+import { made } from '@/ui/house/scenes';
 
-function nameWindow(title: string, value: string, verb: string, done: (name: string) => void) {
-  const st = reactive({ name: value });
-  win({
-    title, body: NameBody, props: { st },
-    foot: [cancelBtn(), { label: verb, g: 'IconSave', primary: true, run: () => {
-      const name = st.name.trim();
-      if (!name) return false;
-      done(name);
-      return true;
-    } }],
+function nameWindow(head: string, sub: string, value: string, verb: string, done: (name: string) => void, old?: string) {
+  const search = useSearch();
+  houseName({
+    head, sub, value, old, verb, g: 'IconSave', art: (taken) => made('search', taken), takenText: t('search.nameTaken'),
+    taken: (name) => search.saved.some((s) => s.name === name),
+    run: done,
   });
 }
 
@@ -49,11 +46,17 @@ export async function openSaved(s: SavedSearch, asTab = false) {
 }
 
 export function saveSearch(q: SearchQuery) {
-  nameWindow(t('search.save'), suggest(q), t('search.saveVerb'), (name) => {
+  nameWindow(t('search.saveHead'), t('search.saveSub'), suggest(q), t('search.saveVerb'), (name) => {
     useSearch().save(name, { ...q }).then((s) => {
       toast(t('search.savedToast', { name }), 'ok', { label: t('search.open'), run: () => { while (winStack.length) winStack.at(-1)!.close(); void openSaved(s); } });
     }, warn);
   });
+}
+
+export function renameSaved(s: SavedSearch) {
+  nameWindow(t('search.renameHead'), t('search.renameSub'), s.name, t('search.renameVerb'), (name) => {
+    if (name !== s.name) useSearch().rename(s, name).catch(warn);
+  }, s.name);
 }
 
 export function saveFilter() {
@@ -67,7 +70,7 @@ export function savedMenu(s: SavedSearch, x: number, y: number) {
     { label: t('search.open'), g: 'IconFolderOpen', run: () => openSaved(s) },
     { label: t('search.openTab'), g: 'IconAdd', run: () => openSaved(s, true) },
     '-',
-    { label: t('search.rename'), g: 'IconPencil', run: () => nameWindow(t('search.renameTitle'), s.name, t('search.renameVerb'), (name) => { search.rename(s, name).catch(warn); }) },
+    { label: t('search.rename'), g: 'IconPencil', run: () => renameSaved(s) },
     { label: t('search.remove'), g: 'IconTrash', run: () => {
       search.remove(s).then(() => {
         for (const p of usePanels().panels) for (const tab of p.tabs) if (tab.smart === s.id) tab.smart = null;
