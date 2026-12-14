@@ -2443,6 +2443,11 @@
         "going": "A verificar",
         "stopped": "Verificação interrompida"
       },
+      "upload": {
+        "going": "A carregar",
+        "done": "{what} carregado",
+        "stopped": "Carregamento interrompido"
+      },
       "paused": "Em pausa",
       "waiting": "Em espera",
       "took": "{what} em {took}"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Carregar",
-    "dropHere": "Arraste ficheiros para aqui",
-    "orClick": "ou clique para os escolher",
-    "target": "Destino",
-    "targetTip": "Os ficheiros carregados vão para a pasta aberta no painel ativo. Para ficheiros com o mesmo nome, o CannonCommander pergunta antes.",
-    "queue": "Fila",
-    "queueTip": "Os ficheiros grandes são carregados em blocos de 10 MB. Se a ligação cair, o carregamento continua a partir do último bloco concluído, mesmo depois de recarregar a página, assim que voltar a escolher o ficheiro.",
-    "pauseAll": "Pausar tudo",
-    "resumeAll": "Retomar tudo",
-    "clear": "Remover os concluídos",
-    "progress": "{done} de {all} concluídos",
+    "head": "Carregar ficheiros para {folder}",
+    "dropSub": "Arrasta-os para esta janela ou escolhe-os",
+    "retryHint": {
+      "one": "Um ficheiro não chegou. Ao tentar de novo, continua onde parou.",
+      "many": "{n} ficheiros não chegaram. Ao tentar de novo, continuam onde pararam.",
+      "other": "{n} ficheiros não chegaram. Ao tentar de novo, continuam onde pararam."
+    },
+    "device": "Este dispositivo",
     "bytes": "{done} de {total}",
     "files": {
       "one": "1 ficheiro",
       "many": "{n} ficheiros",
       "other": "{n} ficheiros"
     },
-    "nothing": "Ainda nada na fila",
     "pause": "Pausar",
     "resume": "Retomar",
     "cancel": "Cancelar",
@@ -3829,7 +3831,6 @@
       "cancelled": "cancelado",
       "failed": "falhado"
     },
-    "keepsRunning": "Continua mesmo que feche a janela",
     "pickFolder": "Escolher pasta",
     "pickFiles": "Escolher ficheiros",
     "notHere": "Não é possível carregar nada para esta pasta",

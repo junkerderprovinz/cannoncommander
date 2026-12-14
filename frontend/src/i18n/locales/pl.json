@@ -2518,6 +2518,11 @@
         "going": "Sprawdzanie",
         "stopped": "Sprawdzanie przerwane"
       },
+      "upload": {
+        "going": "Przesyłanie",
+        "done": "Przesłano {what}",
+        "stopped": "Przesyłanie przerwane"
+      },
       "paused": "Wstrzymane",
       "waiting": "Czeka",
       "took": "{what} w {took}"
@@ -3926,16 +3931,15 @@
   },
   "upload": {
     "title": "Prześlij",
-    "dropHere": "Przeciągnij tu pliki",
-    "orClick": "albo kliknij, żeby je wybrać",
-    "target": "Cel",
-    "targetTip": "Przesłane pliki trafiają do folderu otwartego w aktywnym oknie. O pliki o tej samej nazwie CannonCommander najpierw zapyta.",
-    "queue": "Kolejka",
-    "queueTip": "Duże pliki idą w kawałkach po 10 MB. Gdy połączenie się zerwie, przesyłanie ruszy od ostatniego gotowego kawałka, także po przeładowaniu strony, gdy tylko ponownie wybierzesz plik.",
-    "pauseAll": "Wstrzymaj wszystkie",
-    "resumeAll": "Wznów wszystkie",
-    "clear": "Usuń gotowe",
-    "progress": "Gotowe {done} z {all}",
+    "head": "Prześlij pliki do {folder}",
+    "dropSub": "Przeciągnij je do tego okna albo wybierz",
+    "retryHint": {
+      "one": "Jeden plik nie dotarł. Ponowna próba wznowi przesyłanie tam, gdzie się zatrzymało.",
+      "few": "{n} pliki nie dotarły. Ponowna próba wznowi przesyłanie tam, gdzie się zatrzymało.",
+      "many": "{n} plików nie dotarło. Ponowna próba wznowi przesyłanie tam, gdzie się zatrzymało.",
+      "other": "{n} pliku nie dotarło. Ponowna próba wznowi przesyłanie tam, gdzie się zatrzymało."
+    },
+    "device": "To urządzenie",
     "bytes": "{done} z {total}",
     "files": {
       "one": "1 plik",
@@ -3943,7 +3947,6 @@
       "many": "{n} plików",
       "other": "{n} pliku"
     },
-    "nothing": "Kolejka jest jeszcze pusta",
     "pause": "Wstrzymaj",
     "resume": "Wznów",
     "cancel": "Anuluj",
@@ -3955,7 +3958,6 @@
       "cancelled": "przerwane",
       "failed": "nieudane"
     },
-    "keepsRunning": "Działa dalej, nawet gdy zamkniesz okno",
     "pickFolder": "Wybierz folder",
     "pickFiles": "Wybierz pliki",
     "notHere": "Do tego folderu nie da się nic przesłać",

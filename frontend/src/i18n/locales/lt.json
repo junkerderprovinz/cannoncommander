@@ -2518,6 +2518,11 @@
         "going": "Tikrinama",
         "stopped": "Tikrinimas sustabdytas"
       },
+      "upload": {
+        "going": "Įkeliama",
+        "done": "{what} įkelta",
+        "stopped": "Įkėlimas sustabdytas"
+      },
       "paused": "Pristabdyta",
       "waiting": "Laukia",
       "took": "{what} per {took}"
@@ -3926,16 +3931,15 @@
   },
   "upload": {
     "title": "Įkelti",
-    "dropHere": "Nutempk failus čia",
-    "orClick": "arba spustelėk, kad pasirinktum",
-    "target": "Paskirtis",
-    "targetTip": "Įkelti failai patenka į aplanką, atvertą aktyviame skydelyje. Dėl to paties pavadinimo failų CannonCommander pirma paklausia.",
-    "queue": "Eilė",
-    "queueTip": "Dideli failai įkeliami po 10 MB dalimis. Nutrūkus ryšiui, įkėlimas tęsiamas nuo paskutinės baigtos dalies, net perkrovus puslapį, kai vėl pasirenki failą.",
-    "pauseAll": "Pristabdyti visus",
-    "resumeAll": "Tęsti visus",
-    "clear": "Pašalinti baigtus",
-    "progress": "Baigta {done} iš {all}",
+    "head": "Įkelti failus į {folder}",
+    "dropSub": "Nutempk juos į šį langą arba pasirink",
+    "retryHint": {
+      "one": "{n} failas neatkeliavo. Bandant iš naujo, tęsiama nuo vietos, kur sustota.",
+      "few": "{n} failai neatkeliavo. Bandant iš naujo, tęsiama nuo vietos, kur sustota.",
+      "many": "{n} failo neatkeliavo. Bandant iš naujo, tęsiama nuo vietos, kur sustota.",
+      "other": "{n} failų neatkeliavo. Bandant iš naujo, tęsiama nuo vietos, kur sustota."
+    },
+    "device": "Šis įrenginys",
     "bytes": "{done} iš {total}",
     "files": {
       "one": "{n} failas",
@@ -3943,7 +3947,6 @@
       "many": "{n} failo",
       "other": "{n} failų"
     },
-    "nothing": "Eilėje dar nieko nėra",
     "pause": "Pristabdyti",
     "resume": "Tęsti",
     "cancel": "Atšaukti",
@@ -3955,7 +3958,6 @@
       "cancelled": "atšaukta",
       "failed": "nepavyko"
     },
-    "keepsRunning": "Vyksta toliau, net jei uždarysi langą",
     "pickFolder": "Pasirinkti aplanką",
     "pickFiles": "Pasirinkti failus",
     "notHere": "Į šį aplanką nieko įkelti negalima",

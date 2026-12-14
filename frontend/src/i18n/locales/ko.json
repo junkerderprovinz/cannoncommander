@@ -2293,6 +2293,11 @@
         "going": "확인 중",
         "stopped": "확인 중단됨"
       },
+      "upload": {
+        "going": "업로드 중",
+        "done": "{what} 업로드함",
+        "stopped": "업로드 중단됨"
+      },
       "paused": "일시 정지됨",
       "waiting": "대기 중",
       "took": "{what}, {took}"
@@ -3551,21 +3556,16 @@
   },
   "upload": {
     "title": "업로드",
-    "dropHere": "파일을 여기로 끌어 오세요",
-    "orClick": "또는 클릭해서 고르세요",
-    "target": "대상",
-    "targetTip": "업로드한 파일은 활성 패널에 열린 폴더에 들어갑니다. 같은 이름의 파일이 있으면 CannonCommander가 먼저 묻습니다.",
-    "queue": "대기열",
-    "queueTip": "큰 파일은 10 MB씩 나눠 올립니다. 연결이 끊기면 마지막으로 끝난 조각부터 다시 올립니다. 페이지를 새로 고친 뒤에도 파일을 다시 고르면 이어서 올립니다.",
-    "pauseAll": "모두 일시 정지",
-    "resumeAll": "모두 다시 시작",
-    "clear": "완료된 항목 지우기",
-    "progress": "{all}개 중 {done}개 완료",
+    "head": "{folder}에 파일 업로드",
+    "dropSub": "이 창으로 끌어오거나 골라 주세요",
+    "retryHint": {
+      "other": "파일 {n}개가 도착하지 않았습니다. 다시 시도하면 멈춘 곳부터 이어서 올립니다."
+    },
+    "device": "이 기기",
     "bytes": "{done} / {total}",
     "files": {
       "other": "파일 {n}개"
     },
-    "nothing": "대기열이 아직 비어 있습니다",
     "pause": "일시 정지",
     "resume": "다시 시작",
     "cancel": "취소",
@@ -3577,7 +3577,6 @@
       "cancelled": "취소됨",
       "failed": "실패"
     },
-    "keepsRunning": "창을 닫아도 계속 실행됩니다",
     "pickFolder": "폴더 고르기",
     "pickFiles": "파일 고르기",
     "notHere": "이 폴더에는 업로드할 수 없습니다",

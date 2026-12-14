@@ -2443,6 +2443,11 @@
         "going": "Provjerava se",
         "stopped": "Provjera zaustavljena"
       },
+      "upload": {
+        "going": "Prenosi se",
+        "done": "{what} preneseno",
+        "stopped": "Prijenos zaustavljen"
+      },
       "paused": "Pauzirano",
       "waiting": "Čeka",
       "took": "{what} za {took}"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Prijenos",
-    "dropHere": "Povucite datoteke ovamo",
-    "orClick": "ili kliknite da ih odaberete",
-    "target": "Odredište",
-    "targetTip": "Prenesene datoteke idu u mapu koja je otvorena u aktivnom panelu. Za datoteke istog naziva CannonCommander najprije pita.",
-    "queue": "Red čekanja",
-    "queueTip": "Velike datoteke idu u dijelovima od 10 MB. Ako veza pukne, prijenos nastavlja od zadnjeg završenog dijela, čak i nakon ponovnog učitavanja stranice, čim ponovno odaberete datoteku.",
-    "pauseAll": "Pauziraj sve",
-    "resumeAll": "Nastavi sve",
-    "clear": "Ukloni završene",
-    "progress": "{done} od {all} gotovo",
+    "head": "Prenesi datoteke u {folder}",
+    "dropSub": "Povuci ih u ovaj prozor ili ih odaberi",
+    "retryHint": {
+      "one": "{n} datoteka nije stigla. Ponovni pokušaj nastavlja ondje gdje je stala.",
+      "few": "{n} datoteke nisu stigle. Ponovni pokušaj nastavlja ondje gdje su stale.",
+      "other": "{n} datoteka nije stiglo. Ponovni pokušaj nastavlja ondje gdje su stale."
+    },
+    "device": "Ovaj uređaj",
     "bytes": "{done} od {total}",
     "files": {
       "one": "{n} datoteka",
       "few": "{n} datoteke",
       "other": "{n} datoteka"
     },
-    "nothing": "U redu čekanja još nema ničega",
     "pause": "Pauziraj",
     "resume": "Nastavi",
     "cancel": "Otkaži",
@@ -3829,7 +3831,6 @@
       "cancelled": "otkazano",
       "failed": "nije uspjelo"
     },
-    "keepsRunning": "Nastavlja i kad zatvorite prozor",
     "pickFolder": "Odaberi mapu",
     "pickFiles": "Odaberi datoteke",
     "notHere": "U ovu se mapu ništa ne može prenijeti",

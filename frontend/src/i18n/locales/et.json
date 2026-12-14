@@ -2368,6 +2368,11 @@
         "going": "Kontrollimine käib",
         "stopped": "Kontroll peatus"
       },
+      "upload": {
+        "going": "Laaditakse üles",
+        "done": "{what} üles laaditud",
+        "stopped": "Üleslaadimine peatus"
+      },
       "paused": "Peatatud",
       "waiting": "Ootab",
       "took": "{what} ajaga {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Laadi üles",
-    "dropHere": "Lohista failid siia",
-    "orClick": "või klõpsa nende valimiseks",
-    "target": "Sihtkoht",
-    "targetTip": "Üleslaaditud failid lähevad aktiivses paneelis avatud kausta. Sama nimega failide kohta küsib CannonCommander enne.",
-    "queue": "Järjekord",
-    "queueTip": "Suured failid laaditakse üles 10 MB tükkidena. Kui ühendus katkeb, jätkub üleslaadimine viimasest valmis tükist, ka pärast lehe uuesti laadimist, kui valid faili uuesti.",
-    "pauseAll": "Peata kõik",
-    "resumeAll": "Jätka kõiki",
-    "clear": "Eemalda valmis",
-    "progress": "{done}/{all} valmis",
+    "head": "Laadi failid kausta {folder}",
+    "dropSub": "Lohista need sellesse aknasse või vali need",
+    "retryHint": {
+      "one": "Üks fail ei jõudnud kohale. Uuesti proovides jätkub see sealt, kus see pooleli jäi.",
+      "other": "{n} faili ei jõudnud kohale. Uuesti proovides jätkuvad need sealt, kus need pooleli jäid."
+    },
+    "device": "See seade",
     "bytes": "{done}/{total}",
     "files": {
       "one": "{n} fail",
       "other": "{n} faili"
     },
-    "nothing": "Järjekord on veel tühi",
     "pause": "Peata",
     "resume": "Jätka",
     "cancel": "Katkesta",
@@ -3703,7 +3704,6 @@
       "cancelled": "katkestatud",
       "failed": "ebaõnnestus"
     },
-    "keepsRunning": "Jätkub ka siis, kui akna sulged",
     "pickFolder": "Vali kaust",
     "pickFiles": "Vali failid",
     "notHere": "Sellesse kausta ei saa midagi üles laadida",

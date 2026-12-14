@@ -2368,6 +2368,11 @@
         "going": "Comprobando",
         "stopped": "Comprobación detida"
       },
+      "upload": {
+        "going": "Subindo",
+        "done": "{what} subido",
+        "stopped": "Subida detida"
+      },
       "paused": "En pausa",
       "waiting": "Agardando",
       "took": "{what} en {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Subir",
-    "dropHere": "Arrastra os ficheiros aquí",
-    "orClick": "ou fai clic para escollelos",
-    "target": "Destino",
-    "targetTip": "Os ficheiros subidos van ao cartafol aberto no panel activo. Se hai ficheiros co mesmo nome, CannonCommander pregunta antes.",
-    "queue": "Cola",
-    "queueTip": "Os ficheiros grandes soben en anacos de 10 MB. Se se corta a conexión, a subida continúa desde o último anaco rematado, mesmo despois de recargar a páxina, en canto volvas escoller o ficheiro.",
-    "pauseAll": "Pausar todo",
-    "resumeAll": "Continuar todo",
-    "clear": "Quitar os rematados",
-    "progress": "{done} de {all} feitos",
+    "head": "Subir ficheiros a {folder}",
+    "dropSub": "Arrástraos a esta xanela ou escólleos",
+    "retryHint": {
+      "one": "Un ficheiro non chegou. Ao tentalo de novo, segue onde quedou.",
+      "other": "{n} ficheiros non chegaron. Ao tentalo de novo, seguen onde quedaron."
+    },
+    "device": "Este dispositivo",
     "bytes": "{done} de {total}",
     "files": {
       "one": "1 ficheiro",
       "other": "{n} ficheiros"
     },
-    "nothing": "Aínda non hai nada na cola",
     "pause": "Pausar",
     "resume": "Continuar",
     "cancel": "Cancelar",
@@ -3703,7 +3704,6 @@
       "cancelled": "cancelado",
       "failed": "fallou"
     },
-    "keepsRunning": "Segue aínda que peches a xanela",
     "pickFolder": "Escoller un cartafol",
     "pickFiles": "Escoller ficheiros",
     "notHere": "Non se pode subir nada a este cartafol",

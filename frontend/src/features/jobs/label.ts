@@ -18,8 +18,11 @@ type Labelled = Pick<Job, 'kind' | 'name' | 'count' | 'dest'>;
 // Features name the kinds of job they start themselves; what is the one name or the count the default label shows.
 export const kindLabels: Record<string, (j: Labelled, what: string) => string> = {};
 
+// The one name, or how many: uploads count files, the rest objects.
+const whatOf = (j: Labelled) => (j.count === 1 ? j.name : j.kind === 'upload' ? plural(j.count, 'jobs.files') : objects(j.count));
+
 export function jobLabel(j: Labelled) {
-  const what = j.count === 1 ? j.name : j.kind === 'upload' ? plural(j.count, 'jobs.files') : objects(j.count);
+  const what = whatOf(j);
   if (kindLabels[j.kind]) return kindLabels[j.kind]!(j, what);
   const dev = j.dest?.replace(/^\/mnt\//, '');
   const to = j.kind === 'gather' || j.kind === 'scatter' ? diskName(dev) : placeName(j.dest);
@@ -32,7 +35,7 @@ const PHASES: Partial<Record<Job['state'], 'running' | 'done' | 'failed'>> = { r
 export const phaseOf = (j: Job) => PHASES[j.state] ?? 'paused';
 // The headline of a window that shows a job, by its kind: going, done with what it did, or stopped.
 export function headOf(j: Job) {
-  if (j.state === 'done') return t(`jobs.route.${j.kind}.done`, { what: j.count === 1 ? j.name : objects(j.count) });
+  if (j.state === 'done') return t(`jobs.route.${j.kind}.done`, { what: whatOf(j) });
   if (phaseOf(j) === 'failed') return t(`jobs.route.${j.kind}.stopped`);
   if (j.state === 'running') return t(`jobs.route.${j.kind}.going`);
   return j.state === 'paused' ? t('jobs.route.paused') : t('jobs.route.waiting');

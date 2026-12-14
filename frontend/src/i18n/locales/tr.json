@@ -2368,6 +2368,11 @@
         "going": "Denetleniyor",
         "stopped": "Denetim durdu"
       },
+      "upload": {
+        "going": "Yükleniyor",
+        "done": "{what} yüklendi",
+        "stopped": "Yükleme durdu"
+      },
       "paused": "Duraklatıldı",
       "waiting": "Bekliyor",
       "took": "{what}, {took} içinde"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Yükle",
-    "dropHere": "Dosyaları buraya sürükle",
-    "orClick": "ya da seçmek için tıkla",
-    "target": "Hedef",
-    "targetTip": "Yüklenen dosyalar etkin panelde açık olan klasöre gider. Aynı adlı dosyalar için CannonCommander önce sorar.",
-    "queue": "Kuyruk",
-    "queueTip": "Büyük dosyalar 10 MB'lık parçalar halinde yüklenir. Bağlantı koparsa yükleme son biten parçadan devam eder, sayfa yenilendikten sonra bile, dosyayı yeniden seçtiğin anda.",
-    "pauseAll": "Tümünü duraklat",
-    "resumeAll": "Tümünü sürdür",
-    "clear": "Bitenleri kaldır",
-    "progress": "{done} / {all} bitti",
+    "head": "Dosyaları {folder} klasörüne yükle",
+    "dropSub": "Bu pencereye sürükle ya da seç",
+    "retryHint": {
+      "one": "Bir dosya ulaşmadı. Yeniden denediğinde kaldığı yerden devam eder.",
+      "other": "{n} dosya ulaşmadı. Yeniden denediğinde kaldıkları yerden devam eder."
+    },
+    "device": "Bu cihaz",
     "bytes": "{done} / {total}",
     "files": {
       "one": "1 dosya",
       "other": "{n} dosya"
     },
-    "nothing": "Kuyrukta henüz bir şey yok",
     "pause": "Duraklat",
     "resume": "Sürdür",
     "cancel": "İptal",
@@ -3703,7 +3704,6 @@
       "cancelled": "iptal edildi",
       "failed": "başarısız"
     },
-    "keepsRunning": "Pencereyi kapatsan da çalışmaya devam eder",
     "pickFolder": "Klasör seç",
     "pickFiles": "Dosya seç",
     "notHere": "Bu klasöre hiçbir şey yüklenemez",

@@ -2293,6 +2293,11 @@
         "going": "Đang kiểm tra",
         "stopped": "Đã dừng kiểm tra"
       },
+      "upload": {
+        "going": "Đang tải lên",
+        "done": "Đã tải lên {what}",
+        "stopped": "Đã dừng tải lên"
+      },
       "paused": "Tạm dừng",
       "waiting": "Đang chờ",
       "took": "{what} trong {took}"
@@ -3551,21 +3556,16 @@
   },
   "upload": {
     "title": "Tải lên",
-    "dropHere": "Kéo tệp vào đây",
-    "orClick": "hoặc nhấp để chọn",
-    "target": "Đích",
-    "targetTip": "Tệp tải lên sẽ vào thư mục đang mở trong khung hiện hoạt. Với tệp trùng tên, CannonCommander sẽ hỏi trước.",
-    "queue": "Hàng chờ",
-    "queueTip": "Tệp lớn được tải lên theo từng phần 10 MB. Nếu mất kết nối, việc tải lên tiếp tục từ phần cuối đã xong, kể cả sau khi tải lại trang, ngay khi bạn chọn lại tệp.",
-    "pauseAll": "Tạm dừng tất cả",
-    "resumeAll": "Tiếp tục tất cả",
-    "clear": "Bỏ mục đã xong",
-    "progress": "Xong {done} / {all}",
+    "head": "Tải tệp lên {folder}",
+    "dropSub": "Kéo chúng vào cửa sổ này hoặc chọn",
+    "retryHint": {
+      "other": "{n} tệp chưa tới nơi. Khi thử lại, việc tải lên sẽ tiếp tục từ chỗ đã dừng."
+    },
+    "device": "Thiết bị này",
     "bytes": "{done} / {total}",
     "files": {
       "other": "{n} tệp"
     },
-    "nothing": "Hàng chờ chưa có gì",
     "pause": "Tạm dừng",
     "resume": "Tiếp tục",
     "cancel": "Hủy",
@@ -3577,7 +3577,6 @@
       "cancelled": "đã hủy",
       "failed": "thất bại"
     },
-    "keepsRunning": "Vẫn chạy tiếp khi bạn đóng cửa sổ",
     "pickFolder": "Chọn thư mục",
     "pickFiles": "Chọn tệp",
     "notHere": "Không thể tải gì lên thư mục này",

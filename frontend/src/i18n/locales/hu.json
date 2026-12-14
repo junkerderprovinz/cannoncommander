@@ -2368,6 +2368,11 @@
         "going": "Ellenőrzés folyamatban",
         "stopped": "Az ellenőrzés leállt"
       },
+      "upload": {
+        "going": "Feltöltés folyamatban",
+        "done": "{what} feltöltve",
+        "stopped": "A feltöltés leállt"
+      },
       "paused": "Szüneteltetve",
       "waiting": "Várakozik",
       "took": "{what}, {took} alatt"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Feltöltés",
-    "dropHere": "Húzza ide a fájlokat",
-    "orClick": "vagy kattintson a kiválasztásukhoz",
-    "target": "Cél",
-    "targetTip": "A feltöltött fájlok az aktív ablakban nyitott mappába kerülnek. Az azonos nevű fájlokra a CannonCommander előbb rákérdez.",
-    "queue": "Várólista",
-    "queueTip": "A nagy fájlok 10 MB-os darabokban mennek fel. Ha megszakad a kapcsolat, a feltöltés az utolsó kész darabnál folytatódik, az oldal újratöltése után is, amint újra kiválasztja a fájlt.",
-    "pauseAll": "Összes szüneteltetése",
-    "resumeAll": "Összes folytatása",
-    "clear": "Készek eltávolítása",
-    "progress": "{done} / {all} kész",
+    "head": "Fájlok feltöltése ide: {folder}",
+    "dropSub": "Húzd őket ebbe az ablakba, vagy válaszd ki őket",
+    "retryHint": {
+      "one": "Egy fájl nem érkezett meg. Újrapróbáláskor ott folytatódik, ahol abbamaradt.",
+      "other": "{n} fájl nem érkezett meg. Újrapróbáláskor ott folytatódnak, ahol abbamaradtak."
+    },
+    "device": "Ez az eszköz",
     "bytes": "{done} / {total}",
     "files": {
       "one": "1 fájl",
       "other": "{n} fájl"
     },
-    "nothing": "Még nincs semmi a várólistán",
     "pause": "Szünet",
     "resume": "Folytatás",
     "cancel": "Mégse",
@@ -3703,7 +3704,6 @@
       "cancelled": "megszakítva",
       "failed": "sikertelen"
     },
-    "keepsRunning": "Tovább fut, akkor is, ha bezárja az ablakot",
     "pickFolder": "Mappa kiválasztása",
     "pickFiles": "Fájlok kiválasztása",
     "notHere": "Ebbe a mappába nem lehet feltölteni",

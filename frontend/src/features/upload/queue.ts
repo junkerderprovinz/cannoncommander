@@ -55,7 +55,7 @@ function ensureJob(path: string) {
   Up.job = jobs.addLocal({
     id: `upload-${++batches}`, kind: 'upload', owner: '', state: 'running', position: Number.MAX_SAFE_INTEGER, name: '', count: 0, dest: path,
     totalBytes: 0, doneBytes: 0, totalFiles: 0, doneFiles: 0, rate: 0, left: null, cap: 0, waitForParity: false, failedItems: 0, createdAt: iso(now()),
-  }, { pause: toggleAll, resume: toggleAll, cancel: cancelAll });
+  }, { pause: toggleAll, resume: toggleAll, cancel: cancelAll, retry: retryFailed });
   return Up.job;
 }
 
@@ -95,8 +95,10 @@ function finish(job: Job, items: UpItem[]) {
   const n = items.filter((i) => i.state === 'done').length, failed = items.filter((i) => i.state === 'failed').length;
   Object.assign(job, { state: failed && !n ? 'failed' : 'done', rate: 0, left: null, failedItems: failed, finishedAt: iso(now()) });
   useJobs().localChanged(job, was);
+  // An open upload window says itself how it went.
+  if (Up.shown) return;
   const path = items[0]?.path || '/';
-  if (n) toast(t('upload.done', { what: plural(n, 'upload.files'), path }), 'ok', Up.shown ? undefined : { label: t('upload.go'), run: () => { usePanels().go(path); } });
+  if (n) toast(t('upload.done', { what: plural(n, 'upload.files'), path }), 'ok', { label: t('upload.go'), run: () => { usePanels().go(path); } });
   if (failed) toast(plural(failed, 'upload.failed'), 'fault');
 }
 
@@ -188,5 +190,11 @@ function cancelAll() {
   useJobs().localChanged(job, was);
 }
 
-export const pausedAll = () => Up.job?.state === 'paused';
-export const clearDone = () => { Up.items = Up.items.filter((i) => OPEN.includes(i.state)); };
+// Sends the files that failed once more; each picks up at the last chunk the server kept.
+export function retryFailed() {
+  const job = Up.job;
+  if (!job) return;
+  ofJob().filter((i) => i.state === 'failed').forEach((i) => { i.state = 'waiting'; });
+  Object.assign(job, { state: 'running', failedItems: 0, finishedAt: undefined });
+  tick();
+}

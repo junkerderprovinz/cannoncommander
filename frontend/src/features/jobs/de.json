@@ -80,6 +80,7 @@
     "testArchive": { "going": "Wird getestet", "stopped": "Test abgebrochen" },
     "checksum": { "going": "Prüfsummen werden berechnet", "stopped": "Berechnen abgebrochen" },
     "verify": { "going": "Wird geprüft", "stopped": "Prüfen abgebrochen" },
+    "upload": { "going": "Wird hochgeladen", "done": "{what} hochgeladen", "stopped": "Hochladen abgebrochen" },
     "paused": "Angehalten",
     "waiting": "Wartet",
     "took": "{what} in {took}"

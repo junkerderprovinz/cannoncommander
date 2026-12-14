@@ -2368,6 +2368,11 @@
         "going": "Tarkistetaan",
         "stopped": "Tarkistus keskeytyi"
       },
+      "upload": {
+        "going": "Ladataan palvelimelle",
+        "done": "{what} ladattu palvelimelle",
+        "stopped": "Lataus palvelimelle keskeytyi"
+      },
       "paused": "Keskeytetty",
       "waiting": "Odottaa",
       "took": "{what} ajassa {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Lataa palvelimelle",
-    "dropHere": "Vedä tiedostot tähän",
-    "orClick": "tai valitse ne napsauttamalla",
-    "target": "Kohde",
-    "targetTip": "Ladatut tiedostot menevät aktiivisessa paneelissa auki olevaan kansioon. Samannimisistä tiedostoista CannonCommander kysyy ensin.",
-    "queue": "Jono",
-    "queueTip": "Suuret tiedostot lähetetään 10 MB:n paloina. Jos yhteys katkeaa, lataus jatkuu viimeisestä valmiista palasta, myös sivun uudelleenlatauksen jälkeen, kun valitset tiedoston uudelleen.",
-    "pauseAll": "Keskeytä kaikki",
-    "resumeAll": "Jatka kaikkia",
-    "clear": "Poista valmiit",
-    "progress": "{done}/{all} valmiina",
+    "head": "Lataa tiedostot kansioon {folder}",
+    "dropSub": "Vedä ne tähän ikkunaan tai valitse ne",
+    "retryHint": {
+      "one": "Yksi tiedosto ei tullut perille. Uusi yritys jatkaa siitä, mihin se jäi.",
+      "other": "{n} tiedostoa ei tullut perille. Uusi yritys jatkaa siitä, mihin ne jäivät."
+    },
+    "device": "Tämä laite",
     "bytes": "{done}/{total}",
     "files": {
       "one": "{n} tiedosto",
       "other": "{n} tiedostoa"
     },
-    "nothing": "Jono on vielä tyhjä",
     "pause": "Keskeytä",
     "resume": "Jatka",
     "cancel": "Peruuta",
@@ -3703,7 +3704,6 @@
       "cancelled": "peruttu",
       "failed": "epäonnistui"
     },
-    "keepsRunning": "Jatkuu, vaikka suljet ikkunan",
     "pickFolder": "Valitse kansio",
     "pickFiles": "Valitse tiedostot",
     "notHere": "Tähän kansioon ei voi ladata mitään",

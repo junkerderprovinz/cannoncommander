@@ -2368,6 +2368,11 @@
         "going": "Kontrollerer",
         "stopped": "Kontroll stoppet"
       },
+      "upload": {
+        "going": "Laster opp",
+        "done": "{what} lastet opp",
+        "stopped": "Opplasting stoppet"
+      },
       "paused": "Satt på pause",
       "waiting": "Venter",
       "took": "{what} på {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Last opp",
-    "dropHere": "Dra filer hit",
-    "orClick": "eller klikk for å velge dem",
-    "target": "Mål",
-    "targetTip": "Opplastede filer havner i mappen som er åpen i det aktive panelet. CannonCommander spør først om filer med samme navn.",
-    "queue": "Kø",
-    "queueTip": "Store filer lastes opp i biter på 10 MB. Hvis tilkoblingen brytes, fortsetter opplastingen fra den siste ferdige biten, også etter at siden er lastet inn på nytt, så snart du velger filen igjen.",
-    "pauseAll": "Sett alle på pause",
-    "resumeAll": "Fortsett alle",
-    "clear": "Fjern ferdige",
-    "progress": "{done} av {all} ferdig",
+    "head": "Last opp filer til {folder}",
+    "dropSub": "Dra dem inn i dette vinduet eller velg dem",
+    "retryHint": {
+      "one": "Én fil kom ikke fram. Prøver du igjen, fortsetter den der den stoppet.",
+      "other": "{n} filer kom ikke fram. Prøver du igjen, fortsetter de der de stoppet."
+    },
+    "device": "Denne enheten",
     "bytes": "{done} av {total}",
     "files": {
       "one": "{n} fil",
       "other": "{n} filer"
     },
-    "nothing": "Ingenting i køen ennå",
     "pause": "Pause",
     "resume": "Fortsett",
     "cancel": "Avbryt",
@@ -3703,7 +3704,6 @@
       "cancelled": "avbrutt",
       "failed": "mislyktes"
     },
-    "keepsRunning": "Fortsetter også når du lukker vinduet",
     "pickFolder": "Velg mappe",
     "pickFiles": "Velg filer",
     "notHere": "Ingenting kan lastes opp til denne mappen",

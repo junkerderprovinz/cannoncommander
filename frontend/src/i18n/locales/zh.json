@@ -2293,6 +2293,11 @@
         "going": "正在校验",
         "stopped": "校验已停止"
       },
+      "upload": {
+        "going": "正在上传",
+        "done": "已上传 {what}",
+        "stopped": "上传已停止"
+      },
       "paused": "已暂停",
       "waiting": "等待中",
       "took": "{what}，用时 {took}"
@@ -3551,21 +3556,16 @@
   },
   "upload": {
     "title": "上传",
-    "dropHere": "把文件拖到这里",
-    "orClick": "或点击选择文件",
-    "target": "目标",
-    "targetTip": "上传的文件会放进当前面板中打开的文件夹。遇到同名文件时，CannonCommander 会先询问。",
-    "queue": "队列",
-    "queueTip": "大文件按每块 10 MB 分块上传。连接中断时，上传会从最后完成的那一块继续，即使刷新了页面也可以，只要你再次选择该文件。",
-    "pauseAll": "全部暂停",
-    "resumeAll": "全部继续",
-    "clear": "清除已完成",
-    "progress": "已完成 {done} / {all}",
+    "head": "上传文件到 {folder}",
+    "dropSub": "拖到这个窗口里，或选择文件",
+    "retryHint": {
+      "other": "有 {n} 个文件没有传到。重试时会从中断的地方继续。"
+    },
+    "device": "此设备",
     "bytes": "{done} / {total}",
     "files": {
       "other": "{n} 个文件"
     },
-    "nothing": "队列中还没有内容",
     "pause": "暂停",
     "resume": "继续",
     "cancel": "取消",
@@ -3577,7 +3577,6 @@
       "cancelled": "已取消",
       "failed": "失败"
     },
-    "keepsRunning": "即使关闭窗口也会继续运行",
     "pickFolder": "选择文件夹",
     "pickFiles": "选择文件",
     "notHere": "无法上传到此文件夹",

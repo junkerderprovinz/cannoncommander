@@ -2443,6 +2443,11 @@
         "going": "Vérification en cours",
         "stopped": "Vérification interrompue"
       },
+      "upload": {
+        "going": "Envoi en cours",
+        "done": "{what} envoyé",
+        "stopped": "Envoi interrompu"
+      },
       "paused": "En pause",
       "waiting": "En attente",
       "took": "{what} en {took}"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Envoyer",
-    "dropHere": "Faites glisser des fichiers ici",
-    "orClick": "ou cliquez pour les choisir",
-    "target": "Destination",
-    "targetTip": "Les fichiers envoyés arrivent dans le dossier ouvert dans le panneau actif. Pour les fichiers de même nom, CannonCommander demande d'abord.",
-    "queue": "File d'attente",
-    "queueTip": "Les gros fichiers partent en morceaux de 10 MB. Si la connexion coupe, l'envoi reprend au dernier morceau terminé, même après un rechargement de la page, dès que vous choisissez de nouveau le fichier.",
-    "pauseAll": "Tout mettre en pause",
-    "resumeAll": "Tout reprendre",
-    "clear": "Retirer les terminés",
-    "progress": "{done} sur {all} terminés",
+    "head": "Envoyer des fichiers dans {folder}",
+    "dropSub": "Glisse-les dans cette fenêtre ou choisis-les",
+    "retryHint": {
+      "one": "{n} fichier n'est pas arrivé. En réessayant, l'envoi reprend là où il s'est arrêté.",
+      "many": "{n} fichiers ne sont pas arrivés. En réessayant, l'envoi reprend là où il s'est arrêté.",
+      "other": "{n} fichiers ne sont pas arrivés. En réessayant, l'envoi reprend là où il s'est arrêté."
+    },
+    "device": "Cet appareil",
     "bytes": "{done} sur {total}",
     "files": {
       "one": "{n} fichier",
       "many": "{n} fichiers",
       "other": "{n} fichiers"
     },
-    "nothing": "Rien dans la file d'attente pour l'instant",
     "pause": "Mettre en pause",
     "resume": "Reprendre",
     "cancel": "Annuler",
@@ -3829,7 +3831,6 @@
       "cancelled": "annulé",
       "failed": "échoué"
     },
-    "keepsRunning": "Continue même si vous fermez la fenêtre",
     "pickFolder": "Choisir un dossier",
     "pickFiles": "Choisir des fichiers",
     "notHere": "Impossible d'envoyer quoi que ce soit dans ce dossier",

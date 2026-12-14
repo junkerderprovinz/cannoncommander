@@ -80,6 +80,7 @@
     "testArchive": { "going": "Testing", "stopped": "Test stopped" },
     "checksum": { "going": "Calculating checksums", "stopped": "Calculation stopped" },
     "verify": { "going": "Checking", "stopped": "Check stopped" },
+    "upload": { "going": "Uploading", "done": "{what} uploaded", "stopped": "Upload stopped" },
     "paused": "Paused",
     "waiting": "Waiting",
     "took": "{what} in {took}"

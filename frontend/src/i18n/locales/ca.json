@@ -2443,6 +2443,11 @@
         "going": "Comprovant",
         "stopped": "Comprovació aturada"
       },
+      "upload": {
+        "going": "Pujant",
+        "done": "{what} pujat",
+        "stopped": "Pujada aturada"
+      },
       "paused": "En pausa",
       "waiting": "En espera",
       "took": "{what} en {took}"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Puja",
-    "dropHere": "Arrossegueu fitxers aquí",
-    "orClick": "o feu clic per triar-los",
-    "target": "Destinació",
-    "targetTip": "Els fitxers pujats van a la carpeta oberta al panell actiu. Per als fitxers amb el mateix nom, el CannonCommander pregunta abans.",
-    "queue": "Cua",
-    "queueTip": "Els fitxers grans es pugen en trossos de 10 MB. Si la connexió es talla, la pujada continua des de l'últim tros acabat, fins i tot després de recarregar la pàgina, tan bon punt torneu a triar el fitxer.",
-    "pauseAll": "Posa-ho tot en pausa",
-    "resumeAll": "Reprèn-ho tot",
-    "clear": "Elimina els acabats",
-    "progress": "{done} de {all} acabats",
+    "head": "Puja fitxers a {folder}",
+    "dropSub": "Arrossega'ls a aquesta finestra o tria'ls",
+    "retryHint": {
+      "one": "Un fitxer no ha arribat. Si ho tornes a provar, continuarà on es va aturar.",
+      "many": "{n} fitxers no han arribat. Si ho tornes a provar, continuaran on es van aturar.",
+      "other": "{n} fitxers no han arribat. Si ho tornes a provar, continuaran on es van aturar."
+    },
+    "device": "Aquest dispositiu",
     "bytes": "{done} de {total}",
     "files": {
       "one": "1 fitxer",
       "many": "{n} fitxers",
       "other": "{n} fitxers"
     },
-    "nothing": "Encara no hi ha res a la cua",
     "pause": "Pausa",
     "resume": "Reprèn",
     "cancel": "Cancel·la",
@@ -3829,7 +3831,6 @@
       "cancelled": "cancel·lat",
       "failed": "fallit"
     },
-    "keepsRunning": "Continua encara que tanqueu la finestra",
     "pickFolder": "Tria una carpeta",
     "pickFiles": "Tria fitxers",
     "notHere": "No es pot pujar res a aquesta carpeta",

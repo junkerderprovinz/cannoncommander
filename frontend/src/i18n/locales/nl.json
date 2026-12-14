@@ -2368,6 +2368,11 @@
         "going": "Bezig met controleren",
         "stopped": "Controle gestopt"
       },
+      "upload": {
+        "going": "Bezig met uploaden",
+        "done": "{what} geüpload",
+        "stopped": "Uploaden gestopt"
+      },
       "paused": "Gepauzeerd",
       "waiting": "Wacht",
       "took": "{what} in {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Uploaden",
-    "dropHere": "Sleep bestanden hierheen",
-    "orClick": "of klik om ze te kiezen",
-    "target": "Doel",
-    "targetTip": "Geüploade bestanden komen in de map die in het actieve paneel open is. Bij bestanden met dezelfde naam vraagt CannonCommander het eerst.",
-    "queue": "Wachtrij",
-    "queueTip": "Grote bestanden gaan in stukken van 10 MB omhoog. Valt de verbinding weg, dan gaat de upload verder bij het laatste voltooide stuk, ook na het herladen van de pagina, zodra je het bestand opnieuw kiest.",
-    "pauseAll": "Alles pauzeren",
-    "resumeAll": "Alles hervatten",
-    "clear": "Voltooide verwijderen",
-    "progress": "{done} van {all} klaar",
+    "head": "Bestanden uploaden naar {folder}",
+    "dropSub": "Sleep ze naar dit venster of kies ze",
+    "retryHint": {
+      "one": "Eén bestand is niet aangekomen. Opnieuw proberen gaat verder waar het bleef steken.",
+      "other": "{n} bestanden zijn niet aangekomen. Opnieuw proberen gaat verder waar ze bleven steken."
+    },
+    "device": "Dit apparaat",
     "bytes": "{done} van {total}",
     "files": {
       "one": "1 bestand",
       "other": "{n} bestanden"
     },
-    "nothing": "Nog niets in de wachtrij",
     "pause": "Pauzeren",
     "resume": "Hervatten",
     "cancel": "Annuleren",
@@ -3703,7 +3704,6 @@
       "cancelled": "afgebroken",
       "failed": "mislukt"
     },
-    "keepsRunning": "Loopt door, ook als je het venster sluit",
     "pickFolder": "Map kiezen",
     "pickFiles": "Bestanden kiezen",
     "notHere": "In deze map kan niets worden geüpload",

@@ -2443,6 +2443,11 @@
         "going": "Pārbauda",
         "stopped": "Pārbaude apturēta"
       },
+      "upload": {
+        "going": "Augšupielādē",
+        "done": "{what} augšupielādēts",
+        "stopped": "Augšupielāde apturēta"
+      },
       "paused": "Pauzēts",
       "waiting": "Gaida",
       "took": "{what} {took} laikā"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Augšupielādēt",
-    "dropHere": "Velc failus šeit",
-    "orClick": "vai noklikšķini, lai tos izvēlētos",
-    "target": "Galamērķis",
-    "targetTip": "Augšupielādētie faili nonāk mapē, kas atvērta aktīvajā panelī. Par vienāda nosaukuma failiem CannonCommander vispirms pajautā.",
-    "queue": "Rinda",
-    "queueTip": "Lieli faili tiek augšupielādēti pa 10 MB gabaliem. Ja savienojums pārtrūkst, augšupielāde turpinās no pēdējā pabeigtā gabala, arī pēc lapas pārlādes, tiklīdz atkal izvēlies failu.",
-    "pauseAll": "Pauzēt visus",
-    "resumeAll": "Turpināt visus",
-    "clear": "Noņemt pabeigtos",
-    "progress": "Pabeigti {done} no {all}",
+    "head": "Augšupielādēt failus mapē {folder}",
+    "dropSub": "Ievelc tos šajā logā vai izvēlies",
+    "retryHint": {
+      "zero": "{n} failu nenonāca galā. Mēģinot vēlreiz, augšupielāde turpinās no vietas, kur apstājās.",
+      "one": "{n} fails nenonāca galā. Mēģinot vēlreiz, augšupielāde turpinās no vietas, kur apstājās.",
+      "other": "{n} faili nenonāca galā. Mēģinot vēlreiz, augšupielāde turpinās no vietas, kur apstājās."
+    },
+    "device": "Šī ierīce",
     "bytes": "{done} no {total}",
     "files": {
       "zero": "{n} failu",
       "one": "{n} fails",
       "other": "{n} faili"
     },
-    "nothing": "Rindā vēl nekā nav",
     "pause": "Pauzēt",
     "resume": "Turpināt",
     "cancel": "Atcelt",
@@ -3829,7 +3831,6 @@
       "cancelled": "atcelts",
       "failed": "neizdevās"
     },
-    "keepsRunning": "Turpinās, arī ja aizver logu",
     "pickFolder": "Izvēlēties mapi",
     "pickFiles": "Izvēlēties failus",
     "notHere": "Šajā mapē neko nevar augšupielādēt",

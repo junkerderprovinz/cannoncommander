@@ -2443,6 +2443,11 @@
         "going": "Comprobando",
         "stopped": "Comprobación detenida"
       },
+      "upload": {
+        "going": "Subiendo",
+        "done": "{what} subido",
+        "stopped": "Subida detenida"
+      },
       "paused": "En pausa",
       "waiting": "En espera",
       "took": "{what} en {took}"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Subir",
-    "dropHere": "Arrastra archivos aquí",
-    "orClick": "o haz clic para elegirlos",
-    "target": "Destino",
-    "targetTip": "Los archivos subidos van a la carpeta abierta en el panel activo. Si hay archivos con el mismo nombre, CannonCommander pregunta antes.",
-    "queue": "Cola",
-    "queueTip": "Los archivos grandes se suben en trozos de 10 MB. Si se corta la conexión, la subida sigue desde el último trozo terminado, incluso tras recargar la página, en cuanto vuelvas a elegir el archivo.",
-    "pauseAll": "Pausar todo",
-    "resumeAll": "Reanudar todo",
-    "clear": "Quitar los terminados",
-    "progress": "{done} de {all} terminados",
+    "head": "Subir archivos a {folder}",
+    "dropSub": "Arrástralos a esta ventana o elígelos",
+    "retryHint": {
+      "one": "Un archivo no llegó. Al reintentar, sigue donde se quedó.",
+      "many": "{n} archivos no llegaron. Al reintentar, siguen donde se quedaron.",
+      "other": "{n} archivos no llegaron. Al reintentar, siguen donde se quedaron."
+    },
+    "device": "Este dispositivo",
     "bytes": "{done} de {total}",
     "files": {
       "one": "1 archivo",
       "many": "{n} archivos",
       "other": "{n} archivos"
     },
-    "nothing": "Todavía no hay nada en la cola",
     "pause": "Pausar",
     "resume": "Reanudar",
     "cancel": "Cancelar",
@@ -3829,7 +3831,6 @@
       "cancelled": "cancelado",
       "failed": "fallido"
     },
-    "keepsRunning": "Sigue aunque cierres la ventana",
     "pickFolder": "Elegir carpeta",
     "pickFiles": "Elegir archivos",
     "notHere": "No se puede subir nada a esta carpeta",

@@ -2368,6 +2368,11 @@
         "going": "Kontrollerar",
         "stopped": "Kontrollen stoppades"
       },
+      "upload": {
+        "going": "Laddar upp",
+        "done": "{what} uppladdat",
+        "stopped": "Uppladdningen stoppades"
+      },
       "paused": "Pausat",
       "waiting": "Väntar",
       "took": "{what} på {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Ladda upp",
-    "dropHere": "Dra filer hit",
-    "orClick": "eller klicka för att välja dem",
-    "target": "Mål",
-    "targetTip": "Uppladdade filer hamnar i mappen som är öppen i den aktiva panelen. CannonCommander frågar först om filer med samma namn.",
-    "queue": "Kö",
-    "queueTip": "Stora filer laddas upp i bitar om 10 MB. Om anslutningen bryts fortsätter uppladdningen från den senast färdiga biten, även efter att sidan laddats om, så snart du väljer filen igen.",
-    "pauseAll": "Pausa alla",
-    "resumeAll": "Återuppta alla",
-    "clear": "Ta bort klara",
-    "progress": "{done} av {all} klara",
+    "head": "Ladda upp filer till {folder}",
+    "dropSub": "Dra in dem i det här fönstret eller välj dem",
+    "retryHint": {
+      "one": "En fil kom inte fram. Försöker du igen fortsätter den där den stannade.",
+      "other": "{n} filer kom inte fram. Försöker du igen fortsätter de där de stannade."
+    },
+    "device": "Den här enheten",
     "bytes": "{done} av {total}",
     "files": {
       "one": "{n} fil",
       "other": "{n} filer"
     },
-    "nothing": "Inget i kön än",
     "pause": "Pausa",
     "resume": "Återuppta",
     "cancel": "Avbryt",
@@ -3703,7 +3704,6 @@
       "cancelled": "avbruten",
       "failed": "misslyckades"
     },
-    "keepsRunning": "Fortsätter även när du stänger fönstret",
     "pickFolder": "Välj mapp",
     "pickFiles": "Välj filer",
     "notHere": "Inget kan laddas upp till den här mappen",

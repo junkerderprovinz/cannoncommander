@@ -2518,6 +2518,11 @@
         "going": "Kontroluje se",
         "stopped": "Kontrola zastavena"
       },
+      "upload": {
+        "going": "Nahrává se",
+        "done": "{what} nahráno",
+        "stopped": "Nahrávání zastaveno"
+      },
       "paused": "Pozastaveno",
       "waiting": "Čeká",
       "took": "{what} za {took}"
@@ -3926,16 +3931,15 @@
   },
   "upload": {
     "title": "Nahrát",
-    "dropHere": "Přetáhněte sem soubory",
-    "orClick": "nebo klikněte a vyberte je",
-    "target": "Cíl",
-    "targetTip": "Nahrané soubory přijdou do složky otevřené v aktivním okně. Na soubory se stejným názvem se CannonCommander nejdřív zeptá.",
-    "queue": "Fronta",
-    "queueTip": "Velké soubory se nahrávají po kouscích o 10 MB. Když se spojení přeruší, nahrávání naváže u posledního hotového kousku, i po novém načtení stránky, jakmile soubor znovu vyberete.",
-    "pauseAll": "Pozastavit vše",
-    "resumeAll": "Pokračovat ve všem",
-    "clear": "Odebrat hotové",
-    "progress": "Hotovo {done} z {all}",
+    "head": "Nahrát soubory do {folder}",
+    "dropSub": "Přetáhni je do tohoto okna nebo je vyber",
+    "retryHint": {
+      "one": "Jeden soubor nedorazil. Opakování naváže tam, kde se zastavil.",
+      "few": "{n} soubory nedorazily. Opakování naváže tam, kde se zastavily.",
+      "many": "{n} souboru nedorazilo. Opakování naváže tam, kde se zastavily.",
+      "other": "{n} souborů nedorazilo. Opakování naváže tam, kde se zastavily."
+    },
+    "device": "Toto zařízení",
     "bytes": "{done} z {total}",
     "files": {
       "one": "1 soubor",
@@ -3943,7 +3947,6 @@
       "many": "{n} souboru",
       "other": "{n} souborů"
     },
-    "nothing": "Ve frontě zatím nic není",
     "pause": "Pozastavit",
     "resume": "Pokračovat",
     "cancel": "Zrušit",
@@ -3955,7 +3958,6 @@
       "cancelled": "zrušeno",
       "failed": "selhalo"
     },
-    "keepsRunning": "Běží dál, i když okno zavřete",
     "pickFolder": "Vybrat složku",
     "pickFiles": "Vybrat soubory",
     "notHere": "Do této složky nelze nic nahrát",

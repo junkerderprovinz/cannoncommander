@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Component, createApp, h, nextTick } from 'vue';
 import type { Item } from '@/api/client';
 import { tools } from '@/api/tools';
@@ -11,6 +11,7 @@ import { toasts } from '@/core/toast';
 import { win, winStack } from '@/core/windows';
 import { loadFeatures } from '@/features';
 import { startSync } from '@/features/compare/sync';
+import { Up } from '@/features/upload/queue';
 import { registerFileActions } from '@/files/actions';
 import { setLanguage } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
@@ -354,5 +355,52 @@ describe('the checksum windows', () => {
     const el = await checked('mismatch');
     expect(el.querySelector('.house-head')!.textContent).toBe('Nicht alle Dateien stimmen');
     expect(el.querySelector('.house-break')).not.toBeNull();
+  });
+});
+
+describe('the upload window', () => {
+  const up = (state: 'open' | 'done') => ({ id: 'u1', path: HERE + '/Neu.txt', size: 3, offset: 3, state, rule: 'ask', chunk: 1 });
+  async function uploading(start: () => Promise<never>) {
+    vi.spyOn(ops, 'uploadStart').mockImplementation(start);
+    await run('uploadFiles', [new File(['abc'], 'Neu.txt')], HERE);
+    await settle();
+    return body();
+  }
+  beforeEach(() => {
+    Up.items = [];
+    Up.job = null;
+  });
+  afterEach(() => { while (winStack.length) top().close(); });
+
+  it('shows the way from this device to the folder and asks for files', async () => {
+    run('upload');
+    expect(top().house).toBe('route');
+    const el = await body();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Dateien nach Fotos hochladen');
+    expect(labels()).toEqual(['Schließen', 'Ordner wählen', 'Dateien wählen']);
+  });
+
+  it('follows the upload with the background, a cancel and the pause in its foot', async () => {
+    const el = await uploading(() => new Promise(() => {}));
+    expect(el.querySelector('.house-head')!.textContent).toBe('Wird hochgeladen');
+    expect(el.querySelectorAll('.cu-row')).toHaveLength(1);
+    expect(labels()).toEqual(['Im Hintergrund', 'Abbrechen', 'Anhalten']);
+  });
+
+  it('lands a seal once the files are up and asks for more', async () => {
+    const el = await uploading(async () => up('done') as never);
+    await nextTick();
+    expect(el.querySelector('.house-head')!.textContent).toBe('Neu.txt hochgeladen');
+    expect(el.querySelector('.house-end:last-child [data-part="seal"]')).not.toBeNull();
+    expect(labels()).toEqual(['Schließen', 'Ordner wählen', 'Dateien wählen']);
+    expect(toasts.filter((t) => t.kind === 'ok')).toHaveLength(0);
+  });
+
+  it('sends the files that failed again from its foot', async () => {
+    const el = await uploading(() => Promise.reject(new Error('weg')));
+    expect(labels()).toEqual(['Schließen', 'Wiederholen']);
+    vi.spyOn(ops, 'uploadStart').mockResolvedValue(up('done'));
+    press('Wiederholen');
+    await vi.waitFor(() => expect(el.querySelector('.house-head')!.textContent).toBe('Neu.txt hochgeladen'));
   });
 });

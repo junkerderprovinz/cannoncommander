@@ -2368,6 +2368,11 @@
         "going": "Prófar",
         "stopped": "Prófun stöðvuð"
       },
+      "upload": {
+        "going": "Hleður upp",
+        "done": "{what} hlaðið upp",
+        "stopped": "Upphleðsla stöðvuð"
+      },
       "paused": "Í hléi",
       "waiting": "Bíður",
       "took": "{what} á {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Hlaða upp",
-    "dropHere": "Dragðu skrár hingað",
-    "orClick": "eða smelltu til að velja þær",
-    "target": "Áfangastaður",
-    "targetTip": "Skrár sem hlaðið er upp fara í möppuna sem er opin í virka glugganum. CannonCommander spyr fyrst um skrár með sama heiti.",
-    "queue": "Biðröð",
-    "queueTip": "Stórar skrár eru sendar upp í 10 MB bútum. Ef tengingin rofnar heldur upphleðslan áfram frá síðasta fullbúna bút, líka eftir að síðan er endurhlaðin, um leið og þú velur skrána aftur.",
-    "pauseAll": "Gera hlé á öllu",
-    "resumeAll": "Halda öllu áfram",
-    "clear": "Fjarlægja lokin",
-    "progress": "{done} af {all} lokið",
+    "head": "Hlaða skrám upp í {folder}",
+    "dropSub": "Dragðu þær inn í þennan glugga eða veldu þær",
+    "retryHint": {
+      "one": "{n} skrá komst ekki á leiðarenda. Ef þú reynir aftur heldur hún áfram þar sem hún stoppaði.",
+      "other": "{n} skrár komust ekki á leiðarenda. Ef þú reynir aftur halda þær áfram þar sem þær stoppuðu."
+    },
+    "device": "Þetta tæki",
     "bytes": "{done} af {total}",
     "files": {
       "one": "{n} skrá",
       "other": "{n} skrár"
     },
-    "nothing": "Ekkert í biðröðinni enn",
     "pause": "Gera hlé",
     "resume": "Halda áfram",
     "cancel": "Hætta við",
@@ -3703,7 +3704,6 @@
       "cancelled": "hætt við",
       "failed": "mistókst"
     },
-    "keepsRunning": "Heldur áfram þótt þú lokir glugganum",
     "pickFolder": "Velja möppu",
     "pickFiles": "Velja skrár",
     "notHere": "Ekki er hægt að hlaða neinu upp í þessa möppu",

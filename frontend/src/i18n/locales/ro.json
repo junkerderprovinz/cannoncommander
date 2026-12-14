@@ -2443,6 +2443,11 @@
         "going": "Se verifică",
         "stopped": "Verificarea s-a oprit"
       },
+      "upload": {
+        "going": "Se încarcă",
+        "done": "{what} încărcat",
+        "stopped": "Încărcarea s-a oprit"
+      },
       "paused": "Oprită",
       "waiting": "Așteaptă",
       "took": "{what} în {took}"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Încărcare",
-    "dropHere": "Trage fișierele aici",
-    "orClick": "sau fă clic ca să le alegi",
-    "target": "Destinație",
-    "targetTip": "Fișierele încărcate ajung în dosarul deschis în panoul activ. Pentru fișierele cu același nume, CannonCommander întreabă înainte.",
-    "queue": "Coadă",
-    "queueTip": "Fișierele mari se încarcă în bucăți de 10 MB. Dacă se întrerupe conexiunea, încărcarea reia de la ultima bucată terminată, chiar și după reîncărcarea paginii, imediat ce alegi din nou fișierul.",
-    "pauseAll": "Pune pe pauză tot",
-    "resumeAll": "Continuă tot",
-    "clear": "Elimină cele terminate",
-    "progress": "{done} din {all} gata",
+    "head": "Încarcă fișiere în {folder}",
+    "dropSub": "Trage-le în această fereastră sau alege-le",
+    "retryHint": {
+      "one": "Un fișier nu a ajuns. La reîncercare, continuă de unde s-a oprit.",
+      "few": "{n} fișiere nu au ajuns. La reîncercare, continuă de unde s-au oprit.",
+      "other": "{n} de fișiere nu au ajuns. La reîncercare, continuă de unde s-au oprit."
+    },
+    "device": "Acest dispozitiv",
     "bytes": "{done} din {total}",
     "files": {
       "one": "1 fișier",
       "few": "{n} fișiere",
       "other": "{n} de fișiere"
     },
-    "nothing": "Încă nimic în coadă",
     "pause": "Pauză",
     "resume": "Continuă",
     "cancel": "Anulează",
@@ -3829,7 +3831,6 @@
       "cancelled": "anulat",
       "failed": "eșuat"
     },
-    "keepsRunning": "Continuă chiar dacă închizi fereastra",
     "pickFolder": "Alege un dosar",
     "pickFiles": "Alege fișiere",
     "notHere": "În acest dosar nu se poate încărca nimic",

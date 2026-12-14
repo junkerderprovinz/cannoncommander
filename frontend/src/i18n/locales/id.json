@@ -2293,6 +2293,11 @@
         "going": "Memeriksa",
         "stopped": "Pemeriksaan dihentikan"
       },
+      "upload": {
+        "going": "Mengunggah",
+        "done": "{what} diunggah",
+        "stopped": "Pengunggahan dihentikan"
+      },
       "paused": "Dijeda",
       "waiting": "Menunggu",
       "took": "{what} dalam {took}"
@@ -3551,21 +3556,16 @@
   },
   "upload": {
     "title": "Unggah",
-    "dropHere": "Seret berkas ke sini",
-    "orClick": "atau klik untuk memilihnya",
-    "target": "Tujuan",
-    "targetTip": "Berkas yang diunggah masuk ke folder yang terbuka di panel aktif. Untuk berkas dengan nama yang sama, CannonCommander bertanya dulu.",
-    "queue": "Antrean",
-    "queueTip": "Berkas besar diunggah dalam potongan 10 MB. Jika koneksi terputus, unggahan dilanjutkan dari potongan terakhir yang selesai, bahkan setelah halaman dimuat ulang, begitu Anda memilih berkasnya lagi.",
-    "pauseAll": "Jeda semua",
-    "resumeAll": "Lanjutkan semua",
-    "clear": "Hapus yang selesai",
-    "progress": "{done} dari {all} selesai",
+    "head": "Unggah berkas ke {folder}",
+    "dropSub": "Seret ke jendela ini atau pilih",
+    "retryHint": {
+      "other": "{n} berkas tidak sampai. Jika dicoba lagi, unggahan berlanjut dari titik terakhir."
+    },
+    "device": "Perangkat ini",
     "bytes": "{done} dari {total}",
     "files": {
       "other": "{n} berkas"
     },
-    "nothing": "Antrean masih kosong",
     "pause": "Jeda",
     "resume": "Lanjutkan",
     "cancel": "Batal",
@@ -3577,7 +3577,6 @@
       "cancelled": "dibatalkan",
       "failed": "gagal"
     },
-    "keepsRunning": "Tetap berjalan meskipun Anda menutup jendela",
     "pickFolder": "Pilih folder",
     "pickFiles": "Pilih berkas",
     "notHere": "Tidak ada yang bisa diunggah ke folder ini",

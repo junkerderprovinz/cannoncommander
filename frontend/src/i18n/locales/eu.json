@@ -2368,6 +2368,11 @@
         "going": "Egiaztatzen",
         "stopped": "Egiaztapena gelditu da"
       },
+      "upload": {
+        "going": "Igotzen",
+        "done": "{what} igota",
+        "stopped": "Igoera gelditu da"
+      },
       "paused": "Pausatuta",
       "waiting": "Zain",
       "took": "{what}, {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Igo",
-    "dropHere": "Arrastatu fitxategiak hona",
-    "orClick": "edo egin klik aukeratzeko",
-    "target": "Helburua",
-    "targetTip": "Igotako fitxategiak panel aktiboan irekita dagoen karpetara doaz. Izen bereko fitxategiak badaude, CannonCommander-ek lehenik galdetzen du.",
-    "queue": "Ilara",
-    "queueTip": "Fitxategi handiak 10 MBko zatitan igotzen dira. Konexioa eteten bada, igoerak amaitutako azken zatitik jarraitzen du, baita orria berriro kargatu ondoren ere, fitxategia berriro aukeratzen duzunean.",
-    "pauseAll": "Pausatu guztiak",
-    "resumeAll": "Jarraitu guztiak",
-    "clear": "Kendu amaitutakoak",
-    "progress": "{done}/{all} eginda",
+    "head": "Igo fitxategiak hona: {folder}",
+    "dropSub": "Arrastatu leiho honetara edo aukeratu",
+    "retryHint": {
+      "one": "Fitxategi bat ez da iritsi. Berriro saiatzean, gelditu zen lekutik jarraituko du.",
+      "other": "{n} fitxategi ez dira iritsi. Berriro saiatzean, gelditu ziren lekutik jarraituko dute."
+    },
+    "device": "Gailu hau",
     "bytes": "{done}/{total}",
     "files": {
       "one": "Fitxategi 1",
       "other": "{n} fitxategi"
     },
-    "nothing": "Oraindik ez dago ezer ilaran",
     "pause": "Pausatu",
     "resume": "Jarraitu",
     "cancel": "Utzi",
@@ -3703,7 +3704,6 @@
       "cancelled": "bertan behera",
       "failed": "huts egin du"
     },
-    "keepsRunning": "Martxan jarraitzen du leihoa itxi arren",
     "pickFolder": "Aukeratu karpeta",
     "pickFiles": "Aukeratu fitxategiak",
     "notHere": "Ezin da ezer igo karpeta honetara",

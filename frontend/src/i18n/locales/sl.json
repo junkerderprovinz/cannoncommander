@@ -2518,6 +2518,11 @@
         "going": "Preverjanje",
         "stopped": "Preverjanje ustavljeno"
       },
+      "upload": {
+        "going": "Nalaganje",
+        "done": "{what} naloženo",
+        "stopped": "Nalaganje ustavljeno"
+      },
       "paused": "Zaustavljeno",
       "waiting": "Čaka",
       "took": "{what} v {took}"
@@ -3926,16 +3931,15 @@
   },
   "upload": {
     "title": "Naloži",
-    "dropHere": "Povlecite datoteke sem",
-    "orClick": "ali kliknite, da jih izberete",
-    "target": "Cilj",
-    "targetTip": "Naložene datoteke pridejo v mapo, ki je odprta v aktivnem oknu. Za datoteke z enakim imenom CannonCommander najprej vpraša.",
-    "queue": "Čakalna vrsta",
-    "queueTip": "Velike datoteke se nalagajo po kosih po 10 MB. Če se povezava prekine, se nalaganje nadaljuje pri zadnjem končanem kosu, tudi po ponovnem nalaganju strani, ko datoteko znova izberete.",
-    "pauseAll": "Zaustavi vse",
-    "resumeAll": "Nadaljuj vse",
-    "clear": "Odstrani končane",
-    "progress": "Končano {done} od {all}",
+    "head": "Naloži datoteke v {folder}",
+    "dropSub": "Povleci jih v to okno ali jih izberi",
+    "retryHint": {
+      "one": "{n} datoteka ni prispela. Ob ponovnem poskusu se nadaljuje tam, kjer se je ustavila.",
+      "two": "{n} datoteki nista prispeli. Ob ponovnem poskusu se nadaljuje tam, kjer sta se ustavili.",
+      "few": "{n} datoteke niso prispele. Ob ponovnem poskusu se nadaljuje tam, kjer so se ustavile.",
+      "other": "{n} datotek ni prispelo. Ob ponovnem poskusu se nadaljuje tam, kjer so se ustavile."
+    },
+    "device": "Ta naprava",
     "bytes": "{done} od {total}",
     "files": {
       "one": "{n} datoteka",
@@ -3943,7 +3947,6 @@
       "few": "{n} datoteke",
       "other": "{n} datotek"
     },
-    "nothing": "V čakalni vrsti še ni ničesar",
     "pause": "Zaustavi",
     "resume": "Nadaljuj",
     "cancel": "Prekliči",
@@ -3955,7 +3958,6 @@
       "cancelled": "preklicano",
       "failed": "ni uspelo"
     },
-    "keepsRunning": "Teče naprej, tudi ko zaprete okno",
     "pickFolder": "Izberi mapo",
     "pickFiles": "Izberi datoteke",
     "notHere": "V to mapo ni mogoče ničesar naložiti",

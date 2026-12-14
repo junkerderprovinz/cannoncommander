@@ -2443,6 +2443,11 @@
         "going": "Verifica in corso",
         "stopped": "Verifica interrotta"
       },
+      "upload": {
+        "going": "Caricamento in corso",
+        "done": "{what} caricato",
+        "stopped": "Caricamento interrotto"
+      },
       "paused": "In pausa",
       "waiting": "In attesa",
       "took": "{what} in {took}"
@@ -3801,23 +3806,20 @@
   },
   "upload": {
     "title": "Carica",
-    "dropHere": "Trascina qui i file",
-    "orClick": "o fai clic per sceglierli",
-    "target": "Destinazione",
-    "targetTip": "I file caricati finiscono nella cartella aperta nel pannello attivo. Per i file con lo stesso nome CannonCommander chiede prima.",
-    "queue": "Coda",
-    "queueTip": "I file grandi vengono caricati in blocchi da 10 MB. Se la connessione cade, il caricamento riprende dall'ultimo blocco completato, anche dopo aver ricaricato la pagina, appena scegli di nuovo il file.",
-    "pauseAll": "Metti tutto in pausa",
-    "resumeAll": "Riprendi tutto",
-    "clear": "Rimuovi i completati",
-    "progress": "{done} di {all} completati",
+    "head": "Carica file in {folder}",
+    "dropSub": "Trascinali in questa finestra o sceglili",
+    "retryHint": {
+      "one": "Un file non è arrivato. Riprovando, riparte da dove si era fermato.",
+      "many": "{n} file non sono arrivati. Riprovando, ripartono da dove si erano fermati.",
+      "other": "{n} file non sono arrivati. Riprovando, ripartono da dove si erano fermati."
+    },
+    "device": "Questo dispositivo",
     "bytes": "{done} di {total}",
     "files": {
       "one": "1 file",
       "many": "{n} file",
       "other": "{n} file"
     },
-    "nothing": "Ancora niente in coda",
     "pause": "Pausa",
     "resume": "Riprendi",
     "cancel": "Annulla",
@@ -3829,7 +3831,6 @@
       "cancelled": "annullato",
       "failed": "non riuscito"
     },
-    "keepsRunning": "Continua anche se chiudi la finestra",
     "pickFolder": "Scegli cartella",
     "pickFiles": "Scegli file",
     "notHere": "In questa cartella non si può caricare nulla",

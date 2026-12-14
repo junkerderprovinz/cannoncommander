@@ -2368,6 +2368,11 @@
         "going": "Kontrollerer",
         "stopped": "Kontrol stoppet"
       },
+      "upload": {
+        "going": "Uploader",
+        "done": "{what} uploadet",
+        "stopped": "Upload stoppet"
+      },
       "paused": "På pause",
       "waiting": "Venter",
       "took": "{what} på {took}"
@@ -3676,22 +3681,18 @@
   },
   "upload": {
     "title": "Upload",
-    "dropHere": "Træk filer hertil",
-    "orClick": "eller klik for at vælge dem",
-    "target": "Mål",
-    "targetTip": "Uploadede filer havner i den mappe, der er åben i det aktive panel. Ved filer med samme navn spørger CannonCommander først.",
-    "queue": "Kø",
-    "queueTip": "Store filer uploades i stykker på 10 MB. Hvis forbindelsen afbrydes, fortsætter uploaden fra det sidste færdige stykke, også efter en genindlæsning af siden, så snart du vælger filen igen.",
-    "pauseAll": "Sæt alle på pause",
-    "resumeAll": "Genoptag alle",
-    "clear": "Fjern færdige",
-    "progress": "{done} af {all} færdige",
+    "head": "Upload filer til {folder}",
+    "dropSub": "Træk dem ind i dette vindue, eller vælg dem",
+    "retryHint": {
+      "one": "En fil kom ikke frem. Når du prøver igen, fortsætter den, hvor den stoppede.",
+      "other": "{n} filer kom ikke frem. Når du prøver igen, fortsætter de, hvor de stoppede."
+    },
+    "device": "Denne enhed",
     "bytes": "{done} af {total}",
     "files": {
       "one": "1 fil",
       "other": "{n} filer"
     },
-    "nothing": "Intet i køen endnu",
     "pause": "Sæt på pause",
     "resume": "Fortsæt",
     "cancel": "Annuller",
@@ -3703,7 +3704,6 @@
       "cancelled": "annulleret",
       "failed": "mislykket"
     },
-    "keepsRunning": "Kører videre, også når du lukker vinduet",
     "pickFolder": "Vælg mappe",
     "pickFiles": "Vælg filer",
     "notHere": "Der kan ikke uploades noget til denne mappe",

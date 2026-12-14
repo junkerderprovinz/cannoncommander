@@ -2293,6 +2293,11 @@
         "going": "Menyemak",
         "stopped": "Semakan dihentikan"
       },
+      "upload": {
+        "going": "Memuat naik",
+        "done": "{what} dimuat naik",
+        "stopped": "Muat naik dihentikan"
+      },
       "paused": "Dijeda",
       "waiting": "Menunggu",
       "took": "{what} dalam {took}"
@@ -3551,21 +3556,16 @@
   },
   "upload": {
     "title": "Muat naik",
-    "dropHere": "Seret fail ke sini",
-    "orClick": "atau klik untuk memilihnya",
-    "target": "Destinasi",
-    "targetTip": "Fail yang dimuat naik masuk ke folder yang terbuka dalam panel aktif. Untuk fail dengan nama yang sama, CannonCommander bertanya dahulu.",
-    "queue": "Baris gilir",
-    "queueTip": "Fail besar dimuat naik dalam cebisan 10 MB. Jika sambungan terputus, muat naik bersambung dari cebisan terakhir yang siap, walaupun selepas halaman dimuat semula, sebaik sahaja anda memilih fail itu lagi.",
-    "pauseAll": "Jeda semua",
-    "resumeAll": "Sambung semua",
-    "clear": "Buang yang selesai",
-    "progress": "{done} daripada {all} selesai",
+    "head": "Muat naik fail ke {folder}",
+    "dropSub": "Seret ke tetingkap ini atau pilih",
+    "retryHint": {
+      "other": "{n} fail tidak sampai. Jika dicuba lagi, muat naik bersambung dari tempat ia berhenti."
+    },
+    "device": "Peranti ini",
     "bytes": "{done} daripada {total}",
     "files": {
       "other": "{n} fail"
     },
-    "nothing": "Belum ada apa dalam baris gilir",
     "pause": "Jeda",
     "resume": "Sambung",
     "cancel": "Batal",
@@ -3577,7 +3577,6 @@
       "cancelled": "dibatalkan",
       "failed": "gagal"
     },
-    "keepsRunning": "Terus berjalan walaupun anda menutup tetingkap",
     "pickFolder": "Pilih folder",
     "pickFiles": "Pilih fail",
     "notHere": "Tiada apa yang boleh dimuat naik ke folder ini",
