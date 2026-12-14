@@ -120,3 +120,16 @@ describe('office servers found on this server', () => {
     expect(document.querySelector<HTMLInputElement>('#a-oourl')?.value).toBe('http://nas.lan:9900');
   });
 });
+
+describe('the office suite', () => {
+  it('is picked from tiles in a window of its own', async () => {
+    await open();
+    expect(document.querySelector('#a-oourl')).toBeNull();
+    await click(document.querySelector('[data-office-pick]')!);
+    const tile = [...document.querySelectorAll<HTMLButtonElement>('button.glim-readme-btn')].find((b) => b.querySelector('.glim-readme-btn-name')?.textContent === 'Collabora Online')!;
+    await click(tile);
+    expect(document.querySelector('.glim-provider-pick')).toBeNull();
+    expect(document.querySelector('#a-oourl')).not.toBeNull();
+    expect(document.querySelector('[data-office-pick]')!.textContent).toContain('Collabora Online');
+  });
+});

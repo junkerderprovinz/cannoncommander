@@ -1,29 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { type Component, createApp, nextTick } from 'vue';
-import { addMessages } from '@/i18n';
+import { afterEach, describe, expect, it } from 'vitest';
+import { Select } from '@glimstone/vue/Select';
+import { type Component, createApp, h, nextTick } from 'vue';
 import { SRC } from '@/testing/motionCss';
-import de from './de.json';
-import Integrations from './tabs/Integrations.vue';
+import { selectOptions } from '@/ui/kit';
 
-const { APP, SYS } = vi.hoisted(() => ({
-  APP: {
-    office: { kind: 'none', url: '' }, arrowloop: { url: '' }, previews: { thumbs: true, video: false }, webdav: false, terminal: false,
-    remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoUpdate: false }, logLevel: 'info',
-  },
-  SYS: { version: '1.0.0', go: '', os: '', arch: '', started: 0, uptime: 0, tools: {}, unraid: { available: false, socket: false }, features: {} },
-}));
-vi.mock('@/api/admin', async (original) => {
-  const real = await original<typeof import('@/api/admin')>();
-  return { ...real, admin: { ...real.admin, app: async () => structuredClone(APP), system: async () => structuredClone(SYS) } };
-});
-
-beforeAll(() => {
-  setActivePinia(createPinia());
-  addMessages('config', { de });
-});
 let app: ReturnType<typeof createApp> | undefined;
 afterEach(() => {
   app?.unmount();
@@ -42,7 +24,7 @@ const rule = (selector: string) => {
 
 describe('a dropdown', () => {
   it('is GlimStone\'s Select and lists its choices in plain rows, as in BombVault', async () => {
-    await mount(Integrations);
+    await mount({ render: () => h(Select, { modelValue: 'none', options: selectOptions([['none', 'Keiner'], ['onlyoffice', 'OnlyOffice'], ['eurooffice', 'Euro-Office'], ['collabora', 'Collabora Online']]) }) });
     const trigger = document.querySelector('.glim-select-trigger');
     expect(trigger).not.toBeNull();
     const rows = [...document.querySelectorAll('[role="option"]')];

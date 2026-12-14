@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Panel kiri",
     "right": "Panel kanan",
@@ -1071,6 +1072,9 @@
       "officeKind": "Pelayan Office",
       "officeKindTip": "Dengan ini fail Word, Excel dan PowerPoint dibuka untuk disunting dalam pelayar, dalam Lihat pantas dan dengan F3. Tanpa pelayan, CannonCommander memaparkannya dalam pratonton terbina dalam.",
       "none": "Tiada",
+      "pickOffice": "Pilih pelayan pejabat",
+      "officeSearch": "Cari pelayan pejabat",
+      "officeSearchNone": "Tiada pelayan pejabat dengan nama itu.",
       "url": "Alamat pelayan",
       "urlTip": "Alamat pelayan Office anda dalam pelayar.",
       "secret": "Kunci JWT",

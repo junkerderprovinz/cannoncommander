@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "左パネル",
     "right": "右パネル",
@@ -1071,6 +1072,9 @@
       "officeKind": "Office サーバー",
       "officeKindTip": "これがあると、Word、Excel、PowerPoint のファイルをブラウザー、クイックルック、F3 で開いて編集できます。サーバーがない場合、CannonCommander は内蔵のプレビューで表示します。",
       "none": "なし",
+      "pickOffice": "Office サーバーを選択",
+      "officeSearch": "Office サーバーを検索",
+      "officeSearchNone": "その名前の Office サーバーはありません。",
       "url": "サーバーのアドレス",
       "urlTip": "ブラウザーから Office サーバーにアクセスするときのアドレスです。",
       "secret": "JWT シークレット",

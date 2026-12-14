@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Ляв панел",
     "right": "Десен панел",
@@ -1113,6 +1114,9 @@
       "officeKind": "Офис сървър",
       "officeKindTip": "Тогава файловете на Word, Excel и PowerPoint се отварят за редактиране в браузъра, в бързия преглед и с F3. Без сървър CannonCommander ги показва във вградения преглед.",
       "none": "Няма",
+      "pickOffice": "Изберете Office сървър",
+      "officeSearch": "Търсене на Office сървъри",
+      "officeSearchNone": "Няма Office сървър с такова име.",
       "url": "Адрес на сървъра",
       "urlTip": "Адресът, на който офис сървърът ви е достъпен в браузъра.",
       "secret": "JWT ключ",

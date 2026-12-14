@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Khung trái",
     "right": "Khung phải",
@@ -1071,6 +1072,9 @@
       "officeKind": "Máy chủ Office",
       "officeKindTip": "Khi có máy chủ, tệp Word, Excel và PowerPoint mở để sửa ngay trong trình duyệt, trong xem nhanh và bằng F3. Không có máy chủ, CannonCommander hiện chúng trong bản xem trước sẵn có.",
       "none": "Không có",
+      "pickOffice": "Chọn máy chủ văn phòng",
+      "officeSearch": "Tìm máy chủ văn phòng",
+      "officeSearchNone": "Không có máy chủ văn phòng nào tên như vậy.",
       "url": "Địa chỉ máy chủ",
       "urlTip": "Địa chỉ để mở máy chủ Office của bạn trong trình duyệt.",
       "secret": "Khóa JWT",

@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Panell esquerre",
     "right": "Panell dret",
@@ -1155,6 +1156,9 @@
       "officeKind": "Servidor Office",
       "officeKindTip": "Així els fitxers de Word, Excel i PowerPoint s'obren per editar-los al navegador, a la vista ràpida i amb F3. Sense servidor, el CannonCommander els mostra a la previsualització integrada.",
       "none": "Cap",
+      "pickOffice": "Tria un servidor d'ofimàtica",
+      "officeSearch": "Cerca servidors d'ofimàtica",
+      "officeSearchNone": "Cap servidor d'ofimàtica no es diu així.",
       "url": "Adreça del servidor",
       "urlTip": "L'adreça on el vostre servidor Office respon al navegador.",
       "secret": "Clau JWT",

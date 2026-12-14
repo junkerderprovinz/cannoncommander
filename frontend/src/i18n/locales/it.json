@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Pannello sinistro",
     "right": "Pannello destro",
@@ -1155,6 +1156,9 @@
       "officeKind": "Server Office",
       "officeKindTip": "Così i file Word, Excel e PowerPoint si aprono per la modifica nel browser, nell'anteprima rapida e con F3. Senza server CannonCommander li mostra nella sua anteprima integrata.",
       "none": "Nessuno",
+      "pickOffice": "Scegli un server per ufficio",
+      "officeSearch": "Cerca server per ufficio",
+      "officeSearchNone": "Nessun server per ufficio si chiama così.",
       "url": "Indirizzo del server",
       "urlTip": "L'indirizzo a cui il tuo server Office risponde nel browser.",
       "secret": "Chiave JWT",

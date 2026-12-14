@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Kairysis skydelis",
     "right": "Dešinysis skydelis",
@@ -1197,6 +1198,9 @@
       "officeKind": "Office serveris",
       "officeKindTip": "Tada Word, Excel ir PowerPoint failai atsidaro redaguoti naršyklėje, greitojoje peržiūroje ir su F3. Be serverio CannonCommander juos rodo įtaisytoje peržiūroje.",
       "none": "Jokio",
+      "pickOffice": "Pasirinkite biuro serverį",
+      "officeSearch": "Ieškoti biuro serverių",
+      "officeSearchNone": "Tokiu pavadinimu biuro serverio nėra.",
       "url": "Serverio adresas",
       "urlTip": "Adresas, kuriuo tavo Office serveris pasiekiamas naršyklėje.",
       "secret": "JWT raktas",

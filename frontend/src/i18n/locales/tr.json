@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Sol panel",
     "right": "Sağ panel",
@@ -1113,6 +1114,9 @@
       "officeKind": "Office sunucusu",
       "officeKindTip": "Word, Excel ve PowerPoint dosyaları böylece tarayıcıda, hızlı bakışta ve F3 ile düzenlemek için açılır. Sunucu olmadan CannonCommander onları yerleşik önizlemede gösterir.",
       "none": "Yok",
+      "pickOffice": "Bir ofis sunucusu seçin",
+      "officeSearch": "Ofis sunucularında ara",
+      "officeSearchNone": "Bu adda bir ofis sunucusu yok.",
       "url": "Sunucu adresi",
       "urlTip": "Office sunucunun tarayıcıda erişilebildiği adres.",
       "secret": "JWT anahtarı",

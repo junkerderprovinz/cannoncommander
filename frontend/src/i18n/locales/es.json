@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Panel izquierdo",
     "right": "Panel derecho",
@@ -1155,6 +1156,9 @@
       "officeKind": "Servidor de Office",
       "officeKindTip": "Así los archivos de Word, Excel y PowerPoint se abren para editarlos en el navegador, en la vista rápida y con F3. Sin servidor, CannonCommander los muestra en su vista previa integrada.",
       "none": "Ninguno",
+      "pickOffice": "Elige un servidor de ofimática",
+      "officeSearch": "Buscar servidores de ofimática",
+      "officeSearchNone": "Ningún servidor de ofimática se llama así.",
       "url": "Dirección del servidor",
       "urlTip": "La dirección en la que tu servidor de Office responde en el navegador.",
       "secret": "Clave JWT",

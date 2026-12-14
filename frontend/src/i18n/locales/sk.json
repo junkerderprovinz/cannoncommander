@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Ľavé okno",
     "right": "Pravé okno",
@@ -1197,6 +1198,9 @@
       "officeKind": "Server Office",
       "officeKindTip": "Vďaka nemu sa súbory Word, Excel a PowerPoint otvárajú na úpravu v prehliadači, v rýchlom náhľade aj pod F3. Bez servera ich CannonCommander ukáže vo vstavanom náhľade.",
       "none": "Žiadny",
+      "pickOffice": "Vyberte kancelársky server",
+      "officeSearch": "Hľadať kancelárske servery",
+      "officeSearchNone": "Žiadny kancelársky server sa tak nevolá.",
       "url": "Adresa servera",
       "urlTip": "Adresa, na ktorej je váš server Office dostupný v prehliadači.",
       "secret": "Kľúč JWT",

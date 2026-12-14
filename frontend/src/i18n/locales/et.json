@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Vasak paneel",
     "right": "Parem paneel",
@@ -1113,6 +1114,9 @@
       "officeKind": "Office'i server",
       "officeKindTip": "Siis avanevad Wordi, Exceli ja PowerPointi failid brauseris, kiirvaates ja F3-ga muutmiseks. Ilma serverita näitab CannonCommander neid sisseehitatud eelvaates.",
       "none": "Puudub",
+      "pickOffice": "Vali kontoriserver",
+      "officeSearch": "Otsi kontoriservereid",
+      "officeSearchNone": "Sellenimelist kontoriserverit pole.",
       "url": "Serveri aadress",
       "urlTip": "Aadress, millel sinu Office'i server brauseris vastab.",
       "secret": "JWT-saladus",

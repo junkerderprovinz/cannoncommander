@@ -1,17 +1,17 @@
 <script setup lang="ts">
 // The office server is a choice: none uses the built-in previews, OnlyOffice and Euro-Office share one connection,
 // Collabora speaks WOPI. Servers running next to this one are offered for one click. ArrowLoop takes folder pairs as recurring jobs and sees the shares under paths of its own.
-import { Select } from '@glimstone/vue/Select';
 import { Button, Card, ConnectionRow, CopyField, FieldRow, FieldRowGroup, IconButton, PasswordField, Pill, TextField, Toggle, type ConnectionAction } from '@glimstone/vue';
 import { computed, nextTick, onMounted, reactive, ref } from 'vue';
 import { lazyComponent } from '@/core/lazy';
 import { admin, type AppChange, type AppSettings, type FoundOffice, type IntegrationResult, type OfficeKind, type System, type Tool } from '@/api/admin';
 import { G, glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
-import { OFFICE_MARKS } from '@/features/config/officeMarks';
+import { OFFICE_MARKS, OFFICE_NAMES as suites } from '@/features/config/officeMarks';
 import { c, fail } from '@/features/config/shared';
 import { terminalOn } from '@/features/terminal/state';
-import { copyWords, eyeWords, selectOptions, shake } from '@/ui/kit';
+import OfficeWin from '../wins/OfficeWin.vue';
+import { copyWords, eyeWords, shake } from '@/ui/kit';
 
 type Test = 'idle' | 'busy' | 'ok' | 'bad';
 // The card carries the marks of thirty clients, which only this tab needs.
@@ -67,7 +67,7 @@ const offices = ref<{ docker: boolean; servers: FoundOffice[] } | null>(null);
 const host = ref(location.hostname);
 const looking = ref(false), joining = ref('');
 const lookBtn = ref<InstanceType<typeof Button> | null>(null);
-const suites: Record<FoundOffice['kind'], string> = { onlyoffice: 'OnlyOffice', eurooffice: 'Euro-Office', collabora: 'Collabora Online' };
+const picking = ref(false);
 const rowText = computed(() => ({ test: c('test'), edit: c('edit'), remove: c('remove') }));
 const keyOf = (s: FoundOffice) => s.id ?? s.url;
 const isOurs = (s: FoundOffice) => office.value?.kind === s.kind && office.value?.url === s.url;
@@ -185,7 +185,7 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
   <template v-if="app && office">
     <Card :title="c('integrations.office')">
       <FieldRow :label="c('integrations.officeKind')" :hint="c('integrations.officeKindTip')">
-        <Select v-model="kind" :options="selectOptions([['none', c('integrations.none')], ['onlyoffice', 'OnlyOffice'], ['eurooffice', 'Euro-Office'], ['collabora', 'Collabora Online']])" />
+        <Button data-office-pick :label="kind === 'none' ? c('integrations.none') : suites[kind]" label-key="IconMore" @click="picking = true" />
       </FieldRow>
       <template v-if="kind !== 'none'">
         <FieldRow :label="c('integrations.url')" :hint="c('integrations.urlTip')">
@@ -215,6 +215,7 @@ const testWord = (s: Test) => (s === 'ok' ? c('remotes.connected') : s === 'bad'
         </div>
       </div>
     </Card>
+    <OfficeWin v-if="picking" :selected="kind" @pick="(k) => (kind = k)" @close="picking = false" />
     <Card :title="c('integrations.media')">
       <FieldRow :label="c('integrations.thumbs')" :hint="c('integrations.thumbsTip')"><Toggle v-model="thumbs" data-it="thumbs" /></FieldRow>
       <FieldRow :label="c('integrations.video')" :hint="c('integrations.videoTip')"><Toggle v-model="video" data-it="videoPreview" /></FieldRow>

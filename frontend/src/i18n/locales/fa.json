@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "پنل راست",
     "right": "پنل چپ",
@@ -1113,6 +1114,9 @@
       "officeKind": "سرور Office",
       "officeKindTip": "با آن پرونده‌های Word، Excel و PowerPoint برای ویرایش در مرورگر، در نگاه سریع و با F3 باز می‌شوند. بدون سرور، CannonCommander آن‌ها را در پیش‌نمایش داخلی نشان می‌دهد.",
       "none": "هیچ",
+      "pickOffice": "یک سرور آفیس انتخاب کنید",
+      "officeSearch": "جستجوی سرورهای آفیس",
+      "officeSearchNone": "هیچ سرور آفیسی با این نام نیست.",
       "url": "نشانی سرور",
       "urlTip": "نشانی‌ای که سرور Office شما در مرورگر با آن در دسترس است.",
       "secret": "کلید JWT",

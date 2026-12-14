@@ -27,3 +27,6 @@ const onlyoffice: TileMark = {
 /** Every mark, by the id an app addresses it with. */
 export const OFFICE_MARKS = { collabora, eurooffice, onlyoffice } as const;
 
+
+/** The names the suites go by, in the order they are offered. */
+export const OFFICE_NAMES = { onlyoffice: 'OnlyOffice', eurooffice: 'Euro-Office', collabora: 'Collabora Online' } as const;

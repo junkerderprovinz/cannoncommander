@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Levo okno",
     "right": "Desno okno",
@@ -1197,6 +1198,9 @@
       "officeKind": "Strežnik Office",
       "officeKindTip": "Z njim se datoteke Word, Excel in PowerPoint odpirajo za urejanje v brskalniku, v hitrem predogledu in s F3. Brez strežnika jih CannonCommander pokaže v vgrajenem predogledu.",
       "none": "Brez",
+      "pickOffice": "Izberite pisarniški strežnik",
+      "officeSearch": "Iskanje pisarniških strežnikov",
+      "officeSearchNone": "Noben pisarniški strežnik nima tega imena.",
       "url": "Naslov strežnika",
       "urlTip": "Naslov, na katerem je vaš strežnik Office dosegljiv v brskalniku.",
       "secret": "Ključ JWT",

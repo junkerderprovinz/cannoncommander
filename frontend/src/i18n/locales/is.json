@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Vinstri gluggi",
     "right": "Hægri gluggi",
@@ -1113,6 +1114,9 @@
       "officeKind": "Office-þjónn",
       "officeKindTip": "Þá opnast Word-, Excel- og PowerPoint-skrár til breytinga í vafranum, í flýtiskoðun og með F3. Án þjóns sýnir CannonCommander þær í innbyggðu forskoðuninni.",
       "none": "Enginn",
+      "pickOffice": "Veldu skrifstofuþjón",
+      "officeSearch": "Leita að skrifstofuþjónum",
+      "officeSearchNone": "Enginn skrifstofuþjónn heitir þetta.",
       "url": "Vistfang þjóns",
       "urlTip": "Vistfangið sem Office-þjónninn þinn svarar á í vafranum.",
       "secret": "JWT-leyndarmál",

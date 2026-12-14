@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Panoul stâng",
     "right": "Panoul drept",
@@ -1155,6 +1156,9 @@
       "officeKind": "Server Office",
       "officeKindTip": "Așa se deschid fișierele Word, Excel și PowerPoint pentru editare în browser, în previzualizarea rapidă și cu F3. Fără server, CannonCommander le arată în previzualizarea integrată.",
       "none": "Niciunul",
+      "pickOffice": "Alege un server office",
+      "officeSearch": "Caută servere office",
+      "officeSearchNone": "Niciun server office nu are acest nume.",
       "url": "Adresa serverului",
       "urlTip": "Adresa la care serverul tău Office răspunde în browser.",
       "secret": "Cheie JWT",

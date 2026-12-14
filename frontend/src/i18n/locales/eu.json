@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "Ezkerreko panela",
     "right": "Eskuineko panela",
@@ -1113,6 +1114,9 @@
       "officeKind": "Office zerbitzaria",
       "officeKindTip": "Horrela Word, Excel eta PowerPoint fitxategiak nabigatzailean editatzeko irekitzen dira, bista azkarrean eta F3 sakatuta. Zerbitzaririk gabe, CannonCommander-ek bere aurrebistan erakusten ditu.",
       "none": "Bat ere ez",
+      "pickOffice": "Aukeratu bulegotika-zerbitzari bat",
+      "officeSearch": "Bilatu bulegotika-zerbitzariak",
+      "officeSearchNone": "Ez dago izen hori duen bulegotika-zerbitzaririk.",
       "url": "Zerbitzariaren helbidea",
       "urlTip": "Zure Office zerbitzaria nabigatzailean eskuragarri dagoen helbidea.",
       "secret": "JWT gakoa",

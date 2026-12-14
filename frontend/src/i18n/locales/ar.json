@@ -1,4 +1,5 @@
 {
+  "$status": "untranslated",
   "access": {
     "left": "اللوحة اليمنى",
     "right": "اللوحة اليسرى",
@@ -1281,6 +1282,9 @@
       "officeKind": "خادم Office",
       "officeKindTip": "بهذا تُفتح ملفات Word وExcel وPowerPoint للتحرير في المتصفح وفي العرض السريع وبـF3. دون خادم يعرضها CannonCommander في المعاينة المدمجة.",
       "none": "لا شيء",
+      "pickOffice": "اختر خادم Office",
+      "officeSearch": "ابحث عن خوادم Office",
+      "officeSearchNone": "لا يوجد خادم Office بهذا الاسم.",
       "url": "عنوان الخادم",
       "urlTip": "العنوان الذي يمكن الوصول فيه إلى خادم Office من المتصفح.",
       "secret": "مفتاح JWT",
