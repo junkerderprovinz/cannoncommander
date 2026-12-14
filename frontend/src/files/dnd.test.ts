@@ -283,30 +283,39 @@ describe('the shortcuts card', () => {
     expect(useUser().bookmarks).toHaveLength(2);
   });
 
-  it('moves a shortcut dragged onto the lower half of another below it', () => {
+  it('shifts the other shortcuts aside while one is dragged past them', () => {
     const { rows } = card();
     rows[0]!.firstElementChild!.dispatchEvent(ev('dragstart', 20));
     const over = ev('dragover', 70);
     rows[1]!.firstElementChild!.dispatchEvent(over);
-    expect([over.defaultPrevented, over.dataTransfer.dropEffect, rows[1]!.classList.contains('pin-after')]).toEqual([true, 'move', true]);
-    rows[1]!.firstElementChild!.dispatchEvent(ev('drop', 70));
+    expect([over.defaultPrevented, over.dataTransfer.dropEffect]).toEqual([true, 'move']);
     expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Texte', '/home/jdp/Musik']);
-    expect(document.querySelector('.pin-after')).toBeNull();
+    expect(document.querySelector('.pin-before, .pin-after')).toBeNull();
+    rows[1]!.firstElementChild!.dispatchEvent(ev('dragend', 70));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Texte', '/home/jdp/Musik']);
   });
 
-  it('moves a shortcut dragged onto the upper half of another above it', () => {
+  it('shifts a shortcut dragged upwards above the one it passes', () => {
     const { rows } = card();
     rows[1]!.firstElementChild!.dispatchEvent(ev('dragstart', 60));
     rows[0]!.firstElementChild!.dispatchEvent(ev('dragover', 10));
-    expect(rows[0]!.classList.contains('pin-before')).toBe(true);
-    rows[0]!.firstElementChild!.dispatchEvent(ev('drop', 10));
     expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Texte', '/home/jdp/Musik']);
   });
 
-  it('keeps the order when a shortcut is dropped back beside itself', () => {
+  it('waits for the middle of the next shortcut before shifting it', () => {
     const { rows } = card();
     rows[0]!.firstElementChild!.dispatchEvent(ev('dragstart', 20));
-    rows[1]!.firstElementChild!.dispatchEvent(ev('drop', 50));
+    rows[1]!.firstElementChild!.dispatchEvent(ev('dragover', 50));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte']);
+  });
+
+  it('puts the shortcuts back as soon as the drag leaves the card', () => {
+    const { folder, rows } = card();
+    rows[0]!.firstElementChild!.dispatchEvent(ev('dragstart', 20));
+    rows[1]!.firstElementChild!.dispatchEvent(ev('dragover', 70));
+    folder.dispatchEvent(ev('dragover', 70));
+    expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte']);
+    folder.dispatchEvent(ev('dragend', 70));
     expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte']);
   });
 
@@ -317,6 +326,7 @@ describe('the shortcuts card', () => {
     folder.dispatchEvent(over);
     expect([over.defaultPrevented, folder.classList.contains('drop')]).toEqual([false, false]);
     folder.dispatchEvent(ev('drop', 20));
+    folder.dispatchEvent(ev('dragend', 20));
     expect(moved).toEqual([]);
     expect(useUser().bookmarks.map((b) => b.path)).toEqual(['/home/jdp/Musik', '/home/jdp/Texte']);
   });

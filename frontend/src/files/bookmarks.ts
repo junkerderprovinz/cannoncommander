@@ -10,7 +10,7 @@ import { useUser } from '@/stores/user';
 import { copyText } from '@/ui/kit';
 import { inArchive, split } from './paths';
 
-const save = () => api.saveBookmarks(useUser().bookmarks).catch(() => toast(t('side.notSaved'), 'warn'));
+export const saveBookmarks = () => api.saveBookmarks(useUser().bookmarks).catch(() => toast(t('side.notSaved'), 'warn'));
 
 function shortcut(path: string): Bookmark {
   const label = useListing().placeLabel(path);
@@ -30,7 +30,7 @@ export function pinFolders(paths: string[], at: number) {
   const fresh = paths.filter((p) => !inArchive(p) && !user.bookmarks.some((b) => b.path === p)).map(shortcut);
   if (!fresh.length) return toast(t(paths.every(inArchive) ? 'side.archiveNoBookmark' : 'side.bookmarkExists'), 'warn');
   user.bookmarks.splice(at, 0, ...fresh);
-  save();
+  saveBookmarks();
   toast(fresh.length === 1 ? t('side.bookmarkAdded', { name: fresh[0]!.name }) : t('side.bookmarksAdded'));
 }
 
@@ -38,35 +38,27 @@ export function pin(name: string, path: string, g: string) {
   const user = useUser();
   if (user.bookmarks.some((b) => b.path === path)) return toast(t('side.bookmarkExists'), 'warn');
   user.bookmarks.push({ name, path, g });
-  save();
+  saveBookmarks();
   toast(t('side.bookmarkAdded', { name }));
 }
 
 export function unpin(b: Bookmark) {
   const user = useUser(), i = user.bookmarks.indexOf(b);
   user.bookmarks.splice(i, 1);
-  save();
-  toast(t('side.unpinned', { name: b.name }), 'ok', { label: t('core.undo'), run: () => { user.bookmarks.splice(i, 0, b); save(); } });
+  saveBookmarks();
+  toast(t('side.unpinned', { name: b.name }), 'ok', { label: t('core.undo'), run: () => { user.bookmarks.splice(i, 0, b); saveBookmarks(); } });
 }
 
 export function moveBookmark(b: Bookmark, d: number) {
   const user = useUser(), i = user.bookmarks.indexOf(b), to = i + d;
   if (to < 0 || to >= user.bookmarks.length) return;
   user.bookmarks.splice(to, 0, user.bookmarks.splice(i, 1)[0]!);
-  save();
-}
-
-// The shortcut at from goes in before the one that stands at to.
-export function placeBookmark(from: number, to: number) {
-  const list = useUser().bookmarks, at = to > from ? to - 1 : to;
-  if (at === from) return;
-  list.splice(at, 0, list.splice(from, 1)[0]!);
-  save();
+  saveBookmarks();
 }
 
 export function renameBookmark(b: Bookmark, name: string) {
   b.name = name;
-  save();
+  saveBookmarks();
 }
 
 export function copyInternalLink(path: string) {
