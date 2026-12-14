@@ -1418,6 +1418,8 @@
       "unusableTip": "De ondertekeningssleutel van de server is veranderd, daarom past deze sleutel niet meer. Vervang hem en vul de nieuwe in bij je client.",
       "rename": "Hernoemen",
       "renamed": "Naam opgeslagen",
+      "renameHead": "Een nieuwe naam voor de sleutel",
+      "renameSub": "Aan de naam zie je waar de sleutel gebruikt wordt. De sleutel zelf blijft hetzelfde.",
       "namePh": "bijvoorbeeld Claude Code op de laptop",
       "needName": "Geef de sleutel een naam",
       "replace": "Vervangen",
@@ -1916,7 +1918,6 @@
     "spaces": "Spaties: {n}",
     "tabWidth": "Tabs: {n}",
     "gotoField": "Regel",
-    "gotoHint": "Van 1 tot {n}. Met een kolom zo: 12:5",
     "go": "Ga erheen",
     "cmd": {
       "save": "Opslaan",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Om officebestanden te bewerken is een officeserver nodig. Onder Instellingen, Integraties kun je er een invullen.",
     "officeOpens": "{suite} opent {name} in een nieuw tabblad",
-    "viewOnly": "Dit bestand kan alleen worden bekeken (F3)"
+    "viewOnly": "Dit bestand kan alleen worden bekeken (F3)",
+    "gotoHead": "Naar welke regel wil je?",
+    "gotoSub": {
+      "one": "De tekst heeft één regel.",
+      "other": "De tekst heeft {n} regels. Een kolom zet je erachter met een dubbele punt, bijvoorbeeld 12:5."
+    },
+    "gotoPast": {
+      "one": "De tekst heeft maar één regel",
+      "other": "De tekst heeft maar {n} regels"
+    },
+    "gotoNumber": "Typ een regelnummer, bijvoorbeeld 12 of 12:5"
   },
   "elevate": {
     "title": "Beheerdersrechten nodig",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - snelkoppeling",
     "new": "Nieuw",
     "shortcut": "Snelkoppeling",
-    "newShortcut": "Nieuwe snelkoppeling",
     "target": "Doel",
-    "targetTip": "Het pad van het bestand of de map zoals Windows het schrijft, met de schijf vooraan.",
-    "name": "Naam",
-    "noTarget": "Geef aan waar de snelkoppeling naartoe moet leiden"
+    "templateHead": "Nieuw bestand uit een sjabloon",
+    "templateSub": "De sjabloon is {name}.",
+    "shortcutHead": "Waar moet de snelkoppeling naartoe leiden?",
+    "shortcutSub": "Typ het pad zoals Windows het schrijft. De naam komt van het doel.",
+    "wholePath": "Een pad begint met de schijf, bijvoorbeeld C:\\",
+    "shortcutTaken": "Deze snelkoppeling staat hier al"
   },
   "gather": {
     "title": "Map bundelen",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Naam",
     "newFolder": "Nieuwe map",
     "newFile": "Nieuw bestand",
     "newFileName": "Nieuw bestand.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Vaak gebruikte mappen"
   },
   "pastefile": {
-    "picture": "Afbeelding als bestand plakken",
-    "text": "Tekst als bestand plakken",
-    "name": "Naam",
-    "where": "Het bestand komt in {path}.",
     "create": "Aanmaken",
     "empty": "Het klembord is leeg",
     "archive": "In een archief kun je alleen bekijken en uitpakken",
     "taken": "Deze naam bestaat hier al",
     "note": "Notitie.txt",
     "shot": "Schermafbeelding {stamp}.{ext}",
-    "made": "„{name}” aangemaakt"
+    "made": "„{name}” aangemaakt",
+    "pictureHead": "De afbeelding op het klembord wordt een bestand",
+    "textHead": "De tekst op het klembord wordt een bestand",
+    "sub": "Het komt in {path}."
   },
   "places": {
     "home": "Persoonlijke map",
@@ -2599,13 +2610,7 @@
     "symlink": "Symbolische koppeling",
     "props": "Eigenschappen en rechten",
     "pointsTo": "Wijst naar",
-    "pointsToTip": "Het volledige pad van het bestand of de map. Een koppeling mag ook wijzen naar iets wat nog niet bestaat.",
-    "lies": "Staat in",
-    "name": "Naam",
-    "yields": "Levert op",
     "takenThere": "Die naam bestaat daar al",
-    "self": "Een koppeling kan niet naar zichzelf wijzen",
-    "noTarget": "Het doel bestaat nog niet",
     "create": "Aanmaken",
     "linked": "Koppeling aangemaakt: {path}",
     "general": "Algemeen",
@@ -2687,7 +2692,9 @@
       "archive": "Klaar voor archivering"
     },
     "flagsSaved": "Kenmerken opgeslagen voor {objects}",
-    "insideFlagsTip": "Stelt de kenmerken ook in voor elk bestand en elke map eronder."
+    "insideFlagsTip": "Stelt de kenmerken ook in voor elk bestand en elke map eronder.",
+    "linkHead": "Hoe moet de koppeling heten?",
+    "linkSub": "Ze wijst naar {target} en komt in {where}."
   },
   "quicklook": {
     "title": "Snelle weergave",
@@ -2825,8 +2832,6 @@
       "series": "Serie S01E02",
       "resolution": "Met resolutie"
     },
-    "saveTitle": "Als sjabloon opslaan",
-    "saveTip": "Onder deze naam vind je het patroon terug in de lijst met sjablonen.",
     "save": "Opslaan",
     "saved": "Sjabloon „{name}” opgeslagen",
     "dropped": "Sjabloon „{name}” verwijderd",
@@ -2853,7 +2858,10 @@
     "add": "Toevoegen",
     "replaceMarks": "Vervangen",
     "mark": "Markeren",
-    "matches": "Past op {n} van {total}"
+    "matches": "Past op {n} van {total}",
+    "presetHead": "Hoe moet de sjabloon heten?",
+    "presetSub": "Onder deze naam vind je het patroon terug in de lijst met sjablonen.",
+    "presetTaken": "Er is al een sjabloon met deze naam"
   },
   "search": {
     "field": "„{name}:”",
@@ -2920,10 +2928,7 @@
     "asTab": "Als tabblad openen",
     "openFolder": "Map openen",
     "saveFilter": "Deze zoekopdracht opslaan",
-    "nameLabel": "Naam",
-    "nameWinTip": "Zo heet de zoekopdracht in het menu van het zoekveld.",
     "saveVerb": "Opslaan",
-    "renameTitle": "Opgeslagen zoekopdracht hernoemen",
     "renameVerb": "Hernoemen",
     "suggestText": "Bevat „{text}”",
     "suggestIn": "Zoeken in {name}",
@@ -2961,7 +2966,12 @@
     "server": "Server",
     "unknownFields": "{fields} ken ik niet. Ik begrijp bijvoorbeeld breedte, hoogte, codec, artiest, cameramodel, grootte, gewijzigd, duur en elke kolomnaam, zoals objectief of jaar",
     "unknownField": "„{f}:”",
-    "quoted": "„{text}”"
+    "quoted": "„{text}”",
+    "saveHead": "Hoe moet de zoekopdracht heten?",
+    "saveSub": "Ze komt in het menu van het zoekveld en toont daar altijd de actuele treffers.",
+    "renameHead": "Een nieuwe naam voor de zoekopdracht",
+    "renameSub": "Zo heet ze in het menu van het zoekveld.",
+    "nameTaken": "Er is al een zoekopdracht met deze naam"
   },
   "share": {
     "share": "Delen",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Een map in een archief kan geen snelkoppeling worden",
     "bookmarkExists": "Deze snelkoppeling bestaat al",
     "bookmarkAdded": "Snelkoppeling „{name}” toegevoegd",
-    "renameTitle": "Snelkoppeling hernoemen",
+    "renameHead": "Een nieuwe naam voor de snelkoppeling",
+    "renameSub": "Ze leidt nog steeds naar {path}. Alleen de naam in de zijbalk verandert.",
+    "nameTaken": "Er is al een snelkoppeling met deze naam",
     "rename": "Hernoemen",
     "bookmarksAdded": "Snelkoppelingen toegevoegd",
     "pinDrop": "Als snelkoppeling toevoegen"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Je wachtwoord, graag",
-      "text": "Je bent al een tijdje geleden ingelogd. Vul je wachtwoord in om met de wijziging verder te gaan.",
+      "head": "Bevestig even je wachtwoord",
+      "sub": "Je bent al een tijdje geleden ingelogd. Met je wachtwoord gaat de wijziging door.",
       "confirm": "Doorgaan"
     },
     "errors": {

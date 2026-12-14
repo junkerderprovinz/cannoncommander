@@ -1418,6 +1418,8 @@
       "unusableTip": "A chave de sinatura do servidor cambiou, por iso esta chave xa non serve. Substitúea e pon a nova no cliente.",
       "rename": "Renomear",
       "renamed": "Nome gardado",
+      "renameHead": "Un novo nome para a chave",
+      "renameSub": "Polo nome sabes onde se usa a chave. A chave en si segue igual.",
       "namePh": "por exemplo, Claude Code no portátil",
       "needName": "Ponlle un nome á chave",
       "replace": "Substituír",
@@ -1916,7 +1918,6 @@
     "spaces": "Espazos: {n}",
     "tabWidth": "Tabulacións: {n}",
     "gotoField": "Liña",
-    "gotoHint": "Do 1 ao {n}. Cunha columna, así: 12:5",
     "go": "Ir alí",
     "cmd": {
       "save": "Gardar",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Para editar ficheiros de Office fai falta un servidor de Office. Podes indicar un en Axustes, Integracións.",
     "officeOpens": "{suite} abre {name} nunha pestana nova",
-    "viewOnly": "Este ficheiro só se pode ver (F3)"
+    "viewOnly": "Este ficheiro só se pode ver (F3)",
+    "gotoHead": "A que liña queres ir?",
+    "gotoSub": {
+      "one": "O texto ten unha liña.",
+      "other": "O texto ten {n} liñas. Engade unha columna despois de dous puntos, como 12:5."
+    },
+    "gotoPast": {
+      "one": "O texto só ten unha liña",
+      "other": "O texto só ten {n} liñas"
+    },
+    "gotoNumber": "Introduce un número de liña, como 12 ou 12:5"
   },
   "elevate": {
     "title": "Precísanse permisos de administrador",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - atallo",
     "new": "Novo",
     "shortcut": "Atallo",
-    "newShortcut": "Novo atallo",
     "target": "Destino",
-    "targetTip": "A ruta do ficheiro ou do cartafol tal como a escribe Windows, coa unidade diante.",
-    "name": "Nome",
-    "noTarget": "Indica onde debe levar o atallo"
+    "templateHead": "Novo ficheiro a partir dun modelo",
+    "templateSub": "O modelo é {name}.",
+    "shortcutHead": "A onde debe levar o atallo?",
+    "shortcutSub": "Escribe a ruta tal como a escribe Windows. O atallo toma o nome do destino.",
+    "wholePath": "Unha ruta comeza pola unidade, como C:\\",
+    "shortcutTaken": "Este atallo xa está aquí"
   },
   "gather": {
     "title": "Xuntar un cartafol",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Nome",
     "newFolder": "Cartafol novo",
     "newFile": "Ficheiro novo",
     "newFileName": "Ficheiro novo.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Cartafoles frecuentes"
   },
   "pastefile": {
-    "picture": "Pegar a imaxe como ficheiro",
-    "text": "Pegar o texto como ficheiro",
-    "name": "Nome",
-    "where": "O ficheiro vai a {path}.",
     "create": "Crear",
     "empty": "O portapapeis está baleiro",
     "archive": "Dentro dun arquivo só se pode ver e extraer",
     "taken": "Ese nome xa existe aquí",
     "note": "Nota.txt",
     "shot": "Captura {stamp}.{ext}",
-    "made": "«{name}» creado"
+    "made": "«{name}» creado",
+    "pictureHead": "A imaxe do portapapeis convértese nun ficheiro",
+    "textHead": "O texto do portapapeis convértese nun ficheiro",
+    "sub": "Gárdase en {path}."
   },
   "places": {
     "home": "Cartafol persoal",
@@ -2599,13 +2610,7 @@
     "symlink": "Ligazón simbólica",
     "props": "Propiedades e permisos",
     "pointsTo": "Apunta a",
-    "pointsToTip": "A ruta completa do ficheiro ou cartafol. Unha ligazón tamén pode apuntar a algo que aínda non existe.",
-    "lies": "Está en",
-    "name": "Nome",
-    "yields": "Resultado",
     "takenThere": "Ese nome xa existe alí",
-    "self": "Unha ligazón non pode apuntar a si mesma",
-    "noTarget": "O destino aínda non existe",
     "create": "Crear",
     "linked": "Ligazón creada: {path}",
     "general": "Xeral",
@@ -2687,7 +2692,9 @@
       "archive": "Listo para arquivar"
     },
     "flagsSaved": "Atributos gardados para {objects}",
-    "insideFlagsTip": "Aplica os atributos tamén a cada ficheiro e cartafol de dentro."
+    "insideFlagsTip": "Aplica os atributos tamén a cada ficheiro e cartafol de dentro.",
+    "linkHead": "Como se debe chamar a ligazón?",
+    "linkSub": "Apunta a {target} e gárdase en {where}."
   },
   "quicklook": {
     "title": "Vista rápida",
@@ -2825,8 +2832,6 @@
       "series": "Serie S01E02",
       "resolution": "Con resolución"
     },
-    "saveTitle": "Gardar como modelo",
-    "saveTip": "Con este nome atoparás o patrón na lista de modelos.",
     "save": "Gardar",
     "saved": "Modelo «{name}» gardado",
     "dropped": "Modelo «{name}» borrado",
@@ -2853,7 +2858,10 @@
     "add": "Engadir",
     "replaceMarks": "Substituír",
     "mark": "Marcar",
-    "matches": "Coinciden {n} de {total}"
+    "matches": "Coinciden {n} de {total}",
+    "presetHead": "Como se debe chamar o modelo?",
+    "presetSub": "Con este nome atoparás o patrón na lista de modelos.",
+    "presetTaken": "Xa hai un modelo con este nome"
   },
   "search": {
     "field": "«{name}:»",
@@ -2920,10 +2928,7 @@
     "asTab": "Abrir como pestana",
     "openFolder": "Abrir o cartafol",
     "saveFilter": "Gardar esta busca",
-    "nameLabel": "Nome",
-    "nameWinTip": "Así se chama a busca no menú do campo de busca.",
     "saveVerb": "Gardar",
-    "renameTitle": "Renomear a busca gardada",
     "renameVerb": "Renomear",
     "suggestText": "Contén «{text}»",
     "suggestIn": "Buscar en {name}",
@@ -2961,7 +2966,12 @@
     "server": "Servidor",
     "unknownFields": "Non coñezo {fields}. Entendo, por exemplo, ancho, alto, códec, artista, tamaño, modificado, duración e calquera nome de columna, como obxectivo ou ano",
     "unknownField": "«{f}:»",
-    "quoted": "«{text}»"
+    "quoted": "«{text}»",
+    "saveHead": "Como se debe chamar a busca?",
+    "saveSub": "Vai ao menú do campo de busca e alí amosa sempre os resultados actuais.",
+    "renameHead": "Un novo nome para a busca",
+    "renameSub": "Así se chama no menú do campo de busca.",
+    "nameTaken": "Xa hai unha busca con este nome"
   },
   "share": {
     "share": "Compartir",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Un cartafol dentro dun arquivo non pode ser un atallo",
     "bookmarkExists": "Este atallo xa existe",
     "bookmarkAdded": "Atallo «{name}» engadido",
-    "renameTitle": "Renomear o atallo",
+    "renameHead": "Un novo nome para o atallo",
+    "renameSub": "Segue levando a {path}. Só cambia o seu nome na barra lateral.",
+    "nameTaken": "Xa hai un atallo con este nome",
     "rename": "Renomear",
     "bookmarksAdded": "Atallos engadidos",
     "pinDrop": "Engadir como atallo"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "O teu contrasinal, por favor",
-      "text": "Iniciaches sesión hai un anaco. Escribe o teu contrasinal para seguir co cambio.",
+      "head": "Confirma o teu contrasinal",
+      "sub": "Iniciaches sesión hai un tempo. Co teu contrasinal, o cambio segue adiante.",
       "confirm": "Continuar"
     },
     "errors": {

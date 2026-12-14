@@ -1418,6 +1418,8 @@
       "unusableTip": "Serveri allkirjastamisvõti on muutunud, seega see võti enam ei sobi. Asenda see ja sisesta uus kliendis.",
       "rename": "Nimeta ümber",
       "renamed": "Nimi salvestatud",
+      "renameHead": "Uus nimi võtmele",
+      "renameSub": "Nimest näed, kus võtit kasutatakse. Võti ise jääb samaks.",
       "namePh": "nt Claude Code sülearvutis",
       "needName": "Anna võtmele nimi",
       "replace": "Asenda",
@@ -1916,7 +1918,6 @@
     "spaces": "Tühikud: {n}",
     "tabWidth": "Tabeldus: {n}",
     "gotoField": "Rida",
-    "gotoHint": "1 kuni {n}. Veeruga näiteks nii: 12:5",
     "go": "Mine sinna",
     "cmd": {
       "save": "Salvesta",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Office'i failide muutmiseks on vaja Office'i serverit. Saad selle lisada jaotises Seaded, Integratsioonid.",
     "officeOpens": "{suite} avab faili {name} uuel vahekaardil",
-    "viewOnly": "Seda faili saab ainult vaadata (F3)"
+    "viewOnly": "Seda faili saab ainult vaadata (F3)",
+    "gotoHead": "Millisele reale soovid minna?",
+    "gotoSub": {
+      "one": "Tekstis on üks rida.",
+      "other": "Tekstis on {n} rida. Veeru saad lisada kooloni järele, näiteks 12:5."
+    },
+    "gotoPast": {
+      "one": "Tekstis on ainult üks rida",
+      "other": "Tekstis on ainult {n} rida"
+    },
+    "gotoNumber": "Sisesta reanumber, näiteks 12 või 12:5"
   },
   "elevate": {
     "title": "Vaja on administraatori õigusi",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - otsetee",
     "new": "Uus",
     "shortcut": "Otsetee",
-    "newShortcut": "Uus otsetee",
     "target": "Sihtkoht",
-    "targetTip": "Faili või kausta tee nii, nagu Windows selle kirjutab, ketas ees.",
-    "name": "Nimi",
-    "noTarget": "Palun märgi, kuhu otsetee peab viima"
+    "templateHead": "Uus fail mallist",
+    "templateSub": "Mall on {name}.",
+    "shortcutHead": "Kuhu peaks otsetee viima?",
+    "shortcutSub": "Sisesta tee nii, nagu Windows selle kirjutab. Otsetee saab oma nime sihtkohast.",
+    "wholePath": "Tee algab kettatähega, näiteks C:\\",
+    "shortcutTaken": "See otsetee on siin juba olemas"
   },
   "gather": {
     "title": "Koonda kaust",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Nimi",
     "newFolder": "Uus kaust",
     "newFile": "Uus fail",
     "newFileName": "Uus fail.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Sagedased kaustad"
   },
   "pastefile": {
-    "picture": "Kleebi pilt failina",
-    "text": "Kleebi tekst failina",
-    "name": "Nimi",
-    "where": "Fail läheb asukohta {path}.",
     "create": "Loo",
     "empty": "Lõikelaud on tühi",
     "archive": "Arhiivis saab ainult vaadata ja lahti pakkida",
     "taken": "See nimi on siin juba olemas",
     "note": "Märkus.txt",
     "shot": "Kuvatõmmis {stamp}.{ext}",
-    "made": "„{name}“ loodud"
+    "made": "„{name}“ loodud",
+    "pictureHead": "Lõikelaual olevast pildist saab fail",
+    "textHead": "Lõikelaual olevast tekstist saab fail",
+    "sub": "See läheb kausta {path}."
   },
   "places": {
     "home": "Kodukaust",
@@ -2599,13 +2610,7 @@
     "symlink": "Sümbollink",
     "props": "Atribuudid ja õigused",
     "pointsTo": "Viitab",
-    "pointsToTip": "Faili või kausta täielik tee. Link võib viidata ka millelegi, mida veel pole.",
-    "lies": "Asukoht",
-    "name": "Nimi",
-    "yields": "Tulemus",
     "takenThere": "See nimi on seal juba olemas",
-    "self": "Link ei saa viidata iseendale",
-    "noTarget": "Sihtkohta veel pole",
     "create": "Loo",
     "linked": "Link loodud: {path}",
     "general": "Üldine",
@@ -2687,7 +2692,9 @@
       "archive": "Arhiveerimiseks valmis"
     },
     "flagsSaved": "Atribuudid salvestatud: {objects}",
-    "insideFlagsTip": "Määrab atribuudid ka igale failile ja kaustale selle all."
+    "insideFlagsTip": "Määrab atribuudid ka igale failile ja kaustale selle all.",
+    "linkHead": "Mis nime link saab?",
+    "linkSub": "See viitab kohale {target} ja läheb kausta {where}."
   },
   "quicklook": {
     "title": "Kiirvaade",
@@ -2825,8 +2832,6 @@
       "series": "Sari S01E02",
       "resolution": "Eraldusvõimega"
     },
-    "saveTitle": "Salvesta mallina",
-    "saveTip": "Selle nime all leiad mustri mallide loendist.",
     "save": "Salvesta",
     "saved": "Mall „{name}“ salvestatud",
     "dropped": "Mall „{name}“ kustutatud",
@@ -2853,7 +2858,10 @@
     "add": "Lisa",
     "replaceMarks": "Asenda",
     "mark": "Märgi",
-    "matches": "Sobib {n}/{total}"
+    "matches": "Sobib {n}/{total}",
+    "presetHead": "Mis nime mall saab?",
+    "presetSub": "Selle nime alt leiad mustri mallide loendist.",
+    "presetTaken": "Selle nimega mall on juba olemas"
   },
   "search": {
     "field": "„{name}:“",
@@ -2920,10 +2928,7 @@
     "asTab": "Ava vahekaardina",
     "openFolder": "Ava kaust",
     "saveFilter": "Salvesta see otsing",
-    "nameLabel": "Nimi",
-    "nameWinTip": "Selle nimega on otsing otsinguvälja menüüs.",
     "saveVerb": "Salvesta",
-    "renameTitle": "Nimeta salvestatud otsing ümber",
     "renameVerb": "Nimeta ümber",
     "suggestText": "Sisaldab „{text}“",
     "suggestIn": "Otsi kaustast {name}",
@@ -2961,7 +2966,12 @@
     "server": "Server",
     "unknownFields": "Tundmatu väli: {fields}. Saan aru näiteks sõnadest laius, kõrgus, koodek, esitaja, kaamera, suurus, muudetud, kestus ja kõigist veerunimedest nagu objektiiv või aasta",
     "unknownField": "„{f}:“",
-    "quoted": "„{text}“"
+    "quoted": "„{text}“",
+    "saveHead": "Mis nime otsing saab?",
+    "saveSub": "See läheb otsinguvälja menüüsse ja näitab seal alati ajakohaseid vasteid.",
+    "renameHead": "Uus nimi otsingule",
+    "renameSub": "Selle nimega on see otsinguvälja menüüs.",
+    "nameTaken": "Selle nimega otsing on juba olemas"
   },
   "share": {
     "share": "Jaga",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Arhiivis olev kaust ei saa olla otsetee",
     "bookmarkExists": "See otsetee on juba olemas",
     "bookmarkAdded": "Otsetee „{name}“ lisatud",
-    "renameTitle": "Nimeta otsetee ümber",
+    "renameHead": "Uus nimi otseteele",
+    "renameSub": "See viib endiselt kausta {path}. Muutub ainult selle nimi külgribal.",
+    "nameTaken": "Selle nimega otsetee on juba olemas",
     "rename": "Nimeta ümber",
     "bookmarksAdded": "Otseteed lisatud",
     "pinDrop": "Lisa otseteena"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Sinu parool, palun",
-      "text": "Logisid sisse mõni aeg tagasi. Sisesta oma parool, et muudatusega jätkata.",
+      "head": "Kinnita palun oma parool",
+      "sub": "Sisselogimisest on möödas tükk aega. Sisesta parool ja muudatus läheb edasi.",
       "confirm": "Jätka"
     },
     "errors": {

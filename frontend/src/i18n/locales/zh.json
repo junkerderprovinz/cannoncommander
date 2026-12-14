@@ -1374,6 +1374,8 @@
       "unusableTip": "服务器的签名密钥已更改，所以这个密钥不再匹配。请更换它，并在客户端中填入新密钥。",
       "rename": "重命名",
       "renamed": "名称已保存",
+      "renameHead": "给密钥起个新名字",
+      "renameSub": "名字能告诉你这个密钥用在哪里。密钥本身不会改变。",
       "namePh": "例如 笔记本上的 Claude Code",
       "needName": "给密钥起个名字",
       "replace": "更换",
@@ -1847,7 +1849,6 @@
     "spaces": "空格：{n}",
     "tabWidth": "制表符：{n}",
     "gotoField": "行",
-    "gotoHint": "从 1 到 {n}。带列号可以这样写：12:5",
     "go": "跳转",
     "cmd": {
       "save": "保存",
@@ -1890,7 +1891,15 @@
     },
     "officeMissing": "编辑 Office 文件需要 Office 服务器。你可以在“设置 > 集成”中添加。",
     "officeOpens": "{suite} 将在新标签页中打开 {name}",
-    "viewOnly": "此文件只能查看（F3）"
+    "viewOnly": "此文件只能查看（F3）",
+    "gotoHead": "要转到哪一行？",
+    "gotoSub": {
+      "other": "文本共有 {n} 行。可在冒号后加上列号，例如 12:5。"
+    },
+    "gotoPast": {
+      "other": "文本只有 {n} 行"
+    },
+    "gotoNumber": "请输入行号，例如 12 或 12:5"
   },
   "elevate": {
     "title": "需要管理员权限",
@@ -1940,11 +1949,13 @@
     "shortcutName": "{name} - 快捷方式",
     "new": "新建",
     "shortcut": "快捷方式",
-    "newShortcut": "新建快捷方式",
     "target": "目标",
-    "targetTip": "按 Windows 的写法填写文件或文件夹的路径，开头是驱动器。",
-    "name": "名称",
-    "noTarget": "请说明快捷方式应指向哪里"
+    "templateHead": "从模板新建文件",
+    "templateSub": "使用的模板是 {name}。",
+    "shortcutHead": "快捷方式要指向哪里？",
+    "shortcutSub": "按 Windows 的写法输入路径。快捷方式会以目标命名。",
+    "wholePath": "路径以驱动器开头，例如 C:\\",
+    "shortcutTaken": "这里已有这个快捷方式"
   },
   "gather": {
     "title": "集中文件夹",
@@ -2418,7 +2429,6 @@
     }
   },
   "names": {
-    "name": "名称",
     "newFolder": "新建文件夹",
     "newFile": "新建文件",
     "newFileName": "新建文件.txt",
@@ -2462,17 +2472,16 @@
     "frequent": "常用文件夹"
   },
   "pastefile": {
-    "picture": "将图片粘贴为文件",
-    "text": "将文本粘贴为文件",
-    "name": "名称",
-    "where": "文件将保存到 {path}。",
     "create": "新建",
     "empty": "剪贴板为空",
     "archive": "在压缩包内只能查看和解压",
     "taken": "这里已有同名项",
     "note": "笔记.txt",
     "shot": "截图 {stamp}.{ext}",
-    "made": "已创建“{name}”"
+    "made": "已创建“{name}”",
+    "pictureHead": "剪贴板中的图片将保存为文件",
+    "textHead": "剪贴板中的文本将保存为文件",
+    "sub": "文件将保存到 {path}。"
   },
   "places": {
     "home": "主文件夹",
@@ -2517,13 +2526,7 @@
     "symlink": "符号链接",
     "props": "属性和权限",
     "pointsTo": "指向",
-    "pointsToTip": "文件或文件夹的完整路径。链接也可以指向尚不存在的目标。",
-    "lies": "位于",
-    "name": "名称",
-    "yields": "结果",
     "takenThere": "那里已有同名项",
-    "self": "链接不能指向自己",
-    "noTarget": "目标尚不存在",
     "create": "创建",
     "linked": "已创建链接：{path}",
     "general": "常规",
@@ -2602,7 +2605,9 @@
       "archive": "可以存档"
     },
     "flagsSaved": "已保存 {objects} 的属性",
-    "insideFlagsTip": "同时为其下的每个文件和文件夹设置属性。"
+    "insideFlagsTip": "同时为其下的每个文件和文件夹设置属性。",
+    "linkHead": "给链接起什么名字？",
+    "linkSub": "它指向 {target}，将保存到 {where}。"
   },
   "quicklook": {
     "title": "快速查看",
@@ -2737,8 +2742,6 @@
       "series": "剧集 S01E02",
       "resolution": "附加分辨率"
     },
-    "saveTitle": "保存为预设",
-    "saveTip": "以后可以在预设列表中用这个名称找到该模式。",
     "save": "保存",
     "saved": "预设“{name}”已保存",
     "dropped": "预设“{name}”已删除",
@@ -2763,7 +2766,10 @@
     "add": "添加",
     "replaceMarks": "替换",
     "mark": "选择",
-    "matches": "匹配 {total} 项中的 {n} 项"
+    "matches": "匹配 {total} 项中的 {n} 项",
+    "presetHead": "给预设起什么名字？",
+    "presetSub": "之后可在预设列表中按这个名字找到该模式。",
+    "presetTaken": "已有同名预设"
   },
   "search": {
     "field": "“{name}:”",
@@ -2827,10 +2833,7 @@
     "asTab": "在标签页中打开",
     "openFolder": "打开文件夹",
     "saveFilter": "保存此搜索",
-    "nameLabel": "名称",
-    "nameWinTip": "搜索在搜索框菜单中显示的名称。",
     "saveVerb": "保存",
-    "renameTitle": "重命名已保存的搜索",
     "renameVerb": "重命名",
     "suggestText": "包含“{text}”",
     "suggestIn": "在 {name} 中搜索",
@@ -2867,7 +2870,12 @@
     "server": "服务器",
     "unknownFields": "我不认识 {fields}。我能理解例如宽度、高度、codec、艺术家、大小、修改、时长，以及每个列名，如镜头或年份",
     "unknownField": "“{f}:”",
-    "quoted": "“{text}”"
+    "quoted": "“{text}”",
+    "saveHead": "给这个搜索起什么名字？",
+    "saveSub": "它会加入搜索框的菜单，并始终显示最新结果。",
+    "renameHead": "给搜索起个新名字",
+    "renameSub": "它在搜索框菜单中显示为这个名字。",
+    "nameTaken": "已有同名搜索"
   },
   "share": {
     "share": "分享",
@@ -4199,7 +4207,9 @@
     "archiveNoBookmark": "压缩包内的文件夹不能添加为书签",
     "bookmarkExists": "此书签已存在",
     "bookmarkAdded": "已添加书签“{name}”",
-    "renameTitle": "重命名书签",
+    "renameHead": "给书签起个新名字",
+    "renameSub": "它仍指向 {path}。只有它在侧边栏中的名字会改变。",
+    "nameTaken": "已有同名书签",
     "rename": "重命名",
     "bookmarksAdded": "已添加书签",
     "pinDrop": "添加为书签"
@@ -4806,8 +4816,8 @@
       }
     },
     "reauth": {
-      "title": "请输入你的密码",
-      "text": "你登录已有一段时间了。输入密码以继续这项更改。",
+      "head": "请确认你的密码",
+      "sub": "你登录已有一段时间了。输入密码后即可继续这项更改。",
       "confirm": "继续"
     },
     "errors": {

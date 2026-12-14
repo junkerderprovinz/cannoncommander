@@ -1462,6 +1462,8 @@
       "unusableTip": "Cheia de semnare a serverului s-a schimbat, așa că această cheie nu mai e bună. Înlocuiește-o și introdu-o pe cea nouă în client.",
       "rename": "Redenumește",
       "renamed": "Nume salvat",
+      "renameHead": "Un nume nou pentru cheie",
+      "renameSub": "Din nume îți dai seama unde e folosită cheia. Cheia în sine rămâne aceeași.",
       "namePh": "de exemplu Claude Code pe laptop",
       "needName": "Dă un nume cheii",
       "replace": "Înlocuiește",
@@ -1985,7 +1987,6 @@
     "spaces": "Spații: {n}",
     "tabWidth": "Taburi: {n}",
     "gotoField": "Rând",
-    "gotoHint": "De la 1 la {n}. Cu coloană, cam așa: 12:5",
     "go": "Mergi acolo",
     "cmd": {
       "save": "Salvează",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Pentru editarea fișierelor Office e nevoie de un server Office. Poți adăuga unul la Setări, Integrări.",
     "officeOpens": "{suite} deschide {name} într-o filă nouă",
-    "viewOnly": "Acest fișier poate fi doar vizualizat (F3)"
+    "viewOnly": "Acest fișier poate fi doar vizualizat (F3)",
+    "gotoHead": "La ce rând vrei să sari?",
+    "gotoSub": {
+      "one": "Textul are un rând.",
+      "few": "Textul are {n} rânduri. Coloana o adaugi după două puncte, de exemplu 12:5.",
+      "other": "Textul are {n} de rânduri. Coloana o adaugi după două puncte, de exemplu 12:5."
+    },
+    "gotoPast": {
+      "one": "Textul are doar un rând",
+      "few": "Textul are doar {n} rânduri",
+      "other": "Textul are doar {n} de rânduri"
+    },
+    "gotoNumber": "Scrie un număr de rând, de exemplu 12 sau 12:5"
   },
   "elevate": {
     "title": "Sunt necesare drepturi de administrator",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - comandă rapidă",
     "new": "Nou",
     "shortcut": "Comandă rapidă",
-    "newShortcut": "Comandă rapidă nouă",
     "target": "Țintă",
-    "targetTip": "Calea fișierului sau a dosarului așa cum o scrie Windows, cu unitatea în față.",
-    "name": "Nume",
-    "noTarget": "Spune unde trebuie să ducă comanda rapidă"
+    "templateHead": "Fișier nou dintr-un șablon",
+    "templateSub": "Șablonul este {name}.",
+    "shortcutHead": "Unde să ducă comanda rapidă?",
+    "shortcutSub": "Scrie calea așa cum o scrie Windows. Comanda rapidă își ia numele de la țintă.",
+    "wholePath": "O cale începe cu unitatea, de exemplu C:\\",
+    "shortcutTaken": "Această comandă rapidă există deja aici"
   },
   "gather": {
     "title": "Adună un dosar",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Nume",
     "newFolder": "Dosar nou",
     "newFile": "Fișier nou",
     "newFileName": "Fișier nou.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Dosare frecvente"
   },
   "pastefile": {
-    "picture": "Lipește imaginea ca fișier",
-    "text": "Lipește textul ca fișier",
-    "name": "Nume",
-    "where": "Fișierul ajunge în {path}.",
     "create": "Creează",
     "empty": "Clipboardul este gol",
     "archive": "Într-o arhivă poți doar să vizualizezi și să dezarhivezi",
     "taken": "Acest nume există deja aici",
     "note": "Notiță.txt",
     "shot": "Captură {stamp}.{ext}",
-    "made": "„{name}” a fost creat"
+    "made": "„{name}” a fost creat",
+    "pictureHead": "Imaginea din clipboard devine un fișier",
+    "textHead": "Textul din clipboard devine un fișier",
+    "sub": "Ajunge în {path}."
   },
   "places": {
     "home": "Dosar personal",
@@ -2681,13 +2694,7 @@
     "symlink": "Legătură simbolică",
     "props": "Proprietăți și permisiuni",
     "pointsTo": "Trimite la",
-    "pointsToTip": "Calea completă a fișierului sau dosarului. O legătură poate trimite și la ceva ce nu există încă.",
-    "lies": "Se află în",
-    "name": "Nume",
-    "yields": "Rezultă",
     "takenThere": "Acest nume există deja acolo",
-    "self": "O legătură nu poate trimite la ea însăși",
-    "noTarget": "Ținta nu există încă",
     "create": "Creează",
     "linked": "Legătură creată: {path}",
     "general": "General",
@@ -2772,7 +2779,9 @@
       "archive": "Gata de arhivare"
     },
     "flagsSaved": "Atribute salvate pentru {objects}",
-    "insideFlagsTip": "Setează atributele și pentru fiecare fișier și dosar din interior."
+    "insideFlagsTip": "Setează atributele și pentru fiecare fișier și dosar din interior.",
+    "linkHead": "Cum să se numească legătura?",
+    "linkSub": "Arată spre {target} și ajunge în {where}."
   },
   "quicklook": {
     "title": "Previzualizare rapidă",
@@ -2913,8 +2922,6 @@
       "series": "Serial S01E02",
       "resolution": "Cu rezoluție"
     },
-    "saveTitle": "Salvează ca șablon",
-    "saveTip": "Sub acest nume găsești modelul în lista de șabloane.",
     "save": "Salvează",
     "saved": "Șablonul „{name}” a fost salvat",
     "dropped": "Șablonul „{name}” a fost șters",
@@ -2943,7 +2950,10 @@
     "add": "Adaugă",
     "replaceMarks": "Înlocuiește",
     "mark": "Marchează",
-    "matches": "Se potrivesc {n} din {total}"
+    "matches": "Se potrivesc {n} din {total}",
+    "presetHead": "Cum să se numească șablonul?",
+    "presetSub": "Sub acest nume găsești modelul în lista de șabloane.",
+    "presetTaken": "Există deja un șablon cu acest nume"
   },
   "search": {
     "field": "„{name}:”",
@@ -3013,10 +3023,7 @@
     "asTab": "Deschide ca filă",
     "openFolder": "Deschide dosarul",
     "saveFilter": "Salvează această căutare",
-    "nameLabel": "Nume",
-    "nameWinTip": "Așa se numește căutarea în meniul câmpului de căutare.",
     "saveVerb": "Salvează",
-    "renameTitle": "Redenumește căutarea salvată",
     "renameVerb": "Redenumește",
     "suggestText": "Conține „{text}”",
     "suggestIn": "Caută în {name}",
@@ -3055,7 +3062,12 @@
     "server": "Server",
     "unknownFields": "Nu cunosc {fields}. Înțeleg, de exemplu, lățime, înălțime, codec, artist, mărime, modificat, durată și orice nume de coloană, precum obiectiv sau an",
     "unknownField": "„{f}:”",
-    "quoted": "„{text}”"
+    "quoted": "„{text}”",
+    "saveHead": "Cum să se numească căutarea?",
+    "saveSub": "Intră în meniul câmpului de căutare și arată acolo mereu rezultatele actuale.",
+    "renameHead": "Un nume nou pentru căutare",
+    "renameSub": "Așa se numește în meniul câmpului de căutare.",
+    "nameTaken": "Există deja o căutare cu acest nume"
   },
   "share": {
     "share": "Partajează",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Un dosar dintr-o arhivă nu poate deveni scurtătură",
     "bookmarkExists": "Această scurtătură există deja",
     "bookmarkAdded": "Scurtătura „{name}” a fost adăugată",
-    "renameTitle": "Redenumește scurtătura",
+    "renameHead": "Un nume nou pentru scurtătură",
+    "renameSub": "Duce în continuare la {path}. Se schimbă doar numele ei din bara laterală.",
+    "nameTaken": "Există deja o scurtătură cu acest nume",
     "rename": "Redenumește",
     "bookmarksAdded": "Scurtăturile au fost adăugate",
     "pinDrop": "Adaugă ca scurtătură"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "Parola ta, te rog",
-      "text": "Te-ai conectat acum ceva vreme. Introdu parola ca să continui modificarea.",
+      "head": "Confirmă-ți parola",
+      "sub": "Te-ai autentificat acum ceva timp. Cu parola ta, modificarea merge mai departe.",
       "confirm": "Continuă"
     },
     "errors": {

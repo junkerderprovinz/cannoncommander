@@ -1374,6 +1374,8 @@
       "unusableTip": "サーバーの署名鍵が変わったため、このキーはもう使えません。キーを交換して、新しいキーをクライアントに入力してください。",
       "rename": "名前を変更",
       "renamed": "名前を保存しました",
+      "renameHead": "キーの新しい名前",
+      "renameSub": "名前を見れば、キーをどこで使っているかがわかります。キー自体は変わりません。",
       "namePh": "例: ノート PC の Claude Code",
       "needName": "キーに名前を付けてください",
       "replace": "交換",
@@ -1847,7 +1849,6 @@
     "spaces": "スペース: {n}",
     "tabWidth": "タブ: {n}",
     "gotoField": "行",
-    "gotoHint": "1 から {n} まで入力できます。列も指定するなら 12:5 のようにどうぞ",
     "go": "移動",
     "cmd": {
       "save": "保存",
@@ -1890,7 +1891,15 @@
     },
     "officeMissing": "Office ファイルを編集するには Office サーバーが必要です。「設定」の「連携」で追加できます。",
     "officeOpens": "{suite} で {name} を新しいタブで開きます",
-    "viewOnly": "このファイルは表示のみできます (F3)"
+    "viewOnly": "このファイルは表示のみできます (F3)",
+    "gotoHead": "何行目に移動しますか？",
+    "gotoSub": {
+      "other": "テキストは {n} 行です。列も指定するときは、12:5 のようにコロンの後に付けます。"
+    },
+    "gotoPast": {
+      "other": "テキストは {n} 行しかありません"
+    },
+    "gotoNumber": "12 や 12:5 のように行番号を入力してください"
   },
   "elevate": {
     "title": "管理者権限が必要です",
@@ -1940,11 +1949,13 @@
     "shortcutName": "{name} - ショートカット",
     "new": "新規作成",
     "shortcut": "ショートカット",
-    "newShortcut": "新しいショートカット",
     "target": "リンク先",
-    "targetTip": "Windows の書き方でのファイルまたはフォルダーのパス。先頭にドライブを付けます。",
-    "name": "名前",
-    "noTarget": "ショートカットのリンク先を入力してください"
+    "templateHead": "テンプレートから新しいファイル",
+    "templateSub": "テンプレートは {name} です。",
+    "shortcutHead": "ショートカットのリンク先はどこにしますか？",
+    "shortcutSub": "パスは Windows の表記どおりに入力してください。ショートカットの名前はリンク先から付きます。",
+    "wholePath": "パスは C:\\ のようにドライブから始まります",
+    "shortcutTaken": "このショートカットはここにすでにあります"
   },
   "gather": {
     "title": "フォルダーを集約",
@@ -2418,7 +2429,6 @@
     }
   },
   "names": {
-    "name": "名前",
     "newFolder": "新しいフォルダー",
     "newFile": "新しいファイル",
     "newFileName": "新しいファイル.txt",
@@ -2462,17 +2472,16 @@
     "frequent": "よく使うフォルダー"
   },
   "pastefile": {
-    "picture": "画像をファイルとして貼り付け",
-    "text": "テキストをファイルとして貼り付け",
-    "name": "名前",
-    "where": "ファイルは {path} に保存されます。",
     "create": "作成",
     "empty": "クリップボードは空です",
     "archive": "アーカイブ内では表示と展開のみできます",
     "taken": "この名前はすでにあります",
     "note": "メモ.txt",
     "shot": "スクリーンショット {stamp}.{ext}",
-    "made": "「{name}」を作成しました"
+    "made": "「{name}」を作成しました",
+    "pictureHead": "クリップボードの画像をファイルにします",
+    "textHead": "クリップボードのテキストをファイルにします",
+    "sub": "保存先は {path} です。"
   },
   "places": {
     "home": "ホーム フォルダー",
@@ -2517,13 +2526,7 @@
     "symlink": "シンボリックリンク",
     "props": "プロパティと権限",
     "pointsTo": "リンク先",
-    "pointsToTip": "ファイルまたはフォルダーの完全なパスです。リンクはまだ存在しないものを指すこともできます。",
-    "lies": "場所",
-    "name": "名前",
-    "yields": "結果",
     "takenThere": "その名前はすでにあります",
-    "self": "リンクは自分自身を指せません",
-    "noTarget": "リンク先はまだ存在しません",
     "create": "作成",
     "linked": "リンクを作成しました: {path}",
     "general": "全般",
@@ -2602,7 +2605,9 @@
       "archive": "アーカイブ可能"
     },
     "flagsSaved": "{objects} の属性を保存しました",
-    "insideFlagsTip": "中のすべてのファイルとフォルダーにも属性を設定します。"
+    "insideFlagsTip": "中のすべてのファイルとフォルダーにも属性を設定します。",
+    "linkHead": "リンクの名前は何にしますか？",
+    "linkSub": "{target} を指すリンクを {where} に作成します。"
   },
   "quicklook": {
     "title": "クイックルック",
@@ -2737,8 +2742,6 @@
       "series": "シリーズ S01E02",
       "resolution": "解像度付き"
     },
-    "saveTitle": "プリセットとして保存",
-    "saveTip": "この名前で、プリセットの一覧からパターンを呼び出せます。",
     "save": "保存",
     "saved": "プリセット「{name}」を保存しました",
     "dropped": "プリセット「{name}」を削除しました",
@@ -2763,7 +2766,10 @@
     "add": "追加",
     "replaceMarks": "置き換え",
     "mark": "選択",
-    "matches": "{total} 個中 {n} 個が一致"
+    "matches": "{total} 個中 {n} 個が一致",
+    "presetHead": "プリセットの名前は何にしますか？",
+    "presetSub": "この名前で、プリセットの一覧からパターンを呼び出せます。",
+    "presetTaken": "この名前のプリセットはすでにあります"
   },
   "search": {
     "field": "「{name}:」",
@@ -2827,10 +2833,7 @@
     "asTab": "タブで開く",
     "openFolder": "フォルダーを開く",
     "saveFilter": "この検索を保存",
-    "nameLabel": "名前",
-    "nameWinTip": "検索欄のメニューに表示される名前です。",
     "saveVerb": "保存",
-    "renameTitle": "保存した検索の名前を変更",
     "renameVerb": "名前を変更",
     "suggestText": "「{text}」を含む",
     "suggestIn": "{name} を検索",
@@ -2867,7 +2870,12 @@
     "server": "サーバー",
     "unknownFields": "{fields} はわかりません。たとえば「幅」「高さ」「コーデック」「アーティスト」「サイズ」「更新日」「長さ」と、「レンズ」や「年」のようなすべての列名がわかります",
     "unknownField": "「{f}:」",
-    "quoted": "「{text}」"
+    "quoted": "「{text}」",
+    "saveHead": "検索の名前は何にしますか？",
+    "saveSub": "検索欄のメニューに追加され、いつでも最新の結果を表示します。",
+    "renameHead": "検索の新しい名前",
+    "renameSub": "検索欄のメニューにはこの名前で表示されます。",
+    "nameTaken": "この名前の検索はすでにあります"
   },
   "share": {
     "share": "共有",
@@ -4199,7 +4207,9 @@
     "archiveNoBookmark": "アーカイブ内のフォルダーはブックマークにできません",
     "bookmarkExists": "このブックマークはすでにあります",
     "bookmarkAdded": "ブックマーク「{name}」を追加しました",
-    "renameTitle": "ブックマークの名前を変更",
+    "renameHead": "ブックマークの新しい名前",
+    "renameSub": "行き先は {path} のままです。サイドバーでの名前だけが変わります。",
+    "nameTaken": "この名前のブックマークはすでにあります",
     "rename": "名前の変更",
     "bookmarksAdded": "ブックマークを追加しました",
     "pinDrop": "ブックマークに追加"
@@ -4806,8 +4816,8 @@
       }
     },
     "reauth": {
-      "title": "パスワードを入力してください",
-      "text": "ログインからしばらく経っています。変更を続けるにはパスワードを入力してください。",
+      "head": "パスワードを確認してください",
+      "sub": "前回のログインから時間がたっています。パスワードを入力すると、変更を続けます。",
       "confirm": "続ける"
     },
     "errors": {

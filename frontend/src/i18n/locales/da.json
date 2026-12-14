@@ -1418,6 +1418,8 @@
       "unusableTip": "Serverens signeringsnøgle er ændret, så denne nøgle passer ikke længere. Udskift den, og skriv den nye ind i klienten.",
       "rename": "Omdøb",
       "renamed": "Navn gemt",
+      "renameHead": "Et nyt navn til nøglen",
+      "renameSub": "Navnet viser dig, hvor nøglen bruges. Selve nøglen forbliver den samme.",
       "namePh": "fx Claude Code på den bærbare",
       "needName": "Giv nøglen et navn",
       "replace": "Udskift",
@@ -1916,7 +1918,6 @@
     "spaces": "Mellemrum: {n}",
     "tabWidth": "Tabulator: {n}",
     "gotoField": "Linje",
-    "gotoHint": "Fra 1 til {n}. Med kolonne sådan her: 12:5",
     "go": "Gå dertil",
     "cmd": {
       "save": "Gem",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Redigering af Office-filer kræver en Office-server. Du kan angive en under Indstillinger, Integrationer.",
     "officeOpens": "{suite} åbner {name} i en ny fane",
-    "viewOnly": "Denne fil kan kun vises (F3)"
+    "viewOnly": "Denne fil kan kun vises (F3)",
+    "gotoHead": "Hvilken linje vil du gå til?",
+    "gotoSub": {
+      "one": "Teksten har én linje.",
+      "other": "Teksten har {n} linjer. En kolonne tilføjer du efter et kolon, fx 12:5."
+    },
+    "gotoPast": {
+      "one": "Teksten har kun én linje",
+      "other": "Teksten har kun {n} linjer"
+    },
+    "gotoNumber": "Indtast et linjenummer, fx 12 eller 12:5"
   },
   "elevate": {
     "title": "Administratorrettigheder kræves",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - genvej",
     "new": "Ny",
     "shortcut": "Genvej",
-    "newShortcut": "Ny genvej",
     "target": "Destination",
-    "targetTip": "Stien til filen eller mappen, som Windows skriver den, med drevet forrest.",
-    "name": "Navn",
-    "noTarget": "Angiv venligst, hvor genvejen skal føre hen"
+    "templateHead": "Ny fil fra en skabelon",
+    "templateSub": "Skabelonen er {name}.",
+    "shortcutHead": "Hvor skal genvejen føre hen?",
+    "shortcutSub": "Skriv stien, som Windows skriver den. Genvejen får sit navn fra målet.",
+    "wholePath": "En sti begynder med drevet, fx C:\\",
+    "shortcutTaken": "Denne genvej findes allerede her"
   },
   "gather": {
     "title": "Saml en mappe",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Navn",
     "newFolder": "Ny mappe",
     "newFile": "Ny fil",
     "newFileName": "Ny fil.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Hyppige mapper"
   },
   "pastefile": {
-    "picture": "Indsæt billede som fil",
-    "text": "Indsæt tekst som fil",
-    "name": "Navn",
-    "where": "Filen kommer i {path}.",
     "create": "Opret",
     "empty": "Udklipsholderen er tom",
     "archive": "Inde i et arkiv kan du kun se og udpakke",
     "taken": "Det navn findes allerede her",
     "note": "Note.txt",
     "shot": "Skærmbillede {stamp}.{ext}",
-    "made": "»{name}« oprettet"
+    "made": "»{name}« oprettet",
+    "pictureHead": "Billedet i udklipsholderen bliver til en fil",
+    "textHead": "Teksten i udklipsholderen bliver til en fil",
+    "sub": "Den gemmes i {path}."
   },
   "places": {
     "home": "Personlig mappe",
@@ -2599,13 +2610,7 @@
     "symlink": "Symbolsk link",
     "props": "Egenskaber og rettigheder",
     "pointsTo": "Peger på",
-    "pointsToTip": "Den fulde sti til filen eller mappen. Et link må også pege på noget, der ikke findes endnu.",
-    "lies": "Ligger i",
-    "name": "Navn",
-    "yields": "Giver",
     "takenThere": "Det navn findes allerede der",
-    "self": "Et link kan ikke pege på sig selv",
-    "noTarget": "Målet findes ikke endnu",
     "create": "Opret",
     "linked": "Link oprettet: {path}",
     "general": "Generelt",
@@ -2687,7 +2692,9 @@
       "archive": "Klar til arkivering"
     },
     "flagsSaved": "Attributter gemt for {objects}",
-    "insideFlagsTip": "Sætter også attributterne for alle filer og mapper herunder."
+    "insideFlagsTip": "Sætter også attributterne for alle filer og mapper herunder.",
+    "linkHead": "Hvad skal linket hedde?",
+    "linkSub": "Det peger på {target} og oprettes i {where}."
   },
   "quicklook": {
     "title": "Hurtigvisning",
@@ -2825,8 +2832,6 @@
       "series": "Serie S01E02",
       "resolution": "Med opløsning"
     },
-    "saveTitle": "Gem som skabelon",
-    "saveTip": "Under dette navn finder du mønsteret igen i listen over skabeloner.",
     "save": "Gem",
     "saved": "Skabelonen »{name}« er gemt",
     "dropped": "Skabelonen »{name}« er slettet",
@@ -2853,7 +2858,10 @@
     "add": "Tilføj",
     "replaceMarks": "Erstat",
     "mark": "Markér",
-    "matches": "Passer på {n} af {total}"
+    "matches": "Passer på {n} af {total}",
+    "presetHead": "Hvad skal skabelonen hedde?",
+    "presetSub": "Under dette navn finder du mønsteret i listen over skabeloner.",
+    "presetTaken": "Der findes allerede en skabelon med dette navn"
   },
   "search": {
     "field": "»{name}:«",
@@ -2920,10 +2928,7 @@
     "asTab": "Åbn som fane",
     "openFolder": "Åbn mappe",
     "saveFilter": "Gem denne søgning",
-    "nameLabel": "Navn",
-    "nameWinTip": "Sådan hedder søgningen i søgefeltets menu.",
     "saveVerb": "Gem",
-    "renameTitle": "Omdøb gemt søgning",
     "renameVerb": "Omdøb",
     "suggestText": "Indeholder »{text}«",
     "suggestIn": "Søg i {name}",
@@ -2961,7 +2966,12 @@
     "server": "Server",
     "unknownFields": "{fields} kender jeg ikke. Jeg forstår fx bredde, højde, codec, kunstner, kameramodel, størrelse, ændret, varighed og alle kolonnenavne som objektiv eller år",
     "unknownField": "»{f}:«",
-    "quoted": "»{text}«"
+    "quoted": "»{text}«",
+    "saveHead": "Hvad skal søgningen hedde?",
+    "saveSub": "Den kommer i søgefeltets menu og viser altid de aktuelle hit dér.",
+    "renameHead": "Et nyt navn til søgningen",
+    "renameSub": "Sådan hedder den i søgefeltets menu.",
+    "nameTaken": "Der findes allerede en søgning med dette navn"
   },
   "share": {
     "share": "Del",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "En mappe i et arkiv kan ikke blive en genvej",
     "bookmarkExists": "Denne genvej findes allerede",
     "bookmarkAdded": "Genvejen »{name}« er tilføjet",
-    "renameTitle": "Omdøb genvej",
+    "renameHead": "Et nyt navn til genvejen",
+    "renameSub": "Den fører stadig til {path}. Kun dens navn i sidepanelet ændres.",
+    "nameTaken": "Der findes allerede en genvej med dette navn",
     "rename": "Omdøb",
     "bookmarksAdded": "Genvejene er tilføjet",
     "pinDrop": "Tilføj som genvej"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Din adgangskode, tak",
-      "text": "Du loggede ind for et stykke tid siden. Indtast din adgangskode for at fortsætte med ændringen.",
+      "head": "Bekræft lige din adgangskode",
+      "sub": "Det er et stykke tid siden, du loggede ind. Indtast din adgangskode, så fortsætter ændringen.",
       "confirm": "Fortsæt"
     },
     "errors": {

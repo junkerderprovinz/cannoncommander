@@ -1462,6 +1462,8 @@
       "unusableTip": "La clave de firma del servidor ha cambiado, así que esta clave ya no encaja. Sustitúyela y pon la nueva en tu cliente.",
       "rename": "Cambiar nombre",
       "renamed": "Nombre guardado",
+      "renameHead": "Nuevo nombre para la clave",
+      "renameSub": "El nombre te indica dónde se usa la clave. La clave en sí no cambia.",
       "namePh": "p. ej., Claude Code en el portátil",
       "needName": "Ponle un nombre a la clave",
       "replace": "Sustituir",
@@ -1985,7 +1987,6 @@
     "spaces": "Espacios: {n}",
     "tabWidth": "Tabulación: {n}",
     "gotoField": "Línea",
-    "gotoHint": "De 1 a {n}. Con columna, así: 12:5",
     "go": "Ir allí",
     "cmd": {
       "save": "Guardar",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Para editar archivos de Office hace falta un servidor de Office. Puedes añadir uno en Ajustes, Integraciones.",
     "officeOpens": "{suite} abre {name} en una pestaña nueva",
-    "viewOnly": "Este archivo solo se puede ver (F3)"
+    "viewOnly": "Este archivo solo se puede ver (F3)",
+    "gotoHead": "¿A qué línea quieres ir?",
+    "gotoSub": {
+      "one": "El texto tiene una línea.",
+      "many": "El texto tiene {n} líneas. Para añadir una columna, escríbela tras dos puntos, por ejemplo 12:5.",
+      "other": "El texto tiene {n} líneas. Para añadir una columna, escríbela tras dos puntos, por ejemplo 12:5."
+    },
+    "gotoPast": {
+      "one": "El texto solo tiene una línea",
+      "many": "El texto solo tiene {n} líneas",
+      "other": "El texto solo tiene {n} líneas"
+    },
+    "gotoNumber": "Escribe un número de línea, por ejemplo 12 o 12:5"
   },
   "elevate": {
     "title": "Se necesitan permisos de administrador",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - acceso directo",
     "new": "Nuevo",
     "shortcut": "Acceso directo",
-    "newShortcut": "Nuevo acceso directo",
     "target": "Destino",
-    "targetTip": "La ruta del archivo o de la carpeta tal como la escribe Windows, con la unidad delante.",
-    "name": "Nombre",
-    "noTarget": "Indica adónde debe llevar el acceso directo"
+    "templateHead": "Nuevo archivo a partir de una plantilla",
+    "templateSub": "La plantilla es {name}.",
+    "shortcutHead": "¿Adónde debe llevar el acceso directo?",
+    "shortcutSub": "Escribe la ruta tal como la escribe Windows. El acceso directo toma su nombre del destino.",
+    "wholePath": "Una ruta empieza por la unidad, por ejemplo C:\\",
+    "shortcutTaken": "Este acceso directo ya está aquí"
   },
   "gather": {
     "title": "Agrupar carpeta",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Nombre",
     "newFolder": "Carpeta nueva",
     "newFile": "Archivo nuevo",
     "newFileName": "Archivo nuevo.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Carpetas frecuentes"
   },
   "pastefile": {
-    "picture": "Pegar imagen como archivo",
-    "text": "Pegar texto como archivo",
-    "name": "Nombre",
-    "where": "El archivo va a {path}.",
     "create": "Crear",
     "empty": "El portapapeles está vacío",
     "archive": "Dentro de un archivo comprimido solo se puede ver y extraer",
     "taken": "Ese nombre ya existe aquí",
     "note": "Nota.txt",
     "shot": "Captura {stamp}.{ext}",
-    "made": "«{name}» creado"
+    "made": "«{name}» creado",
+    "pictureHead": "La imagen del portapapeles se convierte en un archivo",
+    "textHead": "El texto del portapapeles se convierte en un archivo",
+    "sub": "Se guardará en {path}."
   },
   "places": {
     "home": "Carpeta personal",
@@ -2681,13 +2694,7 @@
     "symlink": "Enlace simbólico",
     "props": "Propiedades y permisos",
     "pointsTo": "Apunta a",
-    "pointsToTip": "La ruta completa del archivo o la carpeta. Un enlace también puede apuntar a algo que aún no existe.",
-    "lies": "Está en",
-    "name": "Nombre",
-    "yields": "Resultado",
     "takenThere": "Ese nombre ya existe allí",
-    "self": "Un enlace no puede apuntar a sí mismo",
-    "noTarget": "El destino aún no existe",
     "create": "Crear",
     "linked": "Enlace creado: {path}",
     "general": "General",
@@ -2772,7 +2779,9 @@
       "archive": "Listo para archivar"
     },
     "flagsSaved": "Atributos guardados para {objects}",
-    "insideFlagsTip": "También aplica los atributos a cada archivo y carpeta de dentro."
+    "insideFlagsTip": "También aplica los atributos a cada archivo y carpeta de dentro.",
+    "linkHead": "¿Cómo se llamará el enlace?",
+    "linkSub": "Apunta a {target} y se creará en {where}."
   },
   "quicklook": {
     "title": "Vista rápida",
@@ -2913,8 +2922,6 @@
       "series": "Serie S01E02",
       "resolution": "Con resolución"
     },
-    "saveTitle": "Guardar como plantilla",
-    "saveTip": "Con este nombre encontrarás el patrón en la lista de plantillas.",
     "save": "Guardar",
     "saved": "Plantilla «{name}» guardada",
     "dropped": "Plantilla «{name}» eliminada",
@@ -2943,7 +2950,10 @@
     "add": "Añadir",
     "replaceMarks": "Reemplazar",
     "mark": "Seleccionar",
-    "matches": "Coincide con {n} de {total}"
+    "matches": "Coincide con {n} de {total}",
+    "presetHead": "¿Cómo se llamará la plantilla?",
+    "presetSub": "Con este nombre encontrarás el patrón en la lista de plantillas.",
+    "presetTaken": "Ya hay una plantilla con este nombre"
   },
   "search": {
     "field": "«{name}:»",
@@ -3013,10 +3023,7 @@
     "asTab": "Abrir como pestaña",
     "openFolder": "Abrir carpeta",
     "saveFilter": "Guardar esta búsqueda",
-    "nameLabel": "Nombre",
-    "nameWinTip": "Así se llama la búsqueda en el menú del campo de búsqueda.",
     "saveVerb": "Guardar",
-    "renameTitle": "Cambiar nombre de la búsqueda guardada",
     "renameVerb": "Cambiar nombre",
     "suggestText": "Contiene «{text}»",
     "suggestIn": "Buscar en {name}",
@@ -3055,7 +3062,12 @@
     "server": "Servidor",
     "unknownFields": "No conozco {fields}. Entiendo, por ejemplo, ancho, alto, codec, artista, tamaño, modificado, duración y cualquier nombre de columna, como objetivo o año",
     "unknownField": "«{f}:»",
-    "quoted": "«{text}»"
+    "quoted": "«{text}»",
+    "saveHead": "¿Cómo se llamará la búsqueda?",
+    "saveSub": "Pasa al menú del campo de búsqueda y allí muestra siempre los resultados actuales.",
+    "renameHead": "Nuevo nombre para la búsqueda",
+    "renameSub": "Así se llama en el menú del campo de búsqueda.",
+    "nameTaken": "Ya hay una búsqueda con este nombre"
   },
   "share": {
     "share": "Compartir",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Una carpeta dentro de un archivo comprimido no puede ser un acceso directo",
     "bookmarkExists": "Este acceso directo ya existe",
     "bookmarkAdded": "Acceso directo «{name}» creado",
-    "renameTitle": "Cambiar nombre del acceso directo",
+    "renameHead": "Nuevo nombre para el acceso directo",
+    "renameSub": "Sigue llevando a {path}. Solo cambia su nombre en la barra lateral.",
+    "nameTaken": "Ya hay un acceso directo con este nombre",
     "rename": "Cambiar nombre",
     "bookmarksAdded": "Accesos directos creados",
     "pinDrop": "Crear como acceso directo"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "Tu contraseña, por favor",
-      "text": "Iniciaste sesión hace un rato. Escribe tu contraseña para seguir con el cambio.",
+      "head": "Confirma tu contraseña, por favor",
+      "sub": "Hace un rato que iniciaste sesión. Escribe tu contraseña y el cambio seguirá adelante.",
       "confirm": "Continuar"
     },
     "errors": {

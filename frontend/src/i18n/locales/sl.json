@@ -1506,6 +1506,8 @@
       "unusableTip": "Podpisni ključ strežnika se je spremenil, zato ta ključ ne ustreza več. Zamenjajte ga in novega vnesite v odjemalcu.",
       "rename": "Preimenuj",
       "renamed": "Ime shranjeno",
+      "renameHead": "Novo ime ključa",
+      "renameSub": "Po imenu prepoznate, kje se ključ uporablja. Sam ključ ostane enak.",
       "namePh": "npr. Claude Code na prenosniku",
       "needName": "Poimenujte ključ",
       "replace": "Zamenjaj",
@@ -2054,7 +2056,6 @@
     "spaces": "Presledki: {n}",
     "tabWidth": "Tabulatorji: {n}",
     "gotoField": "Vrstica",
-    "gotoHint": "Od 1 do {n}. S stolpcem na primer takole: 12:5",
     "go": "Skoči tja",
     "cmd": {
       "save": "Shrani",
@@ -2097,7 +2098,21 @@
     },
     "officeMissing": "Za urejanje datotek Office je potreben strežnik Office. Dodate ga lahko pod Nastavitve, Integracije.",
     "officeOpens": "{suite} odpre {name} v novem zavihku",
-    "viewOnly": "To datoteko je mogoče samo gledati (F3)"
+    "viewOnly": "To datoteko je mogoče samo gledati (F3)",
+    "gotoHead": "Na katero vrstico želite iti?",
+    "gotoSub": {
+      "one": "Besedilo ima {n} vrstico. Stolpec dodajte za dvopičjem, na primer 12:5.",
+      "two": "Besedilo ima {n} vrstici. Stolpec dodajte za dvopičjem, na primer 12:5.",
+      "few": "Besedilo ima {n} vrstice. Stolpec dodajte za dvopičjem, na primer 12:5.",
+      "other": "Besedilo ima {n} vrstic. Stolpec dodajte za dvopičjem, na primer 12:5."
+    },
+    "gotoPast": {
+      "one": "Besedilo ima samo {n} vrstico",
+      "two": "Besedilo ima samo {n} vrstici",
+      "few": "Besedilo ima samo {n} vrstice",
+      "other": "Besedilo ima samo {n} vrstic"
+    },
+    "gotoNumber": "Vnesite številko vrstice, na primer 12 ali 12:5"
   },
   "elevate": {
     "title": "Potrebne so skrbniške pravice",
@@ -2147,11 +2162,13 @@
     "shortcutName": "{name} - bližnjica",
     "new": "Novo",
     "shortcut": "Bližnjica",
-    "newShortcut": "Nova bližnjica",
     "target": "Cilj",
-    "targetTip": "Pot do datoteke ali mape, kot jo zapiše Windows, s pogonom na začetku.",
-    "name": "Ime",
-    "noTarget": "Navedite, kam naj vodi bližnjica"
+    "templateHead": "Nova datoteka iz predloge",
+    "templateSub": "Uporabljena bo predloga {name}.",
+    "shortcutHead": "Kam naj vodi bližnjica?",
+    "shortcutSub": "Vnesite pot tako, kot jo zapiše Windows. Ime dobi bližnjica po cilju.",
+    "wholePath": "Pot se začne s pogonom, na primer C:\\",
+    "shortcutTaken": "Ta bližnjica tukaj že obstaja"
   },
   "gather": {
     "title": "Združi mapo",
@@ -2652,7 +2669,6 @@
     }
   },
   "names": {
-    "name": "Ime",
     "newFolder": "Nova mapa",
     "newFile": "Nova datoteka",
     "newFileName": "Nova datoteka.txt",
@@ -2705,17 +2721,16 @@
     "frequent": "Pogoste mape"
   },
   "pastefile": {
-    "picture": "Prilepi sliko kot datoteko",
-    "text": "Prilepi besedilo kot datoteko",
-    "name": "Ime",
-    "where": "Datoteka pride v {path}.",
     "create": "Ustvari",
     "empty": "Odložišče je prazno",
     "archive": "V arhivu je mogoče samo gledati in razširjati",
     "taken": "To ime tukaj že obstaja",
     "note": "Zapisek.txt",
     "shot": "Posnetek zaslona {stamp}.{ext}",
-    "made": "„{name}“ ustvarjeno"
+    "made": "„{name}“ ustvarjeno",
+    "pictureHead": "Slika iz odložišča postane datoteka",
+    "textHead": "Besedilo iz odložišča postane datoteka",
+    "sub": "Shranjena bo v {path}."
   },
   "places": {
     "home": "Domača mapa",
@@ -2763,13 +2778,7 @@
     "symlink": "Simbolna povezava",
     "props": "Lastnosti in pravice",
     "pointsTo": "Kaže na",
-    "pointsToTip": "Polna pot do datoteke ali mape. Povezava lahko kaže tudi na nekaj, česar še ni.",
-    "lies": "Leži v",
-    "name": "Ime",
-    "yields": "Da",
     "takenThere": "To ime tam že obstaja",
-    "self": "Povezava ne more kazati sama nase",
-    "noTarget": "Cilj še ne obstaja",
     "create": "Ustvari",
     "linked": "Povezava ustvarjena: {path}",
     "general": "Splošno",
@@ -2857,7 +2866,9 @@
       "archive": "Pripravljeno za arhiviranje"
     },
     "flagsSaved": "Atributi shranjeni za {objects}",
-    "insideFlagsTip": "Nastavi atribute tudi za vsako datoteko in mapo v njej."
+    "insideFlagsTip": "Nastavi atribute tudi za vsako datoteko in mapo v njej.",
+    "linkHead": "Kako naj se imenuje povezava?",
+    "linkSub": "Kaže na {target} in bo shranjena v {where}."
   },
   "quicklook": {
     "title": "Hitri predogled",
@@ -3001,8 +3012,6 @@
       "series": "Serija S01E02",
       "resolution": "Z ločljivostjo"
     },
-    "saveTitle": "Shrani kot predlogo",
-    "saveTip": "Pod tem imenom najdete vzorec na seznamu predlog.",
     "save": "Shrani",
     "saved": "Predloga „{name}“ shranjena",
     "dropped": "Predloga „{name}“ izbrisana",
@@ -3033,7 +3042,10 @@
     "add": "Dodaj",
     "replaceMarks": "Zamenjaj",
     "mark": "Označi",
-    "matches": "Ustreza {n} od {total}"
+    "matches": "Ustreza {n} od {total}",
+    "presetHead": "Kako naj se imenuje predloga?",
+    "presetSub": "Pod tem imenom boste vzorec našli na seznamu predlog.",
+    "presetTaken": "Predloga s tem imenom že obstaja"
   },
   "search": {
     "field": "„{name}:“",
@@ -3106,10 +3118,7 @@
     "asTab": "Odpri kot zavihek",
     "openFolder": "Odpri mapo",
     "saveFilter": "Shrani to iskanje",
-    "nameLabel": "Ime",
-    "nameWinTip": "Tako se iskanje imenuje v meniju iskalnega polja.",
     "saveVerb": "Shrani",
-    "renameTitle": "Preimenuj shranjeno iskanje",
     "renameVerb": "Preimenuj",
     "suggestText": "Vsebuje „{text}“",
     "suggestIn": "Išči v {name}",
@@ -3149,7 +3158,12 @@
     "server": "Strežnik",
     "unknownFields": "{fields} ne poznam. Razumem na primer širina, višina, kodek, izvajalec, fotoaparat, velikost, spremenjeno, dolžina in vsako ime stolpca, na primer objektiv ali leto",
     "unknownField": "„{f}:“",
-    "quoted": "„{text}“"
+    "quoted": "„{text}“",
+    "saveHead": "Kako naj se imenuje iskanje?",
+    "saveSub": "Dodano bo v meni iskalnega polja in bo tam vedno pokazalo trenutne zadetke.",
+    "renameHead": "Novo ime iskanja",
+    "renameSub": "Tako se imenuje v meniju iskalnega polja.",
+    "nameTaken": "Iskanje s tem imenom že obstaja"
   },
   "share": {
     "share": "Deli",
@@ -4643,7 +4657,9 @@
     "archiveNoBookmark": "Mapa v arhivu ne more postati bližnjica",
     "bookmarkExists": "Ta bližnjica že obstaja",
     "bookmarkAdded": "Bližnjica „{name}“ dodana",
-    "renameTitle": "Preimenuj bližnjico",
+    "renameHead": "Novo ime bližnjice",
+    "renameSub": "Še naprej vodi v {path}. Spremeni se le njeno ime v stranski vrstici.",
+    "nameTaken": "Bližnjica s tem imenom že obstaja",
     "rename": "Preimenuj",
     "bookmarksAdded": "Bližnjice dodane",
     "pinDrop": "Dodaj kot bližnjico"
@@ -5280,8 +5296,8 @@
       }
     },
     "reauth": {
-      "title": "Vaše geslo, prosim",
-      "text": "Prijavili ste se pred nekaj časa. Vnesite geslo, da se sprememba nadaljuje.",
+      "head": "Potrdite svoje geslo",
+      "sub": "Prijavili ste se že pred časom. Vnesite geslo in sprememba se bo nadaljevala.",
       "confirm": "Nadaljuj"
     },
     "errors": {

@@ -1374,6 +1374,8 @@
       "unusableTip": "Kunci penandatanganan server sudah berubah, jadi kunci ini tidak cocok lagi. Ganti kuncinya dan masukkan yang baru di klien Anda.",
       "rename": "Ganti nama",
       "renamed": "Nama disimpan",
+      "renameHead": "Nama baru untuk kunci",
+      "renameSub": "Dari namanya Anda tahu di mana kunci ini dipakai. Kuncinya sendiri tetap sama.",
       "namePh": "misalnya Claude Code di laptop",
       "needName": "Beri kunci ini nama",
       "replace": "Ganti",
@@ -1847,7 +1849,6 @@
     "spaces": "Spasi: {n}",
     "tabWidth": "Tab: {n}",
     "gotoField": "Baris",
-    "gotoHint": "Dari 1 sampai {n}. Dengan kolom seperti ini: 12:5",
     "go": "Lompat ke sana",
     "cmd": {
       "save": "Simpan",
@@ -1890,7 +1891,15 @@
     },
     "officeMissing": "Untuk mengedit berkas Office diperlukan server Office. Anda bisa menambahkannya di Pengaturan, Integrasi.",
     "officeOpens": "{suite} membuka {name} di tab baru",
-    "viewOnly": "Berkas ini hanya bisa dilihat (F3)"
+    "viewOnly": "Berkas ini hanya bisa dilihat (F3)",
+    "gotoHead": "Anda ingin ke baris berapa?",
+    "gotoSub": {
+      "other": "Teks ini punya {n} baris. Tambahkan kolom setelah titik dua, misalnya 12:5."
+    },
+    "gotoPast": {
+      "other": "Teks ini hanya punya {n} baris"
+    },
+    "gotoNumber": "Masukkan nomor baris, misalnya 12 atau 12:5"
   },
   "elevate": {
     "title": "Perlu hak administrator",
@@ -1940,11 +1949,13 @@
     "shortcutName": "{name} - pintasan",
     "new": "Baru",
     "shortcut": "Pintasan",
-    "newShortcut": "Pintasan baru",
     "target": "Target",
-    "targetTip": "Jalur file atau folder seperti yang ditulis Windows, dengan drive di depan.",
-    "name": "Nama",
-    "noTarget": "Tentukan ke mana pintasan harus mengarah"
+    "templateHead": "Berkas baru dari templat",
+    "templateSub": "Templatnya {name}.",
+    "shortcutHead": "Ke mana pintasan ini harus mengarah?",
+    "shortcutSub": "Ketik jalurnya seperti cara Windows menulisnya. Pintasan mendapat namanya dari tujuan.",
+    "wholePath": "Jalur diawali dengan drive, misalnya C:\\",
+    "shortcutTaken": "Pintasan ini sudah ada di sini"
   },
   "gather": {
     "title": "Kumpulkan folder",
@@ -2418,7 +2429,6 @@
     }
   },
   "names": {
-    "name": "Nama",
     "newFolder": "Folder baru",
     "newFile": "Berkas baru",
     "newFileName": "Berkas baru.txt",
@@ -2462,17 +2472,16 @@
     "frequent": "Folder yang sering dibuka"
   },
   "pastefile": {
-    "picture": "Tempel gambar sebagai berkas",
-    "text": "Tempel teks sebagai berkas",
-    "name": "Nama",
-    "where": "Berkas masuk ke {path}.",
     "create": "Buat",
     "empty": "Papan klip kosong",
     "archive": "Di dalam arsip hanya bisa melihat dan mengekstrak",
     "taken": "Nama ini sudah ada di sini",
     "note": "Catatan.txt",
     "shot": "Tangkapan layar {stamp}.{ext}",
-    "made": "“{name}” dibuat"
+    "made": "“{name}” dibuat",
+    "pictureHead": "Gambar di papan klip menjadi berkas",
+    "textHead": "Teks di papan klip menjadi berkas",
+    "sub": "Berkas disimpan di {path}."
   },
   "places": {
     "home": "Folder pribadi",
@@ -2517,13 +2526,7 @@
     "symlink": "Tautan simbolis",
     "props": "Properti dan izin",
     "pointsTo": "Menunjuk ke",
-    "pointsToTip": "Path lengkap berkas atau folder. Tautan juga boleh menunjuk ke sesuatu yang belum ada.",
-    "lies": "Berada di",
-    "name": "Nama",
-    "yields": "Menghasilkan",
     "takenThere": "Nama ini sudah ada di sana",
-    "self": "Tautan tidak bisa menunjuk ke dirinya sendiri",
-    "noTarget": "Targetnya belum ada",
     "create": "Buat",
     "linked": "Tautan dibuat: {path}",
     "general": "Umum",
@@ -2602,7 +2605,9 @@
       "archive": "Siap diarsipkan"
     },
     "flagsSaved": "Atribut disimpan untuk {objects}",
-    "insideFlagsTip": "Juga menerapkan atribut ke setiap file dan folder di dalamnya."
+    "insideFlagsTip": "Juga menerapkan atribut ke setiap file dan folder di dalamnya.",
+    "linkHead": "Apa nama tautannya?",
+    "linkSub": "Tautan ini menunjuk ke {target} dan disimpan di {where}."
   },
   "quicklook": {
     "title": "Lihat cepat",
@@ -2737,8 +2742,6 @@
       "series": "Serial S01E02",
       "resolution": "Dengan resolusi"
     },
-    "saveTitle": "Simpan sebagai prasetel",
-    "saveTip": "Dengan nama ini Anda menemukan pola itu lagi di daftar prasetel.",
     "save": "Simpan",
     "saved": "Prasetel “{name}” disimpan",
     "dropped": "Prasetel “{name}” dihapus",
@@ -2763,7 +2766,10 @@
     "add": "Tambahkan",
     "replaceMarks": "Ganti",
     "mark": "Tandai",
-    "matches": "Cocok dengan {n} dari {total}"
+    "matches": "Cocok dengan {n} dari {total}",
+    "presetHead": "Apa nama prasetelnya?",
+    "presetSub": "Dengan nama ini Anda menemukan pola tersebut lagi di daftar prasetel.",
+    "presetTaken": "Sudah ada prasetel dengan nama ini"
   },
   "search": {
     "field": "“{name}:”",
@@ -2827,10 +2833,7 @@
     "asTab": "Buka sebagai tab",
     "openFolder": "Buka folder",
     "saveFilter": "Simpan pencarian ini",
-    "nameLabel": "Nama",
-    "nameWinTip": "Dengan nama ini pencarian muncul di menu kolom pencarian.",
     "saveVerb": "Simpan",
-    "renameTitle": "Ganti nama pencarian tersimpan",
     "renameVerb": "Ganti nama",
     "suggestText": "Berisi “{text}”",
     "suggestIn": "Cari di {name}",
@@ -2867,7 +2870,12 @@
     "server": "Server",
     "unknownFields": "Saya tidak mengenal {fields}. Saya mengerti misalnya lebar, tinggi, codec, artis, ukuran, diubah, durasi, dan setiap nama kolom seperti lensa atau tahun",
     "unknownField": "“{f}:”",
-    "quoted": "“{text}”"
+    "quoted": "“{text}”",
+    "saveHead": "Apa nama pencariannya?",
+    "saveSub": "Pencarian masuk ke menu kolom pencarian dan di sana selalu menampilkan hasil terkini.",
+    "renameHead": "Nama baru untuk pencarian",
+    "renameSub": "Dengan nama inilah pencarian muncul di menu kolom pencarian.",
+    "nameTaken": "Sudah ada pencarian dengan nama ini"
   },
   "share": {
     "share": "Bagikan",
@@ -4199,7 +4207,9 @@
     "archiveNoBookmark": "Folder di dalam arsip tidak bisa menjadi pintasan",
     "bookmarkExists": "Pintasan ini sudah ada",
     "bookmarkAdded": "Pintasan “{name}” ditambahkan",
-    "renameTitle": "Ganti nama pintasan",
+    "renameHead": "Nama baru untuk pintasan",
+    "renameSub": "Pintasan tetap mengarah ke {path}. Hanya namanya di bilah samping yang berubah.",
+    "nameTaken": "Sudah ada pintasan dengan nama ini",
     "rename": "Ganti nama",
     "bookmarksAdded": "Pintasan ditambahkan",
     "pinDrop": "Tambahkan sebagai pintasan"
@@ -4806,8 +4816,8 @@
       }
     },
     "reauth": {
-      "title": "Kata sandi Anda, silakan",
-      "text": "Anda masuk beberapa waktu lalu. Masukkan kata sandi untuk melanjutkan perubahan.",
+      "head": "Silakan konfirmasi kata sandi Anda",
+      "sub": "Anda masuk sudah agak lama. Masukkan kata sandi, lalu perubahan dilanjutkan.",
       "confirm": "Lanjutkan"
     },
     "errors": {

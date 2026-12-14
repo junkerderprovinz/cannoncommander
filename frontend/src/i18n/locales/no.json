@@ -1418,6 +1418,8 @@
       "unusableTip": "Signeringsnøkkelen til serveren er endret, så denne nøkkelen passer ikke lenger. Bytt den ut og skriv inn den nye i klienten.",
       "rename": "Gi nytt navn",
       "renamed": "Navn lagret",
+      "renameHead": "Nytt navn på nøkkelen",
+      "renameSub": "Navnet viser hvor nøkkelen er i bruk. Selve nøkkelen forblir den samme.",
       "namePh": "for eksempel Claude Code på den bærbare",
       "needName": "Gi nøkkelen et navn",
       "replace": "Bytt ut",
@@ -1916,7 +1918,6 @@
     "spaces": "Mellomrom: {n}",
     "tabWidth": "Tabulator: {n}",
     "gotoField": "Linje",
-    "gotoHint": "Fra 1 til {n}. Med kolonne slik: 12:5",
     "go": "Gå dit",
     "cmd": {
       "save": "Lagre",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "For å redigere Office-filer trengs en Office-server. Du kan legge til en under Innstillinger, Integrasjoner.",
     "officeOpens": "{suite} åpner {name} i en ny fane",
-    "viewOnly": "Denne filen kan bare vises (F3)"
+    "viewOnly": "Denne filen kan bare vises (F3)",
+    "gotoHead": "Hvilken linje vil du gå til?",
+    "gotoSub": {
+      "one": "Teksten har én linje.",
+      "other": "Teksten har {n} linjer. Legg til en kolonne etter et kolon, for eksempel 12:5."
+    },
+    "gotoPast": {
+      "one": "Teksten har bare én linje",
+      "other": "Teksten har bare {n} linjer"
+    },
+    "gotoNumber": "Skriv inn et linjenummer, for eksempel 12 eller 12:5"
   },
   "elevate": {
     "title": "Administratorrettigheter kreves",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - snarvei",
     "new": "Ny",
     "shortcut": "Snarvei",
-    "newShortcut": "Ny snarvei",
     "target": "Mål",
-    "targetTip": "Stien til filen eller mappen slik Windows skriver den, med stasjonen først.",
-    "name": "Navn",
-    "noTarget": "Oppgi hvor snarveien skal føre"
+    "templateHead": "Ny fil fra en mal",
+    "templateSub": "Malen er {name}.",
+    "shortcutHead": "Hvor skal snarveien føre?",
+    "shortcutSub": "Skriv inn stien slik Windows skriver den. Snarveien får navnet sitt fra målet.",
+    "wholePath": "En sti begynner med stasjonen, for eksempel C:\\",
+    "shortcutTaken": "Denne snarveien finnes allerede her"
   },
   "gather": {
     "title": "Samle en mappe",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Navn",
     "newFolder": "Ny mappe",
     "newFile": "Ny fil",
     "newFileName": "Ny fil.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Ofte brukte mapper"
   },
   "pastefile": {
-    "picture": "Lim inn bilde som fil",
-    "text": "Lim inn tekst som fil",
-    "name": "Navn",
-    "where": "Filen havner i {path}.",
     "create": "Opprett",
     "empty": "Utklippstavlen er tom",
     "archive": "I et arkiv kan du bare vise og pakke ut",
     "taken": "Det navnet finnes allerede her",
     "note": "Notat.txt",
     "shot": "Skjermbilde {stamp}.{ext}",
-    "made": "«{name}» er opprettet"
+    "made": "«{name}» er opprettet",
+    "pictureHead": "Bildet på utklippstavlen blir en fil",
+    "textHead": "Teksten på utklippstavlen blir en fil",
+    "sub": "Den havner i {path}."
   },
   "places": {
     "home": "Hjemmemappe",
@@ -2599,13 +2610,7 @@
     "symlink": "Symbolsk lenke",
     "props": "Egenskaper og rettigheter",
     "pointsTo": "Peker på",
-    "pointsToTip": "Den fullstendige stien til filen eller mappen. En lenke kan også peke på noe som ikke finnes ennå.",
-    "lies": "Ligger i",
-    "name": "Navn",
-    "yields": "Blir",
     "takenThere": "Det navnet finnes allerede der",
-    "self": "En lenke kan ikke peke på seg selv",
-    "noTarget": "Målet finnes ikke ennå",
     "create": "Opprett",
     "linked": "Lenke opprettet: {path}",
     "general": "Generelt",
@@ -2687,7 +2692,9 @@
       "archive": "Klar for arkivering"
     },
     "flagsSaved": "Attributter lagret for {objects}",
-    "insideFlagsTip": "Setter attributtene også for alle filer og mapper under."
+    "insideFlagsTip": "Setter attributtene også for alle filer og mapper under.",
+    "linkHead": "Hva skal lenken hete?",
+    "linkSub": "Den peker til {target} og havner i {where}."
   },
   "quicklook": {
     "title": "Hurtigvisning",
@@ -2825,8 +2832,6 @@
       "series": "Serie S01E02",
       "resolution": "Med oppløsning"
     },
-    "saveTitle": "Lagre som mal",
-    "saveTip": "Under dette navnet finner du mønsteret igjen i listen over maler.",
     "save": "Lagre",
     "saved": "Malen «{name}» er lagret",
     "dropped": "Malen «{name}» er slettet",
@@ -2853,7 +2858,10 @@
     "add": "Legg til",
     "replaceMarks": "Erstatt",
     "mark": "Merk",
-    "matches": "Passer på {n} av {total}"
+    "matches": "Passer på {n} av {total}",
+    "presetHead": "Hva skal malen hete?",
+    "presetSub": "Under dette navnet finner du mønsteret igjen i listen over maler.",
+    "presetTaken": "Det finnes allerede en mal med dette navnet"
   },
   "search": {
     "field": "«{name}:»",
@@ -2920,10 +2928,7 @@
     "asTab": "Åpne som fane",
     "openFolder": "Åpne mappe",
     "saveFilter": "Lagre dette søket",
-    "nameLabel": "Navn",
-    "nameWinTip": "Slik heter søket i menyen til søkefeltet.",
     "saveVerb": "Lagre",
-    "renameTitle": "Gi lagret søk nytt navn",
     "renameVerb": "Gi nytt navn",
     "suggestText": "Inneholder «{text}»",
     "suggestIn": "Søk i {name}",
@@ -2961,7 +2966,12 @@
     "server": "Server",
     "unknownFields": "{fields} kjenner jeg ikke. Jeg forstår for eksempel bredde, høyde, kodek, artist, kameramodell, størrelse, endret, lengde og alle kolonnenavn som objektiv eller år",
     "unknownField": "«{f}:»",
-    "quoted": "«{text}»"
+    "quoted": "«{text}»",
+    "saveHead": "Hva skal søket hete?",
+    "saveSub": "Det havner i menyen til søkefeltet og viser alltid de aktuelle treffene.",
+    "renameHead": "Nytt navn på søket",
+    "renameSub": "Slik heter det i menyen til søkefeltet.",
+    "nameTaken": "Det finnes allerede et søk med dette navnet"
   },
   "share": {
     "share": "Del",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "En mappe inne i et arkiv kan ikke bli en snarvei",
     "bookmarkExists": "Den snarveien finnes allerede",
     "bookmarkAdded": "Snarveien «{name}» er lagt til",
-    "renameTitle": "Gi snarveien nytt navn",
+    "renameHead": "Nytt navn på snarveien",
+    "renameSub": "Den fører fortsatt til {path}. Bare navnet i sidefeltet endres.",
+    "nameTaken": "Det finnes allerede en snarvei med dette navnet",
     "rename": "Gi nytt navn",
     "bookmarksAdded": "Snarveiene er lagt til",
     "pinDrop": "Legg til som snarvei"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Passordet ditt, takk",
-      "text": "Du logget inn for en stund siden. Skriv inn passordet ditt for å fortsette med endringen.",
+      "head": "Bekreft passordet ditt",
+      "sub": "Det er en stund siden du logget inn. Skriv inn passordet, så går endringen videre.",
       "confirm": "Fortsett"
     },
     "errors": {

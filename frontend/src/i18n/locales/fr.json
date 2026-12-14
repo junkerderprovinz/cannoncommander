@@ -1462,6 +1462,8 @@
       "unusableTip": "La clé de signature du serveur a changé, cette clé ne correspond donc plus. Remplacez-la et saisissez la nouvelle dans votre client.",
       "rename": "Renommer",
       "renamed": "Nom enregistré",
+      "renameHead": "Un nouveau nom pour la clé",
+      "renameSub": "Le nom vous indique où la clé sert. La clé elle-même ne change pas.",
       "namePh": "par ex. Claude Code sur le portable",
       "needName": "Donnez un nom à la clé",
       "replace": "Remplacer",
@@ -1985,7 +1987,6 @@
     "spaces": "Espaces : {n}",
     "tabWidth": "Tabulations : {n}",
     "gotoField": "Ligne",
-    "gotoHint": "De 1 à {n}. Avec une colonne, comme ceci : 12:5",
     "go": "Y aller",
     "cmd": {
       "save": "Enregistrer",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Pour modifier des fichiers Office, il faut un serveur Office. Vous pouvez en ajouter un dans Réglages, Intégrations.",
     "officeOpens": "{suite} ouvre {name} dans un nouvel onglet",
-    "viewOnly": "Ce fichier peut seulement être affiché (F3)"
+    "viewOnly": "Ce fichier peut seulement être affiché (F3)",
+    "gotoHead": "À quelle ligne voulez-vous aller ?",
+    "gotoSub": {
+      "one": "Le texte compte {n} ligne.",
+      "many": "Le texte compte {n} lignes. Ajoutez une colonne après deux-points, par exemple 12:5.",
+      "other": "Le texte compte {n} lignes. Ajoutez une colonne après deux-points, par exemple 12:5."
+    },
+    "gotoPast": {
+      "one": "Le texte ne compte que {n} ligne",
+      "many": "Le texte ne compte que {n} lignes",
+      "other": "Le texte ne compte que {n} lignes"
+    },
+    "gotoNumber": "Saisissez un numéro de ligne, par exemple 12 ou 12:5"
   },
   "elevate": {
     "title": "Droits d'administrateur nécessaires",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - raccourci",
     "new": "Nouveau",
     "shortcut": "Raccourci",
-    "newShortcut": "Nouveau raccourci",
     "target": "Cible",
-    "targetTip": "Le chemin du fichier ou du dossier tel que Windows l'écrit, avec le lecteur au début.",
-    "name": "Nom",
-    "noTarget": "Indiquez où le raccourci doit mener"
+    "templateHead": "Nouveau fichier à partir d'un modèle",
+    "templateSub": "Le modèle choisi est {name}.",
+    "shortcutHead": "Vers où le raccourci doit-il mener ?",
+    "shortcutSub": "Saisissez le chemin tel que Windows l'écrit. Le raccourci prend le nom de sa cible.",
+    "wholePath": "Un chemin commence par le lecteur, par exemple C:\\",
+    "shortcutTaken": "Ce raccourci existe déjà ici"
   },
   "gather": {
     "title": "Regrouper un dossier",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Nom",
     "newFolder": "Nouveau dossier",
     "newFile": "Nouveau fichier",
     "newFileName": "Nouveau fichier.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Dossiers fréquents"
   },
   "pastefile": {
-    "picture": "Coller l'image comme fichier",
-    "text": "Coller le texte comme fichier",
-    "name": "Nom",
-    "where": "Le fichier va dans {path}.",
     "create": "Créer",
     "empty": "Le presse-papiers est vide",
     "archive": "Dans une archive, on peut seulement afficher et extraire",
     "taken": "Ce nom existe déjà ici",
     "note": "Note.txt",
     "shot": "Capture {stamp}.{ext}",
-    "made": "« {name} » créé"
+    "made": "« {name} » créé",
+    "pictureHead": "L'image du presse-papiers devient un fichier",
+    "textHead": "Le texte du presse-papiers devient un fichier",
+    "sub": "Il sera placé dans {path}."
   },
   "places": {
     "home": "Dossier personnel",
@@ -2681,13 +2694,7 @@
     "symlink": "Lien symbolique",
     "props": "Propriétés et permissions",
     "pointsTo": "Pointe vers",
-    "pointsToTip": "Le chemin complet du fichier ou du dossier. Un lien peut aussi pointer vers quelque chose qui n'existe pas encore.",
-    "lies": "Se trouve dans",
-    "name": "Nom",
-    "yields": "Donne",
     "takenThere": "Ce nom existe déjà là-bas",
-    "self": "Un lien ne peut pas pointer vers lui-même",
-    "noTarget": "La cible n'existe pas encore",
     "create": "Créer",
     "linked": "Lien créé : {path}",
     "general": "Général",
@@ -2772,7 +2779,9 @@
       "archive": "Prêt pour l'archivage"
     },
     "flagsSaved": "Attributs enregistrés pour {objects}",
-    "insideFlagsTip": "Applique aussi les attributs à chaque fichier et dossier en dessous."
+    "insideFlagsTip": "Applique aussi les attributs à chaque fichier et dossier en dessous.",
+    "linkHead": "Quel nom donner au lien ?",
+    "linkSub": "Il pointe vers {target} et sera placé dans {where}."
   },
   "quicklook": {
     "title": "Aperçu rapide",
@@ -2913,8 +2922,6 @@
       "series": "Série S01E02",
       "resolution": "Avec la résolution"
     },
-    "saveTitle": "Enregistrer comme modèle",
-    "saveTip": "Vous retrouverez le motif sous ce nom dans la liste des modèles.",
     "save": "Enregistrer",
     "saved": "Modèle « {name} » enregistré",
     "dropped": "Modèle « {name} » supprimé",
@@ -2943,7 +2950,10 @@
     "add": "Ajouter",
     "replaceMarks": "Remplacer",
     "mark": "Sélectionner",
-    "matches": "Correspond à {n} sur {total}"
+    "matches": "Correspond à {n} sur {total}",
+    "presetHead": "Quel nom donner au modèle ?",
+    "presetSub": "Vous retrouverez le motif sous ce nom dans la liste des modèles.",
+    "presetTaken": "Un modèle porte déjà ce nom"
   },
   "search": {
     "field": "« {name}: »",
@@ -3013,10 +3023,7 @@
     "asTab": "Ouvrir dans un onglet",
     "openFolder": "Ouvrir le dossier",
     "saveFilter": "Enregistrer cette recherche",
-    "nameLabel": "Nom",
-    "nameWinTip": "C'est le nom de la recherche dans le menu du champ de recherche.",
     "saveVerb": "Enregistrer",
-    "renameTitle": "Renommer la recherche enregistrée",
     "renameVerb": "Renommer",
     "suggestText": "Contient « {text} »",
     "suggestIn": "Chercher dans {name}",
@@ -3055,7 +3062,12 @@
     "server": "Serveur",
     "unknownFields": "Je ne connais pas {fields}. Je comprends par exemple largeur, hauteur, codec, artiste, taille, modifié, durée et chaque nom de colonne, comme objectif ou année",
     "unknownField": "« {f}: »",
-    "quoted": "« {text} »"
+    "quoted": "« {text} »",
+    "saveHead": "Quel nom donner à la recherche ?",
+    "saveSub": "Elle rejoint le menu du champ de recherche et y affiche toujours les résultats actuels.",
+    "renameHead": "Un nouveau nom pour la recherche",
+    "renameSub": "C'est son nom dans le menu du champ de recherche.",
+    "nameTaken": "Une recherche porte déjà ce nom"
   },
   "share": {
     "share": "Partager",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Un dossier dans une archive ne peut pas devenir un raccourci",
     "bookmarkExists": "Ce raccourci existe déjà",
     "bookmarkAdded": "Raccourci « {name} » créé",
-    "renameTitle": "Renommer le raccourci",
+    "renameHead": "Un nouveau nom pour le raccourci",
+    "renameSub": "Il mène toujours à {path}. Seul son nom dans la barre latérale change.",
+    "nameTaken": "Un raccourci porte déjà ce nom",
     "rename": "Renommer",
     "bookmarksAdded": "Raccourcis créés",
     "pinDrop": "Créer un raccourci"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "Votre mot de passe, s'il vous plaît",
-      "text": "Votre connexion date un peu. Saisissez votre mot de passe pour poursuivre la modification.",
+      "head": "Confirmez votre mot de passe",
+      "sub": "Votre connexion remonte à un petit moment. Saisissez votre mot de passe et la modification se poursuit.",
       "confirm": "Continuer"
     },
     "errors": {

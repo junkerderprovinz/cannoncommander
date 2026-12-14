@@ -1418,6 +1418,8 @@
       "unusableTip": "A szerver aláírókulcsa megváltozott, ezért ez a kulcs már nem illik hozzá. Cserélje le, és írja be az újat a kliensbe.",
       "rename": "Átnevezés",
       "renamed": "Név mentve",
+      "renameHead": "Új név a kulcsnak",
+      "renameSub": "A névből látja, hol van használatban a kulcs. Maga a kulcs nem változik.",
       "namePh": "pl. Claude Code a laptopon",
       "needName": "Adjon nevet a kulcsnak",
       "replace": "Csere",
@@ -1916,7 +1918,6 @@
     "spaces": "Szóközök: {n}",
     "tabWidth": "Tabulátor: {n}",
     "gotoField": "Sor",
-    "gotoHint": "1 és {n} között. Oszloppal így: 12:5",
     "go": "Ugrás",
     "cmd": {
       "save": "Mentés",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Office-fájlok szerkesztéséhez Office-szerver kell. A Beállítások, Integrációk alatt adhat meg egyet.",
     "officeOpens": "{suite} új lapon nyitja meg: {name}",
-    "viewOnly": "Ez a fájl csak megtekinthető (F3)"
+    "viewOnly": "Ez a fájl csak megtekinthető (F3)",
+    "gotoHead": "Melyik sorra szeretne ugrani?",
+    "gotoSub": {
+      "one": "A szöveg egy sorból áll.",
+      "other": "A szöveg {n} sorból áll. Oszlopot kettőspont után adhat meg, például 12:5."
+    },
+    "gotoPast": {
+      "one": "A szöveg csak egy sorból áll",
+      "other": "A szöveg csak {n} sorból áll"
+    },
+    "gotoNumber": "Adjon meg egy sorszámot, például 12 vagy 12:5"
   },
   "elevate": {
     "title": "Rendszergazdai jogok szükségesek",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - parancsikon",
     "new": "Új",
     "shortcut": "Parancsikon",
-    "newShortcut": "Új parancsikon",
     "target": "Cél",
-    "targetTip": "A fájl vagy mappa elérési útja úgy, ahogy a Windows írja, elöl a meghajtóval.",
-    "name": "Név",
-    "noTarget": "Adja meg, hová vezessen a parancsikon"
+    "templateHead": "Új fájl sablonból",
+    "templateSub": "A sablon: {name}.",
+    "shortcutHead": "Hová mutasson a parancsikon?",
+    "shortcutSub": "Írja be az útvonalat úgy, ahogy a Windows írja. A parancsikon a céljáról kapja a nevét.",
+    "wholePath": "Az útvonal a meghajtóval kezdődik, például C:\\",
+    "shortcutTaken": "Ez a parancsikon már itt van"
   },
   "gather": {
     "title": "Mappa összegyűjtése",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Név",
     "newFolder": "Új mappa",
     "newFile": "Új fájl",
     "newFileName": "Új fájl.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Gyakori mappák"
   },
   "pastefile": {
-    "picture": "Kép beillesztése fájlként",
-    "text": "Szöveg beillesztése fájlként",
-    "name": "Név",
-    "where": "A fájl ide kerül: {path}.",
     "create": "Létrehozás",
     "empty": "A vágólap üres",
     "archive": "Archívumban csak megtekinteni és kibontani lehet",
     "taken": "Ez a név itt már foglalt",
     "note": "Jegyzet.txt",
     "shot": "Képernyőkép {stamp}.{ext}",
-    "made": "„{name}” létrehozva"
+    "made": "„{name}” létrehozva",
+    "pictureHead": "A vágólapon lévő képből fájl lesz",
+    "textHead": "A vágólapon lévő szövegből fájl lesz",
+    "sub": "A fájl ide kerül: {path}."
   },
   "places": {
     "home": "Saját mappa",
@@ -2599,13 +2610,7 @@
     "symlink": "Szimbolikus hivatkozás",
     "props": "Tulajdonságok és jogok",
     "pointsTo": "Erre mutat",
-    "pointsToTip": "A fájl vagy mappa teljes útvonala. Egy hivatkozás olyasmire is mutathat, ami még nem létezik.",
-    "lies": "Helye",
-    "name": "Név",
-    "yields": "Eredmény",
     "takenThere": "Ez a név ott már foglalt",
-    "self": "Egy hivatkozás nem mutathat önmagára",
-    "noTarget": "A cél még nem létezik",
     "create": "Létrehozás",
     "linked": "Hivatkozás létrehozva: {path}",
     "general": "Általános",
@@ -2687,7 +2692,9 @@
       "archive": "Archiválásra kész"
     },
     "flagsSaved": "Attribútumok mentve: {objects}",
-    "insideFlagsTip": "Az attribútumokat minden alatta lévő fájlra és mappára is beállítja."
+    "insideFlagsTip": "Az attribútumokat minden alatta lévő fájlra és mappára is beállítja.",
+    "linkHead": "Mi legyen a hivatkozás neve?",
+    "linkSub": "Erre mutat: {target}, és ide kerül: {where}."
   },
   "quicklook": {
     "title": "Gyorsnézet",
@@ -2825,8 +2832,6 @@
       "series": "Sorozat S01E02",
       "resolution": "Felbontással"
     },
-    "saveTitle": "Mentés sablonként",
-    "saveTip": "Ezen a néven találja meg a mintát a sablonok listájában.",
     "save": "Mentés",
     "saved": "„{name}” sablon mentve",
     "dropped": "„{name}” sablon törölve",
@@ -2853,7 +2858,10 @@
     "add": "Hozzáadás",
     "replaceMarks": "Csere",
     "mark": "Kijelölés",
-    "matches": "Egyezik: {n} / {total}"
+    "matches": "Egyezik: {n} / {total}",
+    "presetHead": "Mi legyen a sablon neve?",
+    "presetSub": "Ezen a néven találja meg a mintát a sablonok listájában.",
+    "presetTaken": "Már van ilyen nevű sablon"
   },
   "search": {
     "field": "„{name}:”",
@@ -2920,10 +2928,7 @@
     "asTab": "Megnyitás lapként",
     "openFolder": "Mappa megnyitása",
     "saveFilter": "A keresés mentése",
-    "nameLabel": "Név",
-    "nameWinTip": "Ezen a néven szerepel a keresés a keresőmező menüjében.",
     "saveVerb": "Mentés",
-    "renameTitle": "Mentett keresés átnevezése",
     "renameVerb": "Átnevezés",
     "suggestText": "Tartalmazza: „{text}”",
     "suggestIn": "Keresés itt: {name}",
@@ -2961,7 +2966,12 @@
     "server": "Szerver",
     "unknownFields": "Ezeket nem ismerem: {fields}. Értem például a szélesség, magasság, kodek, előadó, fényképezőgép, méret, módosítva, hossz mezőket és minden oszlopnevet, például objektív vagy év",
     "unknownField": "„{f}:”",
-    "quoted": "„{text}”"
+    "quoted": "„{text}”",
+    "saveHead": "Mi legyen a keresés neve?",
+    "saveSub": "A keresőmező menüjébe kerül, és ott mindig az aktuális találatokat mutatja.",
+    "renameHead": "Új név a keresésnek",
+    "renameSub": "Ezen a néven látszik a keresőmező menüjében.",
+    "nameTaken": "Már van ilyen nevű keresés"
   },
   "share": {
     "share": "Megosztás",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Archívumban lévő mappa nem lehet parancsikon",
     "bookmarkExists": "Ez a parancsikon már létezik",
     "bookmarkAdded": "„{name}” parancsikon hozzáadva",
-    "renameTitle": "Parancsikon átnevezése",
+    "renameHead": "Új név a parancsikonnak",
+    "renameSub": "Továbbra is ide vezet: {path}. Csak a neve változik az oldalsávban.",
+    "nameTaken": "Már van ilyen nevű parancsikon",
     "rename": "Átnevezés",
     "bookmarksAdded": "Parancsikonok hozzáadva",
     "pinDrop": "Hozzáadás parancsikonként"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "A jelszava, kérem",
-      "text": "Egy ideje jelentkezett be. Írja be a jelszavát a módosítás folytatásához.",
+      "head": "Kérjük, erősítse meg a jelszavát",
+      "sub": "Már egy ideje lépett be. Adja meg a jelszavát, és a módosítás folytatódik.",
       "confirm": "Tovább"
     },
     "errors": {

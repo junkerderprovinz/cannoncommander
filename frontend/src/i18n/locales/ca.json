@@ -1462,6 +1462,8 @@
       "unusableTip": "La clau de signatura del servidor ha canviat, i per això aquesta clau ja no encaixa. Substituïu-la i introduïu la nova al client.",
       "rename": "Canvia el nom",
       "renamed": "S'ha desat el nom",
+      "renameHead": "Un nom nou per a la clau",
+      "renameSub": "Pel nom sabreu on es fa servir la clau. La clau en si no canvia.",
       "namePh": "p. ex. Claude Code al portàtil",
       "needName": "Poseu un nom a la clau",
       "replace": "Substitueix",
@@ -1985,7 +1987,6 @@
     "spaces": "Espais: {n}",
     "tabWidth": "Tabulació: {n}",
     "gotoField": "Línia",
-    "gotoHint": "Entre 1 i {n}. Amb columna, així: 12:5",
     "go": "Ves-hi",
     "cmd": {
       "save": "Desa",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Per editar fitxers d'Office cal un servidor Office. En podeu afegir un a Configuració, Integracions.",
     "officeOpens": "{suite} obre {name} en una pestanya nova",
-    "viewOnly": "Aquest fitxer només es pot visualitzar (F3)"
+    "viewOnly": "Aquest fitxer només es pot visualitzar (F3)",
+    "gotoHead": "A quina línia voleu anar?",
+    "gotoSub": {
+      "one": "El text té una línia.",
+      "many": "El text té {n} línies. Per afegir una columna, escriviu-la després de dos punts, per exemple 12:5.",
+      "other": "El text té {n} línies. Per afegir una columna, escriviu-la després de dos punts, per exemple 12:5."
+    },
+    "gotoPast": {
+      "one": "El text només té una línia",
+      "many": "El text només té {n} línies",
+      "other": "El text només té {n} línies"
+    },
+    "gotoNumber": "Escriviu un número de línia, per exemple 12 o 12:5"
   },
   "elevate": {
     "title": "Calen permisos d'administrador",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - drecera",
     "new": "Nou",
     "shortcut": "Drecera",
-    "newShortcut": "Drecera nova",
     "target": "Destinació",
-    "targetTip": "El camí del fitxer o de la carpeta tal com l'escriu Windows, amb la unitat al davant.",
-    "name": "Nom",
-    "noTarget": "Indica on ha de portar la drecera"
+    "templateHead": "Fitxer nou a partir d'una plantilla",
+    "templateSub": "La plantilla és {name}.",
+    "shortcutHead": "On ha de portar la drecera?",
+    "shortcutSub": "Escriviu el camí tal com l'escriu Windows. La drecera pren el nom de la destinació.",
+    "wholePath": "Un camí comença per la unitat, per exemple C:\\",
+    "shortcutTaken": "Aquesta drecera ja és aquí"
   },
   "gather": {
     "title": "Agrupa una carpeta",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Nom",
     "newFolder": "Carpeta nova",
     "newFile": "Fitxer nou",
     "newFileName": "Fitxer nou.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Carpetes freqüents"
   },
   "pastefile": {
-    "picture": "Enganxa la imatge com a fitxer",
-    "text": "Enganxa el text com a fitxer",
-    "name": "Nom",
-    "where": "El fitxer va a {path}.",
     "create": "Crea",
     "empty": "El porta-retalls és buit",
     "archive": "Dins d'un arxiu només es pot veure i extreure",
     "taken": "Aquest nom ja existeix aquí",
     "note": "Nota.txt",
     "shot": "Captura {stamp}.{ext}",
-    "made": "S'ha creat «{name}»"
+    "made": "S'ha creat «{name}»",
+    "pictureHead": "La imatge del porta-retalls es converteix en un fitxer",
+    "textHead": "El text del porta-retalls es converteix en un fitxer",
+    "sub": "Es desarà a {path}."
   },
   "places": {
     "home": "Carpeta personal",
@@ -2681,13 +2694,7 @@
     "symlink": "Enllaç simbòlic",
     "props": "Propietats i permisos",
     "pointsTo": "Apunta a",
-    "pointsToTip": "El camí complet del fitxer o de la carpeta. Un enllaç també pot apuntar a una cosa que encara no existeix.",
-    "lies": "És a",
-    "name": "Nom",
-    "yields": "Resultat",
     "takenThere": "Aquest nom ja existeix allà",
-    "self": "Un enllaç no pot apuntar a si mateix",
-    "noTarget": "La destinació encara no existeix",
     "create": "Crea",
     "linked": "S'ha creat l'enllaç: {path}",
     "general": "General",
@@ -2772,7 +2779,9 @@
       "archive": "A punt per arxivar"
     },
     "flagsSaved": "Atributs desats per a {objects}",
-    "insideFlagsTip": "Aplica els atributs també a cada fitxer i carpeta de dins."
+    "insideFlagsTip": "Aplica els atributs també a cada fitxer i carpeta de dins.",
+    "linkHead": "Com s'ha de dir l'enllaç?",
+    "linkSub": "Apunta a {target} i es crearà a {where}."
   },
   "quicklook": {
     "title": "Vista ràpida",
@@ -2913,8 +2922,6 @@
       "series": "Sèrie S01E02",
       "resolution": "Amb resolució"
     },
-    "saveTitle": "Desa com a plantilla",
-    "saveTip": "Amb aquest nom trobareu el patró a la llista de plantilles.",
     "save": "Desa",
     "saved": "S'ha desat la plantilla «{name}»",
     "dropped": "S'ha suprimit la plantilla «{name}»",
@@ -2943,7 +2950,10 @@
     "add": "Afegeix",
     "replaceMarks": "Substitueix",
     "mark": "Selecciona",
-    "matches": "Coincideix amb {n} de {total}"
+    "matches": "Coincideix amb {n} de {total}",
+    "presetHead": "Com s'ha de dir la plantilla?",
+    "presetSub": "Amb aquest nom trobareu el patró a la llista de plantilles.",
+    "presetTaken": "Ja hi ha una plantilla amb aquest nom"
   },
   "search": {
     "field": "«{name}:»",
@@ -3013,10 +3023,7 @@
     "asTab": "Obre com a pestanya",
     "openFolder": "Obre la carpeta",
     "saveFilter": "Desa aquesta cerca",
-    "nameLabel": "Nom",
-    "nameWinTip": "Així es diu la cerca al menú del camp de cerca.",
     "saveVerb": "Desa",
-    "renameTitle": "Canvia el nom de la cerca desada",
     "renameVerb": "Canvia el nom",
     "suggestText": "Conté «{text}»",
     "suggestIn": "Cerca a {name}",
@@ -3055,7 +3062,12 @@
     "server": "Servidor",
     "unknownFields": "No conec {fields}. Entenc, per exemple, amplada, alçada, codec, intèrpret, mida, modificat, durada i qualsevol nom de columna, com objectiu o any",
     "unknownField": "«{f}:»",
-    "quoted": "«{text}»"
+    "quoted": "«{text}»",
+    "saveHead": "Com s'ha de dir la cerca?",
+    "saveSub": "Anirà al menú del camp de cerca i allà sempre mostrarà els resultats actuals.",
+    "renameHead": "Un nom nou per a la cerca",
+    "renameSub": "Així es diu al menú del camp de cerca.",
+    "nameTaken": "Ja hi ha una cerca amb aquest nom"
   },
   "share": {
     "share": "Comparteix",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Una carpeta dins d'un arxiu no pot ser una drecera",
     "bookmarkExists": "Aquesta drecera ja existeix",
     "bookmarkAdded": "S'ha creat la drecera «{name}»",
-    "renameTitle": "Canvia el nom de la drecera",
+    "renameHead": "Un nom nou per a la drecera",
+    "renameSub": "Continua portant a {path}. Només canvia el seu nom a la barra lateral.",
+    "nameTaken": "Ja hi ha una drecera amb aquest nom",
     "rename": "Canvia el nom",
     "bookmarksAdded": "S'han creat les dreceres",
     "pinDrop": "Crea com a drecera"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "La vostra contrasenya, si us plau",
-      "text": "Fa una estona que heu iniciat la sessió. Escriviu la contrasenya per continuar amb el canvi.",
+      "head": "Confirmeu la contrasenya, si us plau",
+      "sub": "Fa una estona que heu iniciat la sessió. Escriviu la contrasenya i el canvi tirarà endavant.",
       "confirm": "Continua"
     },
     "errors": {

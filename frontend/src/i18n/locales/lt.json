@@ -1506,6 +1506,8 @@
       "unusableTip": "Serverio pasirašymo raktas pasikeitė, todėl šis raktas nebetinka. Pakeisk jį ir įrašyk naująjį kliente.",
       "rename": "Pervardyti",
       "renamed": "Pavadinimas įrašytas",
+      "renameHead": "Naujas rakto pavadinimas",
+      "renameSub": "Iš pavadinimo matysi, kur raktas naudojamas. Pats raktas nesikeičia.",
       "namePh": "pvz., Claude Code nešiojamajame",
       "needName": "Suteik raktui pavadinimą",
       "replace": "Pakeisti",
@@ -2054,7 +2056,6 @@
     "spaces": "Tarpai: {n}",
     "tabWidth": "Tabuliacija: {n}",
     "gotoField": "Eilutė",
-    "gotoHint": "Nuo 1 iki {n}. Su stulpeliu, pavyzdžiui, 12:5",
     "go": "Pereiti",
     "cmd": {
       "save": "Įrašyti",
@@ -2097,7 +2098,21 @@
     },
     "officeMissing": "Office failams redaguoti reikia Office serverio. Jį įvesti gali skiltyje Nustatymai, Integracijos.",
     "officeOpens": "{suite} atidaro {name} naujame skirtuke",
-    "viewOnly": "Šį failą galima tik peržiūrėti (F3)"
+    "viewOnly": "Šį failą galima tik peržiūrėti (F3)",
+    "gotoHead": "Į kurią eilutę nori pereiti?",
+    "gotoSub": {
+      "one": "Tekste yra {n} eilutė. Stulpelį pridėk po dvitaškio, pvz., 12:5.",
+      "few": "Tekste yra {n} eilutės. Stulpelį pridėk po dvitaškio, pvz., 12:5.",
+      "many": "Tekste yra {n} eilutės. Stulpelį pridėk po dvitaškio, pvz., 12:5.",
+      "other": "Tekste yra {n} eilučių. Stulpelį pridėk po dvitaškio, pvz., 12:5."
+    },
+    "gotoPast": {
+      "one": "Tekste yra tik {n} eilutė",
+      "few": "Tekste yra tik {n} eilutės",
+      "many": "Tekste yra tik {n} eilutės",
+      "other": "Tekste yra tik {n} eilučių"
+    },
+    "gotoNumber": "Įvesk eilutės numerį, pvz., 12 arba 12:5"
   },
   "elevate": {
     "title": "Reikia administratoriaus teisių",
@@ -2147,11 +2162,13 @@
     "shortcutName": "{name} - nuoroda",
     "new": "Naujas",
     "shortcut": "Nuoroda",
-    "newShortcut": "Nauja nuoroda",
     "target": "Paskirtis",
-    "targetTip": "Failo ar aplanko kelias taip, kaip jį rašo Windows, su disku priekyje.",
-    "name": "Pavadinimas",
-    "noTarget": "Nurodykite, kur turi vesti nuoroda"
+    "templateHead": "Naujas failas iš šablono",
+    "templateSub": "Naudojamas šablonas {name}.",
+    "shortcutHead": "Kur turi vesti nuoroda?",
+    "shortcutSub": "Įvesk kelią taip, kaip jį rašo Windows. Pavadinimą nuoroda gaus iš tikslo.",
+    "wholePath": "Kelias prasideda disku, pvz., C:\\",
+    "shortcutTaken": "Tokia nuoroda čia jau yra"
   },
   "gather": {
     "title": "Surinkti aplanką",
@@ -2652,7 +2669,6 @@
     }
   },
   "names": {
-    "name": "Pavadinimas",
     "newFolder": "Naujas aplankas",
     "newFile": "Naujas failas",
     "newFileName": "Naujas failas.txt",
@@ -2705,17 +2721,16 @@
     "frequent": "Dažni aplankai"
   },
   "pastefile": {
-    "picture": "Įklijuoti paveikslėlį kaip failą",
-    "text": "Įklijuoti tekstą kaip failą",
-    "name": "Pavadinimas",
-    "where": "Failas atsidurs {path}.",
     "create": "Sukurti",
     "empty": "Iškarpinė tuščia",
     "archive": "Archyve galima tik peržiūrėti ir išskleisti",
     "taken": "Toks pavadinimas čia jau yra",
     "note": "Pastaba.txt",
     "shot": "Ekrano kopija {stamp}.{ext}",
-    "made": "„{name}“ sukurtas"
+    "made": "„{name}“ sukurtas",
+    "pictureHead": "Paveikslėlis iš iškarpinės taps failu",
+    "textHead": "Tekstas iš iškarpinės taps failu",
+    "sub": "Jis atsidurs aplanke {path}."
   },
   "places": {
     "home": "Asmeninis aplankas",
@@ -2763,13 +2778,7 @@
     "symlink": "Simbolinė nuoroda",
     "props": "Ypatybės ir teisės",
     "pointsTo": "Rodo į",
-    "pointsToTip": "Visas failo ar aplanko kelias. Nuoroda gali rodyti ir į tai, ko dar nėra.",
-    "lies": "Yra",
-    "name": "Pavadinimas",
-    "yields": "Bus",
     "takenThere": "Toks pavadinimas ten jau yra",
-    "self": "Nuoroda negali rodyti į save",
-    "noTarget": "Paskirties dar nėra",
     "create": "Sukurti",
     "linked": "Nuoroda sukurta: {path}",
     "general": "Bendra",
@@ -2857,7 +2866,9 @@
       "archive": "Paruošta archyvuoti"
     },
     "flagsSaved": "Atributai išsaugoti: {objects}",
-    "insideFlagsTip": "Nustato atributus ir kiekvienam failui bei aplankui viduje."
+    "insideFlagsTip": "Nustato atributus ir kiekvienam failui bei aplankui viduje.",
+    "linkHead": "Kaip pavadinti nuorodą?",
+    "linkSub": "Ji rodys į {target} ir atsidurs aplanke {where}."
   },
   "quicklook": {
     "title": "Greitoji peržiūra",
@@ -3001,8 +3012,6 @@
       "series": "Serialas S01E02",
       "resolution": "Su raiška"
     },
-    "saveTitle": "Įrašyti kaip ruošinį",
-    "saveTip": "Šiuo pavadinimu šabloną rasi ruošinių sąraše.",
     "save": "Įrašyti",
     "saved": "Ruošinys „{name}“ įrašytas",
     "dropped": "Ruošinys „{name}“ ištrintas",
@@ -3033,7 +3042,10 @@
     "add": "Pridėti",
     "replaceMarks": "Pakeisti",
     "mark": "Žymėti",
-    "matches": "Tinka {n} iš {total}"
+    "matches": "Tinka {n} iš {total}",
+    "presetHead": "Kaip pavadinti ruošinį?",
+    "presetSub": "Šiuo pavadinimu jį rasi ruošinių sąraše.",
+    "presetTaken": "Ruošinys tokiu pavadinimu jau yra"
   },
   "search": {
     "field": "„{name}:“",
@@ -3106,10 +3118,7 @@
     "asTab": "Atidaryti kaip skirtuką",
     "openFolder": "Atidaryti aplanką",
     "saveFilter": "Įrašyti šią paiešką",
-    "nameLabel": "Pavadinimas",
-    "nameWinTip": "Taip paieška vadinsis paieškos lauko meniu.",
     "saveVerb": "Įrašyti",
-    "renameTitle": "Pervardyti įrašytą paiešką",
     "renameVerb": "Pervardyti",
     "suggestText": "Turi „{text}“",
     "suggestIn": "Ieškoti {name}",
@@ -3149,7 +3158,12 @@
     "server": "Serveris",
     "unknownFields": "{fields} nežinau. Suprantu, pvz., plotis, aukštis, kodekas, atlikėjas, fotoaparatas, dydis, pakeista, trukmė ir kiekvieną stulpelio pavadinimą, pvz., objektyvas ar metai",
     "unknownField": "„{f}:“",
-    "quoted": "„{text}“"
+    "quoted": "„{text}“",
+    "saveHead": "Kaip pavadinti paiešką?",
+    "saveSub": "Ji atsiras paieškos lauko meniu ir visada rodys esamus atitikmenis.",
+    "renameHead": "Naujas paieškos pavadinimas",
+    "renameSub": "Taip ji vadinsis paieškos lauko meniu.",
+    "nameTaken": "Paieška tokiu pavadinimu jau yra"
   },
   "share": {
     "share": "Bendrinti",
@@ -4643,7 +4657,9 @@
     "archiveNoBookmark": "Aplankas archyve negali tapti nuoroda",
     "bookmarkExists": "Tokia nuoroda jau yra",
     "bookmarkAdded": "Nuoroda „{name}“ sukurta",
-    "renameTitle": "Pervardyti nuorodą",
+    "renameHead": "Naujas nuorodos pavadinimas",
+    "renameSub": "Ji ir toliau ves į {path}. Pasikeis tik jos pavadinimas šoninėje juostoje.",
+    "nameTaken": "Nuoroda tokiu pavadinimu jau yra",
     "rename": "Pervardyti",
     "bookmarksAdded": "Nuorodos sukurtos",
     "pinDrop": "Sukurti nuorodą"
@@ -5280,8 +5296,8 @@
       }
     },
     "reauth": {
-      "title": "Tavo slaptažodis, prašom",
-      "text": "Prisijungei prieš kurį laiką. Įvesk slaptažodį, kad tęstum pakeitimą.",
+      "head": "Patvirtink slaptažodį",
+      "sub": "Prisijungei jau prieš kurį laiką. Įvesk slaptažodį ir pakeitimas bus tęsiamas.",
       "confirm": "Tęsti"
     },
     "errors": {

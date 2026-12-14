@@ -1418,6 +1418,8 @@
       "unusableTip": "Sunucunun imzalama anahtarı değişti, bu yüzden bu anahtar artık uymuyor. Onu değiştir ve yenisini istemcine gir.",
       "rename": "Yeniden adlandır",
       "renamed": "Ad kaydedildi",
+      "renameHead": "Anahtar için yeni bir ad",
+      "renameSub": "Ad, anahtarın nerede kullanıldığını gösterir. Anahtarın kendisi değişmez.",
       "namePh": "örn. dizüstündeki Claude Code",
       "needName": "Anahtara bir ad ver",
       "replace": "Değiştir",
@@ -1916,7 +1918,6 @@
     "spaces": "Boşluk: {n}",
     "tabWidth": "Sekme: {n}",
     "gotoField": "Satır",
-    "gotoHint": "1 ile {n} arası. Sütunla birlikte şöyle: 12:5",
     "go": "Oraya git",
     "cmd": {
       "save": "Kaydet",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Office dosyalarını düzenlemek için bir Office sunucusu gerekir. Ayarlar, Entegrasyonlar altında bir tane ekleyebilirsin.",
     "officeOpens": "{suite}, {name} dosyasını yeni bir sekmede açıyor",
-    "viewOnly": "Bu dosya yalnızca görüntülenebilir (F3)"
+    "viewOnly": "Bu dosya yalnızca görüntülenebilir (F3)",
+    "gotoHead": "Hangi satıra gitmek istiyorsun?",
+    "gotoSub": {
+      "one": "Metinde bir satır var.",
+      "other": "Metinde {n} satır var. Sütunu iki noktadan sonra ekle, örneğin 12:5."
+    },
+    "gotoPast": {
+      "one": "Metinde yalnızca bir satır var",
+      "other": "Metinde yalnızca {n} satır var"
+    },
+    "gotoNumber": "Bir satır numarası gir, örneğin 12 ya da 12:5"
   },
   "elevate": {
     "title": "Yönetici hakları gerekiyor",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - kısayol",
     "new": "Yeni",
     "shortcut": "Kısayol",
-    "newShortcut": "Yeni kısayol",
     "target": "Hedef",
-    "targetTip": "Dosyanın veya klasörün yolu, Windows'un yazdığı gibi, başta sürücüyle.",
-    "name": "Ad",
-    "noTarget": "Lütfen kısayolun nereye gideceğini belirtin"
+    "templateHead": "Şablondan yeni dosya",
+    "templateSub": "Kullanılan şablon: {name}.",
+    "shortcutHead": "Kısayol nereye gitsin?",
+    "shortcutSub": "Yolu Windows'un yazdığı gibi gir. Kısayol adını hedeften alır.",
+    "wholePath": "Yol sürücüyle başlar, örneğin C:\\",
+    "shortcutTaken": "Bu kısayol burada zaten var"
   },
   "gather": {
     "title": "Klasörü topla",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Ad",
     "newFolder": "Yeni klasör",
     "newFile": "Yeni dosya",
     "newFileName": "Yeni dosya.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Sık kullanılan klasörler"
   },
   "pastefile": {
-    "picture": "Resmi dosya olarak yapıştır",
-    "text": "Metni dosya olarak yapıştır",
-    "name": "Ad",
-    "where": "Dosya {path} konumuna gelir.",
     "create": "Oluştur",
     "empty": "Pano boş",
     "archive": "Arşivin içinde yalnızca görüntüleme ve açma olur",
     "taken": "Bu ad burada zaten var",
     "note": "Not.txt",
     "shot": "Ekran görüntüsü {stamp}.{ext}",
-    "made": "“{name}” oluşturuldu"
+    "made": "“{name}” oluşturuldu",
+    "pictureHead": "Panodaki resim bir dosya olur",
+    "textHead": "Panodaki metin bir dosya olur",
+    "sub": "Dosya {path} konumuna kaydedilir."
   },
   "places": {
     "home": "Kişisel klasör",
@@ -2599,13 +2610,7 @@
     "symlink": "Sembolik bağlantı",
     "props": "Özellikler ve izinler",
     "pointsTo": "Hedef",
-    "pointsToTip": "Dosyanın ya da klasörün tam yolu. Bir bağlantı henüz var olmayan bir şeyi de gösterebilir.",
-    "lies": "Konum",
-    "name": "Ad",
-    "yields": "Sonuç",
     "takenThere": "Bu ad orada zaten var",
-    "self": "Bir bağlantı kendisini gösteremez",
-    "noTarget": "Hedef henüz yok",
     "create": "Oluştur",
     "linked": "Bağlantı oluşturuldu: {path}",
     "general": "Genel",
@@ -2687,7 +2692,9 @@
       "archive": "Arşivlemeye hazır"
     },
     "flagsSaved": "{objects} için öznitelikler kaydedildi",
-    "insideFlagsTip": "Öznitelikleri altındaki her dosya ve klasöre de uygular."
+    "insideFlagsTip": "Öznitelikleri altındaki her dosya ve klasöre de uygular.",
+    "linkHead": "Bağlantının adı ne olsun?",
+    "linkSub": "{target} hedefini gösterir ve {where} konumuna kaydedilir."
   },
   "quicklook": {
     "title": "Hızlı bakış",
@@ -2825,8 +2832,6 @@
       "series": "Dizi S01E02",
       "resolution": "Çözünürlükle"
     },
-    "saveTitle": "Hazır ayar olarak kaydet",
-    "saveTip": "Deseni hazır ayarlar listesinde bu adla bulursun.",
     "save": "Kaydet",
     "saved": "“{name}” hazır ayarı kaydedildi",
     "dropped": "“{name}” hazır ayarı silindi",
@@ -2853,7 +2858,10 @@
     "add": "Ekle",
     "replaceMarks": "Değiştir",
     "mark": "İşaretle",
-    "matches": "{total} öğeden {n} tanesine uyuyor"
+    "matches": "{total} öğeden {n} tanesine uyuyor",
+    "presetHead": "Hazır ayarın adı ne olsun?",
+    "presetSub": "Deseni hazır ayar listesinde bu adla bulursun.",
+    "presetTaken": "Bu adda bir hazır ayar zaten var"
   },
   "search": {
     "field": "“{name}:”",
@@ -2920,10 +2928,7 @@
     "asTab": "Sekme olarak aç",
     "openFolder": "Klasörü aç",
     "saveFilter": "Bu aramayı kaydet",
-    "nameLabel": "Ad",
-    "nameWinTip": "Arama, arama alanının menüsünde bu adla görünür.",
     "saveVerb": "Kaydet",
-    "renameTitle": "Kayıtlı aramayı yeniden adlandır",
     "renameVerb": "Yeniden adlandır",
     "suggestText": "“{text}” içerir",
     "suggestIn": "{name} içinde ara",
@@ -2961,7 +2966,12 @@
     "server": "Sunucu",
     "unknownFields": "{fields} tanımıyorum. Örneğin genişlik, yükseklik, kodek, sanatçı, kamera, boyut, tarih, süre ve objektif ya da yıl gibi her sütun adını anlarım",
     "unknownField": "“{f}:”",
-    "quoted": "“{text}”"
+    "quoted": "“{text}”",
+    "saveHead": "Aramanın adı ne olsun?",
+    "saveSub": "Arama alanının menüsüne eklenir ve orada her zaman güncel eşleşmeleri gösterir.",
+    "renameHead": "Arama için yeni bir ad",
+    "renameSub": "Arama alanının menüsünde bu adla görünür.",
+    "nameTaken": "Bu adda bir arama zaten var"
   },
   "share": {
     "share": "Paylaş",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Arşivin içindeki bir klasör kısayol olamaz",
     "bookmarkExists": "Bu kısayol zaten var",
     "bookmarkAdded": "“{name}” kısayolu eklendi",
-    "renameTitle": "Kısayolu yeniden adlandır",
+    "renameHead": "Kısayol için yeni bir ad",
+    "renameSub": "Yine {path} konumuna gider. Yalnızca kenar çubuğundaki adı değişir.",
+    "nameTaken": "Bu adda bir kısayol zaten var",
     "rename": "Yeniden adlandır",
     "bookmarksAdded": "Kısayollar eklendi",
     "pinDrop": "Kısayol olarak ekle"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Parolan lütfen",
-      "text": "Bir süre önce giriş yaptın. Değişikliğe devam etmek için parolanı gir.",
+      "head": "Parolanı onayla",
+      "sub": "Giriş yapalı epey oldu. Parolanı girersen değişiklik devam eder.",
       "confirm": "Devam"
     },
     "errors": {

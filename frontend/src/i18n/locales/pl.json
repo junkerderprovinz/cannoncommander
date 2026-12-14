@@ -1506,6 +1506,8 @@
       "unusableTip": "Klucz podpisujący serwera się zmienił, więc ten klucz już nie pasuje. Wymień go i wpisz nowy w kliencie.",
       "rename": "Zmień nazwę",
       "renamed": "Nazwa zapisana",
+      "renameHead": "Nowa nazwa klucza",
+      "renameSub": "Po nazwie poznasz, gdzie klucz jest używany. Sam klucz się nie zmienia.",
       "namePh": "np. Claude Code na laptopie",
       "needName": "Nadaj kluczowi nazwę",
       "replace": "Wymień",
@@ -2054,7 +2056,6 @@
     "spaces": "Spacje: {n}",
     "tabWidth": "Tabulator: {n}",
     "gotoField": "Wiersz",
-    "gotoHint": "Od 1 do {n}. Z kolumną na przykład tak: 12:5",
     "go": "Przejdź",
     "cmd": {
       "save": "Zapisz",
@@ -2097,7 +2098,21 @@
     },
     "officeMissing": "Do edycji plików Office potrzebny jest serwer Office. Możesz go dodać w Ustawienia, Integracje.",
     "officeOpens": "{suite} otwiera {name} w nowej karcie",
-    "viewOnly": "Ten plik można tylko oglądać (F3)"
+    "viewOnly": "Ten plik można tylko oglądać (F3)",
+    "gotoHead": "Do którego wiersza chcesz przejść?",
+    "gotoSub": {
+      "one": "Tekst ma jeden wiersz.",
+      "few": "Tekst ma {n} wiersze. Kolumnę dopisz po dwukropku, np. 12:5.",
+      "many": "Tekst ma {n} wierszy. Kolumnę dopisz po dwukropku, np. 12:5.",
+      "other": "Tekst ma {n} wiersza. Kolumnę dopisz po dwukropku, np. 12:5."
+    },
+    "gotoPast": {
+      "one": "Tekst ma tylko jeden wiersz",
+      "few": "Tekst ma tylko {n} wiersze",
+      "many": "Tekst ma tylko {n} wierszy",
+      "other": "Tekst ma tylko {n} wiersza"
+    },
+    "gotoNumber": "Wpisz numer wiersza, np. 12 albo 12:5"
   },
   "elevate": {
     "title": "Potrzebne uprawnienia administratora",
@@ -2147,11 +2162,13 @@
     "shortcutName": "{name} - skrót",
     "new": "Nowy",
     "shortcut": "Skrót",
-    "newShortcut": "Nowy skrót",
     "target": "Element docelowy",
-    "targetTip": "Ścieżka pliku lub folderu tak, jak zapisuje ją Windows, z dyskiem na początku.",
-    "name": "Nazwa",
-    "noTarget": "Podaj, dokąd ma prowadzić skrót"
+    "templateHead": "Nowy plik z szablonu",
+    "templateSub": "Szablon to {name}.",
+    "shortcutHead": "Dokąd ma prowadzić skrót?",
+    "shortcutSub": "Wpisz ścieżkę tak, jak zapisuje ją Windows. Nazwę skrót dostanie od celu.",
+    "wholePath": "Ścieżka zaczyna się od dysku, np. C:\\",
+    "shortcutTaken": "Ten skrót już tu jest"
   },
   "gather": {
     "title": "Zbierz folder",
@@ -2652,7 +2669,6 @@
     }
   },
   "names": {
-    "name": "Nazwa",
     "newFolder": "Nowy folder",
     "newFile": "Nowy plik",
     "newFileName": "Nowy plik.txt",
@@ -2705,17 +2721,16 @@
     "frequent": "Częste foldery"
   },
   "pastefile": {
-    "picture": "Wklej obraz jako plik",
-    "text": "Wklej tekst jako plik",
-    "name": "Nazwa",
-    "where": "Plik trafi do {path}.",
     "create": "Utwórz",
     "empty": "Schowek jest pusty",
     "archive": "W archiwum można tylko oglądać i rozpakowywać",
     "taken": "Ta nazwa już tu istnieje",
     "note": "Notatka.txt",
     "shot": "Zrzut ekranu {stamp}.{ext}",
-    "made": "Utworzono „{name}”"
+    "made": "Utworzono „{name}”",
+    "pictureHead": "Obraz ze schowka stanie się plikiem",
+    "textHead": "Tekst ze schowka stanie się plikiem",
+    "sub": "Trafi do {path}."
   },
   "places": {
     "home": "Folder domowy",
@@ -2763,13 +2778,7 @@
     "symlink": "Dowiązanie symboliczne",
     "props": "Właściwości i uprawnienia",
     "pointsTo": "Wskazuje na",
-    "pointsToTip": "Pełna ścieżka pliku lub folderu. Dowiązanie może też wskazywać na coś, czego jeszcze nie ma.",
-    "lies": "Leży w",
-    "name": "Nazwa",
-    "yields": "Daje",
     "takenThere": "Ta nazwa już tam istnieje",
-    "self": "Dowiązanie nie może wskazywać na siebie",
-    "noTarget": "Cel jeszcze nie istnieje",
     "create": "Utwórz",
     "linked": "Utworzono dowiązanie: {path}",
     "general": "Ogólne",
@@ -2857,7 +2866,9 @@
       "archive": "Gotowy do archiwizacji"
     },
     "flagsSaved": "Zapisano atrybuty dla: {objects}",
-    "insideFlagsTip": "Ustawia atrybuty także dla każdego pliku i folderu poniżej."
+    "insideFlagsTip": "Ustawia atrybuty także dla każdego pliku i folderu poniżej.",
+    "linkHead": "Jak ma się nazywać dowiązanie?",
+    "linkSub": "Wskazuje na {target} i trafi do {where}."
   },
   "quicklook": {
     "title": "Szybki podgląd",
@@ -3001,8 +3012,6 @@
       "series": "Serial S01E02",
       "resolution": "Z rozdzielczością"
     },
-    "saveTitle": "Zapisz jako szablon",
-    "saveTip": "Pod tą nazwą znajdziesz wzorzec na liście szablonów.",
     "save": "Zapisz",
     "saved": "Zapisano szablon „{name}”",
     "dropped": "Usunięto szablon „{name}”",
@@ -3033,7 +3042,10 @@
     "add": "Dodaj",
     "replaceMarks": "Zastąp",
     "mark": "Zaznacz",
-    "matches": "Pasuje do {n} z {total}"
+    "matches": "Pasuje do {n} z {total}",
+    "presetHead": "Jak ma się nazywać szablon?",
+    "presetSub": "Pod tą nazwą znajdziesz wzorzec na liście szablonów.",
+    "presetTaken": "Szablon o tej nazwie już istnieje"
   },
   "search": {
     "field": "„{name}:”",
@@ -3106,10 +3118,7 @@
     "asTab": "Otwórz jako kartę",
     "openFolder": "Otwórz folder",
     "saveFilter": "Zapisz to wyszukiwanie",
-    "nameLabel": "Nazwa",
-    "nameWinTip": "Tak nazywa się wyszukiwanie w menu pola wyszukiwania.",
     "saveVerb": "Zapisz",
-    "renameTitle": "Zmień nazwę zapisanego wyszukiwania",
     "renameVerb": "Zmień nazwę",
     "suggestText": "Zawiera „{text}”",
     "suggestIn": "Szukaj w {name}",
@@ -3149,7 +3158,12 @@
     "server": "Serwer",
     "unknownFields": "Nie znam {fields}. Rozumiem np. szerokość, wysokość, kodek, wykonawca, aparat, rozmiar, zmieniono, długość i każdą nazwę kolumny, np. obiektyw albo rok",
     "unknownField": "„{f}:”",
-    "quoted": "„{text}”"
+    "quoted": "„{text}”",
+    "saveHead": "Jak ma się nazywać wyszukiwanie?",
+    "saveSub": "Trafi do menu pola wyszukiwania i zawsze pokaże tam aktualne trafienia.",
+    "renameHead": "Nowa nazwa wyszukiwania",
+    "renameSub": "Pod tą nazwą widać je w menu pola wyszukiwania.",
+    "nameTaken": "Wyszukiwanie o tej nazwie już istnieje"
   },
   "share": {
     "share": "Udostępnij",
@@ -4643,7 +4657,9 @@
     "archiveNoBookmark": "Folder w archiwum nie może być skrótem",
     "bookmarkExists": "Ten skrót już istnieje",
     "bookmarkAdded": "Dodano skrót „{name}”",
-    "renameTitle": "Zmień nazwę skrótu",
+    "renameHead": "Nowa nazwa skrótu",
+    "renameSub": "Nadal prowadzi do {path}. Zmienia się tylko jego nazwa na pasku bocznym.",
+    "nameTaken": "Skrót o tej nazwie już istnieje",
     "rename": "Zmień nazwę",
     "bookmarksAdded": "Dodano skróty",
     "pinDrop": "Dodaj jako skrót"
@@ -5280,8 +5296,8 @@
       }
     },
     "reauth": {
-      "title": "Twoje hasło, proszę",
-      "text": "Zalogowałeś się jakiś czas temu. Wpisz hasło, aby kontynuować zmianę.",
+      "head": "Potwierdź hasło",
+      "sub": "Od zalogowania minęło trochę czasu. Wpisz hasło, a zmiana zostanie wprowadzona.",
       "confirm": "Dalej"
     },
     "errors": {

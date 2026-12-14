@@ -1462,6 +1462,8 @@
       "unusableTip": "Ključ za potpisivanje na poslužitelju promijenio se, pa ovaj ključ više ne odgovara. Zamijenite ga i novi upišite u klijent.",
       "rename": "Preimenuj",
       "renamed": "Naziv spremljen",
+      "renameHead": "Novi naziv za ključ",
+      "renameSub": "Po nazivu prepoznajete gdje se ključ koristi. Sam ključ ostaje isti.",
       "namePh": "npr. Claude Code na prijenosniku",
       "needName": "Dajte ključu naziv",
       "replace": "Zamijeni",
@@ -1985,7 +1987,6 @@
     "spaces": "Razmaci: {n}",
     "tabWidth": "Tabulatori: {n}",
     "gotoField": "Redak",
-    "gotoHint": "Od 1 do {n}. Sa stupcem ovako: 12:5",
     "go": "Idi tamo",
     "cmd": {
       "save": "Spremi",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Za uređivanje Office datoteka potreban je Office poslužitelj. Možete ga unijeti pod Postavke, Integracije.",
     "officeOpens": "{suite} otvara {name} u novoj kartici",
-    "viewOnly": "Ova se datoteka može samo gledati (F3)"
+    "viewOnly": "Ova se datoteka može samo gledati (F3)",
+    "gotoHead": "Na koji redak želite ići?",
+    "gotoSub": {
+      "one": "Tekst ima {n} redak. Stupac dodajte iza dvotočke, primjerice 12:5.",
+      "few": "Tekst ima {n} retka. Stupac dodajte iza dvotočke, primjerice 12:5.",
+      "other": "Tekst ima {n} redaka. Stupac dodajte iza dvotočke, primjerice 12:5."
+    },
+    "gotoPast": {
+      "one": "Tekst ima samo {n} redak",
+      "few": "Tekst ima samo {n} retka",
+      "other": "Tekst ima samo {n} redaka"
+    },
+    "gotoNumber": "Unesite broj retka, primjerice 12 ili 12:5"
   },
   "elevate": {
     "title": "Potrebna su administratorska prava",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - prečac",
     "new": "Novo",
     "shortcut": "Prečac",
-    "newShortcut": "Novi prečac",
     "target": "Cilj",
-    "targetTip": "Putanja datoteke ili mape kako je piše Windows, s pogonom na početku.",
-    "name": "Naziv",
-    "noTarget": "Navedite kamo prečac treba voditi"
+    "templateHead": "Nova datoteka iz predloška",
+    "templateSub": "Predložak je {name}.",
+    "shortcutHead": "Kamo treba voditi prečac?",
+    "shortcutSub": "Upišite putanju onako kako je piše Windows. Prečac dobiva naziv prema cilju.",
+    "wholePath": "Putanja počinje pogonom, primjerice C:\\",
+    "shortcutTaken": "Taj prečac već postoji ovdje"
   },
   "gather": {
     "title": "Okupi mapu",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Naziv",
     "newFolder": "Nova mapa",
     "newFile": "Nova datoteka",
     "newFileName": "Nova datoteka.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Česte mape"
   },
   "pastefile": {
-    "picture": "Zalijepi sliku kao datoteku",
-    "text": "Zalijepi tekst kao datoteku",
-    "name": "Naziv",
-    "where": "Datoteka ide u {path}.",
     "create": "Stvori",
     "empty": "Međuspremnik je prazan",
     "archive": "U arhivi se može samo gledati i raspakirati",
     "taken": "Taj naziv ovdje već postoji",
     "note": "Bilješka.txt",
     "shot": "Snimka zaslona {stamp}.{ext}",
-    "made": "„{name}“ je stvoreno"
+    "made": "„{name}“ je stvoreno",
+    "pictureHead": "Slika iz međuspremnika postaje datoteka",
+    "textHead": "Tekst iz međuspremnika postaje datoteka",
+    "sub": "Sprema se u {path}."
   },
   "places": {
     "home": "Osobna mapa",
@@ -2681,13 +2694,7 @@
     "symlink": "Simbolička veza",
     "props": "Svojstva i dozvole",
     "pointsTo": "Pokazuje na",
-    "pointsToTip": "Puna putanja datoteke ili mape. Veza smije pokazivati i na nešto što još ne postoji.",
-    "lies": "Nalazi se u",
-    "name": "Naziv",
-    "yields": "Daje",
     "takenThere": "Taj naziv ondje već postoji",
-    "self": "Veza ne može pokazivati na samu sebe",
-    "noTarget": "Odredište još ne postoji",
     "create": "Stvori",
     "linked": "Veza je stvorena: {path}",
     "general": "Općenito",
@@ -2772,7 +2779,9 @@
       "archive": "Spremno za arhiviranje"
     },
     "flagsSaved": "Atributi spremljeni za {objects}",
-    "insideFlagsTip": "Postavlja atribute i za svaku datoteku i mapu ispod."
+    "insideFlagsTip": "Postavlja atribute i za svaku datoteku i mapu ispod.",
+    "linkHead": "Kako će se veza zvati?",
+    "linkSub": "Pokazuje na {target} i sprema se u {where}."
   },
   "quicklook": {
     "title": "Brzi pregled",
@@ -2913,8 +2922,6 @@
       "series": "Serija S01E02",
       "resolution": "S razlučivošću"
     },
-    "saveTitle": "Spremi kao predložak",
-    "saveTip": "Pod ovim ćete nazivom pronaći uzorak na popisu predložaka.",
     "save": "Spremi",
     "saved": "Predložak „{name}“ je spremljen",
     "dropped": "Predložak „{name}“ je izbrisan",
@@ -2943,7 +2950,10 @@
     "add": "Dodaj",
     "replaceMarks": "Zamijeni",
     "mark": "Označi",
-    "matches": "Odgovara {n} od {total}"
+    "matches": "Odgovara {n} od {total}",
+    "presetHead": "Kako će se predložak zvati?",
+    "presetSub": "Pod tim nazivom uzorak ćete ponovno naći na popisu predložaka.",
+    "presetTaken": "Predložak s tim nazivom već postoji"
   },
   "search": {
     "field": "„{name}:“",
@@ -3013,10 +3023,7 @@
     "asTab": "Otvori kao karticu",
     "openFolder": "Otvori mapu",
     "saveFilter": "Spremi ovo pretraživanje",
-    "nameLabel": "Naziv",
-    "nameWinTip": "Tako se pretraživanje zove u izborniku polja za pretraživanje.",
     "saveVerb": "Spremi",
-    "renameTitle": "Preimenuj spremljeno pretraživanje",
     "renameVerb": "Preimenuj",
     "suggestText": "Sadrži „{text}“",
     "suggestIn": "Traži u {name}",
@@ -3055,7 +3062,12 @@
     "server": "Poslužitelj",
     "unknownFields": "Ne poznajem {fields}. Razumijem npr. širina, visina, kodek, izvođač, kamera, veličina, izmijenjeno, trajanje i svaki naziv stupca poput objektiv ili godina",
     "unknownField": "„{f}:“",
-    "quoted": "„{text}“"
+    "quoted": "„{text}“",
+    "saveHead": "Kako će se pretraživanje zvati?",
+    "saveSub": "Ide u izbornik polja za pretraživanje i ondje uvijek prikazuje trenutačne pogotke.",
+    "renameHead": "Novi naziv za pretraživanje",
+    "renameSub": "Tako se zove u izborniku polja za pretraživanje.",
+    "nameTaken": "Pretraživanje s tim nazivom već postoji"
   },
   "share": {
     "share": "Dijeli",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Mapa u arhivi ne može postati prečac",
     "bookmarkExists": "Taj prečac već postoji",
     "bookmarkAdded": "Prečac „{name}“ je dodan",
-    "renameTitle": "Preimenuj prečac",
+    "renameHead": "Novi naziv za prečac",
+    "renameSub": "I dalje vodi do {path}. Mijenja se samo njegov naziv u bočnoj traci.",
+    "nameTaken": "Prečac s tim nazivom već postoji",
     "rename": "Preimenuj",
     "bookmarksAdded": "Prečaci su dodani",
     "pinDrop": "Dodaj kao prečac"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "Vaša lozinka, molim",
-      "text": "Prijavili ste se prije nekog vremena. Unesite lozinku da biste nastavili s promjenom.",
+      "head": "Potvrdite lozinku",
+      "sub": "Prijavili ste se prije nekog vremena. Unesite lozinku i promjena će se provesti.",
       "confirm": "Nastavi"
     },
     "errors": {

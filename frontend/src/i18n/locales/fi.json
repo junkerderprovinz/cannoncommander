@@ -1418,6 +1418,8 @@
       "unusableTip": "Palvelimen allekirjoitusavain on vaihtunut, joten tämä avain ei enää kelpaa. Vaihda se ja syötä uusi asiakasohjelmaan.",
       "rename": "Nimeä uudelleen",
       "renamed": "Nimi tallennettu",
+      "renameHead": "Uusi nimi avaimelle",
+      "renameSub": "Nimestä näet, missä avainta käytetään. Itse avain pysyy samana.",
       "namePh": "esimerkiksi Claude Code kannettavalla",
       "needName": "Anna avaimelle nimi",
       "replace": "Vaihda",
@@ -1916,7 +1918,6 @@
     "spaces": "Välilyöntejä: {n}",
     "tabWidth": "Sarkain: {n}",
     "gotoField": "Rivi",
-    "gotoHint": "Pienin 1, suurin {n}. Sarakkeen kanssa näin: 12:5",
     "go": "Siirry",
     "cmd": {
       "save": "Tallenna",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Office-tiedostojen muokkaamiseen tarvitaan Office-palvelin. Voit lisätä sellaisen kohdassa Asetukset, Integraatiot.",
     "officeOpens": "{suite} avaa tiedoston {name} uudessa välilehdessä",
-    "viewOnly": "Tätä tiedostoa voi vain katsella (F3)"
+    "viewOnly": "Tätä tiedostoa voi vain katsella (F3)",
+    "gotoHead": "Mille riville haluat siirtyä?",
+    "gotoSub": {
+      "one": "Tekstissä on yksi rivi.",
+      "other": "Tekstissä on {n} riviä. Sarakkeen voit lisätä kaksoispisteen perään, esimerkiksi 12:5."
+    },
+    "gotoPast": {
+      "one": "Tekstissä on vain yksi rivi",
+      "other": "Tekstissä on vain {n} riviä"
+    },
+    "gotoNumber": "Anna rivinumero, esimerkiksi 12 tai 12:5"
   },
   "elevate": {
     "title": "Tarvitaan järjestelmänvalvojan oikeudet",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - pikakuvake",
     "new": "Uusi",
     "shortcut": "Pikakuvake",
-    "newShortcut": "Uusi pikakuvake",
     "target": "Kohde",
-    "targetTip": "Tiedoston tai kansion polku niin kuin Windows sen kirjoittaa, asema alussa.",
-    "name": "Nimi",
-    "noTarget": "Kerro, minne pikakuvakkeen pitää johtaa"
+    "templateHead": "Uusi tiedosto mallista",
+    "templateSub": "Mallina on {name}.",
+    "shortcutHead": "Mihin pikakuvakkeen pitäisi viedä?",
+    "shortcutSub": "Kirjoita polku niin kuin Windows sen kirjoittaa. Pikakuvake saa nimensä kohteesta.",
+    "wholePath": "Polku alkaa asemasta, esimerkiksi C:\\",
+    "shortcutTaken": "Tämä pikakuvake on jo täällä"
   },
   "gather": {
     "title": "Kokoa kansio",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Nimi",
     "newFolder": "Uusi kansio",
     "newFile": "Uusi tiedosto",
     "newFileName": "Uusi tiedosto.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Usein käytetyt kansiot"
   },
   "pastefile": {
-    "picture": "Liitä kuva tiedostona",
-    "text": "Liitä teksti tiedostona",
-    "name": "Nimi",
-    "where": "Tiedosto tallennetaan kohteeseen {path}.",
     "create": "Luo",
     "empty": "Leikepöytä on tyhjä",
     "archive": "Arkistossa voi vain katsella ja purkaa",
     "taken": "Tämä nimi on jo käytössä täällä",
     "note": "Muistiinpano.txt",
     "shot": "Kuvakaappaus {stamp}.{ext}",
-    "made": "”{name}” luotu"
+    "made": "”{name}” luotu",
+    "pictureHead": "Leikepöydän kuvasta tulee tiedosto",
+    "textHead": "Leikepöydän tekstistä tulee tiedosto",
+    "sub": "Tiedosto tallennetaan kansioon {path}."
   },
   "places": {
     "home": "Kotikansio",
@@ -2599,13 +2610,7 @@
     "symlink": "Symbolinen linkki",
     "props": "Ominaisuudet ja oikeudet",
     "pointsTo": "Osoittaa kohteeseen",
-    "pointsToTip": "Tiedoston tai kansion koko polku. Linkki saa osoittaa myös johonkin, mitä ei vielä ole.",
-    "lies": "Sijainti",
-    "name": "Nimi",
-    "yields": "Tulos",
     "takenThere": "Tämä nimi on jo käytössä siellä",
-    "self": "Linkki ei voi osoittaa itseensä",
-    "noTarget": "Kohdetta ei vielä ole",
     "create": "Luo",
     "linked": "Linkki luotu: {path}",
     "general": "Yleiset",
@@ -2687,7 +2692,9 @@
       "archive": "Valmis arkistoitavaksi"
     },
     "flagsSaved": "Määritteet tallennettu: {objects}",
-    "insideFlagsTip": "Asettaa määritteet myös jokaiselle alla olevalle tiedostolle ja kansiolle."
+    "insideFlagsTip": "Asettaa määritteet myös jokaiselle alla olevalle tiedostolle ja kansiolle.",
+    "linkHead": "Minkä nimen linkki saa?",
+    "linkSub": "Linkki osoittaa kohteeseen {target} ja tallennetaan kansioon {where}."
   },
   "quicklook": {
     "title": "Pikakatselu",
@@ -2825,8 +2832,6 @@
       "series": "Sarja S01E02",
       "resolution": "Resoluution kanssa"
     },
-    "saveTitle": "Tallenna pohjaksi",
-    "saveTip": "Tällä nimellä löydät kuvion pohjien listasta.",
     "save": "Tallenna",
     "saved": "Pohja ”{name}” tallennettu",
     "dropped": "Pohja ”{name}” poistettu",
@@ -2853,7 +2858,10 @@
     "add": "Lisää",
     "replaceMarks": "Korvaa",
     "mark": "Merkitse",
-    "matches": "Sopii {n}/{total}"
+    "matches": "Sopii {n}/{total}",
+    "presetHead": "Minkä nimen pohja saa?",
+    "presetSub": "Löydät kaavan tällä nimellä pohjien luettelosta.",
+    "presetTaken": "Tämänniminen pohja on jo olemassa"
   },
   "search": {
     "field": "”{name}:”",
@@ -2920,10 +2928,7 @@
     "asTab": "Avaa välilehtenä",
     "openFolder": "Avaa kansio",
     "saveFilter": "Tallenna tämä haku",
-    "nameLabel": "Nimi",
-    "nameWinTip": "Tällä nimellä haku näkyy hakukentän valikossa.",
     "saveVerb": "Tallenna",
-    "renameTitle": "Nimeä tallennettu haku uudelleen",
     "renameVerb": "Nimeä uudelleen",
     "suggestText": "Sisältää ”{text}”",
     "suggestIn": "Hae kohteesta {name}",
@@ -2961,7 +2966,12 @@
     "server": "Palvelin",
     "unknownFields": "Tuntematon kenttä: {fields}. Ymmärrän esimerkiksi sanat leveys, korkeus, koodekki, esittäjä, kamera, koko, muokattu, kesto ja kaikki sarakkeiden nimet, kuten objektiivi tai vuosi",
     "unknownField": "”{f}:”",
-    "quoted": "”{text}”"
+    "quoted": "”{text}”",
+    "saveHead": "Minkä nimen haku saa?",
+    "saveSub": "Haku menee hakukentän valikkoon ja näyttää siellä aina ajantasaiset osumat.",
+    "renameHead": "Uusi nimi haulle",
+    "renameSub": "Tällä nimellä se näkyy hakukentän valikossa.",
+    "nameTaken": "Tämänniminen haku on jo olemassa"
   },
   "share": {
     "share": "Jaa",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Arkiston sisällä oleva kansio ei voi olla pikakuvake",
     "bookmarkExists": "Tämä pikakuvake on jo olemassa",
     "bookmarkAdded": "Pikakuvake ”{name}” lisätty",
-    "renameTitle": "Nimeä pikakuvake uudelleen",
+    "renameHead": "Uusi nimi pikakuvakkeelle",
+    "renameSub": "Se vie edelleen kohteeseen {path}. Vain sen nimi sivupalkissa muuttuu.",
+    "nameTaken": "Tämänniminen pikakuvake on jo olemassa",
     "rename": "Nimeä uudelleen",
     "bookmarksAdded": "Pikakuvakkeet lisätty",
     "pinDrop": "Lisää pikakuvakkeeksi"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Salasanasi, kiitos",
-      "text": "Kirjauduit sisään jokin aika sitten. Syötä salasanasi, niin muutos jatkuu.",
+      "head": "Vahvista salasanasi",
+      "sub": "Kirjauduit sisään jokin aika sitten. Anna salasanasi, niin muutos menee läpi.",
       "confirm": "Jatka"
     },
     "errors": {

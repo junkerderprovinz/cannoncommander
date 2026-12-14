@@ -1374,6 +1374,8 @@
       "unusableTip": "Khóa ký của máy chủ đã thay đổi, nên khóa này không còn khớp. Hãy thay nó và nhập khóa mới vào máy khách.",
       "rename": "Đổi tên",
       "renamed": "Đã lưu tên",
+      "renameHead": "Tên mới cho khóa",
+      "renameSub": "Tên giúp bạn biết khóa đang được dùng ở đâu. Bản thân khóa vẫn giữ nguyên.",
       "namePh": "ví dụ Claude Code trên máy xách tay",
       "needName": "Hãy đặt tên cho khóa",
       "replace": "Thay",
@@ -1847,7 +1849,6 @@
     "spaces": "Dấu cách: {n}",
     "tabWidth": "Tab: {n}",
     "gotoField": "Dòng",
-    "gotoHint": "Từ 1 đến {n}. Kèm cột thì viết như sau: 12:5",
     "go": "Đến đó",
     "cmd": {
       "save": "Lưu",
@@ -1890,7 +1891,15 @@
     },
     "officeMissing": "Muốn sửa tệp Office cần có máy chủ Office. Bạn có thể thêm trong Cài đặt, Tích hợp.",
     "officeOpens": "{suite} mở {name} trong một thẻ mới",
-    "viewOnly": "Tệp này chỉ xem được (F3)"
+    "viewOnly": "Tệp này chỉ xem được (F3)",
+    "gotoHead": "Bạn muốn đến dòng nào?",
+    "gotoSub": {
+      "other": "Văn bản có {n} dòng. Thêm cột sau dấu hai chấm, ví dụ 12:5."
+    },
+    "gotoPast": {
+      "other": "Văn bản chỉ có {n} dòng"
+    },
+    "gotoNumber": "Hãy nhập số dòng, ví dụ 12 hoặc 12:5"
   },
   "elevate": {
     "title": "Cần quyền quản trị",
@@ -1940,11 +1949,13 @@
     "shortcutName": "{name} - lối tắt",
     "new": "Mới",
     "shortcut": "Lối tắt",
-    "newShortcut": "Lối tắt mới",
     "target": "Đích",
-    "targetTip": "Đường dẫn của tệp hoặc thư mục theo cách Windows viết, có ổ đĩa ở đầu.",
-    "name": "Tên",
-    "noTarget": "Vui lòng cho biết lối tắt sẽ dẫn đến đâu"
+    "templateHead": "Tệp mới từ mẫu",
+    "templateSub": "Mẫu được dùng là {name}.",
+    "shortcutHead": "Lối tắt sẽ dẫn đến đâu?",
+    "shortcutSub": "Nhập đường dẫn theo cách Windows viết. Lối tắt lấy tên theo đích.",
+    "wholePath": "Đường dẫn bắt đầu bằng ổ đĩa, ví dụ C:\\",
+    "shortcutTaken": "Lối tắt này đã có ở đây rồi"
   },
   "gather": {
     "title": "Gom thư mục",
@@ -2418,7 +2429,6 @@
     }
   },
   "names": {
-    "name": "Tên",
     "newFolder": "Thư mục mới",
     "newFile": "Tệp mới",
     "newFileName": "Tệp mới.txt",
@@ -2462,17 +2472,16 @@
     "frequent": "Thư mục hay dùng"
   },
   "pastefile": {
-    "picture": "Dán ảnh thành tệp",
-    "text": "Dán văn bản thành tệp",
-    "name": "Tên",
-    "where": "Tệp sẽ vào {path}.",
     "create": "Tạo",
     "empty": "Bộ nhớ tạm đang trống",
     "archive": "Trong tệp nén chỉ có thể xem và giải nén",
     "taken": "Ở đây đã có tên này",
     "note": "Ghi chú.txt",
     "shot": "Ảnh chụp màn hình {stamp}.{ext}",
-    "made": "Đã tạo “{name}”"
+    "made": "Đã tạo “{name}”",
+    "pictureHead": "Hình trong bộ nhớ tạm sẽ thành một tệp",
+    "textHead": "Văn bản trong bộ nhớ tạm sẽ thành một tệp",
+    "sub": "Tệp sẽ được lưu vào {path}."
   },
   "places": {
     "home": "Thư mục cá nhân",
@@ -2517,13 +2526,7 @@
     "symlink": "Liên kết tượng trưng",
     "props": "Thuộc tính và quyền",
     "pointsTo": "Trỏ đến",
-    "pointsToTip": "Đường dẫn đầy đủ của tệp hoặc thư mục. Liên kết cũng có thể trỏ đến thứ chưa tồn tại.",
-    "lies": "Nằm trong",
-    "name": "Tên",
-    "yields": "Kết quả",
     "takenThere": "Ở đó đã có tên này",
-    "self": "Liên kết không thể trỏ đến chính nó",
-    "noTarget": "Đích chưa tồn tại",
     "create": "Tạo",
     "linked": "Đã tạo liên kết: {path}",
     "general": "Chung",
@@ -2602,7 +2605,9 @@
       "archive": "Sẵn sàng lưu trữ"
     },
     "flagsSaved": "Đã lưu thuộc tính cho {objects}",
-    "insideFlagsTip": "Áp dụng thuộc tính cho mọi tệp và thư mục bên trong."
+    "insideFlagsTip": "Áp dụng thuộc tính cho mọi tệp và thư mục bên trong.",
+    "linkHead": "Đặt tên liên kết là gì?",
+    "linkSub": "Liên kết trỏ đến {target} và được lưu vào {where}."
   },
   "quicklook": {
     "title": "Xem nhanh",
@@ -2737,8 +2742,6 @@
       "series": "Phim bộ S01E02",
       "resolution": "Kèm độ phân giải"
     },
-    "saveTitle": "Lưu thành mẫu sẵn",
-    "saveTip": "Bạn sẽ tìm lại mẫu với tên này trong danh sách mẫu sẵn.",
     "save": "Lưu",
     "saved": "Đã lưu mẫu sẵn “{name}”",
     "dropped": "Đã xóa mẫu sẵn “{name}”",
@@ -2763,7 +2766,10 @@
     "add": "Thêm vào",
     "replaceMarks": "Thay thế",
     "mark": "Đánh dấu",
-    "matches": "Khớp {n} / {total}"
+    "matches": "Khớp {n} / {total}",
+    "presetHead": "Đặt tên mẫu sẵn là gì?",
+    "presetSub": "Bạn sẽ tìm lại mẫu này trong danh sách mẫu sẵn theo tên này.",
+    "presetTaken": "Đã có một mẫu sẵn mang tên này"
   },
   "search": {
     "field": "“{name}:”",
@@ -2827,10 +2833,7 @@
     "asTab": "Mở thành thẻ",
     "openFolder": "Mở thư mục",
     "saveFilter": "Lưu tìm kiếm này",
-    "nameLabel": "Tên",
-    "nameWinTip": "Đây là tên của tìm kiếm trong menu của ô tìm kiếm.",
     "saveVerb": "Lưu",
-    "renameTitle": "Đổi tên tìm kiếm đã lưu",
     "renameVerb": "Đổi tên",
     "suggestText": "Chứa “{text}”",
     "suggestIn": "Tìm trong {name}",
@@ -2867,7 +2870,12 @@
     "server": "Máy chủ",
     "unknownFields": "Tôi không biết {fields}. Ví dụ, tôi hiểu rộng, cao, codec, nghệsĩ, máyảnh, kíchthước, sửa, thờilượng và mọi tên cột viết liền như ốngkính hay năm",
     "unknownField": "“{f}:”",
-    "quoted": "“{text}”"
+    "quoted": "“{text}”",
+    "saveHead": "Đặt tên tìm kiếm là gì?",
+    "saveSub": "Tìm kiếm sẽ nằm trong menu của ô tìm kiếm và luôn hiện kết quả mới nhất ở đó.",
+    "renameHead": "Tên mới cho tìm kiếm",
+    "renameSub": "Đây là tên của nó trong menu của ô tìm kiếm.",
+    "nameTaken": "Đã có một tìm kiếm mang tên này"
   },
   "share": {
     "share": "Chia sẻ",
@@ -4199,7 +4207,9 @@
     "archiveNoBookmark": "Thư mục bên trong tệp nén không thể làm lối tắt",
     "bookmarkExists": "Lối tắt này đã có rồi",
     "bookmarkAdded": "Đã thêm lối tắt “{name}”",
-    "renameTitle": "Đổi tên lối tắt",
+    "renameHead": "Tên mới cho lối tắt",
+    "renameSub": "Lối tắt vẫn dẫn đến {path}. Chỉ tên của nó trên thanh bên thay đổi.",
+    "nameTaken": "Đã có một lối tắt mang tên này",
     "rename": "Đổi tên",
     "bookmarksAdded": "Đã thêm lối tắt",
     "pinDrop": "Thêm làm lối tắt"
@@ -4806,8 +4816,8 @@
       }
     },
     "reauth": {
-      "title": "Bạn nhập mật khẩu nhé",
-      "text": "Bạn đã đăng nhập cách đây một lúc. Nhập mật khẩu để tiếp tục thay đổi.",
+      "head": "Hãy xác nhận mật khẩu của bạn",
+      "sub": "Bạn đã đăng nhập từ khá lâu. Nhập mật khẩu để tiếp tục thay đổi.",
       "confirm": "Tiếp tục"
     },
     "errors": {

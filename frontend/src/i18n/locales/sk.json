@@ -1506,6 +1506,8 @@
       "unusableTip": "Podpisový kľúč servera sa zmenil, preto tento kľúč už nesedí. Vymeňte ho a nový zadajte v klientovi.",
       "rename": "Premenovať",
       "renamed": "Názov uložený",
+      "renameHead": "Nový názov kľúča",
+      "renameSub": "Podľa názvu spoznáte, kde sa kľúč používa. Samotný kľúč zostáva rovnaký.",
       "namePh": "napr. Claude Code na notebooku",
       "needName": "Pomenujte kľúč",
       "replace": "Vymeniť",
@@ -2054,7 +2056,6 @@
     "spaces": "Medzery: {n}",
     "tabWidth": "Tabulátory: {n}",
     "gotoField": "Riadok",
-    "gotoHint": "Od 1 do {n}. So stĺpcom napríklad takto: 12:5",
     "go": "Prejsť tam",
     "cmd": {
       "save": "Uložiť",
@@ -2097,7 +2098,21 @@
     },
     "officeMissing": "Na úpravu súborov Office je potrebný server Office. Pridať ho môžete v Nastavenia, Integrácie.",
     "officeOpens": "{suite} otvorí {name} na novej karte",
-    "viewOnly": "Tento súbor sa dá len prezerať (F3)"
+    "viewOnly": "Tento súbor sa dá len prezerať (F3)",
+    "gotoHead": "Na ktorý riadok chcete prejsť?",
+    "gotoSub": {
+      "one": "Text má jeden riadok.",
+      "few": "Text má {n} riadky. Stĺpec pridajte za dvojbodku, napríklad 12:5.",
+      "many": "Text má {n} riadka. Stĺpec pridajte za dvojbodku, napríklad 12:5.",
+      "other": "Text má {n} riadkov. Stĺpec pridajte za dvojbodku, napríklad 12:5."
+    },
+    "gotoPast": {
+      "one": "Text má len jeden riadok",
+      "few": "Text má len {n} riadky",
+      "many": "Text má len {n} riadka",
+      "other": "Text má len {n} riadkov"
+    },
+    "gotoNumber": "Zadajte číslo riadka, napríklad 12 alebo 12:5"
   },
   "elevate": {
     "title": "Sú potrebné oprávnenia správcu",
@@ -2147,11 +2162,13 @@
     "shortcutName": "{name} - odkaz",
     "new": "Nový",
     "shortcut": "Odkaz",
-    "newShortcut": "Nový odkaz",
     "target": "Cieľ",
-    "targetTip": "Cesta k súboru alebo priečinku tak, ako ju píše Windows, s jednotkou na začiatku.",
-    "name": "Názov",
-    "noTarget": "Zadajte, kam má odkaz viesť"
+    "templateHead": "Nový súbor zo šablóny",
+    "templateSub": "Použije sa šablóna {name}.",
+    "shortcutHead": "Kam má odkaz viesť?",
+    "shortcutSub": "Zadajte cestu tak, ako ju píše Windows. Názov dostane odkaz podľa cieľa.",
+    "wholePath": "Cesta sa začína jednotkou, napríklad C:\\",
+    "shortcutTaken": "Tento odkaz tu už existuje"
   },
   "gather": {
     "title": "Zlúčiť priečinok",
@@ -2652,7 +2669,6 @@
     }
   },
   "names": {
-    "name": "Názov",
     "newFolder": "Nový priečinok",
     "newFile": "Nový súbor",
     "newFileName": "Nový súbor.txt",
@@ -2705,17 +2721,16 @@
     "frequent": "Časté priečinky"
   },
   "pastefile": {
-    "picture": "Vložiť obrázok ako súbor",
-    "text": "Vložiť text ako súbor",
-    "name": "Názov",
-    "where": "Súbor príde do {path}.",
     "create": "Vytvoriť",
     "empty": "Schránka je prázdna",
     "archive": "V archíve sa dá len prezerať a rozbaľovať",
     "taken": "Tento názov tu už existuje",
     "note": "Poznámka.txt",
     "shot": "Snímka obrazovky {stamp}.{ext}",
-    "made": "„{name}“ vytvorené"
+    "made": "„{name}“ vytvorené",
+    "pictureHead": "Obrázok zo schránky sa stane súborom",
+    "textHead": "Text zo schránky sa stane súborom",
+    "sub": "Uloží sa do {path}."
   },
   "places": {
     "home": "Domovský priečinok",
@@ -2763,13 +2778,7 @@
     "symlink": "Symbolický odkaz",
     "props": "Vlastnosti a práva",
     "pointsTo": "Odkazuje na",
-    "pointsToTip": "Úplná cesta k súboru alebo priečinku. Odkaz smie ukazovať aj na niečo, čo ešte neexistuje.",
-    "lies": "Leží v",
-    "name": "Názov",
-    "yields": "Dá",
     "takenThere": "Tento názov tam už existuje",
-    "self": "Odkaz nemôže ukazovať sám na seba",
-    "noTarget": "Cieľ ešte neexistuje",
     "create": "Vytvoriť",
     "linked": "Odkaz vytvorený: {path}",
     "general": "Všeobecné",
@@ -2857,7 +2866,9 @@
       "archive": "Pripravené na archiváciu"
     },
     "flagsSaved": "Atribúty uložené pre {objects}",
-    "insideFlagsTip": "Nastaví atribúty aj pre každý súbor a priečinok vo vnútri."
+    "insideFlagsTip": "Nastaví atribúty aj pre každý súbor a priečinok vo vnútri.",
+    "linkHead": "Ako sa má odkaz volať?",
+    "linkSub": "Ukazuje na {target} a uloží sa do {where}."
   },
   "quicklook": {
     "title": "Rýchly náhľad",
@@ -3001,8 +3012,6 @@
       "series": "Seriál S01E02",
       "resolution": "S rozlíšením"
     },
-    "saveTitle": "Uložiť ako šablónu",
-    "saveTip": "Pod týmto názvom nájdete vzor v zozname šablón.",
     "save": "Uložiť",
     "saved": "Šablóna „{name}“ uložená",
     "dropped": "Šablóna „{name}“ zmazaná",
@@ -3033,7 +3042,10 @@
     "add": "Pridať",
     "replaceMarks": "Nahradiť",
     "mark": "Označiť",
-    "matches": "Zodpovedá {n} z {total}"
+    "matches": "Zodpovedá {n} z {total}",
+    "presetHead": "Ako sa má šablóna volať?",
+    "presetSub": "Pod týmto názvom nájdete vzor v zozname šablón.",
+    "presetTaken": "Šablóna s týmto názvom už existuje"
   },
   "search": {
     "field": "„{name}:“",
@@ -3106,10 +3118,7 @@
     "asTab": "Otvoriť ako kartu",
     "openFolder": "Otvoriť priečinok",
     "saveFilter": "Uložiť toto hľadanie",
-    "nameLabel": "Názov",
-    "nameWinTip": "Tak sa hľadanie volá v ponuke vyhľadávacieho poľa.",
     "saveVerb": "Uložiť",
-    "renameTitle": "Premenovať uložené hľadanie",
     "renameVerb": "Premenovať",
     "suggestText": "Obsahuje „{text}“",
     "suggestIn": "Hľadať v {name}",
@@ -3149,7 +3158,12 @@
     "server": "Server",
     "unknownFields": "{fields} nepoznám. Rozumiem napríklad šírka, výška, kodek, interpret, fotoaparát, veľkosť, zmenené, dĺžka a každému názvu stĺpca, napríklad objektív alebo rok",
     "unknownField": "„{f}:“",
-    "quoted": "„{text}“"
+    "quoted": "„{text}“",
+    "saveHead": "Ako sa má hľadanie volať?",
+    "saveSub": "Pridá sa do ponuky vyhľadávacieho poľa a vždy tam ukáže aktuálne výsledky.",
+    "renameHead": "Nový názov hľadania",
+    "renameSub": "Pod týmto názvom ho nájdete v ponuke vyhľadávacieho poľa.",
+    "nameTaken": "Hľadanie s týmto názvom už existuje"
   },
   "share": {
     "share": "Zdieľať",
@@ -4643,7 +4657,9 @@
     "archiveNoBookmark": "Priečinok v archíve nemôže byť skratkou",
     "bookmarkExists": "Táto skratka už existuje",
     "bookmarkAdded": "Skratka „{name}“ pridaná",
-    "renameTitle": "Premenovať skratku",
+    "renameHead": "Nový názov skratky",
+    "renameSub": "Naďalej vedie do {path}. Zmení sa len jej názov v bočnom paneli.",
+    "nameTaken": "Skratka s týmto názvom už existuje",
     "rename": "Premenovať",
     "bookmarksAdded": "Skratky pridané",
     "pinDrop": "Pridať ako skratku"
@@ -5280,8 +5296,8 @@
       }
     },
     "reauth": {
-      "title": "Vaše heslo, prosím",
-      "text": "Prihlásili ste sa pred nejakým časom. Zadajte heslo a zmena bude pokračovať.",
+      "head": "Potvrďte svoje heslo",
+      "sub": "Prihlásili ste sa už pred istým časom. Zadajte heslo a zmena bude pokračovať.",
       "confirm": "Pokračovať"
     },
     "errors": {

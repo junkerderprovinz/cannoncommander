@@ -1506,6 +1506,8 @@
       "unusableTip": "Podpisový klíč serveru se změnil, a proto tento klíč už nesedí. Nahraďte ho a nový zadejte v klientovi.",
       "rename": "Přejmenovat",
       "renamed": "Název uložen",
+      "renameHead": "Nový název klíče",
+      "renameSub": "Podle názvu poznáte, kde se klíč používá. Samotný klíč zůstane stejný.",
       "namePh": "např. Claude Code na notebooku",
       "needName": "Pojmenujte klíč",
       "replace": "Nahradit",
@@ -2054,7 +2056,6 @@
     "spaces": "Mezery: {n}",
     "tabWidth": "Tabulátor: {n}",
     "gotoField": "Řádek",
-    "gotoHint": "Od 1 do {n}. I se sloupcem, třeba takto: 12:5",
     "go": "Přejít",
     "cmd": {
       "save": "Uložit",
@@ -2097,7 +2098,21 @@
     },
     "officeMissing": "K úpravám souborů Office je potřeba server Office. Přidat ho můžete v Nastavení, Integrace.",
     "officeOpens": "{suite} otevře {name} na nové kartě",
-    "viewOnly": "Tento soubor lze jen prohlížet (F3)"
+    "viewOnly": "Tento soubor lze jen prohlížet (F3)",
+    "gotoHead": "Na který řádek chcete přejít?",
+    "gotoSub": {
+      "one": "Text má jeden řádek.",
+      "few": "Text má {n} řádky. Sloupec připíšete za dvojtečku, třeba 12:5.",
+      "many": "Text má {n} řádku. Sloupec připíšete za dvojtečku, třeba 12:5.",
+      "other": "Text má {n} řádků. Sloupec připíšete za dvojtečku, třeba 12:5."
+    },
+    "gotoPast": {
+      "one": "Text má jen jeden řádek",
+      "few": "Text má jen {n} řádky",
+      "many": "Text má jen {n} řádku",
+      "other": "Text má jen {n} řádků"
+    },
+    "gotoNumber": "Zadejte číslo řádku, třeba 12 nebo 12:5"
   },
   "elevate": {
     "title": "Jsou potřeba oprávnění správce",
@@ -2147,11 +2162,13 @@
     "shortcutName": "{name} - zástupce",
     "new": "Nový",
     "shortcut": "Zástupce",
-    "newShortcut": "Nový zástupce",
     "target": "Cíl",
-    "targetTip": "Cesta k souboru nebo složce tak, jak ji píše Windows, s jednotkou na začátku.",
-    "name": "Název",
-    "noTarget": "Zadejte prosím, kam má zástupce vést"
+    "templateHead": "Nový soubor ze šablony",
+    "templateSub": "Použije se šablona {name}.",
+    "shortcutHead": "Kam má zástupce vést?",
+    "shortcutSub": "Zadejte cestu tak, jak ji píše Windows. Název dostane zástupce podle cíle.",
+    "wholePath": "Cesta začíná písmenem jednotky, třeba C:\\",
+    "shortcutTaken": "Tento zástupce tu už je"
   },
   "gather": {
     "title": "Sloučit složku",
@@ -2652,7 +2669,6 @@
     }
   },
   "names": {
-    "name": "Název",
     "newFolder": "Nová složka",
     "newFile": "Nový soubor",
     "newFileName": "Nový soubor.txt",
@@ -2705,17 +2721,16 @@
     "frequent": "Časté složky"
   },
   "pastefile": {
-    "picture": "Vložit obrázek jako soubor",
-    "text": "Vložit text jako soubor",
-    "name": "Název",
-    "where": "Soubor přijde do {path}.",
     "create": "Vytvořit",
     "empty": "Schránka je prázdná",
     "archive": "V archivu jde jen prohlížet a rozbalovat",
     "taken": "Tento název tu už existuje",
     "note": "Poznámka.txt",
     "shot": "Snímek obrazovky {stamp}.{ext}",
-    "made": "„{name}“ vytvořeno"
+    "made": "„{name}“ vytvořeno",
+    "pictureHead": "Obrázek ze schránky se uloží jako soubor",
+    "textHead": "Text ze schránky se uloží jako soubor",
+    "sub": "Uloží se do {path}."
   },
   "places": {
     "home": "Domovská složka",
@@ -2763,13 +2778,7 @@
     "symlink": "Symbolický odkaz",
     "props": "Vlastnosti a práva",
     "pointsTo": "Odkazuje na",
-    "pointsToTip": "Úplná cesta k souboru nebo složce. Odkaz smí ukazovat i na něco, co ještě neexistuje.",
-    "lies": "Leží v",
-    "name": "Název",
-    "yields": "Dá",
     "takenThere": "Tento název tam už existuje",
-    "self": "Odkaz nemůže ukazovat sám na sebe",
-    "noTarget": "Cíl ještě neexistuje",
     "create": "Vytvořit",
     "linked": "Odkaz vytvořen: {path}",
     "general": "Obecné",
@@ -2857,7 +2866,9 @@
       "archive": "Připraveno k archivaci"
     },
     "flagsSaved": "Atributy uloženy pro {objects}",
-    "insideFlagsTip": "Nastaví atributy i pro každý soubor a složku uvnitř."
+    "insideFlagsTip": "Nastaví atributy i pro každý soubor a složku uvnitř.",
+    "linkHead": "Jak se má odkaz jmenovat?",
+    "linkSub": "Odkazuje na {target} a uloží se do {where}."
   },
   "quicklook": {
     "title": "Rychlý náhled",
@@ -3001,8 +3012,6 @@
       "series": "Seriál S01E02",
       "resolution": "S rozlišením"
     },
-    "saveTitle": "Uložit jako šablonu",
-    "saveTip": "Pod tímto názvem najdete vzor v seznamu šablon.",
     "save": "Uložit",
     "saved": "Šablona „{name}“ uložena",
     "dropped": "Šablona „{name}“ smazána",
@@ -3033,7 +3042,10 @@
     "add": "Přidat",
     "replaceMarks": "Nahradit",
     "mark": "Označit",
-    "matches": "Odpovídá {n} z {total}"
+    "matches": "Odpovídá {n} z {total}",
+    "presetHead": "Jak se má šablona jmenovat?",
+    "presetSub": "Pod tímto názvem najdete vzor v seznamu šablon.",
+    "presetTaken": "Šablona s tímto názvem už existuje"
   },
   "search": {
     "field": "„{name}:“",
@@ -3106,10 +3118,7 @@
     "asTab": "Otevřít jako kartu",
     "openFolder": "Otevřít složku",
     "saveFilter": "Uložit toto hledání",
-    "nameLabel": "Název",
-    "nameWinTip": "Tak se hledání jmenuje v nabídce vyhledávacího pole.",
     "saveVerb": "Uložit",
-    "renameTitle": "Přejmenovat uložené hledání",
     "renameVerb": "Přejmenovat",
     "suggestText": "Obsahuje „{text}“",
     "suggestIn": "Hledat v {name}",
@@ -3149,7 +3158,12 @@
     "server": "Server",
     "unknownFields": "{fields} neznám. Rozumím třeba šířka, výška, kodek, interpret, fotoaparát, velikost, změněno, délka a každému názvu sloupce, třeba objektiv nebo rok",
     "unknownField": "„{f}:“",
-    "quoted": "„{text}“"
+    "quoted": "„{text}“",
+    "saveHead": "Jak se má hledání jmenovat?",
+    "saveSub": "Přijde do nabídky vyhledávacího pole a tam vždy ukáže aktuální výsledky.",
+    "renameHead": "Nový název hledání",
+    "renameSub": "Takto se jmenuje v nabídce vyhledávacího pole.",
+    "nameTaken": "Hledání s tímto názvem už existuje"
   },
   "share": {
     "share": "Sdílet",
@@ -4643,7 +4657,9 @@
     "archiveNoBookmark": "Složka v archivu nemůže být zkratkou",
     "bookmarkExists": "Tato zkratka už existuje",
     "bookmarkAdded": "Zkratka „{name}“ přidána",
-    "renameTitle": "Přejmenovat zkratku",
+    "renameHead": "Nový název zkratky",
+    "renameSub": "Dál vede do {path}. Změní se jen její název v postranním panelu.",
+    "nameTaken": "Zkratka s tímto názvem už existuje",
     "rename": "Přejmenovat",
     "bookmarksAdded": "Zkratky přidány",
     "pinDrop": "Přidat jako zkratku"
@@ -5280,8 +5296,8 @@
       }
     },
     "reauth": {
-      "title": "Vaše heslo, prosím",
-      "text": "Přihlásili jste se před nějakou dobou. Zadejte heslo a změna bude pokračovat.",
+      "head": "Potvrďte prosím své heslo",
+      "sub": "Od vašeho přihlášení už uplynula nějaká doba. Zadejte heslo a změna proběhne.",
       "confirm": "Pokračovat"
     },
     "errors": {

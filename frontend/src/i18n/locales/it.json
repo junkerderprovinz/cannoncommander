@@ -1462,6 +1462,8 @@
       "unusableTip": "La chiave di firma del server è cambiata, quindi questa chiave non corrisponde più. Sostituiscila e inserisci quella nuova nel client.",
       "rename": "Rinomina",
       "renamed": "Nome salvato",
+      "renameHead": "Un nuovo nome per la chiave",
+      "renameSub": "Dal nome capisci dove si usa la chiave. La chiave in sé resta uguale.",
       "namePh": "es. Claude Code sul portatile",
       "needName": "Dai un nome alla chiave",
       "replace": "Sostituisci",
@@ -1985,7 +1987,6 @@
     "spaces": "Spazi: {n}",
     "tabWidth": "Tabulazioni: {n}",
     "gotoField": "Riga",
-    "gotoHint": "Da 1 a {n}. Con una colonna, così: 12:5",
     "go": "Vai",
     "cmd": {
       "save": "Salva",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Per modificare i file Office serve un server Office. Puoi aggiungerne uno in Impostazioni, Integrazioni.",
     "officeOpens": "{suite} apre {name} in una nuova scheda",
-    "viewOnly": "Questo file si può solo visualizzare (F3)"
+    "viewOnly": "Questo file si può solo visualizzare (F3)",
+    "gotoHead": "A quale riga vuoi andare?",
+    "gotoSub": {
+      "one": "Il testo ha una riga.",
+      "many": "Il testo ha {n} righe. Aggiungi una colonna dopo i due punti, per esempio 12:5.",
+      "other": "Il testo ha {n} righe. Aggiungi una colonna dopo i due punti, per esempio 12:5."
+    },
+    "gotoPast": {
+      "one": "Il testo ha solo una riga",
+      "many": "Il testo ha solo {n} righe",
+      "other": "Il testo ha solo {n} righe"
+    },
+    "gotoNumber": "Inserisci un numero di riga, per esempio 12 o 12:5"
   },
   "elevate": {
     "title": "Servono i diritti di amministratore",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - collegamento",
     "new": "Nuovo",
     "shortcut": "Collegamento",
-    "newShortcut": "Nuovo collegamento",
     "target": "Destinazione",
-    "targetTip": "Il percorso del file o della cartella come lo scrive Windows, con l'unità davanti.",
-    "name": "Nome",
-    "noTarget": "Indica dove deve portare il collegamento"
+    "templateHead": "Nuovo file da un modello",
+    "templateSub": "Il modello è {name}.",
+    "shortcutHead": "Dove deve portare il collegamento?",
+    "shortcutSub": "Scrivi il percorso come lo scrive Windows. Il collegamento prende il nome dalla destinazione.",
+    "wholePath": "Un percorso inizia con l'unità, per esempio C:\\",
+    "shortcutTaken": "Questo collegamento c'è già qui"
   },
   "gather": {
     "title": "Raggruppa cartella",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Nome",
     "newFolder": "Nuova cartella",
     "newFile": "Nuovo file",
     "newFileName": "Nuovo file.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Cartelle frequenti"
   },
   "pastefile": {
-    "picture": "Incolla immagine come file",
-    "text": "Incolla testo come file",
-    "name": "Nome",
-    "where": "Il file va in {path}.",
     "create": "Crea",
     "empty": "Gli appunti sono vuoti",
     "archive": "In un archivio si può solo visualizzare ed estrarre",
     "taken": "Questo nome esiste già qui",
     "note": "Nota.txt",
     "shot": "Screenshot {stamp}.{ext}",
-    "made": "«{name}» creato"
+    "made": "«{name}» creato",
+    "pictureHead": "L'immagine negli appunti diventa un file",
+    "textHead": "Il testo negli appunti diventa un file",
+    "sub": "Il file va in {path}."
   },
   "places": {
     "home": "Cartella home",
@@ -2681,13 +2694,7 @@
     "symlink": "Collegamento simbolico",
     "props": "Proprietà e permessi",
     "pointsTo": "Punta a",
-    "pointsToTip": "Il percorso completo del file o della cartella. Un collegamento può anche puntare a qualcosa che non esiste ancora.",
-    "lies": "Si trova in",
-    "name": "Nome",
-    "yields": "Risultato",
     "takenThere": "Lì questo nome esiste già",
-    "self": "Un collegamento non può puntare a sé stesso",
-    "noTarget": "La destinazione non esiste ancora",
     "create": "Crea",
     "linked": "Collegamento creato: {path}",
     "general": "Generale",
@@ -2772,7 +2779,9 @@
       "archive": "Pronto per l'archiviazione"
     },
     "flagsSaved": "Attributi salvati per {objects}",
-    "insideFlagsTip": "Imposta gli attributi anche per ogni file e cartella al suo interno."
+    "insideFlagsTip": "Imposta gli attributi anche per ogni file e cartella al suo interno.",
+    "linkHead": "Come vuoi chiamare il collegamento?",
+    "linkSub": "Punta a {target} e va in {where}."
   },
   "quicklook": {
     "title": "Anteprima rapida",
@@ -2913,8 +2922,6 @@
       "series": "Serie S01E02",
       "resolution": "Con risoluzione"
     },
-    "saveTitle": "Salva come modello predefinito",
-    "saveTip": "Con questo nome ritrovi il modello nell'elenco dei predefiniti.",
     "save": "Salva",
     "saved": "Modello «{name}» salvato",
     "dropped": "Modello «{name}» eliminato",
@@ -2943,7 +2950,10 @@
     "add": "Aggiungi",
     "replaceMarks": "Sostituisci",
     "mark": "Seleziona",
-    "matches": "Corrisponde a {n} di {total}"
+    "matches": "Corrisponde a {n} di {total}",
+    "presetHead": "Come vuoi chiamare il modello predefinito?",
+    "presetSub": "Con questo nome ritrovi lo schema nell'elenco dei modelli predefiniti.",
+    "presetTaken": "Esiste già un modello predefinito con questo nome"
   },
   "search": {
     "field": "«{name}:»",
@@ -3013,10 +3023,7 @@
     "asTab": "Apri come scheda",
     "openFolder": "Apri cartella",
     "saveFilter": "Salva questa ricerca",
-    "nameLabel": "Nome",
-    "nameWinTip": "Così si chiama la ricerca nel menu del campo di ricerca.",
     "saveVerb": "Salva",
-    "renameTitle": "Rinomina ricerca salvata",
     "renameVerb": "Rinomina",
     "suggestText": "Contiene «{text}»",
     "suggestIn": "Cerca in {name}",
@@ -3055,7 +3062,12 @@
     "server": "Server",
     "unknownFields": "Non conosco {fields}. Capisco per esempio larghezza, altezza, codec, artista, dimensione, modificato, durata e ogni nome di colonna come obiettivo o anno",
     "unknownField": "«{f}:»",
-    "quoted": "«{text}»"
+    "quoted": "«{text}»",
+    "saveHead": "Come vuoi chiamare la ricerca?",
+    "saveSub": "Va nel menu del campo di ricerca e lì mostra sempre i risultati attuali.",
+    "renameHead": "Un nuovo nome per la ricerca",
+    "renameSub": "Con questo nome compare nel menu del campo di ricerca.",
+    "nameTaken": "Esiste già una ricerca con questo nome"
   },
   "share": {
     "share": "Condividi",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Una cartella in un archivio non può diventare un collegamento",
     "bookmarkExists": "Questo collegamento esiste già",
     "bookmarkAdded": "Collegamento «{name}» creato",
-    "renameTitle": "Rinomina collegamento",
+    "renameHead": "Un nuovo nome per il collegamento",
+    "renameSub": "Porta ancora a {path}. Cambia solo il suo nome nella barra laterale.",
+    "nameTaken": "Esiste già un collegamento con questo nome",
     "rename": "Rinomina",
     "bookmarksAdded": "Collegamenti creati",
     "pinDrop": "Crea come collegamento"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "La tua password, per favore",
-      "text": "Hai effettuato l'accesso un po' di tempo fa. Inserisci la password per continuare con la modifica.",
+      "head": "Conferma la tua password",
+      "sub": "Hai effettuato l'accesso un po' di tempo fa. Inserisci la password e la modifica va avanti.",
       "confirm": "Continua"
     },
     "errors": {

@@ -1462,6 +1462,8 @@
       "unusableTip": "A chave de assinatura do servidor mudou, por isso esta chave já não serve. Substitua-a e introduza a nova no cliente.",
       "rename": "Mudar o nome",
       "renamed": "Nome guardado",
+      "renameHead": "Um novo nome para a chave",
+      "renameSub": "O nome mostra onde a chave está a ser usada. A chave em si não muda.",
       "namePh": "p. ex. Claude Code no portátil",
       "needName": "Dê um nome à chave",
       "replace": "Substituir",
@@ -1985,7 +1987,6 @@
     "spaces": "Espaços: {n}",
     "tabWidth": "Tabulação: {n}",
     "gotoField": "Linha",
-    "gotoHint": "De 1 a {n}. Com coluna, assim: 12:5",
     "go": "Ir para lá",
     "cmd": {
       "save": "Guardar",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Para editar ficheiros do Office é preciso um servidor Office. Pode adicionar um em Definições, Integrações.",
     "officeOpens": "{suite} abre {name} num novo separador",
-    "viewOnly": "Este ficheiro só pode ser visualizado (F3)"
+    "viewOnly": "Este ficheiro só pode ser visualizado (F3)",
+    "gotoHead": "Para que linha quer ir?",
+    "gotoSub": {
+      "one": "O texto tem {n} linha.",
+      "many": "O texto tem {n} linhas. Para indicar a coluna, acrescente-a depois de dois pontos, por exemplo 12:5.",
+      "other": "O texto tem {n} linhas. Para indicar a coluna, acrescente-a depois de dois pontos, por exemplo 12:5."
+    },
+    "gotoPast": {
+      "one": "O texto só tem {n} linha",
+      "many": "O texto só tem {n} linhas",
+      "other": "O texto só tem {n} linhas"
+    },
+    "gotoNumber": "Introduza um número de linha, por exemplo 12 ou 12:5"
   },
   "elevate": {
     "title": "São necessários privilégios de administrador",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - atalho",
     "new": "Novo",
     "shortcut": "Atalho",
-    "newShortcut": "Novo atalho",
     "target": "Destino",
-    "targetTip": "O caminho do ficheiro ou da pasta tal como o Windows o escreve, com a unidade à frente.",
-    "name": "Nome",
-    "noTarget": "Indique para onde o atalho deve levar"
+    "templateHead": "Novo ficheiro a partir de um modelo",
+    "templateSub": "O modelo é {name}.",
+    "shortcutHead": "Para onde deve levar o atalho?",
+    "shortcutSub": "Escreva o caminho tal como o Windows o escreve. O atalho recebe o nome do destino.",
+    "wholePath": "Um caminho começa pela unidade, por exemplo C:\\",
+    "shortcutTaken": "Este atalho já existe aqui"
   },
   "gather": {
     "title": "Agrupar pasta",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Nome",
     "newFolder": "Pasta nova",
     "newFile": "Ficheiro novo",
     "newFileName": "Ficheiro novo.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Pastas frequentes"
   },
   "pastefile": {
-    "picture": "Colar imagem como ficheiro",
-    "text": "Colar texto como ficheiro",
-    "name": "Nome",
-    "where": "O ficheiro vai para {path}.",
     "create": "Criar",
     "empty": "A área de transferência está vazia",
     "archive": "Dentro de um arquivo só é possível ver e extrair",
     "taken": "Esse nome já existe aqui",
     "note": "Nota.txt",
     "shot": "Captura de ecrã {stamp}.{ext}",
-    "made": "«{name}» criado"
+    "made": "«{name}» criado",
+    "pictureHead": "A imagem da área de transferência passa a ser um ficheiro",
+    "textHead": "O texto da área de transferência passa a ser um ficheiro",
+    "sub": "Fica em {path}."
   },
   "places": {
     "home": "Pasta pessoal",
@@ -2681,13 +2694,7 @@
     "symlink": "Ligação simbólica",
     "props": "Propriedades e permissões",
     "pointsTo": "Aponta para",
-    "pointsToTip": "O caminho completo do ficheiro ou da pasta. Uma ligação também pode apontar para algo que ainda não existe.",
-    "lies": "Fica em",
-    "name": "Nome",
-    "yields": "Resultado",
     "takenThere": "Esse nome já existe lá",
-    "self": "Uma ligação não pode apontar para si própria",
-    "noTarget": "O destino ainda não existe",
     "create": "Criar",
     "linked": "Ligação criada: {path}",
     "general": "Geral",
@@ -2772,7 +2779,9 @@
       "archive": "Pronto para arquivar"
     },
     "flagsSaved": "Atributos guardados para {objects}",
-    "insideFlagsTip": "Aplica os atributos também a cada ficheiro e pasta lá dentro."
+    "insideFlagsTip": "Aplica os atributos também a cada ficheiro e pasta lá dentro.",
+    "linkHead": "Que nome quer dar à ligação?",
+    "linkSub": "Aponta para {target} e fica em {where}."
   },
   "quicklook": {
     "title": "Vista rápida",
@@ -2913,8 +2922,6 @@
       "series": "Série S01E02",
       "resolution": "Com resolução"
     },
-    "saveTitle": "Guardar como modelo",
-    "saveTip": "Com este nome encontra o padrão na lista de modelos.",
     "save": "Guardar",
     "saved": "Modelo «{name}» guardado",
     "dropped": "Modelo «{name}» eliminado",
@@ -2943,7 +2950,10 @@
     "add": "Juntar",
     "replaceMarks": "Substituir",
     "mark": "Selecionar",
-    "matches": "Corresponde a {n} de {total}"
+    "matches": "Corresponde a {n} de {total}",
+    "presetHead": "Que nome quer dar ao modelo?",
+    "presetSub": "Com este nome, encontra o padrão na lista de modelos.",
+    "presetTaken": "Já existe um modelo com este nome"
   },
   "search": {
     "field": "«{name}:»",
@@ -3013,10 +3023,7 @@
     "asTab": "Abrir como separador",
     "openFolder": "Abrir pasta",
     "saveFilter": "Guardar esta pesquisa",
-    "nameLabel": "Nome",
-    "nameWinTip": "É assim que a pesquisa se chama no menu do campo de pesquisa.",
     "saveVerb": "Guardar",
-    "renameTitle": "Mudar o nome da pesquisa guardada",
     "renameVerb": "Mudar o nome",
     "suggestText": "Contém «{text}»",
     "suggestIn": "Pesquisar em {name}",
@@ -3055,7 +3062,12 @@
     "server": "Servidor",
     "unknownFields": "Não conheço {fields}. Percebo, por exemplo, largura, altura, codec, intérprete, tamanho, modificado, duração e qualquer nome de coluna, como objetiva ou ano",
     "unknownField": "«{f}:»",
-    "quoted": "«{text}»"
+    "quoted": "«{text}»",
+    "saveHead": "Que nome quer dar à pesquisa?",
+    "saveSub": "Vai para o menu do campo de pesquisa e mostra sempre os resultados atuais.",
+    "renameHead": "Um novo nome para a pesquisa",
+    "renameSub": "É este o nome que aparece no menu do campo de pesquisa.",
+    "nameTaken": "Já existe uma pesquisa com este nome"
   },
   "share": {
     "share": "Partilhar",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Uma pasta dentro de um arquivo não pode ser um atalho",
     "bookmarkExists": "Este atalho já existe",
     "bookmarkAdded": "Atalho «{name}» criado",
-    "renameTitle": "Mudar o nome do atalho",
+    "renameHead": "Um novo nome para o atalho",
+    "renameSub": "Continua a levar a {path}. Só muda o nome na barra lateral.",
+    "nameTaken": "Já existe um atalho com este nome",
     "rename": "Mudar o nome",
     "bookmarksAdded": "Atalhos criados",
     "pinDrop": "Criar como atalho"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "A sua palavra-passe, por favor",
-      "text": "Iniciou sessão há algum tempo. Introduza a sua palavra-passe para continuar com a alteração.",
+      "head": "Confirme a sua palavra-passe",
+      "sub": "Iniciou sessão há algum tempo. Introduza a palavra-passe e a alteração continua.",
       "confirm": "Continuar"
     },
     "errors": {

@@ -1418,6 +1418,8 @@
       "unusableTip": "Serverns signeringsnyckel har ändrats, så den här nyckeln passar inte längre. Byt ut den och ange den nya i klienten.",
       "rename": "Byt namn",
       "renamed": "Namnet sparades",
+      "renameHead": "Nytt namn på nyckeln",
+      "renameSub": "Namnet visar var nyckeln används. Själva nyckeln förblir densamma.",
       "namePh": "till exempel Claude Code på laptopen",
       "needName": "Ge nyckeln ett namn",
       "replace": "Byt ut",
@@ -1916,7 +1918,6 @@
     "spaces": "Mellanslag: {n}",
     "tabWidth": "Tabbar: {n}",
     "gotoField": "Rad",
-    "gotoHint": "Från 1 till {n}. Med kolumn så här: 12:5",
     "go": "Gå dit",
     "cmd": {
       "save": "Spara",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "För att redigera Office-filer behövs en Office-server. Du kan ange en under Inställningar, Integrationer.",
     "officeOpens": "{suite} öppnar {name} i en ny flik",
-    "viewOnly": "Den här filen kan bara visas (F3)"
+    "viewOnly": "Den här filen kan bara visas (F3)",
+    "gotoHead": "Vilken rad vill du gå till?",
+    "gotoSub": {
+      "one": "Texten har en rad.",
+      "other": "Texten har {n} rader. Lägg till en kolumn efter ett kolon, till exempel 12:5."
+    },
+    "gotoPast": {
+      "one": "Texten har bara en rad",
+      "other": "Texten har bara {n} rader"
+    },
+    "gotoNumber": "Ange ett radnummer, till exempel 12 eller 12:5"
   },
   "elevate": {
     "title": "Administratörsbehörighet krävs",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - genväg",
     "new": "Nytt",
     "shortcut": "Genväg",
-    "newShortcut": "Ny genväg",
     "target": "Mål",
-    "targetTip": "Sökvägen till filen eller mappen som Windows skriver den, med enheten först.",
-    "name": "Namn",
-    "noTarget": "Ange vart genvägen ska leda"
+    "templateHead": "Ny fil från en mall",
+    "templateSub": "Mallen är {name}.",
+    "shortcutHead": "Vart ska genvägen leda?",
+    "shortcutSub": "Skriv sökvägen så som Windows skriver den. Genvägen får sitt namn från målet.",
+    "wholePath": "En sökväg börjar med enheten, till exempel C:\\",
+    "shortcutTaken": "Den här genvägen finns redan här"
   },
   "gather": {
     "title": "Samla en mapp",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Namn",
     "newFolder": "Ny mapp",
     "newFile": "Ny fil",
     "newFileName": "Ny fil.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Vanliga mappar"
   },
   "pastefile": {
-    "picture": "Klistra in bild som fil",
-    "text": "Klistra in text som fil",
-    "name": "Namn",
-    "where": "Filen hamnar i {path}.",
     "create": "Skapa",
     "empty": "Urklipp är tomt",
     "archive": "I ett arkiv kan du bara visa och packa upp",
     "taken": "Det namnet finns redan här",
     "note": "Anteckning.txt",
     "shot": "Skärmbild {stamp}.{ext}",
-    "made": "”{name}” har skapats"
+    "made": "”{name}” har skapats",
+    "pictureHead": "Bilden i Urklipp blir en fil",
+    "textHead": "Texten i Urklipp blir en fil",
+    "sub": "Den hamnar i {path}."
   },
   "places": {
     "home": "Hemmapp",
@@ -2599,13 +2610,7 @@
     "symlink": "Symbolisk länk",
     "props": "Egenskaper och rättigheter",
     "pointsTo": "Pekar på",
-    "pointsToTip": "Den fullständiga sökvägen till filen eller mappen. En länk får också peka på något som inte finns än.",
-    "lies": "Ligger i",
-    "name": "Namn",
-    "yields": "Blir",
     "takenThere": "Det namnet finns redan där",
-    "self": "En länk kan inte peka på sig själv",
-    "noTarget": "Målet finns inte än",
     "create": "Skapa",
     "linked": "Länk skapad: {path}",
     "general": "Allmänt",
@@ -2687,7 +2692,9 @@
       "archive": "Klar för arkivering"
     },
     "flagsSaved": "Attribut sparade för {objects}",
-    "insideFlagsTip": "Sätter attributen även för varje fil och mapp under."
+    "insideFlagsTip": "Sätter attributen även för varje fil och mapp under.",
+    "linkHead": "Vad ska länken heta?",
+    "linkSub": "Den pekar på {target} och hamnar i {where}."
   },
   "quicklook": {
     "title": "Snabbvisning",
@@ -2825,8 +2832,6 @@
       "series": "Serie S01E02",
       "resolution": "Med upplösning"
     },
-    "saveTitle": "Spara som mall",
-    "saveTip": "Under det här namnet hittar du mönstret i listan över mallar.",
     "save": "Spara",
     "saved": "Mallen ”{name}” har sparats",
     "dropped": "Mallen ”{name}” har tagits bort",
@@ -2853,7 +2858,10 @@
     "add": "Lägg till",
     "replaceMarks": "Ersätt",
     "mark": "Markera",
-    "matches": "Matchar {n} av {total}"
+    "matches": "Matchar {n} av {total}",
+    "presetHead": "Vad ska mallen heta?",
+    "presetSub": "Under det här namnet hittar du mönstret i listan med mallar.",
+    "presetTaken": "Det finns redan en mall med det namnet"
   },
   "search": {
     "field": "”{name}:”",
@@ -2920,10 +2928,7 @@
     "asTab": "Öppna som flik",
     "openFolder": "Öppna mapp",
     "saveFilter": "Spara den här sökningen",
-    "nameLabel": "Namn",
-    "nameWinTip": "Så heter sökningen i sökfältets meny.",
     "saveVerb": "Spara",
-    "renameTitle": "Byt namn på sparad sökning",
     "renameVerb": "Byt namn",
     "suggestText": "Innehåller ”{text}”",
     "suggestIn": "Sök i {name}",
@@ -2961,7 +2966,12 @@
     "server": "Server",
     "unknownFields": "{fields} känner jag inte till. Jag förstår till exempel bredd, höjd, kodek, artist, kameramodell, storlek, ändrad, längd och alla kolumnnamn som objektiv eller år",
     "unknownField": "”{f}:”",
-    "quoted": "”{text}”"
+    "quoted": "”{text}”",
+    "saveHead": "Vad ska sökningen heta?",
+    "saveSub": "Den hamnar i sökfältets meny och visar alltid de senaste träffarna där.",
+    "renameHead": "Nytt namn på sökningen",
+    "renameSub": "Så heter den i sökfältets meny.",
+    "nameTaken": "Det finns redan en sökning med det namnet"
   },
   "share": {
     "share": "Dela",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "En mapp inuti ett arkiv kan inte bli en genväg",
     "bookmarkExists": "Den genvägen finns redan",
     "bookmarkAdded": "Genvägen ”{name}” har lagts till",
-    "renameTitle": "Byt namn på genväg",
+    "renameHead": "Nytt namn på genvägen",
+    "renameSub": "Den leder fortfarande till {path}. Bara namnet i sidofältet ändras.",
+    "nameTaken": "Det finns redan en genväg med det namnet",
     "rename": "Byt namn",
     "bookmarksAdded": "Genvägarna har lagts till",
     "pinDrop": "Lägg till som genväg"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Ditt lösenord, tack",
-      "text": "Du loggade in för en stund sedan. Ange ditt lösenord för att fortsätta med ändringen.",
+      "head": "Bekräfta ditt lösenord",
+      "sub": "Det var ett tag sedan du loggade in. Ange ditt lösenord så fortsätter ändringen.",
       "confirm": "Fortsätt"
     },
     "errors": {

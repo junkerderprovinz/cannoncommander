@@ -1462,6 +1462,8 @@
       "unusableTip": "Servera parakstīšanas atslēga ir mainījusies, tāpēc šī atslēga vairs neder. Nomaini to un ievadi jauno klientā.",
       "rename": "Pārdēvēt",
       "renamed": "Nosaukums saglabāts",
+      "renameHead": "Jauns atslēgas nosaukums",
+      "renameSub": "Pēc nosaukuma redzēsi, kur atslēga tiek izmantota. Pati atslēga nemainās.",
       "namePh": "piem., Claude Code klēpjdatorā",
       "needName": "Piešķir atslēgai nosaukumu",
       "replace": "Nomainīt",
@@ -1985,7 +1987,6 @@
     "spaces": "Atstarpes: {n}",
     "tabWidth": "Tabulācija: {n}",
     "gotoField": "Rinda",
-    "gotoHint": "No 1 līdz {n}. Ar kolonnu, piemēram, 12:5",
     "go": "Pāriet",
     "cmd": {
       "save": "Saglabāt",
@@ -2028,7 +2029,19 @@
     },
     "officeMissing": "Office failu rediģēšanai vajag Office serveri. To vari ievadīt sadaļā Iestatījumi, Integrācijas.",
     "officeOpens": "{suite} atver {name} jaunā cilnē",
-    "viewOnly": "Šo failu var tikai skatīt (F3)"
+    "viewOnly": "Šo failu var tikai skatīt (F3)",
+    "gotoHead": "Uz kuru rindu vēlies pāriet?",
+    "gotoSub": {
+      "zero": "Tekstā ir {n} rindas. Kolonnu pievieno aiz kola, piem., 12:5.",
+      "one": "Tekstā ir {n} rinda. Kolonnu pievieno aiz kola, piem., 12:5.",
+      "other": "Tekstā ir {n} rindas. Kolonnu pievieno aiz kola, piem., 12:5."
+    },
+    "gotoPast": {
+      "zero": "Tekstā ir tikai {n} rindas",
+      "one": "Tekstā ir tikai {n} rinda",
+      "other": "Tekstā ir tikai {n} rindas"
+    },
+    "gotoNumber": "Ievadi rindas numuru, piem., 12 vai 12:5"
   },
   "elevate": {
     "title": "Vajadzīgas administratora tiesības",
@@ -2078,11 +2091,13 @@
     "shortcutName": "{name} - saīsne",
     "new": "Jauns",
     "shortcut": "Saīsne",
-    "newShortcut": "Jauna saīsne",
     "target": "Mērķis",
-    "targetTip": "Faila vai mapes ceļš tā, kā to raksta Windows, ar disku priekšā.",
-    "name": "Nosaukums",
-    "noTarget": "Lūdzu, norādiet, kurp jāved saīsnei"
+    "templateHead": "Jauns fails no veidnes",
+    "templateSub": "Veidne ir {name}.",
+    "shortcutHead": "Uz kurieni jāved saīsnei?",
+    "shortcutSub": "Ievadi ceļu tā, kā to raksta Windows. Nosaukumu saīsne saņems no mērķa.",
+    "wholePath": "Ceļš sākas ar disku, piem., C:\\",
+    "shortcutTaken": "Šī saīsne šeit jau ir"
   },
   "gather": {
     "title": "Savākt mapi",
@@ -2574,7 +2589,6 @@
     }
   },
   "names": {
-    "name": "Nosaukums",
     "newFolder": "Jauna mape",
     "newFile": "Jauns fails",
     "newFileName": "Jauns fails.txt",
@@ -2624,17 +2638,16 @@
     "frequent": "Biežas mapes"
   },
   "pastefile": {
-    "picture": "Ielīmēt attēlu kā failu",
-    "text": "Ielīmēt tekstu kā failu",
-    "name": "Nosaukums",
-    "where": "Fails nonāks {path}.",
     "create": "Izveidot",
     "empty": "Starpliktuve ir tukša",
     "archive": "Arhīvā var tikai skatīt un izpakot",
     "taken": "Šāds nosaukums šeit jau ir",
     "note": "Piezīme.txt",
     "shot": "Ekrānuzņēmums {stamp}.{ext}",
-    "made": "„{name}” izveidots"
+    "made": "„{name}” izveidots",
+    "pictureHead": "Attēls no starpliktuves kļūs par failu",
+    "textHead": "Teksts no starpliktuves kļūs par failu",
+    "sub": "Tas nonāks mapē {path}."
   },
   "places": {
     "home": "Mājas mape",
@@ -2681,13 +2694,7 @@
     "symlink": "Simboliskā saite",
     "props": "Rekvizīti un atļaujas",
     "pointsTo": "Norāda uz",
-    "pointsToTip": "Pilns faila vai mapes ceļš. Saite var norādīt arī uz kaut ko, kā vēl nav.",
-    "lies": "Atrodas",
-    "name": "Nosaukums",
-    "yields": "Būs",
     "takenThere": "Šāds nosaukums tur jau ir",
-    "self": "Saite nevar norādīt uz sevi",
-    "noTarget": "Mērķa vēl nav",
     "create": "Izveidot",
     "linked": "Saite izveidota: {path}",
     "general": "Vispārīgi",
@@ -2772,7 +2779,9 @@
       "archive": "Gatavs arhivēšanai"
     },
     "flagsSaved": "Atribūti saglabāti: {objects}",
-    "insideFlagsTip": "Iestata atribūtus arī katram failam un mapei zem tās."
+    "insideFlagsTip": "Iestata atribūtus arī katram failam un mapei zem tās.",
+    "linkHead": "Kā nosaukt saiti?",
+    "linkSub": "Tā norāda uz {target} un nonāks mapē {where}."
   },
   "quicklook": {
     "title": "Ātrais skats",
@@ -2913,8 +2922,6 @@
       "series": "Seriāls S01E02",
       "resolution": "Ar izšķirtspēju"
     },
-    "saveTitle": "Saglabāt kā sagatavi",
-    "saveTip": "Ar šo nosaukumu šablonu atradīsi sagatavju sarakstā.",
     "save": "Saglabāt",
     "saved": "Sagatave „{name}” saglabāta",
     "dropped": "Sagatave „{name}” dzēsta",
@@ -2943,7 +2950,10 @@
     "add": "Pievienot",
     "replaceMarks": "Aizstāt",
     "mark": "Atzīmēt",
-    "matches": "Atbilst {n} no {total}"
+    "matches": "Atbilst {n} no {total}",
+    "presetHead": "Kā nosaukt sagatavi?",
+    "presetSub": "Ar šo nosaukumu to atradīsi sagatavju sarakstā.",
+    "presetTaken": "Sagatave ar šādu nosaukumu jau ir"
   },
   "search": {
     "field": "„{name}:”",
@@ -3013,10 +3023,7 @@
     "asTab": "Atvērt kā cilni",
     "openFolder": "Atvērt mapi",
     "saveFilter": "Saglabāt šo meklēšanu",
-    "nameLabel": "Nosaukums",
-    "nameWinTip": "Tā meklēšana sauksies meklēšanas lauka izvēlnē.",
     "saveVerb": "Saglabāt",
-    "renameTitle": "Pārdēvēt saglabāto meklēšanu",
     "renameVerb": "Pārdēvēt",
     "suggestText": "Satur „{text}”",
     "suggestIn": "Meklēt {name}",
@@ -3055,7 +3062,12 @@
     "server": "Serveris",
     "unknownFields": "{fields} es nepazīstu. Es saprotu, piemēram, platums, augstums, kodeks, izpildītājs, kamera, lielums, mainīts, ilgums un katru kolonnas nosaukumu, piemēram, objektīvs vai gads",
     "unknownField": "„{f}:”",
-    "quoted": "„{text}”"
+    "quoted": "„{text}”",
+    "saveHead": "Kā nosaukt meklēšanu?",
+    "saveSub": "Tā nonāks meklēšanas lauka izvēlnē un vienmēr rādīs aktuālos trāpījumus.",
+    "renameHead": "Jauns meklēšanas nosaukums",
+    "renameSub": "Ar šo nosaukumu tā redzama meklēšanas lauka izvēlnē.",
+    "nameTaken": "Meklēšana ar šādu nosaukumu jau ir"
   },
   "share": {
     "share": "Koplietot",
@@ -4495,7 +4507,9 @@
     "archiveNoBookmark": "Mape arhīvā nevar kļūt par saīsni",
     "bookmarkExists": "Šāda saīsne jau ir",
     "bookmarkAdded": "Saīsne „{name}” izveidota",
-    "renameTitle": "Pārdēvēt saīsni",
+    "renameHead": "Jauns saīsnes nosaukums",
+    "renameSub": "Tā joprojām ved uz {path}. Mainās tikai tās nosaukums sānjoslā.",
+    "nameTaken": "Saīsne ar šādu nosaukumu jau ir",
     "rename": "Pārdēvēt",
     "bookmarksAdded": "Saīsnes izveidotas",
     "pinDrop": "Izveidot saīsni"
@@ -5122,8 +5136,8 @@
       }
     },
     "reauth": {
-      "title": "Tava parole, lūdzu",
-      "text": "Tu pierakstījies pirms kāda laika. Ievadi paroli, lai turpinātu izmaiņu.",
+      "head": "Lūdzu, apstiprini paroli",
+      "sub": "Kopš pieteikšanās ir pagājis laiks. Ievadi paroli, un izmaiņa tiks veikta.",
       "confirm": "Turpināt"
     },
     "errors": {

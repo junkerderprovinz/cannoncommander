@@ -1374,6 +1374,8 @@
       "unusableTip": "Kunci tandatangan pelayan telah berubah, jadi kunci ini tidak sepadan lagi. Gantikannya dan masukkan yang baharu dalam klien anda.",
       "rename": "Namakan semula",
       "renamed": "Nama disimpan",
+      "renameHead": "Nama baharu untuk kunci",
+      "renameSub": "Nama itu menunjukkan di mana kunci digunakan. Kunci itu sendiri tidak berubah.",
       "namePh": "contohnya Claude Code pada komputer riba",
       "needName": "Beri kunci ini nama",
       "replace": "Ganti",
@@ -1847,7 +1849,6 @@
     "spaces": "Ruang: {n}",
     "tabWidth": "Tab: {n}",
     "gotoField": "Baris",
-    "gotoHint": "Dari 1 hingga {n}. Dengan lajur, contohnya 12:5",
     "go": "Pergi ke sana",
     "cmd": {
       "save": "Simpan",
@@ -1890,7 +1891,15 @@
     },
     "officeMissing": "Untuk menyunting fail Office, pelayan Office diperlukan. Anda boleh menambahnya dalam Tetapan, Integrasi.",
     "officeOpens": "{suite} membuka {name} dalam tab baharu",
-    "viewOnly": "Fail ini hanya boleh dilihat (F3)"
+    "viewOnly": "Fail ini hanya boleh dilihat (F3)",
+    "gotoHead": "Anda mahu pergi ke baris mana?",
+    "gotoSub": {
+      "other": "Teks ini ada {n} baris. Tambah lajur selepas titik bertindih, contohnya 12:5."
+    },
+    "gotoPast": {
+      "other": "Teks ini hanya ada {n} baris"
+    },
+    "gotoNumber": "Masukkan nombor baris, contohnya 12 atau 12:5"
   },
   "elevate": {
     "title": "Hak pentadbir diperlukan",
@@ -1940,11 +1949,13 @@
     "shortcutName": "{name} - pintasan",
     "new": "Baharu",
     "shortcut": "Pintasan",
-    "newShortcut": "Pintasan baharu",
     "target": "Sasaran",
-    "targetTip": "Laluan fail atau folder seperti yang ditulis Windows, dengan pemacu di hadapan.",
-    "name": "Nama",
-    "noTarget": "Sila nyatakan ke mana pintasan harus menuju"
+    "templateHead": "Fail baharu daripada templat",
+    "templateSub": "Templatnya ialah {name}.",
+    "shortcutHead": "Ke mana pintasan ini menuju?",
+    "shortcutSub": "Taip laluan seperti yang ditulis oleh Windows. Pintasan mengambil namanya daripada sasaran.",
+    "wholePath": "Laluan bermula dengan pemacu, contohnya C:\\",
+    "shortcutTaken": "Pintasan ini sudah ada di sini"
   },
   "gather": {
     "title": "Himpunkan folder",
@@ -2418,7 +2429,6 @@
     }
   },
   "names": {
-    "name": "Nama",
     "newFolder": "Folder baharu",
     "newFile": "Fail baharu",
     "newFileName": "Fail baharu.txt",
@@ -2462,17 +2472,16 @@
     "frequent": "Folder kerap dibuka"
   },
   "pastefile": {
-    "picture": "Tampal gambar sebagai fail",
-    "text": "Tampal teks sebagai fail",
-    "name": "Nama",
-    "where": "Fail masuk ke {path}.",
     "create": "Cipta",
     "empty": "Papan keratan kosong",
     "archive": "Dalam arkib hanya boleh melihat dan mengekstrak",
     "taken": "Nama ini sudah ada di sini",
     "note": "Nota.txt",
     "shot": "Tangkapan skrin {stamp}.{ext}",
-    "made": "“{name}” dicipta"
+    "made": "“{name}” dicipta",
+    "pictureHead": "Gambar dalam papan keratan menjadi fail",
+    "textHead": "Teks dalam papan keratan menjadi fail",
+    "sub": "Ia akan disimpan dalam {path}."
   },
   "places": {
     "home": "Folder peribadi",
@@ -2517,13 +2526,7 @@
     "symlink": "Pautan simbolik",
     "props": "Sifat dan kebenaran",
     "pointsTo": "Menghala ke",
-    "pointsToTip": "Laluan penuh fail atau folder. Pautan juga boleh menghala ke sesuatu yang belum wujud.",
-    "lies": "Terletak dalam",
-    "name": "Nama",
-    "yields": "Menghasilkan",
     "takenThere": "Nama ini sudah ada di situ",
-    "self": "Pautan tidak boleh menghala ke dirinya sendiri",
-    "noTarget": "Sasaran belum wujud",
     "create": "Cipta",
     "linked": "Pautan dicipta: {path}",
     "general": "Umum",
@@ -2602,7 +2605,9 @@
       "archive": "Sedia untuk diarkibkan"
     },
     "flagsSaved": "Atribut disimpan untuk {objects}",
-    "insideFlagsTip": "Turut menetapkan atribut bagi setiap fail dan folder di bawahnya."
+    "insideFlagsTip": "Turut menetapkan atribut bagi setiap fail dan folder di bawahnya.",
+    "linkHead": "Apakah nama pautan ini?",
+    "linkSub": "Ia menuju ke {target} dan disimpan dalam {where}."
   },
   "quicklook": {
     "title": "Lihat pantas",
@@ -2737,8 +2742,6 @@
       "series": "Siri S01E02",
       "resolution": "Dengan resolusi"
     },
-    "saveTitle": "Simpan sebagai pratetap",
-    "saveTip": "Dengan nama ini anda akan menemui corak itu semula dalam senarai pratetap.",
     "save": "Simpan",
     "saved": "Pratetap “{name}” disimpan",
     "dropped": "Pratetap “{name}” dipadam",
@@ -2763,7 +2766,10 @@
     "add": "Tambah",
     "replaceMarks": "Ganti",
     "mark": "Tanda",
-    "matches": "Sepadan dengan {n} daripada {total}"
+    "matches": "Sepadan dengan {n} daripada {total}",
+    "presetHead": "Apakah nama pratetap ini?",
+    "presetSub": "Anda akan menemui corak ini dengan nama ini dalam senarai pratetap.",
+    "presetTaken": "Pratetap dengan nama ini sudah ada"
   },
   "search": {
     "field": "“{name}:”",
@@ -2827,10 +2833,7 @@
     "asTab": "Buka sebagai tab",
     "openFolder": "Buka folder",
     "saveFilter": "Simpan carian ini",
-    "nameLabel": "Nama",
-    "nameWinTip": "Dengan nama ini carian muncul dalam menu medan carian.",
     "saveVerb": "Simpan",
-    "renameTitle": "Namakan semula carian tersimpan",
     "renameVerb": "Namakan semula",
     "suggestText": "Mengandungi “{text}”",
     "suggestIn": "Cari dalam {name}",
@@ -2867,7 +2870,12 @@
     "server": "Pelayan",
     "unknownFields": "Saya tidak kenal {fields}. Saya faham contohnya lebar, tinggi, codec, artis, saiz, diubah, tempoh dan setiap nama lajur seperti kanta atau tahun",
     "unknownField": "“{f}:”",
-    "quoted": "“{text}”"
+    "quoted": "“{text}”",
+    "saveHead": "Apakah nama carian ini?",
+    "saveSub": "Ia masuk ke menu medan carian dan sentiasa menunjukkan padanan terkini.",
+    "renameHead": "Nama baharu untuk carian",
+    "renameSub": "Inilah namanya dalam menu medan carian.",
+    "nameTaken": "Carian dengan nama ini sudah ada"
   },
   "share": {
     "share": "Kongsi",
@@ -4199,7 +4207,9 @@
     "archiveNoBookmark": "Folder dalam arkib tidak boleh menjadi pintasan",
     "bookmarkExists": "Pintasan ini sudah ada",
     "bookmarkAdded": "Pintasan “{name}” ditambah",
-    "renameTitle": "Namakan semula pintasan",
+    "renameHead": "Nama baharu untuk pintasan",
+    "renameSub": "Ia tetap menuju ke {path}. Hanya namanya dalam bar sisi yang berubah.",
+    "nameTaken": "Pintasan dengan nama ini sudah ada",
     "rename": "Namakan semula",
     "bookmarksAdded": "Pintasan ditambah",
     "pinDrop": "Tambah sebagai pintasan"
@@ -4806,8 +4816,8 @@
       }
     },
     "reauth": {
-      "title": "Kata laluan anda, sila",
-      "text": "Anda log masuk beberapa ketika lalu. Masukkan kata laluan untuk meneruskan perubahan.",
+      "head": "Sila sahkan kata laluan anda",
+      "sub": "Anda log masuk agak lama dahulu. Masukkan kata laluan anda dan perubahan itu akan diteruskan.",
       "confirm": "Teruskan"
     },
     "errors": {

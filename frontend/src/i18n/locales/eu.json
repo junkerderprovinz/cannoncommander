@@ -1418,6 +1418,8 @@
       "unusableTip": "Zerbitzariaren sinadura-gakoa aldatu da, eta horregatik gako honek ez du jada balio. Ordeztu eta idatzi berria bezeroan.",
       "rename": "Aldatu izena",
       "renamed": "Izena gordeta",
+      "renameHead": "Gakoaren izen berria",
+      "renameSub": "Izenari esker jakingo duzu non erabiltzen den gakoa. Gakoa bera ez da aldatzen.",
       "namePh": "adibidez, Claude Code eramangarrian",
       "needName": "Eman izen bat gakoari",
       "replace": "Ordeztu",
@@ -1916,7 +1918,6 @@
     "spaces": "Zuriuneak: {n}",
     "tabWidth": "Tabulazioa: {n}",
     "gotoField": "Lerroa",
-    "gotoHint": "1 eta {n} artean. Zutabearekin, honela: 12:5",
     "go": "Joan hara",
     "cmd": {
       "save": "Gorde",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Office fitxategiak editatzeko Office zerbitzari bat behar da. Ezarpenak, Integrazioak atalean gehi dezakezu.",
     "officeOpens": "{suite}-k {name} irekitzen du fitxa berri batean",
-    "viewOnly": "Fitxategi hau ikusi bakarrik egin daiteke (F3)"
+    "viewOnly": "Fitxategi hau ikusi bakarrik egin daiteke (F3)",
+    "gotoHead": "Zein lerrotara joan nahi duzu?",
+    "gotoSub": {
+      "one": "Testuak lerro bat du.",
+      "other": "Testuak {n} lerro ditu. Zutabe bat gehitzeko, idatzi bi puntuen ondoren, adibidez 12:5."
+    },
+    "gotoPast": {
+      "one": "Testuak lerro bakarra du",
+      "other": "Testuak {n} lerro baino ez ditu"
+    },
+    "gotoNumber": "Idatzi lerro-zenbaki bat, adibidez 12 edo 12:5"
   },
   "elevate": {
     "title": "Administratzaile-baimenak behar dira",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - lasterbidea",
     "new": "Berria",
     "shortcut": "Lasterbidea",
-    "newShortcut": "Lasterbide berria",
     "target": "Helburua",
-    "targetTip": "Fitxategiaren edo karpetaren bidea Windowsek idazten duen bezala, unitatea aurrean duela.",
-    "name": "Izena",
-    "noTarget": "Adierazi lasterbideak nora eraman behar duen"
+    "templateHead": "Fitxategi berria txantiloi batetik",
+    "templateSub": "{name} txantiloia erabiliko da.",
+    "shortcutHead": "Nora eraman behar du lasterbideak?",
+    "shortcutSub": "Idatzi bidea Windowsek idazten duen bezala. Lasterbideak helburutik hartzen du izena.",
+    "wholePath": "Bide bat unitatearekin hasten da, adibidez C:\\",
+    "shortcutTaken": "Lasterbide hau badago jada hemen"
   },
   "gather": {
     "title": "Bildu karpeta bat",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Izena",
     "newFolder": "Karpeta berria",
     "newFile": "Fitxategi berria",
     "newFileName": "Fitxategi berria.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Karpeta erabilienak"
   },
   "pastefile": {
-    "picture": "Itsatsi irudia fitxategi gisa",
-    "text": "Itsatsi testua fitxategi gisa",
-    "name": "Izena",
-    "where": "Fitxategia hona doa: {path}.",
     "create": "Sortu",
     "empty": "Arbela hutsik dago",
     "archive": "Artxibo baten barruan ikusi eta erauzi bakarrik egin daiteke",
     "taken": "Izen hori badago jada hemen",
     "note": "Oharra.txt",
     "shot": "Pantaila-argazkia {stamp}.{ext}",
-    "made": "«{name}» sortuta"
+    "made": "«{name}» sortuta",
+    "pictureHead": "Arbeleko irudia fitxategi bihurtuko da",
+    "textHead": "Arbeleko testua fitxategi bihurtuko da",
+    "sub": "{path} karpetan gordeko da."
   },
   "places": {
     "home": "Karpeta pertsonala",
@@ -2599,13 +2610,7 @@
     "symlink": "Esteka sinbolikoa",
     "props": "Propietateak eta baimenak",
     "pointsTo": "Hona darama",
-    "pointsToTip": "Fitxategiaren edo karpetaren bide osoa. Esteka batek oraindik existitzen ez den zerbaitera ere eraman dezake.",
-    "lies": "Hemen dago",
-    "name": "Izena",
-    "yields": "Emaitza",
     "takenThere": "Izen hori badago jada bertan",
-    "self": "Esteka batek ezin du bere burura eraman",
-    "noTarget": "Helburua ez dago oraindik",
     "create": "Sortu",
     "linked": "Esteka sortuta: {path}",
     "general": "Orokorra",
@@ -2687,7 +2692,9 @@
       "archive": "Artxibatzeko prest"
     },
     "flagsSaved": "Atributuak gordeta: {objects}",
-    "insideFlagsTip": "Barruko fitxategi eta karpeta guztiei ere ezartzen dizkie atributuak."
+    "insideFlagsTip": "Barruko fitxategi eta karpeta guztiei ere ezartzen dizkie atributuak.",
+    "linkHead": "Nola deituko da esteka?",
+    "linkSub": "Helburua {target} da, eta {where} karpetan sortuko da."
   },
   "quicklook": {
     "title": "Bista azkarra",
@@ -2825,8 +2832,6 @@
       "series": "Telesaila S01E02",
       "resolution": "Bereizmenarekin"
     },
-    "saveTitle": "Gorde txantiloi gisa",
-    "saveTip": "Izen honekin aurkituko duzu eredua txantiloien zerrendan.",
     "save": "Gorde",
     "saved": "«{name}» txantiloia gordeta",
     "dropped": "«{name}» txantiloia ezabatuta",
@@ -2853,7 +2858,10 @@
     "add": "Gehitu",
     "replaceMarks": "Ordeztu",
     "mark": "Markatu",
-    "matches": "{n}/{total} bat datoz"
+    "matches": "{n}/{total} bat datoz",
+    "presetHead": "Nola deituko da txantiloia?",
+    "presetSub": "Izen honekin aurkituko duzu eredua txantiloien zerrendan.",
+    "presetTaken": "Badago jada izen hau duen txantiloi bat"
   },
   "search": {
     "field": "«{name}:»",
@@ -2920,10 +2928,7 @@
     "asTab": "Ireki fitxa gisa",
     "openFolder": "Ireki karpeta",
     "saveFilter": "Gorde bilaketa hau",
-    "nameLabel": "Izena",
-    "nameWinTip": "Izen hau du bilaketak bilaketa-eremuaren menuan.",
     "saveVerb": "Gorde",
-    "renameTitle": "Aldatu gordetako bilaketaren izena",
     "renameVerb": "Aldatu izena",
     "suggestText": "«{text}» du",
     "suggestIn": "Bilatu hemen: {name}",
@@ -2961,7 +2966,12 @@
     "server": "Zerbitzaria",
     "unknownFields": "Ez dut ezagutzen: {fields}. Ulertzen ditut, adibidez, zabalera, altuera, kodeka, artista, tamaina, aldatuta, iraupena eta zutabe-izen guztiak, objektiboa edo urtea bezala",
     "unknownField": "«{f}:»",
-    "quoted": "«{text}»"
+    "quoted": "«{text}»",
+    "saveHead": "Nola deituko da bilaketa?",
+    "saveSub": "Bilaketa-eremuaren menuan sartuko da, eta han beti uneko emaitzak erakutsiko ditu.",
+    "renameHead": "Bilaketaren izen berria",
+    "renameSub": "Hala deitzen da bilaketa-eremuaren menuan.",
+    "nameTaken": "Badago jada izen hau duen bilaketa bat"
   },
   "share": {
     "share": "Partekatu",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Artxibo bateko karpeta ezin da lasterbide bihurtu",
     "bookmarkExists": "Lasterbide hau badago jada",
     "bookmarkAdded": "«{name}» lasterbidea gehituta",
-    "renameTitle": "Aldatu lasterbidearen izena",
+    "renameHead": "Lasterbidearen izen berria",
+    "renameSub": "{path} karpetara eramaten jarraituko du. Alboko barrako izena baino ez da aldatzen.",
+    "nameTaken": "Badago jada izen hau duen lasterbide bat",
     "rename": "Aldatu izena",
     "bookmarksAdded": "Lasterbideak gehituta",
     "pinDrop": "Gehitu lasterbide gisa"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Zure pasahitza, mesedez",
-      "text": "Duela denbora bat hasi zenuen saioa. Idatzi pasahitza aldaketarekin jarraitzeko.",
+      "head": "Berretsi zure pasahitza, mesedez",
+      "sub": "Duela denbora bat hasi zenuen saioa. Idatzi pasahitza eta aldaketak aurrera egingo du.",
       "confirm": "Jarraitu"
     },
     "errors": {

@@ -1418,6 +1418,8 @@
       "unusableTip": "Undirritunarlykill þjónsins hefur breyst, svo þessi lykill passar ekki lengur. Skiptu honum út og sláðu þann nýja inn í biðlarann.",
       "rename": "Endurnefna",
       "renamed": "Heiti vistað",
+      "renameHead": "Nýtt heiti á lykilinn",
+      "renameSub": "Á heitinu sérðu hvar lykillinn er notaður. Lykillinn sjálfur helst óbreyttur.",
       "namePh": "til dæmis Claude Code á fartölvunni",
       "needName": "Gefðu lyklinum heiti",
       "replace": "Skipta út",
@@ -1916,7 +1918,6 @@
     "spaces": "Bil: {n}",
     "tabWidth": "Tab: {n}",
     "gotoField": "Lína",
-    "gotoHint": "Frá 1 til {n}. Með dálki svona: 12:5",
     "go": "Fara þangað",
     "cmd": {
       "save": "Vista",
@@ -1959,7 +1960,17 @@
     },
     "officeMissing": "Til að breyta Office-skrám þarf Office-þjón. Þú getur bætt einum við undir Stillingar, Samþættingar.",
     "officeOpens": "{suite} opnar {name} í nýjum flipa",
-    "viewOnly": "Aðeins er hægt að skoða þessa skrá (F3)"
+    "viewOnly": "Aðeins er hægt að skoða þessa skrá (F3)",
+    "gotoHead": "Í hvaða línu viltu fara?",
+    "gotoSub": {
+      "one": "Í textanum er {n} lína. Bættu dálki við á eftir tvípunkti, til dæmis 12:5.",
+      "other": "Í textanum eru {n} línur. Bættu dálki við á eftir tvípunkti, til dæmis 12:5."
+    },
+    "gotoPast": {
+      "one": "Í textanum er aðeins {n} lína",
+      "other": "Í textanum eru aðeins {n} línur"
+    },
+    "gotoNumber": "Sláðu inn línunúmer, til dæmis 12 eða 12:5"
   },
   "elevate": {
     "title": "Þörf á stjórnandaréttindum",
@@ -2009,11 +2020,13 @@
     "shortcutName": "{name} - flýtileið",
     "new": "Nýtt",
     "shortcut": "Flýtileið",
-    "newShortcut": "Ný flýtileið",
     "target": "Markmið",
-    "targetTip": "Slóð skrárinnar eða möppunnar eins og Windows skrifar hana, með drifið fremst.",
-    "name": "Nafn",
-    "noTarget": "Segðu hvert flýtileiðin á að vísa"
+    "templateHead": "Ný skrá út frá sniðmáti",
+    "templateSub": "Sniðmátið er {name}.",
+    "shortcutHead": "Hvert á flýtileiðin að vísa?",
+    "shortcutSub": "Sláðu inn slóðina eins og Windows skrifar hana. Flýtileiðin fær heiti sitt frá markinu.",
+    "wholePath": "Slóð byrjar á drifinu, til dæmis C:\\",
+    "shortcutTaken": "Þessi flýtileið er þegar hér"
   },
   "gather": {
     "title": "Safna möppu saman",
@@ -2496,7 +2509,6 @@
     }
   },
   "names": {
-    "name": "Heiti",
     "newFolder": "Ný mappa",
     "newFile": "Ný skrá",
     "newFileName": "Ný skrá.txt",
@@ -2543,17 +2555,16 @@
     "frequent": "Algengar möppur"
   },
   "pastefile": {
-    "picture": "Líma mynd sem skrá",
-    "text": "Líma texta sem skrá",
-    "name": "Heiti",
-    "where": "Skráin fer í {path}.",
     "create": "Búa til",
     "empty": "Klippiborðið er tómt",
     "archive": "Í safnskrá er aðeins hægt að skoða og afþjappa",
     "taken": "Þetta heiti er þegar til hér",
     "note": "Minnismiði.txt",
     "shot": "Skjámynd {stamp}.{ext}",
-    "made": "„{name}“ búið til"
+    "made": "„{name}“ búið til",
+    "pictureHead": "Myndin á klippiborðinu verður að skrá",
+    "textHead": "Textinn á klippiborðinu verður að skrá",
+    "sub": "Skráin fer í {path}."
   },
   "places": {
     "home": "Heimamappa",
@@ -2599,13 +2610,7 @@
     "symlink": "Táknrænn tengill",
     "props": "Eiginleikar og heimildir",
     "pointsTo": "Vísar á",
-    "pointsToTip": "Full slóð skrárinnar eða möppunnar. Tengill má líka vísa á eitthvað sem er ekki til enn.",
-    "lies": "Er í",
-    "name": "Heiti",
-    "yields": "Verður",
     "takenThere": "Þetta heiti er þegar til þar",
-    "self": "Tengill getur ekki vísað á sjálfan sig",
-    "noTarget": "Markið er ekki til enn",
     "create": "Búa til",
     "linked": "Tengill búinn til: {path}",
     "general": "Almennt",
@@ -2687,7 +2692,9 @@
       "archive": "Tilbúið til geymslu"
     },
     "flagsSaved": "Eigindi vistuð fyrir {objects}",
-    "insideFlagsTip": "Setur eigindin líka á allar skrár og möppur fyrir neðan."
+    "insideFlagsTip": "Setur eigindin líka á allar skrár og möppur fyrir neðan.",
+    "linkHead": "Hvað á tengillinn að heita?",
+    "linkSub": "Hann vísar á {target} og fer í {where}."
   },
   "quicklook": {
     "title": "Flýtiskoðun",
@@ -2825,8 +2832,6 @@
       "series": "Þáttaröð S01E02",
       "resolution": "Með upplausn"
     },
-    "saveTitle": "Vista sem forskrift",
-    "saveTip": "Undir þessu heiti finnurðu mynstrið aftur í listanum yfir forskriftir.",
     "save": "Vista",
     "saved": "Forskriftin „{name}“ vistuð",
     "dropped": "Forskriftinni „{name}“ eytt",
@@ -2853,7 +2858,10 @@
     "add": "Bæta við",
     "replaceMarks": "Skipta út",
     "mark": "Velja",
-    "matches": "Passar við {n} af {total}"
+    "matches": "Passar við {n} af {total}",
+    "presetHead": "Hvað á forskriftin að heita?",
+    "presetSub": "Undir þessu heiti finnurðu mynstrið aftur í lista forskrifta.",
+    "presetTaken": "Það er þegar til forskrift með þessu heiti"
   },
   "search": {
     "field": "„{name}:“",
@@ -2920,10 +2928,7 @@
     "asTab": "Opna sem flipa",
     "openFolder": "Opna möppu",
     "saveFilter": "Vista þessa leit",
-    "nameLabel": "Heiti",
-    "nameWinTip": "Svona heitir leitin í valmynd leitarreitsins.",
     "saveVerb": "Vista",
-    "renameTitle": "Endurnefna vistaða leit",
     "renameVerb": "Endurnefna",
     "suggestText": "Inniheldur „{text}“",
     "suggestIn": "Leita í {name}",
@@ -2961,7 +2966,12 @@
     "server": "Þjónn",
     "unknownFields": "{fields} þekki ég ekki. Ég skil til dæmis breidd, hæð, kóðari, flytjandi, myndavél, stærð, breytt, lengd og öll dálkaheiti eins og linsa eða ár",
     "unknownField": "„{f}:“",
-    "quoted": "„{text}“"
+    "quoted": "„{text}“",
+    "saveHead": "Hvað á leitin að heita?",
+    "saveSub": "Hún fer í valmynd leitarreitsins og sýnir þar alltaf nýjustu niðurstöður.",
+    "renameHead": "Nýtt heiti á leitina",
+    "renameSub": "Svona heitir hún í valmynd leitarreitsins.",
+    "nameTaken": "Það er þegar til leit með þessu heiti"
   },
   "share": {
     "share": "Deila",
@@ -4347,7 +4357,9 @@
     "archiveNoBookmark": "Mappa inni í safnskrá getur ekki orðið flýtileið",
     "bookmarkExists": "Þessi flýtileið er þegar til",
     "bookmarkAdded": "Flýtileiðinni „{name}“ bætt við",
-    "renameTitle": "Endurnefna flýtileið",
+    "renameHead": "Nýtt heiti á flýtileiðina",
+    "renameSub": "Hún vísar áfram á {path}. Aðeins heiti hennar í hliðarstikunni breytist.",
+    "nameTaken": "Það er þegar til flýtileið með þessu heiti",
     "rename": "Endurnefna",
     "bookmarksAdded": "Flýtileiðum bætt við",
     "pinDrop": "Bæta við sem flýtileið"
@@ -4964,8 +4976,8 @@
       }
     },
     "reauth": {
-      "title": "Lykilorðið þitt, takk",
-      "text": "Þú skráðir þig inn fyrir nokkru. Sláðu inn lykilorðið þitt til að halda áfram með breytinguna.",
+      "head": "Staðfestu lykilorðið þitt",
+      "sub": "Það er nokkuð síðan þú skráðir þig inn. Sláðu inn lykilorðið og breytingin heldur áfram.",
       "confirm": "Halda áfram"
     },
     "errors": {
