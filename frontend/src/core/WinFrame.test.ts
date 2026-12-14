@@ -74,3 +74,45 @@ describe('a house window', () => {
     expect(card.classList.contains('win-house--choice')).toBe(true);
   });
 });
+
+describe('a tool or a view window', () => {
+  const head = () => document.querySelector<HTMLElement>('.glim-window .house-bar .house-head');
+  const corner = () => document.querySelector<HTMLButtonElement>('.glim-window .house-bar .house-x');
+
+  it('leads with its name in a bar of its own, with a close button in the corner', async () => {
+    win({ title: 'Doppelte Dateien', body: 'x', house: 'tool', wide: true });
+    await nextTick();
+    const card = document.querySelector('.glim-window')!;
+    expect(card.classList.contains('win-house--tool')).toBe(true);
+    expect(head()!.textContent?.trim()).toBe('Doppelte Dateien');
+    corner()!.click();
+    await nextTick();
+    expect(winStack).toHaveLength(0);
+  });
+
+  it('follows its name when the window renames itself', async () => {
+    const w = win({ title: 'Notizen.md', body: 'x', house: 'view', full: true });
+    await nextTick();
+    w.title = 'Liste.md';
+    w.dot = 'Nicht gespeichert';
+    await nextTick();
+    expect(head()!.textContent?.trim()).toBe('Liste.md');
+    expect(head()!.querySelector('.house-dot')).not.toBeNull();
+  });
+
+  it('closes from the corner through its own way out, so a window that guards its close still asks', async () => {
+    const leave = vi.fn(() => false as const);
+    win({ title: 'Notizen.md', body: 'x', house: 'view', full: true, foot: [{ label: 'Schließen', wayOut: true, run: leave }, { label: 'Speichern', primary: true }] });
+    await nextTick();
+    corner()!.click();
+    await nextTick();
+    expect(leave).toHaveBeenCalledOnce();
+    expect(winStack).toHaveLength(1);
+  });
+
+  it('keeps the bar out of a house window that draws its own head', async () => {
+    win({ title: 'Konflikte', body: 'x', house: 'choice' });
+    await nextTick();
+    expect(head()).toBeNull();
+  });
+});

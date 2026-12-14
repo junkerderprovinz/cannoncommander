@@ -26,8 +26,9 @@ export interface WinOptions {
   wide?: boolean;
   full?: boolean;
   cls?: string;
-  // A house window leads with a picture and its question instead of the notch, in the frame its layout needs.
-  house?: 'scene' | 'route' | 'name' | 'choice' | 'warn';
+  // A house window leads with a picture and its question instead of the notch, in the frame its layout needs. A tool
+  // or a view leads with its name alone.
+  house?: 'scene' | 'route' | 'name' | 'choice' | 'warn' | 'tool' | 'view';
   // Off for a window that a stray click beside it must not put away; Escape and the foot still close it.
   closeOnBackdrop?: boolean;
   onOpen?: (el: HTMLElement, close: () => void) => void;

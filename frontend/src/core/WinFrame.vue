@@ -4,6 +4,7 @@ import { windowFocusTarget } from '@glimstone/core';
 import { Window, type WindowAction } from '@glimstone/vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { t } from '@/i18n';
+import '@/ui/house/house.css';
 import { glyphComponent } from './glyphs';
 import { type FootButton, isWayOut, type WinEntry } from './windows';
 
@@ -26,6 +27,8 @@ const actions = computed<WindowAction[]>(() => props.w.foot.flatMap((f, k) => (f
   onClick: () => { press(f, k); return false as const; },
 }])));
 const text = computed(() => ({ cancel: t('core.cancel'), close: t('core.close') }));
+const bar = computed(() => props.w.house === 'tool' || props.w.house === 'view');
+const X = glyphComponent('IconClose');
 
 function press(f: FootButton, k: number) {
   clearTimeout(calm);
@@ -47,6 +50,12 @@ function disarm() {
 function asked() {
   if (!props.w.locked) props.w.close();
 }
+// The corner leaves as the foot's own way out does, so a window that asks before it closes asks here too.
+function leave() {
+  const k = props.w.foot.findIndex((f) => f.start === undefined && isWayOut(f));
+  if (k < 0) asked();
+  else press(props.w.foot[k]!, k);
+}
 
 onMounted(() => {
   const card = frame.value!.card!;
@@ -62,6 +71,10 @@ onBeforeUnmount(() => clearTimeout(calm));
   <Window ref="frame" class="win" :class="[w.cls, w.house && ['win-house', `win-house--${w.house}`]]" :title="w.title" :actions="actions" :start="w.startBody ? ' ' : start" :size="w.full ? 'full' : w.wide ? 'wide' : 'normal'" :close-on-backdrop="w.closeOnBackdrop !== false" :text="text" @close="asked">
     <template v-if="w.startBody" #start><component :is="w.startBody" v-bind="w.props" :win="w" /></template>
     <template v-if="w.dot" #title>{{ w.title }}<i class="ce-dot" :aria-label="w.dot"></i></template>
+    <header v-if="bar" class="house-bar">
+      <h3 class="house-head" aria-hidden="true">{{ w.title }}<i v-if="w.dot" class="house-dot"></i></h3>
+      <button class="house-x" type="button" :aria-label="t('core.close')" @click="leave"><component :is="X" /></button>
+    </header>
     <div v-if="typeof w.body === 'string'" v-html="w.body"></div>
     <component :is="w.body" v-else v-bind="w.props" :close="w.close" :win="w" />
   </Window>

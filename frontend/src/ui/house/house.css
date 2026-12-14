@@ -11,10 +11,27 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.win-house > .glim-window-body { gap: 0; padding: 0; }
+.win-house:not(.win-house--tool, .win-house--view) > .glim-window-body { gap: 0; padding: 0; }
 .win-house > .glim-modal-foot { padding: 1rem 1.6rem 1.3rem; }
 .win-house .glim-window-actions > .glim-btn { min-width: var(--btn-w-xs); }
 .win-house--choice { max-width: 40rem; }
+
+/* A tool keeps its list and a view its whole screen. Both lead with their name and no picture, and the spacing inside
+   the body stays with each of them, so only its edges are set here. */
+:is(.win-house--tool, .win-house--view).glim-window--wide { max-width: 60rem; }
+:is(.win-house--tool, .win-house--view).glim-window--full { max-width: 80rem; }
+:where(.win-house--tool, .win-house--view) > .glim-window-body { padding: 0 1.6rem .5rem; }
+.house-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  flex: none;
+  margin-inline: -1.6rem;
+  padding: 1.25rem 3.2rem .15rem 1.6rem;
+  background: light-dark(#ffffff, var(--stone-surface));
+}
+.house-bar .house-head { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.house-dot { display: inline-block; width: .5rem; height: .5rem; margin-inline-start: .55rem; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 
 .house { display: grid; grid-template-areas: 'stage' 'main'; }
 .house-x {
