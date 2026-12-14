@@ -9,7 +9,7 @@ import { split } from '@/files/paths';
 import { t } from '@/i18n';
 import { useJobs } from '@/stores/jobs';
 import Flight from './Flight.vue';
-import { factsOf, jobLabel, pctOf, placeName } from './label';
+import { factsOf, jobLabel, pctOf } from './label';
 import Throughput from './Throughput.vue';
 
 const props = defineProps<{ id: string; from?: string }>();
@@ -21,7 +21,6 @@ const ended = computed(() => !!j.value && ['done', 'failed', 'cancelled'].includ
 const trash = computed(() => j.value?.kind === 'trash');
 const gone = computed(() => j.value?.kind === 'delete');
 const bytes = computed(() => !!j.value?.totalBytes && !trash.value && !gone.value);
-const to = computed(() => (trash.value ? t('jobs.trash') : placeName(j.value?.dest)));
 const file = computed(() => (j.value?.current ? split(j.value.current).pop() : ''));
 const line = computed(() => {
   const x = j.value!;
@@ -40,7 +39,7 @@ const line = computed(() => {
     <div v-if="ended" class="jf-result glim-num">{{ factsOf(j) }}</div>
     <div class="jf-xp" :class="{ shut: open }" :aria-hidden="open">
       <div class="jf-small">
-        <Flight v-if="(!ended || j.state === 'done') && from && !gone" :from="placeName(from)" :to="to" :trash="trash" :moving="j.state === 'running'" :paused="j.state === 'paused'" :done="j.state === 'done'" />
+        <Flight v-if="(!ended || j.state === 'done') && from && !gone" :trash="trash" :moving="j.state === 'running'" :paused="j.state === 'paused'" :done="j.state === 'done'" />
         <ProgressBar :value="pctOf(j) / 100" :label="jobLabel(j)" :paused="j.state === 'paused'" :failed="j.state === 'failed'" />
       </div>
     </div>

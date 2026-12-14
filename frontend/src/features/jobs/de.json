@@ -35,7 +35,6 @@
   "moreDetails": "Mehr Details",
   "lessDetails": "Weniger Details",
   "openTarget": "Ziel öffnen",
-  "trash": "Papierkorb",
   "itemsDone": "Objekte: {done} von {total}",
   "graph": "Tempo im Verlauf, gerade {speed}/s bei {pct} %",
   "after": "nach {time} · {pct} %",

@@ -7,7 +7,7 @@ const flight = ref<{ land: (id: number) => void } | null>(null);
 const settle = async () => { for (let i = 0; i < 3; i++) await nextTick(); };
 
 async function show(props: Record<string, unknown>) {
-  app = createApp({ render: () => h(Flight, { ref: flight, from: 'Fotos', to: 'Archiv', ...props }) });
+  app = createApp({ render: () => h(Flight, { ref: flight, ...props }) });
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
 }
@@ -27,6 +27,18 @@ describe('the way a job takes', () => {
       expect(svg.querySelectorAll('[fill^="#"], [stroke^="#"]')).toHaveLength(0);
     }
     expect(document.querySelector('.jfly-end--to [data-part="folder"]')).not.toBeNull();
+  });
+
+  it('tells the way by its pictures alone, with no name at either end', async () => {
+    await show({ moving: true, done: false });
+    expect(document.querySelectorAll('.jfly-name')).toHaveLength(0);
+    expect(document.querySelector('.jfly')!.textContent!.trim()).toBe('');
+  });
+
+  it('draws its ends and the seal in flat fills, with no outline around them', async () => {
+    await show({ done: true });
+    const lines = [...document.querySelectorAll('.jfly [stroke-width]')].filter((el) => !el.closest('.glim-art-draw'));
+    expect(lines).toHaveLength(0);
   });
 
   it('takes the trash for its goal when the files go there', async () => {

@@ -23,6 +23,6 @@ const drop = (path: string) => basket.splice(basket.findIndex((x) => x.path === 
           <Pill class="glim-num">{{ fmtSize(x.size) || '0 B' }}</Pill><IconButton :tip="t('share.takeOut')" :glyph="glyphComponent('IconClose')" :data-bdel="x.path" @click="drop(x.path)" /></div>
       </div>
     </template>
-    <EmptyState v-else nested :glyph="emptyArt('box')" :title="t('share.empty')" :hint="t('share.emptyTip')" />
+    <EmptyState v-else nested :glyph="emptyArt('box')" :title="t('share.empty')" />
   </SubCard>
 </template>

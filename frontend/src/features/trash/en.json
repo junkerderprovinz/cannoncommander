@@ -16,8 +16,6 @@
   "binWindows": "Windows Recycle Bin",
   "binSystem": "system trash",
   "emptyTitle": "The trash is empty",
-  "emptyText": "What you delete stays here for {days} days before it is gone for good.",
-  "emptyTextSystem": "What you delete goes to the {bin}. You can bring it back here just as in any other file manager.",
   "toFiles": "To the files",
   "content": "Content",
   "contentPill": "{what}, {size}",

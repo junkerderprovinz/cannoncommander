@@ -5,7 +5,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { dial, moving } from '@/core/motion';
 import { disc, kit, part, picture, pop } from '@/ui/art/art';
 
-const props = defineProps<{ from: string; to: string; trash?: boolean; moving?: boolean; paused?: boolean; done?: boolean }>();
+const props = defineProps<{ trash?: boolean; moving?: boolean; paused?: boolean; done?: boolean }>();
 
 const FROM = picture([0, 0, 120, 96], part('folder', 1, kit('folder', 60, 48, 112)));
 const SEAL = picture([0, 0, 120, 96], part('seal', 1, pop(disc(94, 70, 30, 'ok')))
@@ -49,7 +49,7 @@ defineExpose({ land });
 
 <template>
   <div class="jfly" :class="{ paused, done, flying: flights.length > 0 }">
-    <div class="jfly-end"><span class="jfly-tile"><span class="jfly-pic" v-html="FROM"></span></span><span class="jfly-name">{{ from }}</span></div>
+    <div class="jfly-end"><span class="jfly-tile"><span class="jfly-pic" v-html="FROM"></span></span></div>
     <div class="jfly-sky" aria-hidden="true">
       <span class="jfly-track"></span>
       <template v-if="!done">
@@ -58,7 +58,6 @@ defineExpose({ land });
       </template>
     </div>
     <div class="jfly-end jfly-end--to">
-      <span class="jfly-name">{{ to }}</span>
       <span ref="goalTile" class="jfly-tile" @animationend.self="goalTile?.classList.remove('jfly-caught')">
         <span class="jfly-pic" v-html="goal"></span>
         <span v-if="done" class="jfly-seal" v-html="SEAL"></span>

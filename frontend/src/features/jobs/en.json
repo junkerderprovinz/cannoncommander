@@ -35,7 +35,6 @@
   "moreDetails": "More details",
   "lessDetails": "Fewer details",
   "openTarget": "Open target",
-  "trash": "Trash",
   "itemsDone": "Items: {done} of {total}",
   "graph": "Speed over time, now {speed}/s at {pct} %",
   "after": "after {time} · {pct} %",

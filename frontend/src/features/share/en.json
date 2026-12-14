@@ -69,7 +69,6 @@
   "basketFrom": "{objects} from {folders}, {size}",
   "takeOut": "Take out of the collection",
   "empty": "The collection is empty",
-  "emptyTip": "Mark files, also in several folders or in search results, and pick Into the collection in the context menu.",
   "stay": "The files stay where they are",
   "clear": "Empty",
   "shareAll": "Share together",

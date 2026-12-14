@@ -84,7 +84,7 @@ onBeforeUnmount(() => removeEventListener('keydown', keys, true));
 <template>
   <div v-if="!list.length" class="page-inner ct">
     <Card :title="t('trash.title')">
-      <EmptyState class="ct-empty" nested :glyph="emptyArt('trash')" :title="t('trash.emptyTitle')" :hint="trash.system ? t('trash.emptyTextSystem', { bin: binName() }) : t('trash.emptyText', { days: trash.days })"><Button :label="t('trash.toFiles')" label-key="IconFiles" data-go-view="files" @click="go('files')" /></EmptyState>
+      <EmptyState class="ct-empty" nested :glyph="emptyArt('trash')" :title="t('trash.emptyTitle')"><Button :label="t('trash.toFiles')" label-key="IconFiles" data-go-view="files" @click="go('files')" /></EmptyState>
     </Card>
   </div>
   <div v-else class="page-inner ct">

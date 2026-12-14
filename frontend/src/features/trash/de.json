@@ -16,8 +16,6 @@
   "binWindows": "Papierkorb von Windows",
   "binSystem": "Papierkorb des Systems",
   "emptyTitle": "Der Papierkorb ist leer",
-  "emptyText": "Was du löschst, bleibt hier {days} Tage, bevor es endgültig weg ist.",
-  "emptyTextSystem": "Was du löschst, landet im {bin}. Hier holst du es genauso zurück wie in jedem anderen Dateimanager.",
   "toFiles": "Zu den Dateien",
   "content": "Inhalt",
   "contentPill": "{what}, {size}",
