@@ -13,7 +13,7 @@
   "templateHead": "Neue Datei aus einer Vorlage",
   "templateSub": "Die Vorlage ist {name}.",
   "shortcutHead": "Wohin soll die Verknüpfung führen?",
-  "shortcutSub": "Gib den Pfad so ein, wie Windows ihn schreibt. Den Namen nimmt sie vom Ziel, du kannst ihn aber ändern.",
+  "shortcutSub": "Gib den Pfad so ein, wie Windows ihn schreibt. Der Name kommt vom Ziel, du kannst ihn ändern.",
   "wholePath": "Ein Pfad beginnt mit dem Laufwerk, etwa C:\\",
   "shortcutTaken": "Diese Verknüpfung gibt es hier schon",
   "name": "Name"
