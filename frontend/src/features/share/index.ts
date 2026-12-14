@@ -3,6 +3,7 @@
 import { SidebarRow } from '@glimstone/vue';
 import { h, reactive, watch } from 'vue';
 import { on } from '@/api/sse';
+import { admin } from '@/api/admin';
 import { type Share, tools } from '@/api/tools';
 import { action, run } from '@/core/actions';
 import { host } from '@/core/host';
@@ -12,6 +13,8 @@ import { G, glyphComponent } from '@/core/glyphs';
 import { MENUS } from '@/core/menus';
 import { toast } from '@/core/toast';
 import { cancelBtn, closeBtn, win } from '@/core/windows';
+import { loadMarks } from '@/features/config/remotes';
+import { kindLabels } from '@/features/jobs/label';
 import type { Entry } from '@/files/entries';
 import { inArchive, join, split } from '@/files/paths';
 import { locale, t, tl } from '@/i18n';
@@ -23,7 +26,9 @@ import DoneBody from './DoneBody.vue';
 import DownloadBody, { type DownloadState } from './DownloadBody.vue';
 import { create, newForm, readForm } from './link';
 import ManyBody from './ManyBody.vue';
-import ShareBody from './ShareBody.vue';
+import SentBody from './SentBody.vue';
+import ShareBody, { type ShareState } from './ShareBody.vue';
+import { OWN } from './targets';
 import './share.css';
 
 const collected = (k: Entry, folder: string): Collected => ({ path: join(k.at || folder, k.name), name: k.name, dir: k.dir, size: k.size || 0 });
@@ -36,9 +41,13 @@ function shareWindow() {
   if (sel.length > 1 || (sel[0]!.at && sel[0]!.at !== folder)) return shareMany(sel.map((k) => collected(k, folder)));
   const k = sel[0]!, path = join(folder, k.name);
   const f = reactive(newForm(k.name, k.dir));
-  const st = reactive({ existing: [] as Share[] });
-  const load = () => tools.shares().then((all) => { st.existing = all.filter((s) => s.kind !== 'collection' && s.paths[0] === path); }, () => {});
-  void load();
+  const st: ShareState = reactive({ existing: [], targets: [OWN], picked: OWN.id });
+  tools.shares().then((all) => { st.existing = all.filter((s) => !s.target && s.kind !== 'collection' && s.paths[0] === path); }, () => {});
+  // New links go through the default, which the window picks once the list is there.
+  Promise.all([admin.shareTargets(), loadMarks()]).then(([list]) => {
+    st.targets = list;
+    st.picked = list.find((x) => x.default)?.id ?? OWN.id;
+  }, () => {});
   async function reroll(s: Share) {
     const old = s.slug;
     try {
@@ -50,9 +59,9 @@ function shareWindow() {
     }
   }
   win({
-    title: t('share.share'), body: ShareBody, props: { k, f, st, reroll },
+    title: t('share.share'), house: 'route', body: ShareBody, props: { k, f, st, reroll },
     foot: [{ start: path }, cancelBtn(), { label: t('share.create'), g: 'IconLink', primary: true, run: () => {
-      const req = readForm(f);
+      const req = readForm(f, st.targets.find((x) => x.id === st.picked));
       if (!req) return false;
       create({ paths: [path], ...req }).then((link) => { if (link) done(link, k.dir); });
       return true;
@@ -83,6 +92,10 @@ function shareMany(picked: Collected[], fromBasket = false) {
 }
 
 function done(link: Share, dir: boolean, items?: Collected[]) {
+  if (link.target) {
+    win({ title: t('share.created'), house: 'route', body: SentBody, props: { link }, closeOnBackdrop: false });
+    return;
+  }
   win({
     title: t('share.created'), wide: !!items, body: DoneBody, props: { link, dir, items },
     foot: [{ label: t('share.remove'), g: 'IconUnlink', run: () => { tools.dropShare(link.id).then(() => toast(t('share.removed')), (e) => toast(e.message, 'warn')); } },
@@ -139,6 +152,7 @@ function download() {
 
 export default function setup() {
   // A link from the desktop app would lead to 127.0.0.1, which reaches nobody else.
+  kindLabels.shareOut = (j, what) => t('share.out.job', { what, to: j.dest ?? '' });
   action('share', { label: tl('share.share'), g: 'IconLink', when: () => !host.desktop, run: shareWindow });
   action('collect', { label: tl('share.collect'), g: 'IconCollector', run: collect });
   action('collection', { label: () => (basket.length ? t('share.collectionCount', { n: basket.length }) : t('share.collection')), g: 'IconCollector', run: collectionWindow });

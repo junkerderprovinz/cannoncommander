@@ -22,6 +22,11 @@
 .cs-vrow { display: flex; align-items: center; gap: .55rem; min-height: 1.8rem; font-size: 13px; }
 .cs-vrow span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cs-vrow .muted { font-size: 12px; }
+/* A provider's own mark at the goal of a route, as it is drawn. */
+.house-pic > .cs-brand { position: absolute; inset: .3rem .6rem; display: flex; align-items: center; justify-content: center; }
+.cs-brand :is(svg, img), .cs-mark { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cs-note { margin: .2rem 0 0; color: var(--stone-text-sub); font-size: 13px; }
+.cs-none { color: var(--stone-text-sub); font-size: 13px; }
 @media (max-width: 760px) {
   .cs-brow { grid-template-columns: 2.25rem minmax(0, 1fr) 2rem; }
   .cs-brow .cs-bdir, .cs-brow .glim-pill { display: none; }

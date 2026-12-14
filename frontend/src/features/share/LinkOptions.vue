@@ -5,13 +5,14 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
 import { shortNote } from '@/signin/words';
-import { type LinkForm, MESSAGE_MAX, slugFor } from './link';
+import { limitChoices, type LinkForm, MESSAGE_MAX, slugFor } from './link';
+import { expiryChoices } from './targets';
 
 const props = defineProps<{ f: LinkForm; name: string }>();
 const pass = ref<InstanceType<typeof PasswordField> | null>(null);
 const host = location.host + '/s/';
-const expiry = computed(() => ['1', '7', '30', '0'].map((d) => [d, t(`share.expiry.${d}`)] as const));
-const limits = computed(() => [['0', t('share.none')], ['1', '1'], ['5', '5'], ['10', '10'], ['25', '25']] as const);
+const expiry = computed(() => expiryChoices());
+const limits = computed(limitChoices);
 watch(() => props.f.pw, async (on) => { if (on) { await nextTick(); pass.value?.input?.focus(); } });
 </script>
 

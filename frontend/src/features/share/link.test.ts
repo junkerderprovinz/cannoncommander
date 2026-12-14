@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { DAY, now, setClock } from '@/core/format';
 import { asFolder } from './basket';
 import { newForm, readForm, SLUG, slugFor } from './link';
+
+setClock(() => Date.UTC(2026, 11, 14, 12));
 
 describe('share links', () => {
   it('rolls addresses the server takes, with the name in them', () => {
@@ -11,6 +14,7 @@ describe('share links', () => {
   it('turns the form into the request, and stops at what the server would refuse, a short password not among it', () => {
     const f = newForm('urlaub', true);
     expect(readForm({ ...f, slug: 'Ab' })).toBeNull();
+    expect(readForm({ ...f, exp: String(7 * 86400) })!.expires).toBe(new Date(now() + 7 * DAY).toISOString());
     expect(readForm({ ...f, pw: true, pass: 'kurz' })).toMatchObject({ password: 'kurz' });
     const req = readForm({ ...f, slug: 'Urlaub-2026', exp: '0', limit: '5', pw: true, pass: 'geheim123', uploads: true })!;
     expect(req).toEqual({ slug: 'urlaub-2026', expires: null, limit: 5, notify: false, password: 'geheim123', uploads: true });
@@ -22,6 +26,16 @@ describe('share links', () => {
     expect(readForm({ ...f, message: '  Viel Spaß mit den Fotos\n' })).toMatchObject({ message: 'Viel Spaß mit den Fotos' });
     expect(readForm({ ...f, message: '   ' })).not.toHaveProperty('message');
     expect(readForm({ ...f, message: 'x'.repeat(2001) })).toBeNull();
+  });
+
+  it('sends to another server only what its links know, and the target', () => {
+    const f = { ...newForm('urlaub', true), exp: '21600', limit: '5', pw: true, pass: 'geheim123', uploads: true, notify: true, message: 'Hallo' };
+    const castle = { id: 'c1', caps: { expiry: true, limit: true, password: true, expirySteps: [3600, 21600, 0] } };
+    expect(readForm({ ...f, slug: 'x' }, castle)).toEqual({ target: 'c1', expires: new Date(now() + 6 * 3600 * 1000).toISOString(), limit: 5, password: 'geheim123' });
+    const drive = { id: 'r1', caps: { expiry: false, limit: false, password: false } };
+    expect(readForm(f, drive)).toEqual({ target: 'r1' });
+    expect(readForm(f, { id: 'own', caps: drive.caps })).toMatchObject({ slug: f.slug, notify: true, uploads: true });
+    expect(readForm(f, { id: 'own', caps: drive.caps })).not.toHaveProperty('target');
   });
 
   it('numbers the same name from two folders, as the other side sees them', () => {

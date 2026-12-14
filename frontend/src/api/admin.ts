@@ -68,10 +68,11 @@ export interface Provider {
   id: string; backend: string; preset?: Record<string, string>; urlHint?: string; auth?: AuthStyle; authUrl?: string; defaults?: Record<string, string>;
 }
 export interface RemoteCatalog { types: RemoteType[]; providers: Provider[]; unlisted: string[] }
-// A place share links can go through. own is this server, always first. caps are the link options it knows.
+// A place share links can go through. own is this server, always first. caps are the link options it knows, and
+// expirySteps the only expiries it takes, in seconds with 0 for no end, where it does not take any number of days.
 export interface ShareTarget {
   id: string; kind: ShareTargetKind; name: string; address: string; account: string; default: boolean;
-  caps: { expiry: boolean; limit: boolean; password: boolean };
+  caps: { expiry: boolean; limit: boolean; password: boolean; expirySteps?: number[] };
 }
 // Only what the kind needs: address and token for most, user for Nextcloud, remote for rclone. A failed connection test
 // answers 400 with a code such as unreachable, tokenRejected, notAllowed or noPublicLinks.
