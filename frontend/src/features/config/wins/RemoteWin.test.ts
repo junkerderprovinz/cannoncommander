@@ -81,9 +81,9 @@ const settle = async () => {
     await nextTick();
   }
 };
-async function open(remote: Remote | null = null, all: Remote[] = []) {
+async function open(remote: Remote | null = null, all: Remote[] = [], start?: string) {
   const events = { saved: vi.fn(), close: vi.fn() };
-  app = createApp({ render: () => h(RemoteWin, { remote, all, onSaved: events.saved, onClose: events.close }) });
+  app = createApp({ render: () => h(RemoteWin, { remote, all, start, onSaved: events.saved, onClose: events.close }) });
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
   return events;
@@ -140,6 +140,20 @@ describe('the window that adds a remote', () => {
     expect(q<HTMLInputElement>('#a-rname')!.value).toBe('nextcloud');
     expect(footLabels()).toEqual(['Cancel', 'Back', 'Test', 'Add']);
     await click(footButton('Back'));
+    expect(q('.glim-pick-window--form')).toBeNull();
+    expect(tiles()).toContain('Nextcloud');
+  });
+
+  it('opens at the fields of the product it was asked for, with Back to the tiles', async () => {
+    await open(null, [], 'nextcloud');
+    expect(q('.glim-pick-window--form')).not.toBeNull();
+    expect(q('.glim-subcard-title')?.textContent).toContain('Nextcloud');
+    await click(footButton('Back'));
+    expect(tiles()).toContain('Nextcloud');
+  });
+
+  it('opens on the tiles when it does not know the product it was asked for', async () => {
+    await open(null, [], 'nowhere');
     expect(q('.glim-pick-window--form')).toBeNull();
     expect(tiles()).toContain('Nextcloud');
   });

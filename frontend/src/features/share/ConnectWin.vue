@@ -120,5 +120,5 @@ async function remoteSaved() {
       </SubCard>
     </template>
   </PickerWindow>
-  <RemoteWin v-if="settingUp" :remote="null" :all="remotes.list" @saved="remoteSaved" @close="settingUp = false" />
+  <RemoteWin v-if="settingUp" :remote="null" :all="remotes.list" :start="picked?.id" @saved="remoteSaved" @close="settingUp = false" />
 </template>

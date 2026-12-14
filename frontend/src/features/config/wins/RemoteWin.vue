@@ -18,7 +18,8 @@ import { loadCatalog, nameAndKind, optionLabel, productName, providerHint, provi
 import RemoteField from './RemoteField.vue';
 import { emptyArt } from '@/ui/art/empty';
 
-const props = defineProps<{ remote: Remote | null; all: Remote[] }>();
+// start opens a new remote straight at the fields of one product.
+const props = defineProps<{ remote: Remote | null; all: Remote[]; start?: string }>();
 const emit = defineEmits<{ saved: []; close: [] }>();
 const r = props.remote, isNew = !r;
 const taken = props.all.filter((x) => x !== r).map((x) => x.name);
@@ -206,6 +207,7 @@ onMounted(() => {
   loadCatalog().then((got) => {
     cat.value = got;
     if (r) provider.value = got.providers.find((p) => p.id === r.provider) ?? null;
+    else if (props.start && got.providers.some((p) => p.id === props.start)) pick(props.start);
   }, (e: unknown) => { broken.value = e instanceof Error ? e.message : String(e); });
 });
 </script>

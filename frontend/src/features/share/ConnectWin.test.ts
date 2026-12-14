@@ -9,6 +9,11 @@ import ConnectWin from './ConnectWin.vue';
 import de from './de.json';
 import en from './en.json';
 
+const asked = vi.hoisted(() => ({ start: [] as (string | undefined)[] }));
+vi.mock('@/features/config/wins/RemoteWin.vue', async () => {
+  const { defineComponent, h } = await import('vue');
+  return { default: defineComponent({ props: ['remote', 'all', 'start'], setup: (p) => { asked.start.push(p.start); return () => h('div', { class: 'remote-win' }); } }) };
+});
 type Sent = { method: string; path: string; body: Record<string, unknown> };
 let sent: Sent[] = [];
 let answer: { status: number; body: unknown };
@@ -130,5 +135,13 @@ describe('the window that connects a share provider', () => {
     await click(tile('Dropbox'));
     expect(document.body.textContent).toContain('Für Dropbox hast du noch kein Fernziel.');
     expect(q('[data-cf="new-remote"]')).not.toBeNull();
+  });
+
+  it('sets up a remote for the cloud it was picked for', async () => {
+    await open();
+    await click(tile('Dropbox'));
+    await click(q('[data-cf="new-remote"]'));
+    expect(q('.remote-win')).not.toBeNull();
+    expect(asked.start.at(-1)).toBe('dropbox');
   });
 });
