@@ -3,7 +3,7 @@
 // itself away when its animation ends, so a quick level and a slow one leave the page the same.
 import { glyphBoth } from '@/core/glyphs';
 import { dial } from '@/core/motion';
-import { arc, disc, dot, glint, kit, mark, uid } from '@/ui/art/art';
+import { disc, dot, glint, kit, mark, uid } from '@/ui/art/art';
 import { type Blast, type Burst, burst, type Picture, splinters } from './burst';
 
 type Vars = Record<string, string | number>;
@@ -31,29 +31,18 @@ const svg = (name: string) => {
 };
 
 // The pieces are drawn as GlimStone draws its pictures, flat from the front with a lit and a shaded half in the picture
-// palette: a cannonball with its glint, a cloud of smoke, a four-pointed spark, and a tumbleweed, an open ball of
-// crossing twig loops with a few forked twigs sticking out, so the ground shows through it as it rolls, and the puff of
-// dust it kicks up where it lands.
-const LOOPS: readonly (readonly number[])[] = [
-  [14.5, 15.5, 10.6, 6.4, 18], [15.5, 14.5, 10.2, 5.8, 78], [15, 15.8, 10.4, 5.2, 138],
-  [15.6, 14, 7.2, 4, 48], [14.4, 15.6, 6.2, 3.4, 118],
-];
-const EDGE: readonly (readonly number[])[] = [[-160, -95], [-70, 10], [35, 100], [125, 185]];
-const FORKS = [-128, -18, 112];
-const W = 1.7;
-const ring = (rx: number, ry: number) => `M${-rx} 0a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`;
-const twigs = (role: string) => {
-  const loops = LOOPS.map(([x, y, rx, ry, a]) =>
-    `<path d="${ring(rx + W / 2, ry + W / 2)}${ring(rx - W / 2, ry - W / 2)}" fill-rule="evenodd" transform="translate(${x} ${y}) rotate(${a})" class="glim-art-fill-${role}"/>`);
-  const edge = EDGE.map(([from, to]) => arc(15, 15, 12, W, from, to, role));
-  const forks = FORKS.map((a) =>
-    `<g transform="rotate(${a} 15 15)"><rect x="23" y="${15 - W / 2}" width="8" height="${W}" rx="${W / 2}" class="glim-art-fill-${role}"/>`
-    + `<rect x="25.5" y="${15 - W / 2}" width="4.6" height="${W}" rx="${W / 2}" transform="rotate(-38 26.3 15)" class="glim-art-fill-${role}"/></g>`);
-  return [...loops, ...edge, ...forks].join('');
-};
+// palette: a cannonball with its glint, a cloud of smoke, a four-pointed spark, and a tumbleweed, a ball woven from a
+// rim and three crossing loops with two small twigs sticking out, and the puff of dust it kicks up where it lands.
+const oval = (rx: number, ry: number) => `M${-rx} 0a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`;
+const loop = (ry: number, turn: number, w: number, role: string) =>
+  `<path d="${oval(12.5 + w / 2, ry + w / 2)}${oval(12.5 - w / 2, ry - w / 2)}" fill-rule="evenodd" transform="translate(16 16) rotate(${turn})" class="glim-art-fill-${role}"/>`;
+const weave = (role: string) => loop(12.5, 0, 3, role) + [0, 60, 120].map((turn) => loop(5.6, turn, 2.6, role)).join('');
+const twig = (turn: number) => `<g transform="rotate(${turn} 16 16) rotate(25 29.4 16)" class="glim-art-fill-accent">`
+  + '<rect x="29.4" y="15.2" width="4.4" height="1.6" rx=".8"/><rect x="30.8" y="15.2" width="2.8" height="1.6" rx=".8" transform="rotate(-45 31.6 16)"/></g>';
 const WEED = () => {
   const id = uid('weed');
-  return mark([-2, -2, 34, 34], `<clipPath id="${id}"><path d="M-2 -2H32L-2 32Z"/></clipPath>${twigs('accent-shade')}<g clip-path="url(#${id})">${twigs('accent')}</g>`);
+  return mark([-2, -2, 36, 36], `<clipPath id="${id}"><path d="M-2 -2H34L-2 34Z"/></clipPath>${weave('stone-shade')}`
+    + `<g clip-path="url(#${id})">${weave('stone')}</g>${twig(-40)}${twig(205)}`);
 };
 const DUST = () => mark([0, 0, 24, 9], dot(5, 6, 3, 'stone') + dot(12, 4.6, 4, 'stone') + dot(19, 6, 3, 'stone'));
 const BALL = () => mark([0, 0, 14, 14], disc(7, 7, 6) + dot(4.9, 4.9, 1.4, 'cut'));

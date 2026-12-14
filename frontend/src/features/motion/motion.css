@@ -238,15 +238,15 @@
   .fx-bin-hit { animation: xshake var(--motion-shake-dur, .4s) ease-in-out; }
 
   .fx-tumble { overflow: hidden; animation: fx-tumble-fade var(--motion-tumble-dur, 2.4s) linear both; }
-  .fx-tumble-run { position: absolute; left: -44px; bottom: 22%; width: calc(100% + 88px); height: 40px; animation: fx-tumble-run var(--motion-tumble-dur, 2.4s) cubic-bezier(.3, .1, .6, .9) both; }
+  .fx-tumble-run { position: absolute; left: -88px; bottom: 14%; width: calc(100% + 176px); height: 72px; animation: fx-tumble-run var(--motion-tumble-dur, 2.4s) cubic-bezier(.3, .1, .6, .9) both; }
   .fx-weed {
-    position: absolute; right: 0; bottom: 0; width: 40px; height: 40px;
+    position: absolute; right: 0; bottom: 0; width: 72px; height: 72px;
     animation: fx-hop calc(var(--motion-tumble-dur, 2.4s) / 4) infinite;
   }
   .fx-weed svg { width: 100%; height: 100%; animation: fx-weed-roll var(--motion-tumble-dur, 2.4s) linear both; }
   /* The puff runs on the hop's beat, so it rises every time the weed comes down. */
   .fx-weed-dust {
-    position: absolute; right: 8px; bottom: -4px; width: 24px; height: 9px; transform-origin: 50% 100%;
+    position: absolute; right: 16px; bottom: -6px; width: 40px; height: 14px; transform-origin: 50% 100%;
     animation: fx-weed-dust calc(var(--motion-tumble-dur, 2.4s) / 4) ease-out infinite;
   }
   .fx-weed-dust svg { display: block; width: 100%; height: 100%; }

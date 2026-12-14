@@ -85,11 +85,12 @@ describe('the pieces a level fires', () => {
     expect(pieces('fx-salute').length).toBe(21);
   });
 
-  it('rolls the tumbleweed as an open tangle of twigs, lit and shaded in flat fills, with a puff of dust where it lands', () => {
+  it('rolls the tumbleweed as a woven ball, lit and shaded in the body tone with yellow twigs, and kicks up dust where it lands', () => {
     tumble(box(0, 0, 400, 80));
     const weed = document.querySelector('.fx-layer .fx-weed svg')!;
-    expect(weed.querySelectorAll('.glim-art-fill-accent').length).toBeGreaterThan(6);
-    expect(weed.querySelectorAll('.glim-art-fill-accent-shade').length).toBeGreaterThan(6);
+    expect(weed.querySelectorAll('.glim-art-fill-stone')).toHaveLength(4);
+    expect(weed.querySelectorAll('.glim-art-fill-stone-shade')).toHaveLength(4);
+    expect(weed.querySelectorAll('.glim-art-fill-accent')).toHaveLength(2);
     expect(weed.querySelector('circle, [stroke]')).toBeNull();
     expect(document.querySelectorAll('.fx-layer .fx-weed-dust svg circle')).toHaveLength(3);
   });
