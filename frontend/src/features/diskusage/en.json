@@ -73,7 +73,16 @@
     "store": "Clear away",
     "restore": "Bring back",
     "discard": "Remove for good",
-    "ask": { "store": "Clear away?", "restore": "Bring back?", "discard": "Remove for good?" },
+    "askHead": {
+      "store": { "one": "Clear away {n} entry?", "other": "Clear away {n} entries?" },
+      "restore": { "one": "Bring back {n} entry?", "other": "Bring back {n} entries?" },
+      "discard": { "one": "Remove {n} entry for good?", "other": "Remove {n} entries for good?" }
+    },
+    "askSub": {
+      "store": "Whatever can't be downloaded again waits in the storeroom until you bring it back.",
+      "restore": "Every entry goes back where it came from.",
+      "discard": "None of it can be brought back afterwards."
+    },
     "steps": {
       "store": "{name} goes into the storeroom",
       "storeAt": "{name} goes into the storeroom at {to}",

@@ -9,7 +9,7 @@ import de from './de.json';
 import StoreroomView from './StoreroomView.vue';
 
 const asked = vi.hoisted(() => ({ lines: [] as string[][], answer: true }));
-vi.mock('./askSteps', () => ({ askSteps: async (_title: string, text: string[]) => { asked.lines.push(text); return asked.answer; } }));
+vi.mock('./askSteps', () => ({ askSteps: async (_op: string, lines: string[]) => { asked.lines.push(lines); return asked.answer; } }));
 
 let answer: StoreroomScan;
 let calls: { path: string; body?: unknown }[];

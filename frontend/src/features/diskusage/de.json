@@ -73,7 +73,16 @@
     "store": "Wegräumen",
     "restore": "Zurückholen",
     "discard": "Endgültig entfernen",
-    "ask": { "store": "Wegräumen?", "restore": "Zurückholen?", "discard": "Endgültig entfernen?" },
+    "askHead": {
+      "store": { "one": "{n} Eintrag wegräumen?", "other": "{n} Einträge wegräumen?" },
+      "restore": { "one": "{n} Eintrag zurückholen?", "other": "{n} Einträge zurückholen?" },
+      "discard": { "one": "{n} Eintrag endgültig entfernen?", "other": "{n} Einträge endgültig entfernen?" }
+    },
+    "askSub": {
+      "store": "Was sich nicht neu laden lässt, wartet in der Abstellkammer, bis du es zurückholst.",
+      "restore": "Jeder Eintrag kommt an seinen alten Platz zurück.",
+      "discard": "Nichts davon lässt sich danach zurückholen."
+    },
     "steps": {
       "store": "{name} kommt in die Abstellkammer",
       "storeAt": "{name} kommt in die Abstellkammer nach {to}",

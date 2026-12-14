@@ -42,14 +42,12 @@ watch(scan, (s) => {
   if (s) emit('summary', t('diskusage.storeroom.foot', { finds: plural(s.finds.length, 'diskusage.storeroom.finds'), held: plural(s.room.length, 'diskusage.storeroom.held') }));
 }, { immediate: true });
 
-const VERBS: Record<StoreroomOp, string> = { store: 'IconArchive', restore: 'IconRestore', discard: 'IconTrash' };
-
 async function act(op: StoreroomOp, refs: StoreroomRef[]) {
   if (!refs.length) return toast(t('diskusage.pickFirst'), 'warn');
   busy.value = true;
   try {
     const plan = await storeroom.plan(op, refs);
-    if (!(await askSteps(t(`diskusage.storeroom.ask.${op}`), plan.map((s) => stepLine(op, s)), t(`diskusage.storeroom.${op}`), VERBS[op]))) return;
+    if (!(await askSteps(op, plan.map((s) => stepLine(op, s))))) return;
     const done = await storeroom.run(op, refs);
     const ok = done.filter((s) => s.done).length, left = done.filter((s) => !s.done);
     if (ok) toast(plural(ok, 'diskusage.storeroom.done'));
