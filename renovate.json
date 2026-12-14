@@ -37,6 +37,22 @@
         "indirect"
       ],
       "enabled": true
+    },
+    {
+      "description": "A major of an indirect desktop module only lands beside the version the backend uses, and go mod tidy takes it out again.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchFileNames": [
+        "desktop/go.mod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     }
   ]
 }
