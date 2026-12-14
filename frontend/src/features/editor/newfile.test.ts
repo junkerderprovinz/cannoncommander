@@ -36,7 +36,7 @@ describe('Neue Datei in the editor', () => {
     run('newFile');
     typed('Notizen.txt');
     expect(verb().disabled).toBe(true);
-    expect(winStack[0]!.props).toMatchObject({ takenText: 'Diesen Namen gibt es hier schon', st: { taken: true } });
+    expect(winStack[0]!.props).toMatchObject({ st: { taken: true, why: 'Diesen Namen gibt es hier schon' } });
     typed('Notizen 2.txt');
     expect(verb().disabled).toBe(false);
   });

@@ -89,6 +89,36 @@ describe('a house name window', () => {
     expect(verb().disabled).toBe(true);
   });
 
+  it('says why a value cannot stand when the check gives its own reason', async () => {
+    await open({ taken: (name) => (name === 'x' ? 'Das passt so nicht' : false) });
+    await type('x');
+    expect(document.querySelector('[data-glim="FieldError"]')!.textContent?.trim()).toBe('Das passt so nicht');
+    expect(document.querySelector('.house-tag--bad')).not.toBeNull();
+    expect(verb().disabled).toBe(true);
+  });
+
+  it('stays open while the run holds on to it', async () => {
+    await open({ run: () => false });
+    await type('Sommer');
+    verb().click();
+    await nextTick();
+    expect(winStack).toHaveLength(1);
+  });
+
+  it('shows on the tag what it is given for the value', async () => {
+    await open({ tag: (name) => `${name}.lnk` });
+    await type('Sommer');
+    expect(document.querySelector('.house-tag')!.textContent?.trim()).toBe('Sommer.lnk');
+  });
+
+  it('tells whoever opened it that it closed', async () => {
+    const closed = vi.fn();
+    await open({ closed });
+    document.querySelector<HTMLButtonElement>('.house-x')!.click();
+    await nextTick();
+    expect(closed).toHaveBeenCalledOnce();
+  });
+
   it('closes from the cross without running', async () => {
     const run = await open();
     document.querySelector<HTMLButtonElement>('.house-x')!.click();
@@ -115,6 +145,22 @@ describe('the name field', () => {
 
   it('keeps a name without a real extension selected as a whole', async () => {
     expect(await selected('Mr. Robot (2015)', true)).toEqual([0, 16]);
+  });
+
+  it('puts its own label over the field', async () => {
+    await open({ label: 'Zeile' });
+    expect(document.querySelector('.house-field')!.textContent).toContain('Zeile');
+  });
+
+  it('brings up the digits for a number', async () => {
+    await open({ kind: 'number', value: '12' });
+    expect(field().getAttribute('inputmode')).toBe('numeric');
+  });
+
+  it('hides a password as it is typed', async () => {
+    await open({ kind: 'password', value: '' });
+    expect(field().type).toBe('password');
+    expect(field().getAttribute('autocomplete')).toBe('current-password');
   });
 
   it('starts with the focus in the field', async () => {

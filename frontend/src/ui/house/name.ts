@@ -13,25 +13,33 @@ export interface NameAsk {
   // Selects the part before the extension, for a file.
   stem?: boolean;
   field?: string;
+  label?: string;
+  kind?: 'name' | 'number' | 'password';
   art: (taken: boolean) => string;
+  // What the tag under the picture says for the value, the value itself unless given.
+  tag?: (value: string) => string;
   verb: string;
   g: string;
-  taken: (name: string) => boolean;
-  takenText: string;
+  // A string says why the value cannot stand, where `takenText` would not fit.
+  taken: (name: string) => boolean | string;
+  takenText?: string;
+  // Returning false keeps the window open, for a run that closes it once an answer comes.
   run: (name: string) => unknown;
+  closed?: () => void;
 }
 
-export function houseName({ head, sub, value, old, stem, field, art, verb, g, taken, takenText, run }: NameAsk) {
-  const st = reactive({ name: value, taken: false });
-  const foot = (blocked: boolean): FootButton[] => [cancelBtn(), { label: verb, g, primary: true, disabled: blocked, run: () => { run(st.name.trim()); } }];
+export function houseName({ head, sub, value, old, stem, field, label, kind = 'name', art, tag, verb, g, taken, takenText = '', run, closed }: NameAsk) {
+  const st = reactive({ name: value, taken: false, why: '' });
+  const foot = (blocked: boolean): FootButton[] => [cancelBtn(), { label: verb, g, primary: true, disabled: blocked, run: () => (run(st.name.trim()) === false ? false : undefined) }];
   const w = win({
-    title: head, house: 'name', body: NameBody, props: { st, head, sub, stem, field, art, takenText }, foot: foot(false),
-    onClose: () => stop(),
+    title: head, house: 'name', body: NameBody, props: { st, head, sub, stem, field, label, kind, art, tag }, foot: foot(false),
+    onClose: () => { stop(); closed?.(); },
   });
   const stop = watchEffect(() => {
     const name = st.name.trim(), bad = name !== old && taken(name);
-    st.taken = bad;
-    w.foot = foot(!name || bad);
+    st.taken = !!bad;
+    st.why = typeof bad === 'string' ? bad : takenText;
+    w.foot = foot(!name || !!bad);
   }, { flush: 'sync' });
   return w;
 }
