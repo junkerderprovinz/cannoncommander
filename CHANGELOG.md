@@ -4,6 +4,22 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.8 (2026-12-15)
+
+The desktop app updates again when an older copy is still open, and GlimStone 5.2.1 comes along.
+
+## 🎨 Design
+
+- **Small pickers without a search field.** The windows that pick an office server or a share provider show their few tiles without a search, and the first tile has the focus as soon as the window opens.
+
+## ⚡ Improved
+
+- **Fresh libraries.** GlimStone 5.2.1, and the container image takes the Alpine security updates published since its base image was built.
+
+## 🐛 Fixed
+
+- **Desktop updates no longer get stuck.** If CannonCommander stayed open across two updates, the next update could not replace the program, and every one after it failed with "access denied". The update now moves the old program aside under a new name and finishes.
+
 ## v1.5.7 (2026-12-15)
 
 Links can go out through other services, every window gets a picture at its head, and shortcuts and tabs move by dragging.
