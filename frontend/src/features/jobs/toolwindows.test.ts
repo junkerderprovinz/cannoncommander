@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type Component, createApp, h, nextTick } from 'vue';
+import { type App, type Component, createApp, h, nextTick } from 'vue';
 import type { Item } from '@/api/client';
 import { tools } from '@/api/tools';
 import { type GatherPlan, type Job, ops } from '@/api/ops';
@@ -131,9 +131,14 @@ describe('a tool window that starts a job', () => {
 });
 
 // The body as the window draws it, with the start of its foot.
+const drawn: App[] = [];
+afterEach(() => { for (const app of drawn.splice(0)) app.unmount(); document.body.replaceChildren(); });
+
 async function body() {
   const w = top(), host = document.body.appendChild(document.createElement('div'));
-  createApp({ render: () => h('div', [h(w.body as Component, w.props), w.startBody ? h(w.startBody, w.props) : null]) }).mount(host);
+  const app = createApp({ render: () => h('div', [h(w.body as Component, w.props), w.startBody ? h(w.startBody, w.props) : null]) });
+  app.mount(host);
+  drawn.push(app);
   for (let i = 0; i < 3; i++) await nextTick();
   return host;
 }

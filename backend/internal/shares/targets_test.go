@@ -250,7 +250,7 @@ func (e *env) shareOut(body map[string]any) (shares.Share, jobs.Job) {
 	}
 	var sh shares.Share
 	a.into(e.t, &sh)
-	if sh.Job == "" || sh.State != shares.StatePending || sh.Link != "" {
+	if sh.Job == "" {
 		e.t.Fatalf("share %+v", sh)
 	}
 	return sh, e.waitJob(sh.Job)
@@ -372,6 +372,27 @@ func TestDeletingAShareOnATargetTakesTheLinkDown(t *testing.T) {
 	f := opened[targets.Zipline]
 	if len(f.revoked) != 1 || f.revoked[0] != (targets.Link{URL: "https://cloud.example.org/s/rechnung.pdf", Ref: "ref-rechnung.pdf"}) {
 		t.Errorf("revoked %v", f.revoked)
+	}
+}
+
+func TestAShareOnATargetIsPendingWithoutALinkWhileItsJobCopies(t *testing.T) {
+	e := newEnv(t)
+	opened := withTargets(t)
+	tg := e.connect(map[string]string{"kind": "zipline", "address": "https://zip.example.org", "token": "tok"})
+	hold := make(chan struct{})
+	opened[targets.Zipline].hold = hold
+	a := e.do("POST", "/shares", map[string]any{"paths": []string{"/mnt/user/dokumente/rechnung.pdf"}, "target": tg.ID}, "X-User", "anna")
+	if a.code != http.StatusAccepted {
+		t.Fatalf("share: %d %s", a.code, a.body)
+	}
+	var sh shares.Share
+	a.into(t, &sh)
+	if sh.Job == "" || sh.State != shares.StatePending || sh.Link != "" {
+		t.Errorf("share %+v", sh)
+	}
+	close(hold)
+	if j := e.waitJob(sh.Job); j.State != jobs.Done {
+		t.Errorf("job %s", j.State)
 	}
 }
 
