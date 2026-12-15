@@ -18,7 +18,7 @@ The quick look shows the whole file, PDFs and presentations page by page, and gr
 
 - **Every page in the quick look.** PDFs and office documents showed only their first page, and presentations only their first slide. All pages now follow one another, and the mouse wheel moves from one to the next.
 - **The whole file in the quick look.** A spreadsheet stopped after twelve rows, a text after 160 lines, and the text of a Word file at the bottom of its sheet. They now show in full and scroll.
-- **Account changes while the app is busy.** Saving an account could fail with "database is locked" when the app was writing something else at the same moment. It now waits its turn.
+- **Saving while the app is busy.** Saving an account, a label or an MCP key could fail with "database is locked" when the app was writing something else at the same moment. It now waits its turn.
 
 ## v1.5.8 (2026-12-15)
 

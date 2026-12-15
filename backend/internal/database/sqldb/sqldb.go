@@ -54,7 +54,11 @@ func NewSQLStoreWithOptions(dbPath string, opts NewSQLStoreOpts) (*SQLStore, boo
 	// With WAL, synchronous=NORMAL keeps the file intact through a crash and a
 	// power cut only costs the last commits. FULL waits for the disk on every
 	// commit, and a job writes several per item.
-	dsn := fmt.Sprintf("file:%s?mode=rwc&_journal_mode=WAL&_synchronous=NORMAL", dbPath)
+	// A transaction takes the write lock when it begins. One that read first
+	// would otherwise sit on a stale snapshot once another connection
+	// committed, and SQLite refuses its write at once (SQLITE_BUSY_SNAPSHOT)
+	// instead of waiting out busy_timeout.
+	dsn := fmt.Sprintf("file:%s?mode=rwc&_journal_mode=WAL&_synchronous=NORMAL&_txlock=immediate", dbPath)
 	db, err := sql.Open(SqliteDriver, sqlitebusy.WithBusyTimeout(dsn))
 	if err != nil {
 		return nil, existingDb, fmt.Errorf("failed to open database: %w", err)
