@@ -4,6 +4,21 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.5.9 (2026-12-15)
+
+The quick look shows the whole file, PDFs and presentations page by page, and grows with large pictures.
+
+## ⚡ Improved
+
+- **The quick look grows with the file.** A large picture, film or page opens as large as its own resolution allows, up to nine tenths of the screen. Small files keep the size you gave the window.
+- **Files without a preview show their icon.** For such a file, the quick look and the preview pane show its icon and properties instead of its first bytes. The full viewer still shows the bytes.
+- **Fresh libraries.** GlimStone 5.2.2.
+
+## 🐛 Fixed
+
+- **Every page in the quick look.** PDFs and office documents showed only their first page, and presentations only their first slide. All pages now follow one another, and the mouse wheel moves from one to the next.
+- **The whole file in the quick look.** A spreadsheet stopped after twelve rows, a text after 160 lines, and the text of a Word file at the bottom of its sheet. They now show in full and scroll.
+
 ## v1.5.8 (2026-12-15)
 
 The desktop app updates again when an older copy is still open, and GlimStone 5.2.1 comes along.
