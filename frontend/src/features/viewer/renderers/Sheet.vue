@@ -19,7 +19,7 @@ const tab = ref(0);
 const sel = ref<[number, number]>([0, 0]);
 const rows = computed(() => sheets.value[tab.value]?.rows ?? []);
 const nCols = computed(() => Math.max(7, ...rows.value.map((r) => r?.length ?? 0)));
-const nRows = computed(() => (props.compact ? 12 : Math.max(rows.value.length + 6, 24)));
+const nRows = computed(() => (props.compact ? Math.max(rows.value.length, 1) : Math.max(rows.value.length + 6, 24)));
 const cell = (r: number, c: number): Cell | undefined => rows.value[r]?.[c];
 const ref0 = computed(() => colName(sel.value[1]) + (sel.value[0] + 1));
 const formula = computed(() => { const c = cell(...sel.value); return c?.f ?? c?.v ?? ''; });

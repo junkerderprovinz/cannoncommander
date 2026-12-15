@@ -20,7 +20,6 @@ const emit = defineEmits<REmits>();
 const all = vref<string[] | null>(null);
 const truncated = vref(false);
 const failed = vref(false);
-const shown = computed(() => (props.compact ? all.value?.slice(0, 160) : all.value) || []);
 const kind = viewKind(props.n), e = ext(props.n.name);
 
 onMounted(async () => {
@@ -42,6 +41,6 @@ onMounted(async () => {
   </div>
   <EmptyState v-if="failed" nested :glyph="emptyArt('broken')" :title="t('viewer.failed')" />
   <div v-else class="cv-code" :class="{ wrap: wrap || compact }">
-    <div class="cv-lines"><div v-for="(l, k) in shown" :key="k" class="ln" v-html="highlight(l, kind, e) || ' '"></div></div>
+    <div class="cv-lines"><div v-for="(l, k) in all ?? []" :key="k" class="ln" v-html="highlight(l, kind, e) || ' '"></div></div>
   </div>
 </template>

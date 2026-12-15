@@ -53,6 +53,9 @@
 .ql.paged :is(.cv-paper, .cv-slide) { scroll-snap-align: start; }
 /* A text without real pages flows on through one sheet. */
 .ql.paged .cv-paper:not(.img) { overflow-y: auto; }
+.ql.paged .cv-paper:not(.img) .pg { height: auto; min-height: 100%; overflow: visible; }
+/* Text and code scroll with the window, not in a box of their own. */
+.ql .cv-compact .cv-code { max-height: none; }
 
 /* The edges and corners resize it, invisible until the pointer finds them. */
 .ql-edge { position: absolute; z-index: 3; touch-action: none; }

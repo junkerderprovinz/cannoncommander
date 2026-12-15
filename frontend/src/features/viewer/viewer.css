@@ -297,3 +297,11 @@ i.k { font-style: normal; color: var(--accent-ink); }
 .cv-web-url:is(:hover, :focus-visible) { color: var(--accent); }
 .cv-web-url:hover span { text-decoration: underline; text-underline-offset: 2px; }
 .cv-web-url:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* A file without a preview shows its icon and its properties, which stand in for the details card below it. */
+.cv-glance { display: grid; justify-items: center; gap: .6rem; width: min(100%, 26rem); margin-inline: auto; padding: 1rem .25rem .25rem; }
+.cv-glance-icon { display: grid; place-items: center; width: 6rem; height: 6rem; color: var(--stone-text-muted); }
+.cv-glance-icon :is(img, svg) { width: 100%; height: 100%; object-fit: contain; }
+.cv-glance .glim-eyebrow { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+.cv-glance > :not(.cv-glance-icon, .glim-eyebrow) { justify-self: stretch; }
+.cv-compact:has(.cv-glance) + .cv-details { display: none; }

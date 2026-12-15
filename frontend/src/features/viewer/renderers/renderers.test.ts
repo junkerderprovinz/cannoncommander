@@ -386,9 +386,48 @@ describe('fonts', () => {
   it('shows a file that is no font in the hex view', async () => {
     broken = true;
     serve({ '/fs/raw': 'kein Font', '/fs/hex': JSON.stringify({ size: 9, offset: 0, data: btoa('kein Font') }) });
-    await show('kaputt.ttf', true);
+    await show('kaputt.ttf');
     expect(document.querySelector('.cv-hex .hx')?.textContent).toContain('kein Font');
     expect(document.querySelector('.cv-font')).toBeNull();
+  });
+});
+
+describe('the whole file in the preview', () => {
+  it('shows every line of a text', async () => {
+    const text = Array.from({ length: 300 }, (_, i) => `Zeile ${i + 1}`).join('\n');
+    serve({ '/fs/text': JSON.stringify({ path: '/mnt/user/docs/notizen.txt', size: text.length, mtime: '', encoding: 'utf-8', text }) });
+    await show('notizen.txt', true);
+    const lines = document.querySelectorAll('.cv-lines .ln');
+    expect(lines).toHaveLength(300);
+    expect(lines[299]?.textContent).toBe('Zeile 300');
+  });
+
+  it('shows every row of a spreadsheet', async () => {
+    serve({ '/fs/raw': Array.from({ length: 40 }, (_, i) => `Posten ${i + 1};${i}`).join('\n') });
+    await show('haushalt.csv', true);
+    const rows = [...document.querySelectorAll('.cv-sheet tbody tr')];
+    expect(rows.length).toBeGreaterThanOrEqual(40);
+    expect(rows.some((r) => r.textContent?.includes('Posten 40'))).toBe(true);
+  });
+});
+
+describe('a file the viewer does not know', () => {
+  it('shows its icon and its properties in the preview instead of its bytes', async () => {
+    serve({ '/fs/hex': JSON.stringify({ size: 4, offset: 0, data: btoa('MZ\x90\x00') }) });
+    await show('setup.bin', true, { size: 2048, owner: 'jdp', group: 'users', mode: '0644' });
+    const glance = document.querySelector('.cv-glance');
+    expect(glance?.querySelector('.cv-glance-icon')).not.toBeNull();
+    expect(glance?.textContent).toContain('setup.bin');
+    expect(glance?.textContent).toContain('2 KB');
+    expect(glance?.textContent).toContain('jdp:users');
+    expect(document.querySelector('.cv-hex')).toBeNull();
+  });
+
+  it('keeps the bytes in the viewer', async () => {
+    serve({ '/fs/hex': JSON.stringify({ size: 4, offset: 0, data: btoa('MZ\x90\x00') }) });
+    await show('setup.bin');
+    expect(document.querySelector('.cv-hex .hx')).not.toBeNull();
+    expect(document.querySelector('.cv-glance')).toBeNull();
   });
 });
 
