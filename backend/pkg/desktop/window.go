@@ -33,9 +33,13 @@ type QuickLook interface {
 // document takes, and both are 0 for anything else. Beside and Below are
 // the width and the height a song takes besides its square cover, which
 // grows to fill the height chosen for the window, and 0 for anything else.
+// Width and Height are the file's own size in pixels, which the window may
+// grow to, and 0 where it has none.
 type Shape struct {
 	Ratio  float64 `json:"ratio"`
 	Need   int     `json:"need"`
 	Beside int     `json:"beside"`
 	Below  int     `json:"below"`
+	Width  int     `json:"width"`
+	Height int     `json:"height"`
 }

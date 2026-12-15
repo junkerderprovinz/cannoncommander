@@ -8,6 +8,8 @@ export interface Box { x: number; y: number; w: number; h: number }
 export type Edge = 'n' | 'e' | 's' | 'w' | 'ne' | 'se' | 'sw' | 'nw';
 export const EDGES: Edge[] = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'];
 const MIN = 160;
+// The share of the screen a large file takes by itself.
+const ROOM = 0.9;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -17,11 +19,13 @@ export function within(b: Box, room: Box): Box {
 }
 
 // The ratio is width over height. Fitting from the size someone chose, instead of from the last picture's box,
-// keeps a tall picture from shrinking every wide one after it.
-export function fit(b: Box, ratio: number, room: Box): Box {
+// keeps a tall picture from shrinking every wide one after it. A file larger than that grows toward its own size, as
+// far as most of the screen.
+export function fit(b: Box, ratio: number, room: Box, size?: { w: number; h: number }): Box {
   const area = Math.sqrt(b.w * b.h);
   let w = area * Math.sqrt(ratio), h = area / Math.sqrt(ratio);
-  const k = Math.min(1, room.w / w, room.h / h);
+  const grow = size?.w ? Math.max(1, Math.min(size.w / w, (room.w * ROOM) / w, (room.h * ROOM) / h)) : 1;
+  const k = Math.min(grow, room.w / w, room.h / h);
   w *= k;
   h *= k;
   return within({ x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w, h }, room);

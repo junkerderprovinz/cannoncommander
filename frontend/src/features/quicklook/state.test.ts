@@ -12,6 +12,23 @@ describe('the quick look window', () => {
     expect(b.y + b.h / 2).toBeCloseTo(500);
   });
 
+  it('grows toward a large picture\'s own size, up to most of the screen', () => {
+    const b = fit({ x: 400, y: 200, w: 600, h: 600 }, 2, screen, { w: 4000, h: 2000 });
+    expect(b.w).toBeCloseTo(1440);
+    expect(b.h).toBeCloseTo(720);
+  });
+
+  it('grows no further than the picture\'s own size', () => {
+    const b = fit({ x: 400, y: 200, w: 600, h: 600 }, 2, screen, { w: 1000, h: 500 });
+    expect(b.w).toBeCloseTo(1000);
+    expect(b.h).toBeCloseTo(500);
+  });
+
+  it('keeps the size it was given for a picture smaller than that', () => {
+    const b = fit({ x: 400, y: 200, w: 600, h: 600 }, 2, screen, { w: 300, h: 150 });
+    expect(b.w * b.h).toBeCloseTo(360000);
+  });
+
   it('shrinks a picture that would not fit on the screen and keeps its shape', () => {
     const b = fit({ x: 0, y: 0, w: 900, h: 900 }, 1 / 3, screen);
     expect(b.h).toBeCloseTo(1000);

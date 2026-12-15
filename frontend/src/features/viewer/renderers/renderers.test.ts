@@ -207,6 +207,13 @@ describe('office files the viewer reads itself', () => {
     expect(document.querySelector('.cv-slide h2')?.textContent).toBe('Rückblick');
   });
 
+  it('shows every slide in the preview, one below the other', async () => {
+    const slide = (title: string) => `<draw:page><draw:frame presentation:class="title"><draw:text-box><text:p>${title}</text:p></draw:text-box></draw:frame></draw:page>`;
+    serve({ '/fs/raw': odf('presentation', slide('Rückblick') + slide('Ausblick')) as BodyInit });
+    await show('rueckblick.odp', true);
+    expect([...document.querySelectorAll('.cv-slide h2')].map((t) => t.textContent)).toEqual(['Rückblick', 'Ausblick']);
+  });
+
   // mammoth reads Word files in the browser only, so the Word templates have no test here.
   it('shows Excel macro files and PowerPoint shows like their plain kin', async () => {
     const lines = ['Erste Zeile'];
@@ -382,5 +389,27 @@ describe('fonts', () => {
     await show('kaputt.ttf', true);
     expect(document.querySelector('.cv-hex .hx')?.textContent).toContain('kein Font');
     expect(document.querySelector('.cv-font')).toBeNull();
+  });
+});
+
+describe('pages of a document', () => {
+  // jsdom loads no pictures, so a page picture says it loaded as soon as it gets its address.
+  class LoadedImage {
+    onload: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+    naturalWidth = 1080;
+    naturalHeight = 1527;
+    set src(_: string) { setTimeout(() => this.onload?.()); }
+  }
+
+  it('shows every page in the preview, one below the other', async () => {
+    vi.stubGlobal('Image', LoadedImage);
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:seite-1', revokeObjectURL: () => {} }));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('png', { headers: { 'X-Page-Count': '3' } })));
+    await show('vertrag.pdf', true);
+    const pages = [...document.querySelectorAll<HTMLImageElement>('.cv-paper img')].map((i) => i.getAttribute('src')!);
+    expect(pages).toHaveLength(3);
+    expect(pages[0]).toBe('blob:seite-1');
+    expect(new URL(pages[2]!, 'http://cc').searchParams.get('page')).toBe('3');
   });
 });

@@ -199,3 +199,9 @@ components:
         below:
           type: integer
           description: The height in pixels a song takes besides its square cover, 0 for anything else.
+        width:
+          type: integer
+          description: The width in pixels of a picture, a film or a page at its own size, which the window may grow to, 0 where it has none.
+        height:
+          type: integer
+          description: The height in pixels of a picture, a film or a page at its own size, 0 where it has none.

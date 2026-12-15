@@ -129,7 +129,7 @@ describe('the quick look', () => {
   });
 
   it('moves where it is dragged and keeps the place for next time', async () => {
-    await picture(1600, 900);
+    await picture(640, 360);
     const [x, y] = place();
     expect(Number.isFinite(x! + y!)).toBe(true);
     pointer(frame().querySelector('img')!, 'pointerdown', 500, 300);
@@ -141,8 +141,15 @@ describe('the quick look', () => {
     await nextTick();
     look.open = true;
     await nextTick();
-    await picture(1600, 900);
+    await picture(640, 360);
     expect(place()).toEqual([x - 40, y + 40]);
+  });
+
+  it("grows with a large picture as far as most of the room", async () => {
+    await picture(4000, 2250);
+    const [w, h] = size();
+    expect(w).toBeCloseTo(innerWidth * 0.9);
+    expect(w / h).toBeCloseTo(16 / 9);
   });
 
   it('grows from a corner and keeps the picture\'s shape', async () => {

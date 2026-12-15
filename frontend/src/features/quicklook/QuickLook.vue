@@ -36,7 +36,7 @@ watch(() => look.open, (open) => {
   room.value = roomNow();
   chosen.value = (prefs.quickBox as Box | undefined) ?? firstBox(room.value);
 }, { immediate: true });
-const { ratio, paged, measure, body, need, around, sized, song } = useShape(k, media);
+const { ratio, paged, measure, size, body, need, around, sized, song } = useShape(k, media);
 // A song's width follows from its height.
 const edges = computed(() => (song.value ? EDGES.filter((e) => e === 'n' || e === 's') : EDGES));
 // A height someone pulled the window to wins over the content's, until a file with a shape of its own comes.
@@ -44,7 +44,7 @@ const pulled = ref(false);
 watch(ratio, (r) => { if (r) pulled.value = false; });
 
 const box = computed(() => {
-  if (ratio.value) return fit(chosen.value, ratio.value, room.value);
+  if (ratio.value) return fit(chosen.value, ratio.value, room.value, size.value);
   if (song.value) return covered(chosen.value, around.value.beside, around.value.below, room.value);
   return sized.value && !pulled.value ? grown(chosen.value, need.value, room.value) : within(chosen.value, room.value);
 });

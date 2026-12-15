@@ -79,7 +79,7 @@ describe('the quick look in a window of its own', () => {
     expect(frame()!.querySelector('.ql-name')!.textContent).toBe('strand.jpg');
     expect(frame()!.querySelector('img')!.getAttribute('src')).toContain('strand.jpg');
     await picture(1600, 900);
-    expect(shapes()).toEqual([{ ratio: 1600 / 900, need: 0 }]);
+    expect(shapes()).toEqual([{ ratio: 1600 / 900, need: 0, width: 1600, height: 900 }]);
   });
 
   it('tells the app the height a text needs', async () => {
@@ -117,7 +117,7 @@ describe('the quick look in a window of its own', () => {
     Object.defineProperty(p, 'offsetWidth', { value: 600, configurable: true });
     Object.defineProperty(p, 'offsetHeight', { value: 849, configurable: true });
     await content(849);
-    expect(shapes()).toEqual([{ ratio: 600 / 849, need: 0 }]);
+    expect(shapes()).toEqual([{ ratio: 600 / 849, need: 0, width: 0, height: 0 }]);
   });
 
   it('tells a shape once while it stays and again for the next look', async () => {

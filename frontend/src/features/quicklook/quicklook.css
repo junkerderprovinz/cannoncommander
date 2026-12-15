@@ -46,9 +46,13 @@
 .ql.web :is(.cv-web-screen, .cv-web-pic) + .cv-web-text { padding: .55rem .9rem .7rem; }
 .ql.windowed.web :is(.cv-web-screen, .cv-web-pic) { border-radius: 0; }
 
-/* A document shows one whole page, as large as the window lets it, in the page's shape that the window takes too. */
-.ql.paged .ql-body { overflow: hidden; display: grid; place-items: center; container-type: size; }
+/* A document shows one whole page at a time, as large as the window lets it, in the page's shape that the window takes
+   too, and the next one below it. */
+.ql.paged .ql-body { overflow: hidden auto; display: grid; justify-items: center; align-content: start; container-type: size; scroll-snap-type: y proximity; scroll-padding-block: .9rem; }
 .ql.paged .cv-compact { width: min(100cqw, 100cqh * var(--ql-page)); }
+.ql.paged :is(.cv-paper, .cv-slide) { scroll-snap-align: start; }
+/* A text without real pages flows on through one sheet. */
+.ql.paged .cv-paper:not(.img) { overflow-y: auto; }
 
 /* The edges and corners resize it, invisible until the pointer finds them. */
 .ql-edge { position: absolute; z-index: 3; touch-action: none; }

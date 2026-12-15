@@ -63,6 +63,22 @@ func TestTheQuickLookTakesThePicturesShapeAtTheChosenSize(t *testing.T) {
 	}
 }
 
+func TestTheQuickLookGrowsTowardALargePicturesOwnSize(t *testing.T) {
+	kept := Bounds{X: 400, Y: 200, Width: 600, Height: 600}
+	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Ratio: 2, Width: 4000, Height: 2000})
+	if box.Width != 1728 || box.Height != 864 {
+		t.Fatalf("opened at %+v, want nine tenths of the screen", box)
+	}
+}
+
+func TestTheQuickLookGrowsNoFurtherThanThePicture(t *testing.T) {
+	kept := Bounds{X: 400, Y: 200, Width: 600, Height: 600}
+	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Ratio: 2, Width: 1000, Height: 500})
+	if box.Width != 1000 || box.Height != 500 {
+		t.Fatalf("opened at %+v", box)
+	}
+}
+
 func TestTheQuickLookTakesTheHeightATextNeeds(t *testing.T) {
 	kept := Bounds{X: 100, Y: 300, Width: 400, Height: 300}
 	_, box := lookBox([]*application.Screen{left}, kept, home, desktop.Shape{Need: 520})

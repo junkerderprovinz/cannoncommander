@@ -69,16 +69,24 @@ func screenAt(screens []*application.Screen, b application.Rect) (application.Re
 	return application.Rect{}, false
 }
 
+// lookRoom is the share of the screen a large file takes by itself.
+const lookRoom = 0.9
+
 // shaped fits a picture or a film into the chosen box in its own shape,
 // around the same middle and with the same area, so a tall picture does not
-// shrink every wide one after it. A song takes the chosen height and only
-// the width its cover needs, and a document the height it needs.
+// shrink every wide one after it. One larger than that grows toward its own
+// size, as far as most of the screen. A song takes the chosen height and
+// only the width its cover needs, and a document the height it needs.
 func shaped(b application.Rect, s desktop.Shape, room application.Rect) application.Rect {
 	switch {
 	case s.Ratio > 0:
 		area := math.Sqrt(float64(b.Width * b.Height))
 		w, h := area*math.Sqrt(s.Ratio), area/math.Sqrt(s.Ratio)
-		k := min(1, float64(room.Width)/w, float64(room.Height)/h)
+		grow := 1.0
+		if s.Width > 0 {
+			grow = max(1, min(float64(s.Width)/w, float64(room.Width)*lookRoom/w, float64(room.Height)*lookRoom/h))
+		}
+		k := min(grow, float64(room.Width)/w, float64(room.Height)/h)
 		w, h = w*k, h*k
 		return onRoom(application.Rect{
 			X: b.X + int(math.Round((float64(b.Width)-w)/2)), Y: b.Y + int(math.Round((float64(b.Height)-h)/2)),

@@ -21,14 +21,14 @@ const count = computed(() => shown.value && t('quicklook.of', { i: shown.value.i
 const kind = computed(() => k.value && viewKind(k.value));
 const media = computed(() => kind.value === 'img' || kind.value === 'video');
 const web = computed(() => kind.value === 'web');
-const { ratio, paged, measure, body, need, around, song } = useShape(k, media);
+const { ratio, paged, measure, size, body, need, around, song } = useShape(k, media);
 
 const channel = openChannel();
 const say = (m: FromLook) => channel.postMessage(m);
 channel.onmessage = ({ data }: MessageEvent<ToLook>) => { shown.value = data.type === 'show' ? data : null; };
 
 // A picture or film waits for its first frame. The app shows the window after a moment anyway.
-const shape = computed(() => (ratio.value ? { ratio: ratio.value, need: 0 } : !media.value && need.value && { ratio: 0, need: need.value, ...(song.value && around.value) }));
+const shape = computed(() => (ratio.value ? { ratio: ratio.value, need: 0, width: size.value.w, height: size.value.h } : !media.value && need.value && { ratio: 0, need: need.value, ...(song.value && around.value) }));
 let told = '';
 watch([shown, shape], ([s, sh]) => {
   if (!s) told = '';

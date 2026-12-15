@@ -11,18 +11,20 @@ import type { REmits, RProps } from './types';
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits & { (e: 'failed'): void }>();
 
-const PAGE_W = 1536, THUMB_W = 240;
+// The quick look draws its pages smaller than the viewer, so the first one comes quickly.
+const PAGE_W = 1536, QUICK_W = 1080, THUMB_W = 240;
 const path = computed(() => joinPath(props.folder, props.n.name));
 const first = ref<FirstPage | null>(null);
 const cur = ref(0);
 const box = ref<HTMLElement | null>(null);
 const count = computed(() => first.value?.count ?? 0);
 const ar = computed(() => (first.value?.width ? `${first.value.width} / ${first.value.height}` : '1 / 1.414'));
-const src = (k: number, w: number) => (k === 0 && w === PAGE_W && first.value ? first.value.url : pageUrl(path.value, k + 1, w, props.n.time));
+const firstW = props.compact ? QUICK_W : PAGE_W;
+const src = (k: number, w: number) => (k === 0 && w === firstW && first.value ? first.value.url : pageUrl(path.value, k + 1, w, props.n.time));
 
 onMounted(async () => {
   try {
-    first.value = await fsFirstPage(path.value, props.compact ? 720 : PAGE_W, props.n.time);
+    first.value = await fsFirstPage(path.value, firstW, props.n.time);
     emit('info', plural(first.value.count, 'pages'));
   } catch {
     emit('failed');
@@ -59,7 +61,9 @@ defineExpose({
 </script>
 
 <template>
-  <div v-if="compact" class="cv-paper img" :style="{ aspectRatio: ar }"><img v-if="first" :src="first.url" alt=""></div>
+  <template v-if="compact">
+    <div v-for="k in count || 1" :key="k" class="cv-paper img" :style="{ aspectRatio: ar }"><img v-if="first" :src="src(k - 1, QUICK_W)" alt="" :loading="k > 1 ? 'lazy' : undefined"></div>
+  </template>
   <template v-else>
     <div class="cv-bar">
       <IconButton :tip="t('viewer.pages.prevTip')" :glyph="glyphComponent('IconBack')" data-pg="-1" @click="go(cur - 1)" />

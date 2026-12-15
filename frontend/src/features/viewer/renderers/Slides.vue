@@ -48,7 +48,9 @@ defineExpose({
 
 <template>
   <template v-if="count">
-    <div v-if="compact" class="cv-slide"><img v-if="picture" :src="picture" alt=""><div v-else class="sl"><h2>{{ slides[0]!.title }}</h2></div></div>
+    <template v-if="compact">
+      <div v-for="(s, k) in slides" :key="k" class="cv-slide"><img v-if="k === 0 && picture" :src="picture" alt=""><div v-else class="sl"><h2>{{ s.title }}</h2><ul><li v-for="(l, i) in s.lines" :key="i">{{ l }}</li></ul></div></div>
+    </template>
     <template v-else>
       <div class="cv-bar">
         <IconButton :tip="t('viewer.slides.prev')" :glyph="glyphComponent('IconBack')" data-sl="-1" @click="go(cur - 1)" />
