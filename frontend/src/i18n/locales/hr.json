@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "Nije povezan uredski poslužitelj",
-      "removeOfficeAsk": "Ukloniti {name}?",
+      "removeAsk": "Ukloniti {name}?",
+      "removeAlText": "Parovi mapa tada se više neće moći planirati u ArrowLoopu. Sam ArrowLoop nastavlja raditi sa svim svojim zadacima.",
+      "alNone": "ArrowLoop nije povezan",
+      "alConnect": "Poveži ArrowLoop",
       "removeOfficeText": "Datoteke Word, Excel i PowerPoint tada se opet otvaraju u ugrađenom pregledu. Sam poslužitelj nastavlja raditi.",
       "connect": "Poveži",
       "connectedTo": "{name} je povezan",
@@ -1442,6 +1445,7 @@
       },
       "keys": "Vaši ključevi",
       "noKeys": "Još nema ključa. Povežite klijenta i CannonCommander će mu izraditi ključ.",
+      "noClient": "Još nije povezan nijedan klijent",
       "write": "Pisanje",
       "writeTip": "S pisanjem asistent izrađuje mape, kopira, premješta, preimenuje, premješta u smeće i vraća iz njega. Svaka promjena je zadatak koji možete poništiti, a ništa se nikad ne briše trajno. Najviše {perCall} stavki po pozivu i {perHour} na sat.",
       "callsToday": {

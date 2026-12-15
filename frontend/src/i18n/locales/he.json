@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "לא חובר שרת משרדי",
-      "removeOfficeAsk": "להסיר את {name}?",
+      "removeAsk": "להסיר את {name}?",
+      "removeAlText": "לא ניתן יהיה עוד לתזמן זוגות תיקיות ב־ArrowLoop. ArrowLoop עצמו ממשיך לפעול עם כל המשימות שלו.",
+      "alNone": "לא חובר ArrowLoop",
+      "alConnect": "חיבור ArrowLoop",
       "removeOfficeText": "קובצי Word, ‏Excel ו־PowerPoint ייפתחו שוב בתצוגה המקדימה המובנית. השרת עצמו ממשיך לפעול.",
       "connect": "התחברות",
       "connectedTo": "{name} מחובר",
@@ -1442,6 +1445,7 @@
       },
       "keys": "המפתחות שלך",
       "noKeys": "עדיין אין מפתח. מחברים לקוח, ו־CannonCommander יוצר לו אחד.",
+      "noClient": "עדיין לא חובר לקוח",
       "write": "כתיבה",
       "writeTip": "כשהכתיבה מותרת, העוזר יוצר תיקיות, מעתיק, מעביר, משנה שמות, מעביר לסל האשפה ומשחזר ממנו. כל שינוי הוא משימה שאפשר לבטל, ושום דבר לא נמחק לצמיתות. לכל היותר {perCall} פריטים בכל קריאה ו־{perHour} בשעה.",
       "callsToday": {

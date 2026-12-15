@@ -1067,7 +1067,10 @@
     },
     "integrations": {
       "noOffice": "未连接任何办公服务器",
-      "removeOfficeAsk": "移除 {name}?",
+      "removeAsk": "移除 {name}?",
+      "removeAlText": "此后无法再在 ArrowLoop 中安排文件夹对。ArrowLoop 本身会带着它的所有任务继续运行。",
+      "alNone": "未连接 ArrowLoop",
+      "alConnect": "连接 ArrowLoop",
       "removeOfficeText": "Word、Excel 和 PowerPoint 文件将再次在内置预览中打开。服务器本身会继续运行。",
       "connect": "连接",
       "connectedTo": "已连接 {name}",
@@ -1348,6 +1351,7 @@
       },
       "keys": "你的密钥",
       "noKeys": "还没有密钥。连接一个客户端，CannonCommander 就会为它创建一个。",
+      "noClient": "尚未连接任何客户端",
       "write": "写入",
       "writeTip": "开启写入后，助手可以新建文件夹、复制、移动、重命名、移到回收站以及从回收站还原。每次更改都是一个可以撤销的任务，任何东西都不会被永久删除。每次调用最多 {perCall} 项，每小时最多 {perHour} 项。",
       "callsToday": {

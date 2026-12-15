@@ -44,6 +44,8 @@ const keys = computed(() => data.value?.keys ?? []);
 const revoked = computed(() => data.value?.revoked ?? []);
 const others = computed(() => every.value?.keys.filter((k) => !k.own) ?? []);
 const working = computed(() => keys.value.filter((k) => !k.unusable).length);
+// An account with nothing connected sees only the way to connect, as every other empty card does.
+const empty = computed(() => !!data.value && !keys.value.length && !revoked.value.length && !data.value.oauth.active);
 const status = computed(() => {
   if (working.value) return cn(working.value, 'mcp.statusOn');
   if (data.value?.oauth.active) return c('mcp.statusOAuth');
@@ -134,38 +136,44 @@ watch(admin, (yes) => { if (yes) void load(); });
 
 <template>
   <Card :title="c('mcp.title')" :hint="c('mcp.hint')" data-mcp="card">
-    <FieldRow :label="c('mcp.status')"><Pill :tone="working ? 'ok' : 'neutral'" data-mcp="status">{{ status }}</Pill></FieldRow>
-    <template v-if="data">
-      <FieldRow :label="c('mcp.endpoint')" :hint="c('mcp.endpointTip')"><CopyField width="grow" :value="endpoint" :label="c('mcp.endpoint')" :text="copyWords()" data-mcp="endpoint" /></FieldRow>
-      <Notice v-if="data.desktop && !portKnown" :text="componentText(language()).notice" data-mcp="port" @dismiss="portKnown = true">{{ c('mcp.desktopPort') }}</Notice>
-      <FieldRow v-if="data.oauth.active && connector" :label="c('mcp.connector')" :hint="c('mcp.connectorTip')"><CopyField width="grow" :value="connector" :label="c('mcp.connector')" :text="copyWords()" /></FieldRow>
-      <FieldRow :label="c('mcp.connect')" :hint="c('mcp.connectTip')"><Button id="mcp-choose" :label="c('mcp.choose')" label-key="IconLink" @click="choose" /></FieldRow>
+    <template v-if="empty">
+      <EmptyState nested :glyph="emptyArt('key')" :title="c('mcp.noClient')" />
+      <div class="glim-empty-foot"><Button id="mcp-choose" :label="c('mcp.choose')" label-key="IconLink" @click="choose" /></div>
     </template>
-    <SubCard :title="c('mcp.keys')">
-      <div v-if="keys.length" class="a-list" data-mcp="keys">
-        <ListRow v-for="k in keys" :key="k.id" :name="k.label" :tip="facts(k)" :data-key="k.id" :action="logAction(k)" :menu="keyMenu(k)">
-          <template #tile><span class="mcp-row-mark"><ClientMark :client="clientById(k.client)" for-key /></span></template>
-          <template #badges>
-            <Pill v-if="k.unusable" tone="warn">{{ c('mcp.unusable') }}</Pill>
-            <Pill v-if="!k.viaOAuth" class="mono">…{{ k.hint }}</Pill>
-            <Pill class="glim-num">{{ cn(k.callsToday, 'mcp.callsToday') }}</Pill>
-            <Pill>{{ k.lastUsedAt ? c('security.used', { ago: ago(k.lastUsedAt) }) : c('security.neverUsed') }}</Pill>
-          </template>
-          <template #actions>
-            <Toggle :model-value="k.canWrite" :label="c('mcp.write')" data-mcp="write" @update:model-value="setWrite(k, $event)" />
-          </template>
-        </ListRow>
-      </div>
-      <EmptyState v-else nested :glyph="emptyArt('key')" :title="c('mcp.noKeys')" />
-      <template v-if="revoked.length">
-        <div class="a-foot"><Button :label="cn(revoked.length, 'mcp.revokedList')" :label-key="showRevoked ? 'IconCollapse' : 'IconExpand'" data-mcp="revoked" @click="showRevoked = !showRevoked" /></div>
-        <div v-if="showRevoked" class="a-list">
-          <ListRow v-for="k in revoked" :key="k.id" :name="k.label" :tip="c('mcp.revokedAt', { date: fmtDate(k.revokedAt) })" :action="logAction(k)" :menu="rowMenu([c('remove'), 'IconTrash', () => purge(k)])">
-            <template #tile><span class="mcp-row-mark mcp-muted"><ClientMark :client="clientById(k.client)" for-key /></span></template>
+    <template v-else>
+      <FieldRow :label="c('mcp.status')"><Pill :tone="working ? 'ok' : 'neutral'" data-mcp="status">{{ status }}</Pill></FieldRow>
+      <template v-if="data">
+        <FieldRow :label="c('mcp.endpoint')" :hint="c('mcp.endpointTip')"><CopyField width="grow" :value="endpoint" :label="c('mcp.endpoint')" :text="copyWords()" data-mcp="endpoint" /></FieldRow>
+        <Notice v-if="data.desktop && !portKnown" :text="componentText(language()).notice" data-mcp="port" @dismiss="portKnown = true">{{ c('mcp.desktopPort') }}</Notice>
+        <FieldRow v-if="data.oauth.active && connector" :label="c('mcp.connector')" :hint="c('mcp.connectorTip')"><CopyField width="grow" :value="connector" :label="c('mcp.connector')" :text="copyWords()" /></FieldRow>
+        <FieldRow :label="c('mcp.connect')" :hint="c('mcp.connectTip')"><Button id="mcp-choose" :label="c('mcp.choose')" label-key="IconLink" @click="choose" /></FieldRow>
+      </template>
+      <SubCard :title="c('mcp.keys')">
+        <div v-if="keys.length" class="a-list" data-mcp="keys">
+          <ListRow v-for="k in keys" :key="k.id" :name="k.label" :tip="facts(k)" :data-key="k.id" :action="logAction(k)" :menu="keyMenu(k)">
+            <template #tile><span class="mcp-row-mark"><ClientMark :client="clientById(k.client)" for-key /></span></template>
+            <template #badges>
+              <Pill v-if="k.unusable" tone="warn">{{ c('mcp.unusable') }}</Pill>
+              <Pill v-if="!k.viaOAuth" class="mono">…{{ k.hint }}</Pill>
+              <Pill class="glim-num">{{ cn(k.callsToday, 'mcp.callsToday') }}</Pill>
+              <Pill>{{ k.lastUsedAt ? c('security.used', { ago: ago(k.lastUsedAt) }) : c('security.neverUsed') }}</Pill>
+            </template>
+            <template #actions>
+              <Toggle :model-value="k.canWrite" :label="c('mcp.write')" data-mcp="write" @update:model-value="setWrite(k, $event)" />
+            </template>
           </ListRow>
         </div>
-      </template>
-    </SubCard>
+        <EmptyState v-else nested :glyph="emptyArt('key')" :title="c('mcp.noKeys')" />
+        <template v-if="revoked.length">
+          <div class="a-foot"><Button :label="cn(revoked.length, 'mcp.revokedList')" :label-key="showRevoked ? 'IconCollapse' : 'IconExpand'" data-mcp="revoked" @click="showRevoked = !showRevoked" /></div>
+          <div v-if="showRevoked" class="a-list">
+            <ListRow v-for="k in revoked" :key="k.id" :name="k.label" :tip="c('mcp.revokedAt', { date: fmtDate(k.revokedAt) })" :action="logAction(k)" :menu="rowMenu([c('remove'), 'IconTrash', () => purge(k)])">
+              <template #tile><span class="mcp-row-mark mcp-muted"><ClientMark :client="clientById(k.client)" for-key /></span></template>
+            </ListRow>
+          </div>
+        </template>
+      </SubCard>
+    </template>
   </Card>
   <Card v-if="admin && every && data" :title="c('mcp.all')" :hint="c('mcp.allTip')" data-mcp="admin">
     <OAuthRows v-if="!data.desktop" :oauth="data.oauth" :connector="connector" :changed="oauthChanged" />

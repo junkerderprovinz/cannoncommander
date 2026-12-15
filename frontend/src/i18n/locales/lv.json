@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "Nav pievienots neviens biroja serveris",
-      "removeOfficeAsk": "Noņemt {name}?",
+      "removeAsk": "Noņemt {name}?",
+      "removeAlText": "Mapju pārus vairs nevarēs ieplānot ArrowLoop. Pats ArrowLoop turpina darboties ar visiem saviem uzdevumiem.",
+      "alNone": "ArrowLoop nav pievienots",
+      "alConnect": "Pievienot ArrowLoop",
       "removeOfficeText": "Word, Excel un PowerPoint faili atkal tiks atvērti iebūvētajā priekšskatījumā. Pats serveris turpina darboties.",
       "connect": "Savienot",
       "connectedTo": "{name} ir savienots",
@@ -1442,6 +1445,7 @@
       },
       "keys": "Tavas atslēgas",
       "noKeys": "Atslēgas vēl nav. Savieno klientu, un CannonCommander tam izveidos atslēgu.",
+      "noClient": "Vēl nav pievienots neviens klients",
       "write": "Rakstīšana",
       "writeTip": "Ar ieslēgtu rakstīšanu asistents veido mapes, kopē, pārvieto, pārdēvē, pārvieto uz atkritni un atjauno no tās. Katra izmaiņa ir uzdevums, ko vari atsaukt, un nekas nekad netiek dzēsts pavisam. Ierakstu ierobežojums: {perCall} vienā izsaukumā un {perHour} stundā.",
       "callsToday": {

@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Ningún servidor de ofimática conectado",
-      "removeOfficeAsk": "Quitar {name}?",
+      "removeAsk": "Quitar {name}?",
+      "removeAlText": "Os pares de cartafoles xa non se poderán planificar en ArrowLoop. ArrowLoop segue a funcionar con todas as súas tarefas.",
+      "alNone": "Non hai ningún ArrowLoop conectado",
+      "alConnect": "Conectar ArrowLoop",
       "removeOfficeText": "Os ficheiros de Word, Excel e PowerPoint volverán abrirse na vista previa integrada. O servidor segue funcionando.",
       "connect": "Conectar",
       "connectedTo": "{name} está conectado",
@@ -1395,6 +1398,7 @@
       },
       "keys": "As túas chaves",
       "noKeys": "Aínda non hai ningunha chave. Conecta un cliente e CannonCommander crea unha para el.",
+      "noClient": "Aínda non hai ningún cliente conectado",
       "write": "Escribir",
       "writeTip": "Coa escritura activada, o asistente crea cartafoles, copia, move, renomea, leva ao lixo e restaura desde alí. Cada cambio é unha tarefa que podes desfacer, e nunca se borra nada definitivamente. Como moito {perCall} elementos por chamada e {perHour} por hora.",
       "callsToday": {

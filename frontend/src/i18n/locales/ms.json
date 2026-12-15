@@ -1067,7 +1067,10 @@
     },
     "integrations": {
       "noOffice": "Tiada pelayan pejabat disambungkan",
-      "removeOfficeAsk": "Buang {name}?",
+      "removeAsk": "Buang {name}?",
+      "removeAlText": "Pasangan folder tidak lagi boleh dijadualkan dalam ArrowLoop. ArrowLoop sendiri terus berjalan dengan semua tugasnya.",
+      "alNone": "Tiada ArrowLoop disambungkan",
+      "alConnect": "Sambungkan ArrowLoop",
       "removeOfficeText": "Fail Word, Excel dan PowerPoint akan dibuka semula dalam pratonton terbina dalam. Pelayan itu sendiri terus berjalan.",
       "connect": "Sambung",
       "connectedTo": "{name} bersambung",
@@ -1348,6 +1351,7 @@
       },
       "keys": "Kunci anda",
       "noKeys": "Belum ada kunci. Sambungkan klien dan CannonCommander akan mencipta satu untuknya.",
+      "noClient": "Belum ada klien yang disambungkan",
       "write": "Tulis",
       "writeTip": "Dengan kebenaran menulis, pembantu boleh mencipta folder, menyalin, mengalihkan, menamakan semula, mengalihkan ke tong sampah dan memulihkan daripadanya. Setiap perubahan ialah tugas yang boleh anda buat asal, dan tiada apa yang dipadam terus. Paling banyak {perCall} entri bagi setiap panggilan dan {perHour} sejam.",
       "callsToday": {

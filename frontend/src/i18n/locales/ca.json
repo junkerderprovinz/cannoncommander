@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "Cap servidor d’ofimàtica connectat",
-      "removeOfficeAsk": "Vols treure {name}?",
+      "removeAsk": "Vols treure {name}?",
+      "removeAlText": "Les parelles de carpetes ja no es podran planificar a ArrowLoop. ArrowLoop continua funcionant amb totes les seves tasques.",
+      "alNone": "No hi ha cap ArrowLoop connectat",
+      "alConnect": "Connecta ArrowLoop",
       "removeOfficeText": "Els fitxers de Word, Excel i PowerPoint tornaran a obrir-se a la vista prèvia integrada. El servidor continua funcionant.",
       "connect": "Connecta",
       "connectedTo": "{name} està connectat",
@@ -1442,6 +1445,7 @@
       },
       "keys": "Les vostres claus",
       "noKeys": "Encara no hi ha cap clau. Connecteu un client i el CannonCommander en crearà una per a ell.",
+      "noClient": "Encara no hi ha cap client connectat",
       "write": "Escriptura",
       "writeTip": "Amb l'escriptura activada, l'assistent crea carpetes, copia, mou, canvia noms, envia a la paperera i en restaura. Cada canvi és una tasca que podeu desfer, i mai no se suprimeix res definitivament. Com a màxim {perCall} elements per crida i {perHour} per hora.",
       "callsToday": {

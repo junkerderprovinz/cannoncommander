@@ -1,9 +1,10 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, nextTick } from 'vue';
+import { createApp, h, nextTick } from 'vue';
 import type { AppSettings, FoundOffice } from '@/api/admin';
 import shareEn from '@/features/share/en.json';
 import { addMessages, setLanguage } from '@/i18n';
+import WindowHost from '@/core/WindowHost.vue';
 import { winStack } from '@/core/windows';
 import { useUser } from '@/stores/user';
 import en from '../en.json';
@@ -24,6 +25,8 @@ async function server(url: string, init: RequestInit = {}) {
   if (path === '/admin/app' && method === 'GET') return answer(200, settings);
   if (path === '/admin/app') {
     settings.office = { ...settings.office, ...(body.office ?? {}) };
+    const { token, ...al } = body.arrowloop ?? {};
+    settings.arrowloop = { ...settings.arrowloop, ...al, ...(token === undefined ? {} : { tokenSet: token !== '' }) };
     return answer(200, settings);
   }
   if (path === '/admin/office/found') return answer(200, found);
@@ -78,7 +81,7 @@ async function open(role = 'admin') {
   const pinia = createPinia();
   setActivePinia(pinia);
   useUser().me = { name: 'anna', full: 'Anna', role };
-  app = createApp(Integrations).use(pinia);
+  app = createApp({ render: () => [h(Integrations), h(WindowHost)] }).use(pinia);
   app.mount(document.body.appendChild(document.createElement('div')));
   await settle();
 }
@@ -146,6 +149,72 @@ describe('the office card', () => {
     expect(sent.at(-1)).toMatchObject({ body: { office: { kind: 'none' } } });
     expect(conn()).toBeNull();
     expect(document.querySelector('[data-office] .glim-empty')).not.toBeNull();
+  });
+});
+
+describe('the ArrowLoop card', () => {
+  const row = () => document.querySelector<HTMLElement>('[data-arrowloop] [data-glim="ConnectionRow"]');
+  const action = (id: string) => row()?.querySelector<HTMLButtonElement>(`[data-connection="${id}"]`);
+  const type = async (sel: string, text: string) => {
+    const input = document.querySelector<HTMLInputElement>(`${sel} input, input${sel}`)!;
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+    await settle();
+  };
+  const primary = () => [...document.querySelectorAll<HTMLButtonElement>('[data-f]')].at(-1)!;
+
+  it('is an empty card with the connect button under it while no address is set', async () => {
+    await open();
+    expect(document.querySelector('[data-arrowloop] .glim-empty')?.textContent).toContain('No ArrowLoop connected');
+    expect(document.querySelector('[data-arrowloop] .glim-empty-foot [data-arrowloop-add]')?.textContent).toContain('Connect ArrowLoop');
+    expect(document.querySelector('[data-arrowloop] #a-alurl, [data-arrowloop] #a-altoken')).toBeNull();
+    expect(row()).toBeNull();
+  });
+
+  it('shows the connected ArrowLoop as a row to test, edit and remove, with the paths under it', async () => {
+    settings.arrowloop = { url: 'http://tower.lan:8095', tokenSet: true, paths: { '/mnt/user': '/data' } };
+    await open();
+    expect(row()?.getAttribute('aria-label')).toBe('ArrowLoop');
+    expect(row()?.querySelector('.glim-connection-status')?.textContent).toBe('http://tower.lan:8095');
+    expect(row()?.querySelector('.glim-connection-tile svg')).not.toBeNull();
+    for (const id of ['test', 'edit', 'remove']) expect(action(id)).not.toBeNull();
+    expect(document.querySelector<HTMLInputElement>('[data-arrowloop] input[placeholder="/data"]')?.value).toBe('/data');
+    expect(document.querySelector('[data-arrowloop] .glim-empty')).toBeNull();
+  });
+
+  it('connects from a window with the address and the token, then tests the connection', async () => {
+    await open();
+    await click(document.querySelector('[data-arrowloop-add]')!);
+    await type('#a-alurl', 'http://tower.lan:8095');
+    await type('#a-altoken', 'al_secret');
+    await click(primary());
+    expect(sent.find((x) => x.path === '/admin/app')).toMatchObject({ body: { arrowloop: { url: 'http://tower.lan:8095', token: 'al_secret' } } });
+    expect(sent.at(-1)).toMatchObject({ path: '/admin/integrations/test', body: { kind: 'arrowloop', url: 'http://tower.lan:8095', token: 'al_secret' } });
+    expect(document.querySelector('#a-alurl')).toBeNull();
+    expect(row()?.querySelector('.glim-connection-status')?.textContent).toBe('http://tower.lan:8095');
+  });
+
+  it('keeps the window open on an address without its scheme', async () => {
+    await open();
+    await click(document.querySelector('[data-arrowloop-add]')!);
+    await type('#a-alurl', 'tower.lan:8095');
+    await click(primary());
+    expect(sent.some((x) => x.path === '/admin/app')).toBe(false);
+    expect(document.querySelector('#a-alurl')).not.toBeNull();
+  });
+
+  it('removes the connection only on the second click in its window', async () => {
+    settings.arrowloop = { url: 'http://tower.lan:8095', tokenSet: true };
+    await open();
+    await click(action('remove')!);
+    expect(sent.some((x) => x.body?.arrowloop)).toBe(false);
+    const verb = winStack.at(-1)!.foot.find((f) => f.primary)!;
+    expect(verb.sure).toBeTruthy();
+    await verb.run?.(document.body);
+    await settle();
+    expect(sent.at(-1)).toMatchObject({ body: { arrowloop: { url: '', token: '' } } });
+    expect(row()).toBeNull();
+    expect(document.querySelector('[data-arrowloop] .glim-empty')).not.toBeNull();
   });
 });
 

@@ -1067,7 +1067,10 @@
     },
     "integrations": {
       "noOffice": "Belum ada server office yang terhubung",
-      "removeOfficeAsk": "Hapus {name}?",
+      "removeAsk": "Hapus {name}?",
+      "removeAlText": "Pasangan folder tidak bisa lagi dijadwalkan di ArrowLoop. ArrowLoop sendiri tetap berjalan dengan semua tugasnya.",
+      "alNone": "Tidak ada ArrowLoop yang terhubung",
+      "alConnect": "Hubungkan ArrowLoop",
       "removeOfficeText": "File Word, Excel, dan PowerPoint akan kembali terbuka di pratinjau bawaan. Servernya sendiri tetap berjalan.",
       "connect": "Hubungkan",
       "connectedTo": "{name} terhubung",
@@ -1348,6 +1351,7 @@
       },
       "keys": "Kunci Anda",
       "noKeys": "Belum ada kunci. Hubungkan klien dan CannonCommander akan membuatkan satu untuknya.",
+      "noClient": "Belum ada klien yang terhubung",
       "write": "Tulis",
       "writeTip": "Dengan izin menulis, asisten bisa membuat folder, menyalin, memindahkan, mengganti nama, memindahkan ke Tempat Sampah, dan memulihkan dari sana. Setiap perubahan adalah tugas yang bisa Anda urungkan, dan tidak ada yang pernah dihapus permanen. Paling banyak {perCall} entri per panggilan dan {perHour} per jam.",
       "callsToday": {

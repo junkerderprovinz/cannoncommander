@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Toimistopalvelinta ei ole yhdistetty",
-      "removeOfficeAsk": "Poistetaanko {name}?",
+      "removeAsk": "Poistetaanko {name}?",
+      "removeAlText": "Kansioparien ajastaminen ArrowLoopiin ei sen jälkeen onnistu. ArrowLoop itse jatkaa toimintaansa kaikkine tehtävineen.",
+      "alNone": "ArrowLoopia ei ole yhdistetty",
+      "alConnect": "Yhdistä ArrowLoop",
       "removeOfficeText": "Word-, Excel- ja PowerPoint-tiedostot avautuvat taas sisäänrakennetussa esikatselussa. Palvelin itse jatkaa toimintaansa.",
       "connect": "Yhdistä",
       "connectedTo": "{name} on yhdistetty",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Avaimesi",
       "noKeys": "Ei vielä avainta. Yhdistä asiakasohjelma, niin CannonCommander luo sille avaimen.",
+      "noClient": "Asiakasta ei ole vielä yhdistetty",
       "write": "Kirjoitus",
       "writeTip": "Kun kirjoitus on päällä, avustaja voi luoda kansioita, kopioida, siirtää, nimetä uudelleen, siirtää roskakoriin ja palauttaa sieltä. Jokainen muutos on työ, jonka voit kumota, eikä mitään koskaan poisteta lopullisesti. Enintään {perCall} kohdetta kutsua kohden ja {perHour} tunnissa.",
       "callsToday": {

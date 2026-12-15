@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "Niciun server de birou conectat",
-      "removeOfficeAsk": "Elimini {name}?",
+      "removeAsk": "Elimini {name}?",
+      "removeAlText": "Perechile de foldere nu mai pot fi planificate apoi în ArrowLoop. ArrowLoop însuși continuă să ruleze cu toate sarcinile sale.",
+      "alNone": "Niciun ArrowLoop conectat",
+      "alConnect": "Conectează ArrowLoop",
       "removeOfficeText": "Fișierele Word, Excel și PowerPoint se vor deschide din nou în previzualizarea integrată. Serverul în sine continuă să ruleze.",
       "connect": "Conectează",
       "connectedTo": "{name} este conectat",
@@ -1442,6 +1445,7 @@
       },
       "keys": "Cheile tale",
       "noKeys": "Încă nicio cheie. Conectează un client și CannonCommander creează una pentru el.",
+      "noClient": "Niciun client conectat încă",
       "write": "Scriere",
       "writeTip": "Cu scrierea pornită, asistentul creează dosare, copiază, mută, redenumește, mută în coș și restaurează de acolo. Fiecare modificare e o sarcină pe care o poți anula, iar nimic nu se șterge vreodată definitiv. Limita de elemente: {perCall} pe apel și {perHour} pe oră.",
       "callsToday": {

@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Enginn skrifstofuþjónn tengdur",
-      "removeOfficeAsk": "Fjarlægja {name}?",
+      "removeAsk": "Fjarlægja {name}?",
+      "removeAlText": "Þá er ekki lengur hægt að skipuleggja möppupör í ArrowLoop. ArrowLoop sjálft heldur áfram að keyra með öll sín verk.",
+      "alNone": "Ekkert ArrowLoop tengt",
+      "alConnect": "Tengja ArrowLoop",
       "removeOfficeText": "Word-, Excel- og PowerPoint-skrár opnast þá aftur í innbyggðri forskoðun. Þjónninn sjálfur heldur áfram að keyra.",
       "connect": "Tengja",
       "connectedTo": "{name} er tengt",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Lyklarnir þínir",
       "noKeys": "Enginn lykill enn. Tengdu biðlara og CannonCommander býr til lykil fyrir hann.",
+      "noClient": "Enginn biðlari tengdur enn",
       "write": "Skrifa",
       "writeTip": "Með skrifum getur aðstoðarmaðurinn búið til möppur, afritað, fært, endurnefnt, sett í ruslið og sótt þaðan aftur. Hver breyting er verk sem þú getur afturkallað og engu er nokkurn tíma eytt endanlega. Mest {perCall} atriði í hverju kalli og {perHour} á klukkustund.",
       "callsToday": {

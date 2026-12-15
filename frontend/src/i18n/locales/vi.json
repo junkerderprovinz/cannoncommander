@@ -1067,7 +1067,10 @@
     },
     "integrations": {
       "noOffice": "Chưa kết nối máy chủ văn phòng nào",
-      "removeOfficeAsk": "Gỡ {name}?",
+      "removeAsk": "Gỡ {name}?",
+      "removeAlText": "Các cặp thư mục sẽ không thể lên lịch trong ArrowLoop nữa. Bản thân ArrowLoop vẫn chạy tiếp với mọi công việc của nó.",
+      "alNone": "Chưa kết nối ArrowLoop",
+      "alConnect": "Kết nối ArrowLoop",
       "removeOfficeText": "Tệp Word, Excel và PowerPoint sẽ lại mở trong bản xem trước tích hợp. Bản thân máy chủ vẫn tiếp tục chạy.",
       "connect": "Kết nối",
       "connectedTo": "Đã kết nối {name}",
@@ -1348,6 +1351,7 @@
       },
       "keys": "Khóa của bạn",
       "noKeys": "Chưa có khóa nào. Hãy kết nối một máy khách, CannonCommander sẽ tạo khóa cho nó.",
+      "noClient": "Chưa kết nối máy khách nào",
       "write": "Ghi",
       "writeTip": "Khi được ghi, trợ lý có thể tạo thư mục, sao chép, di chuyển, đổi tên, chuyển vào thùng rác và khôi phục từ đó. Mỗi thay đổi là một công việc bạn có thể hoàn tác, và không gì bị xóa vĩnh viễn. Tối đa {perCall} mục mỗi lần gọi và {perHour} mục mỗi giờ.",
       "callsToday": {

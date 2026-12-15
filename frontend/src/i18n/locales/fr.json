@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "Aucun serveur bureautique connecté",
-      "removeOfficeAsk": "Retirer {name} ?",
+      "removeAsk": "Retirer {name} ?",
+      "removeAlText": "Les paires de dossiers ne pourront plus être planifiées dans ArrowLoop. ArrowLoop continue de tourner avec toutes ses tâches.",
+      "alNone": "Aucun ArrowLoop connecté",
+      "alConnect": "Connecter ArrowLoop",
       "removeOfficeText": "Les fichiers Word, Excel et PowerPoint s’ouvriront de nouveau dans l’aperçu intégré. Le serveur lui-même continue de tourner.",
       "connect": "Connecter",
       "connectedTo": "{name} est connecté",
@@ -1442,6 +1445,7 @@
       },
       "keys": "Vos clés",
       "noKeys": "Aucune clé pour l'instant. Connectez un client et CannonCommander en crée une pour lui.",
+      "noClient": "Aucun client connecté pour l’instant",
       "write": "Écriture",
       "writeTip": "Avec l'écriture, l'assistant crée des dossiers, copie, déplace, renomme, met à la corbeille et en restaure. Chaque modification est une tâche que vous pouvez annuler, et rien n'est jamais supprimé définitivement. Au plus {perCall} éléments par appel et {perHour} par heure.",
       "callsToday": {

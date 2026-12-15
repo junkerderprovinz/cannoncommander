@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Ez dago bulegotika-zerbitzaririk konektatuta",
-      "removeOfficeAsk": "{name} kendu?",
+      "removeAsk": "{name} kendu?",
+      "removeAlText": "Karpeta bikoteak ezin izango dira ArrowLoopen programatu. ArrowLoopek bere zeregin guztiekin jarraitzen du.",
+      "alNone": "Ez dago ArrowLooprik konektatuta",
+      "alConnect": "Konektatu ArrowLoop",
       "removeOfficeText": "Word, Excel eta PowerPoint fitxategiak berriro aurrebista integratuan irekiko dira. Zerbitzariak berak martxan jarraitzen du.",
       "connect": "Konektatu",
       "connectedTo": "{name} konektatuta dago",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Zure gakoak",
       "noKeys": "Oraindik ez dago gakorik. Konektatu bezero bat, eta CannonCommander-ek bat sortuko dio.",
+      "noClient": "Oraindik ez dago bezerorik konektatuta",
       "write": "Idatzi",
       "writeTip": "Idaztea aktibatuta dagoenean, laguntzaileak karpetak sor ditzake, eta elementuak kopiatu, mugitu, izenez aldatu, zakarrontzira bota eta handik leheneratu. Aldaketa bakoitza desegin dezakezun lan bat da, eta ez da inoiz ezer betiko ezabatzen. Gehienez {perCall} elementu dei bakoitzeko eta {perHour} orduko.",
       "callsToday": {

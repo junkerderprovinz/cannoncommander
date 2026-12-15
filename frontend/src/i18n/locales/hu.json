@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Nincs csatlakoztatott irodai kiszolgáló",
-      "removeOfficeAsk": "Eltávolítod: {name}?",
+      "removeAsk": "Eltávolítod: {name}?",
+      "removeAlText": "A mappapárokat ezután nem lehet többé ütemezni az ArrowLoopban. Maga az ArrowLoop az összes feladatával tovább fut.",
+      "alNone": "Nincs csatlakoztatott ArrowLoop",
+      "alConnect": "ArrowLoop csatlakoztatása",
       "removeOfficeText": "A Word-, Excel- és PowerPoint-fájlok ezután ismét a beépített előnézetben nyílnak meg. Maga a kiszolgáló tovább fut.",
       "connect": "Kapcsolódás",
       "connectedTo": "{name} kapcsolódva",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Az Ön kulcsai",
       "noKeys": "Még nincs kulcs. Csatlakoztasson egy klienst, és a CannonCommander létrehoz neki egyet.",
+      "noClient": "Még nincs csatlakoztatott kliens",
       "write": "Írás",
       "writeTip": "Bekapcsolt írással az asszisztens mappákat hoz létre, másol, áthelyez, átnevez, a kukába helyez és onnan visszaállít. Minden módosítás egy feladat, amelyet visszavonhat, és semmi sem törlődik véglegesen. Hívásonként legfeljebb {perCall}, óránként {perHour} elem.",
       "callsToday": {

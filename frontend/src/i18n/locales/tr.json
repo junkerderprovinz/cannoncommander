@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Bağlı ofis sunucusu yok",
-      "removeOfficeAsk": "{name} kaldırılsın mı?",
+      "removeAsk": "{name} kaldırılsın mı?",
+      "removeAlText": "Klasör çiftleri artık ArrowLoop'ta planlanamaz. ArrowLoop'un kendisi tüm işleriyle çalışmaya devam eder.",
+      "alNone": "Bağlı ArrowLoop yok",
+      "alConnect": "ArrowLoop'u bağla",
       "removeOfficeText": "Word, Excel ve PowerPoint dosyaları yeniden yerleşik önizlemede açılır. Sunucunun kendisi çalışmaya devam eder.",
       "connect": "Bağlan",
       "connectedTo": "{name} bağlandı",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Anahtarların",
       "noKeys": "Henüz anahtar yok. Bir istemci bağla, CannonCommander onun için bir anahtar oluştursun.",
+      "noClient": "Henüz bağlı bir istemci yok",
       "write": "Yazma",
       "writeTip": "Yazma açıkken asistan klasör oluşturur, kopyalar, taşır, yeniden adlandırır, çöp kutusuna taşır ve oradan geri yükler. Her değişiklik geri alabileceğin bir iştir ve hiçbir şey asla kalıcı olarak silinmez. Çağrı başına en fazla {perCall}, saatte en fazla {perHour} öğe.",
       "callsToday": {

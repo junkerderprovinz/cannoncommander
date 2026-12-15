@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Kontoriserverit pole ühendatud",
-      "removeOfficeAsk": "Kas eemaldada {name}?",
+      "removeAsk": "Kas eemaldada {name}?",
+      "removeAlText": "Kaustapaare ei saa siis enam ArrowLoopis ajastada. ArrowLoop ise töötab edasi kõigi oma ülesannetega.",
+      "alNone": "ArrowLoop pole ühendatud",
+      "alConnect": "Ühenda ArrowLoop",
       "removeOfficeText": "Wordi, Exceli ja PowerPointi failid avanevad siis jälle sisseehitatud eelvaates. Server ise töötab edasi.",
       "connect": "Ühenda",
       "connectedTo": "{name} on ühendatud",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Sinu võtmed",
       "noKeys": "Võtit veel pole. Ühenda klient ja CannonCommander loob talle võtme.",
+      "noClient": "Ühtegi klienti pole veel ühendatud",
       "write": "Kirjutamine",
       "writeTip": "Kui kirjutamine on sees, loob assistent kaustu, kopeerib, teisaldab, nimetab ümber, viib prügikasti ja taastab sealt. Iga muudatus on töö, mille saad tagasi võtta, ja midagi ei kustutata kunagi lõplikult. Kuni {perCall} kirjet kutse kohta ja {perHour} tunnis.",
       "callsToday": {

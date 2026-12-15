@@ -119,6 +119,15 @@ async function confirmPassword(password: string) {
 const cardTitles = () => [...document.querySelectorAll('.glim-notch-card > h2')].map((x) => x.textContent?.trim());
 
 describe('the MCP server card', () => {
+  it('is an empty card with the client choice under it while the account has no key', async () => {
+    list = settings({ keys: [] });
+    await mount();
+    expect(q('[data-mcp="card"] .glim-empty')?.textContent).toContain('Noch kein Client angebunden');
+    expect(q('[data-mcp="card"] .glim-empty-foot #mcp-choose')?.textContent).toContain('Client wählen');
+    for (const it of ['status', 'endpoint', 'keys']) expect(q(`[data-mcp="${it}"]`)).toBeNull();
+    expect(q('[data-mcp="card"] .glim-subcard')).toBeNull();
+  });
+
   it('shows the account its own keys and the endpoint, and no other account\'s', async () => {
     await mount();
     expect(cardTitles()).toEqual(['MCP-Server']);

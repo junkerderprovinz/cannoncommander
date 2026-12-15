@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "Nessun server per ufficio collegato",
-      "removeOfficeAsk": "Rimuovere {name}?",
+      "removeAsk": "Rimuovere {name}?",
+      "removeAlText": "Le coppie di cartelle non potranno più essere pianificate in ArrowLoop. ArrowLoop continua a funzionare con tutte le sue attività.",
+      "alNone": "Nessun ArrowLoop collegato",
+      "alConnect": "Collega ArrowLoop",
       "removeOfficeText": "I file Word, Excel e PowerPoint torneranno ad aprirsi nell’anteprima integrata. Il server continua a funzionare.",
       "connect": "Connetti",
       "connectedTo": "{name} è connesso",
@@ -1442,6 +1445,7 @@
       },
       "keys": "Le tue chiavi",
       "noKeys": "Ancora nessuna chiave. Collega un client e CannonCommander ne crea una apposta per lui.",
+      "noClient": "Nessun client ancora collegato",
       "write": "Scrittura",
       "writeTip": "Con la scrittura attiva, l'assistente crea cartelle, copia, sposta, rinomina, mette nel cestino e ripristina da lì. Ogni modifica è un lavoro che puoi annullare, e niente viene mai eliminato definitivamente. Al massimo {perCall} elementi per chiamata e {perHour} all'ora.",
       "callsToday": {

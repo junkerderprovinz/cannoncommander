@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Geen officeserver gekoppeld",
-      "removeOfficeAsk": "{name} verwijderen?",
+      "removeAsk": "{name} verwijderen?",
+      "removeAlText": "Mapparen kunnen dan niet meer in ArrowLoop worden ingepland. ArrowLoop zelf blijft draaien met al zijn taken.",
+      "alNone": "Geen ArrowLoop gekoppeld",
+      "alConnect": "ArrowLoop koppelen",
       "removeOfficeText": "Word-, Excel- en PowerPoint-bestanden openen dan weer in de ingebouwde voorvertoning. De server zelf blijft draaien.",
       "connect": "Verbinden",
       "connectedTo": "{name} is verbonden",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Je sleutels",
       "noKeys": "Nog geen sleutel. Verbind een client en CannonCommander maakt er een voor hem aan.",
+      "noClient": "Nog geen client gekoppeld",
       "write": "Schrijven",
       "writeTip": "Met schrijven aan maakt de assistent mappen aan, kopieert, verplaatst, hernoemt, verplaatst naar de prullenbak en zet daaruit terug. Elke wijziging is een taak die je ongedaan kunt maken, en er wordt nooit iets definitief verwijderd. Hoogstens {perCall} items per aanroep en {perHour} per uur.",
       "callsToday": {

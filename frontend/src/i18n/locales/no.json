@@ -1112,7 +1112,10 @@
     },
     "integrations": {
       "noOffice": "Ingen kontorserver tilkoblet",
-      "removeOfficeAsk": "Fjerne {name}?",
+      "removeAsk": "Fjerne {name}?",
+      "removeAlText": "Mappepar kan da ikke lenger planlegges i ArrowLoop. ArrowLoop selv fortsetter å kjøre med alle oppgavene sine.",
+      "alNone": "Ingen ArrowLoop koblet til",
+      "alConnect": "Koble til ArrowLoop",
       "removeOfficeText": "Word-, Excel- og PowerPoint-filer åpnes da igjen i den innebygde forhåndsvisningen. Selve serveren fortsetter å kjøre.",
       "connect": "Koble til",
       "connectedTo": "{name} er tilkoblet",
@@ -1395,6 +1398,7 @@
       },
       "keys": "Nøklene dine",
       "noKeys": "Ingen nøkkel ennå. Koble til en klient, så oppretter CannonCommander en til den.",
+      "noClient": "Ingen klient koblet til ennå",
       "write": "Skriving",
       "writeTip": "Med skriving slått på kan assistenten opprette mapper, kopiere, flytte, gi nytt navn, legge i papirkurven og hente tilbake derfra. Hver endring er en jobb du kan angre, og ingenting blir noen gang slettet for godt. Høyst {perCall} elementer per kall og {perHour} per time.",
       "callsToday": {

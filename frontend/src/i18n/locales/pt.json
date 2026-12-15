@@ -1157,7 +1157,10 @@
     },
     "integrations": {
       "noOffice": "Nenhum servidor de escritório ligado",
-      "removeOfficeAsk": "Remover {name}?",
+      "removeAsk": "Remover {name}?",
+      "removeAlText": "Os pares de pastas deixam de poder ser agendados no ArrowLoop. O próprio ArrowLoop continua a funcionar com todas as suas tarefas.",
+      "alNone": "Nenhum ArrowLoop ligado",
+      "alConnect": "Ligar ArrowLoop",
       "removeOfficeText": "Os ficheiros Word, Excel e PowerPoint voltam a abrir na pré-visualização integrada. O servidor continua a funcionar.",
       "connect": "Ligar",
       "connectedTo": "{name} está ligado",
@@ -1442,6 +1445,7 @@
       },
       "keys": "As suas chaves",
       "noKeys": "Ainda sem chaves. Ligue um cliente e o CannonCommander cria uma para ele.",
+      "noClient": "Ainda não há nenhum cliente ligado",
       "write": "Escrita",
       "writeTip": "Com a escrita ligada, o assistente cria pastas, copia, move, muda nomes, envia para a reciclagem e restaura a partir dela. Cada alteração é uma tarefa que pode anular, e nada é alguma vez eliminado definitivamente. No máximo {perCall} itens por chamada e {perHour} por hora.",
       "callsToday": {

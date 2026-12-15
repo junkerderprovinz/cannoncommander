@@ -1202,7 +1202,10 @@
     },
     "integrations": {
       "noOffice": "Neprijungtas joks biuro serveris",
-      "removeOfficeAsk": "Pašalinti {name}?",
+      "removeAsk": "Pašalinti {name}?",
+      "removeAlText": "Aplankų porų nebebus galima suplanuoti ArrowLoop. Pats ArrowLoop toliau veikia su visomis savo užduotimis.",
+      "alNone": "ArrowLoop neprijungtas",
+      "alConnect": "Prijungti ArrowLoop",
       "removeOfficeText": "Word, Excel ir PowerPoint failai vėl bus atidaromi integruotoje peržiūroje. Pats serveris veikia toliau.",
       "connect": "Prisijungti",
       "connectedTo": "{name} prijungtas",
@@ -1489,6 +1492,7 @@
       },
       "keys": "Tavo raktai",
       "noKeys": "Rakto dar nėra. Prijunk klientą ir CannonCommander jam sukurs raktą.",
+      "noClient": "Dar neprijungtas joks klientas",
       "write": "Rašymas",
       "writeTip": "Kai rašymas įjungtas, asistentas kuria aplankus, kopijuoja, perkelia, pervardija, perkelia į šiukšlinę ir iš jos atkuria. Kiekvienas pakeitimas yra užduotis, kurią gali anuliuoti, ir niekas niekada neištrinama visam laikui. Įrašų per kvietimą daugiausia {perCall}, per valandą {perHour}.",
       "callsToday": {

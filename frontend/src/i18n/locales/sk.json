@@ -1202,7 +1202,10 @@
     },
     "integrations": {
       "noOffice": "Nie je pripojený žiadny kancelársky server",
-      "removeOfficeAsk": "Odstrániť {name}?",
+      "removeAsk": "Odstrániť {name}?",
+      "removeAlText": "Páry priečinkov potom už nebude možné naplánovať v ArrowLoop. Samotný ArrowLoop beží ďalej so všetkými svojimi úlohami.",
+      "alNone": "Nie je pripojený žiadny ArrowLoop",
+      "alConnect": "Pripojiť ArrowLoop",
       "removeOfficeText": "Súbory Word, Excel a PowerPoint sa potom znova otvoria vo vstavanom náhľade. Samotný server beží ďalej.",
       "connect": "Pripojiť",
       "connectedTo": "{name} je pripojený",
@@ -1489,6 +1492,7 @@
       },
       "keys": "Vaše kľúče",
       "noKeys": "Zatiaľ žiadny kľúč. Pripojte klienta a CannonCommander mu kľúč vytvorí.",
+      "noClient": "Zatiaľ nie je pripojený žiadny klient",
       "write": "Zápis",
       "writeTip": "So zápisom asistent vytvára priečinky, kopíruje, presúva, premenúva, presúva do koša a obnovuje z neho. Každá zmena je úloha, ktorú môžete vrátiť späť, a nič sa nikdy nezmaže natrvalo. Najviac {perCall} položiek na volanie a {perHour} za hodinu.",
       "callsToday": {

@@ -1067,7 +1067,10 @@
     },
     "integrations": {
       "noOffice": "Office サーバーが接続されていません",
-      "removeOfficeAsk": "{name} を削除しますか?",
+      "removeAsk": "{name} を削除しますか?",
+      "removeAlText": "フォルダーのペアを ArrowLoop で予定できなくなります。ArrowLoop 自体はすべてのジョブとともに動き続けます。",
+      "alNone": "ArrowLoop が接続されていません",
+      "alConnect": "ArrowLoop を接続",
       "removeOfficeText": "Word、Excel、PowerPoint のファイルは再び内蔵プレビューで開きます。サーバー自体は動き続けます。",
       "connect": "接続",
       "connectedTo": "{name} に接続しました",
@@ -1348,6 +1351,7 @@
       },
       "keys": "あなたのキー",
       "noKeys": "キーはまだありません。クライアントを接続すると、CannonCommander がそのクライアント用のキーを作成します。",
+      "noClient": "まだクライアントが接続されていません",
       "write": "書き込み",
       "writeTip": "書き込みをオンにすると、アシスタントはフォルダーの作成、コピー、移動、名前の変更、ごみ箱への移動、ごみ箱からの復元ができます。どの変更も元に戻せるジョブになり、完全に削除されるものはありません。上限は 1 回の呼び出しにつき {perCall} 件、1 時間に {perHour} 件です。",
       "callsToday": {
