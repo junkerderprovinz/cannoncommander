@@ -37,11 +37,15 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('iconUrl', () => {
-  it('gives a program its own icon by its path and keeps the glyph for the rest', () => {
-    const url = iconUrl(entry('setup.EXE'), '/C/tools', 16, false)!;
+  it('keeps the glyph for every entry while the switch is off, programs included', () => {
+    expect(iconUrl(entry('setup.EXE'), '/C/tools', 16, false)).toBeNull();
+    expect(iconUrl(entry('notes.txt'), '/C/tools', 16, false)).toBeNull();
+  });
+
+  it('gives a program its own icon by its path', () => {
+    const url = iconUrl(entry('setup.EXE'), '/C/tools', 16, true)!;
     expect(url).toContain('path=%2FC%2Ftools%2Fsetup.EXE');
     expect(url).toContain('v=7');
-    expect(iconUrl(entry('notes.txt'), '/C/tools', 16, false)).toBeNull();
   });
 
   it('asks for the icon of a type once for every file of it', () => {
@@ -50,12 +54,12 @@ describe('iconUrl', () => {
   });
 
   it('picks the next size the system keeps', () => {
-    expect(iconUrl(entry('a.exe'), '/C', 20, false)).toContain('size=32');
-    expect(iconUrl(entry('a.exe'), '/C', 300, false)).toContain('size=256');
+    expect(iconUrl(entry('a.exe'), '/C', 20, true)).toContain('size=32');
+    expect(iconUrl(entry('a.exe'), '/C', 300, true)).toContain('size=256');
   });
 
-  it('asks a folder by its path, since it may have a picture of its own', () => {
-    expect(iconUrl(entry('Documents', { dir: true }), '/C/Users/jdp', 16, true)).toContain('path=%2FC%2FUsers%2Fjdp%2FDocuments');
+  it('keeps the glyph for folders', () => {
+    expect(iconUrl(entry('Documents', { dir: true }), '/C/Users/jdp', 16, true)).toBeNull();
   });
 
   it('leaves the container and the way up alone', () => {

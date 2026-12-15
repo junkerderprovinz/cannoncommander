@@ -33,22 +33,20 @@ export async function loadShell() {
 
 export const warn = (e: unknown) => toast(e instanceof Error ? e.message : String(e), 'warn');
 
-// Programs, shortcuts and icon files carry their own icon, so they show it even without the system's icons.
+// Programs, shortcuts and icon files carry their own icon, which is asked for by the file's path.
 const OWN_ICON = new Set(['exe', 'lnk', 'url', 'ico', 'cur', 'scr', 'cpl', 'msc', 'desktop', 'appimage']);
 // The sizes the system keeps its icons in.
 const SIZES = [16, 32, 48, 256];
 
-// iconUrl is the address of the system's icon for an entry, or null where the glyph stays.
-export function iconUrl(k: Entry, folder: string, px: number, everywhere: boolean): string | null {
-  if (!host.desktop || k.up) return null;
+// iconUrl is the address of the system's icon for a file while the switch is on, or null where the glyph stays.
+// Folders always keep the glyph.
+export function iconUrl(k: Entry, folder: string, px: number, on: boolean): string | null {
+  if (!on || !host.desktop || k.up || k.dir) return null;
   const size = String(SIZES.find((s) => s >= px * (globalThis.devicePixelRatio || 1)) ?? 256);
   const e = ext(k.name);
-  const own = !k.dir && OWN_ICON.has(e);
-  if (!own && !everywhere) return null;
-  // A folder may have a picture of its own, such as Documents or Downloads, and so is asked for by its path.
-  if ((own || k.dir) && !inArchive(folder)) return BASE + '/shell/icon' + q({ path: join(k.at || folder, k.name), size, v: String(k.time) });
+  if (OWN_ICON.has(e) && !inArchive(folder)) return BASE + '/shell/icon' + q({ path: join(k.at || folder, k.name), size, v: String(k.time) });
   // Every other file shows the icon of its type, which one address per type serves to the whole list.
-  return BASE + '/shell/icon' + q({ name: k.dir ? 'folder' : e ? 'file.' + e : 'file', size, ...(k.dir ? { dir: 'true' } : {}) });
+  return BASE + '/shell/icon' + q({ name: e ? 'file.' + e : 'file', size });
 }
 
 // selection is the marked entries of the active panel, or the one under the cursor, as API paths.
