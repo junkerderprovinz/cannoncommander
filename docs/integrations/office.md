@@ -73,11 +73,11 @@ Listing the office servers reads the image name, the addresses and the ports of 
 
 ## Videos and pictures {#media}
 
-The same page has the **Videos and pictures** card:
+**Settings > File list** has the **Videos and pictures** card:
 
 - **Thumbnails** for photos and videos, made by ffmpeg in the background.
 - **Play videos in the browser** converts formats such as MKV while they play. It takes computing time, so it is off by default.
 
 ## ArrowLoop {#arrowloop}
 
-[ArrowLoop](https://github.com/junkerderprovinz/arrowloop) plans recurring syncs. With its address and an API token in the **ArrowLoop** card, **Plan in ArrowLoop** in the [sync window](../using/compare.md#sync) hands it a folder pair. If ArrowLoop sees the shares under other paths, such as `/data` instead of `/mnt/user`, add the pair under **Paths**.
+[ArrowLoop](https://github.com/junkerderprovinz/arrowloop) plans recurring syncs. Click **Connect ArrowLoop** in its card and enter its address and an API token. Once connected, **Plan in ArrowLoop** in the [sync window](../using/compare.md#sync) hands it a folder pair. If ArrowLoop sees the shares under other paths, such as `/data` instead of `/mnt/user`, add the pair under **Paths**.

@@ -19,6 +19,8 @@ Each folder can have its own view, and CannonCommander remembers it.
 | Gallery | One big picture and a strip of the rest |
 | Drives | Disks and pools with their fill level |
 
+In tiles and large tiles every name shows in full, over as many lines as it needs.
+
 A folder of photos in large tiles, in one wide panel (++ctrl+1++):
 
 ![A folder of photos from 2026 shown as large tiles in one wide panel.](../assets/screenshots/gallery-dark.png#only-dark)
@@ -55,4 +57,4 @@ Right-click the column header for three more choices. The columns window has the
 
 ## Thumbnails {#thumbnails}
 
-Photos and videos get thumbnails from ffmpeg, made in the background. Switch them off under **Settings > Integrations > Videos and pictures** if the server is short on power.
+Photos and videos get thumbnails from ffmpeg, made in the background. Switch them off under **Settings > File list > Videos and pictures** if the server is short on power.

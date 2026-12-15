@@ -34,7 +34,7 @@ Each panel can hold several tabs.
 2. ++ctrl+tab++ and ++ctrl+shift+tab++ switch between them.
 3. ++ctrl+w++ closes the current one.
 
-The **+** next to the tab names does the same as ++ctrl+t++. A right click on a tab can duplicate it, lock it to its folder or close all the others.
+The **+** next to the tab names does the same as ++ctrl+t++. Drag a tab sideways to put it in another place. A right click on a tab can duplicate it, lock it to its folder or close all the others.
 
 ## The menu bar {#menus}
 

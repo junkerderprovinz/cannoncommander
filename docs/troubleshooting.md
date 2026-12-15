@@ -41,7 +41,7 @@ Most problems come down to a mapping, a permission or a proxy setting. Here are 
     Set `externalUrl` in `config.yaml`, see [Reverse proxy](configuration/reverse-proxy.md#config).
 
 ??? question "Videos do not play"
-    Switch on **Play videos in the browser** under **Settings > Integrations**. It converts MKV and similar formats while they play.
+    Switch on **Play videos in the browser** under **Settings > File list**. It converts MKV and similar formats while they play.
 
 ??? question "I forgot my password"
     Click **Forgot password?** on the sign-in page and take the code from the container log. See [Forgot the password](access/sign-in.md#reset) for the steps and what the reset ends. Another admin can also set a new password for you under **Settings > Users & groups**.

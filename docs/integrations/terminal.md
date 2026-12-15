@@ -4,7 +4,7 @@ Admins can open a shell on the server in the folder they are looking at. It stay
 
 ## Switch it on {#on}
 
-1. Open **Settings > Integrations**.
+1. Open **Settings > System**.
 2. In the **Terminal** card, switch on **Terminal in the browser**.
 
 ![The Terminal card with Terminal in the browser switched on.](../assets/screenshots/terminal-switch.png)

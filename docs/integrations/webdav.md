@@ -4,11 +4,11 @@ The WebDAV server lets you mount your files as a drive, in a file manager on you
 
 ## Switch it on {#on}
 
-1. Open **Settings > Integrations**.
-2. In the **WebDAV and rclone** card, switch on **WebDAV server**.
+1. Open **Settings > Shares**.
+2. In the **WebDAV** card, switch on **WebDAV server**.
 3. Copy the **Address**. It ends in `/dav/`.
 
-![The WebDAV and rclone card with the WebDAV server switched on and its address, http://nas.local:8480/dav/.](../assets/screenshots/webdav.png)
+![The WebDAV card with the WebDAV server switched on and its address, http://nas.local:8480/dav/.](../assets/screenshots/webdav.png)
 
 ## Connect a client {#clients}
 

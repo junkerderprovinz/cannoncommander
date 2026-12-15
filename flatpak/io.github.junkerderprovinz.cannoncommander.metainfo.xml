@@ -80,9 +80,9 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
-    <release version="1.5.7" date="2026-12-14">
+    <release version="1.5.7" date="2026-12-15">
       <description>
-        <p>The app's own pictures are drawn anew, and the shortcuts in the sidebar move by dragging.</p>
+        <p>Links can go out through other services, every window gets a picture at its head, and shortcuts and tabs move by dragging.</p>
       </description>
       <url type="details">https://github.com/junkerderprovinz/cannoncommander/releases/tag/v1.5.7</url>
     </release>

@@ -4,24 +4,45 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
-## v1.5.7 (2026-12-14)
+## v1.5.7 (2026-12-15)
 
-The app's own pictures are drawn anew, and the shortcuts in the sidebar move by dragging.
+Links can go out through other services, every window gets a picture at its head, and shortcuts and tabs move by dragging.
 
 ## ✨ Added
 
+- **Share through a provider.** Besides your own link, a share can go out through CastleParcel, Gokapi, Zipline, Nextcloud or a cloud such as Google Drive, Dropbox, OneDrive, pCloud, MEGA or Box through one of your remotes. The files go there as a copy, to CastleParcel encrypted with a key only the link knows. You connect providers under Settings > Integrations, pick one in the share window and can make one the default. The window says what a provider cannot do, such as an expiry date or a password, and deleting a share takes its CastleParcel link down too.
+- **Reorder tabs by dragging.** Drag a tab sideways and the others make room. The open tab stays open wherever it lands.
 - **Reorder shortcuts by dragging.** Drag a shortcut in the sidebar up or down and the others slide aside as it passes. The new order is kept when you let go, and dragging it out of the card puts every shortcut back where it was.
+- **Hidden notices come back.** A notice you closed, such as the hint about the MCP port, can be shown again from the settings.
 - **Port from the environment.** `CC_PORT` sets the port inside the container and wins over `http.port` in config.yaml. A value that is no port number stops the start with a message that names it.
 
 ## 🎨 Design
 
-- **Pictures in the house style.** The welcome screen, the job window, the stand-in cover of audio files and the pictures of empty folders and lists are drawn in flat fills, the way the other apps draw theirs. The cannon on the welcome screen is put together from the logo's own shapes and fires once as it lands.
-- **Fewer captions.** The empty basket and trash show only their picture, the job window draws the way from source to target without naming either end, and the empty list of shares shows the share mark.
-- **A tumbleweed of straw.** The tumbleweed that rolls through an empty folder is a nest of straw rings, sized like the folders it passes.
+- **Windows with a picture at their head.** Questions, name fields, forms and tool windows open in one frame with a picture above the text. Deleting a layout, a rename preset, an office server or a connection asks with a second click on the same button instead of a separate prompt.
+- **Jobs show their route.** Copying, moving, linking, deleting, packing, unpacking, splitting, combining, uploading, loading from an address, testing archives and making checksums all run in a job window that draws the way from source to target.
+- **Integrations in one place.** Settings > Integrations holds what connects CannonCommander to other services: the office server, the providers links go through, ArrowLoop and MCP. A connected service is a row with its mark and buttons to test, edit and remove it, and a card with nothing connected shows a picture and one button to connect. Thumbnails and video playback move to File list, WebDAV to Shares, the rclone line to Remotes and the terminal to System.
+- **Pickers without a search.** Providers and office servers are picked from tiles that carry each brand's own mark and colours. The form for the picked one stands right under its name, and ArrowLoop's window shows the ArrowLoop logo.
+- **Whole names on tiles.** In tiles and large tiles a file name wraps over as many lines as it needs instead of ending in dots, as in Explorer.
+- **Pictures in the house style.** The welcome screen, the stand-in cover of audio files and the pictures of empty folders and lists are drawn in flat fills, the way the other apps draw theirs. The cannon on the welcome screen is put together from the logo's own shapes and fires once as it lands, and the tumbleweed in an empty folder is a nest of straw rings.
+- **Fewer captions.** The empty basket and trash show only their picture, and the empty list of shares shows the share mark.
+- **Language, region and ground tone.** Language and region are picked with GlimStone's own pickers, and the ground tone with its strength sits in the first card of Appearance.
+- **Roomier context menu.** Its rows are spaced like the rows of any other card and show their labels in full.
 
 ## ⚡ Improved
 
-- **Fresh libraries.** Updated to ParleyPort 1.5.2, vite 8.4.3, klauspost/compress 1.21.0, go-sqlite3 1.14.55 and newer golang.org/x packages.
+- **Folder comparison side by side.** The two folders stand next to each other, and gathering folders or setting permissions warns first about what it will change.
+- **Fresh libraries.** Updated to GlimStone 5.2.0, ParleyPort 1.5.2, vite 8.4.3, klauspost/compress 1.21.0, go-sqlite3 1.14.55 and newer golang.org/x packages.
+
+## 🐛 Fixed
+
+- **Go to line** past the end of a file goes to the last line again.
+- **A symbolic link** gets its target and folder fields back in the window that makes one.
+- **A new shortcut** keeps its name field, and an empty name field is no longer marked as wrong before you type.
+- **A copy to a full target** asks about the disk first and no longer offers a check afterwards that could not run.
+
+## 🌐 Translations
+
+- Every new window, picture caption and provider text in all 42 languages. In German, splitting a file is called aufteilen, so it is not mistaken for sharing.
 
 ## v1.5.6 (2026-12-12)
 
