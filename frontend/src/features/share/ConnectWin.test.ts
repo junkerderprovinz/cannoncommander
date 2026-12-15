@@ -110,7 +110,7 @@ describe('the window that connects a share provider', () => {
 
   it('shows no search, and a typed letter does not narrow the tiles out of sight', async () => {
     await open();
-    expect(q('.cc-pick-plain')).not.toBeNull();
+    expect(q('.glim-pick-search')).toBeNull();
     const before = tiles().length;
     tile('Dropbox').dispatchEvent(new KeyboardEvent('keydown', { key: 'g', bubbles: true }));
     await settle();

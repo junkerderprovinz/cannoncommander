@@ -42,7 +42,6 @@ export const eyeWords = () => ({ show: t('ui.show'), hide: t('ui.hide') });
 export const confirmWords = () => componentText(language()).confirmButton;
 export const pickerWords = () => ({ apply: t('ui.take'), hue: t('ui.hue'), area: t('ui.shade'), hex: t('ui.colourValue') });
 
-
 // The mouse's side buttons step through the folders a window has shown, and closing it takes those steps back out.
 export function folderSteps(w: unknown, get: () => string, set: (path: string) => void) {
   const past: string[] = [], ahead: string[] = [];
@@ -78,10 +77,3 @@ export function pressPrimary(e: KeyboardEvent) {
   (e.target as HTMLElement).closest('.glim-window')?.querySelector<HTMLButtonElement>('.glim-modal-foot .glim-btn--accent:not(:disabled)')?.click();
 }
 
-// A picker of a handful of tiles goes without GlimStone's search. A typed letter stays on the tile, since the picker
-// would otherwise narrow the tiles by a query nobody can see.
-export const PLAIN_PICKER = 'cc-pick-plain';
-export function keepLetters(e: KeyboardEvent) {
-  if (e.key.length !== 1 || e.key === ' ' || e.ctrlKey || e.metaKey || e.altKey) return;
-  if ((e.target as Element).closest('.glim-provider-pick')) e.stopPropagation();
-}

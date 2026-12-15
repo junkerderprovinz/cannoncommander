@@ -9,4 +9,3 @@
 /* The open list is as wide as its trigger and only grows for a longer choice. */
 .glim-select-content { min-width: var(--reference-width, 0px); max-width: min(92vw, 28rem); }
 
-.cc-pick-plain .glim-pick-search { display: none; }

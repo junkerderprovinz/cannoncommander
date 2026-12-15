@@ -12,7 +12,7 @@ import { productName } from '@/features/config/remotes';
 import RemoteWin from '@/features/config/wins/RemoteWin.vue';
 import { reloadRemotes, remotes } from '@/features/remotes/store';
 import { t } from '@/i18n';
-import { eyeWords, keepLetters, PLAIN_PICKER, shake } from '@/ui/kit';
+import { eyeWords, shake } from '@/ui/kit';
 import { brandOf, type Connectable, CONNECTABLE, kindName, OWN, remotesFor, tileMark, whyNot } from './targets';
 import PickedHead from '@/ui/PickedHead.vue';
 
@@ -109,8 +109,8 @@ async function remoteSaved() {
 </script>
 
 <template>
-  <PickerWindow :class="PLAIN_PICKER" :title="t('share.targets.add')" :items="items" :groups="groups" :text="text" :actions="actions" :start="verdict || undefined"
-    :selected="picked?.id" @keydown.capture="keepLetters" @pick="pick" @back="picked = null" @close="emit('close')">
+  <PickerWindow :search="false" :title="t('share.targets.add')" :items="items" :groups="groups" :text="text" :actions="actions" :start="verdict || undefined"
+    :selected="picked?.id" @pick="pick" @back="picked = null" @close="emit('close')">
     <template v-if="picked" #default>
       <PickedHead :name="name" :mark="pickedMark!" />
       <template v-if="picked.kind === 'rclone'">

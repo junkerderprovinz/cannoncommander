@@ -45,7 +45,7 @@ describe('the window that picks the office suite', () => {
     const names = [...document.querySelectorAll('.glim-readme-btn-name')].map((b) => b.textContent?.trim());
     expect(names.sort()).toEqual(['Collabora Online', 'Euro-Office', 'OnlyOffice']);
     expect(tile('Collabora Online')!.querySelector('svg')).not.toBeNull();
-    expect(document.querySelector('.cc-pick-plain')).not.toBeNull();
+    expect(document.querySelector('.glim-pick-search')).toBeNull();
   });
 
   it('marks Euro-Office with the twelve stars of its own icon', async () => {

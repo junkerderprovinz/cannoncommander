@@ -10,7 +10,7 @@ import { toast } from '@/core/toast';
 import { t } from '@/i18n';
 import { OFFICE_MARKS, OFFICE_NAMES } from '@/features/config/officeMarks';
 import { c } from '@/features/config/shared';
-import { eyeWords, keepLetters, PLAIN_PICKER, shake } from '@/ui/kit';
+import { eyeWords, shake } from '@/ui/kit';
 import PickedHead from '@/ui/PickedHead.vue';
 
 type Suite = Exclude<OfficeKind, 'none'>;
@@ -61,8 +61,8 @@ const actions = computed<WindowAction[]>(() => (picked.value ? [{
 </script>
 
 <template>
-  <PickerWindow :class="PLAIN_PICKER" :title="c('integrations.pickOffice')" :items="items" :text="text" :actions="actions" :selected="picked ?? selected"
-    @keydown.capture="keepLetters" @pick="pick" @back="picked = null" @close="emit('close')">
+  <PickerWindow :search="false" :title="c('integrations.pickOffice')" :items="items" :text="text" :actions="actions" :selected="picked ?? selected"
+    @pick="pick" @back="picked = null" @close="emit('close')">
     <template v-if="picked" #default>
       <PickedHead :name="OFFICE_NAMES[picked]" :mark="OFFICE_MARKS[picked]" />
       <FieldRow :label="c('integrations.url')" :hint="c('integrations.urlTip')">
