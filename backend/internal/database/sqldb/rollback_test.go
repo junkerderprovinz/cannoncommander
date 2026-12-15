@@ -1,8 +1,11 @@
 package sqldb
 
 import (
+	"database/sql"
+	"fmt"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/users"
 )
@@ -170,5 +173,29 @@ func TestABindingTheOlderVersionMadeChangesTheFingerprint(t *testing.T) {
 	}
 	if stored == current {
 		t.Fatal("a binding the older version made went unnoticed")
+	}
+}
+
+func TestAWriteFromAnotherConnectionWaitsForTheLegacyTransaction(t *testing.T) {
+	store, _ := armedStore(t)
+	wrote := make(chan error, 1)
+	err := store.InLegacyTx(func(tx *sql.Tx) error {
+		var n int
+		if err := tx.QueryRow(`SELECT COUNT(*) FROM users`).Scan(&n); err != nil {
+			return err
+		}
+		go func() { wrote <- store.SaveSetting("elsewhere", "1") }()
+		select {
+		case err := <-wrote:
+			return fmt.Errorf("another connection wrote in the middle of the transaction: %v", err)
+		case <-time.After(300 * time.Millisecond):
+			return nil
+		}
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = <-wrote; err != nil {
+		t.Fatal(err)
 	}
 }

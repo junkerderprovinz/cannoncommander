@@ -79,6 +79,13 @@ func (s *SQLStore) InLegacyTx(fn func(tx *sql.Tx) error) error {
 		return err
 	}
 	defer func() { _ = tx.Rollback() }()
+	// Take the write lock before the first read. A commit from another
+	// connection would otherwise leave this transaction on a stale snapshot,
+	// and SQLite refuses its write at once (SQLITE_BUSY_SNAPSHOT) instead of
+	// waiting out busy_timeout.
+	if _, err := tx.Exec(`DELETE FROM settings WHERE 0`); err != nil {
+		return err
+	}
 	if err := fn(tx); err != nil {
 		return err
 	}
