@@ -89,7 +89,7 @@ func TestReplaceFileMovesTheRunningProgramAside(t *testing.T) {
 	}
 
 	// A second update in the same run finds the running program at .old and
-	// replaces the staged file directly.
+	// moves the staged file to the next free name.
 	if err := replaceFile(prog, writeDownload(t, prog, "third")); err != nil {
 		t.Fatal(err)
 	}
@@ -118,6 +118,31 @@ func TestCleanupRemovesTheOldProgramOnceItHasExited(t *testing.T) {
 	}
 	if got := readFile(t, prog); got != "new" {
 		t.Errorf("program holds %q", got)
+	}
+}
+
+// The update task runs the installed program itself, while the copy an earlier
+// update moved to .old can still be open on the desktop.
+func TestReplaceFileWhileTheProgramAndItsOldCopyBothRun(t *testing.T) {
+	dir := t.TempDir()
+	prog, stopOld := startCopy(t, dir)
+	if err := os.Rename(prog, prog+".old"); err != nil {
+		t.Fatal(err)
+	}
+	_, stopUpdater := startCopy(t, dir)
+
+	if err := replaceFile(prog, writeDownload(t, prog, "new")); err != nil {
+		t.Fatal(err)
+	}
+	if got := readFile(t, prog); got != "new" {
+		t.Errorf("program holds %q", got)
+	}
+
+	stopOld()
+	stopUpdater()
+	(&Updater{Path: prog, Logf: t.Logf}).Cleanup()
+	if got := dirEntries(t, dir); len(got) != 1 || got[0] != "prog.exe" {
+		t.Errorf("after cleanup the folder holds %v", got)
 	}
 }
 

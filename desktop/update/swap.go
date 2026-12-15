@@ -73,7 +73,8 @@ func (u *Updater) Cleanup() {
 		return
 	}
 	leftovers, _ := filepath.Glob(filepath.Join(filepath.Dir(target), downloadPrefix(target)+"*"))
-	for _, p := range append(leftovers, target+".old") {
+	olds, _ := filepath.Glob(target + ".old*")
+	for _, p := range append(leftovers, olds...) {
 		if err := os.RemoveAll(p); err != nil {
 			u.logf("update: removing %s: %v", p, err)
 		}
@@ -144,10 +145,14 @@ func replaceFile(target, fresh string) error {
 	// Windows refuses to overwrite or delete a running program but lets it be
 	// renamed, so it steps aside as .old until the next start removes it.
 	old := target + ".old"
-	if err := os.Remove(old); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		// The .old is the running program, left by an earlier update in this
-		// run, so target is a file nothing runs and can simply be replaced.
-		return Rename(fresh, target)
+	for n := 2; ; n++ {
+		err := os.Remove(old)
+		if err == nil || errors.Is(err, fs.ErrNotExist) {
+			break
+		}
+		// That .old still runs, and so may target: the update task runs the
+		// installed program itself.
+		old = fmt.Sprintf("%s.old%d", target, n)
 	}
 	if err := Rename(target, old); err != nil {
 		return err
