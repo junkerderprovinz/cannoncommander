@@ -158,7 +158,7 @@
 
 /* A name dialog shows the thing it makes, with the name on it as it is typed. */
 .house-solo { display: block; width: 8.5rem; }
-.house-solo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.house-solo svg:not(.glim-mark-hover) { display: block; width: 100%; height: auto; overflow: visible; }
 .house-tag {
   max-width: 100%;
   padding: .2rem .7rem;
