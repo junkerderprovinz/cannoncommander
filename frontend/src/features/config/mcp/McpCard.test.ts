@@ -235,6 +235,13 @@ describe('the MCP server card', () => {
     expect(q('#mcp-q')).toBeNull();
   });
 
+  it('leaves showing and hiding a tile\'s marks to GlimStone, which swaps them under the pointer', () => {
+    // A rule of the app's own outside a layer would beat GlimStone's and keep both marks on a lit tile.
+    const css = readFileSync(join(import.meta.dirname, 'mcp.css'), 'utf8');
+    const rules = [...css.matchAll(/([^{}]*\.mcp-mark[^{}]*)\{([^}]*)\}/g)];
+    for (const [, selector, body] of rules) expect(/svg/.test(selector) && /display/.test(body), selector.trim()).toBe(false);
+  });
+
   it('shows one mark on every client tile, the single colour one waiting for the pointer', async () => {
     // Vitest leaves the stylesheets out, and which mark shows is up to them.
     const sheet = (path: string) => document.head.appendChild(Object.assign(document.createElement('style'), { textContent: withoutLayers(readFileSync(path, 'utf8')) }));

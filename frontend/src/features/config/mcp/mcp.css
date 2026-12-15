@@ -1,8 +1,7 @@
 /* The MCP card, its windows and the consent page. */
 .mcp-mark { display: contents; }
-/* The single colour mark stays hidden until GlimStone's lit tile swaps it in. */
+/* GlimStone's lit tile swaps the single colour mark in, so the marks only take the tile's size here. */
 .mcp-mark svg { width: 100%; height: 100%; }
-.mcp-mark svg:not(.glim-mark-hover) { display: block; }
 .mcp-row-mark { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.25rem; flex: none; color: var(--stone-text); }
 .mcp-row-mark > svg { width: 100%; height: 100%; display: block; }
 
