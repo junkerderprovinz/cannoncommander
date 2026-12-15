@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // One panel: its tabs on the top edge, the path row with its tools, the list and the footer.
 import { BusyRing, GlyphField, IconButton, Meter } from '@glimstone/vue';
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, toRaw, watch } from 'vue';
 import { actions, run } from '@/core/actions';
 import { extend } from '@/core/extend';
 import { rootName } from '@/core/host';
@@ -13,6 +13,7 @@ import { Render } from '@/core/Render';
 import { plural, t } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import { type Tab, usePanels } from '@/stores/panels';
+import { useReorder } from '@/ui/reorder';
 import { freeText } from './drives';
 import FileList from './FileList.vue';
 import { jump } from './keys';
@@ -46,6 +47,31 @@ function closeTab(k: number) {
   const p = P.value;
   p.tabs.splice(k, 1);
   p.cur = Math.min(p.cur, p.tabs.length - 1);
+}
+// A tab has no id of its own, so the drag names each by the object it is.
+const tabIds = new WeakMap<Tab, string>();
+let lastId = 0;
+const idOf = (tb: Tab) => {
+  const raw = toRaw(tb);
+  if (!tabIds.has(raw)) tabIds.set(raw, String(++lastId));
+  return tabIds.get(raw)!;
+};
+const bar = ref<HTMLElement | null>(null);
+const drag = useReorder({
+  ids: () => P.value.tabs.map(idOf), list: bar, attr: 'data-tab-id', arm: 'move',
+  onReorder: (ids) => {
+    const p = P.value, open = p.tabs[p.cur];
+    p.tabs = ids.map((id) => p.tabs.find((tb) => idOf(tb) === id)!);
+    p.cur = p.tabs.indexOf(open!);
+  },
+});
+const shownTabs = computed(() => drag.order.value.map((id) => P.value.tabs.find((tb) => idOf(tb) === id)!).filter(Boolean));
+const at = (tb: Tab) => P.value.tabs.indexOf(tb);
+function press(e: PointerEvent, tb: Tab) {
+  if (!(e.target as Element).closest('.x')) drag.press(e, idOf(tb));
+}
+function pick(e: MouseEvent, tb: Tab) {
+  if (!drag.endsDrag(e)) P.value.cur = at(tb);
 }
 function middle(e: MouseEvent, k: number) {
   if (e.button !== 1 || P.value.tabs.length < 2) return;
@@ -98,10 +124,10 @@ const count = computed(() => {
 
 <template>
   <section class="panel glim-card" :class="{ active }" :data-panel="i" @click.capture="activate">
-    <div class="ptabs" @dblclick.self="F.active = i; run('newTab')">
-      <button v-for="(tb, k) in P.tabs" :key="k" class="ptab" :class="{ cur: k === P.cur }" :data-tab="k" :data-tip="tb.path + (tb.locked ? t('files.lockedSuffix') : '')"
-        @click="P.cur = k" @contextmenu.prevent="onTabMenu($event, k)" @mousedown.middle.prevent @auxclick="middle($event, k)">
-        <G v-if="labelOf(tb)?.g" :n="labelOf(tb)!.g!" /><G v-if="tb.locked" n="IconPin" />{{ tabName(tb) }}<span v-if="P.tabs.length > 1" class="x" :data-close="k" :data-tip="t('files.closeTab')" @click.stop="closeTab(k)"><G n="IconClose" /></span>
+    <div ref="bar" class="ptabs" @dblclick.self="F.active = i; run('newTab')">
+      <button v-for="tb in shownTabs" :key="idOf(tb)" class="ptab" :class="[drag.look(idOf(tb)), { cur: at(tb) === P.cur }]" :data-tab="at(tb)" :data-tab-id="idOf(tb)" :data-tip="tb.path + (tb.locked ? t('files.lockedSuffix') : '')"
+        @pointerdown="press($event, tb)" @click="pick($event, tb)" @contextmenu.prevent="onTabMenu($event, at(tb))" @mousedown.middle.prevent @auxclick="middle($event, at(tb))">
+        <G v-if="labelOf(tb)?.g" :n="labelOf(tb)!.g!" /><G v-if="tb.locked" n="IconPin" />{{ tabName(tb) }}<span v-if="P.tabs.length > 1" class="x" :data-close="at(tb)" :data-tip="t('files.closeTab')" @click.stop="closeTab(at(tb))"><G n="IconClose" /></span>
       </button>
       <button class="ptab add" data-newtab :data-tip="t('files.newTab')" @click="F.active = i; run('newTab')"><G n="IconAdd" /></button>
     </div>

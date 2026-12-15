@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
-import { usePanels } from '@/stores/panels';
+import { newTab, usePanels } from '@/stores/panels';
 import { registerFileActions } from './actions';
 import Panel from './Panel.vue';
 
@@ -33,6 +33,65 @@ describe('the buttons beside the path', () => {
     const app = await mountPanel();
     document.querySelector<HTMLElement>('.crumbs > [data-run="up"]')!.click();
     await vi.waitFor(() => expect(F.T(0).path).toBe('/mnt/user'));
+    app.unmount();
+  });
+});
+
+describe('the tabs of a panel', () => {
+  // jsdom lays nothing out, so each tab is 80px wide and starts 90px after the one before it.
+  const inBar = (el: HTMLElement) => !!el.parentElement?.matches('.ptabs');
+  const slot = (el: HTMLElement) => [...el.parentElement!.children].indexOf(el);
+  const layout: Record<string, (el: HTMLElement) => number> = {
+    offsetLeft: (el) => (inBar(el) ? slot(el) * 90 : 0),
+    offsetWidth: (el) => (inBar(el) ? 80 : 0),
+    offsetTop: () => 0,
+    offsetHeight: (el) => (inBar(el) ? 26 : 0),
+  };
+  const native = Object.fromEntries(Object.keys(layout).map((k) => [k, Object.getOwnPropertyDescriptor(HTMLElement.prototype, k)!]));
+  beforeAll(() => {
+    for (const [k, get] of Object.entries(layout)) Object.defineProperty(HTMLElement.prototype, k, { configurable: true, get() { return get(this); } });
+  });
+  afterAll(() => {
+    for (const [k, d] of Object.entries(native)) Object.defineProperty(HTMLElement.prototype, k, d);
+  });
+
+  function point(target: EventTarget, type: string, x: number) {
+    const e = new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: 5, button: 0 });
+    Object.defineProperties(e, { pointerId: { value: 1 }, pointerType: { value: 'mouse' } });
+    target.dispatchEvent(e);
+  }
+  const names = () => usePanels().P(0).tabs.map((tb) => tb.path);
+
+  it('can be dragged into a new order, and the open tab stays the open one', async () => {
+    const F = usePanels();
+    Object.assign(F.P(0), { tabs: ['/mnt/a', '/mnt/b', '/mnt/c'].map(newTab), cur: 1 });
+    const app = await mountPanel();
+    const first = document.querySelector<HTMLElement>('.ptab[data-tab="0"]')!;
+    point(first, 'pointerdown', 10);
+    point(document, 'pointermove', 30);
+    await nextTick();
+    expect(first.classList).toContain('glim-drag-lift');
+    point(document, 'pointermove', 200);
+    await nextTick();
+    point(document, 'pointerup', 200);
+    first.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    await nextTick();
+    expect(names()).toEqual(['/mnt/b', '/mnt/c', '/mnt/a']);
+    expect(F.T(0).path).toBe('/mnt/b');
+    app.unmount();
+  });
+
+  it('stay where they were when the drag is called off with Escape', async () => {
+    const F = usePanels();
+    Object.assign(F.P(0), { tabs: ['/mnt/a', '/mnt/b', '/mnt/c'].map(newTab), cur: 0 });
+    const app = await mountPanel();
+    point(document.querySelector('.ptab[data-tab="0"]')!, 'pointerdown', 10);
+    point(document, 'pointermove', 200);
+    await nextTick();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    point(document, 'pointerup', 200);
+    await nextTick();
+    expect(names()).toEqual(['/mnt/a', '/mnt/b', '/mnt/c']);
     app.unmount();
   });
 });

@@ -71,7 +71,7 @@ const rateTo = (n: number) => rate([join(folder.value, props.k.name)], n);
 </script>
 
 <template>
-  <div :class="cls" :data-idx="idx" :draggable="!renaming" :data-tip="kind === 'tile' ? k.name : undefined">
+  <div :class="cls" :data-idx="idx" :draggable="!renaming">
     <template v-if="kind === 'row' || kind === 'flow'">
       <template v-for="id in kind === 'row' ? Columns.visible(path) : ['name']" :key="id">
         <span v-if="id === 'name'" class="name">
