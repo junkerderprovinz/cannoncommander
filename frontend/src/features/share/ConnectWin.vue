@@ -2,7 +2,7 @@
 // Connecting a place links can go through, in the picker the settings use for remotes: the providers as tiles, then
 // the picked one's fields in the same window. Verbinden tests the connection the way a share would use it and keeps
 // the provider only when that worked, so the test and its verdict are one step.
-import { Button, FieldRow, PasswordField, PickerWindow, SubCard, TextField, type PickerItem, type PickGroup, type WindowAction } from '@glimstone/vue';
+import { Button, FieldRow, PasswordField, PickerWindow, TextField, type PickerItem, type PickGroup, type WindowAction } from '@glimstone/vue';
 import { Select } from '@glimstone/vue/Select';
 import { computed, reactive, ref, watch } from 'vue';
 import { admin, type ShareTarget, type ShareTargetInput } from '@/api/admin';
@@ -14,6 +14,7 @@ import { reloadRemotes, remotes } from '@/features/remotes/store';
 import { t } from '@/i18n';
 import { eyeWords, keepLetters, PLAIN_PICKER, shake } from '@/ui/kit';
 import { brandOf, type Connectable, CONNECTABLE, kindName, OWN, remotesFor, tileMark, whyNot } from './targets';
+import PickedHead from '@/ui/PickedHead.vue';
 
 const props = defineProps<{ ownGone?: boolean }>();
 const emit = defineEmits<{ added: [target: ShareTarget]; close: [] }>();
@@ -34,6 +35,7 @@ const text = computed(() => ({
 
 const picked = ref<Connectable | null>(null);
 const name = computed(() => (picked.value ? nameOf(picked.value) : ''));
+const pickedMark = computed(() => items.value.find((i) => i.id === picked.value?.id)?.mark);
 const form = reactive({ address: '', user: '', token: '', remote: '' });
 const offered = computed(() => (picked.value ? remotesFor(picked.value.id, remotes.list) : []));
 const SECRETS: Record<string, string> = { nextcloud: 'appPassword', gokapi: 'apiKey' };
@@ -110,27 +112,26 @@ async function remoteSaved() {
   <PickerWindow :class="PLAIN_PICKER" :title="t('share.targets.add')" :items="items" :groups="groups" :text="text" :actions="actions" :start="verdict || undefined"
     :selected="picked?.id" @keydown.capture="keepLetters" @pick="pick" @back="picked = null" @close="emit('close')">
     <template v-if="picked" #default>
-      <SubCard :title="name">
-        <template v-if="picked.kind === 'rclone'">
-          <FieldRow :label="t('share.connect.remote')" :hint="t('share.connect.remoteTip')">
-            <Select v-if="offered.length" v-model="form.remote" :options="offered.map((r) => ({ value: r.name, label: r.name }))" :placeholder="t('share.connect.pickRemote')" :trigger-attrs="{ 'data-cf': 'remote' }" />
-            <span v-else class="cs-none">{{ t('share.connect.noRemote', { name }) }}</span>
-            <Button :label="t('share.connect.newRemote')" label-key="IconAdd" data-cf="new-remote" @click="setUp" />
-          </FieldRow>
-        </template>
-        <template v-else>
-          <FieldRow :label="t('share.connect.address')" :hint="t('share.connect.addressTip', { name })">
-            <TextField v-model="form.address" data-cf="address" placeholder="https://" spellcheck="false" autocomplete="off" width="wide" mono />
-          </FieldRow>
-          <FieldRow v-if="picked.kind === 'nextcloud'" :label="t('share.connect.user')">
-            <TextField v-model="form.user" data-cf="user" spellcheck="false" autocomplete="off" width="medium" />
-          </FieldRow>
-          <FieldRow :label="secret" :hint="picked.kind === 'nextcloud' ? t('share.connect.appPasswordTip') : t('share.connect.tokenTip', { name })">
-            <PasswordField v-model="form.token" data-cf="token" autocomplete="off" width="wide" :text="eyeWords()" />
-          </FieldRow>
-        </template>
-        <p class="cs-note">{{ t('share.connect.stays', { name }) }}</p>
-      </SubCard>
+      <PickedHead :name="name" :mark="pickedMark!" />
+      <template v-if="picked.kind === 'rclone'">
+        <FieldRow :label="t('share.connect.remote')" :hint="t('share.connect.remoteTip')">
+          <Select v-if="offered.length" v-model="form.remote" :options="offered.map((r) => ({ value: r.name, label: r.name }))" :placeholder="t('share.connect.pickRemote')" :trigger-attrs="{ 'data-cf': 'remote' }" />
+          <span v-else class="cs-none">{{ t('share.connect.noRemote', { name }) }}</span>
+          <Button :label="t('share.connect.newRemote')" label-key="IconAdd" data-cf="new-remote" @click="setUp" />
+        </FieldRow>
+      </template>
+      <template v-else>
+        <FieldRow :label="t('share.connect.address')" :hint="t('share.connect.addressTip', { name })">
+          <TextField v-model="form.address" data-cf="address" placeholder="https://" spellcheck="false" autocomplete="off" width="wide" mono />
+        </FieldRow>
+        <FieldRow v-if="picked.kind === 'nextcloud'" :label="t('share.connect.user')">
+          <TextField v-model="form.user" data-cf="user" spellcheck="false" autocomplete="off" width="medium" />
+        </FieldRow>
+        <FieldRow :label="secret" :hint="picked.kind === 'nextcloud' ? t('share.connect.appPasswordTip') : t('share.connect.tokenTip', { name })">
+          <PasswordField v-model="form.token" data-cf="token" autocomplete="off" width="wide" :text="eyeWords()" />
+        </FieldRow>
+      </template>
+      <p class="cs-note">{{ t('share.connect.stays', { name }) }}</p>
     </template>
   </PickerWindow>
   <RemoteWin v-if="settingUp" :remote="null" :all="remotes.list" :start="picked?.id" @saved="remoteSaved" @close="settingUp = false" />

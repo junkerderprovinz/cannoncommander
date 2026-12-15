@@ -122,6 +122,8 @@ describe('the window that connects a share provider', () => {
     await click(tile('Nextcloud'));
     expect(q('[data-cf="address"]')).not.toBeNull();
     expect(q('[data-cf="user"]')).not.toBeNull();
+    expect(q('.glim-subcard')).toBeNull();
+    expect(q('[data-picked]')?.textContent).toContain('Nextcloud');
     expect(document.body.textContent).toContain('App-Passwort');
     expect(q('.cs-note')?.textContent).toBe('Trennst du Nextcloud später wieder, bleiben die Links, die darüber entstanden sind, dort bestehen.');
     await type('[data-cf="address"]', 'https://cloud.example.org');

@@ -66,6 +66,9 @@ describe('the window that picks the office suite', () => {
     tile('OnlyOffice')!.click();
     await settle();
     expect(document.querySelector('#a-oosecret')).not.toBeNull();
+    expect(document.querySelector('.glim-subcard')).toBeNull();
+    expect(document.querySelector('[data-picked]')?.textContent).toContain('OnlyOffice');
+    expect(document.querySelector('[data-picked] svg')).not.toBeNull();
     await type('#a-oourl', 'http://nas.lan:9900');
     await type('#a-oosecret', 'geheim');
     footButton('Connect')!.click();

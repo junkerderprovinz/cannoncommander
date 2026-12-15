@@ -185,6 +185,8 @@ describe('the ArrowLoop card', () => {
   it('connects from a window with the address and the token, then tests the connection', async () => {
     await open();
     await click(document.querySelector('[data-arrowloop-add]')!);
+    expect(document.querySelector('.win .glim-subcard')).toBeNull();
+    expect(document.querySelector('.win .house-solo.house-brand svg')).not.toBeNull();
     await type('#a-alurl', 'http://tower.lan:8095');
     await type('#a-altoken', 'al_secret');
     await click(primary());

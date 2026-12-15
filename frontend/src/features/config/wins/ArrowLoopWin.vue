@@ -1,16 +1,15 @@
 <script setup lang="ts">
-import { FieldRow, FieldRowGroup, PasswordField, SubCard, TextField } from '@glimstone/vue';
+import { BrandMark, FieldRow, FieldRowGroup, PasswordField, TextField } from '@glimstone/vue';
 import { onMounted, ref } from 'vue';
 import { cancelBtn, type WinEntry } from '@/core/windows';
 import { c, fail, stepFoot } from '@/features/config/shared';
 import HouseBody from '@/ui/house/HouseBody.vue';
-import { scene } from '@/ui/house/scenes';
+import { ARROWLOOP_MARK } from '@/features/arrowloop/mark';
 import { eyeWords } from '@/ui/kit';
 
 export interface ArrowLoopForm { url: string; token: string }
 
 const props = defineProps<{ win: WinEntry; url: string; tokenSet: boolean; save: (f: ArrowLoopForm) => Promise<boolean>; close?: () => void }>();
-const art = scene('arrowloop');
 const edit = !!props.url;
 const url = ref(props.url), token = ref('');
 const urlEl = ref<InstanceType<typeof TextField> | null>(null);
@@ -29,16 +28,15 @@ onMounted(() => stepFoot(props.win, [
 </script>
 
 <template>
-  <HouseBody head="ArrowLoop" :sub="c('integrations.alHint')" :art="art" layout="form" :close="close">
-    <SubCard>
-      <FieldRowGroup>
-        <FieldRow :label="c('integrations.address')" :hint="c('integrations.alUrlTip')">
-          <TextField id="a-alurl" ref="urlEl" v-model="url" placeholder="http://tower.lan:8095" width="wide" />
-        </FieldRow>
-        <FieldRow :label="c('integrations.alToken')" :hint="c('integrations.alTokenTip')">
-          <PasswordField id="a-altoken" v-model="token" :placeholder="tokenSet ? c('integrations.kept') : ''" width="wide" autocomplete="new-password" :text="eyeWords()" />
-        </FieldRow>
-      </FieldRowGroup>
-    </SubCard>
+  <HouseBody head="ArrowLoop" :sub="c('integrations.alHint')" layout="form" :close="close">
+    <template #stage><span class="house-solo house-brand"><BrandMark :svg="ARROWLOOP_MARK.svg" /></span></template>
+    <FieldRowGroup>
+      <FieldRow :label="c('integrations.address')" :hint="c('integrations.alUrlTip')">
+        <TextField id="a-alurl" ref="urlEl" v-model="url" placeholder="http://tower.lan:8095" width="wide" />
+      </FieldRow>
+      <FieldRow :label="c('integrations.alToken')" :hint="c('integrations.alTokenTip')">
+        <PasswordField id="a-altoken" v-model="token" :placeholder="tokenSet ? c('integrations.kept') : ''" width="wide" autocomplete="new-password" :text="eyeWords()" />
+      </FieldRow>
+    </FieldRowGroup>
   </HouseBody>
 </template>
