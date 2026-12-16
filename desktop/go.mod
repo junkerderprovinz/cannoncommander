@@ -22,7 +22,7 @@ require (
 	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/bodgit/plumbing v1.3.0 // indirect
 	github.com/bodgit/windows v1.0.1 // indirect
-	github.com/boombuler/barcode v1.1.1 // indirect
+	github.com/boombuler/barcode v1.2.0 // indirect
 	github.com/coder/websocket v1.8.16 // indirect
 	github.com/coreos/go-oidc/v3 v3.22.0 // indirect
 	github.com/coreos/go-systemd/v22 v22.8.0 // indirect
@@ -56,7 +56,7 @@ require (
 	github.com/gtsteffaniak/go-ffmpeg v1.8.0 // indirect
 	github.com/gtsteffaniak/go-logger v1.1.0 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
-	github.com/junkerderprovinz/parleyport v1.5.2 // indirect
+	github.com/junkerderprovinz/parleyport v1.5.4 // indirect
 	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/kovidgoyal/go-parallel v1.1.1 // indirect
@@ -85,7 +85,7 @@ require (
 	github.com/yeka/zip v0.0.0-20231116150916-03d6312748a9 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	go4.org v0.0.0-20261028031214-ed6929a230fe // indirect
-	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/mod v0.44.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
