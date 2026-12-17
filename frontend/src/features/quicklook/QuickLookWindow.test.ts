@@ -119,11 +119,37 @@ describe('the quick look in a window of its own', () => {
 
   it("tells the app the shape of a document's page", async () => {
     await show('vertrag.pdf');
-    const p = frame()!.querySelector('.cv-paper')!;
+    const p = frame()!.querySelector<HTMLElement>('.cv-paper')!;
+    p.style.aspectRatio = '600 / 849';
     Object.defineProperty(p, 'offsetWidth', { value: 600, configurable: true });
     Object.defineProperty(p, 'offsetHeight', { value: 849, configurable: true });
     await content(849);
     expect(shapes()).toEqual([{ ratio: 600 / 849, need: 0, width: 0, height: 0 }]);
+  });
+
+  it("keeps the page's shape while its box rounds to other whole pixels", async () => {
+    await show('vertrag.pdf');
+    const p = frame()!.querySelector<HTMLElement>('.cv-paper')!;
+    p.style.aspectRatio = '600 / 849';
+    for (const [w, h] of [[600, 849], [601, 849], [600, 850]]) {
+      Object.defineProperty(p, 'offsetWidth', { value: w, configurable: true });
+      Object.defineProperty(p, 'offsetHeight', { value: h, configurable: true });
+      await content(h);
+    }
+    expect(shapes()).toEqual([{ ratio: 600 / 849, need: 0, width: 0, height: 0 }]);
+  });
+
+  it("tells the app a page's own size rather than the size it was drawn at", async () => {
+    await show('vertrag.pdf');
+    const p = frame()!.querySelector<HTMLElement>('.cv-paper')!;
+    Object.assign(p.dataset, { w: '1587', h: '1123' });
+    p.style.aspectRatio = '1587 / 1123';
+    Object.defineProperty(p, 'offsetWidth', { value: 1587, configurable: true });
+    Object.defineProperty(p, 'offsetHeight', { value: 1123, configurable: true });
+    p.append(document.createElement('img'));
+    await picture(1080, 764);
+    await content(1123);
+    expect(shapes().at(-1)).toEqual({ ratio: 1587 / 1123, need: 0, width: 1587, height: 1123 });
   });
 
   it('tells a shape once while it stays and again for the next look', async () => {

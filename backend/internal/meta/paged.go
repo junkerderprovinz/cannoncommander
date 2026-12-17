@@ -12,14 +12,21 @@ import (
 	"time"
 )
 
-// infoScript asks MuPDF for the page count and the document information.
-// MuPDF decodes the PDF string encodings, which a hand-written parser would
-// get wrong for half the files around.
+// infoScript asks MuPDF for the page count, the document information and
+// the size of one page in points. MuPDF decodes the PDF string encodings,
+// which a hand-written parser would get wrong for half the files around.
 const infoScript = `var D = typeof mupdf !== "undefined" ? mupdf.Document : Document;
 var doc = D.openDocument(scriptArgs[0]);
 var out = { locked: doc.needsPassword() };
 if (!out.locked) {
 	out.pages = doc.countPages();
+	var n = Number(scriptArgs[1]) - 1;
+	if (n >= 0 && n < out.pages) {
+		var page = doc.loadPage(n);
+		var b = page.getBounds ? page.getBounds() : page.bound();
+		out.width = b[2] - b[0];
+		out.height = b[3] - b[1];
+	}
 	out.title = doc.getMetaData("info:Title");
 	out.author = doc.getMetaData("info:Author");
 	out.subject = doc.getMetaData("info:Subject");
@@ -43,20 +50,24 @@ var scriptFile = sync.OnceValues(func() (string, error) {
 })
 
 type docInfo struct {
-	Locked     bool   `json:"locked"`
-	Pages      int64  `json:"pages"`
-	Title      string `json:"title"`
-	Author     string `json:"author"`
-	Subject    string `json:"subject"`
-	Creator    string `json:"creator"`
-	Producer   string `json:"producer"`
-	Keywords   string `json:"keywords"`
-	Created    string `json:"created"`
-	Modified   string `json:"modified"`
-	Encryption string `json:"encryption"`
+	Locked     bool    `json:"locked"`
+	Pages      int64   `json:"pages"`
+	Title      string  `json:"title"`
+	Author     string  `json:"author"`
+	Subject    string  `json:"subject"`
+	Creator    string  `json:"creator"`
+	Producer   string  `json:"producer"`
+	Keywords   string  `json:"keywords"`
+	Created    string  `json:"created"`
+	Modified   string  `json:"modified"`
+	Encryption string  `json:"encryption"`
+	Width      float64 `json:"width"`
+	Height     float64 `json:"height"`
 }
 
-func (s *Service) docInfo(ctx context.Context, real string) (docInfo, error) {
+// docInfo tells about the document and the size of its page with the given
+// number, counted from 1.
+func (s *Service) docInfo(ctx context.Context, real string, page int) (docInfo, error) {
 	var d docInfo
 	mutool, ok := s.tools.find("mutool")
 	if !ok {
@@ -66,7 +77,7 @@ func (s *Service) docInfo(ctx context.Context, real string) (docInfo, error) {
 	if err != nil {
 		return d, err
 	}
-	out, err := run(ctx, mutool, "run", script, real)
+	out, err := run(ctx, mutool, "run", script, real, strconv.Itoa(page))
 	if err != nil && len(out) == 0 {
 		return d, err
 	}
@@ -82,7 +93,7 @@ func (s *Service) docInfo(ctx context.Context, real string) (docInfo, error) {
 }
 
 func readPaged(ctx context.Context, s *Service, f File, rec Record) error {
-	d, err := s.docInfo(ctx, f.Real)
+	d, err := s.docInfo(ctx, f.Real, 0)
 	if err != nil {
 		return err
 	}

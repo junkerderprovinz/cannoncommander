@@ -157,28 +157,28 @@ func TestAnIllustratorFileOpensAsItsPDF(t *testing.T) {
 	haveTools(t, "mutool")
 	s := newService(t)
 	p := writeFile(t, filepath.Join(t.TempDir(), "logo.ai"), twoPagePDF())
-	data, pages, err := s.Page(context.Background(), p, 2, 200)
+	d, err := s.Page(context.Background(), p, 2, 200)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pages != 2 {
-		t.Errorf("%d pages, want 2", pages)
+	if d.Pages != 2 {
+		t.Errorf("%d pages, want 2", d.Pages)
 	}
-	decoded(t, data)
+	decoded(t, d.Data)
 }
 
 func TestAPhotoshopFileOpensInMuPDF(t *testing.T) {
 	haveTools(t, "mutool")
 	s := newService(t)
 	p := writeFile(t, filepath.Join(t.TempDir(), "plakat.psd"), psdFile(1, 6, 4, [3]byte{0, 0, 0xff}, false))
-	data, pages, err := s.Page(context.Background(), p, 1, 200)
+	d, err := s.Page(context.Background(), p, 1, 200)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pages != 1 {
-		t.Errorf("%d pages, want 1", pages)
+	if d.Pages != 1 {
+		t.Errorf("%d pages, want 1", d.Pages)
 	}
-	decoded(t, data)
+	decoded(t, d.Data)
 }
 
 func TestWordTemplatesAndMacroFilesOpenInMuPDF(t *testing.T) {
@@ -187,8 +187,8 @@ func TestWordTemplatesAndMacroFilesOpenInMuPDF(t *testing.T) {
 	dir := t.TempDir()
 	for _, name := range []string{"vorlage.dotx", "makro.docm"} {
 		p := writeFile(t, filepath.Join(dir, name), wordWithText(t, "Hallo"))
-		if _, pages, err := s.Page(context.Background(), p, 1, 200); err != nil || pages != 1 {
-			t.Errorf("%s: %d pages, %v", name, pages, err)
+		if d, err := s.Page(context.Background(), p, 1, 200); err != nil || d.Pages != 1 {
+			t.Errorf("%s: %d pages, %v", name, d.Pages, err)
 		}
 	}
 }
@@ -232,14 +232,14 @@ func TestPicturesInsideAdobeFiles(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			p := writeFile(t, filepath.Join(dir, c.name), c.data(t))
-			data, pages, err := s.Page(context.Background(), p, 1, 1200)
+			d, err := s.Page(context.Background(), p, 1, 1200)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if pages != 1 {
-				t.Errorf("%d pages, want 1", pages)
+			if d.Pages != 1 {
+				t.Errorf("%d pages, want 1", d.Pages)
 			}
-			img := decoded(t, data)
+			img := decoded(t, d.Data)
 			if b := img.Bounds(); b.Dx() != c.w || b.Dy() != c.h {
 				t.Errorf("picture is %dx%d, want %dx%d", b.Dx(), b.Dy(), c.w, c.h)
 			}
@@ -264,11 +264,11 @@ func rgb(c color.Color) (uint8, uint8, uint8) {
 func TestALargePhotoshopPictureIsDrawnAtTheAskedWidth(t *testing.T) {
 	s := newService(t)
 	p := writeFile(t, filepath.Join(t.TempDir(), "panorama.psb"), psdFile(2, 3000, 1000, [3]byte{0xff, 0, 0}, true))
-	data, _, err := s.Page(context.Background(), p, 1, 600)
+	d, err := s.Page(context.Background(), p, 1, 600)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b := decoded(t, data).Bounds(); b.Dx() != 600 || b.Dy() != 200 {
+	if b := decoded(t, d.Data).Bounds(); b.Dx() != 600 || b.Dy() != 200 {
 		t.Errorf("picture is %v, want 600x200", b)
 	}
 }
@@ -276,7 +276,7 @@ func TestALargePhotoshopPictureIsDrawnAtTheAskedWidth(t *testing.T) {
 func TestAFileWithoutAnyPictureHasNoPage(t *testing.T) {
 	s := withoutGhostscript(newService(t))
 	p := writeFile(t, filepath.Join(t.TempDir(), "leer.eps"), []byte(plainEPS))
-	if _, _, err := s.Page(context.Background(), p, 1, 600); !errors.Is(err, ErrNoPage) {
+	if _, err := s.Page(context.Background(), p, 1, 600); !errors.Is(err, ErrNoPage) {
 		t.Fatalf("got %v, want ErrNoPage", err)
 	}
 }
@@ -284,7 +284,7 @@ func TestAFileWithoutAnyPictureHasNoPage(t *testing.T) {
 func TestAPictureHasOnlyOnePage(t *testing.T) {
 	s := withoutGhostscript(newService(t))
 	p := writeFile(t, filepath.Join(t.TempDir(), "skizze.eps"), []byte(epsiPreview()))
-	if _, _, err := s.Page(context.Background(), p, 2, 600); !errors.Is(err, ErrNoPage) {
+	if _, err := s.Page(context.Background(), p, 2, 600); !errors.Is(err, ErrNoPage) {
 		t.Fatalf("got %v, want ErrNoPage", err)
 	}
 }
@@ -301,17 +301,17 @@ func TestTheSystemsPictureIsTheLastResort(t *testing.T) {
 	}
 	dir := t.TempDir()
 	doc := writeFile(t, filepath.Join(dir, "brief.doc"), append(append([]byte{}, oleMagic...), make([]byte, 504)...))
-	data, pages, err := s.Page(context.Background(), doc, 1, 900)
-	if err != nil || pages != 1 {
-		t.Fatalf("%d pages, %v", pages, err)
+	d, err := s.Page(context.Background(), doc, 1, 900)
+	if err != nil || d.Pages != 1 {
+		t.Fatalf("%d pages, %v", d.Pages, err)
 	}
-	decoded(t, data)
+	decoded(t, d.Data)
 	eps := writeFile(t, filepath.Join(dir, "skizze.eps"), []byte(epsiPreview()))
-	if _, _, err := s.Page(context.Background(), eps, 1, 900); err != nil {
+	if _, err := s.Page(context.Background(), eps, 1, 900); err != nil {
 		t.Fatal(err)
 	}
 	vsd := writeFile(t, filepath.Join(dir, "plan.vsd"), oleMagic)
-	if _, _, err := s.Page(context.Background(), vsd, 1, 900); !errors.Is(err, ErrNoPage) {
+	if _, err := s.Page(context.Background(), vsd, 1, 900); !errors.Is(err, ErrNoPage) {
 		t.Errorf("a file the system cannot draw either: %v", err)
 	}
 	if got := strings.Join(asked, " "); got != "brief.doc@900 plan.vsd@900" {

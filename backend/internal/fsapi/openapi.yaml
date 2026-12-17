@@ -389,7 +389,8 @@ paths:
         MuPDF cannot open show as one page: the preview picture they carry
         (EPS, InDesign, IDML, XD, PSB, Krita, Sketch, OpenDocument), or in
         the desktop app the picture the computer's own thumbnail handlers
-        draw. X-Page-Count tells how many pages the document has.
+        draw. X-Page-Count tells how many pages the document has, and
+        X-Page-Size how large the page is where MuPDF draws it.
         Needs the download right. A client that adds the file's mtime as v
         may cache the answer for good.
       parameters:
@@ -422,6 +423,10 @@ paths:
               description: How many pages the document has.
               schema:
                 type: integer
+            X-Page-Size:
+              description: Width and height of the page in points, such as 1190x842.
+              schema:
+                type: string
           content:
             image/png:
               schema:

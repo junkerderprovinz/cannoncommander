@@ -11,8 +11,9 @@ import type { REmits, RProps } from './types';
 const props = defineProps<RProps>();
 const emit = defineEmits<REmits & { (e: 'failed'): void }>();
 
-// The quick look draws its pages smaller than the viewer, so the first one comes quickly.
-const PAGE_W = 1536, QUICK_W = 1080, THUMB_W = 240;
+// The quick look draws its first page smaller than the viewer, so it comes quickly, and then its pages as large as
+// the page itself, which its window may grow to.
+const PAGE_W = 1536, QUICK_W = 1080, THUMB_W = 240, MAX_W = 4096;
 const path = computed(() => joinPath(props.folder, props.n.name));
 const first = ref<FirstPage | null>(null);
 const cur = ref(0);
@@ -20,6 +21,12 @@ const box = ref<HTMLElement | null>(null);
 const count = computed(() => first.value?.count ?? 0);
 const ar = computed(() => (first.value?.width ? `${first.value.width} / ${first.value.height}` : '1 / 1.414'));
 const firstW = props.compact ? QUICK_W : PAGE_W;
+// A page's own size in CSS pixels, which count 96 to the inch where a point is 1/72 of it.
+const own = computed(() => {
+  const p = first.value?.points;
+  return p && { w: Math.round((p.w * 4) / 3), h: Math.round((p.h * 4) / 3) };
+});
+const quickW = computed(() => (own.value ? Math.min(MAX_W, Math.max(QUICK_W, Math.ceil(own.value.w * devicePixelRatio))) : QUICK_W));
 const src = (k: number, w: number) => (k === 0 && w === firstW && first.value ? first.value.url : pageUrl(path.value, k + 1, w, props.n.time));
 
 onMounted(async () => {
@@ -62,7 +69,7 @@ defineExpose({
 
 <template>
   <template v-if="compact">
-    <div v-for="k in count || 1" :key="k" class="cv-paper img" :style="{ aspectRatio: ar }"><img v-if="first" :src="src(k - 1, QUICK_W)" alt="" :loading="k > 1 ? 'lazy' : undefined"></div>
+    <div v-for="k in count || 1" :key="k" class="cv-paper img" :style="{ aspectRatio: ar }" :data-w="own?.w" :data-h="own?.h"><img v-if="first" :src="src(k - 1, quickW)" alt="" :loading="k > 1 ? 'lazy' : undefined"></div>
   </template>
   <template v-else>
     <div class="cv-bar">
