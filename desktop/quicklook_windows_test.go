@@ -2,6 +2,7 @@ package main
 
 import (
 	"testing"
+	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/w32"
 )
@@ -21,5 +22,20 @@ func TestPullingTheQuickLookKeepsThePicturesShape(t *testing.T) {
 		if r != c.to {
 			t.Errorf("%s: got %+v", name, r)
 		}
+	}
+}
+
+func TestAPinnedPictureKeepsItsShapeBesideTheNextLook(t *testing.T) {
+	pinned, next := uintptr(11), uintptr(12)
+	keepShapeOf(pinned, 2)
+	keepShapeOf(next, 0.5)
+	t.Cleanup(func() { forgetShape(pinned); forgetShape(next) })
+	r := w32.RECT{Left: 0, Top: 0, Right: 400, Bottom: 300}
+	if _, ok := keepLookShape(pinned, w32.WM_SIZING, wmszRight, uintptr(unsafe.Pointer(&r))); !ok || r.Bottom-r.Top != 200 {
+		t.Fatalf("pinned picture pulled to %+v", r)
+	}
+	forgetShape(pinned)
+	if _, ok := keepLookShape(pinned, w32.WM_SIZING, wmszRight, uintptr(unsafe.Pointer(&r))); ok {
+		t.Fatal("a closed window still keeps a shape")
 	}
 }

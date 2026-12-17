@@ -54,7 +54,8 @@ export async function fsHex(path: string, offset = 0, length = 512): Promise<Hex
 }
 
 // The first page answers with the page count, so one request tells the pager how many pages follow.
-export interface FirstPage { url: string; count: number; width: number; height: number }
+// points is the page's own size, where the server knows it.
+export interface FirstPage { url: string; count: number; width: number; height: number; points?: { w: number; h: number } }
 export async function fsFirstPage(path: string, width: number, v?: number): Promise<FirstPage> {
   const res = await fetch(pageUrl(path, 1, width, v));
   if (!res.ok) throw new ApiError(res.status);
@@ -63,7 +64,11 @@ export async function fsFirstPage(path: string, width: number, v?: number): Prom
   img.src = url;
   // onload rather than decode(), which waits for a frame and so for a page clock the tests may have stopped.
   await new Promise((done) => { img.onload = img.onerror = done; });
-  return { url, count: Math.max(1, Number(res.headers.get('X-Page-Count')) || 1), width: img.naturalWidth, height: img.naturalHeight };
+  const [w, h] = (res.headers.get('X-Page-Size') ?? '').split('x').map(Number);
+  return {
+    url, count: Math.max(1, Number(res.headers.get('X-Page-Count')) || 1), width: img.naturalWidth, height: img.naturalHeight,
+    ...(w && h && { points: { w, h } }),
+  };
 }
 
 export interface ImageInfo { format?: string; label?: string; boot?: string; used?: number; parts?: { label: string; size: number }[] }

@@ -451,4 +451,15 @@ describe('pages of a document', () => {
     expect(pages[0]).toBe('blob:seite-1');
     expect(new URL(pages[2]!, 'http://cc').searchParams.get('page')).toBe('3');
   });
+
+  it("draws the preview's pages as large as the page itself, so a window that grows to it stays sharp", async () => {
+    vi.stubGlobal('Image', LoadedImage);
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:seite-1', revokeObjectURL: () => {} }));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('png', { headers: { 'X-Page-Count': '2', 'X-Page-Size': '1190x842' } })));
+    await show('fellfarben.pdf', true);
+    const paper = document.querySelector<HTMLElement>('.cv-paper')!;
+    expect([paper.dataset.w, paper.dataset.h]).toEqual(['1587', '1123']);
+    const widths = [...document.querySelectorAll<HTMLImageElement>('.cv-paper img')].map((i) => new URL(i.getAttribute('src')!, 'http://cc').searchParams.get('width'));
+    expect(widths).toEqual(['1587', '1587']);
+  });
 });

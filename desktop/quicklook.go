@@ -33,6 +33,33 @@ func lookOptions(url string) application.WebviewWindowOptions {
 	}
 }
 
+// lookOrder is what a quick look's page asks of its own window. It comes over
+// the web view's message channel, which tells which window sent it, so a
+// pinned window and the one beside it each answer for themselves.
+type lookOrder int
+
+const (
+	noOrder lookOrder = iota
+	orderOnTop
+	orderNotOnTop
+	orderClose
+	orderUnpin
+)
+
+func lookOrderOf(msg string) lookOrder {
+	switch msg {
+	case "quicklook:top:on":
+		return orderOnTop
+	case "quicklook:top:off":
+		return orderNotOnTop
+	case "quicklook:close":
+		return orderClose
+	case "quicklook:unpin":
+		return orderUnpin
+	}
+	return noOrder
+}
+
 // lookURL starts the quick look's page the way the main window starts, so
 // the page gets the cookie on a navigation of its own server.
 func lookURL(base, key string) string {
@@ -136,6 +163,12 @@ func settled(chosen, placed, now application.Rect, s desktop.Shape) (application
 		X: now.X + (now.Width-chosen.Width)/2, Y: now.Y + (now.Height-chosen.Height)/2,
 		Width: chosen.Width, Height: chosen.Height,
 	}, true
+}
+
+// resizedTo reports whether someone pulled a picture, a film or a page to
+// another size, which it then keeps instead of growing toward its own.
+func resizedTo(placed, now application.Rect, s desktop.Shape) bool {
+	return s.Ratio > 0 && !(near(now.Width, placed.Width) && near(now.Height, placed.Height))
 }
 
 // pulledTo reports whether someone pulled a text or the like to another

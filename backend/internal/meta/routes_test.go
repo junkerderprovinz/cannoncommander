@@ -163,6 +163,9 @@ func TestPageDrawsAPDF(t *testing.T) {
 	if got := rec.Header().Get("X-Page-Count"); got != "2" {
 		t.Errorf("page count %q, want 2", got)
 	}
+	if got := rec.Header().Get("X-Page-Size"); got != "200x200" {
+		t.Errorf("page size %q, want the page's own 200x200 points", got)
+	}
 	etag := rec.Header().Get("ETag")
 	req := httptest.NewRequest(http.MethodGet, "/fs/page?path=/mnt/user/docs/steuer.pdf&page=1&width=200&v=1", nil)
 	req.Header.Set("X-User", "jdp")

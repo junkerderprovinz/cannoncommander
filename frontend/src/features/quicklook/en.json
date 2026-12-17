@@ -1,1 +1,1 @@
-{ "title": "Quick look", "of": "{i} of {n}" }
+{ "title": "Quick look", "of": "{i} of {n}", "pin": "Pin to keep this look open", "unpin": "Unpin", "onTop": "Always on top", "unzoom": "Reset zoom ({n} %)" }

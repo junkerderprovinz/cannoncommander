@@ -25,6 +25,11 @@
   .ql :is(.ql-head, .cv-vbar, .cv-actl) { transition: opacity var(--motion-control-dur, .12s); }
 }
 
+/* A button that is on shows in the accent colour alone, as the head floats over the file. Over a picture's dark
+   head that is the bright accent. */
+.ql .ql-head .glim-icon-btn[aria-pressed="true"] { background-color: transparent; color: var(--accent-glyph); }
+.ql:is(.media, .web:has(.cv-web-screen, .cv-web-pic)) .ql-head .glim-icon-btn[aria-pressed="true"] { color: var(--accent); }
+
 /* A picture or a film fills the window edge to edge. */
 .ql.media .ql-head { color: #fff; background: linear-gradient(rgb(0 0 0 / .55), transparent); }
 .ql.media .ql-head .glim-icon-btn { color: inherit; }
@@ -56,6 +61,16 @@
 .ql.paged .cv-paper:not(.img) .pg { height: auto; min-height: 100%; overflow: visible; }
 /* Text and code scroll with the window, not in a box of their own. */
 .ql .cv-compact .cv-code { max-height: none; }
+
+/* Zoomed in, the file grows inside the window, which scrolls to show the rest of it. A picture also moves under the
+   pointer and keeps its window free of scrollbars. */
+.ql.zoomed .ql-body { overflow: auto; }
+.ql.media.zoomed .ql-body { scrollbar-width: none; }
+.ql.media.zoomed .cv-compact { width: calc(100% * var(--ql-zoom)); height: calc(100% * var(--ql-zoom)); }
+.ql.media.zoomed .cv-pic-c { cursor: move; }
+.ql.paged.zoomed .ql-body { justify-items: safe center; }
+.ql.paged.zoomed .cv-compact { width: calc(min(100cqw, 100cqh * var(--ql-page)) * var(--ql-zoom)); }
+.ql.zoomed:not(.media, .paged) .cv-compact { zoom: var(--ql-zoom); }
 
 /* The edges and corners resize it, invisible until the pointer finds them. */
 .ql-edge { position: absolute; z-index: 3; touch-action: none; }

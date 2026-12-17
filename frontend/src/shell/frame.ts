@@ -23,6 +23,8 @@ export const frame = {
   close: () => call('/window/close', { method: 'POST' }),
   // Hands a press that has started to move to the system, which moves the window from there.
   drag: () => post('wails:drag'),
+  // Asks something of this very window, which the server could not tell apart from the others.
+  send: (message: string) => post(message),
 };
 
 type Edge = '' | 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';

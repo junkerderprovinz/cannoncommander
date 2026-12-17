@@ -2915,7 +2915,11 @@
   },
   "quicklook": {
     "title": "Rychlý náhled",
-    "of": "{i} z {n}"
+    "of": "{i} z {n}",
+    "pin": "Připnout, aby tento náhled zůstal otevřený",
+    "unpin": "Odepnout",
+    "onTop": "Vždy navrchu",
+    "unzoom": "Obnovit přiblížení ({n} %)"
   },
   "remotes": {
     "title": "Vzdálené cíle",

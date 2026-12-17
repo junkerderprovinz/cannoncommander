@@ -138,4 +138,32 @@ describe('where the quick look opens', () => {
     await setup();
     expect(look.windowed).toBe(false);
   });
+
+  it('lets a pinned window go and opens the next look in a new one', async () => {
+    followInWindow();
+    look.open = true;
+    await settle();
+    await say({ type: 'pin' });
+    expect(call.mock.calls.some(([path, init]) => path === '/window/quicklook/pin' && (init as RequestInit).method === 'POST')).toBe(true);
+    expect(look.open).toBe(false);
+    expect(heard.at(-1)).toEqual({ type: 'hide' });
+  });
+
+  it('opens the look again on the file at the cursor once a window is unpinned', async () => {
+    followInWindow();
+    tab.cursor = 1;
+    handlers['desktop.quicklookUnpinned']();
+    await settle();
+    expect(look.open).toBe(true);
+    expect(heard.at(-1)).toMatchObject({ type: 'show', file: { name: 'berg.jpg' } });
+  });
+
+  it('keeps the next looks on top as the window asks', async () => {
+    followInWindow();
+    prefs.quickTop = false;
+    await say({ type: 'top' });
+    expect(prefs.quickTop).toBe(true);
+    await say({ type: 'top' });
+    expect(prefs.quickTop).toBe(false);
+  });
 });

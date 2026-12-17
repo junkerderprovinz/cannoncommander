@@ -2915,7 +2915,11 @@
   },
   "quicklook": {
     "title": "Greitoji peržiūra",
-    "of": "{i} iš {n}"
+    "of": "{i} iš {n}",
+    "pin": "Prisegti, kad ši peržiūra liktų atverta",
+    "unpin": "Atsegti",
+    "onTop": "Visada viršuje",
+    "unzoom": "Atkurti mastelį ({n} %)"
   },
   "remotes": {
     "title": "Nuotolinės vietos",

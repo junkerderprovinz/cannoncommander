@@ -2737,7 +2737,11 @@
   },
   "quicklook": {
     "title": "Flýtiskoðun",
-    "of": "{i} af {n}"
+    "of": "{i} af {n}",
+    "pin": "Festa svo þessi skoðun haldist opin",
+    "unpin": "Losa",
+    "onTop": "Alltaf efst",
+    "unzoom": "Endurstilla aðdrátt ({n} %)"
   },
   "remotes": {
     "title": "Fjartengingar",

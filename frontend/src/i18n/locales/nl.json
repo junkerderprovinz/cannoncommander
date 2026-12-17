@@ -2737,7 +2737,11 @@
   },
   "quicklook": {
     "title": "Snelle weergave",
-    "of": "{i} van {n}"
+    "of": "{i} van {n}",
+    "pin": "Vastzetten zodat deze weergave open blijft",
+    "unpin": "Losmaken",
+    "onTop": "Altijd bovenop",
+    "unzoom": "Zoom herstellen ({n} %)"
   },
   "remotes": {
     "title": "Externe doelen",

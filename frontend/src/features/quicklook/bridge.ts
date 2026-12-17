@@ -7,8 +7,9 @@ export interface Shown { file: FileNode; folder: string; i: number; n: number; i
 
 // From the app's window: the file to show, or nothing.
 export type ToLook = ({ type: 'show' } & Shown) | { type: 'hide' };
-// From the quick look's window: it has loaded and wants the file, a key pressed in it, or its close button.
-export type FromLook = { type: 'hello' } | { type: 'key'; key: string } | { type: 'close' };
+// From the quick look's window: it has loaded and wants the file, a key pressed in it, its close button, its pin, which
+// keeps it open with its file, or its button that keeps the looks on top of other windows.
+export type FromLook = { type: 'hello' } | { type: 'key'; key: string } | { type: 'close' } | { type: 'pin' } | { type: 'top' };
 
 export const openChannel = () => new BroadcastChannel('cannoncommander-quicklook');
 

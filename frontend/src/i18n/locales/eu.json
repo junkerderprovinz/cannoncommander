@@ -2737,7 +2737,11 @@
   },
   "quicklook": {
     "title": "Bista azkarra",
-    "of": "{i}/{n}"
+    "of": "{i}/{n}",
+    "pin": "Ainguratu bista hau irekita gera dadin",
+    "unpin": "Askatu",
+    "onTop": "Beti aurrean",
+    "unzoom": "Berrezarri zooma ({n} %)"
   },
   "remotes": {
     "title": "Urrunekoak",

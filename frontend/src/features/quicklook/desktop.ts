@@ -4,7 +4,7 @@
 import { computed, watch } from 'vue';
 import { call, json } from '@/api/client';
 import { on } from '@/api/sse';
-import { prefs } from '@/core/prefs';
+import { prefs, setPref } from '@/core/prefs';
 import { usePanels } from '@/stores/panels';
 import { type FromLook, openChannel, type Shown, type ToLook } from './bridge';
 import { quickKey } from './keys';
@@ -28,9 +28,17 @@ export function followInWindow() {
     if (data.type === 'hello') tell();
     else if (data.type === 'key') quickKey(data.key);
     else if (data.type === 'close') look.open = false;
+    // The pinned window keeps its file, so the look closes here and the next one opens in a new window.
+    else if (data.type === 'pin') void call('/window/quicklook/pin', { method: 'POST' }).catch(() => {}).then(() => { look.open = false; });
+    else if (data.type === 'top') setPref('quickTop', !prefs.quickTop);
   };
   // The app hides the window itself when the system closes it or the app's window goes to the tray.
   on('desktop.quicklookClosed', () => { look.open = false; });
+  // A window unpinned follows the list again, from the file at the cursor.
+  on('desktop.quicklookUnpinned', () => {
+    look.open = true;
+    tell();
+  });
   look.windowed = true;
   // The window loads now, hidden, so the first look opens at once.
   void setOpen(false);

@@ -4,6 +4,14 @@
 import { computed, onBeforeUnmount, type Ref, ref, watch } from 'vue';
 import { type FileNode, viewKind } from '@/features/viewer/kinds';
 
+// A page's shape as its aspect-ratio declares it. Its box rounds to whole pixels and the page's width follows its
+// shape, so a shape read off the box would change the width it is read from again and again.
+function shapeOf(p: HTMLElement) {
+  const m = /([\d.]+)(?:\s*\/\s*([\d.]+))?/.exec(getComputedStyle(p).aspectRatio);
+  const r = m ? Number(m[1]) / Number(m[2] ?? 1) : 0;
+  return r > 0 && Number.isFinite(r) ? r : p.offsetHeight ? p.offsetWidth / p.offsetHeight : 0;
+}
+
 export function useShape(k: Ref<FileNode | undefined>, media: Ref<boolean>) {
   // Width over height of a picture or a film, and of a document's page.
   const frame = ref(0);
@@ -13,7 +21,8 @@ export function useShape(k: Ref<FileNode | undefined>, media: Ref<boolean>) {
     if (!m) frame.value = 0;
     size.value = { w: 0, h: 0 };
   });
-  // Sizes in CSS pixels, so a picture shows one of its pixels on each of the screen's.
+  // Sizes in CSS pixels, so a picture shows one of its pixels on each of the screen's. A page says its own size
+  // where it knows it, since it may have been drawn at any.
   function measure(e: Event) {
     const el = e.target;
     const [w, h] = el instanceof HTMLVideoElement ? [el.videoWidth, el.videoHeight] : el instanceof HTMLImageElement ? [el.naturalWidth, el.naturalHeight] : [0, 0];
@@ -22,8 +31,12 @@ export function useShape(k: Ref<FileNode | undefined>, media: Ref<boolean>) {
     if (media.value) {
       frame.value = w / h;
       size.value = own;
-    } else if (el instanceof Element && el.closest('.cv-paper') === body.value?.querySelector('.cv-paper')) {
-      size.value = own;
+      return;
+    }
+    const paper = el instanceof Element ? el.closest<HTMLElement>('.cv-paper') : null;
+    if (paper && paper === body.value?.querySelector('.cv-paper')) {
+      const { w: pw, h: ph } = paper.dataset;
+      size.value = pw && ph ? { w: Number(pw), h: Number(ph) } : own;
     }
   }
   const ratio = computed(() => (media.value ? frame.value : page.value));
@@ -43,7 +56,7 @@ export function useShape(k: Ref<FileNode | undefined>, media: Ref<boolean>) {
     const padW = parseFloat(s.paddingLeft) + parseFloat(s.paddingRight), padH = parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
     need.value = Math.ceil(c.getBoundingClientRect().height + padH);
     const p = c.querySelector<HTMLElement>('.cv-paper, .cv-slide');
-    page.value = p?.offsetHeight ? p.offsetWidth / p.offsetHeight : 0;
+    page.value = p ? shapeOf(p) : 0;
     const cover = c.querySelector<HTMLElement>('.cv-cover');
     if (cover) around.value = { beside: Math.floor(c.offsetWidth - cover.offsetWidth + padW), below: Math.ceil(c.offsetHeight - cover.offsetHeight + padH) };
   });

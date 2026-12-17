@@ -41,14 +41,14 @@ func TestGhostscriptDrawsAnEPSWithoutAPreviewCroppedToItsBox(t *testing.T) {
 	haveGhostscript(t)
 	s := newService(t)
 	p := writeFile(t, filepath.Join(t.TempDir(), "Logo Entwurf.eps"), []byte(filledEPS(40, 20, "1 0 0")))
-	data, pages, err := s.Page(context.Background(), p, 1, 400)
+	d, err := s.Page(context.Background(), p, 1, 400)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pages != 1 {
-		t.Errorf("%d pages, want 1", pages)
+	if d.Pages != 1 {
+		t.Errorf("%d pages, want 1", d.Pages)
 	}
-	img := decoded(t, data)
+	img := decoded(t, d.Data)
 	if b := img.Bounds(); b.Dx() != 400 || b.Dy() != 200 {
 		t.Errorf("picture is %dx%d, want 400x200", b.Dx(), b.Dy())
 	}
@@ -63,11 +63,11 @@ func TestGhostscriptDrawsAnOldIllustratorFileOnItsPage(t *testing.T) {
 	ai := "%!PS-Adobe-3.0 \n%%Creator: Adobe Illustrator(R) 8.0\n%%BoundingBox: 0 0 40 20\n%%EndComments\n" +
 		"1 0 0 setrgbcolor 0 0 40 20 rectfill\n%%PageTrailer\nshowpage\n%%EOF\n"
 	p := writeFile(t, filepath.Join(t.TempDir(), "alt.ai"), []byte(ai))
-	data, pages, err := s.Page(context.Background(), p, 1, 400)
-	if err != nil || pages != 1 {
-		t.Fatalf("%d pages, %v", pages, err)
+	d, err := s.Page(context.Background(), p, 1, 400)
+	if err != nil || d.Pages != 1 {
+		t.Fatalf("%d pages, %v", d.Pages, err)
 	}
-	img := decoded(t, data)
+	img := decoded(t, d.Data)
 	b := img.Bounds()
 	if b.Dx() < 380 || b.Dx() > 420 || b.Dy() <= b.Dx() {
 		t.Errorf("picture is %v, want an upright page about 400 wide", b)
@@ -81,17 +81,17 @@ func TestGhostscriptDrawsTheAskedPageOfAPostScriptFile(t *testing.T) {
 	haveGhostscript(t)
 	s := newService(t)
 	p := writeFile(t, filepath.Join(t.TempDir(), "brief.ps"), []byte(twoPagePS))
-	data, pages, err := s.Page(context.Background(), p, 2, 200)
+	d, err := s.Page(context.Background(), p, 2, 200)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pages != 2 {
-		t.Errorf("%d pages, want 2", pages)
+	if d.Pages != 2 {
+		t.Errorf("%d pages, want 2", d.Pages)
 	}
-	if r, _, b := rgb(decoded(t, data).At(100, 50)); r > 60 || b < 200 {
+	if r, _, b := rgb(decoded(t, d.Data).At(100, 50)); r > 60 || b < 200 {
 		t.Errorf("page 2 is not the blue one")
 	}
-	if _, _, err := s.Page(context.Background(), p, 3, 200); !errors.Is(err, ErrNoPage) {
+	if _, err := s.Page(context.Background(), p, 3, 200); !errors.Is(err, ErrNoPage) {
 		t.Errorf("page 3 of 2: %v", err)
 	}
 }
@@ -101,11 +101,11 @@ func TestGhostscriptDrawsTheRealPictureAheadOfTheEmbeddedPreview(t *testing.T) {
 	s := newService(t)
 	blue := filledEPS(40, 20, "0 0 1")
 	p := writeFile(t, filepath.Join(t.TempDir(), "windows.eps"), dosEPS(t, blue, redPicture(40, 20)))
-	data, _, err := s.Page(context.Background(), p, 1, 400)
+	d, err := s.Page(context.Background(), p, 1, 400)
 	if err != nil {
 		t.Fatal(err)
 	}
-	img := decoded(t, data)
+	img := decoded(t, d.Data)
 	if img.Bounds().Dx() != 400 {
 		t.Errorf("picture is %v wide, want 400 as asked", img.Bounds().Dx())
 	}
@@ -184,11 +184,11 @@ func TestThePageCountComesFromTheDocumentStructureComments(t *testing.T) {
 func TestWithoutGhostscriptTheEmbeddedPreviewStillShows(t *testing.T) {
 	s := withoutGhostscript(newService(t))
 	p := writeFile(t, filepath.Join(t.TempDir(), "windows.eps"), dosEPS(t, plainEPS, redPicture(40, 20)))
-	data, _, err := s.Page(context.Background(), p, 1, 400)
+	d, err := s.Page(context.Background(), p, 1, 400)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b := decoded(t, data).Bounds(); b.Dx() != 40 {
+	if b := decoded(t, d.Data).Bounds(); b.Dx() != 40 {
 		t.Errorf("picture is %v, want the 40 pixel preview", b)
 	}
 }
@@ -198,11 +198,11 @@ func TestABrokenGhostscriptFallsBackToTheEmbeddedPreview(t *testing.T) {
 	missing := filepath.Join(t.TempDir(), "gs")
 	s.ghostscript = func() string { return missing }
 	p := writeFile(t, filepath.Join(t.TempDir(), "windows.eps"), dosEPS(t, plainEPS, redPicture(40, 20)))
-	data, pages, err := s.Page(context.Background(), p, 1, 400)
-	if err != nil || pages != 1 {
-		t.Fatalf("%d pages, %v", pages, err)
+	d, err := s.Page(context.Background(), p, 1, 400)
+	if err != nil || d.Pages != 1 {
+		t.Fatalf("%d pages, %v", d.Pages, err)
 	}
-	if b := decoded(t, data).Bounds(); b.Dx() != 40 {
+	if b := decoded(t, d.Data).Bounds(); b.Dx() != 40 {
 		t.Errorf("picture is %v, want the 40 pixel preview", b)
 	}
 }

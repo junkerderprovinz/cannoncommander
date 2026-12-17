@@ -582,7 +582,8 @@ paths:
         MuPDF cannot open show as one page: the preview picture they carry
         (EPS, InDesign, IDML, XD, PSB, Krita, Sketch, OpenDocument), or in
         the desktop app the picture the computer's own thumbnail handlers
-        draw. X-Page-Count tells how many pages the document has.
+        draw. X-Page-Count tells how many pages the document has, and
+        X-Page-Size how large the page is where MuPDF draws it.
         Needs the download right. A client that adds the file's mtime as v
         may cache the answer for good.
       parameters:
@@ -615,6 +616,10 @@ paths:
               description: How many pages the document has.
               schema:
                 type: integer
+            X-Page-Size:
+              description: Width and height of the page in points, such as 1190x842.
+              schema:
+                type: string
           content:
             image/png:
               schema:
@@ -6708,6 +6713,25 @@ paths:
       responses:
         "204":
           description: The window shows in the middle of the main window, at its first size.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Not the desktop app (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [window]
+  /window/quicklook/pin:
+    post:
+      operationId: windowQuickLookPin
+      summary: Keep the quick look's window open with the file it shows
+      description: |
+        The window stays where it is with its file and closes only by
+        itself. The next quick look opens in a new window.
+      responses:
+        "204":
+          description: The window stays open, and the next look gets a window of its own.
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":

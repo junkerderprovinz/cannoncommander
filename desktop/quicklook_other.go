@@ -11,3 +11,5 @@ var lookInterceptor func(uintptr, uint32, uintptr, uintptr) (uintptr, bool)
 // followQuickLook leaves the quick look in the page, as on macOS, whose
 // window keeps the frame people expect there.
 func (s *shell) followQuickLook(*application.WebviewWindow, string) {}
+
+func (s *shell) lookMessage(application.Window, string, *application.OriginInfo) {}
