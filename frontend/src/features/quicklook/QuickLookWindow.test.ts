@@ -30,8 +30,8 @@ let heard: FromLook[];
 const tell = async (m: ToLook) => { main.postMessage(m); await settle(); await nextTick(); await nextTick(); };
 const show = (name: string, more: object = {}) => tell({ type: 'show', file: { name, size: 1, time: 0 }, folder: '/Fotos', i: 1, n: 4, info: false, ...more });
 
-const wheel = async (up: boolean, more: WheelEventInit = {}) => {
-  frame()!.querySelector('.ql-body')!.dispatchEvent(new WheelEvent('wheel', { deltaY: up ? -100 : 100, bubbles: true, cancelable: true, ...more }));
+const wheel = async (up: boolean, ctrlKey = true) => {
+  frame()!.querySelector('.ql-body')!.dispatchEvent(new WheelEvent('wheel', { deltaY: up ? -100 : 100, ctrlKey, bubbles: true, cancelable: true }));
   await nextTick();
 };
 const zoom = () => Number(frame()!.style.getPropertyValue('--ql-zoom') || 1);
@@ -158,7 +158,7 @@ describe('the quick look in a window of its own', () => {
     expect(shapes().at(-1)).toEqual({ ratio: 1587 / 1123, need: 0, width: 1587, height: 1123 });
   });
 
-  it('zooms a picture with the wheel and goes back to the whole picture on its button', async () => {
+  it('zooms a picture with Ctrl on the wheel and goes back to the whole picture on its button', async () => {
     await show('strand.jpg');
     await picture(1600, 900);
     expect(frame()!.querySelector('.ql-zoom')).toBeNull();
@@ -178,12 +178,14 @@ describe('the quick look in a window of its own', () => {
     expect(zoom()).toBe(1);
   });
 
-  it('scrolls a document on the wheel and zooms it with Ctrl', async () => {
-    await show('vertrag.pdf');
-    await wheel(true);
-    expect(zoom()).toBe(1);
-    await wheel(true, { ctrlKey: true });
-    expect(zoom()).toBeGreaterThan(1);
+  it('leaves the plain wheel to scroll, for a picture as for a document', async () => {
+    for (const name of ['strand.jpg', 'vertrag.pdf']) {
+      await show(name);
+      await wheel(true, false);
+      expect(zoom()).toBe(1);
+      await wheel(true);
+      expect(zoom()).toBeGreaterThan(1);
+    }
   });
 
   it('shows the next file whole again', async () => {
@@ -196,7 +198,7 @@ describe('the quick look in a window of its own', () => {
   it('keeps the window as it is while a text is zoomed', async () => {
     await show('notizen.txt');
     await content(520);
-    await wheel(true, { ctrlKey: true });
+    await wheel(true);
     await content(640);
     expect(shapes()).toEqual([{ ratio: 0, need: 520 }]);
   });

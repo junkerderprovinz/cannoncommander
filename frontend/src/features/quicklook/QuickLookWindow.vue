@@ -30,10 +30,10 @@ const media = computed(() => kind.value === 'img' || kind.value === 'video');
 const web = computed(() => kind.value === 'web');
 const { ratio, paged, measure, size, body, need, around, song } = useShape(k, media);
 const { zoom, zoomBy, unzoom, pan } = useZoom(body, k);
-// A picture zooms on the wheel. A document or a text scrolls on it and zooms with Ctrl, as a browser page does.
+// Ctrl on the wheel zooms, as on a browser page, and the wheel alone scrolls.
 const zoomable = computed(() => kind.value === 'img' || (!media.value && !song.value && !web.value));
 function wheel(e: WheelEvent) {
-  if (!zoomable.value || !(media.value || e.ctrlKey)) return;
+  if (!zoomable.value || !e.ctrlKey) return;
   e.preventDefault();
   zoomBy(e);
 }
