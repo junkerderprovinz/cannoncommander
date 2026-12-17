@@ -4,47 +4,29 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
-## v1.5.9 (2026-12-15)
+## v1.6.0 (2026-12-17)
 
-The quick look shows the whole file, PDFs and presentations page by page, and grows with large pictures.
-
-## ⚡ Improved
-
-- **The quick look grows with the file.** A large picture, film or page opens as large as its own resolution allows, up to nine tenths of the screen. Small files keep the size you gave the window.
-- **Files without a preview show their icon.** For such a file, the quick look and the preview pane show its icon and properties instead of its first bytes. The full viewer still shows the bytes.
-- **Fresh libraries.** GlimStone 5.2.2.
-
-## 🐛 Fixed
-
-- **Every page in the quick look.** PDFs and office documents showed only their first page, and presentations only their first slide. All pages now follow one another, and the mouse wheel moves from one to the next.
-- **The whole file in the quick look.** A spreadsheet stopped after twelve rows, a text after 160 lines, and the text of a Word file at the bottom of its sheet. They now show in full and scroll.
-- **Saving while the app is busy.** Saving an account, a label or an MCP key could fail with "database is locked" when the app was writing something else at the same moment. It now waits its turn.
-
-## v1.5.8 (2026-12-15)
-
-The desktop app updates again when an older copy is still open, and GlimStone 5.2.1 comes along.
-
-## 🎨 Design
-
-- **Small pickers without a search field.** The windows that pick an office server or a share provider show their few tiles without a search, and the first tile has the focus as soon as the window opens.
-
-## ⚡ Improved
-
-- **Fresh libraries.** GlimStone 5.2.1, and the container image takes the Alpine security updates published since its base image was built.
-
-## 🐛 Fixed
-
-- **Desktop updates no longer get stuck.** If CannonCommander stayed open across two updates, the next update could not replace the program, and every one after it failed with "access denied". The update now moves the old program aside under a new name and finishes.
-
-## v1.5.7 (2026-12-15)
-
-Links can go out through other services, every window gets a picture at its head, and shortcuts and tabs move by dragging.
+Quick looks stay pinned, on top and zoomed, songs and photos take stars in the list, shares go out through other services, and dates follow your region.
 
 ## ✨ Added
 
+- **Pin a quick look.** The pin in the quick look's head keeps that window open, and the next file you look at opens in a window of its own beside it. A pinned window closes with its X, and a second click on the pin lets it go.
+- **Quick looks on top.** The button beside the pin keeps quick look windows above every other window.
+- **Zoom in the quick look.** Hold Ctrl and turn the wheel to zoom a picture, a page or a text around the pointer, and drag to move a zoomed picture. A button in the head shows the zoom and takes you back to the whole file.
+- **The wheel walks through the folder.** Where the quick look has nothing left to scroll, the wheel moves on to the next or previous file, as the arrow keys do. A pinned window stays with its file.
+- **Rate songs and photos.** Click a star in the Rating column, or pick Rating from the row menu for every selected file. MP3, FLAC, Ogg, Opus and JPEG keep the stars where Windows Explorer and the music players read them, and the file stays the same file, with its owner, rights and links.
+- **Half stars for songs.** The left half of a star gives half a star, which MusicBee and MediaMonkey read and Explorer rounds up. Photos keep whole stars, the only kind Explorer and Lightroom show for them. Stars a photo carries in its XMP, from Lightroom or Explorer, show in the Rating column.
+- **Explorer's columns.** Music adds disc, BPM, bit depth, conductor, lyricist, label, compilation, comment, copyright, key, mood and encoded by. Photos add title, subject, author, keywords, program and the camera settings Explorer lists. Video adds director, producer, studio, release date, total bitrate, chapters, video streams, 360 degrees and 3D. Documents add categories, keywords, company, manager, dates, editing time, slides, revision, language and template. Programs add description, product name, product version, copyright and original file name.
+- **Mails as a group of their own.** Saved .eml and .msg mails show sender, recipients, CC, subject, sent and received dates, number of attachments and importance.
 - **Share through a provider.** Besides your own link, a share can go out through CastleParcel, Gokapi, Zipline, Nextcloud or a cloud such as Google Drive, Dropbox, OneDrive, pCloud, MEGA or Box through one of your remotes. The files go there as a copy, to CastleParcel encrypted with a key only the link knows. You connect providers under Settings > Integrations, pick one in the share window and can make one the default. The window says what a provider cannot do, such as an expiry date or a password, and deleting a share takes its CastleParcel link down too.
-- **Reorder tabs by dragging.** Drag a tab sideways and the others make room. The open tab stays open wherever it lands.
-- **Reorder shortcuts by dragging.** Drag a shortcut in the sidebar up or down and the others slide aside as it passes. The new order is kept when you let go, and dragging it out of the card puts every shortcut back where it was.
+- **A Region setting.** Settings > Appearance > Region picks the country whose way of writing dates, times and numbers CannonCommander uses, with every country listed by flag and name. Automatic takes the region from the browser or Windows when its language matches the app's, and shows which one it found.
+- **Web links preview their page.** A `.url`, `.webloc` or `.desktop` link shows the title, picture and description of the page it leads to. When the page has a video, it plays in the site's own player inside the preview, from YouTube, Vimeo, Dailymotion or any other page that offers an embedded player. The server fetches the page and its picture, so only the player itself comes from the site.
+- **HTML files open as pages.** A saved web page or an HTML report shows as the page it draws. No script runs in it, and pictures or styles from other servers stay out, so opening a file tells no one.
+- **Drop a link from your browser.** Drag an address or a link from a web page onto a folder, and CannonCommander saves it there as a `.url` shortcut named after the page.
+- **A preview for fonts.** A TrueType, OpenType or WOFF font shows its name, the alphabet, the digits and a sample sentence in sizes from 12 to 72 pixels, all drawn in the font itself. A field above the sizes takes your own text, which stays while you step through a folder of fonts.
+- **A ground tone.** Settings > Appearance > Colours gives the app's grey a colour of its own. Ground tone picks it, and Strength sets how much of it shows: neutral, soft or strong. Left alone, the tone follows the accent.
+- **Up and refresh beside the back arrow.** The arrow pointing up takes the panel to the folder above, as Backspace does, so a folder you opened through a shortcut leads back up its real path. The round arrow reads the folder again, as Ctrl+R does.
+- **Reorder tabs and shortcuts by dragging.** Drag a tab sideways or a shortcut in the sidebar up or down, and the others make room. Dragging a shortcut out of its card puts every shortcut back where it was.
 - **Hidden notices come back.** A notice you closed, such as the hint about the MCP port, can be shown again from the settings.
 - **Port from the environment.** `CC_PORT` sets the port inside the container and wins over `http.port` in config.yaml. A value that is no port number stops the start with a message that names it.
 
@@ -52,21 +34,35 @@ Links can go out through other services, every window gets a picture at its head
 
 - **Windows with a picture at their head.** Questions, name fields, forms and tool windows open in one frame with a picture above the text. Deleting a layout, a rename preset, an office server or a connection asks with a second click on the same button instead of a separate prompt.
 - **Jobs show their route.** Copying, moving, linking, deleting, packing, unpacking, splitting, combining, uploading, loading from an address, testing archives and making checksums all run in a job window that draws the way from source to target.
-- **Integrations in one place.** Settings > Integrations holds what connects CannonCommander to other services: the office server, the providers links go through, ArrowLoop and MCP. A connected service is a row with its mark and buttons to test, edit and remove it, and a card with nothing connected shows a picture and one button to connect. Thumbnails and video playback move to File list, WebDAV to Shares, the rclone line to Remotes and the terminal to System.
-- **Pickers without a search.** Providers and office servers are picked from tiles that carry each brand's own mark and colours. The form for the picked one stands right under its name, and ArrowLoop's window shows the ArrowLoop logo.
+- **Integrations in one place.** Settings > Integrations holds the office server, the providers links go through, ArrowLoop and MCP. A connected service is a row with its mark and buttons to test, edit and remove it. Thumbnails and video playback move to File list, WebDAV to Shares, the rclone line to Remotes and the terminal to System.
+- **Pickers with tiles.** Providers and office servers are picked from tiles that carry each brand's own mark and colours, without a search field, and the first tile has the focus as soon as the window opens. The form for the picked one stands right under its name.
+- **Pictures in the house style.** The welcome screen, the stand-in cover of audio files and the pictures of empty folders and lists are drawn in flat fills, the way the other apps draw theirs. The cannon on the welcome screen fires once as it lands, and the empty basket, trash and share list show only their picture.
 - **Whole names on tiles.** In tiles and large tiles a file name wraps over as many lines as it needs instead of ending in dots, as in Explorer.
-- **Pictures in the house style.** The welcome screen, the stand-in cover of audio files and the pictures of empty folders and lists are drawn in flat fills, the way the other apps draw theirs. The cannon on the welcome screen is put together from the logo's own shapes and fires once as it lands, and the tumbleweed in an empty folder is a nest of straw rings.
-- **Fewer captions.** The empty basket and trash show only their picture, and the empty list of shares shows the share mark.
-- **Language, region and ground tone.** Language and region are picked with GlimStone's own pickers, and the ground tone with its strength sits in the first card of Appearance.
-- **Roomier context menu.** Its rows are spaced like the rows of any other card and show their labels in full.
+- **Menus and lists light in the accent.** The entry under the pointer in a menu, and the highlighted option of a list such as Language or Region, take the accent colour. A second click on the button that opened one closes it again.
+- **A swatch of your own for the accent.** Next to its eight presets, the accent row has one more swatch that opens the colour picker for any colour you like.
+- **Quick look buttons light in the accent.** A pressed pin or on-top button shows its symbol in the accent colour, without a circle behind it.
+- **Smaller touches.** Status pills show warnings and errors by their colour alone, empty cards keep their Add button, language, region and ground tone use GlimStone's own pickers, and the context menu spaces its rows like any other card.
 
 ## ⚡ Improved
 
+- **The quick look grows with the file.** A large picture, film, PDF or document page opens as large as its own resolution allows, up to nine tenths of the screen. Small files keep the size you gave the window, and a quick look you pull to another size keeps it.
+- **Every page and the whole file in the quick look.** PDFs, office documents and presentations show all their pages one after another. Spreadsheets, texts and Word files show in full and scroll.
+- **Files without a preview show their icon.** For such a file, the quick look and the preview pane show its icon and properties instead of its first bytes. The full viewer still shows the bytes.
+- **The system icons switch decides for programs too.** With it off, every file keeps CannonCommander's icon, programs included. Folders always keep CannonCommander's icons.
+- **The preview shows a file that was replaced.** When a file changes on disk while it is open in the preview or the quick look, it loads again as soon as the folder notices the change.
 - **Folder comparison side by side.** The two folders stand next to each other, and gathering folders or setting permissions warns first about what it will change.
-- **Fresh libraries.** Updated to GlimStone 5.2.0, ParleyPort 1.5.2, vite 8.4.3, klauspost/compress 1.21.0, go-sqlite3 1.14.55 and newer golang.org/x packages.
+- **Every column in one request.** The details view fetches all metadata columns of a folder at once, and the length column stands in both the music and the video group as one column.
+- **Fresh libraries.** GlimStone 5.2.2, ParleyPort 1.5.4, PommelPorter 1.3.3, vite 8.4.4, klauspost/compress 1.21.0, go-sqlite3 1.14.55, go-ffmpeg 1.8.0 and newer golang.org/x packages. The container image takes the Alpine security updates published since its base image was built.
+- **The Flatpak builds on dependency updates.** A pull request that changes the lockfile or a go.mod builds the Flatpak, so stale offline sources show before a release.
 
 ## 🐛 Fixed
 
+- **English dates follow the reader's region** ([#103](https://github.com/junkerderprovinz/cannoncommander/issues/103)). English always wrote dates the British way, so a reader in the US saw 09/12/2026 for December 9. The list and the details now write 12/09/2026 there, and the search reads a typed date such as `modified:>12/01/2026` in the same order. Thanks to @omarahmed786 for the report.
+- **Desktop updates no longer get stuck.** If CannonCommander stayed open across two updates, the next update could not replace the program, and every one after it failed with "access denied". The update now moves the old program aside under a new name and finishes.
+- **The AppImage opens its dialogs on newer Linux.** On Debian 13 and similar systems, GTK used the system's image loaders instead of the ones inside the AppImage, and the app quit as soon as a dialog showed its first icon.
+- **Saving while the app is busy.** Saving an account, a label or an MCP key could fail with "database is locked" when the app was writing something else at the same moment. It now waits its turn.
+- **A PDF in the quick look no longer keeps the app busy.** Its window sent its shape to the app up to 120 times a second.
+- **No scroll bar in the quick look for a fraction of a pixel.** When the content's height ended in a fraction, as a video player's often does, the window came out a pixel short and showed a scroll bar.
 - **Go to line** past the end of a file goes to the last line again.
 - **A symbolic link** gets its target and folder fields back in the window that makes one.
 - **A new shortcut** keeps its name field, and an empty name field is no longer marked as wrong before you type.
@@ -74,112 +70,7 @@ Links can go out through other services, every window gets a picture at its head
 
 ## 🌐 Translations
 
-- Every new window, picture caption and provider text in all 42 languages. In German, splitting a file is called aufteilen, so it is not mistaken for sharing.
-
-## v1.5.6 (2026-12-12)
-
-Fonts get a preview of their own.
-
-## ✨ Added
-
-- **A preview for fonts.** A TrueType, OpenType or WOFF font shows its name, the alphabet, the digits and a sample sentence in sizes from 12 to 72 pixels, all drawn in the font itself. A field above the sizes takes your own text, which stays while you step through a folder of fonts. A file that only carries a font's name shows its bytes instead.
-
-## 🌐 Translations
-
-- The sample sentence, the text field and the font types in all 42 languages. Where a language has a well-known sentence that uses every letter, the preview shows that one.
-
-## v1.5.5 (2026-12-12)
-
-The preview keeps up with files that change on disk, and two new buttons sit beside the back arrow.
-
-## ✨ Added
-
-- **Up and refresh beside the back arrow.** The arrow pointing up takes the panel to the folder above, as Backspace does, so a folder you opened through a shortcut leads back up its real path. The round arrow reads the folder again, as Ctrl+R does.
-
-## 🐛 Fixed
-
-- **The preview shows a file that was replaced.** When a picture, page, video or document changed on disk while it was open in the preview or the quick look, the preview kept the old copy. It loads the file again as soon as the folder notices the change.
-
-## 🌐 Translations
-
-- The tips of the two new buttons in all 42 languages.
-
-## v1.5.4 (2026-12-11)
-
-Links to web pages show the page in the preview, and a video plays right there. GlimStone 5.1.2 comes along with a ground tone for the whole app.
-
-## ✨ Added
-
-- **Web links preview their page.** A `.url`, `.webloc` or `.desktop` link shows the title, picture and description of the page it leads to. When the page has a video, it plays in the site's own player inside the preview: YouTube, Vimeo, Dailymotion and any other page that offers an embedded player. In the quick look the player fills the window, with the title and the address in a short line below. A click on the address opens the page in your browser. The server fetches the page and its picture, so only the player itself comes from the site.
-- **HTML files open as pages.** A saved web page or an HTML report shows as the page it draws. No script runs in it, and pictures or styles from other servers stay out, so opening a file tells no one.
-- **Drop a link from your browser.** Drag an address or a link from a web page onto a folder, and CannonCommander saves it there as a `.url` shortcut named after the page.
-- **A ground tone.** Settings › Appearance › Colours gives the app's grey a colour of its own. Ground tone picks it, and Strength sets how much of it shows: neutral, soft or strong. Left alone, the tone follows the accent.
-
-## 🎨 Design
-
-- **A swatch of your own for the accent.** Next to its eight presets, the accent row has one more swatch that opens the colour picker for any colour you like. Sunflower takes you back to the default.
-- **Empty cards keep their button in the corner.** An empty Remotes, Access rules, Users or Groups card shows its Add button under the empty state.
-
-## ⚡ Improved
-
-- **GlimStone 5.1.2,** the interface library CannonCommander shares with its sibling apps.
-- **The installer follows PommelPorter 1.3.2.**
-
-## 🐛 Fixed
-
-- **The AppImage opens its dialogs on newer Linux.** On Debian 13 and similar systems, GTK used the system's image loaders instead of the ones inside the AppImage, and the app quit as soon as a dialog showed its first icon. The AppImage now points GTK at its own loaders.
-- **No scroll bar in the quick look for a fraction of a pixel.** When the content's height ended in a fraction, as a video player's often does, the window came out a pixel short and showed a scroll bar on the right.
-
-## 🌐 Translations
-
-- The new texts of the web preview in all 42 languages.
-
-## v1.5.3 (2026-12-09)
-
-GlimStone 5.0.9 comes along: menus and lists light in the accent, and the status pills lose their dot.
-
-## 🎨 Design
-
-- **Menus and lists light in the accent.** The entry under the pointer in a menu, and the highlighted option of a list such as Language or Region, take the accent colour. A second click on the button that opened one closes it again.
-- **Status pills without a dot.** Warnings and errors in the pack, unpack and checksum windows show by their colour alone.
-
-## ⚡ Improved
-
-- **GlimStone 5.0.9,** the interface library CannonCommander shares with its sibling apps, up from 5.0.6.
-
-## v1.5.2 (2026-12-09)
-
-Dates, times and numbers follow your region, so a reader in the US sees December 9 as 12/09/2026.
-
-## ✨ Added
-
-- **A Region setting.** Settings › Appearance › Region picks the country whose way of writing dates, times and numbers CannonCommander uses, with every country listed by flag and name. Automatic takes the region from the browser or Windows when its language matches the app's, and shows which one it found.
-
-## 🐛 Fixed
-
-- **English dates follow the reader's region** ([#103](https://github.com/junkerderprovinz/cannoncommander/issues/103)). English always wrote dates the British way, so a reader in the US saw 09/12/2026 for December 9. The list and the details now write 12/09/2026 there, and the search reads a typed date such as `modified:>12/01/2026` in the same order. Thanks to omarahmed786 for the report.
-
-## 🌐 Translations
-
-- **The Region setting in all 42 languages.**
-
-## v1.5.1 (2026-12-08)
-
-Songs and photos take stars right in the list, and the details view offers the columns Windows Explorer shows for music, photos, video, documents, mails and programs.
-
-## ✨ Added
-
-- **Rate songs and photos.** Click a star in the Rating column, or pick Rating from the row menu for every selected file. MP3, FLAC, Ogg, Opus and JPEG keep the stars where Windows Explorer and the music players read them, and the file stays the same file, with its owner, rights and links.
-- **Half stars for songs.** The left half of a star gives half a star, which MusicBee and MediaMonkey read and Explorer rounds up. Photos keep whole stars, the only kind Explorer and Lightroom show for them. The stars in the list are larger too.
-- **Ratings of photos.** Stars a photo carries in its XMP, from Lightroom or Explorer, show in the Rating column.
-- **Explorer's columns.** Music adds disc, BPM, bit depth, conductor, lyricist, label, compilation, comment, copyright, key, mood and encoded by. Photos add title, subject, author, keywords, program and the camera settings Explorer lists. Video adds director, producer, studio, release date, total bitrate, chapters, video streams, 360 degrees and 3D. Documents add categories, keywords, company, manager, dates, editing time, slides, revision, language and template. Programs add description, product name, product version, copyright and original file name.
-- **Mails as a group of their own.** Saved .eml and .msg mails show sender, recipients, CC, subject, sent and received dates, number of attachments and importance.
-
-## ⚡ Improved
-
-- **Length for music and video.** The length column stands in both groups and stays one column, so switching it on in one turns it on in the other.
-- **Every column in one request.** The details view fetches all metadata columns of a folder at once, however many are switched on.
-- **The Flatpak builds on dependency updates.** A pull request that changes the lockfile or a go.mod builds the Flatpak, so stale offline sources show before a release.
+- Every new text in all 42 languages, from the Region setting and the web and font previews to the new windows, providers and quick look buttons. Where a language has a well-known sentence that uses every letter, the font preview shows that one. In German, splitting a file is called aufteilen, so it is not mistaken for sharing.
 
 ## v1.5.0 (2026-12-08)
 
