@@ -30,12 +30,30 @@ const media = computed(() => kind.value === 'img' || kind.value === 'video');
 const web = computed(() => kind.value === 'web');
 const { ratio, paged, measure, size, body, need, around, song } = useShape(k, media);
 const { zoom, zoomBy, unzoom, pan } = useZoom(body, k);
-// Ctrl on the wheel zooms, as on a browser page, and the wheel alone scrolls.
+// Ctrl on the wheel zooms, as on a browser page. The wheel alone scrolls, and where nothing is left to scroll it walks
+// on through the folder. A file scrolled to its end waits for a pause in the wheel first, so a long turn of it does not
+// run on into the next file, and a turn walks at most one file per WALK.
 const zoomable = computed(() => kind.value === 'img' || (!media.value && !song.value && !web.value));
+const WALK = 180, PAUSE = 250;
+let walked = -Infinity, scrolled = -Infinity;
 function wheel(e: WheelEvent) {
-  if (!zoomable.value || !e.ctrlKey) return;
+  if (e.ctrlKey) {
+    if (!zoomable.value) return;
+    e.preventDefault();
+    zoomBy(e);
+    return;
+  }
+  const b = body.value;
+  if (pinned.value || !e.deltaY || !b) return;
+  const down = e.deltaY > 0;
+  if (down ? b.scrollHeight - b.clientHeight - b.scrollTop > 1 : b.scrollTop > 0) {
+    scrolled = e.timeStamp;
+    return;
+  }
   e.preventDefault();
-  zoomBy(e);
+  if (e.timeStamp - scrolled < PAUSE || e.timeStamp - walked < WALK) return;
+  walked = e.timeStamp;
+  say({ type: 'key', key: down ? 'ArrowDown' : 'ArrowUp' });
 }
 
 const channel = openChannel();

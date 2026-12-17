@@ -32,6 +32,7 @@ const show = (name: string, more: object = {}) => tell({ type: 'show', file: { n
 
 const wheel = async (up: boolean, ctrlKey = true) => {
   frame()!.querySelector('.ql-body')!.dispatchEvent(new WheelEvent('wheel', { deltaY: up ? -100 : 100, ctrlKey, bubbles: true, cancelable: true }));
+  await settle();
   await nextTick();
 };
 const zoom = () => Number(frame()!.style.getPropertyValue('--ql-zoom') || 1);
@@ -186,6 +187,31 @@ describe('the quick look in a window of its own', () => {
       await wheel(true);
       expect(zoom()).toBeGreaterThan(1);
     }
+  });
+
+  it('walks to the next and the previous file on the wheel where nothing is left to scroll', async () => {
+    await show('strand.jpg');
+    await wheel(false, false);
+    expect(heard.at(-1)).toEqual({ type: 'key', key: 'ArrowDown' });
+    await new Promise((r) => setTimeout(r, 250));
+    await wheel(true, false);
+    expect(heard.at(-1)).toEqual({ type: 'key', key: 'ArrowUp' });
+  });
+
+  it('scrolls a long file to its end before the wheel walks on', async () => {
+    await show('vertrag.pdf');
+    const b = frame()!.querySelector<HTMLElement>('.ql-body')!;
+    Object.defineProperty(b, 'scrollHeight', { value: 2000, configurable: true });
+    Object.defineProperty(b, 'clientHeight', { value: 500, configurable: true });
+    await wheel(false, false);
+    expect(heard.filter((m) => m.type === 'key')).toEqual([]);
+  });
+
+  it('keeps a pinned file on the wheel', async () => {
+    await show('strand.jpg');
+    await press('pin');
+    await wheel(false, false);
+    expect(heard.filter((m) => m.type === 'key')).toEqual([]);
   });
 
   it('shows the next file whole again', async () => {
