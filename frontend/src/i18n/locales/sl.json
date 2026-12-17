@@ -2917,7 +2917,7 @@
     "title": "Hitri predogled",
     "of": "{i} od {n}",
     "pin": "Pripni, da ta predogled ostane odprt",
-    "pinned": "Pripeto",
+    "unpin": "Odpni",
     "onTop": "Vedno na vrhu"
   },
   "remotes": {

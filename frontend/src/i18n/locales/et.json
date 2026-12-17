@@ -2739,7 +2739,7 @@
     "title": "Kiirvaade",
     "of": "{i}/{n}",
     "pin": "Kinnita, et see vaade jääks lahti",
-    "pinned": "Kinnitatud",
+    "unpin": "Vabasta",
     "onTop": "Alati pealmine"
   },
   "remotes": {

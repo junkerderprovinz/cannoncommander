@@ -2917,7 +2917,7 @@
     "title": "Rychlý náhled",
     "of": "{i} z {n}",
     "pin": "Připnout, aby tento náhled zůstal otevřený",
-    "pinned": "Připnuto",
+    "unpin": "Odepnout",
     "onTop": "Vždy navrchu"
   },
   "remotes": {

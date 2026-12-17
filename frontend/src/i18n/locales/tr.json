@@ -2739,7 +2739,7 @@
     "title": "Hızlı bakış",
     "of": "{i} / {n}",
     "pin": "Bu görünüm açık kalsın diye sabitle",
-    "pinned": "Sabitlendi",
+    "unpin": "Sabitlemeyi kaldır",
     "onTop": "Her zaman üstte"
   },
   "remotes": {

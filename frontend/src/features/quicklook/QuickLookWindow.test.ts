@@ -208,6 +208,18 @@ describe('the quick look in a window of its own', () => {
     expect(frame()!.querySelector('.ql-pin')!.getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('follows the list again once unpinned', async () => {
+    await show('strand.jpg');
+    await press('pin');
+    await press('pin');
+    expect(sent.at(-1)).toBe('quicklook:unpin');
+    expect(frame()!.querySelector('.ql-pin')!.getAttribute('aria-pressed')).toBe('false');
+    await show('berg.jpg');
+    expect(frame()!.querySelector('.ql-name')!.textContent).toBe('berg.jpg');
+    await key('Escape');
+    expect(heard.at(-1)).toEqual({ type: 'key', key: 'Escape' });
+  });
+
   it('stops telling the app a shape once pinned, since the next look has a window of its own', async () => {
     await show('strand.jpg');
     await press('pin');

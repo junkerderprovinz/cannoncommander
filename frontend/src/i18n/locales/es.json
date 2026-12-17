@@ -2828,7 +2828,7 @@
     "title": "Vista rápida",
     "of": "{i} de {n}",
     "pin": "Fijar para que esta vista siga abierta",
-    "pinned": "Fijada",
+    "unpin": "Dejar de fijar",
     "onTop": "Siempre delante"
   },
   "remotes": {

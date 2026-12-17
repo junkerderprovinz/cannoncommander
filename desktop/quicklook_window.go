@@ -58,12 +58,9 @@ func (s *shell) ResetQuickLook() { s.look.Load().reset() }
 func (s *shell) PinQuickLook() { s.look.Load().pin() }
 
 // lookMessage takes what a quick look's page asks of its own window.
-func (s *shell) lookMessage(w application.Window, msg string, from *application.OriginInfo) {
+func (s *shell) lookMessage(w application.Window, msg string, _ *application.OriginInfo) {
 	q := s.look.Load()
-	if q == nil || from != nil && !from.IsMainFrame {
-		return
-	}
-	if win, ok := w.(*application.WebviewWindow); ok {
+	if win, ok := w.(*application.WebviewWindow); ok && q != nil {
 		q.order(win, lookOrderOf(msg))
 	}
 }
@@ -212,7 +209,29 @@ func (q *quickLook) order(w *application.WebviewWindow, o lookOrder) {
 		w.SetAlwaysOnTop(o == orderOnTop)
 	case o == orderClose && pinned:
 		w.Close()
+	case o == orderUnpin && pinned:
+		q.unpin(w)
 	}
+}
+
+// unpin makes the pinned window w the one that follows the list again, in
+// place of the window that did, and tells the main window's page, which
+// shows the file at its cursor in it.
+func (q *quickLook) unpin(w *application.WebviewWindow) {
+	q.mu.Lock()
+	old := q.win
+	delete(q.pinned, w)
+	if old != nil {
+		q.pinned[old] = true
+	}
+	q.win, q.wanted, q.shown, q.fresh = w, true, true, true
+	q.placed = w.Bounds()
+	q.chosen = q.placed
+	q.mu.Unlock()
+	if old != nil {
+		old.Close()
+	}
+	desktop.Emit("quicklookUnpinned", nil)
 }
 
 // show places the window in the shape of its file and shows it without

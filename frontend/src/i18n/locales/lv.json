@@ -2828,7 +2828,7 @@
     "title": "Ātrais skats",
     "of": "{i} no {n}",
     "pin": "Piespraust, lai šis skats paliktu atvērts",
-    "pinned": "Piesprausts",
+    "unpin": "Atspraust",
     "onTop": "Vienmēr virspusē"
   },
   "remotes": {

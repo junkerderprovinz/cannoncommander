@@ -34,6 +34,11 @@ export function followInWindow() {
   };
   // The app hides the window itself when the system closes it or the app's window goes to the tray.
   on('desktop.quicklookClosed', () => { look.open = false; });
+  // A window unpinned follows the list again, from the file at the cursor.
+  on('desktop.quicklookUnpinned', () => {
+    look.open = true;
+    tell();
+  });
   look.windowed = true;
   // The window loads now, hidden, so the first look opens at once.
   void setOpen(false);

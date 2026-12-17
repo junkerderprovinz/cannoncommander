@@ -43,6 +43,7 @@ const (
 	orderOnTop
 	orderNotOnTop
 	orderClose
+	orderUnpin
 )
 
 func lookOrderOf(msg string) lookOrder {
@@ -53,6 +54,8 @@ func lookOrderOf(msg string) lookOrder {
 		return orderNotOnTop
 	case "quicklook:close":
 		return orderClose
+	case "quicklook:unpin":
+		return orderUnpin
 	}
 	return noOrder
 }

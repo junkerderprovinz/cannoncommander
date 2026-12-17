@@ -2739,7 +2739,7 @@
     "title": "Bista azkarra",
     "of": "{i}/{n}",
     "pin": "Ainguratu bista hau irekita gera dadin",
-    "pinned": "Ainguratuta",
+    "unpin": "Askatu",
     "onTop": "Beti aurrean"
   },
   "remotes": {

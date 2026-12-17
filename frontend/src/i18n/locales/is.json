@@ -2739,7 +2739,7 @@
     "title": "Flýtiskoðun",
     "of": "{i} af {n}",
     "pin": "Festa svo þessi skoðun haldist opin",
-    "pinned": "Fest",
+    "unpin": "Losa",
     "onTop": "Alltaf efst"
   },
   "remotes": {

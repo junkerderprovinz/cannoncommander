@@ -2739,7 +2739,7 @@
     "title": "Snelle weergave",
     "of": "{i} van {n}",
     "pin": "Vastzetten zodat deze weergave open blijft",
-    "pinned": "Vastgezet",
+    "unpin": "Losmaken",
     "onTop": "Altijd bovenop"
   },
   "remotes": {

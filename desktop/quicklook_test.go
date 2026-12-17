@@ -180,6 +180,7 @@ func TestAQuickLooksPageAsksItsOwnWindowToStayOnTopOrClose(t *testing.T) {
 		"quicklook:top:on":  orderOnTop,
 		"quicklook:top:off": orderNotOnTop,
 		"quicklook:close":   orderClose,
+		"quicklook:unpin":   orderUnpin,
 		"quicklook:top":     noOrder,
 		"something else":    noOrder,
 	} {

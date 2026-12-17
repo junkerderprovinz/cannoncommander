@@ -37,7 +37,11 @@ channel.onmessage = ({ data }: MessageEvent<ToLook>) => {
 watch(top, (on) => frame.send(`quicklook:top:${on ? 'on' : 'off'}`), { immediate: true });
 
 function pin() {
-  if (pinned.value) return;
+  if (pinned.value) {
+    pinned.value = false;
+    frame.send('quicklook:unpin');
+    return;
+  }
   ownTop.value = !!prefs.quickTop;
   pinned.value = true;
   say({ type: 'pin' });
@@ -117,7 +121,7 @@ onBeforeUnmount(() => {
   <div v-if="k" class="ql windowed" :class="{ media, web, paged, song, 'with-info': shown?.info }" :style="paged ? { '--ql-page': ratio } : undefined" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
     <div class="ql-head" @dblclick="reset">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
-      <IconButton class="ql-pin" :tip="pinned ? t('quicklook.pinned') : t('quicklook.pin')" :glyph="glyphComponent('IconPin')" :pressed="pinned" @click="pin" />
+      <IconButton class="ql-pin" :tip="pinned ? t('quicklook.unpin') : t('quicklook.pin')" :glyph="glyphComponent('IconPin')" :pressed="pinned" @click="pin" />
       <IconButton class="ql-top" :tip="t('quicklook.onTop')" :glyph="glyphComponent('IconOnTop')" :pressed="top" @click="toggleTop" />
       <IconButton class="ql-close" :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="close" />
     </div>

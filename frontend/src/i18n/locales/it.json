@@ -2828,7 +2828,7 @@
     "title": "Anteprima rapida",
     "of": "{i} di {n}",
     "pin": "Fissa per tenere aperta questa anteprima",
-    "pinned": "Fissata",
+    "unpin": "Rimuovi fissaggio",
     "onTop": "Sempre in primo piano"
   },
   "remotes": {

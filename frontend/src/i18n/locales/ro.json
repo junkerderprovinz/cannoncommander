@@ -2828,7 +2828,7 @@
     "title": "Previzualizare rapidă",
     "of": "{i} din {n}",
     "pin": "Fixează pentru ca această previzualizare să rămână deschisă",
-    "pinned": "Fixată",
+    "unpin": "Anulează fixarea",
     "onTop": "Mereu deasupra"
   },
   "remotes": {

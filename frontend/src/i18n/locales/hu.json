@@ -2739,7 +2739,7 @@
     "title": "Gyorsnézet",
     "of": "{i} / {n}",
     "pin": "Rögzítés, hogy ez a nézet nyitva maradjon",
-    "pinned": "Rögzítve",
+    "unpin": "Rögzítés feloldása",
     "onTop": "Mindig felül"
   },
   "remotes": {

@@ -2650,7 +2650,7 @@
     "title": "Lihat cepat",
     "of": "{i} dari {n}",
     "pin": "Sematkan agar tampilan ini tetap terbuka",
-    "pinned": "Disematkan",
+    "unpin": "Lepas sematan",
     "onTop": "Selalu di atas"
   },
   "remotes": {

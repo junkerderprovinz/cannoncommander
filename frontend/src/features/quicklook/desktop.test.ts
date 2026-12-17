@@ -149,6 +149,15 @@ describe('where the quick look opens', () => {
     expect(heard.at(-1)).toEqual({ type: 'hide' });
   });
 
+  it('opens the look again on the file at the cursor once a window is unpinned', async () => {
+    followInWindow();
+    tab.cursor = 1;
+    handlers['desktop.quicklookUnpinned']();
+    await settle();
+    expect(look.open).toBe(true);
+    expect(heard.at(-1)).toMatchObject({ type: 'show', file: { name: 'berg.jpg' } });
+  });
+
   it('keeps the next looks on top as the window asks', async () => {
     followInWindow();
     prefs.quickTop = false;

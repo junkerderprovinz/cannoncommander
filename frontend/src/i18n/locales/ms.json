@@ -2650,7 +2650,7 @@
     "title": "Lihat pantas",
     "of": "{i} daripada {n}",
     "pin": "Semat supaya paparan ini kekal terbuka",
-    "pinned": "Disemat",
+    "unpin": "Nyahsemat",
     "onTop": "Sentiasa di atas"
   },
   "remotes": {

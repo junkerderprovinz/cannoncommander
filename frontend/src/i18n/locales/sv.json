@@ -2739,7 +2739,7 @@
     "title": "Snabbvisning",
     "of": "{i} av {n}",
     "pin": "Fäst så att den här visningen förblir öppen",
-    "pinned": "Fäst",
+    "unpin": "Lossa",
     "onTop": "Alltid överst"
   },
   "remotes": {

@@ -2739,7 +2739,7 @@
     "title": "Hurtigvisning",
     "of": "{i} av {n}",
     "pin": "Fest slik at denne visningen blir stående åpen",
-    "pinned": "Festet",
+    "unpin": "Løsne",
     "onTop": "Alltid øverst"
   },
   "remotes": {

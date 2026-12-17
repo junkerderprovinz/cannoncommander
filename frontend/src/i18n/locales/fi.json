@@ -2739,7 +2739,7 @@
     "title": "Pikakatselu",
     "of": "{i}/{n}",
     "pin": "Kiinnitä, niin tämä näkymä pysyy auki",
-    "pinned": "Kiinnitetty",
+    "unpin": "Irrota",
     "onTop": "Aina päällimmäisenä"
   },
   "remotes": {

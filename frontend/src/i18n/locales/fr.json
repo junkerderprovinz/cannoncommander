@@ -2828,7 +2828,7 @@
     "title": "Aperçu rapide",
     "of": "{i} sur {n}",
     "pin": "Épingler pour garder cet aperçu ouvert",
-    "pinned": "Épinglé",
+    "unpin": "Détacher",
     "onTop": "Toujours au premier plan"
   },
   "remotes": {

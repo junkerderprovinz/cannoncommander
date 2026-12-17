@@ -2650,7 +2650,7 @@
     "title": "Xem nhanh",
     "of": "{i} / {n}",
     "pin": "Ghim để giữ bản xem này luôn mở",
-    "pinned": "Đã ghim",
+    "unpin": "Bỏ ghim",
     "onTop": "Luôn ở trên cùng"
   },
   "remotes": {
