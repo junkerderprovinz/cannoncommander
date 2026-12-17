@@ -1,14 +1,16 @@
 import { createPinia } from 'pinia';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type App, createApp, nextTick } from 'vue';
+import { prefs } from '@/core/prefs';
 import { FakeBroadcastChannel } from '@/testing/broadcast';
 import type { FromLook, ToLook } from './bridge';
 
 const call = vi.fn((..._: unknown[]) => Promise.resolve({ body: null }));
 vi.mock('@/api/client', async (real) => ({ ...(await real<object>()), call: (...a: unknown[]) => call(...a) }));
 const drag = vi.fn();
+const sent: string[] = [];
 let allows: (edge: string) => boolean = () => true;
-vi.mock('@/shell/frame', () => ({ frame: { drag: () => drag() }, resizeFromEdges: (a: typeof allows) => { allows = a; return () => {}; } }));
+vi.mock('@/shell/frame', () => ({ frame: { drag: () => drag(), send: (m: string) => sent.push(m) }, resizeFromEdges: (a: typeof allows) => { allows = a; return () => {}; } }));
 
 vi.stubGlobal('BroadcastChannel', FakeBroadcastChannel);
 const { default: QuickLookWindow } = await import('./QuickLookWindow.vue');
@@ -16,6 +18,8 @@ const { default: QuickLookWindow } = await import('./QuickLookWindow.vue');
 const observers: (() => void)[] = [];
 const settle = () => new Promise((r) => setTimeout(r, 0));
 const frame = () => document.querySelector<HTMLElement>('.ql');
+const press = async (which: string) => { frame()!.querySelector<HTMLElement>(`.ql-head .ql-${which}`)!.click(); await settle(); await nextTick(); };
+const key = async (k: string) => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); await settle(); };
 const shapes = () => call.mock.calls.filter(([path]) => path === '/window/quicklook/shape').map(([, init]) => JSON.parse((init as RequestInit).body as string));
 const pointer = (target: EventTarget, type: string, x: number, y: number) =>
   target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0 }));
@@ -56,6 +60,8 @@ beforeEach(async () => {
   FakeBroadcastChannel.open.clear();
   call.mockClear();
   drag.mockClear();
+  sent.length = 0;
+  prefs.quickTop = false;
   main = new FakeBroadcastChannel('cannoncommander-quicklook');
   heard = [];
   main.onmessage = (e) => heard.push(e.data as FromLook);
@@ -151,8 +157,7 @@ describe('the quick look in a window of its own', () => {
 
   it('closes from its close button', async () => {
     await show('strand.jpg');
-    frame()!.querySelector<HTMLElement>('.ql-head button')!.click();
-    await settle();
+    await press('close');
     expect(heard.at(-1)).toEqual({ type: 'close' });
   });
 
@@ -191,5 +196,57 @@ describe('the quick look in a window of its own', () => {
     await content(400);
     expect(allows('n')).toBe(true);
     expect(allows('se')).toBe(true);
+  });
+
+  it('keeps its file once pinned, while the app\'s window shows the next one elsewhere', async () => {
+    await show('strand.jpg');
+    await press('pin');
+    expect(heard.at(-1)).toEqual({ type: 'pin' });
+    await show('berg.jpg');
+    await tell({ type: 'hide' });
+    expect(frame()!.querySelector('.ql-name')!.textContent).toBe('strand.jpg');
+    expect(frame()!.querySelector('.ql-pin')!.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('stops telling the app a shape once pinned, since the next look has a window of its own', async () => {
+    await show('strand.jpg');
+    await press('pin');
+    await picture(1600, 900);
+    expect(shapes()).toEqual([]);
+  });
+
+  it('closes a pinned window by itself, from its button, Escape or Space', async () => {
+    await show('strand.jpg');
+    await press('pin');
+    await press('close');
+    await key('Escape');
+    await key(' ');
+    expect(sent.filter((m) => m === 'quicklook:close')).toHaveLength(3);
+    expect(heard.filter((m) => m.type === 'close' || m.type === 'key')).toEqual([]);
+  });
+
+  it('stays on top while the setting says so, and asks the app\'s window to change the setting', async () => {
+    prefs.quickTop = true;
+    await show('strand.jpg');
+    expect(sent.at(-1)).toBe('quicklook:top:on');
+    expect(frame()!.querySelector('.ql-top')!.getAttribute('aria-pressed')).toBe('true');
+    await press('top');
+    expect(heard.at(-1)).toEqual({ type: 'top' });
+    prefs.quickTop = false;
+    await nextTick();
+    expect(sent.at(-1)).toBe('quicklook:top:off');
+  });
+
+  it('puts a pinned window on top by itself and leaves the setting for the next look alone', async () => {
+    await show('strand.jpg');
+    await press('pin');
+    await press('top');
+    expect(sent.at(-1)).toBe('quicklook:top:on');
+    expect(heard.some((m) => m.type === 'top')).toBe(false);
+    prefs.quickTop = true;
+    await nextTick();
+    prefs.quickTop = false;
+    await nextTick();
+    expect(sent.at(-1)).toBe('quicklook:top:on');
   });
 });

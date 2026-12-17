@@ -26,6 +26,9 @@ type QuickLook interface {
 	// ResetQuickLook forgets the size and place someone gave the window, so
 	// it shows as it first did, in the middle of the main window.
 	ResetQuickLook()
+	// PinQuickLook leaves the window open with the file it shows, and the
+	// next look opens in a window of its own.
+	PinQuickLook()
 }
 
 // Shape is what the quick look fits its window to: Ratio is width over

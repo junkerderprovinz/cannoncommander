@@ -2737,7 +2737,10 @@
   },
   "quicklook": {
     "title": "Snabbvisning",
-    "of": "{i} av {n}"
+    "of": "{i} av {n}",
+    "pin": "Fäst så att den här visningen förblir öppen",
+    "pinned": "Fäst",
+    "onTop": "Alltid överst"
   },
   "remotes": {
     "title": "Fjärrmål",

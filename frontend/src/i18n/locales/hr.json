@@ -2826,7 +2826,10 @@
   },
   "quicklook": {
     "title": "Brzi pregled",
-    "of": "{i} od {n}"
+    "of": "{i} od {n}",
+    "pin": "Prikvači da ovaj pregled ostane otvoren",
+    "pinned": "Prikvačeno",
+    "onTop": "Uvijek na vrhu"
   },
   "remotes": {
     "title": "Udaljene pohrane",

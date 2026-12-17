@@ -52,6 +52,10 @@ func keepShape(w *application.WebviewWindow, ratio float64) {
 	application.InvokeSync(func() { C.look_ratio(w.NativeWindow(), C.double(ratio), C.int(lookMin)) })
 }
 
+// forgetWindow has nothing to let go of, since GTK keeps the shape on the
+// window itself.
+func forgetWindow(*application.WebviewWindow) {}
+
 // followSettling calls settle once the window has stopped moving, since GTK
 // does not say when somebody lets go of it.
 func followSettling(w *application.WebviewWindow, settle func()) {

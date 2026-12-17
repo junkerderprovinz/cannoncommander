@@ -2737,7 +2737,10 @@
   },
   "quicklook": {
     "title": "Vista rápida",
-    "of": "{i} de {n}"
+    "of": "{i} de {n}",
+    "pin": "Fixar para que esta vista quede aberta",
+    "pinned": "Fixada",
+    "onTop": "Sempre diante"
   },
   "remotes": {
     "title": "Remotos",

@@ -2,7 +2,7 @@ package main
 
 import (
 	"math"
-	"sync/atomic"
+	"sync"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -28,11 +28,9 @@ const (
 )
 
 // The window procedure runs on the UI thread, which must not wait for the
-// quick look's lock, so the window and its shape reach it here.
-var (
-	lookHWND  atomic.Uintptr
-	lookRatio atomic.Uint64
-)
+// quick look's lock, so the shape of each quick look's window reaches it
+// here, by the window's handle.
+var lookRatios sync.Map
 
 var lookInterceptor = keepLookShape
 
@@ -57,9 +55,15 @@ func showQuiet(w, owner *application.WebviewWindow) {
 
 // keepShape makes pulling an edge keep the shape of a picture or a film.
 func keepShape(w *application.WebviewWindow, ratio float64) {
-	lookHWND.Store(uintptr(w.NativeWindow()))
-	lookRatio.Store(math.Float64bits(ratio))
+	keepShapeOf(uintptr(w.NativeWindow()), ratio)
 }
+
+func keepShapeOf(hwnd uintptr, ratio float64) { lookRatios.Store(hwnd, ratio) }
+
+func forgetShape(hwnd uintptr) { lookRatios.Delete(hwnd) }
+
+// forgetWindow lets go of a pinned window that closes.
+func forgetWindow(w *application.WebviewWindow) { forgetShape(uintptr(w.NativeWindow())) }
 
 func followSettling(w *application.WebviewWindow, settle func()) {
 	w.OnWindowEvent(events.Windows.WindowEndMove, func(*application.WindowEvent) { settle() })
@@ -67,8 +71,9 @@ func followSettling(w *application.WebviewWindow, settle func()) {
 }
 
 func keepLookShape(hwnd uintptr, msg uint32, wParam, lParam uintptr) (uintptr, bool) {
-	ratio := math.Float64frombits(lookRatio.Load())
-	if msg != w32.WM_SIZING || ratio == 0 || hwnd != lookHWND.Load() {
+	kept, _ := lookRatios.Load(hwnd)
+	ratio, _ := kept.(float64)
+	if msg != w32.WM_SIZING || ratio == 0 {
 		return 0, false
 	}
 	keepRatio(wParam, *(**w32.RECT)(unsafe.Pointer(&lParam)), ratio)

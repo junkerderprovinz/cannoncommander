@@ -20,6 +20,8 @@ const DRAWN: Record<string, Glyph> = {
   // The places of the desktop app: the home folder and a drive to eject.
   IconHome: { viewBox: '0 0 14 14', svg: '<path d="M6.35.6a1 1 0 0 1 1.3 0l6 5.1a.75.75 0 0 1-.48 1.32H12.5V13a1 1 0 0 1-1 1H9V9.75a.75.75 0 0 0-.75-.75h-2.5a.75.75 0 0 0-.75.75V14H2.5a1 1 0 0 1-1-1V7.02H.83A.75.75 0 0 1 .35 5.7Z"/>' },
   IconEject: { viewBox: '0 0 14 14', svg: '<path d="M6.2 1.9a1 1 0 0 1 1.6 0l4.7 6A1 1 0 0 1 11.7 9.5H2.3a1 1 0 0 1-.8-1.6Z"/><rect x="1.5" y="11" width="11" height="2" rx="1"/>' },
+  // A window that stays in front of the one behind it.
+  IconOnTop: { viewBox: '0 0 14 14', svg: '<path d="M4 5H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-1H7.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7a.5.5 0 0 1 .5-.5h2Z"/><rect x="5" y="1" width="9" height="8" rx="2"/>' },
 };
 const GLYPHS: Record<string, Glyph> = {
   ...Object.fromEntries(coreGlyphs.map((g) => [g.name, { viewBox: g.viewBox, svg: g.svg.replace(/\s+/g, ' ') }])),
@@ -39,6 +41,7 @@ const LINES: Record<string, string> = {
   IconColumns: '<rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /><path d="M15 3v18" />',
   IconHome: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
   IconEject: '<path d="M12 4 4.5 13.5h15Z" /><path d="M5 19h14" />',
+  IconOnTop: '<path d="M7 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" /><rect x="9" y="3" width="12" height="12" rx="2" fill="currentColor" />',
 };
 
 export const hasGlyph = (name: string) => name in GLYPHS;

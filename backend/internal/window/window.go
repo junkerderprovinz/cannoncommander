@@ -28,6 +28,7 @@ func Routes(r *v1.Router) {
 	r.Handle("PUT /window/quicklook", openLook)
 	r.Handle("PUT /window/quicklook/shape", shapeLook)
 	r.Handle("POST /window/quicklook/reset", resetLook)
+	r.Handle("POST /window/quicklook/pin", pinLook)
 }
 
 type state struct {
@@ -144,6 +145,17 @@ func resetLook(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	q.ResetQuickLook()
+	w.WriteHeader(http.StatusNoContent)
+	return nil
+}
+
+// pinLook is POST /window/quicklook/pin.
+func pinLook(w http.ResponseWriter, r *http.Request) error {
+	q, err := quickLook()
+	if err != nil {
+		return err
+	}
+	q.PinQuickLook()
 	w.WriteHeader(http.StatusNoContent)
 	return nil
 }

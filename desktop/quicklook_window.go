@@ -40,6 +40,9 @@ type quickLook struct {
 	pulled bool
 	chosen application.Rect
 	placed application.Rect
+	// pinned are the windows someone pinned, which keep their file and close
+	// only by themselves.
+	pinned map[*application.WebviewWindow]bool
 }
 
 type looks struct{ look atomic.Pointer[quickLook] }
@@ -52,12 +55,25 @@ func (s *shell) ShapeQuickLook(sh desktop.Shape) { s.look.Load().reshape(sh) }
 
 func (s *shell) ResetQuickLook() { s.look.Load().reset() }
 
+func (s *shell) PinQuickLook() { s.look.Load().pin() }
+
+// lookMessage takes what a quick look's page asks of its own window.
+func (s *shell) lookMessage(w application.Window, msg string, from *application.OriginInfo) {
+	q := s.look.Load()
+	if q == nil || from != nil && !from.IsMainFrame {
+		return
+	}
+	if win, ok := w.(*application.WebviewWindow); ok {
+		q.order(win, lookOrderOf(msg))
+	}
+}
+
 // followQuickLook gives the main window its quick look. It hides while the
 // main window waits in the tray. A hidden window still keeps a Wails app
 // running, so the app ends itself when the main window closes for good. Call
 // it before followWindow, whose hook stops a close that only hides.
 func (s *shell) followQuickLook(main *application.WebviewWindow, url string) {
-	q := &quickLook{app: s.app, main: main, state: s.state, url: url}
+	q := &quickLook{app: s.app, main: main, state: s.state, url: url, pinned: map[*application.WebviewWindow]bool{}}
 	s.look.Store(q)
 	main.RegisterHook(events.Common.WindowClosing, func(*application.WindowEvent) {
 		if s.app.Context().Err() != nil {
@@ -65,6 +81,7 @@ func (s *shell) followQuickLook(main *application.WebviewWindow, url string) {
 		}
 		if s.keep.Load() {
 			q.dismiss()
+			q.closePinned()
 			return
 		}
 		s.app.Quit()
@@ -80,13 +97,13 @@ func (q *quickLook) window() *application.WebviewWindow {
 	w := q.app.Window.NewWithOptions(lookOptions(q.url))
 	dropPlaceholdersOnLoad(w)
 	w.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {
-		if q.app.Context().Err() != nil {
+		if q.app.Context().Err() != nil || q.release(w) {
 			return
 		}
 		e.Cancel()
 		q.dismiss()
 	})
-	followSettling(w, q.settle)
+	followSettling(w, func() { q.settle(w) })
 	q.win = w
 	return w
 }
@@ -142,6 +159,62 @@ func (q *quickLook) reset() {
 	}
 }
 
+// pin leaves the window shown with its file, and the next look makes a new
+// one. The main window's page then closes its look, which makes that window
+// at once, hidden.
+func (q *quickLook) pin() {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	if q.win == nil || !q.shown {
+		return
+	}
+	q.pinned[q.win] = true
+	q.win, q.wanted, q.shown, q.fresh, q.pulled = nil, false, false, false, false
+	q.placed = application.Rect{}
+}
+
+// release reports whether w is pinned, and forgets it as it closes.
+func (q *quickLook) release(w *application.WebviewWindow) bool {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	if !q.pinned[w] {
+		return false
+	}
+	delete(q.pinned, w)
+	forgetWindow(w)
+	return true
+}
+
+// closePinned closes every pinned window, as the main window goes to the
+// tray. Each one's closing takes the lock, so it is not held here.
+func (q *quickLook) closePinned() {
+	q.mu.Lock()
+	ws := make([]*application.WebviewWindow, 0, len(q.pinned))
+	for w := range q.pinned {
+		ws = append(ws, w)
+	}
+	q.mu.Unlock()
+	for _, w := range ws {
+		w.Close()
+	}
+}
+
+// order does what a quick look's page asked of its own window. The window
+// that follows the list stays open until the list closes it, so only a
+// pinned one closes by itself.
+func (q *quickLook) order(w *application.WebviewWindow, o lookOrder) {
+	q.mu.Lock()
+	ours, pinned := w == q.win || q.pinned[w], q.pinned[w]
+	q.mu.Unlock()
+	switch {
+	case !ours:
+	case o == orderOnTop, o == orderNotOnTop:
+		w.SetAlwaysOnTop(o == orderOnTop)
+	case o == orderClose && pinned:
+		w.Close()
+	}
+}
+
 // show places the window in the shape of its file and shows it without
 // taking the keyboard from the main window. The caller holds q.mu.
 func (q *quickLook) show() {
@@ -180,12 +253,12 @@ func (q *quickLook) dismiss() {
 	desktop.Emit("quicklookClosed", nil)
 }
 
-// settle keeps what somebody made of the window by moving or pulling it,
-// and fits the file into it again.
-func (q *quickLook) settle() {
+// settle keeps what somebody made of the window w by moving or pulling it,
+// and fits the file into it again. A pinned window stays as it was left.
+func (q *quickLook) settle(w *application.WebviewWindow) {
 	q.mu.Lock()
 	defer q.mu.Unlock()
-	if !q.shown {
+	if w != q.win || !q.shown {
 		return
 	}
 	now := q.win.Bounds()

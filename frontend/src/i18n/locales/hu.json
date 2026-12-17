@@ -2737,7 +2737,10 @@
   },
   "quicklook": {
     "title": "Gyorsnézet",
-    "of": "{i} / {n}"
+    "of": "{i} / {n}",
+    "pin": "Rögzítés, hogy ez a nézet nyitva maradjon",
+    "pinned": "Rögzítve",
+    "onTop": "Mindig felül"
   },
   "remotes": {
     "title": "Távoli célok",

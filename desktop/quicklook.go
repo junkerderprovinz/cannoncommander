@@ -33,6 +33,30 @@ func lookOptions(url string) application.WebviewWindowOptions {
 	}
 }
 
+// lookOrder is what a quick look's page asks of its own window. It comes over
+// the web view's message channel, which tells which window sent it, so a
+// pinned window and the one beside it each answer for themselves.
+type lookOrder int
+
+const (
+	noOrder lookOrder = iota
+	orderOnTop
+	orderNotOnTop
+	orderClose
+)
+
+func lookOrderOf(msg string) lookOrder {
+	switch msg {
+	case "quicklook:top:on":
+		return orderOnTop
+	case "quicklook:top:off":
+		return orderNotOnTop
+	case "quicklook:close":
+		return orderClose
+	}
+	return noOrder
+}
+
 // lookURL starts the quick look's page the way the main window starts, so
 // the page gets the cookie on a navigation of its own server.
 func lookURL(base, key string) string {

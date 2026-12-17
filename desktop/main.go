@@ -114,6 +114,8 @@ func run() error {
 			WndProcInterceptor:    lookInterceptor,
 		},
 		Linux:   linuxOptions(),
+		// A quick look's page asks its own window to stay on top or to close.
+		RawMessageHandler: sh.lookMessage,
 	})
 	sh.app = app
 	passOn(places)

@@ -2648,7 +2648,10 @@
   },
   "quicklook": {
     "title": "Lihat cepat",
-    "of": "{i} dari {n}"
+    "of": "{i} dari {n}",
+    "pin": "Sematkan agar tampilan ini tetap terbuka",
+    "pinned": "Disematkan",
+    "onTop": "Selalu di atas"
   },
   "remotes": {
     "title": "Remote",

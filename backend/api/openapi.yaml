@@ -6717,6 +6717,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
       tags: [window]
+  /window/quicklook/pin:
+    post:
+      operationId: windowQuickLookPin
+      summary: Keep the quick look's window open with the file it shows
+      description: |
+        The window stays where it is with its file and closes only by
+        itself. The next quick look opens in a new window.
+      responses:
+        "204":
+          description: The window stays open, and the next look gets a window of its own.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Not the desktop app (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [window]
   /modules:
     get:
       operationId: modulesGet

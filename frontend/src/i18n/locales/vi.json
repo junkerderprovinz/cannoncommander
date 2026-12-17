@@ -2648,7 +2648,10 @@
   },
   "quicklook": {
     "title": "Xem nhanh",
-    "of": "{i} / {n}"
+    "of": "{i} / {n}",
+    "pin": "Ghim để giữ bản xem này luôn mở",
+    "pinned": "Đã ghim",
+    "onTop": "Luôn ở trên cùng"
   },
   "remotes": {
     "title": "Đích từ xa",

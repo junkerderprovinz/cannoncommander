@@ -2826,7 +2826,10 @@
   },
   "quicklook": {
     "title": "Previzualizare rapidă",
-    "of": "{i} din {n}"
+    "of": "{i} din {n}",
+    "pin": "Fixează pentru ca această previzualizare să rămână deschisă",
+    "pinned": "Fixată",
+    "onTop": "Mereu deasupra"
   },
   "remotes": {
     "title": "Destinații remote",

@@ -174,3 +174,17 @@ func TestTheQuickLooksWindowStaysOutOfTheTaskbarAndCannotFillTheScreen(t *testin
 		t.Errorf("got %+v", o)
 	}
 }
+
+func TestAQuickLooksPageAsksItsOwnWindowToStayOnTopOrClose(t *testing.T) {
+	for msg, want := range map[string]lookOrder{
+		"quicklook:top:on":  orderOnTop,
+		"quicklook:top:off": orderNotOnTop,
+		"quicklook:close":   orderClose,
+		"quicklook:top":     noOrder,
+		"something else":    noOrder,
+	} {
+		if got := lookOrderOf(msg); got != want {
+			t.Errorf("%q: got %v", msg, got)
+		}
+	}
+}

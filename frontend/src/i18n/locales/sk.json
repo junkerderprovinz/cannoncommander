@@ -2915,7 +2915,10 @@
   },
   "quicklook": {
     "title": "Rýchly náhľad",
-    "of": "{i} z {n}"
+    "of": "{i} z {n}",
+    "pin": "Pripnúť, aby tento náhľad zostal otvorený",
+    "pinned": "Pripnuté",
+    "onTop": "Vždy navrchu"
   },
   "remotes": {
     "title": "Vzdialené ciele",

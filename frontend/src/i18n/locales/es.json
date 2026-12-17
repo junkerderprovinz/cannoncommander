@@ -2826,7 +2826,10 @@
   },
   "quicklook": {
     "title": "Vista rápida",
-    "of": "{i} de {n}"
+    "of": "{i} de {n}",
+    "pin": "Fijar para que esta vista siga abierta",
+    "pinned": "Fijada",
+    "onTop": "Siempre delante"
   },
   "remotes": {
     "title": "Remotos",

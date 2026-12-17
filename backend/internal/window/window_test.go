@@ -36,11 +36,13 @@ type lookApp struct {
 	open  []bool
 	shape desktop.Shape
 	reset bool
+	pins  int
 }
 
 func (a *lookApp) OpenQuickLook(open bool)        { a.open = append(a.open, open) }
 func (a *lookApp) ShapeQuickLook(s desktop.Shape) { a.shape = s }
 func (a *lookApp) ResetQuickLook()                { a.reset = true }
+func (a *lookApp) PinQuickLook()                  { a.pins++ }
 
 func server(t *testing.T, app desktop.App) *httptest.Server {
 	t.Helper()
@@ -145,6 +147,14 @@ func TestTheQuickLookGoesBackToItsFirstSizeAndPlace(t *testing.T) {
 	}
 }
 
+func TestAPinnedQuickLookStaysOpenAndTheNextOneGetsAWindowOfItsOwn(t *testing.T) {
+	app := &lookApp{}
+	srv := server(t, app)
+	if status, _ := call(t, srv, http.MethodPost, "/window/quicklook/pin", nil); status != http.StatusNoContent || app.pins != 1 {
+		t.Fatalf("pin: %d %d", status, app.pins)
+	}
+}
+
 // A desktop app without a window for the quick look, as on macOS, keeps it in
 // the page.
 func TestWithoutItsOwnWindowTheQuickLookStaysInThePage(t *testing.T) {
@@ -154,6 +164,7 @@ func TestWithoutItsOwnWindowTheQuickLookStaysInThePage(t *testing.T) {
 		{http.MethodPut, "/window/quicklook"},
 		{http.MethodPut, "/window/quicklook/shape"},
 		{http.MethodPost, "/window/quicklook/reset"},
+		{http.MethodPost, "/window/quicklook/pin"},
 	} {
 		if status, got := call(t, srv, op.method, op.path, map[string]any{}); status != http.StatusNotFound || got["code"] != "desktopOnly" {
 			t.Errorf("%s %s: %d %v", op.method, op.path, status, got)

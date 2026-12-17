@@ -2915,7 +2915,10 @@
   },
   "quicklook": {
     "title": "Szybki podgląd",
-    "of": "{i} z {n}"
+    "of": "{i} z {n}",
+    "pin": "Przypnij, aby ten podgląd pozostał otwarty",
+    "pinned": "Przypięty",
+    "onTop": "Zawsze na wierzchu"
   },
   "remotes": {
     "title": "Zdalne cele",

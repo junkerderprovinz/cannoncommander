@@ -2648,7 +2648,10 @@
   },
   "quicklook": {
     "title": "Lihat pantas",
-    "of": "{i} daripada {n}"
+    "of": "{i} daripada {n}",
+    "pin": "Semat supaya paparan ini kekal terbuka",
+    "pinned": "Disemat",
+    "onTop": "Sentiasa di atas"
   },
   "remotes": {
     "title": "Storan jauh",

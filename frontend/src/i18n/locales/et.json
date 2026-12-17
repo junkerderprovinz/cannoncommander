@@ -2737,7 +2737,10 @@
   },
   "quicklook": {
     "title": "Kiirvaade",
-    "of": "{i}/{n}"
+    "of": "{i}/{n}",
+    "pin": "Kinnita, et see vaade jääks lahti",
+    "pinned": "Kinnitatud",
+    "onTop": "Alati pealmine"
   },
   "remotes": {
     "title": "Kaugsihtkohad",

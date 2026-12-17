@@ -2915,7 +2915,10 @@
   },
   "quicklook": {
     "title": "Hitri predogled",
-    "of": "{i} od {n}"
+    "of": "{i} od {n}",
+    "pin": "Pripni, da ta predogled ostane odprt",
+    "pinned": "Pripeto",
+    "onTop": "Vedno na vrhu"
   },
   "remotes": {
     "title": "Oddaljeni cilji",

@@ -2737,7 +2737,10 @@
   },
   "quicklook": {
     "title": "Pikakatselu",
-    "of": "{i}/{n}"
+    "of": "{i}/{n}",
+    "pin": "Kiinnitä, niin tämä näkymä pysyy auki",
+    "pinned": "Kiinnitetty",
+    "onTop": "Aina päällimmäisenä"
   },
   "remotes": {
     "title": "Etäkohteet",
