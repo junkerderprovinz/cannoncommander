@@ -2740,7 +2740,8 @@
     "of": "{i} av {n}",
     "pin": "Fäst så att den här visningen förblir öppen",
     "unpin": "Lossa",
-    "onTop": "Alltid överst"
+    "onTop": "Alltid överst",
+    "unzoom": "Återställ zoom ({n} %)"
   },
   "remotes": {
     "title": "Fjärrmål",

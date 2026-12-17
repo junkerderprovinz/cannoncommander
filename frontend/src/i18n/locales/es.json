@@ -2829,7 +2829,8 @@
     "of": "{i} de {n}",
     "pin": "Fijar para que esta vista siga abierta",
     "unpin": "Dejar de fijar",
-    "onTop": "Siempre delante"
+    "onTop": "Siempre delante",
+    "unzoom": "Restablecer zoom ({n} %)"
   },
   "remotes": {
     "title": "Remotos",

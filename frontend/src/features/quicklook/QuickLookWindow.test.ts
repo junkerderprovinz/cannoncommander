@@ -30,6 +30,12 @@ let heard: FromLook[];
 const tell = async (m: ToLook) => { main.postMessage(m); await settle(); await nextTick(); await nextTick(); };
 const show = (name: string, more: object = {}) => tell({ type: 'show', file: { name, size: 1, time: 0 }, folder: '/Fotos', i: 1, n: 4, info: false, ...more });
 
+const wheel = async (up: boolean, more: WheelEventInit = {}) => {
+  frame()!.querySelector('.ql-body')!.dispatchEvent(new WheelEvent('wheel', { deltaY: up ? -100 : 100, bubbles: true, cancelable: true, ...more }));
+  await nextTick();
+};
+const zoom = () => Number(frame()!.style.getPropertyValue('--ql-zoom') || 1);
+
 async function picture(w: number, h: number) {
   const img = frame()!.querySelector('img')!;
   Object.defineProperty(img, 'naturalWidth', { value: w, configurable: true });
@@ -150,6 +156,60 @@ describe('the quick look in a window of its own', () => {
     await picture(1080, 764);
     await content(1123);
     expect(shapes().at(-1)).toEqual({ ratio: 1587 / 1123, need: 0, width: 1587, height: 1123 });
+  });
+
+  it('zooms a picture with the wheel and goes back to the whole picture on its button', async () => {
+    await show('strand.jpg');
+    await picture(1600, 900);
+    expect(frame()!.querySelector('.ql-zoom')).toBeNull();
+    await wheel(true);
+    await wheel(true);
+    expect(zoom()).toBeGreaterThan(1.2);
+    await wheel(false);
+    expect(zoom()).toBeGreaterThan(1);
+    await press('zoom');
+    expect(zoom()).toBe(1);
+    expect(frame()!.querySelector('.ql-zoom')).toBeNull();
+  });
+
+  it('zooms no further out than the whole picture', async () => {
+    await show('strand.jpg');
+    await wheel(false);
+    expect(zoom()).toBe(1);
+  });
+
+  it('scrolls a document on the wheel and zooms it with Ctrl', async () => {
+    await show('vertrag.pdf');
+    await wheel(true);
+    expect(zoom()).toBe(1);
+    await wheel(true, { ctrlKey: true });
+    expect(zoom()).toBeGreaterThan(1);
+  });
+
+  it('shows the next file whole again', async () => {
+    await show('strand.jpg');
+    await wheel(true);
+    await show('berg.jpg');
+    expect(zoom()).toBe(1);
+  });
+
+  it('keeps the window as it is while a text is zoomed', async () => {
+    await show('notizen.txt');
+    await content(520);
+    await wheel(true, { ctrlKey: true });
+    await content(640);
+    expect(shapes()).toEqual([{ ratio: 0, need: 520 }]);
+  });
+
+  it('moves a zoomed picture under the pointer instead of the window', async () => {
+    await show('strand.jpg');
+    await picture(1600, 900);
+    await wheel(true);
+    const img = frame()!.querySelector('img')!;
+    pointer(img, 'pointerdown', 100, 100);
+    pointer(window, 'pointermove', 160, 140);
+    pointer(window, 'pointerup', 160, 140);
+    expect(drag).not.toHaveBeenCalled();
   });
 
   it('tells a shape once while it stays and again for the next look', async () => {

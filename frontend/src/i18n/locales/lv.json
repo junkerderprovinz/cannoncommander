@@ -2829,7 +2829,8 @@
     "of": "{i} no {n}",
     "pin": "Piespraust, lai šis skats paliktu atvērts",
     "unpin": "Atspraust",
-    "onTop": "Vienmēr virspusē"
+    "onTop": "Vienmēr virspusē",
+    "unzoom": "Atiestatīt tālummaiņu ({n} %)"
   },
   "remotes": {
     "title": "Attālās vietas",

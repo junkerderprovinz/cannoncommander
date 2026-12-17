@@ -165,6 +165,12 @@ func settled(chosen, placed, now application.Rect, s desktop.Shape) (application
 	}, true
 }
 
+// resizedTo reports whether someone pulled a picture, a film or a page to
+// another size, which it then keeps instead of growing toward its own.
+func resizedTo(placed, now application.Rect, s desktop.Shape) bool {
+	return s.Ratio > 0 && !(near(now.Width, placed.Width) && near(now.Height, placed.Height))
+}
+
 // pulledTo reports whether someone pulled a text or the like to another
 // height, which then wins over the height its content needs.
 func pulledTo(placed, now application.Rect, s desktop.Shape) bool {

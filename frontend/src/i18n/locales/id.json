@@ -2651,7 +2651,8 @@
     "of": "{i} dari {n}",
     "pin": "Sematkan agar tampilan ini tetap terbuka",
     "unpin": "Lepas sematan",
-    "onTop": "Selalu di atas"
+    "onTop": "Selalu di atas",
+    "unzoom": "Atur ulang zoom ({n} %)"
   },
   "remotes": {
     "title": "Remote",

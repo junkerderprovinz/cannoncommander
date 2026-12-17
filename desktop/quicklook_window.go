@@ -38,6 +38,9 @@ type quickLook struct {
 	// pulled says someone gave the window a height of their own, which a
 	// text keeps until a file with a shape of its own comes.
 	pulled bool
+	// sized says someone gave a picture, a film or a page a size of their
+	// own, which it keeps until the next shape comes.
+	sized  bool
 	chosen application.Rect
 	placed application.Rect
 	// pinned are the windows someone pinned, which keep their file and close
@@ -133,7 +136,7 @@ func (q *quickLook) open(on bool) {
 func (q *quickLook) reshape(s desktop.Shape) {
 	q.mu.Lock()
 	defer q.mu.Unlock()
-	q.shape, q.fresh = s, true
+	q.shape, q.fresh, q.sized = s, true, false
 	if s.Ratio > 0 {
 		q.pulled = false
 	}
@@ -150,7 +153,7 @@ func (q *quickLook) reset() {
 	if err := q.state.update(func(s *State) { s.QuickLook = Bounds{} }); err != nil {
 		log.Printf("could not forget the quick look's place: %v", err)
 	}
-	q.pulled = false
+	q.pulled, q.sized = false, false
 	if q.shown {
 		q.show()
 	}
@@ -166,7 +169,7 @@ func (q *quickLook) pin() {
 		return
 	}
 	q.pinned[q.win] = true
-	q.win, q.wanted, q.shown, q.fresh, q.pulled = nil, false, false, false, false
+	q.win, q.wanted, q.shown, q.fresh, q.pulled, q.sized = nil, false, false, false, false, false
 	q.placed = application.Rect{}
 }
 
@@ -241,6 +244,9 @@ func (q *quickLook) show() {
 	if q.pulled {
 		s.Need = 0
 	}
+	if q.sized {
+		s.Width, s.Height = 0, 0
+	}
 	var box application.Rect
 	q.chosen, box = lookBox(q.app.Screen.GetAll(), q.state.get().QuickLook, q.main.Bounds(), s)
 	keepShape(q.win, q.shape.Ratio)
@@ -286,6 +292,7 @@ func (q *quickLook) settle(w *application.WebviewWindow) {
 		return
 	}
 	q.pulled = q.pulled || pulledTo(q.placed, now, q.shape)
+	q.sized = q.sized || resizedTo(q.placed, now, q.shape)
 	err := q.state.update(func(s *State) {
 		s.QuickLook = Bounds{X: chosen.X, Y: chosen.Y, Width: chosen.Width, Height: chosen.Height}
 	})

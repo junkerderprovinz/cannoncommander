@@ -2829,7 +2829,8 @@
     "of": "{i} din {n}",
     "pin": "Fixează pentru ca această previzualizare să rămână deschisă",
     "unpin": "Anulează fixarea",
-    "onTop": "Mereu deasupra"
+    "onTop": "Mereu deasupra",
+    "unzoom": "Resetează zoomul ({n} %)"
   },
   "remotes": {
     "title": "Destinații remote",

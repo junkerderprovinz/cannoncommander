@@ -2651,7 +2651,8 @@
     "of": "{i} daripada {n}",
     "pin": "Semat supaya paparan ini kekal terbuka",
     "unpin": "Nyahsemat",
-    "onTop": "Sentiasa di atas"
+    "onTop": "Sentiasa di atas",
+    "unzoom": "Tetapkan semula zum ({n} %)"
   },
   "remotes": {
     "title": "Storan jauh",

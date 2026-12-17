@@ -2918,7 +2918,8 @@
     "of": "{i} z {n}",
     "pin": "Przypnij, aby ten podgląd pozostał otwarty",
     "unpin": "Odepnij",
-    "onTop": "Zawsze na wierzchu"
+    "onTop": "Zawsze na wierzchu",
+    "unzoom": "Resetuj powiększenie ({n} %)"
   },
   "remotes": {
     "title": "Zdalne cele",

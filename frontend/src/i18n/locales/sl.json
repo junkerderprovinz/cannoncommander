@@ -2918,7 +2918,8 @@
     "of": "{i} od {n}",
     "pin": "Pripni, da ta predogled ostane odprt",
     "unpin": "Odpni",
-    "onTop": "Vedno na vrhu"
+    "onTop": "Vedno na vrhu",
+    "unzoom": "Ponastavi povečavo ({n} %)"
   },
   "remotes": {
     "title": "Oddaljeni cilji",

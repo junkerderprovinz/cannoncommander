@@ -2740,7 +2740,8 @@
     "of": "{i} / {n}",
     "pin": "Rögzítés, hogy ez a nézet nyitva maradjon",
     "unpin": "Rögzítés feloldása",
-    "onTop": "Mindig felül"
+    "onTop": "Mindig felül",
+    "unzoom": "Nagyítás visszaállítása ({n} %)"
   },
   "remotes": {
     "title": "Távoli célok",

@@ -16,6 +16,7 @@ import { frame, resizeFromEdges } from '@/shell/frame';
 import { type FromLook, openChannel, type Shown, type ToLook } from './bridge';
 import { lookKey } from './keys';
 import { useShape } from './shape';
+import { useZoom } from './zoom';
 
 const shown = ref<Shown | null>(null);
 const pinned = ref(false);
@@ -28,6 +29,14 @@ const kind = computed(() => k.value && viewKind(k.value));
 const media = computed(() => kind.value === 'img' || kind.value === 'video');
 const web = computed(() => kind.value === 'web');
 const { ratio, paged, measure, size, body, need, around, song } = useShape(k, media);
+const { zoom, zoomBy, unzoom, pan } = useZoom(body, k);
+// A picture zooms on the wheel. A document or a text scrolls on it and zooms with Ctrl, as a browser page does.
+const zoomable = computed(() => kind.value === 'img' || (!media.value && !song.value && !web.value));
+function wheel(e: WheelEvent) {
+  if (!zoomable.value || !(media.value || e.ctrlKey)) return;
+  e.preventDefault();
+  zoomBy(e);
+}
 
 const channel = openChannel();
 const say = (m: FromLook) => channel.postMessage(m);
@@ -54,12 +63,13 @@ function toggleTop() {
 
 const close = () => (pinned.value ? frame.send('quicklook:close') : say({ type: 'close' }));
 
-// A picture or film waits for its first frame. The app shows the window after a moment anyway.
+// A picture or film waits for its first frame. The app shows the window after a moment anyway. A zoomed text keeps
+// its window, however tall it grows.
 const shape = computed(() => (ratio.value ? { ratio: ratio.value, need: 0, width: size.value.w, height: size.value.h } : !media.value && need.value && { ratio: 0, need: need.value, ...(song.value && around.value) }));
 let told = '';
-watch([shown, shape], ([s, sh]) => {
+watch([shown, shape, zoom], ([s, sh, z]) => {
   if (!s) told = '';
-  if (!s || !sh || pinned.value || JSON.stringify(sh) === told) return;
+  if (!s || !sh || pinned.value || z > 1 || JSON.stringify(sh) === told) return;
   told = JSON.stringify(sh);
   void call('/window/quicklook/shape', json('PUT', sh)).catch(() => {});
 });
@@ -68,11 +78,12 @@ watch([shown, shape], ([s, sh]) => {
 const SLOP = 3;
 
 // A picture or film moves from anywhere on it, everything else from its head, so text can still be selected. Once the
-// press travels, the system moves the window.
+// press travels, the system moves the window. A zoomed picture moves inside it instead.
 function press(e: PointerEvent) {
   const at = e.target as Element;
   if (e.button !== 0 || at.closest('button, a, input, [role="slider"], .cv-vbar, .cv-details') || !(media.value || at.closest('.ql-head'))) return;
   e.preventDefault();
+  if (zoom.value > 1 && !at.closest('.ql-head')) return pan(e);
   const x0 = e.clientX, y0 = e.clientY;
   const move = (ev: PointerEvent) => {
     if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < SLOP) return;
@@ -118,13 +129,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="k" class="ql windowed" :class="{ media, web, paged, song, 'with-info': shown?.info }" :style="paged ? { '--ql-page': ratio } : undefined" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
+  <div v-if="k" class="ql windowed" :class="{ media, web, paged, song, zoomed: zoom > 1, 'with-info': shown?.info }" :style="{ ...(paged && { '--ql-page': ratio }), ...(zoom > 1 && { '--ql-zoom': zoom }) }" role="dialog" :aria-label="t('quicklook.title')" @pointerdown="press">
     <div class="ql-head" @dblclick="reset">
       <span class="ql-name">{{ k.name }}</span><span class="ql-count glim-num">{{ count }}</span>
+      <IconButton v-if="zoom > 1" class="ql-zoom" :tip="t('quicklook.unzoom', { n: Math.round(zoom * 100) })" :glyph="glyphComponent('IconResetArrow')" @click="unzoom" />
       <IconButton class="ql-pin" :tip="pinned ? t('quicklook.unpin') : t('quicklook.pin')" :glyph="glyphComponent('IconPin')" :pressed="pinned" @click="pin" />
       <IconButton class="ql-top" :tip="t('quicklook.onTop')" :glyph="glyphComponent('IconOnTop')" :pressed="top" @click="toggleTop" />
       <IconButton class="ql-close" :tip="t('core.close')" :glyph="glyphComponent('IconClose')" @click="close" />
     </div>
-    <div ref="body" class="ql-body" @load.capture="measure" @loadedmetadata.capture="measure"><Preview :key="shown!.folder + '/' + k.name" :n="k" :folder="shown!.folder" autoplay /></div>
+    <div ref="body" class="ql-body" @load.capture="measure" @loadedmetadata.capture="measure" @wheel="wheel"><Preview :key="shown!.folder + '/' + k.name" :n="k" :folder="shown!.folder" autoplay /></div>
   </div>
 </template>

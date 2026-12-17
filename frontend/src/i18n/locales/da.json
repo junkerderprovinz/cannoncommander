@@ -2740,7 +2740,8 @@
     "of": "{i} af {n}",
     "pin": "Fastgør, så denne visning bliver åben",
     "unpin": "Frigør",
-    "onTop": "Altid øverst"
+    "onTop": "Altid øverst",
+    "unzoom": "Nulstil zoom ({n} %)"
   },
   "remotes": {
     "title": "Fjernmål",

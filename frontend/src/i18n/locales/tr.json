@@ -2740,7 +2740,8 @@
     "of": "{i} / {n}",
     "pin": "Bu görünüm açık kalsın diye sabitle",
     "unpin": "Sabitlemeyi kaldır",
-    "onTop": "Her zaman üstte"
+    "onTop": "Her zaman üstte",
+    "unzoom": "Yakınlaştırmayı sıfırla ({n} %)"
   },
   "remotes": {
     "title": "Uzak konumlar",

@@ -2740,7 +2740,8 @@
     "of": "{i} av {n}",
     "pin": "Fest slik at denne visningen blir stående åpen",
     "unpin": "Løsne",
-    "onTop": "Alltid øverst"
+    "onTop": "Alltid øverst",
+    "unzoom": "Tilbakestill zoom ({n} %)"
   },
   "remotes": {
     "title": "Eksterne mål",

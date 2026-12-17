@@ -2740,7 +2740,8 @@
     "of": "{i} van {n}",
     "pin": "Vastzetten zodat deze weergave open blijft",
     "unpin": "Losmaken",
-    "onTop": "Altijd bovenop"
+    "onTop": "Altijd bovenop",
+    "unzoom": "Zoom herstellen ({n} %)"
   },
   "remotes": {
     "title": "Externe doelen",

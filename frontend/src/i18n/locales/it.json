@@ -2829,7 +2829,8 @@
     "of": "{i} di {n}",
     "pin": "Fissa per tenere aperta questa anteprima",
     "unpin": "Rimuovi fissaggio",
-    "onTop": "Sempre in primo piano"
+    "onTop": "Sempre in primo piano",
+    "unzoom": "Reimposta lo zoom ({n} %)"
   },
   "remotes": {
     "title": "Remoti",

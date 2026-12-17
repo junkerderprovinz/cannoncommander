@@ -2740,7 +2740,8 @@
     "of": "{i}/{n}",
     "pin": "Kinnita, et see vaade jääks lahti",
     "unpin": "Vabasta",
-    "onTop": "Alati pealmine"
+    "onTop": "Alati pealmine",
+    "unzoom": "Lähtesta suum ({n} %)"
   },
   "remotes": {
     "title": "Kaugsihtkohad",

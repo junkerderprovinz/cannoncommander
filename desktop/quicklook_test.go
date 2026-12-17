@@ -153,6 +153,20 @@ func TestPullingATextToAnotherHeightIsKeptOverItsContentsHeight(t *testing.T) {
 	}
 }
 
+func TestAPicturePulledToAnotherSizeKeepsItInsteadOfGrowingToItsOwn(t *testing.T) {
+	placed := application.Rect{X: 100, Y: 100, Width: 1600, Height: 900}
+	photo := desktop.Shape{Ratio: 16.0 / 9, Width: 4000, Height: 2250}
+	if !resizedTo(placed, application.Rect{X: 100, Y: 100, Width: 800, Height: 450}, photo) {
+		t.Error("a picture pulled smaller grows back to its own size")
+	}
+	if resizedTo(placed, application.Rect{X: 300, Y: 200, Width: 1601, Height: 899}, photo) {
+		t.Error("a picture only moved stops growing to its own size")
+	}
+	if resizedTo(placed, application.Rect{X: 100, Y: 100, Width: 1600, Height: 600}, desktop.Shape{Need: 520}) {
+		t.Error("a text pulled to another height counts as a sized picture")
+	}
+}
+
 // Scaled screens turn the box the app sets into one a pixel off.
 func TestTheQuickLooksOwnPlacingChangesNothing(t *testing.T) {
 	chosen := application.Rect{X: 100, Y: 100, Width: 600, Height: 600}

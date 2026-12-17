@@ -2829,7 +2829,8 @@
     "of": "{i} sur {n}",
     "pin": "Épingler pour garder cet aperçu ouvert",
     "unpin": "Détacher",
-    "onTop": "Toujours au premier plan"
+    "onTop": "Toujours au premier plan",
+    "unzoom": "Réinitialiser le zoom ({n} %)"
   },
   "remotes": {
     "title": "Stockages distants",
