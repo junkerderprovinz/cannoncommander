@@ -32,7 +32,7 @@ The details view has 144 columns to choose from: the usual name, size and dates,
 
 1. Choose **View > Choose columns**.
 2. Tick the columns you want and click **Apply**.
-3. Drag a column header in the list to move it, and its right edge to change its width. The name moves like any other column, so in a music folder the track number can stand before it.
+3. Drag a column header in the list to move it, and its right edge to change its width. A double click on that edge makes the column just wide enough for its content. The name moves like any other column, so in a music folder the track number can stand before it.
 
 ![The columns window, grouped into general, storage, permissions, media, video, music, photos, documents, archives, disk images, programs and checksum.](../assets/screenshots/columns.png)
 
