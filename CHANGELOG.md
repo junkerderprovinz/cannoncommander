@@ -4,6 +4,21 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.6.1 (2026-12-20)
+
+Deleted files skip the bin once you switch it off, a double click fits a column to its content, and windows grow with long file names.
+
+## ⚡ Improved
+
+- **Windows grow with long file names.** Copying, moving, deleting, packing or sharing a file with a long name opens a wider window, and a name longer still wraps, so you never have to scroll sideways.
+- **The last column has a line to drag.** You can make it narrower or wider like every other column, and the space beside it stays empty.
+- **Fresh libraries.** GlimStone 5.2.3.
+
+## 🐛 Fixed
+
+- **Deleting follows the switch for the bin.** With **Use the bin** off, the delete window still offered the trash first. It now offers only **Delete for good** and asks with a second click. The duplicate files window sent everything to the trash whatever the setting said, and follows it too.
+- **A double click fits a column to its content.** Each double click on the line beside a column made it wider. The column now takes the width its content needs and keeps it.
+
 ## v1.6.0 (2026-12-17)
 
 Quick looks stay pinned, on top and zoomed, songs and photos take stars in the list, shares go out through other services, and dates follow your region.

@@ -80,6 +80,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.6.1" date="2026-12-20">
+      <description>
+        <p>Deleted files skip the bin once you switch it off, a double click fits a column to its content, and windows grow with long file names.</p>
+      </description>
+      <url type="details">https://github.com/junkerderprovinz/cannoncommander/releases/tag/v1.6.1</url>
+    </release>
     <release version="1.6.0" date="2026-12-17">
       <description>
         <p>Quick looks stay pinned, on top and zoomed, songs and photos take stars in the list, shares go out through other services, and dates follow your region.</p>
