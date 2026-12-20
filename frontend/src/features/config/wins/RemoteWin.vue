@@ -194,7 +194,7 @@ const actions = computed<WindowAction[]>(() => {
 const host = computed(() => (isNew && cat.value ? PickerWindow : Window));
 const hostProps = computed(() => {
   const start = verdict.value || undefined;
-  if (host.value === PickerWindow) return { title: c('remotes.add'), items: items.value, groups: groups.value, text: pickText.value, actions: actions.value, start };
+  if (host.value === PickerWindow) return { search: true, title: c('remotes.add'), items: items.value, groups: groups.value, text: pickText.value, actions: actions.value, start };
   return { title: isNew ? c('remotes.add') : c('remotes.edit'), actions: actions.value, start, text: { cancel: t('core.cancel'), close: t('core.close') }, closeOnBackdrop: !type.value };
 });
 

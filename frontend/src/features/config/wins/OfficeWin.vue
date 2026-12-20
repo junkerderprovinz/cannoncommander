@@ -61,7 +61,7 @@ const actions = computed<WindowAction[]>(() => (picked.value ? [{
 </script>
 
 <template>
-  <PickerWindow :search="false" :title="c('integrations.pickOffice')" :items="items" :text="text" :actions="actions" :selected="picked ?? selected"
+  <PickerWindow :title="c('integrations.pickOffice')" :items="items" :text="text" :actions="actions" :selected="picked ?? selected"
     @pick="pick" @back="picked = null" @close="emit('close')">
     <template v-if="picked" #default>
       <PickedHead :name="OFFICE_NAMES[picked]" :mark="OFFICE_MARKS[picked]" />

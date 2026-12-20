@@ -109,7 +109,7 @@ async function remoteSaved() {
 </script>
 
 <template>
-  <PickerWindow :search="false" :title="t('share.targets.add')" :items="items" :groups="groups" :text="text" :actions="actions" :start="verdict || undefined"
+  <PickerWindow :title="t('share.targets.add')" :items="items" :groups="groups" :text="text" :actions="actions" :start="verdict || undefined"
     :selected="picked?.id" @pick="pick" @back="picked = null" @close="emit('close')">
     <template v-if="picked" #default>
       <PickedHead :name="name" :mark="pickedMark!" />
