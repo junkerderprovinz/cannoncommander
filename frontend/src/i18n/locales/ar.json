@@ -3957,6 +3957,7 @@
     "whereTrash": "{size}، يذهب إلى سلة المهملات ويمكن استعادته طوال {days} يوم",
     "whereSystem": "{size}، يذهب إلى {bin} ويمكن استعادته",
     "whereGone": "{size}، يختفي بعدها نهائيًا",
+    "goneAtOnce": "ما يُحذف يختفي نهائيًا في الحال",
     "forever": "حذف نهائي",
     "inTrash": "{what} في سلة المهملات",
     "deleted": "حُذف {what}",

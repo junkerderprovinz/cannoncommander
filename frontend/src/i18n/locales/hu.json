@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, a kukába kerül, és {days} napig visszaállítható",
     "whereSystem": "{size}, megőrzi {bin}, és visszaállítható",
     "whereGone": "{size}, utána végleg eltűnik",
+    "goneAtOnce": "A törölt elemek azonnal végleg eltűnnek",
     "forever": "Végleges törlés",
     "inTrash": "{what} a kukában",
     "deleted": "{what} törölve",

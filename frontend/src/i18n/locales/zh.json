@@ -3377,6 +3377,7 @@
     "whereTrash": "{size}，移到回收站，{days} 天内可还原",
     "whereSystem": "{size}，移到{bin}，可以还原",
     "whereGone": "{size}，之后将永久删除",
+    "goneAtOnce": "删除的内容会立即永久删除",
     "forever": "永久删除",
     "inTrash": "{what} 已移到回收站",
     "deleted": "已删除 {what}",

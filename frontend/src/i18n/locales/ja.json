@@ -3377,6 +3377,7 @@
     "whereTrash": "{size}、ごみ箱に移動し、{days} 日間は復元できます",
     "whereSystem": "{size}、{bin}に移動し、復元できます",
     "whereGone": "{size}、削除後は元に戻せません",
+    "goneAtOnce": "削除したものはすぐに完全に消え、元に戻せません",
     "forever": "完全に削除",
     "inTrash": "{what} をごみ箱に移動しました",
     "deleted": "{what} を削除しました",

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Doppelte Dateien: the server's duplicates job groups true copies, and the copies picked here go to the trash.
+// Doppelte Dateien: the server's duplicates job groups true copies, and the copies picked here go to the trash,
+// or for good while the trash is switched off.
 import { pathField } from '@/ui/picker';
 import { Button, EmptyState, FieldRow, FieldRowGroup, GlyphTile, PathField, Pill, ProgressBar, Selector, SubCard, Toggle } from '@glimstone/vue';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
@@ -27,6 +28,7 @@ const res = ref<Duplicates | null>(null);
 const missing = ref(false);
 const job = ref<Job | null>(null);
 const drop = ref(new Set<string>());
+const bin = computed(() => prefs.trash !== false);
 
 const BY = computed(() => [['name', t('duplicates.byName')], ['size', t('duplicates.bySize')]] as const);
 const live = computed(() => (job.value ? jobs.find(job.value.id) ?? job.value : null));
@@ -95,9 +97,9 @@ function toggle(gi: number, c: DupCopy, on: boolean) {
 async function remove() {
   const victims = picked.value;
   if (!victims.length) return;
-  const size = freed.value, paths = victims.map((x) => x.c.path);
+  const size = freed.value, paths = victims.map((x) => x.c.path), toTrash = bin.value;
   try {
-    const started = await jobs.start({ kind: 'trash', params: { paths } });
+    const started = await jobs.start({ kind: toTrash ? 'trash' : 'delete', params: { paths } });
     jobs.whenDone(started, (j) => {
       if (j.state !== 'done') return;
       const gone = new Set(paths);
@@ -106,18 +108,19 @@ async function remove() {
         res.value = { ...res.value, groups, wasted: groups.reduce((a, g) => a + g.wasted, 0) };
       }
       drop.value = new Set();
-      toast(t('duplicates.removed', { copies: copies(victims.length), size: fmtSize(size) }), 'ok', j.undo ? undoAct(j.undo) : undefined);
+      const n = copies(victims.length);
+      toast(toTrash ? t('duplicates.removed', { copies: n, size: fmtSize(size) }) : t('trash.purged', { what: n, size: fmtSize(size) }), 'ok', j.undo ? undoAct(j.undo) : undefined);
     });
   } catch (e) {
     toast((e as Error).message, 'warn');
   }
 }
 
-watch([picked, freed], () => {
+watch([picked, freed, bin], () => {
   const n = picked.value.length;
-  setFoot(props.win, t('duplicates.start'), [{
+  setFoot(props.win, t(bin.value ? 'duplicates.start' : 'trash.goneAtOnce'), [{
     label: n ? t('duplicates.removeSome', { copies: copies(n), size: fmtSize(freed.value) }) : t('duplicates.remove'),
-    g: 'IconTrash', primary: true, disabled: !n, run: () => { void remove(); return false; },
+    g: 'IconTrash', primary: true, disabled: !n, sure: bin.value ? undefined : t('core.sureDelete'), run: () => { void remove(); return false; },
   }]);
 }, { immediate: true });
 
@@ -148,7 +151,7 @@ onBeforeUnmount(() => { clearTimeout(typing); stopJob(); });
             <span class="bk-path mono" :title="c.path"><bdi>{{ by === 'name' ? c.at : c.path }}</bdi></span>
             <span v-if="g.copies[0]!.mtime === g.copies.at(-1)!.mtime"></span><Pill v-else-if="ci === 0">{{ t('duplicates.newest') }}</Pill><Pill v-else-if="ci === g.copies.length - 1">{{ t('duplicates.oldest') }}</Pill><span v-else></span>
             <Pill class="glim-num">{{ fmtTime(Date.parse(c.mtime)) }}</Pill>
-            <span class="bk-swl"><Toggle :model-value="drop.has(c.path)" :data-bk-dup="`${gi}:${ci}`" :label="t('duplicates.dropLabel', { path: c.path })" :data-tip="t('duplicates.toTrash')" hide-label @update:model-value="(v: boolean) => toggle(gi, c, v)" /></span>
+            <span class="bk-swl"><Toggle :model-value="drop.has(c.path)" :data-bk-dup="`${gi}:${ci}`" :label="t('duplicates.dropLabel', { path: c.path })" :data-tip="t(bin ? 'duplicates.toTrash' : 'trash.forever')" hide-label @update:model-value="(v: boolean) => toggle(gi, c, v)" /></span>
           </div>
         </section>
       </template>

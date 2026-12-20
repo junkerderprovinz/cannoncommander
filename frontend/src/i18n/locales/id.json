@@ -3377,6 +3377,7 @@
     "whereTrash": "{size}, masuk ke Tempat Sampah dan bisa dipulihkan selama {days} hari",
     "whereSystem": "{size}, masuk ke {bin} dan bisa dipulihkan",
     "whereGone": "{size}, setelah itu hilang permanen",
+    "goneAtOnce": "Yang dihapus langsung hilang permanen",
     "forever": "Hapus permanen",
     "inTrash": "{what} di Tempat Sampah",
     "deleted": "{what} dihapus",

@@ -3377,6 +3377,7 @@
     "whereTrash": "{size}, vào thùng rác và có thể khôi phục trong {days} ngày",
     "whereSystem": "{size}, vào {bin} và có thể khôi phục",
     "whereGone": "{size}, sau đó sẽ mất vĩnh viễn",
+    "goneAtOnce": "Những gì bị xóa sẽ mất vĩnh viễn ngay lập tức",
     "forever": "Xóa vĩnh viễn",
     "inTrash": "{what} trong thùng rác",
     "deleted": "Đã xóa {what}",

@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, gaat naar de prullenbak en blijft {days} dagen terug te zetten",
     "whereSystem": "{size}, gaat naar de {bin} en is terug te zetten",
     "whereGone": "{size}, is daarna definitief weg",
+    "goneAtOnce": "Wat je verwijdert is meteen definitief weg",
     "forever": "Definitief verwijderen",
     "inTrash": "{what} in de prullenbak",
     "deleted": "{what} verwijderd",

@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, läheb prügikasti ja on {days} päeva taastatav",
     "whereSystem": "{size}, seda hoiab alles {bin} ja seda saab taastada",
     "whereGone": "{size}, kaob seejärel jäädavalt",
+    "goneAtOnce": "Kustutatu kaob kohe jäädavalt",
     "forever": "Kustuta jäädavalt",
     "inTrash": "{what} prügikastis",
     "deleted": "{what} kustutatud",

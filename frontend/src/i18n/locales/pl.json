@@ -3725,6 +3725,7 @@
     "whereTrash": "{size}, trafia do kosza i przez {days} dni można to przywrócić",
     "whereSystem": "{size}, przechowa to {bin} i można to przywrócić",
     "whereGone": "{size}, potem znika na zawsze",
+    "goneAtOnce": "Usunięte od razu znika na zawsze",
     "forever": "Usuń na zawsze",
     "inTrash": "{what} w koszu",
     "deleted": "Usunięto {what}",

@@ -3609,6 +3609,7 @@
     "whereTrash": "{size}, va a la paperera i es pot restaurar durant {days} dies",
     "whereSystem": "{size}, va a la {bin} i es pot restaurar",
     "whereGone": "{size}, després desapareix per sempre",
+    "goneAtOnce": "El que se suprimeix desapareix per sempre a l’instant",
     "forever": "Suprimeix definitivament",
     "inTrash": "{what} a la paperera",
     "deleted": "{what} suprimit",

@@ -3609,6 +3609,7 @@
     "whereTrash": "{size}, иде у корпу и може да се врати {days} дана",
     "whereSystem": "{size}, чува га {bin} и може да се врати",
     "whereGone": "{size}, после тога трајно нестаје",
+    "goneAtOnce": "Обрисано одмах трајно нестаје",
     "forever": "Трајно обриши",
     "inTrash": "{what} у корпи",
     "deleted": "{what} обрисано",

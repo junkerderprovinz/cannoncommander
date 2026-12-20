@@ -3609,6 +3609,7 @@
     "whereTrash": "{size}, finisce nel cestino e resta ripristinabile per {days} giorni",
     "whereSystem": "{size}, finisce nel {bin} e si può ripristinare",
     "whereGone": "{size}, dopo sparisce per sempre",
+    "goneAtOnce": "Ciò che viene eliminato sparisce subito per sempre",
     "forever": "Elimina definitivamente",
     "inTrash": "{what} nel cestino",
     "deleted": "{what} eliminato",

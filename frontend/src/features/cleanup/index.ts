@@ -3,6 +3,7 @@ import { reactive, watch } from 'vue';
 import { type CleanupScan, tools } from '@/api/tools';
 import { action } from '@/core/actions';
 import { MENUS } from '@/core/menus';
+import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { view } from '@/core/views';
 import { closeBtn, win } from '@/core/windows';
@@ -58,7 +59,7 @@ function cleanupWindow() {
   }
   const w = win({
     title: t('cleanup.title'), house: 'tool', wide: true, cls: 'bk bk-clean', body: CleanBody, props: { st },
-    foot: [{ start: t('cleanup.toTrash') }, closeBtn(), { label: t('cleanup.title'), g: 'IconPrune', primary: true, disabled: true, run: () => { void apply(); return false; } }],
+    foot: [{ start: t(prefs.trash === false ? 'trash.goneAtOnce' : 'cleanup.toTrash') }, closeBtn(), { label: t('cleanup.title'), g: 'IconPrune', primary: true, disabled: true, run: () => { void apply(); return false; } }],
   });
   watch(() => [st.picked.size, st.scan], () => {
     const all = chosen(), del = all.filter((f) => f.gr.act === 'delete').length, fix = all.length - del;

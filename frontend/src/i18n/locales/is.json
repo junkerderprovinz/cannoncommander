@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, fer í ruslið og hægt er að endurheimta það í {days} daga",
     "whereSystem": "{size}, fer í {bin} og hægt er að endurheimta það",
     "whereGone": "{size}, hverfur endanlega á eftir",
+    "goneAtOnce": "Það sem er eytt hverfur strax endanlega",
     "forever": "Eyða endanlega",
     "inTrash": "{what} í ruslinu",
     "deleted": "{what} eytt",

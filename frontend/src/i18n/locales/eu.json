@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, zakarrontzira doa eta {days} egunez leheneratu daiteke",
     "whereSystem": "{size}, helmuga {bin} da eta leheneratu daiteke",
     "whereGone": "{size}, gero betiko desagertzen da",
+    "goneAtOnce": "Ezabatutakoa berehala desagertzen da betiko",
     "forever": "Ezabatu betiko",
     "inTrash": "{what} zakarrontzian",
     "deleted": "{what} ezabatuta",

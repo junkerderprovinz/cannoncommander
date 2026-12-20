@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, havner i papirkurven og kan gjenopprettes i {days} dager",
     "whereSystem": "{size}, havner i {bin} og kan gjenopprettes",
     "whereGone": "{size}, er borte for godt etterpå",
+    "goneAtOnce": "Det som slettes, er borte for godt med en gang",
     "forever": "Slett for godt",
     "inTrash": "{what} i papirkurven",
     "deleted": "{what} slettet",

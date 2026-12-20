@@ -3377,6 +3377,7 @@
     "whereTrash": "{size}, 휴지통으로 이동하며 {days}일 동안 복원할 수 있음",
     "whereSystem": "{size}, {bin}으로 이동하며 복원할 수 있음",
     "whereGone": "{size}, 삭제하면 되돌릴 수 없음",
+    "goneAtOnce": "삭제한 항목은 바로 영구 삭제됩니다",
     "forever": "영구 삭제",
     "inTrash": "{what} 휴지통으로 이동함",
     "deleted": "{what} 삭제함",

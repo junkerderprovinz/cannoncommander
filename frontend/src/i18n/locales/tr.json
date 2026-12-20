@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, çöp kutusuna gider ve {days} gün geri yüklenebilir",
     "whereSystem": "{size}, {bin} saklar ve geri yüklenebilir",
     "whereGone": "{size}, sonra kalıcı olarak gider",
+    "goneAtOnce": "Silinenler hemen kalıcı olarak gider",
     "forever": "Kalıcı olarak sil",
     "inTrash": "{what} çöp kutusunda",
     "deleted": "{what} silindi",

@@ -3725,6 +3725,7 @@
     "whereTrash": "{size}, keliauja į šiukšlinę ir {days} d. gali būti atkurta",
     "whereSystem": "{size}, saugo {bin}, galima atkurti",
     "whereGone": "{size}, po to dings visam laikui",
+    "goneAtOnce": "Kas ištrinama, iškart dingsta visam laikui",
     "forever": "Ištrinti visam laikui",
     "inTrash": "{what} šiukšlinėje",
     "deleted": "{what} ištrinta",

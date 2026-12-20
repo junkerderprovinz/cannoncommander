@@ -1,4 +1,4 @@
-// Doppelte Dateien: groups of true copies below a folder, and the copies picked go to the trash.
+// Doppelte Dateien: groups of true copies below a folder, and the copies picked are deleted.
 import { action, inArchive } from '@/core/actions';
 import { view } from '@/core/views';
 import { win } from '@/core/windows';

@@ -7,6 +7,7 @@
   "whereTrash": "{size}, goes into the trash and can be restored for {days} days",
   "whereSystem": "{size}, goes to the {bin} and can be restored",
   "whereGone": "{size}, is gone for good afterwards",
+  "goneAtOnce": "Deleted items are gone for good right away",
   "forever": "Delete for good",
   "inTrash": "{what} in the trash",
   "deleted": "{what} deleted",

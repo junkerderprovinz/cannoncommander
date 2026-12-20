@@ -3609,6 +3609,7 @@
     "whereTrash": "{size}, עובר לסל האשפה ואפשר לשחזר אותו במשך {days} ימים",
     "whereSystem": "{size}, עובר אל {bin} ואפשר לשחזר אותו",
     "whereGone": "{size}, ייעלם לצמיתות אחרי זה",
+    "goneAtOnce": "מה שנמחק נעלם מיד לצמיתות",
     "forever": "מחיקה לצמיתות",
     "inTrash": "{what} בסל האשפה",
     "deleted": "{what} נמחק",

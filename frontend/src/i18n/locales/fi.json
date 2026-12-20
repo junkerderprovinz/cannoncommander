@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, menee roskakoriin ja on palautettavissa {days} päivää",
     "whereSystem": "{size}, sen säilyttää {bin} ja sen voi palauttaa",
     "whereGone": "{size}, katoaa sen jälkeen lopullisesti",
+    "goneAtOnce": "Poistetut katoavat heti lopullisesti",
     "forever": "Poista lopullisesti",
     "inTrash": "{what} roskakorissa",
     "deleted": "{what} poistettu",

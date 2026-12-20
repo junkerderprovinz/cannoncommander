@@ -3609,6 +3609,7 @@
     "whereTrash": "{size}, ajunge în coș și poate fi restaurat timp de {days} zile",
     "whereSystem": "{size}, ajunge în {bin} și poate fi restaurat",
     "whereGone": "{size}, dispare apoi definitiv",
+    "goneAtOnce": "Ce se șterge dispare imediat definitiv",
     "forever": "Șterge definitiv",
     "inTrash": "{what} în coș",
     "deleted": "{what} șters",

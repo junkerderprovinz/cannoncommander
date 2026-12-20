@@ -3493,6 +3493,7 @@
     "whereTrash": "{size}, hamnar i papperskorgen och kan återställas i {days} dagar",
     "whereSystem": "{size}, hamnar i {bin} och kan återställas",
     "whereGone": "{size}, är sedan borta för gott",
+    "goneAtOnce": "Det som tas bort är borta för gott direkt",
     "forever": "Ta bort permanent",
     "inTrash": "{what} i papperskorgen",
     "deleted": "{what} borttaget",

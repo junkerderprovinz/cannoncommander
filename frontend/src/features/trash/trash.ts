@@ -91,7 +91,7 @@ export function deleteItems(sel: Entry[], path: string, { forever = false, after
       toast((e as Error).message, 'warn');
     }
   };
-  const trash = !forever && prefs.trash !== false;
+  const bin = prefs.trash !== false, trash = bin && !forever;
   if (!prefs.confirmDelete && !forever) {
     void doIt(trash);
     return;
@@ -114,8 +114,8 @@ export function deleteItems(sel: Entry[], path: string, { forever = false, after
     title: t('trash.delete'), house: 'route', body: HouseBody, props: ask,
     foot: [
       cancelBtn(),
-      { label: t('trash.forever'), g: 'IconTrash', sure: t('core.sureDelete'), onArm: (on) => show(!on && trash), run: go(false) },
-      { label: t('trash.toTrash'), g: 'IconTrash', primary: true, run: go(true) },
+      { label: t('trash.forever'), g: 'IconTrash', primary: !bin, sure: t('core.sureDelete'), onArm: (on) => show(!on && trash), run: go(false) },
+      ...(bin ? [{ label: t('trash.toTrash'), g: 'IconTrash', primary: true, run: go(true) }] : []),
     ],
   });
 }

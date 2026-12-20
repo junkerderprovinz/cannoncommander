@@ -7,6 +7,7 @@
   "whereTrash": "{size}, landet im Papierkorb und bleibt {days} Tage wiederherstellbar",
   "whereSystem": "{size}, landet im {bin} und lässt sich wiederherstellen",
   "whereGone": "{size}, ist danach endgültig weg",
+  "goneAtOnce": "Gelöschtes ist sofort endgültig weg",
   "forever": "Endgültig löschen",
   "inTrash": "{what} im Papierkorb",
   "deleted": "{what} gelöscht",

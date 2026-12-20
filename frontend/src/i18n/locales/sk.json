@@ -3725,6 +3725,7 @@
     "whereTrash": "{size}, ide do koša a {days} dní sa dá obnoviť",
     "whereSystem": "{size}, uchová to {bin} a dá sa to obnoviť",
     "whereGone": "{size}, potom je to natrvalo preč",
+    "goneAtOnce": "Zmazané je hneď natrvalo preč",
     "forever": "Natrvalo zmazať",
     "inTrash": "{what} v koši",
     "deleted": "{what} zmazané",

@@ -3377,6 +3377,7 @@
     "whereTrash": "{size} ไปอยู่ในถังขยะและกู้คืนได้ภายใน {days} วัน",
     "whereSystem": "{size} ไปอยู่ใน{bin}และกู้คืนได้",
     "whereGone": "{size} หลังจากนี้จะหายไปถาวร",
+    "goneAtOnce": "สิ่งที่ลบจะหายไปถาวรทันที",
     "forever": "ลบถาวร",
     "inTrash": "{what} อยู่ในถังขยะ",
     "deleted": "ลบ {what} แล้ว",

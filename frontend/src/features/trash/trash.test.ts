@@ -99,6 +99,19 @@ describe('the delete window', () => {
     expect(start.mock.calls[0]![0]).toMatchObject({ kind: 'delete' });
     expect(route(w).toLabel).toBe('Endgültig weg');
   });
+
+  it('offers nothing but the delete for good while the trash is switched off', async () => {
+    prefs.trash = false;
+    const w = ask();
+    expect(w.props).toMatchObject({ head: '2 Objekte endgültig löschen?', sub: '2 KB, ist danach endgültig weg' });
+    expect(route(w).toLabel).toBe('Endgültig weg');
+    expect(w.foot.map((f) => f.label)).toEqual(['Abbrechen', 'Endgültig löschen']);
+    const go = w.foot.find((f) => f.primary)!;
+    expect(go).toMatchObject({ label: 'Endgültig löschen', sure: 'Wirklich löschen?' });
+    go.run!(w.el!);
+    await settle();
+    expect(vi.mocked(ops.startJob).mock.calls[0]![0]).toMatchObject({ kind: 'delete' });
+  });
 });
 
 describe('a delete that asks nothing first', () => {

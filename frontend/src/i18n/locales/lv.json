@@ -3609,6 +3609,7 @@
     "whereTrash": "{size}, nonāk atkritnē un {days} dienas ir atjaunojams",
     "whereSystem": "{size}, to glabā {bin}, un to var atjaunot",
     "whereGone": "{size}, pēc tam pazūd neatgriezeniski",
+    "goneAtOnce": "Dzēstais uzreiz pazūd neatgriezeniski",
     "forever": "Dzēst neatgriezeniski",
     "inTrash": "{what} atkritnē",
     "deleted": "{what} dzēsts",

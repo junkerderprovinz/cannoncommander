@@ -3725,6 +3725,7 @@
     "whereTrash": "{size}, gre v koš in ga je {days} dni mogoče obnoviti",
     "whereSystem": "{size}, gre v {bin} in ga je mogoče obnoviti",
     "whereGone": "{size}, nato je dokončno izgubljeno",
+    "goneAtOnce": "Izbrisano je takoj dokončno izgubljeno",
     "forever": "Dokončno izbriši",
     "inTrash": "{what} v košu",
     "deleted": "{what} izbrisano",
