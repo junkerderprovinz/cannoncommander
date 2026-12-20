@@ -11,7 +11,7 @@ import { prefs, setPref } from '@/core/prefs';
 import { t } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
-import { COL, columnLabel, Columns, fills } from './columns';
+import { COL, columnLabel, Columns } from './columns';
 import { useBand } from './band';
 import { markByClick } from './click';
 import { endDriveName, isDrive, naming, namingDrive, panelPlace, renameDrive } from './driveNames';
@@ -305,7 +305,7 @@ function onMenu(e: MouseEvent) {
 // The grip on the line between two headers moves that line, with widths kept in rem like the defaults. A header
 // moves live under the pointer; a press without movement stays a click that sorts.
 const REM = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
-const colSize = { id: '', next: '', x: 0, start: {} as Record<string, number>, moved: false };
+const colSize = { id: '', next: undefined as string | undefined, x: 0, start: {} as Record<string, number>, moved: false };
 const headWidth = (id: string) => (el.value?.querySelector(`.lh[data-colid="${id}"]`)?.getBoundingClientRect().width ?? 0) / REM() - 0.7;
 const colDrag = reactive({ id: '', x: 0, moved: false });
 function onHeadDown(e: PointerEvent) {
@@ -314,8 +314,8 @@ function onHeadDown(e: PointerEvent) {
   const grip = target.closest<HTMLElement>('[data-grip]');
   if (grip) {
     e.preventDefault();
-    const id = grip.dataset.grip!, next = visible.value[visible.value.indexOf(id) + 1]!;
-    Object.assign(colSize, { id, next, x: e.clientX, start: { [id]: headWidth(id), [next]: headWidth(next) }, moved: false });
+    const id = grip.dataset.grip!, next = visible.value[visible.value.indexOf(id) + 1];
+    Object.assign(colSize, { id, next, x: e.clientX, start: Object.fromEntries(visible.value.map((c) => [c, headWidth(c)])), moved: false });
     document.documentElement.classList.add('col-sizing');
   } else {
     const h = target.closest<HTMLElement>('.lh');
@@ -358,16 +358,14 @@ function onHeadClick(e: MouseEvent, key: string) {
   if ((e.target as Element).closest('[data-grip]') || colDrag.moved) return;
   sortBy(key);
 }
-// A double click on the grip fits the column before it to its widest cell, or the one after it beside the name.
-function fit(left: string, right: string) {
-  const id = fills(left) ? right : left;
-  const n = visible.value.indexOf(id) + 1;
-  const cells = [...(el.value?.querySelectorAll<HTMLElement>(`.row > :nth-child(${n})`) ?? [])];
-  const label = el.value?.querySelector<HTMLElement>(`.lh[data-colid="${id}"]`), text = label?.querySelector<HTMLElement>('.lh-t');
-  const head = label && text ? label.getBoundingClientRect().width - text.clientWidth + text.scrollWidth : 0;
-  const widest = Math.max(head, ...cells.map((c) => c.scrollWidth));
-  const path = tab.value.path;
-  Columns.put(path, { widths: { ...Columns.widths(path), [id]: Math.max(2.5, Math.ceil((widest / REM() + 0.3) * 4) / 4) } });
+// A double click on the grip fits the column before it to its widest cell. Every row is a grid of its own, so with the
+// column at max-content for a moment each one reports how wide its cell wants to be.
+function fit(id: string) {
+  const list = el.value!, path = tab.value.path, n = visible.value.indexOf(id);
+  list.style.setProperty('--cols', visible.value.map((c) => (c === id ? 'max-content' : Columns.width(path, c))).join(' '));
+  const widest = Math.max(...[...list.querySelectorAll('.lhead, .row')].map((r) => parseFloat(getComputedStyle(r).gridTemplateColumns.split(' ')[n]!)));
+  list.style.setProperty('--cols', Columns.template(path));
+  Columns.put(path, { widths: { ...Columns.widths(path), [id]: Columns.fitted(widest / REM()) } });
 }
 const cutOf = (k: Entry) => !!F.clip?.cut && F.clip.from === tab.value.path && F.clip.items.includes(k.name);
 </script>
@@ -378,7 +376,7 @@ const cutOf = (k: Entry) => !!F.clip?.cut && F.clip.from === tab.value.path && F
     @click="onClick" @contextmenu="onMenu" @scroll.passive="onScroll" @pointerdown="onDown" @dragstart.capture="onDragStart">
     <div v-if="ROW_VIEWS.includes(v)" class="lhead" data-lhead @pointerdown="onHeadDown">
       <button v-for="(id, n) in visible" :key="id" class="lh" :class="{ r: COL[id]!.r, sorted: tab.sort === Columns.sortKey(COL[id]!), moving: colDrag.moved && colDrag.id === id }"
-        :data-sort="Columns.sortKey(COL[id]!)" :data-colid="id" @click="onHeadClick($event, Columns.sortKey(COL[id]!))"><span class="lh-t">{{ columnLabel(id) }}</span><G v-if="tab.sort === Columns.sortKey(COL[id]!)" :n="tab.dir > 0 ? 'IconMoveUp' : 'IconMoveDown'" /><span v-if="n < visible.length - 1" class="lh-grip" :data-grip="id" aria-hidden="true" @dblclick.stop="fit(id, visible[n + 1]!)"></span></button>
+        :data-sort="Columns.sortKey(COL[id]!)" :data-colid="id" @click="onHeadClick($event, Columns.sortKey(COL[id]!))"><span class="lh-t">{{ columnLabel(id) }}</span><G v-if="tab.sort === Columns.sortKey(COL[id]!)" :n="tab.dir > 0 ? 'IconMoveUp' : 'IconMoveDown'" /><span class="lh-grip" :class="{ end: n === visible.length - 1 }" :data-grip="id" aria-hidden="true" @dblclick.stop="fit(id)"></span></button>
     </div>
     <Miller v-if="v === 'columns'" :i="i" :list="list" />
     <template v-else>

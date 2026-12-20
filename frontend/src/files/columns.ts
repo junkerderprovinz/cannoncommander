@@ -203,7 +203,7 @@ export const columnLabel = (id: string) => t(`columns.${id}`);
 
 const narrow = () => shell.width <= 760;
 const NARROWEST = 2.5;
-export const fills = (id: string) => COL[id]!.width.includes('fr');
+const fills = (id: string) => COL[id]!.width.includes('fr');
 const quarter = (rem: number) => Math.round(rem * 4) / 4;
 
 export interface ColumnSet { columns: string[]; widths?: Record<string, number> }
@@ -231,13 +231,9 @@ export const Columns = {
     const w = Columns.widths(path)[id];
     return w && !(narrow() && fills(id)) ? `${w}rem` : COL[id]!.width;
   },
-  // A name with a width of its own stops filling, or dragging it narrower would change nothing, and the last column
-  // takes the rest of the row from its own width up.
-  template: (path: string) => {
-    const ids = Columns.visible(path), last = ids.at(-1)!;
-    const named = !Columns.width(path, 'name').includes('fr');
-    return ids.map((id) => (named && id === last ? `minmax(${Columns.width(path, id)}, 1fr)` : Columns.width(path, id))).join(' ');
-  },
+  // A name with a width of its own stops filling, and the rest of the row stays empty behind the last column, as in
+  // Explorer.
+  template: (path: string) => Columns.visible(path).map((id) => Columns.width(path, id)).join(' '),
   // Every row is its own grid, so they line up only when all share one width; below it the list scrolls sideways.
   minWidth: (path: string) => {
     if (narrow()) return '0';
@@ -246,16 +242,20 @@ export const Columns = {
   },
   // Dragging the line between two columns moves just that line, from widths in rem taken when the drag began: one
   // column gains what the other gives up. The line after the name widens or narrows the name alone, since a long
-  // name needs more room than its neighbour has to give.
-  lineMoved(path: string, left: string, right: string, start: Record<string, number>, by: number): Record<string, number> {
+  // name needs more room than its neighbour has to give. The line behind the last column moves that column's end, and
+  // the name keeps the width it has, or it would fill the room again and hold the line where it was.
+  lineMoved(path: string, left: string, right: string | undefined, start: Record<string, number>, by: number): Record<string, number> {
     const widths = { ...Columns.widths(path) };
-    if (fills(left)) return { ...widths, [left]: quarter(Math.max(start[left]! + by, COL[left]!.min!)) };
+    if (fills(left)) return { ...widths, [left]: quarter(Math.max(start[left]! + by, Math.min(start[left]!, COL[left]!.min!))) };
     by = Math.max(by, NARROWEST - start[left]!);
+    if (!right) return { ...widths, ...(narrow() ? {} : { name: quarter(start.name!) }), [left]: quarter(start[left]! + by) };
     if (!fills(right)) by = Math.min(by, start[right]! - NARROWEST);
     widths[left] = quarter(start[left]! + by);
     if (!fills(right)) widths[right] = quarter(start[right]! - by);
     return widths;
   },
+  // The width in rem that shows content this wide in full.
+  fitted: (rem: number) => Math.max(NARROWEST, Math.ceil(rem * 4) / 4),
   // A header dragged over another takes that one's place.
   moved(path: string, id: string, over: string): string[] {
     const order = Columns.shown(path);

@@ -153,6 +153,9 @@ body { background: var(--stone-ground); color: var(--stone-text); font-family: v
    takes it. Every line shows while the header row is hovered, since nobody can hover a line they cannot see. */
 .lh-grip { position: absolute; z-index: 1; top: 0; bottom: 0; inset-inline-end: -.65rem; width: 1rem; cursor: col-resize; }
 .lh-grip::after { content: ''; position: absolute; top: calc(50% - .625rem); height: 1.25rem; inset-inline-start: calc(50% - .5px); width: 1px; background: transparent; transition: background-color var(--motion-control-dur, .15s); }
+/* Behind the last column there is no gap, and reaching past the row's padding would make the list scroll sideways. */
+.lh-grip.end { inset-inline-end: -.15rem; width: .65rem; }
+.lh-grip.end::after { inset-inline-start: auto; inset-inline-end: .15rem; }
 .lhead:hover .lh-grip::after, .col-sizing .lh-grip::after { background: var(--stone-border); }
 .col-sizing, .col-sizing * { cursor: col-resize !important; user-select: none; }
 .row { height: var(--row-h); padding: 0 .5rem; border-radius: var(--radius-control); cursor: default; user-select: none; }

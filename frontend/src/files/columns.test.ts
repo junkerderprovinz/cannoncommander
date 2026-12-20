@@ -95,23 +95,19 @@ describe('a name with a width of its own', () => {
     expect(Columns.template(HERE)).toBe('minmax(0, 1fr) 6.5rem 7.5rem');
   });
 
-  it('keeps its width and lets the last column take the rest of the row', () => {
+  it('keeps its width and leaves the rest of the row empty behind the last column', () => {
     prefs.colWidths = { name: 20 };
-    expect(Columns.template(HERE)).toBe('20rem 6.5rem minmax(7.5rem, 1fr)');
-    prefs.colWidths = { name: 20, modified: 9 };
-    expect(Columns.template(HERE)).toBe('20rem 6.5rem minmax(9rem, 1fr)');
+    expect(Columns.template(HERE)).toBe('20rem 6.5rem 7.5rem');
+    prefs.colWidths = { name: 20, modified: 4 };
+    expect(Columns.template(HERE)).toBe('20rem 6.5rem 4rem');
   });
 
-  it('fills the row from its own width up when it stands last', () => {
+  it('keeps its width where it stands last or alone', () => {
+    prefs.colWidths = { name: 20 };
     prefs.columns = ['size', 'modified', 'name'];
-    prefs.colWidths = { name: 20 };
-    expect(Columns.template(HERE)).toBe('6.5rem 7.5rem minmax(20rem, 1fr)');
-  });
-
-  it('fills the row from its own width up when it stands alone', () => {
+    expect(Columns.template(HERE)).toBe('6.5rem 7.5rem 20rem');
     prefs.columns = ['name'];
-    prefs.colWidths = { name: 20 };
-    expect(Columns.template(HERE)).toBe('minmax(20rem, 1fr)');
+    expect(Columns.template(HERE)).toBe('20rem');
   });
 
   it('counts in full in the list width, so a wide name scrolls the list sideways', () => {
@@ -153,6 +149,23 @@ describe('dragging the line between two columns', () => {
     expect(Columns.lineMoved(HERE, 'size', 'modified', start, 9)).toMatchObject({ size: 11.5, modified: 2.5 });
     expect(Columns.lineMoved(HERE, 'size', 'modified', start, -9)).toMatchObject({ size: 2.5, modified: 11.5 });
     expect(Columns.lineMoved(HERE, 'name', 'size', { ...start, name: 20 }, -30)).toEqual({ name: 7 });
+  });
+
+  it('takes a name fitted to short names further from where it stands', () => {
+    expect(Columns.lineMoved(HERE, 'name', 'size', { ...start, name: 5 }, 1)).toEqual({ name: 6 });
+    expect(Columns.lineMoved(HERE, 'name', 'size', { ...start, name: 5 }, -1)).toEqual({ name: 5 });
+  });
+
+  it('moves the end of the last column alone and holds the name where it is', () => {
+    expect(Columns.lineMoved(HERE, 'modified', undefined, { modified: 7.5, name: 20 }, -3)).toEqual({ name: 20, modified: 4.5 });
+    expect(Columns.lineMoved(HERE, 'modified', undefined, { modified: 7.5, name: 20 }, 3)).toEqual({ name: 20, modified: 10.5 });
+    expect(Columns.lineMoved(HERE, 'modified', undefined, { modified: 7.5, name: 20 }, -20)).toEqual({ name: 20, modified: 2.5 });
+  });
+
+  it('leaves the name filling a phone when the last column changes', () => {
+    shell.width = 500;
+    expect(Columns.lineMoved(HERE, 'size', undefined, { size: 6.5, name: 12 }, -2)).toEqual({ size: 4.5 });
+    shell.width = 1536;
   });
 
   it('keeps the widths in quarter rems', () => {
@@ -240,7 +253,7 @@ describe('columns of a folder', () => {
 
   it('take their widths for dragging the line from the folder', () => {
     Columns.put(MUSIC, { widths: { name: 20 } });
-    expect(Columns.template(ALBUM)).toBe('20rem 6.5rem minmax(7.5rem, 1fr)');
+    expect(Columns.template(ALBUM)).toBe('20rem 6.5rem 7.5rem');
     expect(Columns.template('/mnt/user/filme')).toBe('minmax(0, 1fr) 6.5rem 7.5rem');
     expect(Columns.lineMoved(ALBUM, 'size', 'modified', { size: 6.5, modified: 7.5 }, 1)).toEqual({ name: 20, size: 7.5, modified: 6.5 });
   });
