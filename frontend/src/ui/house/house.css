@@ -2,7 +2,13 @@
    between its two ends is the progress once the job runs. GlimStone's Window is the frame; its notch stays for the
    screen reader while the question takes its place on screen. */
 
-.win-house { max-width: 37rem; overflow: hidden; }
+.win-house { --house-w: 37rem; max-width: var(--house-w); overflow: hidden; }
+.win-house--choice { --house-w: 40rem; }
+/* A question that names a long file widens its window up to the width of a tool, and a name longer still breaks. Only
+   the question counts: a list whose rows change while a job runs, or a name being typed, would make it jump. */
+.win-house:not(.win-house--tool, .win-house--view, .win-house--form.glim-window--wide) { width: min-content; min-width: min(var(--house-w), 100%); max-width: min(60rem, 100%); }
+.win-house > .glim-window-body { overflow-wrap: break-word; }
+.house-stage, .house-main > :not(.house-head, .house-more) { contain: inline-size; }
 .win-house > .glim-window-title {
   position: absolute;
   width: 1px;
@@ -14,7 +20,6 @@
 .win-house:not(.win-house--tool, .win-house--view) > .glim-window-body { gap: 0; padding: 0; }
 .win-house > .glim-modal-foot { padding: 1rem 1.6rem 1.3rem; }
 .win-house .glim-window-actions > .glim-btn { min-width: var(--btn-w-xs); }
-.win-house--choice { max-width: 40rem; }
 
 /* A tool keeps its list and a view its whole screen. Both lead with their name and no picture, and the spacing inside
    the body stays with each of them, so only its edges are set here. A form that lists much is wide as well. */
@@ -33,7 +38,7 @@
 .house-bar .house-head { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .house-dot { display: inline-block; width: .5rem; height: .5rem; margin-inline-start: .55rem; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 
-.house { display: grid; grid-template-areas: 'stage' 'main'; }
+.house { display: flex; flex-direction: column; }
 .house-x {
   position: absolute;
   inset-block-start: .6rem;
@@ -54,7 +59,6 @@
 .house-x svg { width: 1rem; height: 1rem; }
 
 .house-stage {
-  grid-area: stage;
   display: grid;
   place-items: center;
   gap: .5rem;
@@ -70,7 +74,6 @@
 .house--form .house-sub { margin-block-start: calc(.4rem - var(--space-8)); }
 
 .house-main {
-  grid-area: main;
   display: flex;
   flex-direction: column;
   gap: .85rem;
