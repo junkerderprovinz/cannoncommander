@@ -103,7 +103,16 @@ func newRig(t *testing.T, opts Options, folders ...string) *rig {
 	r.hub.SetTopics("tab", "jdp", topics)
 	// The poller needs one read as its baseline before it can see a change.
 	if opts.PollOnly {
-		time.Sleep(3 * opts.Poll)
+		waitFor(t, func() bool {
+			r.w.mu.Lock()
+			defer r.w.mu.Unlock()
+			for _, f := range r.w.folders {
+				if f.snap == nil {
+					return false
+				}
+			}
+			return true
+		})
 	}
 	return r
 }
@@ -126,7 +135,9 @@ func (r *rig) next(t *testing.T) Change {
 			t.Fatal(err)
 		}
 		return c
-	case <-time.After(3 * time.Second):
+	// The poller waits twenty times as long as its last read took, so one
+	// stalled read on a busy machine puts the next event off by seconds.
+	case <-time.After(30 * time.Second):
 		t.Fatal("no fs.changed event")
 	}
 	return Change{}
