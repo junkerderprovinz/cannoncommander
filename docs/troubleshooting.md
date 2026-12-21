@@ -58,9 +58,10 @@ Most problems come down to a mapping, a permission or a proxy setting. Here are 
 
 ## Report a problem {#report}
 
-1. As an admin, open **Settings > Info** and click **Bug report** on the help card. It downloads a ZIP with the system and its limits, a five second CPU profile, goroutines and memory, the helper programs, the sources and their index, your settings with every secret removed, the jobs and the recent log. Its `manifest.json` lists what was taken out.
-2. The same click copies the short text from the top of the ZIP, with what looks wrong.
-3. [Open an issue](https://github.com/junkerderprovinz/cannoncommander/issues), attach the file and paste the summary.
+1. As an admin, open **Settings > Info** and click **Bug report** on the help card. It copies a text with what looks wrong at the top, then the system and its limits, the busiest functions of a one second CPU profile, goroutines and memory, the helper programs, the sources and their index, your settings with every secret removed, the jobs and the recent log. It fits one GitHub issue, and each part sits folded under its own heading. Below the summary it lists what was left out.
+2. [Open an issue](https://github.com/junkerderprovinz/cannoncommander/issues) and paste the report.
+
+Paths and file names stay in the report. If one is private, look through the jobs and the log before you post it.
 
 The log covers this process since its last start. If the container restarted after the problem, add the lines from `docker logs` too.
 

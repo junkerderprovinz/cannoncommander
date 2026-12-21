@@ -349,41 +349,24 @@ paths:
   /admin/diagnostics:
     get:
       operationId: diagnosticsGet
-      summary: Download the diagnostics report
+      summary: The bug report
       description: |
-        A ZIP for a bug report: a summary, the system and process, a CPU
+        One text to paste into a GitHub issue: a summary of what looks wrong,
+        then the system and process, the busiest functions of a short CPU
         profile, goroutines, the heap, the tools, the state, the settings
-        without secrets, the jobs and the recent log. manifest.json says what
-        each member holds and what was removed.
+        without secrets, the jobs and the newest lines of the log, each folded
+        away. It fits into one issue and lists what it leaves out.
       x-access: admin
       responses:
         "200":
           description: The report.
           content:
-            application/zip:
-              schema:
-                type: string
-                format: binary
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/Forbidden"
-  /admin/diagnostics/summary:
-    get:
-      operationId: diagnosticsSummary
-      summary: The short summary of the diagnostics report
-      description: The text of summary.md, to paste into a GitHub issue.
-      x-access: admin
-      responses:
-        "200":
-          description: The summary.
-          content:
             application/json:
               schema:
                 type: object
-                required: [summary]
+                required: [report]
                 properties:
-                  summary:
+                  report:
                     type: string
         "401":
           $ref: "#/components/responses/Unauthorized"

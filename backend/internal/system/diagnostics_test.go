@@ -1,13 +1,11 @@
 package system
 
 import (
-	"archive/zip"
 	"bytes"
-	"compress/gzip"
 	"context"
 	"encoding/json"
 	"errors"
-	"io"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -16,6 +14,7 @@ import (
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/users"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/jobs"
@@ -26,32 +25,14 @@ import (
 
 func init() {
 	diagCPUWindow = 100 * time.Millisecond
-	diagSummaryWindow = 100 * time.Millisecond
 	jobs.RegisterKind("diagnostics-test", jobs.Kind{Run: func(context.Context, *jobs.Run) error {
 		return errors.New("mount failed: sftp://anna:PLANTED-JOB-PASSWORD@nas.lan:22/backups")
 	}})
 }
 
-// readable is what a person sees of a member: a profile is gzipped, so it is
-// unpacked before it is searched.
-func readable(t *testing.T, name string, data []byte) string {
-	t.Helper()
-	if !strings.HasSuffix(name, ".pprof") {
-		return string(data)
-	}
-	zr, err := gzip.NewReader(bytes.NewReader(data))
-	if err != nil {
-		t.Fatalf("%s is not gzipped: %v", name, err)
-	}
-	b, err := io.ReadAll(zr)
-	if err != nil {
-		t.Fatalf("unpack %s: %v", name, err)
-	}
-	return string(b)
-}
-
-// download fetches the report as who and returns its members in order.
-func (f *fixture) download(who string) ([]string, map[string]string) {
+// download fetches the bug report as who and returns its parts in order, the
+// summary at its top under the name "summary", and the report itself.
+func (f *fixture) download(who string) ([]string, map[string]string, string) {
 	f.t.Helper()
 	req := httptest.NewRequest(http.MethodGet, "/admin/diagnostics", nil)
 	req.Header.Set("X-User", who)
@@ -60,29 +41,28 @@ func (f *fixture) download(who string) ([]string, map[string]string) {
 	if rec.Code != http.StatusOK {
 		f.t.Fatalf("download: %d %s", rec.Code, rec.Body)
 	}
-	if cd := rec.Header().Get("Content-Disposition"); !strings.Contains(cd, "cannoncommander-diagnostics-") {
-		f.t.Fatalf("no file name: %q", cd)
+	var got struct {
+		Report string `json:"report"`
 	}
-	zr, err := zip.NewReader(bytes.NewReader(rec.Body.Bytes()), int64(rec.Body.Len()))
-	if err != nil {
+	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
 		f.t.Fatal(err)
 	}
-	var names []string
-	members := map[string]string{}
-	for _, zf := range zr.File {
-		rc, err := zf.Open()
-		if err != nil {
-			f.t.Fatal(err)
+	chunks := strings.Split(got.Report, "<details><summary>")
+	names := []string{"summary"}
+	members := map[string]string{"summary": chunks[0]}
+	for _, c := range chunks[1:] {
+		title, rest, ok := strings.Cut(c, "</summary>\n\n")
+		name, about, _ := strings.Cut(title, ": ")
+		fence, rest, ok2 := strings.Cut(rest, "\n")
+		fence = strings.TrimRight(fence, "abcdefghijklmnopqrstuvwxyz")
+		body, _, ok3 := strings.Cut(rest, "\n"+fence+"\n\n</details>")
+		if !ok || !ok2 || !ok3 || !strings.HasPrefix(fence, "```") || about == "" {
+			f.t.Fatalf("a part of the report is not folded as expected:\n%s", c)
 		}
-		data, err := io.ReadAll(rc)
-		rc.Close()
-		if err != nil {
-			f.t.Fatal(err)
-		}
-		names = append(names, zf.Name)
-		members[zf.Name] = readable(f.t, zf.Name, data)
+		names = append(names, name)
+		members[name] = body
 	}
-	return names, members
+	return names, members, got.Report
 }
 
 // withState opens the user store in a temporary folder, as the server does
@@ -163,7 +143,7 @@ func TestTheReportCarriesNoPlantedSecret(t *testing.T) {
 		"2026/12/21 10:00:01 GET     | 200 | 192.168.10.5    | N/A          | 3ms          | \"/api/v1/s/" + shareSlug + "/raw?path=/a.jpg&token=" + logQuery + "\"\n" +
 		"2026/12/21 10:00:02 [DEBUG] rclone: Authorization: Bearer " + logBearer + "\n"))
 
-	names, members := f.download("jdp")
+	names, members, _ := f.download("jdp")
 	planted := []string{
 		officeSecret, arrowloopToken, signingKey, totpKey, adminPassword, oidcSecret, configOffice,
 		userPassword, totpSecret, apiToken, passkeyKey, envValue, jobPassword, logPassword, logQuery,
@@ -191,41 +171,27 @@ func TestTheReportCarriesNoPlantedSecret(t *testing.T) {
 	}
 }
 
-func TestTheReportListsItsMembersInOrder(t *testing.T) {
+func TestTheReportHoldsItsPartsInTheirOrder(t *testing.T) {
 	f := newFixture(t)
-	names, members := f.download("jdp")
+	names, members, report := f.download("jdp")
 	want := []string{
-		"summary.md", "manifest.json", "system.json", "process.json", "cpu.pprof", "cpu-top.txt",
-		"goroutines.txt", "heap.txt", "tools.json", "state.json", "settings.json", "jobs.json", "log.txt",
+		"summary", "system.json", "process.json", "cpu-top.txt", "goroutines.txt", "heap.txt",
+		"tools.json", "state.json", "settings.json", "jobs.json", "log.txt",
 	}
 	if strings.Join(names, " ") != strings.Join(want, " ") {
-		t.Fatalf("members %v, want %v", names, want)
+		t.Fatalf("parts %v, want %v", names, want)
 	}
-	var manifest struct {
-		Product  string   `json:"product"`
-		Redacted bool     `json:"redacted"`
-		Removed  []string `json:"removedOnPurpose"`
-		Files    []struct {
-			Name  string `json:"name"`
-			About string `json:"about"`
-		} `json:"files"`
-	}
-	if err := json.Unmarshal([]byte(members["manifest.json"]), &manifest); err != nil {
-		t.Fatal(err)
-	}
-	if manifest.Product != "CannonCommander" || !manifest.Redacted || len(manifest.Removed) == 0 {
-		t.Errorf("manifest %+v", manifest)
-	}
-	if len(manifest.Files) != len(want) {
-		t.Fatalf("the manifest lists %d members, the report holds %d", len(manifest.Files), len(want))
-	}
-	for i, f := range manifest.Files {
-		if f.Name != want[i] || f.About == "" {
-			t.Errorf("manifest entry %d: %+v", i, f)
+	for _, want := range []string{
+		"## CannonCommander diagnostics", "### Where the CPU time goes", "### What looks wrong",
+		"This is a bug report, not a settings backup.",
+		"the values of environment variables",
+	} {
+		if !strings.Contains(members["summary"], want) {
+			t.Errorf("the top of the report lacks %q:\n%s", want, members["summary"])
 		}
 	}
-	if !strings.HasPrefix(members["summary.md"], "## CannonCommander diagnostics") {
-		t.Errorf("summary.md: %s", members["summary.md"])
+	if strings.Contains(report, "cpu.pprof") {
+		t.Errorf("the report names the binary profile, which a text cannot carry")
 	}
 }
 
@@ -236,18 +202,18 @@ func TestAReportOfAnotherPackageJoinsTheBundle(t *testing.T) {
 		return map[string]int{"mounted": 2}, nil
 	}})
 	f := newFixture(t)
-	names, members := f.download("jdp")
+	names, members, _ := f.download("jdp")
 	if names[len(names)-2] != "remotes.json" || !strings.Contains(members["remotes.json"], `"mounted": 2`) {
 		t.Fatalf("members %v, remotes.json %q", names, members["remotes.json"])
 	}
-	if !strings.Contains(members["manifest.json"], "The remotes.") {
-		t.Errorf("the manifest does not describe remotes.json: %s", members["manifest.json"])
+	if _, _, report := f.download("jdp"); !strings.Contains(report, "<details><summary>remotes.json: The remotes.</summary>") {
+		t.Errorf("the report does not describe remotes.json")
 	}
 }
 
-func TestOnlyAdminsGetTheReportOrItsSummary(t *testing.T) {
+func TestOnlyAdminsGetTheReport(t *testing.T) {
 	f := newFixture(t)
-	for _, target := range []string{"/admin/diagnostics", "/admin/diagnostics/summary"} {
+	for _, target := range []string{"/admin/diagnostics"} {
 		if code := f.call("anna", http.MethodGet, target, "", nil); code != http.StatusForbidden {
 			t.Errorf("%s as a user: %d", target, code)
 		}
@@ -257,18 +223,45 @@ func TestOnlyAdminsGetTheReportOrItsSummary(t *testing.T) {
 	}
 }
 
-func TestTheSummaryComesAlone(t *testing.T) {
+func TestTheReportFitsAnIssueAndKeepsTheNewestLog(t *testing.T) {
 	f := newFixture(t)
-	var out struct {
-		Summary string `json:"summary"`
+	var log strings.Builder
+	for i := range 2000 {
+		fmt.Fprintf(&log, "2026/12/21 10:00:00 line %04d %s\n", i, strings.Repeat("x", 490))
 	}
-	if code := f.call("jdp", http.MethodGet, "/admin/diagnostics/summary", "", &out); code != http.StatusOK {
-		t.Fatalf("summary: %d", code)
+	logring.Default.Write([]byte(log.String()))
+	_, members, report := f.download("jdp")
+	if n := len(report); n > 50_000 {
+		t.Errorf("the report is %d characters, more than an issue takes beside its form", n)
 	}
-	for _, want := range []string{"## CannonCommander diagnostics", "### Where the CPU time goes", "### What looks wrong"} {
-		if !strings.Contains(out.Summary, want) {
-			t.Errorf("the summary lacks %q:\n%s", want, out.Summary)
+	got := members["log.txt"]
+	if !strings.Contains(got, "line 1999 ") || strings.Contains(got, "line 0000 ") {
+		t.Errorf("the log does not keep its newest lines and leave out the oldest:\n%.200s", got)
+	}
+	if !strings.HasPrefix(got, "[older lines left out]") {
+		t.Errorf("the log does not say lines were left out:\n%.200s", got)
+	}
+}
+
+func TestEveryPartStaysWhenAllOfThemAreLong(t *testing.T) {
+	var parts []diagFile
+	for _, name := range []string{"system.json", "process.json", "cpu-top.txt", "goroutines.txt", "heap.txt", "tools.json", "state.json", "settings.json", "jobs.json", "remotes.json", "log.txt"} {
+		parts = append(parts, diagFile{Name: name, About: "About " + name + ".", Data: []byte(strings.Repeat("ünïcödé "+name+" ```\n", 20000))})
+	}
+	text := reportText("## CannonCommander diagnostics\n", parts)
+	if len(text) > reportBudget {
+		t.Errorf("the report is %d characters, over its budget of %d", len(text), reportBudget)
+	}
+	if !utf8.ValidString(text) {
+		t.Errorf("a cut split a character")
+	}
+	for _, p := range parts {
+		if !strings.Contains(text, "<details><summary>"+p.Name) {
+			t.Errorf("%s was crowded out", p.Name)
 		}
+	}
+	if !strings.Contains(text, "````text\n") {
+		t.Errorf("a part holding a fence is not fenced around it")
 	}
 }
 

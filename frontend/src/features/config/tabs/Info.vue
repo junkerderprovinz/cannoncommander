@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The Info tile as every app of the workshop has it: Version, Components, Help and About.
-import { componentText, type ComponentRow, type UpdateRoute, type UpdateState } from '@glimstone/core';
+import { COPIED_MS, componentText, type ComponentRow, type UpdateRoute, type UpdateState } from '@glimstone/core';
 import { InfoComponentsCard, InfoHelpCard } from '@glimstone/vue';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { admin, type AppSettings, type Modules, type System, type Tool, type UpdateCheck } from '@/api/admin';
@@ -30,7 +30,7 @@ async function report() {
   if (!(await bugReport())) return;
   copied.value = true;
   clearTimeout(copiedTimer);
-  copiedTimer = setTimeout(() => { copied.value = false; }, 1800);
+  copiedTimer = setTimeout(() => { copied.value = false; }, COPIED_MS);
 }
 
 const plain = (v?: string) => v?.replace(/^v/, '') ?? '';
@@ -147,7 +147,7 @@ const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
   <InfoHelpCard
     :text="{
       title: c('info.help'), hint: c('info.helpHint'), report: c('info.helpText'), repoButton: 'GitHub', discordButton: 'Discord',
-      mailButton: '', mailSubject: '', manual: c('info.docs'), manualSub: c('info.open'), bugReport: c('info.bug'), bugReportSub: copied ? c('info.summaryCopied') : c('info.download'),
+      mailButton: '', mailSubject: '', manual: c('info.docs'), manualSub: c('info.open'), bugReport: c('info.bug'), bugReportSub: copied ? c('copied') : c('copy'),
     }"
     :repo-url="REPO"
     :repo-glyph="glyphComponent('IconGithub')"
