@@ -4,6 +4,20 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.6.2 (2026-12-21)
+
+Both panels come back where you left them, and the bug report brings everything needed to look into a problem.
+
+## ✨ Added
+
+- **Both panels come back where you left them** ([#125](https://github.com/junkerderprovinz/cannoncommander/issues/125)). After a restart or a new sign-in, each panel reopens with its tabs and folders, on the tab you had open, and the panel you worked in last is active again. A folder that is gone opens the nearest folder above it, and a link to a folder still opens that folder. Switch it off under Settings › General › Reopen last session, and the left panel starts in the start folder as before. Thanks to @tpullano for the idea.
+- **The bug report is a ZIP file.** Under Settings › Info, an admin downloads it from the Help card: the system and its limits, a short CPU profile, the running goroutines and memory, the helper tools, the sources and the index, the settings, the jobs and the recent log. Passwords, keys and credentials stay out. The bug form on GitHub asks for it.
+
+## ⚡ Improved
+
+- **The phone's bottom bar shows its icons alone.** It looks like the bar in the other GlimStone apps, so its label setting under Settings › Appearance is gone. Screen readers still read the name of each button.
+- **Fresh libraries.** GlimStone 5.3.0, with Go 1.27 and Alpine 3.25 under the image.
+
 ## v1.6.1 (2026-12-20)
 
 Deleted files skip the bin once you switch it off, a double click fits a column to its content, and windows grow with long file names.
