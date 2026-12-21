@@ -13,7 +13,7 @@
   "soon": { "now": "gleich", "minutes": { "one": "in {n} Min.", "other": "in {n} Min." }, "hours": { "one": "in {n} Std.", "other": "in {n} Std." } },
   "picker": { "folder": "Ordner", "file": "Datei" },
   "general": {
-    "use": "Bedienung", "start": "Startordner", "startTip": "Dieser Ordner öffnet sich nach dem Anmelden im linken Fenster.", "startSaved": "Startordner gespeichert",
+    "use": "Bedienung", "start": "Startordner", "startTip": "Dieser Ordner öffnet sich nach dem Anmelden im linken Fenster.", "restore": "Letzte Sitzung wiederherstellen", "restoreTip": "Beide Fenster öffnen sich wieder mit den Ordnern und Tabs, in denen du aufgehört hast. Ist das aus, startet das linke Fenster im Startordner.", "startSaved": "Startordner gespeichert",
     "dblclick": "Doppelklick auf eine Datei", "dblclickTip": "Ein Doppelklick auf einen Ordner öffnet ihn immer.", "system": "Standardprogramm", "open": "Öffnen", "preview": "Vorschau", "download": "Herunterladen",
     "delete": "Löschen", "confirm": "Vor dem Löschen fragen", "confirmTip": "Zeigt vor dem Löschen, was alles weggeht.",
     "trash": "Papierkorb verwenden", "trashTip": "Gelöschtes landet erst im Papierkorb und lässt sich von dort zurückholen. Ohne Papierkorb ist es sofort weg.",

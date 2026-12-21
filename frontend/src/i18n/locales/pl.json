@@ -550,6 +550,8 @@
       "use": "Obsługa",
       "start": "Folder startowy",
       "startTip": "Ten folder otwiera się w lewym oknie po zalogowaniu.",
+      "restore": "Przywróć ostatnią sesję",
+      "restoreTip": "Oba okna otwierają się z folderami i kartami, na których skończyłeś. Gdy to jest wyłączone, lewe okno zaczyna w folderze startowym.",
       "startSaved": "Zapisano folder startowy",
       "dblclick": "Podwójne kliknięcie pliku",
       "dblclickTip": "Podwójne kliknięcie folderu zawsze go otwiera.",

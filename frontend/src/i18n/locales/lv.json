@@ -515,6 +515,8 @@
       "use": "Lietošana",
       "start": "Sākuma mape",
       "startTip": "Šī mape pēc pieteikšanās atveras kreisajā panelī.",
+      "restore": "Atjaunot pēdējo sesiju",
+      "restoreTip": "Abi paneļi atveras ar mapēm un cilnēm, pie kurām beidzāt. Ja tas ir izslēgts, kreisais panelis sākas sākuma mapē.",
       "startSaved": "Sākuma mape saglabāta",
       "dblclick": "Dubultklikšķis uz faila",
       "dblclickTip": "Dubultklikšķis uz mapes to vienmēr atver.",

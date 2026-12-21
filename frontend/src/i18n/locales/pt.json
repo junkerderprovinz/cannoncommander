@@ -515,6 +515,8 @@
       "use": "Utilização",
       "start": "Pasta inicial",
       "startTip": "Esta pasta abre no painel esquerdo depois de iniciar sessão.",
+      "restore": "Restaurar a última sessão",
+      "restoreTip": "Os dois painéis abrem com as pastas e separadores onde os deixou. Se estiver desligado, o painel esquerdo começa na pasta inicial.",
       "startSaved": "Pasta inicial guardada",
       "dblclick": "Duplo clique num ficheiro",
       "dblclickTip": "Um duplo clique numa pasta abre-a sempre.",

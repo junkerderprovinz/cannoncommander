@@ -480,6 +480,8 @@
       "use": "Kullanım",
       "start": "Başlangıç klasörü",
       "startTip": "Giriş yaptıktan sonra bu klasör sol panelde açılır.",
+      "restore": "Son oturumu geri yükle",
+      "restoreTip": "İki panel de bıraktığınız klasör ve sekmelerle açılır. Bu kapalıysa sol panel başlangıç klasöründe başlar.",
       "startSaved": "Başlangıç klasörü kaydedildi",
       "dblclick": "Dosyaya çift tıklama",
       "dblclickTip": "Bir klasöre çift tıklamak onu her zaman açar.",

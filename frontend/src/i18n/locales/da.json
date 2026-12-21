@@ -480,6 +480,8 @@
       "use": "Betjening",
       "start": "Startmappe",
       "startTip": "Denne mappe åbner i venstre panel, når du har logget ind.",
+      "restore": "Gendan sidste session",
+      "restoreTip": "Begge paneler åbner med de mapper og faner, du forlod dem med. Når det er slået fra, starter venstre panel i startmappen.",
       "startSaved": "Startmappe gemt",
       "dblclick": "Dobbeltklik på en fil",
       "dblclickTip": "Et dobbeltklik på en mappe åbner den altid.",

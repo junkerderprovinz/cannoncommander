@@ -515,6 +515,8 @@
       "use": "Ús",
       "start": "Carpeta inicial",
       "startTip": "Aquesta carpeta s'obre al panell esquerre després d'iniciar la sessió.",
+      "restore": "Restaura l'última sessió",
+      "restoreTip": "Els dos panells s'obren amb les carpetes i pestanyes on els vas deixar. Si està desactivat, el panell esquerre comença a la carpeta inicial.",
       "startSaved": "S'ha desat la carpeta inicial",
       "dblclick": "Doble clic en un fitxer",
       "dblclickTip": "Un doble clic en una carpeta sempre l'obre.",

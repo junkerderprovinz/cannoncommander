@@ -57,17 +57,30 @@ const ancestors = (path: string) => split(path).map((_, k, a) => '/' + a.slice(0
 
 export const newTab = (path: string): Tab => ({ path, marked: new Set(), cursor: 0, sort: 'name', dir: 1, filter: '', qf: false, hist: [], fwd: [], editPath: false });
 
+// Where both panels stood, kept for the next start.
+interface Session { active: number; panels: { cur: number; tabs: string[] }[] }
+
+// A kept session that does not fit two panels, such as one cut short, is left alone.
+function fits(s: unknown): s is Session {
+  const k = s as Session | null;
+  return !!k && (k.active === 0 || k.active === 1) && Array.isArray(k.panels) && k.panels.length === 2
+    && k.panels.every((p) => Array.isArray(p.tabs) && p.tabs.length > 0 && p.tabs.every((t) => typeof t === 'string')
+      && Number.isInteger(p.cur) && p.cur >= 0 && p.cur < p.tabs.length);
+}
+
 export const usePanels = defineStore('panels', () => {
   const listing = useListing();
   const user = useUser();
-  const active = ref(0);
   const home = user.me.home || '/';
-  const panels = reactive<Panel[]>([
+  // A link to a folder says where to go, so it wins over the last session.
+  const last = !hashPath() && prefs.restoreSession && fits(prefs.session) ? prefs.session : null;
+  const active = ref(last?.active ?? 0);
+  const panels = reactive<Panel[]>(last ? last.panels.map((p) => ({ cur: p.cur, tabs: p.tabs.map(newTab) })) : [
     { tabs: [newTab(hashPath() || prefs.startFolder || home)], cur: 0 },
     { tabs: [newTab(home)], cur: 0 },
   ]);
   // The tree opens down to every folder a panel starts in.
-  const openTree = reactive(new Set(['/mnt', '/mnt/user', ...panels.flatMap((p) => ancestors(p.tabs[0]!.path))]));
+  const openTree = reactive(new Set(['/mnt', '/mnt/user', ...panels.flatMap((p) => ancestors(p.tabs[p.cur]!.path))]));
   const visited = ref<string[]>([]);
   const marks = reactive<Record<string, RowMark>[]>([{}, {}]);
   const clip = toRef(useClipboard(), 'clip');
@@ -352,6 +365,9 @@ export const usePanels = defineStore('panels', () => {
     if (fromHistory || !p || p === T().path) return;
     go(p);
   });
+
+  watch(() => ({ active: active.value, panels: panels.map((p) => ({ cur: p.cur, tabs: p.tabs.map((tab) => tab.path) })) }),
+    (s) => setPref('session', s));
 
   setActionContext({ sel: () => sel(), here: () => T().path });
   setNavSource({ hash: () => T().path, setActive: (p) => { active.value = p; } });

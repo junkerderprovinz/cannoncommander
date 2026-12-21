@@ -550,6 +550,8 @@
       "use": "Valdymas",
       "start": "Pradinis aplankas",
       "startTip": "Šis aplankas atsidaro kairiajame skydelyje prisijungus.",
+      "restore": "Atkurti paskutinę sesiją",
+      "restoreTip": "Abu skydeliai atsidaro su aplankais ir kortelėmis, kuriuose baigėte. Kai išjungta, kairysis skydelis pradeda nuo pradinio aplanko.",
       "startSaved": "Pradinis aplankas įrašytas",
       "dblclick": "Dukart spustelėjus failą",
       "dblclickTip": "Dukart spustelėjus aplanką jis visada atsidaro.",

@@ -480,6 +480,8 @@
       "use": "Hantering",
       "start": "Startmapp",
       "startTip": "Den här mappen öppnas i vänster panel när du har loggat in.",
+      "restore": "Återställ senaste sessionen",
+      "restoreTip": "Båda panelerna öppnas med de mappar och flikar där du slutade. När det är avstängt börjar vänster panel i startmappen.",
       "startSaved": "Startmappen har sparats",
       "dblclick": "Dubbelklick på en fil",
       "dblclickTip": "Ett dubbelklick på en mapp öppnar den alltid.",

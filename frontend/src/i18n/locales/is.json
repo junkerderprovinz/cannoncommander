@@ -480,6 +480,8 @@
       "use": "Notkun",
       "start": "Upphafsmappa",
       "startTip": "Þessi mappa opnast í vinstri glugganum eftir innskráningu.",
+      "restore": "Opna síðustu lotu aftur",
+      "restoreTip": "Báðir gluggar opnast með þeim möppum og flipum sem þú skildir við. Ef slökkt er á þessu byrjar vinstri glugginn í upphafsmöppunni.",
       "startSaved": "Upphafsmappa vistuð",
       "dblclick": "Tvísmellt á skrá",
       "dblclickTip": "Tvísmellur á möppu opnar hana alltaf.",

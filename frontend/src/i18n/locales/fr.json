@@ -515,6 +515,8 @@
       "use": "Utilisation",
       "start": "Dossier de départ",
       "startTip": "Ce dossier s'ouvre dans le panneau gauche après la connexion.",
+      "restore": "Rouvrir la dernière session",
+      "restoreTip": "Les deux panneaux s'ouvrent avec les dossiers et onglets où vous les aviez laissés. Désactivé, le panneau gauche démarre dans le dossier de départ.",
       "startSaved": "Dossier de départ enregistré",
       "dblclick": "Double-clic sur un fichier",
       "dblclickTip": "Un double-clic sur un dossier l'ouvre toujours.",

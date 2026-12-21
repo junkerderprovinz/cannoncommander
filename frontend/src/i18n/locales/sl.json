@@ -550,6 +550,8 @@
       "use": "Upravljanje",
       "start": "Začetna mapa",
       "startTip": "Ta mapa se po prijavi odpre v levem oknu.",
+      "restore": "Obnovi zadnjo sejo",
+      "restoreTip": "Obe okni se odpreta z mapami in zavihki, pri katerih ste končali. Če je to izklopljeno, levo okno začne v začetni mapi.",
       "startSaved": "Začetna mapa shranjena",
       "dblclick": "Dvoklik na datoteko",
       "dblclickTip": "Dvoklik na mapo jo vedno odpre.",

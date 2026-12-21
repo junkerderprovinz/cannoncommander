@@ -550,6 +550,8 @@
       "use": "Ovládanie",
       "start": "Úvodný priečinok",
       "startTip": "Tento priečinok sa po prihlásení otvorí v ľavom okne.",
+      "restore": "Obnoviť poslednú reláciu",
+      "restoreTip": "Obe okná sa otvoria s priečinkami a kartami, pri ktorých ste skončili. Keď je to vypnuté, ľavé okno začne v úvodnom priečinku.",
       "startSaved": "Úvodný priečinok uložený",
       "dblclick": "Dvojklik na súbor",
       "dblclickTip": "Dvojklik na priečinok ho vždy otvorí.",

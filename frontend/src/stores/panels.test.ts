@@ -24,7 +24,7 @@ beforeEach(() => {
   setActivePinia(createPinia());
   vi.restoreAllMocks();
   history.replaceState(null, '', '/');
-  Object.assign(prefs, { dual: true, syncBrowse: false, showHidden: false, foldersFirst: true, folderViews: {}, folderGroups: {}, folderTiles: {}, startFolder: '/mnt/user/downloads' });
+  Object.assign(prefs, { dual: true, syncBrowse: false, showHidden: false, foldersFirst: true, folderViews: {}, folderGroups: {}, folderTiles: {}, startFolder: '/mnt/user/downloads', restoreSession: true, session: null });
   toasts.splice(0);
   closed.clear();
   held.clear();
@@ -329,6 +329,47 @@ describe('a folder that is not there', () => {
     await F.open(0, { name: 'editor.desktop', dir: false, shortcut: { kind: 'desktop', target: 'gedit %U', name: 'Texteditor' } });
     expect(launch.mock.calls).toEqual([['/mnt/user/downloads/Wetter.url'], ['/mnt/user/downloads/editor.desktop']]);
     delete actions.launch;
+  });
+});
+
+describe('the last session', () => {
+  const last = { active: 1, panels: [{ cur: 1, tabs: ['/mnt/user/isos', '/mnt/user/filme'] }, { cur: 0, tabs: ['/mnt/user/fotos'] }] };
+  const where = (F: ReturnType<typeof usePanels>) => ({ active: F.active, panels: F.panels.map((p) => ({ cur: p.cur, tabs: p.tabs.map((t) => t.path) })) });
+
+  it('opens both panels with their tabs where the last session left them', async () => {
+    prefs.session = last;
+    const F = await panels();
+    expect(where(F)).toEqual(last);
+    expect(F.T().path).toBe('/mnt/user/fotos');
+  });
+
+  it('keeps where the panels are for the next start', async () => {
+    const F = await panels();
+    await F.go('/mnt/user/filme');
+    F.active = 1;
+    await settle();
+    expect(prefs.session).toEqual(where(F));
+  });
+
+  it('starts in the start folder when restoring is switched off', async () => {
+    Object.assign(prefs, { restoreSession: false, session: last });
+    const F = await panels();
+    expect(F.panels.map((p) => p.tabs.map((t) => t.path))).toEqual([['/mnt/user/downloads'], ['/']]);
+  });
+
+  it('lets a link to a folder win over the last session', async () => {
+    prefs.session = last;
+    history.replaceState(null, '', '/#/mnt/user/downloads');
+    const F = await panels();
+    expect(F.T(0).path).toBe('/mnt/user/downloads');
+    expect(F.active).toBe(0);
+  });
+
+  it('ignores a kept session that does not fit', async () => {
+    prefs.session = { active: 5, panels: [{ cur: 3, tabs: [] }] };
+    const F = await panels();
+    expect(F.T(0).path).toBe('/mnt/user/downloads');
+    expect(F.active).toBe(0);
   });
 });
 

@@ -63,6 +63,7 @@ async function testNote() {
   <Card :title="c('general.use')">
     <FieldRowGroup>
       <FieldRow :label="c('general.start')" :hint="c('general.startTip')"><PathField ref="field" v-model="start" v-bind="pathField('a-start')" @change="save" @picked="save" /></FieldRow>
+      <FieldRow :label="c('general.restore')" :hint="c('general.restoreTip')"><Toggle v-model="P.restoreSession" /></FieldRow>
       <FieldRow :label="c('general.dblclick')" :hint="c('general.dblclickTip')"><Selector v-model="P.dblclick" :items="segItems(DBLCLICK)" size="sm" activation="manual" inline button-height /></FieldRow>
       <DesktopRows v-if="DesktopRows && host.desktop" />
     </FieldRowGroup>

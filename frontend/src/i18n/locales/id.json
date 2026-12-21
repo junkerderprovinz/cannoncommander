@@ -445,6 +445,8 @@
       "use": "Penggunaan",
       "start": "Folder awal",
       "startTip": "Folder ini terbuka di panel kiri setelah Anda masuk.",
+      "restore": "Pulihkan sesi terakhir",
+      "restoreTip": "Kedua panel terbuka dengan folder dan tab tempat Anda berhenti. Jika dimatikan, panel kiri dimulai di folder awal.",
       "startSaved": "Folder awal disimpan",
       "dblclick": "Klik ganda pada berkas",
       "dblclickTip": "Klik ganda pada folder selalu membukanya.",

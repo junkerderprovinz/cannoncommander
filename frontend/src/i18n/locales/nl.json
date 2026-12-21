@@ -480,6 +480,8 @@
       "use": "Bediening",
       "start": "Startmap",
       "startTip": "Deze map opent na het inloggen in het linkerpaneel.",
+      "restore": "Laatste sessie herstellen",
+      "restoreTip": "Beide panelen openen met de mappen en tabbladen waar je gebleven was. Staat dit uit, dan begint het linkerpaneel in de startmap.",
       "startSaved": "Startmap opgeslagen",
       "dblclick": "Dubbelklik op een bestand",
       "dblclickTip": "Een dubbelklik op een map opent die altijd.",

@@ -480,6 +480,8 @@
       "use": "Kasutamine",
       "start": "Algkaust",
       "startTip": "See kaust avaneb pärast sisselogimist vasakus paneelis.",
+      "restore": "Taasta viimane seanss",
+      "restoreTip": "Mõlemad paneelid avanevad kaustade ja vahekaartidega, kus pooleli jäid. Kui see on väljas, alustab vasak paneel algkaustast.",
       "startSaved": "Algkaust salvestatud",
       "dblclick": "Topeltklõps failil",
       "dblclickTip": "Topeltklõps kaustal avab selle alati.",

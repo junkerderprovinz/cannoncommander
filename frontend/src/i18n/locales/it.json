@@ -515,6 +515,8 @@
       "use": "Utilizzo",
       "start": "Cartella iniziale",
       "startTip": "Questa cartella si apre nel pannello sinistro dopo l'accesso.",
+      "restore": "Riapri l'ultima sessione",
+      "restoreTip": "Entrambi i pannelli si aprono con le cartelle e le schede in cui li avevi lasciati. Se è disattivato, il pannello sinistro parte dalla cartella iniziale.",
       "startSaved": "Cartella iniziale salvata",
       "dblclick": "Doppio clic su un file",
       "dblclickTip": "Un doppio clic su una cartella la apre sempre.",

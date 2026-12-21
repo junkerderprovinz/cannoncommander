@@ -515,6 +515,8 @@
       "use": "Manejo",
       "start": "Carpeta de inicio",
       "startTip": "Esta carpeta se abre en el panel izquierdo al iniciar sesión.",
+      "restore": "Restaurar la última sesión",
+      "restoreTip": "Los dos paneles se abren con las carpetas y pestañas donde los dejaste. Si está desactivado, el panel izquierdo empieza en la carpeta de inicio.",
       "startSaved": "Carpeta de inicio guardada",
       "dblclick": "Doble clic en un archivo",
       "dblclickTip": "Un doble clic en una carpeta siempre la abre.",

@@ -480,6 +480,8 @@
       "use": "Manexo",
       "start": "Cartafol inicial",
       "startTip": "Este cartafol ábrese no panel esquerdo despois de iniciar sesión.",
+      "restore": "Restaurar a última sesión",
+      "restoreTip": "Os dous paneis ábrense cos cartafoles e lapelas onde os deixaches. Se está desactivado, o panel esquerdo comeza no cartafol inicial.",
       "startSaved": "Cartafol inicial gardado",
       "dblclick": "Dobre clic nun ficheiro",
       "dblclickTip": "Un dobre clic nun cartafol sempre o abre.",

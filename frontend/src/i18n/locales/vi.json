@@ -445,6 +445,8 @@
       "use": "Thao tác",
       "start": "Thư mục khởi đầu",
       "startTip": "Thư mục này mở trong khung trái sau khi bạn đăng nhập.",
+      "restore": "Khôi phục phiên gần nhất",
+      "restoreTip": "Cả hai khung mở lại với các thư mục và thẻ nơi bạn dừng lại. Khi tắt, khung trái bắt đầu ở thư mục khởi đầu.",
       "startSaved": "Đã lưu thư mục khởi đầu",
       "dblclick": "Nhấp đúp vào tệp",
       "dblclickTip": "Nhấp đúp vào thư mục luôn mở thư mục đó.",
