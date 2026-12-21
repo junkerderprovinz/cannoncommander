@@ -39,18 +39,31 @@ export async function call<T>(path: string, init: RequestInit & { etag?: string 
   if (init.method && init.method !== 'GET' && !/^\/(me|mcp|events|jobs\/settings|unraid\/notify|window)\b/.test(path)) writes.at = Date.now();
   const headers = new Headers(init.headers);
   headers.set('Accept', 'application/json');
-  if (token) headers.set('Authorization', `Bearer ${token}`);
   if (init.etag) headers.set('If-None-Match', init.etag);
   if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
-  const res = await fetch(BASE + path, { ...init, headers });
+  const res = await answer(path, { ...init, headers });
   if (res.status === 304) return { body: null, etag: init.etag };
-  if (!res.ok) {
+  return { body: res.status === 204 ? null : await res.json(), etag: res.headers.get('ETag') ?? undefined };
+}
+
+// file fetches a download the server names itself, such as the diagnostics report.
+export async function file(path: string): Promise<{ blob: Blob; name: string }> {
+  const res = await answer(path, {});
+  const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') ?? '')?.[1] ?? 'download';
+  return { blob: await res.blob(), name };
+}
+
+async function answer(path: string, init: RequestInit): Promise<Response> {
+  const headers = new Headers(init.headers);
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  const res = await fetch(BASE + path, { ...init, headers });
+  if (!res.ok && res.status !== 304) {
     const body = res.headers.get('Content-Type')?.includes('json') ? await res.json().catch(() => undefined) : undefined;
     const retryAfter = Number(res.headers.get('Retry-After')) || undefined;
     if (res.status === 401) signedOut();
     throw new ApiError(res.status, problemOf(res.status, body, retryAfter), retryAfter);
   }
-  return { body: res.status === 204 ? null : await res.json(), etag: res.headers.get('ETag') ?? undefined };
+  return res;
 }
 
 export const q = (params: Record<string, string>) => '?' + new URLSearchParams(params).toString();

@@ -1,6 +1,6 @@
 // The settings pages talk to the server through these calls. Times arrive as ISO strings and leave this file as
 // milliseconds, so the pages compare and format them like every other date.
-import { ApiError, call } from './client';
+import { ApiError, call, file } from './client';
 import { type Share as WireShare, type ShareTargetKind, shareUrl, tools } from './tools';
 
 const q = (params: Record<string, string>) => '?' + new URLSearchParams(params).toString();
@@ -181,6 +181,8 @@ export const admin = {
   testRemote: (r: RemoteInput) => write<RemoteTest>('POST', '/remotes/test', r),
   remoteCatalog: () => get<RemoteCatalog>('/remotes/types' + q({ advanced: 'true' })),
   remoteToken: (type: string, pasted: string) => write<{ token?: string; expiry?: string }>('POST', '/remotes/oauth', { type, token: pasted }),
+  diagnostics: () => file('/admin/diagnostics'),
+  diagnosticsSummary: async () => (await get<{ summary: string }>('/admin/diagnostics/summary')).summary,
   system: async (): Promise<System> => { const s = await get<Wire<System, 'started'>>('/system'); return { ...s, started: ms(s.started)! }; },
   checkUpdate: () => write<UpdateCheck>('POST', '/system/update'),
   modules: () => get<Modules>('/modules'),
