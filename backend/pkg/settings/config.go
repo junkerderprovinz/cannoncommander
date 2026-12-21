@@ -532,6 +532,14 @@ func setupLogging() {
 			log.Println("[ERROR] Failed to set up logger:", err)
 		}
 	}
+	first := Config.Server.Logging[0]
+	levels := first.Levels
+	if os.Getenv("CC_DEVMODE") == "true" {
+		levels = "info|warning|error|debug"
+	}
+	if err := keepInRing(first, levels); err != nil {
+		log.Println("[ERROR] Failed to keep the log for the diagnostics report:", err)
+	}
 }
 
 func loadConfigWithDefaults(configFile string, generate bool) error {

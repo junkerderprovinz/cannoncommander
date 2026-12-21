@@ -1,7 +1,6 @@
-// Where help comes from, and the bug report: a file with the settings and the state of the jobs, without passwords,
-// keys or credentials, to attach to an issue.
+// Where help comes from, and the bug report: the server's diagnostics report, without passwords, keys or credentials,
+// to attach to an issue.
 import { admin, type System } from '@/api/admin';
-import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { c } from '@/features/config/shared';
 
@@ -16,24 +15,16 @@ export function desktopAsset(sys: Pick<System, 'version' | 'release'> | null, fi
   return `${REPO}/releases/download/v${sys.version.replace(/^v/, '')}/cannoncommander-${file}`;
 }
 
-export async function bugReport() {
-  const [sys, sources, remotes, users] = await Promise.allSettled([admin.system(), admin.sources(), admin.remotes(), admin.users()]);
-  const ok = <T>(r: PromiseSettledResult<T>) => (r.status === 'fulfilled' ? r.value : null);
-  const system = ok(sys);
-  const report = {
-    app: system?.version ?? null,
-    prefs: { ...prefs },
-    os: system ? `${system.os}/${system.arch}` : null,
-    sources: ok(sources)?.sources.map((s) => ({ path: s.path, indexed: s.indexed, readOnly: s.readOnly })) ?? null,
-    remotes: ok(remotes)?.remotes.map((r) => ({ type: r.type, mounted: r.mounted, failed: !!r.error })) ?? null,
-    rclone: ok(remotes)?.rclone ?? null,
-    users: ok(users)?.length ?? null,
-  };
-  const today = new Date().toISOString().slice(0, 10);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }));
-  a.download = c('info.bugFile', { date: today });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast(c('info.bugSaved', { name: a.download }));
+export async function bugReport(): Promise<void> {
+  try {
+    const { blob, name } = await admin.diagnostics();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(c('info.bugSaved', { name }));
+  } catch (e) {
+    toast(e instanceof Error && e.message ? e.message : c('info.bugFailed'), 'fault');
+  }
 }

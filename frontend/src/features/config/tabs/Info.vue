@@ -23,6 +23,7 @@ onMounted(() => {
   admin.modules().then((m) => { mods.value = m; if (m.running) follow(); }, () => {});
 });
 
+
 const plain = (v?: string) => v?.replace(/^v/, '') ?? '';
 const open = (url: string) => window.open(url, '_blank', 'noopener');
 

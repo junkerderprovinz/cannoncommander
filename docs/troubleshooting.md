@@ -58,7 +58,9 @@ Most problems come down to a mapping, a permission or a proxy setting. Here are 
 
 ## Report a problem {#report}
 
-1. Open **Settings > Info** and click **Bug report**. It downloads a file with the settings and the state of the jobs, without passwords, keys or credentials.
+1. As an admin, open **Settings > Info** and click **Bug report** on the help card. It downloads a ZIP with the system and its limits, a five second CPU profile, goroutines and memory, the helper programs, the sources and their index, your settings with every secret removed, the jobs and the recent log. Its `manifest.json` lists what was taken out, and `summary.md` at its top says what looks wrong.
 2. [Open an issue](https://github.com/junkerderprovinz/cannoncommander/issues) and attach the file.
+
+The log covers this process since its last start. If the container restarted after the problem, add the lines from `docker logs` too.
 
 Questions are welcome in the [support thread](https://forums.unraid.net/topic/201231-support-junkerderprovinz-cannoncommand/).

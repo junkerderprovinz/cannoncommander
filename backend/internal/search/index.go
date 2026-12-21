@@ -215,8 +215,14 @@ func IndexRoutes(r *v1.Router) {
 }
 
 func (h handlers) indexState(w http.ResponseWriter, r *http.Request) error {
+	return v1.WriteJSON(w, r, http.StatusOK, indexStates{Sources: States(r.Context(), h.deps)})
+}
+
+// States reports the index of every source, for the settings page and the
+// diagnostics report.
+func States(ctx context.Context, d v1.Deps) []IndexState {
 	open := map[string]string{}
-	if m := jobs.For(h.deps); m != nil {
+	if m := jobs.For(d); m != nil {
 		for _, j := range m.List("") {
 			if j.Kind != KindReindex || !j.State.Open() {
 				continue
@@ -227,8 +233,8 @@ func (h handlers) indexState(w http.ResponseWriter, r *http.Request) error {
 			}
 		}
 	}
-	out := indexStates{Sources: []IndexState{}}
-	for _, s := range h.deps.FS.Sources() {
+	out := []IndexState{}
+	for _, s := range d.FS.Sources() {
 		// Disks and pools come from Unraid and have no index to report.
 		if s.Device {
 			continue
@@ -247,12 +253,12 @@ func (h handlers) indexState(w http.ResponseWriter, r *http.Request) error {
 			st.QuickScan, st.FullScan = ix.GetQuickScanTime(), ix.GetFullScanTime()
 			st.Scanning = ix.ActiveScan()
 		}
-		if n, err := meta.Default().Count(r.Context(), s.Mount); err == nil {
+		if n, err := meta.Default().Count(ctx, s.Mount); err == nil {
 			st.Metadata = n
 		}
-		out.Sources = append(out.Sources, st)
+		out = append(out, st)
 	}
-	return v1.WriteJSON(w, r, http.StatusOK, out)
+	return out
 }
 
 func (h handlers) indexRebuild(w http.ResponseWriter, r *http.Request) error {

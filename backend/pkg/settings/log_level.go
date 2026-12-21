@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/gtsteffaniak/go-logger/logger"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/logring"
 )
 
 // LogLevels maps the level the app settings offer to the levels the logger
@@ -47,5 +48,24 @@ func SetLogLevel(level string) error {
 			return err
 		}
 	}
-	return nil
+	return keepInRing(outputs[0], levels)
+}
+
+// keepInRing adds a plain text output that feeds logring.Default, the log
+// the diagnostics report carries.
+func keepInRing(like LogConfig, levels string) error {
+	pattern := like.ApiFilter
+	if pattern == "" {
+		pattern = "^/health|^/favicon.ico|^/static|^/public/static"
+	}
+	return logring.Default.Open(func() error {
+		return logger.EnableCompatibilityMode(logger.JsonConfig{
+			Levels:         levels,
+			ApiLevels:      like.ApiLevels,
+			Output:         "stdout",
+			Utc:            like.Utc,
+			NoColors:       true,
+			ApiPathExclude: pattern,
+		})
+	})
 }
