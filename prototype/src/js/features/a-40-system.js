@@ -194,7 +194,7 @@
 
   function coffeeWin() {
     win({ title: 'Kaffee spendieren',
-      body: `<div class="well a-text"><p>Wirf deinem Ritter eine Münze zu: Das deckt einen Teil der Kosten und hält das Projekt am Leben. Alles, was ich baue, kostet nichts und zeigt keine Werbung.</p><p>Buy Me a Coffee nimmt Karte, PayPal sowie Apple Pay und Google Pay. Ein Konto brauchst du dort nicht.</p></div>`,
+      body: `<div class="well a-text"><p>Wirf deinem Ritter eine Münze zu. Das hilft mir wirklich und hält das Feuer in der Schmiede am Brennen. Alles, was ich baue, kostet nichts und zeigt keine Werbung.</p><p>Buy Me a Coffee nimmt Karte, PayPal sowie Apple Pay und Google Pay. Ein Konto brauchst du dort nicht.</p></div>`,
       foot: [cancel, { label: 'Zu Buy Me a Coffee', g: 'IconCoffee', primary: true, run: () => { window.open('https://buymeacoffee.com/junkerderprovinz', '_blank', 'noopener'); } }] });
   }
 

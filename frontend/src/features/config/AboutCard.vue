@@ -112,7 +112,7 @@ function pick(next: CryptoCoin, on: CryptoNetwork) {
       :coins="offered"
       :coin="coin"
       :network="network"
-      :text="{ title: c('info.cryptoTitle'), appeal: appeal(), intro: c('info.cryptoIntro'), networks: c('info.networks'), copyLabel: c('info.copyAddress'), closeLabel: t('core.close') }"
+      :text="{ title: c('info.cryptoTitle'), appeal: c('info.cryptoAppeal'), intro: c('info.cryptoIntro'), networks: c('info.networks'), copyLabel: c('info.copyAddress'), closeLabel: t('core.close') }"
       @pick="pick"
       @copy="(_, on) => copyText(on.address)"
       @close="close"
