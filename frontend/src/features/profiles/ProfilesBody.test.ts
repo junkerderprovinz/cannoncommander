@@ -16,7 +16,7 @@ describe('the saved layouts', () => {
     const drop = vi.fn();
     app = createApp({ render: () => h(ProfilesBody, { st: { list: [profile], name: '' }, load: () => {}, drop }) });
     app.mount(document.body.appendChild(document.createElement('div')));
-    const button = () => document.querySelector<HTMLButtonElement>('[data-pdel="p1"] button')!;
+    const button = () => document.querySelector<HTMLButtonElement>('button[data-pdel="p1"]')!;
     button().click();
     await nextTick();
     expect(drop).not.toHaveBeenCalled();
