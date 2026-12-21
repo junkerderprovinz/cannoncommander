@@ -26,7 +26,6 @@ import (
 
 func init() {
 	diagCPUWindow = 100 * time.Millisecond
-	diagSummaryWindow = 100 * time.Millisecond
 	jobs.RegisterKind("diagnostics-test", jobs.Kind{Run: func(context.Context, *jobs.Run) error {
 		return errors.New("mount failed: sftp://anna:PLANTED-JOB-PASSWORD@nas.lan:22/backups")
 	}})
@@ -224,8 +223,10 @@ func TestTheReportListsItsMembersInOrder(t *testing.T) {
 			t.Errorf("manifest entry %d: %+v", i, f)
 		}
 	}
-	if !strings.HasPrefix(members["summary.md"], "## CannonCommander diagnostics") {
-		t.Errorf("summary.md: %s", members["summary.md"])
+	for _, want := range []string{"## CannonCommander diagnostics", "### Where the CPU time goes", "### What looks wrong"} {
+		if !strings.Contains(members["summary.md"], want) {
+			t.Errorf("summary.md lacks %q:\n%s", want, members["summary.md"])
+		}
 	}
 }
 
@@ -245,30 +246,13 @@ func TestAReportOfAnotherPackageJoinsTheBundle(t *testing.T) {
 	}
 }
 
-func TestOnlyAdminsGetTheReportOrItsSummary(t *testing.T) {
+func TestOnlyAdminsGetTheReport(t *testing.T) {
 	f := newFixture(t)
-	for _, target := range []string{"/admin/diagnostics", "/admin/diagnostics/summary"} {
-		if code := f.call("anna", http.MethodGet, target, "", nil); code != http.StatusForbidden {
-			t.Errorf("%s as a user: %d", target, code)
-		}
-		if code := f.call("", http.MethodGet, target, "", nil); code != http.StatusUnauthorized {
-			t.Errorf("%s signed out: %d", target, code)
-		}
+	if code := f.call("anna", http.MethodGet, "/admin/diagnostics", "", nil); code != http.StatusForbidden {
+		t.Errorf("as a user: %d", code)
 	}
-}
-
-func TestTheSummaryComesAlone(t *testing.T) {
-	f := newFixture(t)
-	var out struct {
-		Summary string `json:"summary"`
-	}
-	if code := f.call("jdp", http.MethodGet, "/admin/diagnostics/summary", "", &out); code != http.StatusOK {
-		t.Fatalf("summary: %d", code)
-	}
-	for _, want := range []string{"## CannonCommander diagnostics", "### Where the CPU time goes", "### What looks wrong"} {
-		if !strings.Contains(out.Summary, want) {
-			t.Errorf("the summary lacks %q:\n%s", want, out.Summary)
-		}
+	if code := f.call("", http.MethodGet, "/admin/diagnostics", "", nil); code != http.StatusUnauthorized {
+		t.Errorf("signed out: %d", code)
 	}
 }
 

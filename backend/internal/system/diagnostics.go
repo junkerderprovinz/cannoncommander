@@ -14,7 +14,6 @@ import (
 	"sync"
 	"time"
 
-	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/logring"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/version"
 )
@@ -120,13 +119,6 @@ func (s *service) getDiagnostics(w http.ResponseWriter, r *http.Request) error {
 	w.Header().Set("Content-Length", strconv.Itoa(buf.Len()))
 	_, _ = w.Write(buf.Bytes())
 	return nil
-}
-
-// getDiagnosticsSummary answers with summary.md alone, over a shorter CPU
-// window, for the copy button beside the download.
-func (s *service) getDiagnosticsSummary(w http.ResponseWriter, r *http.Request) error {
-	f := s.gatherFacts(r.Context(), diagSummaryWindow)
-	return v1.WriteJSON(w, r, http.StatusOK, map[string]string{"summary": f.summaryText()})
 }
 
 // buildDiagnostics assembles the members. A read that fails becomes the

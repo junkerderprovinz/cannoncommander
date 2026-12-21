@@ -17,13 +17,8 @@ import (
 	"time"
 )
 
-// diagCPUWindow is how long the report profiles the server, and
-// diagSummaryWindow how long the summary alone does: a copy button has to
-// answer while the browser still counts the click.
-var (
-	diagCPUWindow     = 5 * time.Second
-	diagSummaryWindow = 2 * time.Second
-)
+// diagCPUWindow is how long the report profiles the server.
+var diagCPUWindow = 5 * time.Second
 
 // The kernel's files, fixed so the tests of other systems read nothing.
 const (

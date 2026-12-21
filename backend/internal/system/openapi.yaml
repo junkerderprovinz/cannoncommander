@@ -368,27 +368,6 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
-  /admin/diagnostics/summary:
-    get:
-      operationId: diagnosticsSummary
-      summary: The short summary of the diagnostics report
-      description: The text of summary.md, to paste into a GitHub issue.
-      x-access: admin
-      responses:
-        "200":
-          description: The summary.
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [summary]
-                properties:
-                  summary:
-                    type: string
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/Forbidden"
 components:
   schemas:
     UpdateCheck:

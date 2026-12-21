@@ -182,7 +182,6 @@ export const admin = {
   remoteCatalog: () => get<RemoteCatalog>('/remotes/types' + q({ advanced: 'true' })),
   remoteToken: (type: string, pasted: string) => write<{ token?: string; expiry?: string }>('POST', '/remotes/oauth', { type, token: pasted }),
   diagnostics: () => file('/admin/diagnostics'),
-  diagnosticsSummary: async () => (await get<{ summary: string }>('/admin/diagnostics/summary')).summary,
   system: async (): Promise<System> => { const s = await get<Wire<System, 'started'>>('/system'); return { ...s, started: ms(s.started)! }; },
   checkUpdate: () => write<UpdateCheck>('POST', '/system/update'),
   modules: () => get<Modules>('/modules'),

@@ -23,15 +23,6 @@ onMounted(() => {
   admin.modules().then((m) => { mods.value = m; if (m.running) follow(); }, () => {});
 });
 
-// The card's sub line says the summary is on the clipboard for a moment after the press.
-const copied = ref(false);
-let copiedTimer: ReturnType<typeof setTimeout> | undefined;
-async function report() {
-  if (!(await bugReport())) return;
-  copied.value = true;
-  clearTimeout(copiedTimer);
-  copiedTimer = setTimeout(() => { copied.value = false; }, 1800);
-}
 
 const plain = (v?: string) => v?.replace(/^v/, '') ?? '';
 const open = (url: string) => window.open(url, '_blank', 'noopener');
@@ -96,7 +87,7 @@ async function fetchModules() {
   mods.value = got;
   follow();
 }
-onUnmounted(() => { window.clearTimeout(poll); clearTimeout(copiedTimer); });
+onUnmounted(() => window.clearTimeout(poll));
 
 // What a helper's row says beside its number, and the one thing to do about a missing one.
 function helper(name: string, tool: Tool | undefined, hint: string, where: Pick<ComponentRow, 'repoUrl' | 'releasePage'>): ComponentRow {
@@ -147,7 +138,7 @@ const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
   <InfoHelpCard
     :text="{
       title: c('info.help'), hint: c('info.helpHint'), report: c('info.helpText'), repoButton: 'GitHub', discordButton: 'Discord',
-      mailButton: '', mailSubject: '', manual: c('info.docs'), manualSub: c('info.open'), bugReport: c('info.bug'), bugReportSub: copied ? c('info.summaryCopied') : c('info.download'),
+      mailButton: '', mailSubject: '', manual: c('info.docs'), manualSub: c('info.open'), bugReport: c('info.bug'), bugReportSub: c('info.download'),
     }"
     :repo-url="REPO"
     :repo-glyph="glyphComponent('IconGithub')"
@@ -155,7 +146,7 @@ const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
     :discord-glyph="glyphComponent('IconDiscord')"
     :manual-url="DOCS"
     :manual-glyph="glyphComponent('IconManual')"
-    :on-bug-report="report"
+    :on-bug-report="bugReport"
     :bug-glyph="glyphComponent('IconDiagnostics')"
     :open-url="reach"
   />
