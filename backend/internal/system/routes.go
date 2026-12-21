@@ -60,6 +60,8 @@ func bind(r *v1.Router, s *service) {
 	r.Handle("GET /admin/app/export", s.getExport)
 	r.Handle("POST /admin/app/export", s.postExport)
 	r.Handle("POST /admin/app/import", s.postImport)
+	r.Handle("GET /admin/diagnostics", s.getDiagnostics)
+	r.Handle("GET /admin/diagnostics/summary", s.getDiagnosticsSummary)
 }
 
 func (s *service) getSystem(w http.ResponseWriter, r *http.Request) error {

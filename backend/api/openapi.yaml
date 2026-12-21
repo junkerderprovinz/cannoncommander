@@ -5353,6 +5353,51 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
       tags: [system]
+  /admin/diagnostics:
+    get:
+      operationId: diagnosticsGet
+      summary: Download the diagnostics report
+      description: |
+        A ZIP for a bug report: a summary, the system and process, a CPU
+        profile, goroutines, the heap, the tools, the state, the settings
+        without secrets, the jobs and the recent log. manifest.json says what
+        each member holds and what was removed.
+      x-access: admin
+      responses:
+        "200":
+          description: The report.
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      tags: [system]
+  /admin/diagnostics/summary:
+    get:
+      operationId: diagnosticsSummary
+      summary: The short summary of the diagnostics report
+      description: The text of summary.md, to paste into a GitHub issue.
+      x-access: admin
+      responses:
+        "200":
+          description: The summary.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [summary]
+                properties:
+                  summary:
+                    type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      tags: [system]
   /terminal:
     get:
       operationId: terminalOpen
