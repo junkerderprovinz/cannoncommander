@@ -515,6 +515,8 @@
       "use": "Utilizare",
       "start": "Dosar de pornire",
       "startTip": "Acest dosar se deschide în panoul stâng după autentificare.",
+      "restore": "Restabilește ultima sesiune",
+      "restoreTip": "Ambele panouri se deschid cu dosarele și filele la care ai rămas. Când este oprit, panoul stâng pornește din dosarul de pornire.",
       "startSaved": "Dosarul de pornire a fost salvat",
       "dblclick": "Dublu clic pe un fișier",
       "dblclickTip": "Un dublu clic pe un dosar îl deschide întotdeauna.",

@@ -480,6 +480,8 @@
       "use": "Käyttö",
       "start": "Aloituskansio",
       "startTip": "Tämä kansio avautuu vasempaan paneeliin kirjautumisen jälkeen.",
+      "restore": "Palauta viimeisin istunto",
+      "restoreTip": "Molemmat paneelit avautuvat niihin kansioihin ja välilehtiin, joihin jäit. Kun tämä on pois päältä, vasen paneeli aloittaa aloituskansiosta.",
       "startSaved": "Aloituskansio tallennettu",
       "dblclick": "Tiedoston kaksoisnapsautus",
       "dblclickTip": "Kansion kaksoisnapsautus avaa sen aina.",

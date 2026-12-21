@@ -480,6 +480,8 @@
       "use": "Kezelés",
       "start": "Kezdőmappa",
       "startTip": "Ez a mappa nyílik meg a bal ablakban belépés után.",
+      "restore": "Utolsó munkamenet visszaállítása",
+      "restoreTip": "Mindkét ablak azokkal a mappákkal és lapokkal nyílik meg, ahol abbahagytad. Ha ki van kapcsolva, a bal ablak a kezdőmappában indul.",
       "startSaved": "Kezdőmappa mentve",
       "dblclick": "Dupla kattintás egy fájlon",
       "dblclickTip": "Mappán a dupla kattintás mindig megnyitja azt.",

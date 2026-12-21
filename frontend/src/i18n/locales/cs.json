@@ -550,6 +550,8 @@
       "use": "Ovládání",
       "start": "Výchozí složka",
       "startTip": "Tato složka se po přihlášení otevře v levém okně.",
+      "restore": "Obnovit poslední relaci",
+      "restoreTip": "Obě okna se otevřou se složkami a kartami, u kterých jste skončili. Když je to vypnuté, levé okno začne ve výchozí složce.",
       "startSaved": "Výchozí složka uložena",
       "dblclick": "Dvojklik na soubor",
       "dblclickTip": "Dvojklik na složku ji vždy otevře.",

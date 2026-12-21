@@ -480,6 +480,8 @@
       "use": "Erabilera",
       "start": "Hasierako karpeta",
       "startTip": "Karpeta hau ezkerreko panelean irekitzen da saioa hasi ondoren.",
+      "restore": "Leheneratu azken saioa",
+      "restoreTip": "Bi panelak utzi zenituen karpeta eta fitxekin irekitzen dira. Desaktibatuta badago, ezkerreko panela hasierako karpetan hasten da.",
       "startSaved": "Hasierako karpeta gordeta",
       "dblclick": "Klik bikoitza fitxategi batean",
       "dblclickTip": "Karpeta batean klik bikoitza eginez gero, beti irekitzen da.",

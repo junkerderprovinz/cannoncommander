@@ -515,6 +515,8 @@
       "use": "Rukovanje",
       "start": "Početna mapa",
       "startTip": "Ova se mapa otvara u lijevom panelu nakon prijave.",
+      "restore": "Vrati posljednju sesiju",
+      "restoreTip": "Oba panela otvaraju se s mapama i karticama na kojima ste stali. Kad je ovo isključeno, lijevi panel počinje u početnoj mapi.",
       "startSaved": "Početna mapa je spremljena",
       "dblclick": "Dvostruki klik na datoteku",
       "dblclickTip": "Dvostruki klik na mapu uvijek je otvara.",
