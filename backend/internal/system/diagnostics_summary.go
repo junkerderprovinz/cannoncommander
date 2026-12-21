@@ -23,8 +23,8 @@ const (
 // summaryTopCount is how many of the busiest functions the summary lists.
 const summaryTopCount = 10
 
-// diagFacts is what the summary and the parts after it are written from,
-// gathered once.
+// diagFacts is what the summary is written from, gathered once for the
+// report and its members alike.
 type diagFacts struct {
 	cpu     cpuReading
 	system  diagSystem
@@ -46,8 +46,8 @@ func (s *service) gatherFacts(ctx context.Context, window time.Duration) diagFac
 	return f
 }
 
-// summaryText opens the bug report: what looks wrong, short enough to read
-// in the issue before anybody unfolds a part.
+// summaryText is summary.md: what a person pastes into the issue, short
+// enough to read there and plain enough to need no file.
 func (f diagFacts) summaryText() string {
 	var b strings.Builder
 	line := func(format string, a ...any) { fmt.Fprintf(&b, "- "+format+"\n", a...) }
