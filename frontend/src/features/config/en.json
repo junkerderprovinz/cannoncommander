@@ -41,7 +41,7 @@
     "quiet": "Quiet notifications", "quietTip": "Only shows errors and notes you can act on. Routine messages such as “Copied” stay away.",
     "order": "Order of the settings pages", "orderTip": "Drag the tiles on the left to another place with the mouse.", "notices": "Notices", "noticesTip": "You can close a notice in a card with its cross. The button here brings them all back.", "reset": "Reset", "orderReset": "Order reset",
     "labels": "Labels", "buttons": "Buttons", "buttonsTip": "How much of a control is shown: its words, its symbol or both. Reactive shows only the symbol and brings in the words as soon as you point at it.",
-    "sidebar": "Sidebar", "tabs": "Tabs", "tabsTip": "The settings tiles and every selector.", "bottombar": "Bottom bar", "bottombarTip": "Only on the phone.",
+    "sidebar": "Sidebar", "tabs": "Tabs", "tabsTip": "The settings tiles and every selector.",
     "text": "Text", "textGlyph": "Text and symbol", "glyph": "Symbol", "reactive": "Reactive",
     "colours": "Colours", "accent": "Accent colour", "accentDimTip": "Rainbow mode is on. Turn it off to pick an accent colour again.",
     "rainbow": "Rainbow mode", "rainbowTip": "Every row in a list gets a colour of its own from a fixed set of eight, instead of everything wearing the same accent. Long lists become easier to tell apart at a glance.",

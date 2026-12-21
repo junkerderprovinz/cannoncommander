@@ -248,11 +248,6 @@ body { background: var(--stone-ground); color: var(--stone-text); font-family: v
 :root[data-rainbow] :is(#shortcuts, #tree, .list) > :nth-child(8n+8) { --accent-glyph: #FF7EB6; }
 @keyframes cc-hue { to { filter: hue-rotate(360deg); } }
 
-/* The phone's bottom bar shows its words, its glyphs or both, as its own label axis says. */
-:root[data-labels-bottombar="text"] .bottombar button > svg { display: none; }
-:root:is([data-labels-bottombar="glyph"], [data-labels-bottombar="reactive"]) .bottombar button > span { display: none; }
-:root[data-labels-bottombar="reactive"] .bottombar button[aria-current="page"] > span { display: inline; }
-
 .bottombar { display: none; }
 @media (max-width: 1100px) { .app.dual .panels { grid-template-columns: 1fr; } .app.dual .panel:not(.active) { display: none; } .panels.paned, .app.dual .panels.paned { grid-template-columns: 1fr minmax(14rem, 18rem); } }
 @media (max-width: 760px) { .sidepane { display: none; } .panels.paned, .app.dual .panels.paned { grid-template-columns: 1fr; } }
@@ -266,7 +261,7 @@ body { background: var(--stone-ground); color: var(--stone-text); font-family: v
   .app:not(.side-open) .side { display: none; }
   .head-layout, .head .hback { display: none; }
   .bottombar { display: flex; height: 3rem; padding: 3px; gap: 3px; }
-  .bottombar button { flex: 1; min-width: 0; border-radius: var(--radius-control); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--stone-text-sub); }
+  .bottombar button { flex: 1; min-width: 0; border-radius: var(--radius-control); display: flex; align-items: center; justify-content: center; color: var(--stone-text-sub); }
   .bottombar button svg { width: 1.15rem; height: 1.15rem; }
   .bottombar button[aria-current="page"] { background: var(--accent); color: var(--accent-contrast); }
   .fkeys { display: none !important; }

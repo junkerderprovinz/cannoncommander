@@ -41,7 +41,7 @@
     "quiet": "Leise Benachrichtigungen", "quietTip": "Zeigt nur noch Fehler und Hinweise, bei denen du etwas tun kannst. Routinemeldungen wie „Kopiert“ bleiben weg.",
     "order": "Reihenfolge der Einstellungsseiten", "orderTip": "Die Kacheln links lassen sich mit der Maus an eine andere Stelle ziehen.", "notices": "Hinweise", "noticesTip": "Einen Hinweis in einer Karte blendest du mit seinem Kreuz aus. Hier holst du sie alle zurück.", "reset": "Zurücksetzen", "orderReset": "Reihenfolge zurückgesetzt",
     "labels": "Beschriftungen", "buttons": "Buttons", "buttonsTip": "Wie viel von einem Bedienelement gezeigt wird: seine Wörter, sein Symbol oder beides. Reaktiv zeigt nur das Symbol und blendet die Wörter ein, sobald du darauf zeigst.",
-    "sidebar": "Seitenleiste", "tabs": "Tabs", "tabsTip": "Die Kacheln der Einstellungen und alle Wähler.", "bottombar": "Untere Leiste", "bottombarTip": "Nur auf dem Handy.",
+    "sidebar": "Seitenleiste", "tabs": "Tabs", "tabsTip": "Die Kacheln der Einstellungen und alle Wähler.",
     "text": "Text", "textGlyph": "Text und Symbol", "glyph": "Symbol", "reactive": "Reaktiv",
     "colours": "Farben", "accent": "Akzentfarbe", "accentDimTip": "Der Regenbogen-Modus ist an. Schalte ihn aus, um wieder eine Akzentfarbe zu wählen.",
     "rainbow": "Regenbogen-Modus", "rainbowTip": "Jede Zeile in einer Liste bekommt eine eigene Farbe aus einer festen Auswahl von acht, statt dass alles dieselbe Akzentfarbe hat. Das macht lange Listen auf einen Blick leichter unterscheidbar.",

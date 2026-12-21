@@ -1,6 +1,6 @@
 // Settings per user. The copy in localStorage paints the first frame right; the server's copy follows and wins.
 import {
-  applyAccent, applyDisco, applyGlyphs, applyLayout, applyLight, applyMotion, applyRainbow, applyShape, applyTone, applyToneStrength, BOTTOM_BAR_AXIS,
+  applyAccent, applyDisco, applyGlyphs, applyLayout, applyLight, applyMotion, applyRainbow, applyShape, applyTone, applyToneStrength,
   DEFAULT_ACCENT, DEFAULT_GLYPHS, DEFAULT_LABEL_MODE, DEFAULT_LAYOUT, DEFAULT_LIGHT, DEFAULT_TONE_STRENGTH, labelModeChanged, RAINBOW, setLabelMode,
 } from '@glimstone/core';
 import { reactive } from 'vue';
@@ -11,7 +11,7 @@ export const PREFS_KEY = 'cannoncommander-prefs';
 export const DEFAULT_PREFS = {
   theme: 'system', accent: DEFAULT_ACCENT, tone: '', toneStrength: DEFAULT_TONE_STRENGTH as string, shape: 'round', motion: 'subtle', light: DEFAULT_LIGHT as string, glyphs: DEFAULT_GLYPHS as string, layout: DEFAULT_LAYOUT as string,
   quietToasts: false,
-  labelsButtons: DEFAULT_LABEL_MODE, labelsSidebar: DEFAULT_LABEL_MODE, labelsTabs: DEFAULT_LABEL_MODE, labelsBottombar: DEFAULT_LABEL_MODE,
+  labelsButtons: DEFAULT_LABEL_MODE, labelsSidebar: DEFAULT_LABEL_MODE, labelsTabs: DEFAULT_LABEL_MODE,
   rainbow: false, reactive: false, rotate: false, rotateSeed: 0, disco: false, tabOrder: [] as string[],
   palette: [...RAINBOW], jobMode: 'serial', newsSeen: [] as string[],
   speedCap: 0, parityWait: true, notifyDone: false, notifyUnraid: false, notifyAfter: 60,
@@ -32,7 +32,7 @@ export function migratePrefs(saved: Record<string, unknown>) {
     delete saved.colorMode;
   }
   if (saved.labels) {
-    for (const a of ['Buttons', 'Sidebar', 'Tabs', 'Bottombar']) saved['labels' + a] ??= saved.labels;
+    for (const a of ['Buttons', 'Sidebar', 'Tabs']) saved['labels' + a] ??= saved.labels;
     delete saved.labels;
   }
   return saved;
@@ -81,7 +81,6 @@ export function applyPrefs(r: HTMLElement = document.documentElement) {
   setLabelMode('buttons', prefs.labelsButtons);
   setLabelMode('sidebar', prefs.labelsSidebar);
   setLabelMode('tabs', prefs.labelsTabs);
-  setLabelMode(BOTTOM_BAR_AXIS, prefs.labelsBottombar);
   labelModeChanged();
   // Reactive is a way of showing the rainbow, so it does nothing without it, and rotation shifts the palette instead of spinning it.
   applyRainbow({ on: prefs.rainbow, reactive: prefs.reactive, rotate: prefs.rotate, seed: prefs.rotateSeed, palette: prefs.palette });

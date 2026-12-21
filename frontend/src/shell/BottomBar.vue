@@ -11,6 +11,6 @@ const pick = (id: string) => (id === 'files' || id === 'settings' ? go(id) : run
 
 <template>
   <nav class="bottombar glim-card">
-    <button v-for="[id, glyph] in TABS" :key="id" :data-bottom="id" :aria-current="view.id === id ? 'page' : undefined" @click="pick(id)"><G :n="glyph" /><span>{{ t(`bottom.${id}`) }}</span></button>
+    <button v-for="[id, glyph] in TABS" :key="id" :data-bottom="id" :aria-current="view.id === id ? 'page' : undefined" :aria-label="t(`bottom.${id}`)" @click="pick(id)"><G :n="glyph" /></button>
   </nav>
 </template>

@@ -617,8 +617,6 @@
       "sidebar": "Barra lateral",
       "tabs": "Pestañas",
       "tabsTip": "Los mosaicos de los ajustes y todos los selectores.",
-      "bottombar": "Barra inferior",
-      "bottombarTip": "Solo en el móvil.",
       "text": "Texto",
       "textGlyph": "Texto e icono",
       "glyph": "Icono",

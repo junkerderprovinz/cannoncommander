@@ -581,8 +581,6 @@
       "sidebar": "Sidepanel",
       "tabs": "Faner",
       "tabsTip": "Indstillingernes felter og alle vælgere.",
-      "bottombar": "Nederste bjælke",
-      "bottombarTip": "Kun på mobilen.",
       "text": "Tekst",
       "textGlyph": "Tekst og symbol",
       "glyph": "Symbol",

@@ -581,8 +581,6 @@
       "sidebar": "Barra lateral",
       "tabs": "Pestanas",
       "tabsTip": "As tellas dos axustes e todos os selectores.",
-      "bottombar": "Barra inferior",
-      "bottombarTip": "Só no móbil.",
       "text": "Texto",
       "textGlyph": "Texto e icona",
       "glyph": "Icona",

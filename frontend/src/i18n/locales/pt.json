@@ -617,8 +617,6 @@
       "sidebar": "Barra lateral",
       "tabs": "Separadores",
       "tabsTip": "Os mosaicos das definições e todos os seletores.",
-      "bottombar": "Barra inferior",
-      "bottombarTip": "Só no telemóvel.",
       "text": "Texto",
       "textGlyph": "Texto e ícone",
       "glyph": "Ícone",

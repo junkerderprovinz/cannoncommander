@@ -107,7 +107,6 @@ function resetOrder() {
     <FieldRow :label="c('look.buttons')" :hint="c('look.buttonsTip')"><Selector v-model="P.labelsButtons" :items="segItems(labelModes)" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('look.sidebar')"><Selector v-model="P.labelsSidebar" :items="segItems(labelModes)" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow :label="c('look.tabs')" :hint="c('look.tabsTip')"><Selector v-model="P.labelsTabs" :items="segItems(labelModes)" size="sm" activation="manual" inline button-height /></FieldRow>
-    <FieldRow :label="c('look.bottombar')" :hint="c('look.bottombarTip')"><Selector v-model="P.labelsBottombar" :items="segItems(labelModes)" size="sm" activation="manual" inline button-height /></FieldRow>
   </Card>
   <Card :title="c('look.colours')">
     <!-- While the rainbow owns the colours the accent row stays visible but dimmed, and its bubble says how to get it back. -->

@@ -617,8 +617,6 @@
       "sidebar": "Barra lateral",
       "tabs": "Pestanyes",
       "tabsTip": "Les rajoles de la configuració i tots els selectors.",
-      "bottombar": "Barra inferior",
-      "bottombarTip": "Només al mòbil.",
       "text": "Text",
       "textGlyph": "Text i icona",
       "glyph": "Icona",
