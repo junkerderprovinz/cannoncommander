@@ -89,7 +89,7 @@ func (r *Resolver) check(u *users.User, p string, perm Perm, carried bool) (Loca
 	if !within(loc.Index, scope) {
 		return Location{}, ErrForbidden
 	}
-	if perm&writePerms != 0 && (loc.Source.ReadOnly || loc.InArchive()) {
+	if perm&writePerms != 0 && (loc.Source.ReadOnly || loc.InArchive() || r.isHeld(loc.Path)) {
 		return Location{}, ErrReadOnly
 	}
 	if !holds(granted(u, loc.Source), perm) {
@@ -240,7 +240,7 @@ func (r *Resolver) Whole(ctx context.Context, u *users.User, loc Location, perm 
 	if err != nil {
 		return err
 	}
-	if r.holdsClosed(top.Path) {
+	if r.holdsClosed(top.Path) || perm&writePerms != 0 && r.holdsHeld(top.Path) {
 		return ErrProtected
 	}
 	if r.rules == nil {
@@ -253,10 +253,10 @@ func (r *Resolver) Whole(ctx context.Context, u *users.User, loc Location, perm 
 }
 
 // Unruled reports whether everything below p may go along for u without a
-// look at each entry: no rule could hide or freeze anything there and no
-// folder of the app's own lies inside. carried asks as Carry does.
+// look at each entry: no rule could hide or freeze anything there and nothing
+// of the app's own lies inside. carried asks as Carry does.
 func (r *Resolver) Unruled(u *users.User, p string, carried bool) bool {
-	if r.holdsClosed(p) {
+	if r.holdsClosed(p) || r.holdsHeld(p) {
 		return false
 	}
 	if r.rules == nil {
@@ -286,7 +286,7 @@ func (r *Resolver) Carry(ctx context.Context, u *users.User, loc Location, perm 
 	if err != nil {
 		return err
 	}
-	if r.holdsClosed(top.Path) {
+	if r.holdsClosed(top.Path) || perm&writePerms != 0 && r.holdsHeld(top.Path) {
 		return ErrProtected
 	}
 	if !b.CarryBelow(u, top.Path) {

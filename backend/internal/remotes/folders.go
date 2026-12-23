@@ -31,8 +31,8 @@ var (
 	unionMode = regexp.MustCompile(`:(ro|nc|writeback)$`)
 )
 
-// checkFolder refuses a remote that opens the app's own data, which the file
-// manager keeps from everybody by its path and would hand out below the mount
+// checkFolder refuses a remote that opens the app's own data or programs, which
+// the file manager protects by their path and would hand out below the mount
 // folder. A saved remote may keep the folder it opens already.
 func (s *Service) checkFolder(ctx context.Context, r, was row, set, stored map[string]string) error {
 	changed := slices.ContainsFunc(wrapping, func(k string) bool {
@@ -48,6 +48,9 @@ func (s *Service) checkFolder(ctx context.Context, r, was row, set, stored map[s
 	for _, dir := range s.folders(ctx, r.Type, r.Path, params, 0) {
 		if s.fs.HoldsData(dir, s.cfg.Dir) {
 			return v1.Errorf(http.StatusBadRequest, dir+" holds CannonCommander's own data, so a remote cannot open it")
+		}
+		if s.fs.HoldsPrograms(dir) {
+			return v1.Errorf(http.StatusBadRequest, dir+" holds programs CannonCommander runs, so a remote cannot open it")
 		}
 	}
 	return nil

@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -321,6 +322,47 @@ func TestASourceInTheDataFolderIsRefused(t *testing.T) {
 	}
 	if code := f.call("jdp", "PUT", "/admin/sources", `{"sources":`+list(data, filepath.Join(data, "rclone"))+`}`, nil); code != 400 {
 		t.Errorf("adding another folder of the data: %d, want 400", code)
+	}
+}
+
+func TestASourceOnTheProgramsIsRefused(t *testing.T) {
+	f := newFixture(t)
+	base := filepath.Dir(f.share)
+	bin := filepath.Join(base, "usr", "bin")
+	if err := os.MkdirAll(bin, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	f.svc.deps.FS = f.svc.deps.FS.WithPrograms(nil, []string{filepath.Join(base, "usr")})
+	body := func(p string) string { return `{"sources":[{"name":"S","path":"` + js(p) + `","exclude":[]}]}` }
+	for _, p := range []string{bin, filepath.Dir(bin)} {
+		if code := f.call("jdp", "PUT", "/admin/sources", body(p), nil); code != 400 {
+			t.Errorf("saving %s: %d, want 400", p, code)
+		}
+	}
+	if code := f.call("jdp", "PUT", "/admin/sources", body(base), nil); code != 200 {
+		t.Errorf("a source above the programs: %d", code)
+	}
+	if err := settings.WriteStoredSources(f.svc.sourcesFile(), []settings.StoredSource{{Name: "S", Path: bin}}); err != nil {
+		t.Fatal(err)
+	}
+	if code := f.call("jdp", "PUT", "/admin/sources", body(bin), nil); code != 200 {
+		t.Errorf("a source saved earlier: %d", code)
+	}
+}
+
+func TestOnlyTheImageClosesWholeFolders(t *testing.T) {
+	if got := imageFolders("/home/anna/Downloads/cannoncommander"); got != nil {
+		t.Errorf("a program in a home folder closes %q", got)
+	}
+	if got := imageFolders("/app/cannoncommander"); !slices.Contains(got, "/usr") || !slices.Contains(got, "/app") {
+		t.Errorf("the image closes %q", got)
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if files, _ := Programs(); !slices.Contains(files, exe) {
+		t.Errorf("the server's own program is missing from %q", files)
 	}
 }
 

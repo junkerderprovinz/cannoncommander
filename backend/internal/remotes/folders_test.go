@@ -133,3 +133,30 @@ func TestImportLeavesOutARemoteOnTheDataFolder(t *testing.T) {
 		t.Fatalf("notes %q %v", notes, err)
 	}
 }
+
+func TestARemoteOnTheProgramsIsRefused(t *testing.T) {
+	f, base := newDataFixture(t)
+	for _, name := range []string{"/tools/rclone", "/docs/a.txt"} {
+		if err := os.MkdirAll(filepath.Dir(base+name), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(base+name, nil, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.s.fs = f.s.fs.WithPrograms([]string{base + "/tools/rclone"}, nil)
+	for name, in := range map[string]Input{
+		"local":  {Name: "new", Type: "local", Path: ptr(base + "/tools")},
+		"inline": {Name: "new", Type: "alias", Params: map[string]string{"remote": ":local:" + base + "/tools"}},
+	} {
+		if code := f.call("jdp", "POST", "/remotes", in, nil); code != 400 {
+			t.Errorf("%s: created with %d", name, code)
+		}
+		if code := f.call("jdp", "POST", "/remotes/test", in, nil); code != 400 {
+			t.Errorf("%s: tested with %d", name, code)
+		}
+	}
+	if code := f.call("jdp", "POST", "/remotes", Input{Name: "docs", Type: "local", Path: ptr(base + "/docs")}, nil); code != 201 {
+		t.Errorf("a folder without a program: %d", code)
+	}
+}

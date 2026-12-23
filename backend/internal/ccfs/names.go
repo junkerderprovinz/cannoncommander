@@ -59,6 +59,7 @@ func (r *Resolver) WithDataFolder(dir string) *Resolver {
 		logger.Warningf("source %s is left out: %s holds CannonCommander's own data", s.Name, s.Root)
 		return true
 	})
+	next.linked = linkedRoots(next.configured)
 	next.marked = nil
 	next = *next.laidOut()
 	for _, s := range next.sources {
@@ -72,9 +73,6 @@ func (r *Resolver) WithDataFolder(dir string) *Resolver {
 		for _, rel := range markedFolders(s.Root) {
 			next.marked = append(next.marked, path.Join(s.Mount, rel))
 		}
-		if root, err := followed(s.Root); err == nil {
-			next.marked = append(next.marked, placesIn(s.Mount, root, next.data)...)
-		}
 	}
 	next.close()
 	return r.withSet(&next)
@@ -82,29 +80,18 @@ func (r *Resolver) WithDataFolder(dir string) *Resolver {
 
 // close finds the closed paths: the marked ones, those where a source holds the
 // data, and those of them that lie in the user shares or on a disk or pool also
-// on all the others.
+// on all the others. It places the programs in the same way.
 func (s *sourceSet) close() {
-	paths := slices.Clone(s.marked)
-	for _, src := range s.sources {
-		paths = append(paths, placesIn(src.Mount, src.Root, s.data)...)
+	files := s.placesOf(s.held.files)
+	s.heldAt = held{
+		files:   append(files, s.onEveryVolume(files)...),
+		folders: s.placesOf(s.held.folders),
+		mapped:  s.placesOf(s.held.mapped),
 	}
+	paths := append(s.placesOf(s.data), s.marked...)
 	s.closed = append(paths, s.onEveryVolume(paths)...)
 	slices.Sort(s.closed)
 	s.closed = slices.Compact(s.closed)
-}
-
-// placesIn returns the API paths of those folders in data that lie in root, the
-// folder on disk that shows up at mount. A root inside one is closed as a whole.
-func placesIn(mount, root string, data []string) []string {
-	var out []string
-	for _, d := range data {
-		if inside(d, root) {
-			out = append(out, mount)
-		} else if rel, err := filepath.Rel(root, d); err == nil && inside(root, d) {
-			out = append(out, path.Join(mount, filepath.ToSlash(rel)))
-		}
-	}
-	return out
 }
 
 // onEveryVolume returns the paths in the user shares and on each disk and pool

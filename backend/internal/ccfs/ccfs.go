@@ -103,6 +103,11 @@ type sourceSet struct {
 	data   []string
 	marked []string
 	closed []string
+	// held are the programs of the server on disk, heldAt the API paths where
+	// they show up.
+	held, heldAt held
+	// linked are the folders the links among the configured roots lead to.
+	linked map[string]string
 }
 
 func (r *Resolver) current() *sourceSet { return r.set.Load() }

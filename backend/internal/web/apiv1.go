@@ -61,6 +61,7 @@ func mountAPIv1(ctx context.Context, router *http.ServeMux) (func(http.Handler) 
 	if dbPath := settings.Config.Server.DatabaseV2.Path; dbPath != "" {
 		resolver = resolver.WithDataFolder(filepath.Dir(dbPath))
 	}
+	resolver = resolver.WithPrograms(system.Programs())
 	resolver = places.Follow(resolver, eventHub)
 	index := fsindex.Scanned()
 	deps := v1.Deps{FS: resolver, Hub: eventHub, DB: db, Index: index, Users: currentUser}
