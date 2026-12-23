@@ -389,7 +389,7 @@ button.psep:hover { background: var(--hover); color: var(--stone-text); }
 /* Tool windows: one quiet sentence of what goes where, the target below it. */
 .xwin .glim-window-body { gap: .95rem; }
 .xsheet { display: flex; align-items: center; gap: .85rem; min-width: 0; padding-block: .15rem .1rem; }
-.xsheet-tile { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--radius-card); background: var(--accent-soft); color: var(--accent-ink); }
+.xsheet-tile { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--radius-card); background: var(--accent-soft); color: var(--accent-glyph); }
 .xsheet-tile svg { width: 1.2rem; height: 1.2rem; }
 .xsheet-say { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
 .xsheet-say b { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
