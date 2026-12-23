@@ -3,12 +3,10 @@ package remotes
 import (
 	"context"
 	"encoding/csv"
-	"maps"
 	"net/http"
 	"path"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
@@ -33,19 +31,9 @@ var (
 
 // checkFolder refuses a remote that opens the app's own data or programs, which
 // the file manager protects by their path and would hand out below the mount
-// folder. A saved remote may keep the folder it opens already.
-func (s *Service) checkFolder(ctx context.Context, r, was row, set, stored map[string]string) error {
-	changed := slices.ContainsFunc(wrapping, func(k string) bool {
-		v, given := set[k]
-		return given && v != stored[k]
-	})
-	if r.Type == was.Type && r.Path == was.Path && !changed {
-		return nil
-	}
-	params := map[string]string{}
-	maps.Copy(params, stored)
-	maps.Copy(params, set)
-	for _, dir := range s.folders(ctx, r.Type, r.Path, params, 0) {
+// folder.
+func (s *Service) checkFolder(ctx context.Context, typ, dir string, params map[string]string) error {
+	for _, dir := range s.folders(ctx, typ, dir, params, 0) {
 		if s.fs.HoldsData(dir, s.cfg.Dir) {
 			return v1.Errorf(http.StatusBadRequest, dir+" holds CannonCommander's own data, so a remote cannot open it")
 		}

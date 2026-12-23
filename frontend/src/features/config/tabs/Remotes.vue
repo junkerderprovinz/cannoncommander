@@ -5,7 +5,7 @@ import { computed, onMounted, reactive, ref, shallowRef } from 'vue';
 import { admin, type AppSettings, type Provider, type Rclone, type Remote, type RemoteTest, type Tool } from '@/api/admin';
 import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
-import { attempt, c, toolLine } from '@/features/config/shared';
+import { attempt, c, refusal, toolLine } from '@/features/config/shared';
 import { t } from '@/i18n';
 import { houseAsk } from '@/ui/house/ask';
 import { scene } from '@/ui/house/scenes';
@@ -45,7 +45,7 @@ const cacheSize = computed({ get: () => mounting.value?.cacheSize ?? 50, set: (v
 const switching = reactive<Record<string, boolean>>({});
 async function mount(r: Remote) {
   switching[r.name] = true;
-  const done = await attempt(admin.mountRemote(r.name, !r.mounted));
+  const done = await attempt(admin.mountRemote(r.name, !r.mounted), null, refusal);
   switching[r.name] = false;
   if (!done) return load();
   await load();
@@ -57,7 +57,7 @@ const tests = reactive<Record<string, ConnectionTest>>({});
 async function test(r: Remote) {
   tests[r.name] = { busy: true };
   const got = await admin.testRemote({ name: r.name, type: r.type, path: r.path, mount: r.mount, params: { ...(r.params ?? {}) } })
-    .catch((e: unknown): RemoteTest => ({ ok: false, entries: 0, error: e instanceof Error ? e.message : String(e) }));
+    .catch((e: unknown): RemoteTest => ({ ok: false, entries: 0, refused: e instanceof Error ? e.message : String(e) }));
   // A question from rclone's setup is answered in the remote's own window.
   tests[r.name] = got.question ? { tone: 'danger', title: c('remotes.notConnected') } : { tone: got.ok ? 'ok' : 'danger', title: testVerdict(got, r.path) };
 }

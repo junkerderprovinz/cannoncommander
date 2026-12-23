@@ -54,6 +54,8 @@ export type TestFailure = 'timeout' | 'hostKey' | 'missing' | 'address';
 export interface RemoteTest {
   ok: boolean; entries: number; total?: number; used?: number; free?: number; error?: string; failure?: TestFailure;
   hostKey?: HostKey; shares?: string[]; question?: SetupQuestion;
+  // Why the server did not run the test at all, in its own words.
+  refused?: string;
 }
 export interface RemoteOption {
   name: string; help: string; type: string; default?: string; provider?: string; required: boolean; essential: boolean;

@@ -66,10 +66,8 @@ func (s *Service) Test(ctx context.Context, in Input) (TestResult, error) {
 	if err != nil {
 		return TestResult{}, err
 	}
-	var saved row
 	var stored map[string]string
 	if r, ok, _ := s.db.get(ctx, strings.TrimSpace(in.Name)); ok && r.Type == in.Type {
-		saved = r
 		if stored, err = s.section(ctx, r.Name); err != nil {
 			return TestResult{}, err
 		}
@@ -97,7 +95,7 @@ func (s *Service) Test(ctx context.Context, in Input) (TestResult, error) {
 	if in.Path != nil {
 		path = strings.TrimSpace(*in.Path)
 	}
-	if err := s.checkFolder(ctx, row{Type: in.Type, Path: path}, saved, set, stored); err != nil {
+	if err := s.checkFolder(ctx, in.Type, path, set); err != nil {
 		return TestResult{}, err
 	}
 

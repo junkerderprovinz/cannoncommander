@@ -4940,7 +4940,10 @@ paths:
     post:
       operationId: remoteMount
       summary: Mount a remote
-      description: Mounts the remote with the cache settings of admin/app and keeps it mounted across restarts.
+      description: |
+        Mounts the remote with the cache settings of admin/app and keeps it
+        mounted across restarts. A remote that opens CannonCommander's own
+        data or programs is refused.
       x-access: admin
       responses:
         "200":
@@ -11058,7 +11061,7 @@ components:
           type: boolean
         error:
           type: string
-          description: Why the last mount failed.
+          description: Why the last mount failed, or why the server does not mount the remote at all.
         params:
           type: object
           description: The rclone parameters without secrets, for admins.

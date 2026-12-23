@@ -127,7 +127,7 @@ async function test() {
   try {
     got = await admin.testRemote({ ...input(), ...(r ? { name: r.name } : {}) });
   } catch (e) {
-    got = { ok: false, entries: 0, error: e instanceof Error ? e.message : String(e) };
+    got = { ok: false, entries: 0, refused: e instanceof Error ? e.message : String(e) };
   }
   testing.value = false;
   if (got.question) {

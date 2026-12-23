@@ -372,13 +372,16 @@ func (s *Service) labelAt(p string) string {
 
 // view shows a remote. Its parameters name the product to everybody, and
 // only admins get the parameters themselves.
-func (s *Service) view(r row, mounted map[string]bool, params map[string]string, p *provider, admin bool) Remote {
+func (s *Service) view(ctx context.Context, r row, mounted map[string]bool, params map[string]string, p *provider, admin bool) Remote {
 	out := Remote{
 		Name: r.Name, Type: r.Type, Provider: providerFor(r.Type, params), Path: r.Path, Mount: r.Mount, Label: label(r, params),
 		Mounted: mounted[filepath.Clean(r.Mount)], MountOnStart: r.MountOnStart, Error: s.lastError(r.Name),
 	}
 	if params == nil || !admin {
 		return out
+	}
+	if err := s.checkFolder(ctx, r.Type, r.Path, params); err != nil {
+		out.Error = err.Error()
 	}
 	out.Params = map[string]string{}
 	out.Secrets = []string{}
@@ -424,7 +427,7 @@ func (s *Service) List(ctx context.Context, admin bool) (List, error) {
 				p, _ = s.provider(ctx, r.Type)
 			}
 		}
-		out.Remotes = append(out.Remotes, s.view(r, mounted, params, p, admin))
+		out.Remotes = append(out.Remotes, s.view(ctx, r, mounted, params, p, admin))
 	}
 	return out, nil
 }
@@ -436,7 +439,7 @@ func (s *Service) Get(ctx context.Context, name string, admin bool) (Remote, err
 		return Remote{}, err
 	}
 	if !s.status().Running {
-		return s.view(r, nil, nil, nil, admin), nil
+		return s.view(ctx, r, nil, nil, nil, admin), nil
 	}
 	params, err := s.section(ctx, name)
 	if err != nil {
@@ -446,7 +449,7 @@ func (s *Service) Get(ctx context.Context, name string, admin bool) (Remote, err
 	if admin {
 		p, _ = s.provider(ctx, r.Type)
 	}
-	return s.view(r, s.mountedPoints(ctx), params, p, admin), nil
+	return s.view(ctx, r, s.mountedPoints(ctx), params, p, admin), nil
 }
 
 func (s *Service) row(ctx context.Context, name string) (row, error) {

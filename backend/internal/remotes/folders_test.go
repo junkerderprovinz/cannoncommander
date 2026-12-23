@@ -3,8 +3,10 @@ package remotes
 import (
 	"context"
 	"encoding/json"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -104,24 +106,108 @@ func TestOtherFoldersStayOpenToRemotes(t *testing.T) {
 	}
 }
 
-func TestASavedRemoteOnTheDataFolderCanStillBeEdited(t *testing.T) {
+// savedOnTheData puts remotes that open the data folder straight into
+// rclone.conf and the table, as an older version could have saved them.
+func (f *fixture) savedOnTheData(data string) []string {
+	f.t.Helper()
+	saved := map[string]struct {
+		path    string
+		section map[string]string
+	}{
+		"disk":   {data, map[string]string{"type": "local"}},
+		"alias":  {"", map[string]string{"type": "alias", "remote": data}},
+		"inline": {"", map[string]string{"type": "alias", "remote": ":local:" + data}},
+		"crypt":  {"", map[string]string{"type": "crypt", "remote": "alias:rclone"}},
+		"combi":  {"", map[string]string{"type": "combine", "upstreams": "a=alias:"}},
+	}
+	for name, r := range saved {
+		f.rc.mu.Lock()
+		f.rc.sections[name] = r.section
+		f.rc.mu.Unlock()
+		in := row{Name: name, Type: r.section["type"], Path: r.path, Mount: filepath.Join(f.root, name), MountOnStart: true}
+		if err := f.s.db.insert(context.Background(), in); err != nil {
+			f.t.Fatal(err)
+		}
+	}
+	return slices.Sorted(maps.Keys(saved))
+}
+
+func TestASavedRemoteOnTheDataFolderIsNotMounted(t *testing.T) {
 	f, base := newDataFixture(t)
-	f.call("jdp", "POST", "/remotes", Input{Name: "docs", Type: "alias", Params: map[string]string{"remote": base + "/docs"}}, nil)
+	names := f.savedOnTheData(base + "/config")
+	f.call("jdp", "POST", "/remotes", Input{Name: "docs", Type: "local", Path: ptr(base + "/docs")}, nil)
 	f.rc.mu.Lock()
-	f.rc.sections["docs"]["remote"] = base
+	f.rc.mounts = map[string]string{}
 	f.rc.mu.Unlock()
-	same := map[string]string{"remote": base, "description": "All"}
-	if code := f.call("jdp", "PUT", "/remotes/docs", Input{Name: "all", Path: ptr(""), Params: same}, nil); code != 200 {
-		t.Errorf("same folder: %d", code)
+	f.s.up(context.Background(), true)
+	if !f.rc.mounted(filepath.Join(f.root, "docs")) {
+		t.Error("the remote beside the data is not mounted")
 	}
-	if code := f.call("jdp", "POST", "/remotes/test", Input{Name: "all", Type: "alias", Params: same}, nil); code != 200 {
-		t.Errorf("test of the same folder: %d", code)
+	for _, name := range names {
+		if code := f.call("jdp", "POST", "/remotes/"+name+"/mount", nil, nil); code != 409 {
+			t.Errorf("mount %s: %d", name, code)
+		}
+		dir := filepath.Join(f.root, name)
+		if f.rc.mounted(dir) {
+			t.Errorf("%s is mounted", name)
+		}
+		if _, err := os.Stat(dir); !os.IsNotExist(err) {
+			t.Errorf("%s has a folder: %v", name, err)
+		}
 	}
-	if code := f.call("jdp", "PUT", "/remotes/all", Input{Path: ptr("config")}, nil); code != 400 {
-		t.Errorf("another path: %d", code)
+}
+
+func TestTheListSaysWhyARemoteIsRefused(t *testing.T) {
+	f, base := newDataFixture(t)
+	names := f.savedOnTheData(base + "/config")
+	var list List
+	f.call("jdp", "GET", "/remotes", nil, &list)
+	if len(list.Remotes) != len(names) {
+		t.Fatalf("listed %+v", list.Remotes)
 	}
-	if code := f.call("jdp", "PUT", "/remotes/all", Input{Params: map[string]string{"remote": base + "/config"}}, nil); code != 400 {
-		t.Errorf("another folder: %d", code)
+	for _, r := range list.Remotes {
+		if !strings.Contains(r.Error, "CannonCommander's own data") {
+			t.Errorf("%s: %q", r.Name, r.Error)
+		}
+	}
+}
+
+func TestARefusedRemoteCanBeMovedOrRemoved(t *testing.T) {
+	f, base := newDataFixture(t)
+	f.savedOnTheData(base + "/config")
+	f.s.up(context.Background(), true)
+	same := map[string]string{"remote": base + "/config", "description": "All"}
+	if code := f.call("jdp", "PUT", "/remotes/alias", Input{Name: "all", Params: same}, nil); code != 400 {
+		t.Errorf("saved with the same folder: %d", code)
+	}
+	if code := f.call("jdp", "POST", "/remotes/test", Input{Name: "alias", Type: "alias", Params: same}, nil); code != 400 {
+		t.Errorf("tested with the same folder: %d", code)
+	}
+	var r Remote
+	if code := f.call("jdp", "PUT", "/remotes/alias", Input{Params: map[string]string{"remote": base + "/docs"}}, &r); code != 200 || r.Error != "" {
+		t.Errorf("moved to another folder: %d %q", code, r.Error)
+	}
+	if code := f.call("jdp", "POST", "/remotes/alias/mount", nil, &r); code != 200 || !r.Mounted {
+		t.Errorf("mounted after the move: %d", code)
+	}
+	if code := f.call("jdp", "DELETE", "/remotes/disk", nil, nil); code != 204 || f.rc.section("disk") != nil {
+		t.Errorf("removed: %d", code)
+	}
+}
+
+func TestShareLinksDoNotReachTheDataFolder(t *testing.T) {
+	f, base := newDataFixture(t)
+	ctx := context.Background()
+	for _, name := range f.savedOnTheData(base + "/config") {
+		if err := f.s.CheckPublicLinks(ctx, name); err == nil {
+			t.Errorf("%s may share", name)
+		}
+		if _, err := f.s.Exists(ctx, name, "main.sqlite"); err == nil {
+			t.Errorf("%s answers what the data folder holds", name)
+		}
+		if err := f.s.Upload(ctx, name, "", "a.txt", strings.NewReader("x")); err == nil {
+			t.Errorf("%s takes an upload", name)
+		}
 	}
 }
 

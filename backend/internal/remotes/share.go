@@ -20,12 +20,21 @@ func (s *Service) fsOf(ctx context.Context, name string) (string, error) {
 	if err := s.ready(ctx, readyWait); err != nil {
 		return "", v1.Coded(http.StatusBadRequest, "unavailable", err.Error())
 	}
-	_, ok, err := s.db.get(ctx, name)
+	r, ok, err := s.db.get(ctx, name)
 	switch {
 	case err != nil:
 		return "", err
 	case !ok:
 		return "", v1.Coded(http.StatusBadRequest, "noRemote", "there is no remote called "+name).With("name", name)
+	case r.Type == "local":
+		return "", errNoPublicLinks
+	}
+	params, err := s.section(ctx, name)
+	if err != nil {
+		return "", err
+	}
+	if err := s.checkFolder(ctx, r.Type, "", params); err != nil {
+		return "", err
 	}
 	return name + ":", nil
 }

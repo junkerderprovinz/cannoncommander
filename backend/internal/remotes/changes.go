@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -60,7 +61,7 @@ func (s *Service) create(ctx context.Context, in Input, mount bool) (Remote, err
 	if err != nil {
 		return Remote{}, err
 	}
-	if err := s.checkFolder(ctx, r, row{}, set, nil); err != nil {
+	if err := s.checkFolder(ctx, r.Type, r.Path, set); err != nil {
 		return Remote{}, err
 	}
 	if err := s.createSection(ctx, name, r.Type, set, token, withSetupAnswers(r.Type, picked)); err != nil {
@@ -137,7 +138,13 @@ func (s *Service) Update(ctx context.Context, name string, in Input) (Remote, er
 	if err != nil {
 		return Remote{}, err
 	}
-	if err := s.checkFolder(ctx, next, old, set, stored); err != nil {
+	full := maps.Clone(stored)
+	delete(full, "type")
+	for _, k := range unset {
+		delete(full, k)
+	}
+	maps.Copy(full, set)
+	if err := s.checkFolder(ctx, next.Type, next.Path, full); err != nil {
 		return Remote{}, err
 	}
 	picked = withSetupAnswers(old.Type, picked)
@@ -152,27 +159,18 @@ func (s *Service) Update(ctx context.Context, name string, in Input) (Remote, er
 		}
 	}
 	if next.Name != name {
-		full := map[string]string{}
-		for k, v := range stored {
-			if k != "type" && !slices.Contains(unset, k) {
-				full[k] = v
-			}
-		}
-		for k, v := range set {
-			full[k] = v
-		}
 		if err := s.createSection(ctx, next.Name, next.Type, full, token, picked); err != nil {
 			s.forget(next.Name)
 			return Remote{}, asked(err)
 		}
 		s.forget(name)
-		s.noteError(name, nil)
 	} else if err := s.updateSection(ctx, name, set, unset, token, picked); err != nil {
 		return Remote{}, asked(err)
 	}
 	if err := s.db.replace(ctx, name, next); err != nil {
 		return Remote{}, err
 	}
+	s.noteError(name, nil)
 	if next.Mount != old.Mount {
 		_ = os.Remove(old.Mount)
 	}
@@ -306,10 +304,17 @@ func (s *Service) mountRow(ctx context.Context, r row, rows []row) error {
 }
 
 func (s *Service) mountOn(ctx context.Context, r row, rows []row) error {
+	clearStale(r.Mount)
+	params, err := s.section(ctx, r.Name)
+	if err != nil {
+		return err
+	}
+	if err := s.checkFolder(ctx, r.Type, r.Path, params); err != nil {
+		return err
+	}
 	if err := s.pinSaved(ctx, r.Name); err != nil {
 		return err
 	}
-	clearStale(r.Mount)
 	if err := os.MkdirAll(r.Mount, 0o777); err != nil {
 		return err
 	}

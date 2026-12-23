@@ -146,6 +146,7 @@ export const remoteKind = (r: { type: string; provider?: string }, providers: Pr
 // What a test found, in the reader's words. path is the folder the remote opens in.
 export function testVerdict(x: RemoteTest, path: string) {
   if (x.ok) return x.free != null ? c('remotes.okFree', { free: fmtSize(x.free) }) : c('remotes.ok');
+  if (x.refused) return x.refused;
   if (x.failure === 'missing') return c('remotes.fail.missing', { path });
   if (x.failure) return c(`remotes.fail.${x.failure}`);
   return c('remotes.fail.other', { error: x.error ?? '' });

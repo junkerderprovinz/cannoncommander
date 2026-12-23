@@ -46,12 +46,12 @@ async function server(url: string, init: RequestInit = {}) {
   const path = u.pathname.replace('/api/v1', ''), method = init.method ?? 'GET';
   const body = init.body ? JSON.parse(String(init.body)) : {};
   if (method !== 'GET') sent.push({ method, path, body });
+  if (refused && method !== 'GET') return answer(400, { title: 'Bad Request', status: 400, detail: refused });
   if (path === '/remotes/types') return answer(200, CATALOG);
   if (path === '/remotes/test') {
     await answerTest;
     return answer(200, tested);
   }
-  if (refused && method !== 'GET') return answer(400, { title: 'Bad Request', status: 400, detail: refused });
   if (path === '/remotes' && method === 'POST') return answer(201, { ...body, label: '', mounted: true, mountOnStart: true });
   if (path.startsWith('/remotes/') && method === 'PUT') return answer(200, { ...body, label: '', mounted: true, mountOnStart: true });
   return answer(204);
@@ -233,6 +233,16 @@ describe('the window that adds a remote', () => {
     await click(footButton('Add'));
     expect(toasts.at(-1)?.text).toBe(refused);
     expect(events.close).not.toHaveBeenCalled();
+  });
+
+  it('says why the server refused the test in the words of the server', async () => {
+    refused = "/config holds CannonCommander's own data, so a remote cannot open it";
+    await open();
+    await click(tile('Nextcloud'));
+    await type(field('url'), 'https://cloud.example');
+    await click(footButton('Test'));
+    expect(footButton('Test')!.classList).toContain('glim-btn--danger');
+    expect(q('.glim-window-start')?.textContent).toBe(refused);
   });
 
   it('asks to try again when the server cannot be reached', async () => {

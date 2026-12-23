@@ -2,6 +2,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { IconCheck, IconPencil, IconTrash } from '@glimstone/vue';
 import { type Component, createApp, h, nextTick, render } from 'vue';
 import type { Remote, RemoteCatalog, RemoteTest } from '@/api/admin';
+import { toasts } from '@/core/toast';
 import { addMessages, setLanguage } from '@/i18n';
 import en from '../en.json';
 import { loadMarks } from '../remotes';
@@ -22,14 +23,16 @@ let remotes: Remote[] = [];
 let tested: RemoteTest;
 let answerTest: Promise<void>;
 let answerMount: Promise<void>;
+let refused = '';
 
 function answer(status: number, body?: unknown) {
-  return new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  return new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': status >= 400 ? 'application/problem+json' : 'application/json' } });
 }
 async function server(url: string, init: RequestInit = {}) {
   const path = new URL(url, 'http://cc.test').pathname.replace('/api/v1', ''), method = init.method ?? 'GET';
   const body = init.body ? JSON.parse(String(init.body)) : {};
   if (method !== 'GET') sent.push({ method, path, body });
+  if (refused && method !== 'GET') return answer(400, { title: 'Bad Request', status: 400, detail: refused });
   if (path === '/remotes' && method === 'GET') return answer(200, { remotes, rclone: { installed: true, running: true } });
   if (path === '/remotes/types') return answer(200, CATALOG);
   if (path === '/admin/app') return answer(200, { remotes: { automount: true, cache: 'writes', cacheSize: 50 } });
@@ -54,6 +57,8 @@ beforeAll(async () => {
 });
 beforeEach(() => {
   sent = [];
+  refused = '';
+  toasts.splice(0);
   remotes = [
     remote('nextcloud', { provider: 'nextcloud', params: { url: 'https://cloud.example', vendor: 'nextcloud' }, secrets: ['pass'] }),
     remote('backups', { type: 'alias', provider: 'alias', mounted: false, params: { remote: '/mnt/user/backups' } }),
@@ -156,6 +161,17 @@ describe('the list of remotes', () => {
     await click(button('nextcloud', 'test'));
     expect(button('nextcloud', 'test').classList).toContain('glim-btn--danger');
     expect(await bubble(button('nextcloud', 'test'))).toContain('The remote didn\'t answer in time');
+  });
+
+  it('gives the reason of the server when it refuses a test or a mount', async () => {
+    refused = "/config holds CannonCommander's own data, so a remote cannot open it";
+    await open();
+    await click(button('backups', 'test'));
+    const said = await bubble(button('backups', 'test'));
+    expect(said).toContain(refused);
+    expect(said).not.toContain('rclone says');
+    await click(mountButton('backups'));
+    expect(toasts.map((x) => x.text)).toEqual([refused]);
   });
 
   it('mounts and unmounts from the row, as its first button', async () => {
