@@ -36,6 +36,7 @@ import (
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/trash"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/undo"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/unraid"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/usedby"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/window"
 )
 
@@ -56,6 +57,7 @@ func NewRouter(deps v1.Deps, auth v1.Authenticator) *v1.Router {
 	shares.Routes(r)
 	unraid.Routes(r)
 	storeroom.Routes(r)
+	usedby.Routes(r)
 	remotes.Routes(r)
 	system.Routes(r)
 	terminal.Routes(r)
