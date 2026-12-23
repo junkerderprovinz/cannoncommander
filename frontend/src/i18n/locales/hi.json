@@ -4720,7 +4720,19 @@
     "uploadRunning": "इस नाम की एक फ़ाइल अभी अपलोड हो रही है",
     "uploadsOneFolder": "अपलोड सिर्फ़ एक फ़ोल्डर वाले लिंक पर चलते हैं",
     "userPasswordElsewhere": "यह उपयोगकर्ता {method} से लॉग इन करता है, पासवर्ड वहीं रखा है",
-    "windowsOnly": "यह केवल Windows में है"
+    "windowsOnly": "यह केवल Windows में है",
+    "ownFolder": "{path} में CannonCommander का अपना डेटा है, इसलिए यह यहाँ बंद रहता है",
+    "programFolder": "{path} में वे प्रोग्राम हैं जिन्हें CannonCommander चलाता है, इसलिए यह यहाँ बंद रहता है",
+    "optionLocal": "{option} इस सर्वर के फ़ोल्डर पर बने रिमोट गंतव्य के साथ नहीं चलता",
+    "optionProgram": "{option} के ज़रिए rclone इस सर्वर पर कोई प्रोग्राम शुरू कर सकता है, इसलिए इसे यहाँ सेट नहीं किया जा सकता",
+    "mountTaken": "रिमोट गंतव्य {name} पहले से {path} का उपयोग करता है",
+    "mountNotEmpty": "{path} खाली नहीं है। rclone को माउंट करने के लिए खाली फ़ोल्डर चाहिए",
+    "rcloneMissing": "rclone इस सर्वर पर इंस्टॉल नहीं है",
+    "rcloneStarting": "rclone अभी शुरू हो रहा है। थोड़ी देर में फिर कोशिश करें",
+    "remoteNotWritten": "rclone फ़ाइल को रिमोट गंतव्य पर नहीं लिख सका",
+    "sourceGone": "{path} इस सर्वर पर कोई फ़ोल्डर नहीं है",
+    "sourcePath": "{name} के लिए पूरा पथ चाहिए, जैसे /mnt/user",
+    "lastSource": "कम से कम एक स्रोत रहना चाहिए"
   },
   "visit": {
     "title": "साझा लिंक",

@@ -720,6 +720,18 @@
     "uploadRunning": "A file of this name is being uploaded right now",
     "uploadsOneFolder": "Uploads only work for a link to one folder",
     "userPasswordElsewhere": "This user signs in through {method}, the password is kept there",
-    "windowsOnly": "This only exists on Windows"
+    "windowsOnly": "This only exists on Windows",
+    "ownFolder": "{path} holds CannonCommander's own data, so it stays closed here",
+    "programFolder": "{path} holds programs CannonCommander runs, so it stays closed here",
+    "optionLocal": "{option} does not work for a remote on a folder of this server",
+    "optionProgram": "{option} could make rclone start a program on this server, so it cannot be set here",
+    "mountTaken": "The remote {name} already uses {path}",
+    "mountNotEmpty": "{path} is not empty. rclone needs an empty folder to mount on",
+    "rcloneMissing": "rclone is not installed on this server",
+    "rcloneStarting": "rclone is still starting. Please try again in a moment",
+    "remoteNotWritten": "rclone could not write the file to the remote",
+    "sourceGone": "{path} is not a folder on this server",
+    "sourcePath": "{name} needs a full path such as /mnt/user",
+    "lastSource": "At least one source has to stay"
   }
 }

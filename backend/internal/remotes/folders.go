@@ -1,7 +1,6 @@
 package remotes
 
 import (
-	"cmp"
 	"context"
 	"encoding/csv"
 	"io/fs"
@@ -38,9 +37,9 @@ var (
 )
 
 var (
-	errEncoding = v1.Errorf(http.StatusBadRequest, "a remote on a folder of this server cannot set its own encoding")
-	errName     = v1.Errorf(http.StatusBadRequest, "this file name is not valid UTF-8")
-	errUploads  = v1.Errorf(http.StatusBadRequest, "a cache over a folder of this server cannot use tmp_upload_path")
+	errEncoding = v1.Coded(http.StatusBadRequest, "optionLocal", "a remote on a folder of this server cannot set its own encoding").With("option", "encoding")
+	errName     = v1.Coded(http.StatusBadRequest, "badName", "this file name is not valid UTF-8")
+	errUploads  = v1.Coded(http.StatusBadRequest, "optionLocal", "a cache over a folder of this server cannot use tmp_upload_path").With("option", "tmp_upload_path")
 )
 
 // checkFolder refuses a remote that opens the app's own data or programs, which
@@ -56,12 +55,15 @@ func (s *Service) checkFolder(ctx context.Context, typ, dir string, params map[s
 		return err
 	}
 	for _, dir := range dirs {
-		shown := cmp.Or(dir, "the working folder")
+		shown := dir
+		if shown == "" {
+			shown, _ = os.Getwd()
+		}
 		if s.fs.HoldsData(dir, s.cfg.Dir) {
-			return v1.Errorf(http.StatusBadRequest, shown+" holds CannonCommander's own data, so a remote cannot open it")
+			return v1.Coded(http.StatusBadRequest, "ownFolder", shown+" holds CannonCommander's own data, so a remote cannot open it").With("path", shown)
 		}
 		if s.fs.HoldsPrograms(dir) {
-			return v1.Errorf(http.StatusBadRequest, shown+" holds programs CannonCommander runs, so a remote cannot open it")
+			return v1.Coded(http.StatusBadRequest, "programFolder", shown+" holds programs CannonCommander runs, so a remote cannot open it").With("path", shown)
 		}
 	}
 	return nil

@@ -11062,6 +11062,12 @@ components:
         error:
           type: string
           description: Why the last mount failed, or why the server does not mount the remote at all.
+        errorCode:
+          type: string
+          description: Names the sentence in error the way a problem's code does.
+        errorParams:
+          type: object
+          additionalProperties: true
         params:
           type: object
           description: The rclone parameters without secrets, for admins.

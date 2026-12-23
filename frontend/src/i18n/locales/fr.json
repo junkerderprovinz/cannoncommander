@@ -4878,7 +4878,19 @@
     "uploadRunning": "Un fichier de ce nom est en cours d'envoi",
     "uploadsOneFolder": "Les envois ne fonctionnent qu'avec un lien vers un dossier",
     "userPasswordElsewhere": "Cet utilisateur se connecte via {method}, le mot de passe se trouve là-bas",
-    "windowsOnly": "Cela n'existe que sous Windows"
+    "windowsOnly": "Cela n'existe que sous Windows",
+    "ownFolder": "{path} contient les données de CannonCommander et reste donc fermé ici",
+    "programFolder": "{path} contient des programmes que CannonCommander exécute et reste donc fermé ici",
+    "optionLocal": "{option} ne fonctionne pas avec un stockage distant placé dans un dossier de ce serveur",
+    "optionProgram": "Avec {option}, rclone pourrait lancer un programme sur ce serveur, on ne peut donc pas le définir ici",
+    "mountTaken": "Le stockage distant {name} utilise déjà {path}",
+    "mountNotEmpty": "{path} n'est pas vide. rclone a besoin d'un dossier vide pour le montage",
+    "rcloneMissing": "rclone n'est pas installé sur ce serveur",
+    "rcloneStarting": "rclone est encore en train de démarrer. Réessayez dans un instant",
+    "remoteNotWritten": "rclone n'a pas pu écrire le fichier sur le stockage distant",
+    "sourceGone": "{path} n'est pas un dossier de ce serveur",
+    "sourcePath": "{name} a besoin d'un chemin complet, comme /mnt/user",
+    "lastSource": "Il doit rester au moins une source"
   },
   "visit": {
     "title": "Partage",

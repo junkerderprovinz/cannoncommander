@@ -4878,7 +4878,19 @@
     "uploadRunning": "Ahora mismo se está subiendo un archivo con este nombre",
     "uploadsOneFolder": "Las subidas solo funcionan con un enlace a una carpeta",
     "userPasswordElsewhere": "Este usuario inicia sesión mediante {method}, la contraseña está allí",
-    "windowsOnly": "Esto solo existe en Windows"
+    "windowsOnly": "Esto solo existe en Windows",
+    "ownFolder": "{path} contiene los datos propios de CannonCommander, por eso aquí queda cerrada",
+    "programFolder": "{path} contiene programas que ejecuta CannonCommander, por eso aquí queda cerrada",
+    "optionLocal": "{option} no funciona con un remoto que está en una carpeta de este servidor",
+    "optionProgram": "Con {option}, rclone podría iniciar un programa en este servidor, por eso no se puede definir aquí",
+    "mountTaken": "El remoto {name} ya usa {path}",
+    "mountNotEmpty": "{path} no está vacía. rclone necesita una carpeta vacía para montar",
+    "rcloneMissing": "rclone no está instalado en este servidor",
+    "rcloneStarting": "rclone todavía se está iniciando. Vuelve a intentarlo en un momento",
+    "remoteNotWritten": "rclone no pudo escribir el archivo en el remoto",
+    "sourceGone": "{path} no es una carpeta de este servidor",
+    "sourcePath": "{name} necesita una ruta completa, como /mnt/user",
+    "lastSource": "Tiene que quedar al menos un origen"
   },
   "visit": {
     "title": "Compartido",

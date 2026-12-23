@@ -4562,7 +4562,19 @@
     "uploadRunning": "Fail dengan nama ini sedang dimuat naik",
     "uploadsOneFolder": "Muat naik hanya boleh untuk pautan ke satu folder",
     "userPasswordElsewhere": "Pengguna ini log masuk melalui {method}, kata laluannya disimpan di sana",
-    "windowsOnly": "Ini hanya ada dalam Windows"
+    "windowsOnly": "Ini hanya ada dalam Windows",
+    "ownFolder": "{path} mengandungi data CannonCommander sendiri, jadi ia kekal tertutup di sini",
+    "programFolder": "{path} mengandungi program yang dijalankan oleh CannonCommander, jadi ia kekal tertutup di sini",
+    "optionLocal": "{option} tidak berfungsi untuk storan jauh dalam folder pelayan ini",
+    "optionProgram": "Dengan {option}, rclone boleh memulakan program pada pelayan ini, jadi ia tidak boleh ditetapkan di sini",
+    "mountTaken": "Storan jauh {name} sudah menggunakan {path}",
+    "mountNotEmpty": "{path} tidak kosong. rclone memerlukan folder kosong untuk melekapkan",
+    "rcloneMissing": "rclone tidak dipasang pada pelayan ini",
+    "rcloneStarting": "rclone masih bermula. Sila cuba lagi sebentar lagi",
+    "remoteNotWritten": "rclone tidak dapat menulis fail ke storan jauh",
+    "sourceGone": "{path} bukan folder pada pelayan ini",
+    "sourcePath": "{name} memerlukan laluan penuh seperti /mnt/user",
+    "lastSource": "Sekurang-kurangnya satu sumber mesti kekal"
   },
   "visit": {
     "title": "Pautan kongsi",

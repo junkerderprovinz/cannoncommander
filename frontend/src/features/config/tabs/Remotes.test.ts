@@ -128,6 +128,12 @@ describe('the list of remotes', () => {
     expect(row('backups').querySelector('.glim-connection-badges')?.textContent).toContain('Unmounted');
   });
 
+  it('says in the words of the interface why a remote is not mounted', async () => {
+    remotes[0] = { ...remotes[0]!, error: 'the sentence of the server', errorCode: 'ownFolder', errorParams: { path: '/config' } };
+    await open();
+    expect(row('nextcloud').querySelector('.glim-connection-badges')?.innerHTML).toContain("/config holds CannonCommander's own data, so it stays closed here");
+  });
+
   it('leaves the glyphs of Test, Edit and Remove to GlimStone', async () => {
     await open();
     const drawn = (glyph: Component) => {

@@ -4720,7 +4720,19 @@
     "uploadRunning": "Agora mesmo estase a subir un ficheiro con este nome",
     "uploadsOneFolder": "As subidas só funcionan cunha ligazón a un cartafol",
     "userPasswordElsewhere": "Este usuario inicia sesión mediante {method}, e o contrasinal está alí",
-    "windowsOnly": "Isto só existe en Windows"
+    "windowsOnly": "Isto só existe en Windows",
+    "ownFolder": "{path} contén os datos propios de CannonCommander, por iso aquí queda pechado",
+    "programFolder": "{path} contén programas que executa CannonCommander, por iso aquí queda pechado",
+    "optionLocal": "{option} non funciona cun remoto que está nun cartafol deste servidor",
+    "optionProgram": "Con {option}, rclone podería iniciar un programa neste servidor, por iso non se pode definir aquí",
+    "mountTaken": "O remoto {name} xa usa {path}",
+    "mountNotEmpty": "{path} non está baleiro. rclone precisa un cartafol baleiro para montar",
+    "rcloneMissing": "rclone non está instalado neste servidor",
+    "rcloneStarting": "rclone aínda se está iniciando. Téntao de novo nun momento",
+    "remoteNotWritten": "rclone non puido escribir o ficheiro no remoto",
+    "sourceGone": "{path} non é un cartafol deste servidor",
+    "sourcePath": "{name} precisa unha ruta completa, como /mnt/user",
+    "lastSource": "Ten que quedar polo menos unha orixe"
   },
   "visit": {
     "title": "Compartido",

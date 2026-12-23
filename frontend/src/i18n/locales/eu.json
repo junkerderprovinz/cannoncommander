@@ -4720,7 +4720,19 @@
     "uploadRunning": "Izen hori duen fitxategi bat igotzen ari da une honetan",
     "uploadsOneFolder": "Igoerak karpeta baterako esteka batekin bakarrik dabiltza",
     "userPasswordElsewhere": "Erabiltzaile honek {method} bidez hasten du saioa, eta pasahitza han dago",
-    "windowsOnly": "Hau Windowsen bakarrik dago"
+    "windowsOnly": "Hau Windowsen bakarrik dago",
+    "ownFolder": "{path} karpetak CannonCommander-en datuak ditu, eta horregatik itxita dago hemen",
+    "programFolder": "{path} karpetak CannonCommander-ek exekutatzen dituen programak ditu, eta horregatik itxita dago hemen",
+    "optionLocal": "{option} ez dabil zerbitzari honetako karpeta batean dagoen urruneko batekin",
+    "optionProgram": "{option} erabiliz, rclone-k programa bat abiaraz lezake zerbitzari honetan, eta horregatik ezin da hemen ezarri",
+    "mountTaken": "{name} urrunekoak {path} erabiltzen du dagoeneko",
+    "mountNotEmpty": "{path} ez dago hutsik. rclone-k karpeta huts bat behar du muntatzeko",
+    "rcloneMissing": "rclone ez dago zerbitzari honetan instalatuta",
+    "rcloneStarting": "rclone oraindik abiarazten ari da. Saiatu berriro une bat barru",
+    "remoteNotWritten": "rclone-k ezin izan du fitxategia urrunekoan idatzi",
+    "sourceGone": "{path} ez da zerbitzari honetako karpeta bat",
+    "sourcePath": "{name} iturburuak bide osoa behar du, adibidez /mnt/user",
+    "lastSource": "Gutxienez iturburu batek geratu behar du"
   },
   "visit": {
     "title": "Partekatua",

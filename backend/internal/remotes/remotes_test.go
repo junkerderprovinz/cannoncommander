@@ -208,8 +208,10 @@ func TestMountUnmountAndDelete(t *testing.T) {
 	if code := f.call("jdp", "POST", "/remotes/mem/mount", nil, nil); code != 409 {
 		t.Fatalf("mount on a folder with files: %d", code)
 	}
-	if got := f.s.lastError("mem"); !strings.Contains(got, "not empty") {
-		t.Fatalf("error %q", got)
+	var failed Remote
+	f.call("jdp", "GET", "/remotes/mem", nil, &failed)
+	if !strings.Contains(failed.Error, "not empty") || failed.ErrorCode != "mountNotEmpty" || failed.ErrorParams["path"] != dir {
+		t.Fatalf("error %q, %q with %v", failed.Error, failed.ErrorCode, failed.ErrorParams)
 	}
 	if err := os.Remove(filepath.Join(dir, "stray.txt")); err != nil {
 		t.Fatal(err)

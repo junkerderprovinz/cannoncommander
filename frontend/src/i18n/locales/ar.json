@@ -5352,7 +5352,19 @@
     "uploadRunning": "يُرفع الآن ملف بهذا الاسم",
     "uploadsOneFolder": "الرفع يعمل فقط مع رابط إلى مجلد واحد",
     "userPasswordElsewhere": "هذا المستخدم يسجّل الدخول عبر {method}، وكلمة المرور محفوظة هناك",
-    "windowsOnly": "هذا متاح في Windows فقط"
+    "windowsOnly": "هذا متاح في Windows فقط",
+    "ownFolder": "يحتوي {path} على بيانات CannonCommander الخاصة، لذلك يبقى مغلقًا هنا",
+    "programFolder": "يحتوي {path} على برامج يشغّلها CannonCommander، لذلك يبقى مغلقًا هنا",
+    "optionLocal": "لا يعمل {option} مع موقع بعيد على مجلد في هذا الخادم",
+    "optionProgram": "قد يجعل {option} برنامج rclone يشغّل برنامجًا على هذا الخادم، لذلك لا يمكن ضبطه هنا",
+    "mountTaken": "يستخدم الموقع البعيد {name} المسار {path} بالفعل",
+    "mountNotEmpty": "{path} ليس فارغًا. يحتاج rclone إلى مجلد فارغ للوصل",
+    "rcloneMissing": "rclone غير مثبّت على هذا الخادم",
+    "rcloneStarting": "ما زال rclone قيد البدء. حاول مرة أخرى بعد لحظات",
+    "remoteNotWritten": "لم يتمكن rclone من كتابة الملف إلى الموقع البعيد",
+    "sourceGone": "{path} ليس مجلدًا على هذا الخادم",
+    "sourcePath": "يحتاج {name} إلى مسار كامل مثل /mnt/user",
+    "lastSource": "يجب أن يبقى مصدر واحد على الأقل"
   },
   "visit": {
     "title": "مشاركة",

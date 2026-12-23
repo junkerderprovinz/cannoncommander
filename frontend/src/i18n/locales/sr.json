@@ -4878,7 +4878,19 @@
     "uploadRunning": "Датотека са овим именом се управо отпрема",
     "uploadsOneFolder": "Отпремање ради само за линк на једну фасциклу",
     "userPasswordElsewhere": "Овај корисник се пријављује преко {method}, лозинка се чува тамо",
-    "windowsOnly": "Ово постоји само у Windows-у"
+    "windowsOnly": "Ово постоји само у Windows-у",
+    "ownFolder": "{path} садржи податке самог CannonCommander-а, зато овде остаје затворена",
+    "programFolder": "{path} садржи програме које CannonCommander покреће, зато овде остаје затворена",
+    "optionLocal": "{option} не ради за складиште у фасцикли на овом серверу",
+    "optionProgram": "Уз {option} rclone би могао да покрене програм на овом серверу, зато се то овде не може подесити",
+    "mountTaken": "Складиште {name} већ користи {path}",
+    "mountNotEmpty": "{path} није празна. rclone-у треба празна фасцикла за монтирање",
+    "rcloneMissing": "rclone није инсталиран на овом серверу",
+    "rcloneStarting": "rclone се још покреће. Покушајте поново за тренутак",
+    "remoteNotWritten": "rclone није могао да упише датотеку у складиште",
+    "sourceGone": "{path} није фасцикла на овом серверу",
+    "sourcePath": "{name} треба пуну путању, на пример /mnt/user",
+    "lastSource": "Мора да остане бар један извор"
   },
   "visit": {
     "title": "Дељење",

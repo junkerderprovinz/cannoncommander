@@ -4562,7 +4562,19 @@
     "uploadRunning": "正在上传一个同名文件",
     "uploadsOneFolder": "只有指向单个文件夹的链接才能上传",
     "userPasswordElsewhere": "该用户通过 {method} 登录，密码由那里管理",
-    "windowsOnly": "仅在 Windows 中可用"
+    "windowsOnly": "仅在 Windows 中可用",
+    "ownFolder": "{path} 存放着 CannonCommander 自己的数据，因此在这里不能打开",
+    "programFolder": "{path} 存放着 CannonCommander 运行的程序，因此在这里不能打开",
+    "optionLocal": "{option} 不能用于位于本服务器文件夹上的远程存储",
+    "optionProgram": "{option} 可能让 rclone 在本服务器上启动程序，因此不能在这里设置",
+    "mountTaken": "远程存储 {name} 已在使用 {path}",
+    "mountNotEmpty": "{path} 不是空的。rclone 需要一个空文件夹来挂载",
+    "rcloneMissing": "本服务器上没有安装 rclone",
+    "rcloneStarting": "rclone 仍在启动，请稍后再试",
+    "remoteNotWritten": "rclone 无法把文件写入远程存储",
+    "sourceGone": "{path} 不是本服务器上的文件夹",
+    "sourcePath": "{name} 需要完整路径，例如 /mnt/user",
+    "lastSource": "至少要保留一个源"
   },
   "visit": {
     "title": "分享",

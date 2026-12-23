@@ -4720,7 +4720,19 @@
     "uploadRunning": "Bu adda bir dosya şu an yükleniyor",
     "uploadsOneFolder": "Yüklemeler yalnızca tek bir klasöre giden bağlantıda olur",
     "userPasswordElsewhere": "Bu kullanıcı {method} üzerinden giriş yapıyor, parola orada tutuluyor",
-    "windowsOnly": "Bu yalnızca Windows'ta var"
+    "windowsOnly": "Bu yalnızca Windows'ta var",
+    "ownFolder": "{path} CannonCommander'ın kendi verilerini içeriyor, bu yüzden burada kapalı kalıyor",
+    "programFolder": "{path} CannonCommander'ın çalıştırdığı programları içeriyor, bu yüzden burada kapalı kalıyor",
+    "optionLocal": "{option}, bu sunucudaki bir klasörde duran uzak konumda çalışmaz",
+    "optionProgram": "{option} ile rclone bu sunucuda bir program başlatabilir, bu yüzden burada ayarlanamaz",
+    "mountTaken": "{name} uzak konumu zaten {path} klasörünü kullanıyor",
+    "mountNotEmpty": "{path} boş değil. rclone bağlamak için boş bir klasör ister",
+    "rcloneMissing": "rclone bu sunucuda kurulu değil",
+    "rcloneStarting": "rclone hâlâ başlıyor. Birazdan yeniden dene",
+    "remoteNotWritten": "rclone dosyayı uzak konuma yazamadı",
+    "sourceGone": "{path} bu sunucuda bir klasör değil",
+    "sourcePath": "{name} için /mnt/user gibi tam bir yol gerekli",
+    "lastSource": "En az bir kaynak kalmalı"
   },
   "visit": {
     "title": "Paylaşım",

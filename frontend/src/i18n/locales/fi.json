@@ -4720,7 +4720,19 @@
     "uploadRunning": "Samannimistä tiedostoa ladataan juuri nyt",
     "uploadsOneFolder": "Lataaminen palvelimelle toimii vain yhteen kansioon osoittavalla linkillä",
     "userPasswordElsewhere": "Tämä käyttäjä kirjautuu palvelun {method} kautta, salasana on siellä",
-    "windowsOnly": "Tämä on vain Windowsissa"
+    "windowsOnly": "Tämä on vain Windowsissa",
+    "ownFolder": "{path} sisältää CannonCommanderin omia tietoja, joten se pysyy täällä suljettuna",
+    "programFolder": "{path} sisältää ohjelmia, joita CannonCommander suorittaa, joten se pysyy täällä suljettuna",
+    "optionLocal": "{option} ei toimi etäkohteessa, joka on tämän palvelimen kansiossa",
+    "optionProgram": "Asetuksella {option} rclone voisi käynnistää ohjelman tällä palvelimella, joten sitä ei voi asettaa täällä",
+    "mountTaken": "Etäkohde {name} käyttää jo kansiota {path}",
+    "mountNotEmpty": "{path} ei ole tyhjä. rclone tarvitsee liittämiseen tyhjän kansion",
+    "rcloneMissing": "rclonea ei ole asennettu tälle palvelimelle",
+    "rcloneStarting": "rclone käynnistyy vielä. Yritä hetken kuluttua uudelleen",
+    "remoteNotWritten": "rclone ei voinut kirjoittaa tiedostoa etäkohteeseen",
+    "sourceGone": "{path} ei ole kansio tällä palvelimella",
+    "sourcePath": "{name} tarvitsee täydellisen polun, kuten /mnt/user",
+    "lastSource": "Ainakin yhden lähteen on jäätävä"
   },
   "visit": {
     "title": "Jako",

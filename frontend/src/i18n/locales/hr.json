@@ -4878,7 +4878,19 @@
     "uploadRunning": "Datoteka s tim nazivom upravo se prenosi",
     "uploadsOneFolder": "Prijenos radi samo za poveznicu na jednu mapu",
     "userPasswordElsewhere": "Ovaj se korisnik prijavljuje preko {method}, lozinka se čuva ondje",
-    "windowsOnly": "To postoji samo u Windowsima"
+    "windowsOnly": "To postoji samo u Windowsima",
+    "ownFolder": "{path} sadrži vlastite podatke CannonCommandera i zato ovdje ostaje zatvorena",
+    "programFolder": "{path} sadrži programe koje CannonCommander pokreće i zato ovdje ostaje zatvorena",
+    "optionLocal": "{option} ne radi za udaljenu pohranu u mapi na ovom poslužitelju",
+    "optionProgram": "Uz {option} rclone bi mogao pokrenuti program na ovom poslužitelju, zato se to ovdje ne može postaviti",
+    "mountTaken": "Udaljena pohrana {name} već koristi {path}",
+    "mountNotEmpty": "{path} nije prazna. rclone treba praznu mapu za montiranje",
+    "rcloneMissing": "rclone nije instaliran na ovom poslužitelju",
+    "rcloneStarting": "rclone se još pokreće. Pokušajte ponovno za trenutak",
+    "remoteNotWritten": "rclone nije mogao zapisati datoteku u udaljenu pohranu",
+    "sourceGone": "{path} nije mapa na ovom poslužitelju",
+    "sourcePath": "{name} treba punu putanju, primjerice /mnt/user",
+    "lastSource": "Mora ostati barem jedan izvor"
   },
   "visit": {
     "title": "Dijeljenje",

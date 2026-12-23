@@ -5036,7 +5036,19 @@
     "uploadRunning": "Failas tokiu pavadinimu dabar įkeliamas",
     "uploadsOneFolder": "Įkelti galima tik per nuorodą į vieną aplanką",
     "userPasswordElsewhere": "Šis naudotojas prisijungia per {method}, slaptažodis laikomas ten",
-    "windowsOnly": "Tai yra tik Windows sistemoje"
+    "windowsOnly": "Tai yra tik Windows sistemoje",
+    "ownFolder": "{path} yra paties CannonCommander duomenys, todėl čia jis lieka uždarytas",
+    "programFolder": "{path} yra programos, kurias paleidžia CannonCommander, todėl čia jis lieka uždarytas",
+    "optionLocal": "{option} neveikia su nuotoline vieta, esančia šio serverio aplanke",
+    "optionProgram": "Su {option} rclone galėtų šiame serveryje paleisti programą, todėl čia to nustatyti negalima",
+    "mountTaken": "Nuotolinė vieta {name} jau naudoja {path}",
+    "mountNotEmpty": "{path} nėra tuščias. rclone prijungimui reikia tuščio aplanko",
+    "rcloneMissing": "rclone šiame serveryje neįdiegtas",
+    "rcloneStarting": "rclone dar paleidžiamas. Pabandyk po akimirkos",
+    "remoteNotWritten": "rclone negalėjo įrašyti failo į nuotolinę vietą",
+    "sourceGone": "{path} nėra šio serverio aplankas",
+    "sourcePath": "{name} reikia viso kelio, pavyzdžiui, /mnt/user",
+    "lastSource": "Turi likti bent vienas šaltinis"
   },
   "visit": {
     "title": "Bendrinimas",

@@ -4562,7 +4562,19 @@
     "uploadRunning": "มีไฟล์ชื่อนี้กำลังอัปโหลดอยู่",
     "uploadsOneFolder": "อัปโหลดได้เฉพาะผ่านลิงก์ไปยังโฟลเดอร์เดียว",
     "userPasswordElsewhere": "ผู้ใช้นี้เข้าสู่ระบบผ่าน {method} รหัสผ่านเก็บอยู่ที่นั่น",
-    "windowsOnly": "มีเฉพาะใน Windows"
+    "windowsOnly": "มีเฉพาะใน Windows",
+    "ownFolder": "{path} มีข้อมูลของ CannonCommander เอง จึงเปิดที่นี่ไม่ได้",
+    "programFolder": "{path} มีโปรแกรมที่ CannonCommander เรียกใช้ จึงเปิดที่นี่ไม่ได้",
+    "optionLocal": "{option} ใช้กับปลายทางระยะไกลที่อยู่ในโฟลเดอร์ของเซิร์ฟเวอร์นี้ไม่ได้",
+    "optionProgram": "{option} อาจทำให้ rclone เริ่มโปรแกรมบนเซิร์ฟเวอร์นี้ได้ จึงตั้งค่าที่นี่ไม่ได้",
+    "mountTaken": "ปลายทางระยะไกล {name} ใช้ {path} อยู่แล้ว",
+    "mountNotEmpty": "{path} ไม่ว่าง rclone ต้องใช้โฟลเดอร์ว่างในการเมานต์",
+    "rcloneMissing": "ไม่ได้ติดตั้ง rclone บนเซิร์ฟเวอร์นี้",
+    "rcloneStarting": "rclone กำลังเริ่มทำงาน โปรดลองอีกครั้งในอีกสักครู่",
+    "remoteNotWritten": "rclone เขียนไฟล์ไปยังปลายทางระยะไกลไม่ได้",
+    "sourceGone": "{path} ไม่ใช่โฟลเดอร์บนเซิร์ฟเวอร์นี้",
+    "sourcePath": "{name} ต้องมีพาธแบบเต็ม เช่น /mnt/user",
+    "lastSource": "ต้องเหลือแหล่งข้อมูลอย่างน้อยหนึ่งแห่ง"
   },
   "visit": {
     "title": "การแชร์",

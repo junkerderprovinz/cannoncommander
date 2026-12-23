@@ -68,7 +68,7 @@ func (s *service) configured() (Sources, error) {
 
 func (s *service) saveSources(list []settings.StoredSource) (Sources, error) {
 	if err := cleanSources(list); err != nil {
-		return Sources{}, v1.Errorf(http.StatusBadRequest, err.Error())
+		return Sources{}, err
 	}
 	// A source saved earlier may stay, since the resolver protects what it
 	// shows and the page sends the whole list.
@@ -76,16 +76,16 @@ func (s *service) saveSources(list []settings.StoredSource) (Sources, error) {
 	for _, src := range list {
 		saved := slices.ContainsFunc(old.Sources, func(o settings.StoredSource) bool { return filepath.Clean(o.Path) == src.Path })
 		if info, err := os.Stat(src.Path); err != nil || !info.IsDir() {
-			gone := v1.Errorf(http.StatusBadRequest, src.Path+" is not a folder on the server")
-			// The page's own sentence names no path, so it only fits the
+			// The sentence for noFolder names no path, so it only fits the
 			// folder being added.
+			code := "sourceGone"
 			if !saved {
-				gone.Code = "noFolder"
+				code = "noFolder"
 			}
-			return Sources{}, gone
+			return Sources{}, v1.Coded(http.StatusBadRequest, code, src.Path+" is not a folder on the server").With("path", src.Path)
 		}
-		if why := s.ownFolder(src.Path); why != "" && !saved {
-			return Sources{}, v1.Errorf(http.StatusBadRequest, why+", so it cannot be a source")
+		if why := s.ownFolder(src.Path); why != nil && !saved {
+			return Sources{}, why
 		}
 	}
 	file := s.sourcesFile()
@@ -98,22 +98,22 @@ func (s *service) saveSources(list []settings.StoredSource) (Sources, error) {
 	return s.sources()
 }
 
-// ownFolder says why the folder dir belongs to the app itself, or returns "".
-func (s *service) ownFolder(dir string) string {
+// ownFolder says why the folder dir belongs to the app itself, or returns nil.
+func (s *service) ownFolder(dir string) *v1.Problem {
 	switch {
 	case s.deps.FS.InData(dir):
-		return dir + " holds CannonCommander's own data"
+		return v1.Coded(http.StatusBadRequest, "ownFolder", dir+" holds CannonCommander's own data, so it cannot be a source").With("path", dir)
 	case s.deps.FS.InImage(dir):
-		return dir + " is part of the system CannonCommander runs on"
+		return v1.Coded(http.StatusBadRequest, "programFolder", dir+" is part of the system CannonCommander runs on, so it cannot be a source").With("path", dir)
 	}
-	return ""
+	return nil
 }
 
 // cleanSources checks the list the way the settings page does and tidies
 // paths and patterns, so saving twice gives the same file.
 func cleanSources(list []settings.StoredSource) error {
 	if len(list) == 0 {
-		return fmt.Errorf("keep at least one source")
+		return v1.Coded(http.StatusBadRequest, "lastSource", "keep at least one source")
 	}
 	names := map[string]bool{}
 	paths := map[string]bool{}
@@ -121,20 +121,20 @@ func cleanSources(list []settings.StoredSource) error {
 		s := &list[i]
 		s.Name = strings.TrimSpace(s.Name)
 		if s.Name == "" {
-			return fmt.Errorf("give every source a name")
+			return v1.Errorf(http.StatusBadRequest, "give every source a name")
 		}
 		if names[strings.ToLower(s.Name)] {
-			return fmt.Errorf("there is already a source called %s", s.Name)
+			return v1.Errorf(http.StatusBadRequest, "there is already a source called "+s.Name)
 		}
 		names[strings.ToLower(s.Name)] = true
 
 		p := strings.TrimSpace(s.Path)
 		if !filepath.IsAbs(p) {
-			return fmt.Errorf("%s: the folder needs a full path such as /mnt/user", s.Name)
+			return v1.Coded(http.StatusBadRequest, "sourcePath", s.Name+": the folder needs a full path such as /mnt/user").With("name", s.Name)
 		}
 		s.Path = filepath.Clean(p)
 		if paths[s.Path] {
-			return fmt.Errorf("%s is already a source", s.Path)
+			return v1.Errorf(http.StatusBadRequest, s.Path+" is already a source")
 		}
 		paths[s.Path] = true
 
@@ -145,7 +145,7 @@ func cleanSources(list []settings.StoredSource) error {
 				continue
 			}
 			if _, err := settings.ExcludeRule(pat); err != nil {
-				return err
+				return v1.Errorf(http.StatusBadRequest, err.Error())
 			}
 			exclude = append(exclude, pat)
 		}

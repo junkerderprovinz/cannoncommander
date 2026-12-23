@@ -4720,7 +4720,19 @@
     "uploadRunning": "پرونده‌ای با این نام اکنون در حال بارگذاری است",
     "uploadsOneFolder": "بارگذاری فقط برای پیوند به یک پوشه کار می‌کند",
     "userPasswordElsewhere": "این کاربر از راه {method} وارد می‌شود و گذرواژه همان‌جاست",
-    "windowsOnly": "این فقط در Windows وجود دارد"
+    "windowsOnly": "این فقط در Windows وجود دارد",
+    "ownFolder": "{path} داده‌های خود CannonCommander را دارد، برای همین اینجا بسته می‌ماند",
+    "programFolder": "{path} برنامه‌هایی را دارد که CannonCommander اجرا می‌کند، برای همین اینجا بسته می‌ماند",
+    "optionLocal": "{option} برای مقصد دوری که روی پوشه‌ای از همین سرور است کار نمی‌کند",
+    "optionProgram": "با {option}، rclone می‌تواند برنامه‌ای را روی این سرور اجرا کند، برای همین اینجا تنظیم نمی‌شود",
+    "mountTaken": "مقصد دور {name} از قبل از {path} استفاده می‌کند",
+    "mountNotEmpty": "{path} خالی نیست. rclone برای سوار کردن به پوشه‌ای خالی نیاز دارد",
+    "rcloneMissing": "rclone روی این سرور نصب نیست",
+    "rcloneStarting": "rclone هنوز در حال راه‌اندازی است. کمی بعد دوباره امتحان کنید",
+    "remoteNotWritten": "rclone نتوانست فایل را در مقصد دور بنویسد",
+    "sourceGone": "{path} پوشه‌ای روی این سرور نیست",
+    "sourcePath": "{name} به مسیر کامل نیاز دارد، مانند /mnt/user",
+    "lastSource": "دست‌کم یک منبع باید بماند"
   },
   "visit": {
     "title": "اشتراک",

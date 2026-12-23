@@ -9,7 +9,7 @@ import { attempt, c, refusal, toolLine } from '@/features/config/shared';
 import { t } from '@/i18n';
 import { houseAsk } from '@/ui/house/ask';
 import { scene } from '@/ui/house/scenes';
-import { reloadRemotes } from '@/features/remotes/store';
+import { reloadRemotes, remoteError } from '@/features/remotes/store';
 import { loadCatalog, markOf, remoteKind, testVerdict } from '../remotes';
 import RemoteWin from '../wins/RemoteWin.vue';
 import { emptyArt } from '@/ui/art/empty';
@@ -95,7 +95,7 @@ function remove(r: Remote) {
       <ConnectionRow v-for="r in remotes" :key="r.name" :name="r.name" :mark="markFor(r)" :status="remoteKind(r, providers)" :test="tests[r.name]"
         :text="rowText" :actions="actionsOf(r)" @test="test(r)" @edit="edit(r)" @remove="remove(r)">
         <template #badges>
-          <Pill v-if="r.error" tone="warn" :title="c('remotes.mountFailed', { error: r.error })">{{ c('remotes.failedPill') }}</Pill>
+          <Pill v-if="r.error" tone="warn" :title="c('remotes.mountFailed', { error: remoteError(r) })">{{ c('remotes.failedPill') }}</Pill>
           <Pill v-else-if="!r.mounted" tone="state">{{ c('remotes.unmountedPill') }}</Pill>
           <Pill v-if="r.programs" tone="warn" :title="c('remotes.startsProgramTip', { options: r.programs.join(', ') })">{{ c('remotes.startsProgram', { options: r.programs.join(', ') }) }}</Pill>
         </template>

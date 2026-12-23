@@ -4720,7 +4720,19 @@
     "uploadRunning": "Sama nimega faili laaditakse praegu üles",
     "uploadsOneFolder": "Üleslaadimine töötab ainult ühele kaustale viitava lingiga",
     "userPasswordElsewhere": "See kasutaja logib sisse teenuse {method} kaudu, parool on seal",
-    "windowsOnly": "See on olemas ainult Windowsis"
+    "windowsOnly": "See on olemas ainult Windowsis",
+    "ownFolder": "{path} sisaldab CannonCommanderi enda andmeid ja jääb seetõttu siin suletuks",
+    "programFolder": "{path} sisaldab programme, mida CannonCommander käivitab, ja jääb seetõttu siin suletuks",
+    "optionLocal": "{option} ei tööta kaugsihtkohaga, mis asub selle serveri kaustas",
+    "optionProgram": "Valikuga {option} saaks rclone selles serveris programmi käivitada, seega ei saa seda siin määrata",
+    "mountTaken": "Kaugsihtkoht {name} kasutab juba kausta {path}",
+    "mountNotEmpty": "{path} ei ole tühi. rclone vajab ühendamiseks tühja kausta",
+    "rcloneMissing": "rclone ei ole sellesse serverisse paigaldatud",
+    "rcloneStarting": "rclone alles käivitub. Proovi hetke pärast uuesti",
+    "remoteNotWritten": "rclone ei saanud faili kaugsihtkohta kirjutada",
+    "sourceGone": "{path} ei ole selle serveri kaust",
+    "sourcePath": "{name} vajab täielikku teed, näiteks /mnt/user",
+    "lastSource": "Vähemalt üks allikas peab alles jääma"
   },
   "visit": {
     "title": "Jagamine",

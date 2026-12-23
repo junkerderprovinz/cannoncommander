@@ -4720,7 +4720,19 @@
     "uploadRunning": "En fil med dette navn uploades lige nu",
     "uploadsOneFolder": "Upload virker kun med et link til én mappe",
     "userPasswordElsewhere": "Denne bruger logger ind via {method}, adgangskoden ligger der",
-    "windowsOnly": "Det findes kun i Windows"
+    "windowsOnly": "Det findes kun i Windows",
+    "ownFolder": "{path} indeholder CannonCommanders egne data og forbliver derfor lukket her",
+    "programFolder": "{path} indeholder programmer, som CannonCommander kører, og forbliver derfor lukket her",
+    "optionLocal": "{option} virker ikke for et fjernmål i en mappe på denne server",
+    "optionProgram": "Med {option} kunne rclone starte et program på denne server, så det kan ikke angives her",
+    "mountTaken": "Fjernmålet {name} bruger allerede {path}",
+    "mountNotEmpty": "{path} er ikke tom. rclone skal bruge en tom mappe til monteringen",
+    "rcloneMissing": "rclone er ikke installeret på denne server",
+    "rcloneStarting": "rclone er stadig ved at starte. Prøv igen om lidt",
+    "remoteNotWritten": "rclone kunne ikke skrive filen til fjernmålet",
+    "sourceGone": "{path} er ikke en mappe på denne server",
+    "sourcePath": "{name} skal have en fuld sti som /mnt/user",
+    "lastSource": "Mindst én kilde skal blive"
   },
   "visit": {
     "title": "Deling",

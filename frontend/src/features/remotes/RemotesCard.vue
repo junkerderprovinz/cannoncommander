@@ -14,13 +14,13 @@ import { folderItems } from '@/files/menus';
 import { t } from '@/i18n';
 import { usePanels } from '@/stores/panels';
 import { useUser } from '@/stores/user';
-import { reloadRemotes, remotes } from './store';
+import { reloadRemotes, remoteError, remotes } from './store';
 
 const F = usePanels(), user = useUser();
 const shown = computed(() => !host.desktop && remotes.list.length > 0);
 const pinnedAs = (r: Remote) => user.bookmarks.find((b) => b.path === r.mount);
 const state = (r: Remote) => (r.error ? t('remotes.failed') : r.mounted ? '' : t('remotes.unmounted'));
-const tip = (r: Remote) => [r.mount, r.error ? t('remotes.failedTip', { error: r.error }) : r.mounted ? t('remotes.mountedTip') : t('remotes.unmountedTip')].join('\n');
+const tip = (r: Remote) => [r.mount, r.error ? t('remotes.failedTip', { error: remoteError(r) }) : r.mounted ? t('remotes.mountedTip') : t('remotes.unmountedTip')].join('\n');
 
 function togglePin(r: Remote) {
   const b = pinnedAs(r);

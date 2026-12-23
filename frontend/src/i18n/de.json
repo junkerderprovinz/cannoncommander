@@ -720,6 +720,18 @@
     "uploadRunning": "Eine Datei mit diesem Namen wird gerade hochgeladen",
     "uploadsOneFolder": "Uploads gehen nur bei einem Link auf einen Ordner",
     "userPasswordElsewhere": "Dieser Benutzer meldet sich über {method} an, das Passwort liegt dort",
-    "windowsOnly": "Das gibt es nur unter Windows"
+    "windowsOnly": "Das gibt es nur unter Windows",
+    "ownFolder": "{path} enthält CannonCommanders eigene Daten und bleibt deshalb hier zu",
+    "programFolder": "{path} enthält Programme, die CannonCommander ausführt, und bleibt deshalb hier zu",
+    "optionLocal": "{option} geht nicht bei einem Fernziel, das auf einem Ordner dieses Servers liegt",
+    "optionProgram": "Mit {option} könnte rclone auf diesem Server ein Programm starten, darum lässt es sich hier nicht setzen",
+    "mountTaken": "{path} gehört schon zum Fernziel {name}",
+    "mountNotEmpty": "{path} ist nicht leer. rclone braucht zum Einhängen einen leeren Ordner",
+    "rcloneMissing": "rclone ist auf diesem Server nicht installiert",
+    "rcloneStarting": "rclone startet noch. Versuch es bitte gleich noch einmal",
+    "remoteNotWritten": "rclone konnte die Datei nicht auf das Fernziel schreiben",
+    "sourceGone": "{path} ist kein Ordner auf diesem Server",
+    "sourcePath": "{name} braucht einen vollständigen Pfad wie /mnt/user",
+    "lastSource": "Mindestens eine Quelle muss bleiben"
   }
 }

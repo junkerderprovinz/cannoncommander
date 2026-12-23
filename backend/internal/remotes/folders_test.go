@@ -157,6 +157,32 @@ func TestASavedRemoteOnTheDataFolderIsNotMounted(t *testing.T) {
 	}
 }
 
+func TestARefusalNamesItsReason(t *testing.T) {
+	f, base := newDataFixture(t)
+	bin := base + "/bin"
+	if err := os.Mkdir(bin, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	f.s.fs = f.s.fs.WithPrograms([]string{bin + "/rclone"}, nil)
+	data := base + "/config"
+	for _, c := range []struct {
+		in         Input
+		code, name string
+		value      string
+	}{
+		{Input{Type: "local", Path: &data}, "ownFolder", "path", data},
+		{Input{Type: "local", Path: &bin}, "programFolder", "path", bin},
+		{Input{Type: "local", Path: ptr(base + "/docs"), Params: map[string]string{"encoding": "None"}}, "optionLocal", "option", "encoding"},
+		{Input{Type: "cache", Params: map[string]string{"remote": base + "/docs", "tmp_upload_path": base + "/docs"}}, "optionLocal", "option", "tmp_upload_path"},
+		{Input{Type: "sftp", Params: map[string]string{"ssh": "true"}}, "optionProgram", "option", "ssh"},
+	} {
+		_, err := f.s.Test(t.Context(), c.in)
+		if code, params := v1.CodeOf(err); code != c.code || params[c.name] != c.value {
+			t.Errorf("%v: %v is %q with %v", c.in, err, code, params)
+		}
+	}
+}
+
 func TestTheListSaysWhyARemoteIsRefused(t *testing.T) {
 	f, base := newDataFixture(t)
 	names := f.savedOnTheData(base + "/config")
@@ -166,8 +192,8 @@ func TestTheListSaysWhyARemoteIsRefused(t *testing.T) {
 		t.Fatalf("listed %+v", list.Remotes)
 	}
 	for _, r := range list.Remotes {
-		if !strings.Contains(r.Error, "CannonCommander's own data") {
-			t.Errorf("%s: %q", r.Name, r.Error)
+		if !strings.Contains(r.Error, "CannonCommander's own data") || r.ErrorCode != "ownFolder" || r.ErrorParams["path"] == nil {
+			t.Errorf("%s: %q, %q with %v", r.Name, r.Error, r.ErrorCode, r.ErrorParams)
 		}
 	}
 }

@@ -4562,7 +4562,19 @@
     "uploadRunning": "同じ名前のファイルを今アップロードしています",
     "uploadsOneFolder": "アップロードできるのは1つのフォルダーへのリンクだけです",
     "userPasswordElsewhere": "このユーザーは {method} でログインするため、パスワードはそちらで管理されています",
-    "windowsOnly": "これは Windows でのみ使えます"
+    "windowsOnly": "これは Windows でのみ使えます",
+    "ownFolder": "{path} には CannonCommander 自身のデータがあるため、ここでは開けません",
+    "programFolder": "{path} には CannonCommander が実行するプログラムがあるため、ここでは開けません",
+    "optionLocal": "{option} は、このサーバーのフォルダーにあるリモートでは使えません",
+    "optionProgram": "{option} により rclone がこのサーバーでプログラムを起動できてしまうため、ここでは設定できません",
+    "mountTaken": "リモート {name} がすでに {path} を使っています",
+    "mountNotEmpty": "{path} は空ではありません。rclone のマウントには空のフォルダーが必要です",
+    "rcloneMissing": "rclone はこのサーバーにインストールされていません",
+    "rcloneStarting": "rclone はまだ起動中です。少し待ってからもう一度お試しください",
+    "remoteNotWritten": "rclone はファイルをリモートに書き込めませんでした",
+    "sourceGone": "{path} はこのサーバーのフォルダーではありません",
+    "sourcePath": "{name} には /mnt/user のような完全なパスが必要です",
+    "lastSource": "ソースは少なくとも 1 つ必要です"
   },
   "visit": {
     "title": "共有",

@@ -5036,7 +5036,19 @@
     "uploadRunning": "Файл с таким именем сейчас загружается",
     "uploadsOneFolder": "Загрузка работает только для ссылки на одну папку",
     "userPasswordElsewhere": "Этот пользователь входит через {method}, пароль хранится там",
-    "windowsOnly": "Это есть только в Windows"
+    "windowsOnly": "Это есть только в Windows",
+    "ownFolder": "В {path} лежат данные самого CannonCommander, поэтому здесь эта папка закрыта",
+    "programFolder": "В {path} лежат программы, которые запускает CannonCommander, поэтому здесь эта папка закрыта",
+    "optionLocal": "{option} не работает для хранилища в папке на этом сервере",
+    "optionProgram": "С {option} rclone мог бы запустить программу на этом сервере, поэтому здесь это задать нельзя",
+    "mountTaken": "Хранилище {name} уже использует {path}",
+    "mountNotEmpty": "Папка {path} не пуста. Для подключения rclone нужна пустая папка",
+    "rcloneMissing": "rclone не установлен на этом сервере",
+    "rcloneStarting": "rclone ещё запускается. Попробуйте снова через минуту",
+    "remoteNotWritten": "rclone не смог записать файл в хранилище",
+    "sourceGone": "{path} не папка на этом сервере",
+    "sourcePath": "Для {name} нужен полный путь, например /mnt/user",
+    "lastSource": "Должен остаться хотя бы один источник"
   },
   "visit": {
     "title": "Общий доступ",

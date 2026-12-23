@@ -4720,7 +4720,19 @@
     "uploadRunning": "Verið er að hlaða upp skrá með þessu heiti núna",
     "uploadsOneFolder": "Upphleðsla virkar aðeins með tengli á eina möppu",
     "userPasswordElsewhere": "Þessi notandi skráir sig inn í gegnum {method}, lykilorðið er geymt þar",
-    "windowsOnly": "Þetta er aðeins til í Windows"
+    "windowsOnly": "Þetta er aðeins til í Windows",
+    "ownFolder": "{path} geymir gögn CannonCommander sjálfs og er því lokuð hér",
+    "programFolder": "{path} geymir forrit sem CannonCommander keyrir og er því lokuð hér",
+    "optionLocal": "{option} virkar ekki fyrir fjartengingu í möppu á þessum netþjóni",
+    "optionProgram": "Með {option} gæti rclone ræst forrit á þessum netþjóni og því er ekki hægt að stilla það hér",
+    "mountTaken": "Fjartengingin {name} notar nú þegar {path}",
+    "mountNotEmpty": "{path} er ekki tóm. rclone þarf tóma möppu til að tengja við",
+    "rcloneMissing": "rclone er ekki uppsett á þessum netþjóni",
+    "rcloneStarting": "rclone er enn að ræsast. Reyndu aftur eftir augnablik",
+    "remoteNotWritten": "rclone gat ekki skrifað skrána á fjartenginguna",
+    "sourceGone": "{path} er ekki mappa á þessum netþjóni",
+    "sourcePath": "{name} þarf fulla slóð eins og /mnt/user",
+    "lastSource": "Að minnsta kosti ein uppspretta verður að vera eftir"
   },
   "visit": {
     "title": "Deiling",

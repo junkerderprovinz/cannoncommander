@@ -4720,7 +4720,19 @@
     "uploadRunning": "Egy ilyen nevű fájl feltöltése épp folyamatban van",
     "uploadsOneFolder": "Feltöltés csak egyetlen mappára mutató hivatkozásnál működik",
     "userPasswordElsewhere": "Ez a felhasználó ezen keresztül lép be: {method}, a jelszó ott van",
-    "windowsOnly": "Ez csak Windowson létezik"
+    "windowsOnly": "Ez csak Windowson létezik",
+    "ownFolder": "A(z) {path} a CannonCommander saját adatait tartalmazza, ezért itt zárva marad",
+    "programFolder": "A(z) {path} a CannonCommander által futtatott programokat tartalmaz, ezért itt zárva marad",
+    "optionLocal": "A(z) {option} nem működik olyan távoli célnál, amely ennek a szervernek egy mappájában van",
+    "optionProgram": "A(z) {option} beállítással az rclone programot indíthatna ezen a szerveren, ezért itt nem adható meg",
+    "mountTaken": "A(z) {name} távoli cél már használja ezt: {path}",
+    "mountNotEmpty": "A(z) {path} nem üres. Az rclone-nak üres mappa kell a csatoláshoz",
+    "rcloneMissing": "Az rclone nincs telepítve ezen a szerveren",
+    "rcloneStarting": "Az rclone még indul. Próbáld újra egy kicsit később",
+    "remoteNotWritten": "Az rclone nem tudta a távoli célra írni a fájlt",
+    "sourceGone": "A(z) {path} nem mappa ezen a szerveren",
+    "sourcePath": "A(z) {name} forrásnak teljes útvonal kell, például /mnt/user",
+    "lastSource": "Legalább egy forrásnak maradnia kell"
   },
   "visit": {
     "title": "Megosztás",

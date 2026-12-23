@@ -5036,7 +5036,19 @@
     "uploadRunning": "Файл із такою назвою зараз вивантажується",
     "uploadsOneFolder": "Вивантаження працює лише для посилання на одну теку",
     "userPasswordElsewhere": "Цей користувач входить через {method}, пароль зберігається там",
-    "windowsOnly": "Це є лише у Windows"
+    "windowsOnly": "Це є лише у Windows",
+    "ownFolder": "У {path} лежать дані самого CannonCommander, тому тут ця тека закрита",
+    "programFolder": "У {path} лежать програми, які запускає CannonCommander, тому тут ця тека закрита",
+    "optionLocal": "{option} не працює для сховища в теці на цьому сервері",
+    "optionProgram": "З {option} rclone міг би запустити програму на цьому сервері, тому тут це задати не можна",
+    "mountTaken": "Сховище {name} вже використовує {path}",
+    "mountNotEmpty": "Тека {path} не порожня. Для під'єднання rclone потрібна порожня тека",
+    "rcloneMissing": "rclone не встановлено на цьому сервері",
+    "rcloneStarting": "rclone ще запускається. Спробуйте знову за мить",
+    "remoteNotWritten": "rclone не зміг записати файл у сховище",
+    "sourceGone": "{path} не є текою на цьому сервері",
+    "sourcePath": "Для {name} потрібен повний шлях, наприклад /mnt/user",
+    "lastSource": "Має лишитися хоча б одне джерело"
   },
   "visit": {
     "title": "Спільний доступ",

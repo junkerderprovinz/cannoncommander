@@ -34,7 +34,7 @@ func (s *Service) checkMount(dir, self string, rows []row) error {
 			continue
 		}
 		if within(dir, r.Mount) || within(r.Mount, dir) {
-			return v1.Errorf(http.StatusBadRequest, dir+" is already taken by the remote "+r.Name)
+			return v1.Coded(http.StatusBadRequest, "mountTaken", dir+" is already taken by the remote "+r.Name).With("path", dir).With("name", r.Name)
 		}
 	}
 	return nil
@@ -90,7 +90,7 @@ func (s *Service) params(ctx context.Context, p *provider, in, stored map[string
 			}
 		}
 		if startsProgram(k, v) && v != stored[k] {
-			return nil, nil, "", nil, v1.Errorf(http.StatusBadRequest, k+" could make rclone start a program on this server, so it cannot be set here")
+			return nil, nil, "", nil, v1.Coded(http.StatusBadRequest, "optionProgram", k+" could make rclone start a program on this server, so it cannot be set here").With("option", k)
 		}
 		set[k] = v
 	}

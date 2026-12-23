@@ -51,7 +51,7 @@ type Service struct {
 	mu sync.Mutex
 
 	errMu sync.Mutex
-	errs  map[string]string
+	errs  map[string]error
 
 	provMu sync.Mutex
 	provs  []provider
@@ -66,15 +66,19 @@ type Remote struct {
 	Type string `json:"type"`
 	// Provider is the product behind the remote where its parameters name
 	// one, for its logo.
-	Provider     string            `json:"provider,omitempty"`
-	Path         string            `json:"path"`
-	Mount        string            `json:"mount"`
-	Label        string            `json:"label"`
-	Mounted      bool              `json:"mounted"`
-	MountOnStart bool              `json:"mountOnStart"`
-	Error        string            `json:"error,omitempty"`
-	Params       map[string]string `json:"params,omitempty"`
-	Secrets      []string          `json:"secrets,omitempty"`
+	Provider     string `json:"provider,omitempty"`
+	Path         string `json:"path"`
+	Mount        string `json:"mount"`
+	Label        string `json:"label"`
+	Mounted      bool   `json:"mounted"`
+	MountOnStart bool   `json:"mountOnStart"`
+	Error        string `json:"error,omitempty"`
+	// ErrorCode and ErrorParams say Error the way a problem does, for an
+	// interface that shows it in its own language.
+	ErrorCode   string            `json:"errorCode,omitempty"`
+	ErrorParams map[string]any    `json:"errorParams,omitempty"`
+	Params      map[string]string `json:"params,omitempty"`
+	Secrets     []string          `json:"secrets,omitempty"`
 	// Programs names the options that can make rclone start a program, for
 	// admins.
 	Programs []string `json:"programs,omitempty"`
@@ -106,7 +110,7 @@ type List struct {
 }
 
 func newService(cfg Config, db store, mounting func(context.Context) (system.Mounting, error)) *Service {
-	s := &Service{cfg: cfg, db: db, mounting: mounting, readKey: readHostKey, errs: map[string]string{}}
+	s := &Service{cfg: cfg, db: db, mounting: mounting, readKey: readHostKey, errs: map[string]error{}}
 	if cfg.Binary != "" {
 		s.rc = socketClient(cfg.Socket)
 		s.d = newDaemon(cfg, s.rc)
@@ -253,10 +257,10 @@ func (s *Service) noteError(name string, err error) {
 		delete(s.errs, name)
 		return
 	}
-	s.errs[name] = err.Error()
+	s.errs[name] = err
 }
 
-func (s *Service) lastError(name string) string {
+func (s *Service) lastError(name string) error {
 	s.errMu.Lock()
 	defer s.errMu.Unlock()
 	return s.errs[name]
@@ -373,18 +377,27 @@ func (s *Service) labelAt(p string) string {
 	return (*m)[filepath.Clean(p)]
 }
 
+func (r *Remote) fail(err error) {
+	if err == nil {
+		return
+	}
+	r.Error = err.Error()
+	r.ErrorCode, r.ErrorParams = v1.CodeOf(problem(err))
+}
+
 // view shows a remote. Its parameters name the product to everybody, and
 // only admins get the parameters themselves.
 func (s *Service) view(ctx context.Context, r row, mounted map[string]bool, params map[string]string, p *provider, admin bool) Remote {
 	out := Remote{
 		Name: r.Name, Type: r.Type, Provider: providerFor(r.Type, params), Path: r.Path, Mount: r.Mount, Label: label(r, params),
-		Mounted: mounted[filepath.Clean(r.Mount)], MountOnStart: r.MountOnStart, Error: s.lastError(r.Name),
+		Mounted: mounted[filepath.Clean(r.Mount)], MountOnStart: r.MountOnStart,
 	}
+	out.fail(s.lastError(r.Name))
 	if params == nil || !admin {
 		return out
 	}
 	if err := s.checkFolder(ctx, r.Type, r.Path, params); err != nil {
-		out.Error = err.Error()
+		out.fail(err)
 	}
 	out.Programs = startedBy(params)
 	out.Params = map[string]string{}

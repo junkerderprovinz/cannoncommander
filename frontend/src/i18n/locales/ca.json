@@ -4878,7 +4878,19 @@
     "uploadRunning": "S'està pujant un fitxer amb aquest nom ara mateix",
     "uploadsOneFolder": "Les pujades només funcionen amb un enllaç a una carpeta",
     "userPasswordElsewhere": "Aquest usuari inicia la sessió mitjançant {method}, la contrasenya és allà",
-    "windowsOnly": "Això només existeix a Windows"
+    "windowsOnly": "Això només existeix a Windows",
+    "ownFolder": "{path} conté les dades pròpies del CannonCommander i per això aquí queda tancada",
+    "programFolder": "{path} conté programes que executa el CannonCommander i per això aquí queda tancada",
+    "optionLocal": "{option} no funciona amb un remot que és en una carpeta d'aquest servidor",
+    "optionProgram": "Amb {option}, l'rclone podria iniciar un programa en aquest servidor, i per això aquí no es pot definir",
+    "mountTaken": "El remot {name} ja fa servir {path}",
+    "mountNotEmpty": "{path} no és buida. L'rclone necessita una carpeta buida per muntar-hi",
+    "rcloneMissing": "L'rclone no està instal·lat en aquest servidor",
+    "rcloneStarting": "L'rclone encara s'està iniciant. Torneu-ho a provar d'aquí a un moment",
+    "remoteNotWritten": "L'rclone no ha pogut escriure el fitxer al remot",
+    "sourceGone": "{path} no és una carpeta d'aquest servidor",
+    "sourcePath": "{name} necessita un camí complet com ara /mnt/user",
+    "lastSource": "Hi ha de quedar com a mínim un origen"
   },
   "visit": {
     "title": "Compartició",

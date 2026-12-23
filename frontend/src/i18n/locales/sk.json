@@ -5036,7 +5036,19 @@
     "uploadRunning": "Súbor s týmto názvom sa práve nahráva",
     "uploadsOneFolder": "Nahrávanie funguje len pri odkaze na jeden priečinok",
     "userPasswordElsewhere": "Tento používateľ sa prihlasuje cez {method}, heslo je tam",
-    "windowsOnly": "Toto existuje iba vo Windows"
+    "windowsOnly": "Toto existuje iba vo Windows",
+    "ownFolder": "{path} obsahuje vlastné údaje CannonCommandera, a preto tu zostáva zatvorený",
+    "programFolder": "{path} obsahuje programy, ktoré CannonCommander spúšťa, a preto tu zostáva zatvorený",
+    "optionLocal": "{option} nefunguje pri vzdialenom cieli v priečinku na tomto serveri",
+    "optionProgram": "Pomocou {option} by rclone mohol na tomto serveri spustiť program, a preto sa to tu nedá nastaviť",
+    "mountTaken": "Vzdialený cieľ {name} už používa {path}",
+    "mountNotEmpty": "{path} nie je prázdny. rclone potrebuje na pripojenie prázdny priečinok",
+    "rcloneMissing": "rclone nie je na tomto serveri nainštalovaný",
+    "rcloneStarting": "rclone sa ešte spúšťa. Skúste to prosím o chvíľu znova",
+    "remoteNotWritten": "rclone nemohol zapísať súbor na vzdialený cieľ",
+    "sourceGone": "{path} nie je priečinok na tomto serveri",
+    "sourcePath": "{name} potrebuje úplnú cestu, napríklad /mnt/user",
+    "lastSource": "Aspoň jeden zdroj musí zostať"
   },
   "visit": {
     "title": "Zdieľanie",

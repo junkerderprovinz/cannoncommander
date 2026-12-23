@@ -4562,7 +4562,19 @@
     "uploadRunning": "Berkas dengan nama ini sedang diunggah",
     "uploadsOneFolder": "Unggahan hanya bisa untuk tautan ke satu folder",
     "userPasswordElsewhere": "Pengguna ini masuk lewat {method}, kata sandinya disimpan di sana",
-    "windowsOnly": "Ini hanya ada di Windows"
+    "windowsOnly": "Ini hanya ada di Windows",
+    "ownFolder": "{path} berisi data CannonCommander sendiri, jadi tetap tertutup di sini",
+    "programFolder": "{path} berisi program yang dijalankan CannonCommander, jadi tetap tertutup di sini",
+    "optionLocal": "{option} tidak berfungsi untuk remote yang berada di folder server ini",
+    "optionProgram": "Dengan {option}, rclone bisa menjalankan program di server ini, jadi tidak bisa diatur di sini",
+    "mountTaken": "Remote {name} sudah memakai {path}",
+    "mountNotEmpty": "{path} tidak kosong. rclone memerlukan folder kosong untuk pemasangan",
+    "rcloneMissing": "rclone tidak terpasang di server ini",
+    "rcloneStarting": "rclone masih dimulai. Silakan coba lagi sebentar lagi",
+    "remoteNotWritten": "rclone tidak bisa menulis file ke remote",
+    "sourceGone": "{path} bukan folder di server ini",
+    "sourcePath": "{name} memerlukan path lengkap seperti /mnt/user",
+    "lastSource": "Setidaknya satu sumber harus tetap ada"
   },
   "visit": {
     "title": "Tautan berbagi",

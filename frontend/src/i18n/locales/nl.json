@@ -4720,7 +4720,19 @@
     "uploadRunning": "Er wordt nu een bestand met deze naam geüpload",
     "uploadsOneFolder": "Uploaden werkt alleen bij een link naar één map",
     "userPasswordElsewhere": "Deze gebruiker logt in via {method}, het wachtwoord staat daar",
-    "windowsOnly": "Dit bestaat alleen in Windows"
+    "windowsOnly": "Dit bestaat alleen in Windows",
+    "ownFolder": "{path} bevat de eigen gegevens van CannonCommander en blijft daarom hier dicht",
+    "programFolder": "{path} bevat programma's die CannonCommander uitvoert en blijft daarom hier dicht",
+    "optionLocal": "{option} werkt niet bij een extern doel in een map van deze server",
+    "optionProgram": "Met {option} zou rclone een programma op deze server kunnen starten, dus dat kun je hier niet instellen",
+    "mountTaken": "Het externe doel {name} gebruikt {path} al",
+    "mountNotEmpty": "{path} is niet leeg. rclone heeft een lege map nodig om te koppelen",
+    "rcloneMissing": "rclone is niet geïnstalleerd op deze server",
+    "rcloneStarting": "rclone start nog. Probeer het zo nog eens",
+    "remoteNotWritten": "rclone kon het bestand niet naar het externe doel schrijven",
+    "sourceGone": "{path} is geen map op deze server",
+    "sourcePath": "{name} heeft een volledig pad nodig, zoals /mnt/user",
+    "lastSource": "Er moet minstens één bron overblijven"
   },
   "visit": {
     "title": "Gedeeld",

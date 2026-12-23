@@ -5036,7 +5036,19 @@
     "uploadRunning": "Datoteka s tem imenom se trenutno nalaga",
     "uploadsOneFolder": "Nalaganje deluje samo pri povezavi na eno mapo",
     "userPasswordElsewhere": "Ta uporabnik se prijavlja prek {method}, geslo je tam",
-    "windowsOnly": "To obstaja samo v sistemu Windows"
+    "windowsOnly": "To obstaja samo v sistemu Windows",
+    "ownFolder": "{path} vsebuje lastne podatke CannonCommanderja, zato tukaj ostane zaprta",
+    "programFolder": "{path} vsebuje programe, ki jih zaganja CannonCommander, zato tukaj ostane zaprta",
+    "optionLocal": "{option} ne deluje pri oddaljenem cilju v mapi na tem strežniku",
+    "optionProgram": "Z možnostjo {option} bi lahko rclone na tem strežniku zagnal program, zato je tukaj ni mogoče nastaviti",
+    "mountTaken": "Oddaljeni cilj {name} že uporablja {path}",
+    "mountNotEmpty": "{path} ni prazna. rclone za priklop potrebuje prazno mapo",
+    "rcloneMissing": "rclone na tem strežniku ni nameščen",
+    "rcloneStarting": "rclone se še zaganja. Poskusite znova čez trenutek",
+    "remoteNotWritten": "rclone datoteke ni mogel zapisati na oddaljeni cilj",
+    "sourceGone": "{path} ni mapa na tem strežniku",
+    "sourcePath": "{name} potrebuje polno pot, na primer /mnt/user",
+    "lastSource": "Ostati mora vsaj en vir"
   },
   "visit": {
     "title": "Deljenje",

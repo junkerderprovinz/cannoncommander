@@ -4720,7 +4720,19 @@
     "uploadRunning": "En fil med det här namnet laddas upp just nu",
     "uploadsOneFolder": "Uppladdning fungerar bara med en länk till en mapp",
     "userPasswordElsewhere": "Den här användaren loggar in via {method}, lösenordet finns där",
-    "windowsOnly": "Det finns bara i Windows"
+    "windowsOnly": "Det finns bara i Windows",
+    "ownFolder": "{path} innehåller CannonCommanders egna data och förblir därför stängd här",
+    "programFolder": "{path} innehåller program som CannonCommander kör och förblir därför stängd här",
+    "optionLocal": "{option} fungerar inte för ett fjärrmål i en mapp på den här servern",
+    "optionProgram": "Med {option} skulle rclone kunna starta ett program på den här servern, så det går inte att ställa in här",
+    "mountTaken": "Fjärrmålet {name} använder redan {path}",
+    "mountNotEmpty": "{path} är inte tom. rclone behöver en tom mapp att montera i",
+    "rcloneMissing": "rclone är inte installerat på den här servern",
+    "rcloneStarting": "rclone håller fortfarande på att starta. Försök igen om en stund",
+    "remoteNotWritten": "rclone kunde inte skriva filen till fjärrmålet",
+    "sourceGone": "{path} är ingen mapp på den här servern",
+    "sourcePath": "{name} behöver en fullständig sökväg, till exempel /mnt/user",
+    "lastSource": "Minst en källa måste vara kvar"
   },
   "visit": {
     "title": "Delning",

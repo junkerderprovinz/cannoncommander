@@ -253,8 +253,17 @@ func TestSourcesAreCheckedAndSavedForTheNextStart(t *testing.T) {
 	if err := settings.WriteStoredSources(f.svc.sourcesFile(), []settings.StoredSource{gone}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := f.svc.saveSources([]settings.StoredSource{gone}); !errors.As(err, &missing) || missing.Code != "" || !strings.HasPrefix(missing.Detail, gone.Path) {
+	if _, err := f.svc.saveSources([]settings.StoredSource{gone}); !errors.As(err, &missing) || missing.Code != "sourceGone" || missing.Params["path"] != gone.Path {
 		t.Errorf("a saved source without its folder answers %v", err)
+	}
+
+	for code, list := range map[string][]settings.StoredSource{
+		"lastSource": {},
+		"sourcePath": {{Name: "A", Path: "relative/path"}},
+	} {
+		if _, err := f.svc.saveSources(list); !errors.As(err, &missing) || missing.Code != code {
+			t.Errorf("%s: %v", code, err)
+		}
 	}
 
 	body := `{"sources":[{"name":" Shares ","path":"` + js(f.share) + `","indexed":true,"skipHidden":true,"exclude":[" *.tmp ","/appdata/plex/","*.tmp",""]},{"name":"Filme","path":"` + js(filme) + `","readOnly":true}]}`
@@ -304,6 +313,10 @@ func TestASourceInTheDataFolderIsRefused(t *testing.T) {
 			t.Errorf("saving %s: %d, want 400", p, code)
 		}
 	}
+	var refused *v1.Problem
+	if _, err := f.svc.saveSources([]settings.StoredSource{{Name: "S", Path: data}}); !errors.As(err, &refused) || refused.Code != "ownFolder" || refused.Params["path"] != data {
+		t.Errorf("the reason is %v", err)
+	}
 	if _, err := os.Stat(f.svc.sourcesFile()); err == nil {
 		t.Error("a refused list was saved")
 	}
@@ -350,6 +363,10 @@ func TestASourceOnTheProgramsIsRefused(t *testing.T) {
 		if code := f.call("jdp", "PUT", "/admin/sources", body(p), nil); code != 400 {
 			t.Errorf("saving %s: %d, want 400", p, code)
 		}
+	}
+	var refused *v1.Problem
+	if _, err := f.svc.saveSources([]settings.StoredSource{{Name: "S", Path: bin}}); !errors.As(err, &refused) || refused.Code != "programFolder" || refused.Params["path"] != bin {
+		t.Errorf("the reason is %v", err)
 	}
 	if code := f.call("jdp", "PUT", "/admin/sources", body(base), nil); code != 200 {
 		t.Errorf("a source above the programs: %d", code)

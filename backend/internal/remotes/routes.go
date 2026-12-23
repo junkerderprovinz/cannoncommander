@@ -87,9 +87,9 @@ func problem(err error) error {
 	case err == nil:
 		return nil
 	case errors.Is(err, errUnavailable):
-		return v1.Errorf(http.StatusServiceUnavailable, errUnavailable.Error())
+		return v1.Coded(http.StatusServiceUnavailable, "rcloneMissing", errUnavailable.Error())
 	case errors.Is(err, errNotRunning):
-		return v1.Errorf(http.StatusServiceUnavailable, "rclone is not running yet, please try again in a moment")
+		return v1.Coded(http.StatusServiceUnavailable, "rcloneStarting", "rclone is not running yet, please try again in a moment")
 	case errors.As(err, &rc):
 		return v1.Errorf(http.StatusBadRequest, "rclone: "+rc.Msg)
 	}

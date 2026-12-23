@@ -4562,7 +4562,19 @@
     "uploadRunning": "Một tệp trùng tên đang được tải lên",
     "uploadsOneFolder": "Chỉ tải lên được qua liên kết đến một thư mục",
     "userPasswordElsewhere": "Người dùng này đăng nhập qua {method}, mật khẩu được giữ ở đó",
-    "windowsOnly": "Chỉ có trên Windows"
+    "windowsOnly": "Chỉ có trên Windows",
+    "ownFolder": "{path} chứa dữ liệu của chính CannonCommander nên không mở được ở đây",
+    "programFolder": "{path} chứa các chương trình mà CannonCommander chạy nên không mở được ở đây",
+    "optionLocal": "{option} không dùng được cho đích từ xa nằm trong một thư mục của máy chủ này",
+    "optionProgram": "Với {option}, rclone có thể khởi chạy một chương trình trên máy chủ này nên không đặt được ở đây",
+    "mountTaken": "Đích từ xa {name} đã dùng {path}",
+    "mountNotEmpty": "{path} không trống. rclone cần một thư mục trống để gắn kết",
+    "rcloneMissing": "rclone chưa được cài trên máy chủ này",
+    "rcloneStarting": "rclone vẫn đang khởi động. Vui lòng thử lại sau giây lát",
+    "remoteNotWritten": "rclone không ghi được tệp vào đích từ xa",
+    "sourceGone": "{path} không phải là thư mục trên máy chủ này",
+    "sourcePath": "{name} cần đường dẫn đầy đủ, chẳng hạn /mnt/user",
+    "lastSource": "Phải còn lại ít nhất một nguồn"
   },
   "visit": {
     "title": "Chia sẻ",

@@ -96,10 +96,10 @@ func (s *service) ownSections() {
 			var notes []string
 			list = slices.DeleteFunc(list, func(src settings.StoredSource) bool {
 				why := s.ownFolder(src.Path)
-				if why != "" {
-					notes = append(notes, "source "+src.Name+" was left out: "+why)
+				if why != nil {
+					notes = append(notes, "source "+src.Name+" was left out: "+why.Detail)
 				}
-				return why != ""
+				return why != nil
 			})
 			_, err := s.saveSources(list)
 			return notes, err

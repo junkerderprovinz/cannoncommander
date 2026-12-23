@@ -5036,7 +5036,19 @@
     "uploadRunning": "Plik o tej nazwie jest właśnie przesyłany",
     "uploadsOneFolder": "Przesyłanie działa tylko przy linku do jednego folderu",
     "userPasswordElsewhere": "Ten użytkownik loguje się przez {method}, hasło jest tam",
-    "windowsOnly": "To istnieje tylko w systemie Windows"
+    "windowsOnly": "To istnieje tylko w systemie Windows",
+    "ownFolder": "{path} zawiera własne dane CannonCommandera, dlatego pozostaje tu zamknięty",
+    "programFolder": "{path} zawiera programy uruchamiane przez CannonCommandera, dlatego pozostaje tu zamknięty",
+    "optionLocal": "{option} nie działa dla zdalnego celu w folderze tego serwera",
+    "optionProgram": "Dzięki {option} rclone mógłby uruchomić program na tym serwerze, dlatego nie można tego tu ustawić",
+    "mountTaken": "Zdalny cel {name} używa już {path}",
+    "mountNotEmpty": "{path} nie jest pusty. rclone potrzebuje pustego folderu do zamontowania",
+    "rcloneMissing": "rclone nie jest zainstalowany na tym serwerze",
+    "rcloneStarting": "rclone jeszcze się uruchamia. Spróbuj ponownie za chwilę",
+    "remoteNotWritten": "rclone nie mógł zapisać pliku w zdalnym celu",
+    "sourceGone": "{path} nie jest folderem na tym serwerze",
+    "sourcePath": "{name} wymaga pełnej ścieżki, na przykład /mnt/user",
+    "lastSource": "Musi zostać co najmniej jedno źródło"
   },
   "visit": {
     "title": "Udostępnienie",

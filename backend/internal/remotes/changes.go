@@ -235,7 +235,9 @@ func (s *Service) Mount(ctx context.Context, name string) (Remote, error) {
 			return Remote{}, err
 		}
 		if err := s.mountRow(ctx, r, rows); err != nil {
-			return Remote{}, v1.Errorf(http.StatusConflict, "could not mount "+name+": "+mountMessage(err))
+			refused := v1.Errorf(http.StatusConflict, "could not mount "+name+": "+mountMessage(err))
+			refused.Code, refused.Params = v1.CodeOf(err)
+			return Remote{}, refused
 		}
 	}
 	if err := s.db.setMountOnStart(ctx, name, true); err != nil {
@@ -322,7 +324,7 @@ func (s *Service) mountOn(ctx context.Context, r row, rows []row) error {
 	if entries, err := os.ReadDir(r.Mount); err != nil {
 		return err
 	} else if len(entries) > 0 {
-		return fmt.Errorf("%s is not empty, rclone mounts on an empty folder only", r.Mount)
+		return v1.Coded(http.StatusConflict, "mountNotEmpty", r.Mount+" is not empty, rclone mounts on an empty folder only").With("path", r.Mount)
 	}
 	m, err := s.mounting(ctx)
 	if err != nil {
@@ -390,7 +392,7 @@ func (s *Service) settle(r row, p string) error {
 	}
 }
 
-var errNotWritten = errors.New("rclone could not write the file to the folder of the remote")
+var errNotWritten = v1.Coded(http.StatusInternalServerError, "remoteNotWritten", "rclone could not write the file to the folder of the remote")
 
 // upload is a file rclone has yet to write to a remote.
 type upload struct {

@@ -4878,7 +4878,19 @@
     "uploadRunning": "Fails ar šādu nosaukumu pašlaik tiek augšupielādēts",
     "uploadsOneFolder": "Augšupielāde darbojas tikai ar saiti uz vienu mapi",
     "userPasswordElsewhere": "Šis lietotājs piesakās caur {method}, parole glabājas tur",
-    "windowsOnly": "Tas ir pieejams tikai Windows"
+    "windowsOnly": "Tas ir pieejams tikai Windows",
+    "ownFolder": "{path} satur paša CannonCommander datus, tāpēc šeit paliek slēgta",
+    "programFolder": "{path} satur programmas, ko palaiž CannonCommander, tāpēc šeit paliek slēgta",
+    "optionLocal": "{option} nedarbojas attālai vietai, kas atrodas šī servera mapē",
+    "optionProgram": "Ar {option} rclone varētu šajā serverī palaist programmu, tāpēc to šeit nevar iestatīt",
+    "mountTaken": "Attālā vieta {name} jau izmanto {path}",
+    "mountNotEmpty": "{path} nav tukša. rclone montēšanai vajag tukšu mapi",
+    "rcloneMissing": "rclone šajā serverī nav instalēts",
+    "rcloneStarting": "rclone vēl startējas. Pamēģini pēc brīža vēlreiz",
+    "remoteNotWritten": "rclone nevarēja ierakstīt failu attālajā vietā",
+    "sourceGone": "{path} nav šī servera mape",
+    "sourcePath": "{name} vajag pilnu ceļu, piemēram, /mnt/user",
+    "lastSource": "Jāpaliek vismaz vienam avotam"
   },
   "visit": {
     "title": "Koplietojums",

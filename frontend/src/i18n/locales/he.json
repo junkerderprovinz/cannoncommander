@@ -4878,7 +4878,19 @@
     "uploadRunning": "קובץ בשם הזה מועלה כרגע",
     "uploadsOneFolder": "העלאות עובדות רק בקישור לתיקייה אחת",
     "userPasswordElsewhere": "המשתמש הזה מתחבר דרך {method}, והסיסמה נמצאת שם",
-    "windowsOnly": "זה קיים רק ב-Windows"
+    "windowsOnly": "זה קיים רק ב-Windows",
+    "ownFolder": "התיקייה {path} מכילה נתונים של CannonCommander עצמו, ולכן היא נשארת סגורה כאן",
+    "programFolder": "התיקייה {path} מכילה תוכניות ש־CannonCommander מפעיל, ולכן היא נשארת סגורה כאן",
+    "optionLocal": "{option} לא עובד עם יעד מרוחק שנמצא בתיקייה בשרת הזה",
+    "optionProgram": "עם {option}, ‏rclone יכול להפעיל תוכנית בשרת הזה, ולכן אי אפשר להגדיר את זה כאן",
+    "mountTaken": "היעד המרוחק {name} כבר משתמש ב־{path}",
+    "mountNotEmpty": "התיקייה {path} לא ריקה. ‏rclone צריך תיקייה ריקה לחיבור",
+    "rcloneMissing": "‏rclone לא מותקן בשרת הזה",
+    "rcloneStarting": "‏rclone עדיין מופעל. נסו שוב עוד רגע",
+    "remoteNotWritten": "‏rclone לא הצליח לכתוב את הקובץ ליעד המרוחק",
+    "sourceGone": "{path} היא לא תיקייה בשרת הזה",
+    "sourcePath": "{name} צריך נתיב מלא, למשל /mnt/user",
+    "lastSource": "לפחות מקור אחד צריך להישאר"
   },
   "visit": {
     "title": "שיתוף",
