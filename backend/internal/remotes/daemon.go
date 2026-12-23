@@ -118,7 +118,12 @@ func (d *daemon) once(ctx context.Context, first bool) error {
 		return err
 	}
 	exited := make(chan error, 1)
-	go func() { exited <- cmd.Wait() }()
+	go func() {
+		exited <- cmd.Wait()
+		// answers may take the result, and the wait for the end below must
+		// not block then.
+		close(exited)
+	}()
 
 	version, err := d.answers(ctx, exited)
 	if err != nil {
