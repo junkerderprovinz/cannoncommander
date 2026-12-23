@@ -711,6 +711,8 @@
       "signedInPill": "Log masuk",
       "failedPill": "Ralat",
       "mountFailed": "Pelekapan gagal: {error}",
+      "startsProgram": "Memulakan program: {options}",
+      "startsProgramTip": "Dengan {options}, rclone boleh memulakan program pada pelayan anda. Jika bukan anda yang menetapkannya, buang storan jauh ini.",
       "savedNotMounted": "{name} disimpan, tetapi pelekapan gagal",
       "search": "Cari penyedia",
       "clear": "Kosongkan carian",

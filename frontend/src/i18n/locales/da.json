@@ -750,6 +750,8 @@
       "signedInPill": "Logget ind",
       "failedPill": "Fejl",
       "mountFailed": "Monteringen lykkedes ikke: {error}",
+      "startsProgram": "Starter et program: {options}",
+      "startsProgramTip": "Med {options} kan rclone starte et program på din server. Hvis du ikke selv har sat det op, så fjern fjernmålet.",
       "savedNotMounted": "{name} er gemt, men monteringen lykkedes ikke",
       "search": "Søg efter udbydere",
       "clear": "Ryd søgningen",

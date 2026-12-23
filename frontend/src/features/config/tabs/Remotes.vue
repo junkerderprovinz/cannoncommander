@@ -97,6 +97,7 @@ function remove(r: Remote) {
         <template #badges>
           <Pill v-if="r.error" tone="warn" :title="c('remotes.mountFailed', { error: r.error })">{{ c('remotes.failedPill') }}</Pill>
           <Pill v-else-if="!r.mounted" tone="state">{{ c('remotes.unmountedPill') }}</Pill>
+          <Pill v-if="r.programs" tone="warn" :title="c('remotes.startsProgramTip', { options: r.programs.join(', ') })">{{ c('remotes.startsProgram', { options: r.programs.join(', ') }) }}</Pill>
         </template>
         <p class="a-conn-path mono">{{ r.mount }}</p>
       </ConnectionRow>

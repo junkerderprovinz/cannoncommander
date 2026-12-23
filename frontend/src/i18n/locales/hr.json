@@ -789,6 +789,8 @@
       "signedInPill": "Prijavljeno",
       "failedPill": "Pogreška",
       "mountFailed": "Montiranje nije uspjelo: {error}",
+      "startsProgram": "Pokreće program: {options}",
+      "startsProgramTip": "Uz {options} rclone može pokrenuti program na vašem poslužitelju. Ako to niste sami postavili, uklonite udaljenu pohranu.",
       "savedNotMounted": "{name} je spremljena, ali montiranje nije uspjelo",
       "search": "Pretraži pružatelje",
       "clear": "Očisti pretragu",

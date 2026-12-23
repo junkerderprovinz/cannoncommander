@@ -828,6 +828,8 @@
       "signedInPill": "Prijavljeno",
       "failedPill": "Napaka",
       "mountFailed": "Priklop ni uspel: {error}",
+      "startsProgram": "Zažene program: {options}",
+      "startsProgramTip": "Z možnostjo {options} lahko rclone na vašem strežniku zažene program. Če tega niste nastavili sami, odstranite oddaljeni cilj.",
       "savedNotMounted": "{name} je shranjen, priklop pa ni uspel",
       "search": "Išči ponudnika",
       "clear": "Počisti iskanje",

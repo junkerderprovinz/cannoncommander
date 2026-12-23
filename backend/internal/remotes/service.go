@@ -75,6 +75,9 @@ type Remote struct {
 	Error        string            `json:"error,omitempty"`
 	Params       map[string]string `json:"params,omitempty"`
 	Secrets      []string          `json:"secrets,omitempty"`
+	// Programs names the options that can make rclone start a program, for
+	// admins.
+	Programs []string `json:"programs,omitempty"`
 }
 
 // Input is what creating, changing and testing a remote take. Params are
@@ -383,6 +386,7 @@ func (s *Service) view(ctx context.Context, r row, mounted map[string]bool, para
 	if err := s.checkFolder(ctx, r.Type, r.Path, params); err != nil {
 		out.Error = err.Error()
 	}
+	out.Programs = startedBy(params)
 	out.Params = map[string]string{}
 	out.Secrets = []string{}
 	for k, v := range params {

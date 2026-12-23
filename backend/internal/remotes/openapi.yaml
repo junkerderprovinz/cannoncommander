@@ -366,6 +366,12 @@ components:
           items:
             type: string
           example: [pass]
+        programs:
+          type: array
+          description: Options that can make rclone start a program on the server, for admins.
+          items:
+            type: string
+          example: [ssh]
     RemoteInput:
       type: object
       properties:

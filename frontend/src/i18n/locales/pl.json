@@ -828,6 +828,8 @@
       "signedInPill": "Zalogowano",
       "failedPill": "Błąd",
       "mountFailed": "Montowanie się nie powiodło: {error}",
+      "startsProgram": "Uruchamia program: {options}",
+      "startsProgramTip": "Dzięki {options} rclone może uruchomić program na twoim serwerze. Jeśli to nie twoje ustawienie, usuń zdalny cel.",
       "savedNotMounted": "{name} jest zapisany, ale montowanie się nie powiodło",
       "search": "Szukaj dostawcy",
       "clear": "Wyczyść wyszukiwanie",

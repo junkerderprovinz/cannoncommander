@@ -828,6 +828,8 @@
       "signedInPill": "Prihlásené",
       "failedPill": "Chyba",
       "mountFailed": "Pripojenie sa nepodarilo: {error}",
+      "startsProgram": "Spúšťa program: {options}",
+      "startsProgramTip": "Pomocou {options} môže rclone na vašom serveri spustiť program. Ak ste to nenastavili sami, vzdialený cieľ odoberte.",
       "savedNotMounted": "{name} je uložené, ale pripojenie sa nepodarilo",
       "search": "Hľadať poskytovateľa",
       "clear": "Vymazať hľadanie",

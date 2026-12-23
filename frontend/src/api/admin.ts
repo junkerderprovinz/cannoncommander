@@ -46,6 +46,8 @@ export interface IndexState {
 export interface Remote {
   name: string; type: string; provider?: string; path: string; mount: string; label: string; mounted: boolean; mountOnStart: boolean;
   error?: string; params?: Record<string, string>; secrets?: string[];
+  // The options that can make rclone start a program on the server.
+  programs?: string[];
 }
 export interface RemoteInput { name?: string; type?: string; path?: string; mount?: string; params?: Record<string, string> }
 export interface HostKey { pin: string; fingerprint: string }

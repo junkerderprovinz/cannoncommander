@@ -789,6 +789,8 @@
       "signedInPill": "Sesión iniciada",
       "failedPill": "Error",
       "mountFailed": "El montaje no ha funcionado: {error}",
+      "startsProgram": "Inicia un programa: {options}",
+      "startsProgramTip": "Con {options}, rclone puede iniciar un programa en tu servidor. Si no lo has configurado tú, quita el remoto.",
       "savedNotMounted": "{name} está guardado, pero el montaje no ha funcionado",
       "search": "Buscar proveedores",
       "clear": "Borrar la búsqueda",

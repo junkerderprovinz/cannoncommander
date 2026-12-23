@@ -789,6 +789,8 @@
       "signedInPill": "Autentificat",
       "failedPill": "Eroare",
       "mountFailed": "Montarea nu a reușit: {error}",
+      "startsProgram": "Pornește un program: {options}",
+      "startsProgramTip": "Cu {options}, rclone poate porni un program pe serverul tău. Dacă nu ai configurat tu asta, elimină destinația remote.",
       "savedNotMounted": "{name} este salvată, dar montarea nu a reușit",
       "search": "Caută furnizorul",
       "clear": "Șterge căutarea",

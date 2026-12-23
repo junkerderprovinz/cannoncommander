@@ -789,6 +789,8 @@
       "signedInPill": "Accesso effettuato",
       "failedPill": "Errore",
       "mountFailed": "Il montaggio non è riuscito: {error}",
+      "startsProgram": "Avvia un programma: {options}",
+      "startsProgramTip": "Con {options}, rclone può avviare un programma sul tuo server. Se non l'hai configurato tu, rimuovi il remoto.",
       "savedNotMounted": "{name} è salvato, ma il montaggio non è riuscito",
       "search": "Cerca fornitori",
       "clear": "Cancella la ricerca",

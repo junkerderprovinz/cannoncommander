@@ -789,6 +789,8 @@
       "signedInPill": "Pieteicies",
       "failedPill": "Kļūda",
       "mountFailed": "Uzmontēt neizdevās: {error}",
+      "startsProgram": "Palaiž programmu: {options}",
+      "startsProgramTip": "Ar {options} rclone var tavā serverī palaist programmu. Ja to neiestatīji pats, noņem attālo vietu.",
       "savedNotMounted": "{name} saglabāta, bet uzmontēt neizdevās",
       "search": "Meklēt pakalpojumu sniedzēju",
       "clear": "Notīrīt meklēšanu",

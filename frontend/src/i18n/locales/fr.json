@@ -789,6 +789,8 @@
       "signedInPill": "Connecté",
       "failedPill": "Erreur",
       "mountFailed": "Le montage a échoué : {error}",
+      "startsProgram": "Lance un programme : {options}",
+      "startsProgramTip": "Avec {options}, rclone peut lancer un programme sur votre serveur. Si vous ne l'avez pas configuré vous-même, retirez le stockage distant.",
       "savedNotMounted": "{name} est enregistré, mais le montage a échoué",
       "search": "Rechercher un fournisseur",
       "clear": "Effacer la recherche",

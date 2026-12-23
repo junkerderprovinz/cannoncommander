@@ -711,6 +711,8 @@
       "signedInPill": "已登录",
       "failedPill": "错误",
       "mountFailed": "挂载失败：{error}",
+      "startsProgram": "会启动程序：{options}",
+      "startsProgramTip": "借助 {options}，rclone 可以在你的服务器上启动程序。如果这不是你自己设置的，请移除这个远程存储。",
       "savedNotMounted": "{name} 已保存，但挂载失败",
       "search": "搜索服务商",
       "clear": "清除搜索",

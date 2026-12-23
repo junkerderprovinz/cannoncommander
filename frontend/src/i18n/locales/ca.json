@@ -789,6 +789,8 @@
       "signedInPill": "Sessió iniciada",
       "failedPill": "Error",
       "mountFailed": "El muntatge no ha funcionat: {error}",
+      "startsProgram": "Inicia un programa: {options}",
+      "startsProgramTip": "Amb {options}, l'rclone pot iniciar un programa al vostre servidor. Si no ho heu configurat vosaltres, elimineu el remot.",
       "savedNotMounted": "{name} s'ha desat, però el muntatge no ha funcionat",
       "search": "Cerca proveïdors",
       "clear": "Esborra la cerca",

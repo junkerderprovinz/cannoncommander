@@ -750,6 +750,8 @@
       "signedInPill": "Ingelogd",
       "failedPill": "Fout",
       "mountFailed": "Koppelen is niet gelukt: {error}",
+      "startsProgram": "Start een programma: {options}",
+      "startsProgramTip": "Met {options} kan rclone een programma starten op je server. Heb je dit niet zelf ingesteld, verwijder dan het externe doel.",
       "savedNotMounted": "{name} is opgeslagen, maar koppelen is niet gelukt",
       "search": "Aanbieder zoeken",
       "clear": "Zoekopdracht wissen",

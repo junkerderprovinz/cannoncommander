@@ -750,6 +750,8 @@
       "signedInPill": "Inloggad",
       "failedPill": "Fel",
       "mountFailed": "Monteringen misslyckades: {error}",
+      "startsProgram": "Startar ett program: {options}",
+      "startsProgramTip": "Med {options} kan rclone starta ett program på din server. Om du inte har ställt in det själv, ta bort fjärrmålet.",
       "savedNotMounted": "{name} är sparad, men monteringen misslyckades",
       "search": "Sök leverantör",
       "clear": "Rensa sökningen",

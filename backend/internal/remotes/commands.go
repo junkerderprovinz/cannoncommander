@@ -2,6 +2,7 @@ package remotes
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -27,6 +28,23 @@ var (
 func startsProgram(key, value string) bool {
 	return programOption.MatchString(key) || !optionName.MatchString(key) ||
 		inlineProgram.MatchString(value) || reference.MatchString(value)
+}
+
+// startedBy names the options in params that can make rclone start a program,
+// also where a remote written out in a value holds them.
+func startedBy(params map[string]string) []string {
+	var out []string
+	for k, v := range params {
+		if v == "" || !startsProgram(k, v) {
+			continue
+		}
+		if inline := inlineProgram.FindStringSubmatch(v); inline != nil && inline[2] != "" {
+			k = strings.ToLower(inline[2])
+		}
+		out = append(out, k)
+	}
+	slices.Sort(out)
+	return slices.Compact(out)
 }
 
 // paramKey is a key as rclone.conf gets it.

@@ -711,6 +711,8 @@
       "signedInPill": "Masuk",
       "failedPill": "Galat",
       "mountFailed": "Pengaitan gagal: {error}",
+      "startsProgram": "Menjalankan program: {options}",
+      "startsProgramTip": "Dengan {options}, rclone bisa menjalankan program di server Anda. Jika bukan Anda yang mengaturnya, hapus remote ini.",
       "savedNotMounted": "{name} disimpan, tetapi pengaitan gagal",
       "search": "Cari penyedia",
       "clear": "Hapus pencarian",

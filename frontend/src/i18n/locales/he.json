@@ -789,6 +789,8 @@
       "signedInPill": "מחובר",
       "failedPill": "שגיאה",
       "mountFailed": "העיגון לא הצליח: {error}",
+      "startsProgram": "מפעיל תוכנית: {options}",
+      "startsProgramTip": "עם {options}, ‏rclone יכול להפעיל תוכנית בשרת שלך. אם לא הגדרת את זה בעצמך, כדאי להסיר את היעד המרוחק.",
       "savedNotMounted": "{name} נשמר, אבל העיגון לא הצליח",
       "search": "חיפוש ספקים",
       "clear": "ניקוי החיפוש",

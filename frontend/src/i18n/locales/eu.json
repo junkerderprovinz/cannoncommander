@@ -750,6 +750,8 @@
       "signedInPill": "Saioa hasita",
       "failedPill": "Errorea",
       "mountFailed": "Ezin izan da muntatu: {error}",
+      "startsProgram": "Programa bat abiarazten du: {options}",
+      "startsProgramTip": "{options} erabiliz, rclone-k programa bat abiaraz dezake zure zerbitzarian. Zuk zeuk konfiguratu ez baduzu, kendu urrunekoa.",
       "savedNotMounted": "{name} gordeta dago, baina ezin izan da muntatu",
       "search": "Bilatu hornitzaileak",
       "clear": "Garbitu bilaketa",

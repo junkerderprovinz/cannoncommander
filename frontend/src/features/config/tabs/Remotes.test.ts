@@ -174,6 +174,13 @@ describe('the list of remotes', () => {
     expect(toasts.map((x) => x.text)).toEqual([refused]);
   });
 
+  it('says which option of a remote starts a program', async () => {
+    remotes[0] = { ...remotes[0]!, programs: ['bearer_token_command', 'ssh'] };
+    await open();
+    expect(row('nextcloud').querySelector('.glim-connection-badges')?.textContent).toContain('Starts a program: bearer_token_command, ssh');
+    expect(row('backups').querySelector('.glim-connection-badges')?.textContent).not.toContain('Starts a program');
+  });
+
   it('mounts and unmounts from the row, as its first button', async () => {
     await open();
     const order = (name: string) => [...row(name).querySelectorAll<HTMLElement>('.glim-connection-actions [data-connection]')].map((b) => b.dataset.connection);

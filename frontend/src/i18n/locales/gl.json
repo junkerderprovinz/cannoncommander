@@ -750,6 +750,8 @@
       "signedInPill": "Sesión iniciada",
       "failedPill": "Erro",
       "mountFailed": "Non se puido montar: {error}",
+      "startsProgram": "Inicia un programa: {options}",
+      "startsProgramTip": "Con {options}, rclone pode iniciar un programa no teu servidor. Se non o configuraches ti, quita o remoto.",
       "savedNotMounted": "{name} está gardado, pero non se puido montar",
       "search": "Buscar provedores",
       "clear": "Borrar a busca",

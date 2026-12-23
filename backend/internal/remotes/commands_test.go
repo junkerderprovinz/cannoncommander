@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"maps"
+	"slices"
 	"strings"
 	"testing"
 
@@ -115,5 +116,35 @@ func TestTheFormDoesNotOfferCommands(t *testing.T) {
 	}}}, true)[0].Options
 	if len(offered) != 1 || offered[0].Name != "host" {
 		t.Errorf("offers %+v", offered)
+	}
+}
+
+func TestTheListNamesTheOptionsThatStartAProgram(t *testing.T) {
+	f := newFixture(t)
+	for name, sec := range map[string]map[string]string{
+		"plain":  {"type": "sftp", "host": "nas.lan", "ssh": ""},
+		"both":   {"type": "webdav", "url": "https://nas.lan", "ssh": "ssh nas", "bearer_token_command": "token"},
+		"inline": {"type": "alias", "remote": ":sftp,ssh=true:"},
+		"global": {"type": "alias", "remote": ":sftp,global.password_command=true:"},
+	} {
+		f.withRemote(name, sec["type"])
+		f.rc.mu.Lock()
+		f.rc.sections[name] = sec
+		f.rc.mu.Unlock()
+	}
+	want := map[string][]string{"both": {"bearer_token_command", "ssh"}, "inline": {"ssh"}, "global": {"remote"}}
+	var list List
+	f.call("jdp", "GET", "/remotes", nil, &list)
+	for _, r := range list.Remotes {
+		if !slices.Equal(r.Programs, want[r.Name]) {
+			t.Errorf("%s starts %v", r.Name, r.Programs)
+		}
+	}
+	list = List{}
+	f.call("anna", "GET", "/remotes", nil, &list)
+	for _, r := range list.Remotes {
+		if r.Programs != nil {
+			t.Errorf("%s tells everybody about %v", r.Name, r.Programs)
+		}
 	}
 }

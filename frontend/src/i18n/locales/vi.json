@@ -711,6 +711,8 @@
       "signedInPill": "Đã đăng nhập",
       "failedPill": "Lỗi",
       "mountFailed": "Gắn kết không thành công: {error}",
+      "startsProgram": "Khởi chạy chương trình: {options}",
+      "startsProgramTip": "Với {options}, rclone có thể khởi chạy một chương trình trên máy chủ của bạn. Nếu bạn không tự thiết lập điều này, hãy gỡ bỏ đích từ xa.",
       "savedNotMounted": "Đã lưu {name}, nhưng gắn kết không thành công",
       "search": "Tìm nhà cung cấp",
       "clear": "Xóa tìm kiếm",

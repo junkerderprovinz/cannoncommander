@@ -711,6 +711,8 @@
       "signedInPill": "ログイン済み",
       "failedPill": "エラー",
       "mountFailed": "マウントできませんでした: {error}",
+      "startsProgram": "プログラムを起動します: {options}",
+      "startsProgramTip": "{options} により、rclone はサーバー上でプログラムを起動できます。ご自身で設定した覚えがなければ、このリモートを削除してください。",
       "savedNotMounted": "{name} は保存しましたが、マウントできませんでした",
       "search": "プロバイダーを検索",
       "clear": "検索をクリア",

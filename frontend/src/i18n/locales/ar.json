@@ -906,6 +906,8 @@
       "signedInPill": "مسجّل الدخول",
       "failedPill": "خطأ",
       "mountFailed": "فشل التركيب: {error}",
+      "startsProgram": "يشغّل برنامجًا: {options}",
+      "startsProgramTip": "مع {options} يستطيع rclone تشغيل برنامج على خادمك. إن لم تُعدّ ذلك بنفسك، فأزل الموقع البعيد.",
       "savedNotMounted": "حُفظ {name}، لكن التركيب فشل",
       "search": "ابحث عن مزوّد",
       "clear": "مسح البحث",

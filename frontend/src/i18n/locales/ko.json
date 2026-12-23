@@ -711,6 +711,8 @@
       "signedInPill": "로그인됨",
       "failedPill": "오류",
       "mountFailed": "마운트하지 못했습니다: {error}",
+      "startsProgram": "프로그램 실행: {options}",
+      "startsProgramTip": "{options} 옵션이 있으면 rclone이 서버에서 프로그램을 실행할 수 있습니다. 직접 설정한 것이 아니라면 이 원격 저장소를 제거하세요.",
       "savedNotMounted": "{name} 저장소를 저장했지만 마운트하지 못했습니다",
       "search": "제공업체 검색",
       "clear": "검색 지우기",

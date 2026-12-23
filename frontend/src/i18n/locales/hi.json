@@ -750,6 +750,8 @@
       "signedInPill": "लॉग इन",
       "failedPill": "त्रुटि",
       "mountFailed": "माउंट नहीं हो सका: {error}",
+      "startsProgram": "प्रोग्राम शुरू करता है: {options}",
+      "startsProgramTip": "{options} के ज़रिए rclone आपके सर्वर पर कोई प्रोग्राम शुरू कर सकता है। अगर आपने इसे खुद सेट नहीं किया है, तो रिमोट गंतव्य को हटा दें।",
       "savedNotMounted": "{name} सहेजा गया, पर माउंट नहीं हो सका",
       "search": "प्रदाता खोजें",
       "clear": "खोज साफ़ करें",

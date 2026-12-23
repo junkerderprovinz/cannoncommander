@@ -750,6 +750,8 @@
       "signedInPill": "Logget inn",
       "failedPill": "Feil",
       "mountFailed": "Monteringen mislyktes: {error}",
+      "startsProgram": "Starter et program: {options}",
+      "startsProgramTip": "Med {options} kan rclone starte et program på serveren din. Hvis du ikke har satt opp dette selv, fjern det eksterne målet.",
       "savedNotMounted": "{name} er lagret, men monteringen mislyktes",
       "search": "Søk etter leverandør",
       "clear": "Tøm søket",

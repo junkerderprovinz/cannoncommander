@@ -750,6 +750,8 @@
       "signedInPill": "Влезли",
       "failedPill": "Грешка",
       "mountFailed": "Монтирането не успя: {error}",
+      "startsProgram": "Стартира програма: {options}",
+      "startsProgramTip": "Чрез {options} rclone може да стартира програма на сървъра ви. Ако не сте настроили това сами, премахнете хранилището.",
       "savedNotMounted": "{name} е запазено, но монтирането не успя",
       "search": "Търси доставчици",
       "clear": "Изчисти търсенето",

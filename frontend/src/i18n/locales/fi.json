@@ -750,6 +750,8 @@
       "signedInPill": "Kirjautunut",
       "failedPill": "Virhe",
       "mountFailed": "Liittäminen epäonnistui: {error}",
+      "startsProgram": "Käynnistää ohjelman: {options}",
+      "startsProgramTip": "Asetuksella {options} rclone voi käynnistää ohjelman palvelimellasi. Jos et ole määrittänyt tätä itse, poista etäkohde.",
       "savedNotMounted": "{name} on tallennettu, mutta liittäminen epäonnistui",
       "search": "Hae palveluntarjoajia",
       "clear": "Tyhjennä haku",

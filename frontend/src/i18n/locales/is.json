@@ -750,6 +750,8 @@
       "signedInPill": "Innskráð",
       "failedPill": "Villa",
       "mountFailed": "Tenging tókst ekki: {error}",
+      "startsProgram": "Ræsir forrit: {options}",
+      "startsProgramTip": "Með {options} getur rclone ræst forrit á netþjóninum þínum. Ef þú settir þetta ekki upp sjálf/ur skaltu fjarlægja fjartenginguna.",
       "savedNotMounted": "{name} er vistað, en tenging tókst ekki",
       "search": "Leita að þjónustuaðilum",
       "clear": "Hreinsa leitina",

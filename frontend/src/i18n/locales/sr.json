@@ -789,6 +789,8 @@
       "signedInPill": "Пријављено",
       "failedPill": "Грешка",
       "mountFailed": "Монтирање није успело: {error}",
+      "startsProgram": "Покреће програм: {options}",
+      "startsProgramTip": "Уз {options} rclone може да покрене програм на вашем серверу. Ако то нисте сами подесили, уклоните складиште.",
       "savedNotMounted": "{name} је сачувано, али монтирање није успело",
       "search": "Претражи добављаче",
       "clear": "Обриши претрагу",

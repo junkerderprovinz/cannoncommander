@@ -750,6 +750,8 @@
       "signedInPill": "Giriş yapıldı",
       "failedPill": "Hata",
       "mountFailed": "Bağlama başarısız oldu: {error}",
+      "startsProgram": "Program başlatıyor: {options}",
+      "startsProgramTip": "{options} ile rclone sunucunda bir program başlatabilir. Bunu kendin ayarlamadıysan uzak konumu kaldır.",
       "savedNotMounted": "{name} kaydedildi, ama bağlama başarısız oldu",
       "search": "Sağlayıcı ara",
       "clear": "Aramayı temizle",

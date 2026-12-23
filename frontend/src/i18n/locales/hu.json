@@ -750,6 +750,8 @@
       "signedInPill": "Belépve",
       "failedPill": "Hiba",
       "mountFailed": "A csatolás nem sikerült: {error}",
+      "startsProgram": "Programot indít: {options}",
+      "startsProgramTip": "A(z) {options} beállítással az rclone programot indíthat a szervereden. Ha ezt nem te állítottad be, távolítsd el a távoli célt.",
       "savedNotMounted": "{name} mentve, de a csatolás nem sikerült",
       "search": "Szolgáltatók keresése",
       "clear": "Keresés törlése",

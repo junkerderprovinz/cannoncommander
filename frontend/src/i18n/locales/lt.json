@@ -828,6 +828,8 @@
       "signedInPill": "Prisijungta",
       "failedPill": "Klaida",
       "mountFailed": "Prijungti nepavyko: {error}",
+      "startsProgram": "Paleidžia programą: {options}",
+      "startsProgramTip": "Su {options} rclone gali tavo serveryje paleisti programą. Jei to nenustatei pats, pašalink nuotolinę vietą.",
       "savedNotMounted": "{name} įrašyta, bet prijungti nepavyko",
       "search": "Ieškoti teikėjo",
       "clear": "Išvalyti paiešką",

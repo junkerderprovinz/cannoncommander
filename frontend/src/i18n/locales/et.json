@@ -750,6 +750,8 @@
       "signedInPill": "Sisse logitud",
       "failedPill": "Viga",
       "mountFailed": "Haakimine ebaõnnestus: {error}",
+      "startsProgram": "Käivitab programmi: {options}",
+      "startsProgramTip": "Valikuga {options} saab rclone sinu serveris programmi käivitada. Kui sa seda ise ei seadistanud, eemalda kaugsihtkoht.",
       "savedNotMounted": "{name} on salvestatud, aga haakimine ebaõnnestus",
       "search": "Otsi teenusepakkujaid",
       "clear": "Tühjenda otsing",

@@ -750,6 +750,8 @@
       "signedInPill": "وارد شده",
       "failedPill": "خطا",
       "mountFailed": "سوار کردن نشد: {error}",
+      "startsProgram": "برنامه‌ای را اجرا می‌کند: {options}",
+      "startsProgramTip": "با {options}، rclone می‌تواند برنامه‌ای را روی سرورتان اجرا کند. اگر خودتان این را تنظیم نکرده‌اید، مقصد دور را بردارید.",
       "savedNotMounted": "{name} ذخیره شد، اما سوار کردن نشد",
       "search": "جست‌وجوی ارائه‌دهنده",
       "clear": "پاک کردن جستجو",
