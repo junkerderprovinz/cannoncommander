@@ -67,11 +67,11 @@ func TestAProgramIsKeptWhileItsFolderStaysOpen(t *testing.T) {
 		}
 		r = r.WithPrograms([]string{filepath.Join(root, "Downloads", "tools", "cannoncommander")}, nil)
 		u := programAdmin()
-		if _, err := r.Check(u, "/home/Downloads/tools/cannoncommander", Modify); !errors.Is(err, ErrReadOnly) {
+		if _, err = r.Check(u, "/home/Downloads/tools/cannoncommander", Modify); !errors.Is(err, ErrReadOnly) {
 			t.Errorf("the program in %s: %v", at, err)
 		}
 		for _, p := range []string{"/home/Downloads/a.txt", "/home/Downloads/tools/new"} {
-			if _, err := r.Check(u, p, Modify); err != nil {
+			if _, err = r.Check(u, p, Modify); err != nil {
 				t.Errorf("%s in %s: %v", p, at, err)
 			}
 		}

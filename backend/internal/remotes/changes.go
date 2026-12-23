@@ -309,7 +309,7 @@ func (s *Service) mountOn(ctx context.Context, r row, rows []row) error {
 	if err != nil {
 		return err
 	}
-	if err := s.checkFolder(ctx, r.Type, r.Path, params); err != nil {
+	if err = s.checkFolder(ctx, r.Type, r.Path, params); err != nil {
 		return err
 	}
 	if err := s.pinSaved(ctx, r.Name); err != nil {

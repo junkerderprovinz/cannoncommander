@@ -95,7 +95,7 @@ func (s *Service) Test(ctx context.Context, in Input) (TestResult, error) {
 	if in.Path != nil {
 		path = strings.TrimSpace(*in.Path)
 	}
-	if err := s.checkFolder(ctx, in.Type, path, set); err != nil {
+	if err = s.checkFolder(ctx, in.Type, path, set); err != nil {
 		return TestResult{}, err
 	}
 
