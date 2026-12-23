@@ -152,7 +152,8 @@ func pathHint(id string) string {
 }
 
 // types turns the providers into the list the add dialog shows, the
-// featured ones first. Advanced options are left out unless asked for.
+// featured ones first. Advanced options are left out unless asked for, and
+// those that start a program are never offered.
 func types(provs []provider, advanced bool) []Type {
 	out := []Type{}
 	for _, p := range provs {
@@ -171,7 +172,7 @@ func types(provs []provider, advanced bool) []Type {
 			t.Authorize = `rclone authorize "` + p.Name + `"`
 		}
 		for _, o := range p.Options {
-			if o.Hide&hiddenInConfig != 0 || (o.Advanced && !advanced) {
+			if o.Hide&hiddenInConfig != 0 || (o.Advanced && !advanced) || startsProgram(o.Name, "") {
 				continue
 			}
 			opt := Option{

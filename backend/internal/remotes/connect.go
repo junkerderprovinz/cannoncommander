@@ -66,30 +66,30 @@ func (s *Service) Test(ctx context.Context, in Input) (TestResult, error) {
 	if err != nil {
 		return TestResult{}, err
 	}
-	set, unset, token, picked, err := s.params(ctx, p, in.Params)
+	var stored map[string]string
+	if r, ok, _ := s.db.get(ctx, strings.TrimSpace(in.Name)); ok && r.Type == in.Type {
+		if stored, err = s.section(ctx, r.Name); err != nil {
+			return TestResult{}, err
+		}
+	}
+	set, unset, token, picked, err := s.params(ctx, p, in.Params, stored)
 	if err != nil {
 		return TestResult{}, err
 	}
 	freshToken := token != ""
-	if r, ok, _ := s.db.get(ctx, strings.TrimSpace(in.Name)); ok && r.Type == in.Type {
-		stored, err := s.section(ctx, r.Name)
-		if err != nil {
-			return TestResult{}, err
+	same := !slices.ContainsFunc(addressKeys, func(k string) bool {
+		given, ok := set[k]
+		return ok && given != stored[k]
+	})
+	for k, v := range stored {
+		// Another server is no reason to trust the old one's key either.
+		if _, given := set[k]; given || k == "type" || slices.Contains(unset, k) || ((p.secret(k) || k == hostKeysKey) && !same) {
+			continue
 		}
-		same := !slices.ContainsFunc(addressKeys, func(k string) bool {
-			given, ok := set[k]
-			return ok && given != stored[k]
-		})
-		for k, v := range stored {
-			// Another server is no reason to trust the old one's key either.
-			if _, given := set[k]; given || k == "type" || slices.Contains(unset, k) || ((p.secret(k) || k == hostKeysKey) && !same) {
-				continue
-			}
-			set[k] = v
-		}
-		if token == "" && same {
-			token = stored["token"]
-		}
+		set[k] = v
+	}
+	if token == "" && same {
+		token = stored["token"]
 	}
 	path := ""
 	if in.Path != nil {

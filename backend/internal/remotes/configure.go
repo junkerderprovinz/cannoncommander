@@ -57,11 +57,12 @@ func (s *Service) obscure(ctx context.Context, clear string) (string, error) {
 // obscured here, so every call can tell rclone to take values as they are.
 // token is the OAuth token among them, for the config questions, and picked
 // holds the answers to questions an earlier test asked, which rclone's own
-// setup names config_ and which are no parameters.
-func (s *Service) params(ctx context.Context, p *provider, in map[string]string) (set map[string]string, unset []string, token string, picked map[string]string, err error) {
+// setup names config_ and which are no parameters. What could start a program
+// is refused unless stored, the saved remote's section, holds the same value.
+func (s *Service) params(ctx context.Context, p *provider, in, stored map[string]string) (set map[string]string, unset []string, token string, picked map[string]string, err error) {
 	set, picked = map[string]string{}, map[string]string{}
 	for k, v := range in {
-		k = strings.ToLower(strings.TrimSpace(k))
+		k = paramKey(k)
 		if k == "" || k == "type" {
 			continue
 		}
@@ -87,6 +88,9 @@ func (s *Service) params(ctx context.Context, p *provider, in map[string]string)
 			if v, err = s.obscure(ctx, v); err != nil {
 				return nil, nil, "", nil, err
 			}
+		}
+		if startsProgram(k, v) && v != stored[k] {
+			return nil, nil, "", nil, v1.Errorf(http.StatusBadRequest, k+" could make rclone start a program on this server, so it cannot be set here")
 		}
 		set[k] = v
 	}

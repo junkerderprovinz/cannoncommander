@@ -11088,7 +11088,8 @@ components:
           example: /remotes/nas-keller
         params:
           type: object
-          description: rclone parameters of the type. Passwords are sent in clear and obscured on the server.
+          description: >-
+            rclone parameters of the type. Passwords are sent in clear and obscured on the server. A parameter that could make rclone start a program, such as ssh, is refused unless the saved remote holds the same value.
           additionalProperties:
             type: string
           example:

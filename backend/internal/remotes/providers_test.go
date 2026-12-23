@@ -16,14 +16,14 @@ func TestTheCatalogOffersTheProductsThisRcloneReachesAndEveryOtherBackend(t *tes
 	for _, p := range out.Providers {
 		ids = append(ids, p.ID)
 	}
-	want := "azureblob,gdrive,memory,nextcloud,opencloud,owncloud,oxicloud,sftp,smb,webdav"
+	want := "alias,azureblob,gdrive,memory,nextcloud,opencloud,owncloud,oxicloud,sftp,smb,webdav"
 	if strings.Join(ids, ",") != want {
 		t.Fatalf("providers %v", ids)
 	}
 	if strings.Join(out.Unlisted, ",") != "zzz" {
 		t.Fatalf("unlisted %v", out.Unlisted)
 	}
-	if gdrive := out.Providers[1]; gdrive.Auth != AuthOAuth || gdrive.Backend != "drive" {
+	if gdrive := out.Providers[2]; gdrive.Auth != AuthOAuth || gdrive.Backend != "drive" {
 		t.Fatalf("gdrive %+v", gdrive)
 	}
 }

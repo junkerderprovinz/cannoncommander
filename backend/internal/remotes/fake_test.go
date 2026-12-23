@@ -33,13 +33,15 @@ const fakeProviders = `{"providers":[
   {"Name":"port","DefaultStr":"22","Help":"SSH port number."},
   {"Name":"pass","IsPassword":true,"Help":"SSH password."},
   {"Name":"key_file","Advanced":true,"Help":"Path to PEM-encoded private key file."},
-  {"Name":"host_keys","Advanced":true,"Help":"Pinned host keys for this remote."}]},
+  {"Name":"host_keys","Advanced":true,"Help":"Pinned host keys for this remote."},
+  {"Name":"ssh","Advanced":true,"Help":"Path and arguments to external ssh binary."}]},
  {"Name":"smb","Description":"SMB / CIFS","Options":[
   {"Name":"host","Required":true},{"Name":"user"},{"Name":"pass","IsPassword":true},{"Name":"domain","DefaultStr":"WORKGROUP"}]},
  {"Name":"webdav","Description":"WebDAV","Options":[
   {"Name":"url","Required":true,"Help":"URL of http host to connect to.\nE.g. https://example.com."},
   {"Name":"vendor","Help":"Name of the WebDAV site/service/software you are using.","Examples":[{"Value":"nextcloud","Help":"Nextcloud"},{"Value":"other","Help":"Other site/service or software"}]},
-  {"Name":"user"},{"Name":"pass","IsPassword":true},{"Name":"bearer_token","Sensitive":true}]},
+  {"Name":"user"},{"Name":"pass","IsPassword":true},{"Name":"bearer_token","Sensitive":true},{"Name":"bearer_token_command","Advanced":true}]},
+ {"Name":"alias","Description":"Alias for an existing remote","Options":[{"Name":"remote","Required":true}]},
  {"Name":"azureblob","Description":"Microsoft Azure Blob Storage","Options":[
   {"Name":"account","Sensitive":true},{"Name":"sas_url","Sensitive":true}]},
  {"Name":"zzz","Description":"Something new","Options":[]},

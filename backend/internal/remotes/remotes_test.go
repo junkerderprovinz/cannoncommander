@@ -326,7 +326,7 @@ func TestTypesPutTheCommonOnesFirst(t *testing.T) {
 	for _, ty := range out.Types {
 		ids = append(ids, ty.ID)
 	}
-	if strings.Join(ids, ",") != "sftp,smb,webdav,drive,memory,azureblob,zzz" {
+	if strings.Join(ids, ",") != "sftp,smb,webdav,drive,alias,memory,azureblob,zzz" {
 		t.Fatalf("order %v", ids)
 	}
 	drive, sftp := out.Types[3], out.Types[0]

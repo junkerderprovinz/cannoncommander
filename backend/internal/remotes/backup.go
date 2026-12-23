@@ -3,6 +3,9 @@ package remotes
 import (
 	"context"
 	"encoding/json"
+	"maps"
+	"slices"
+	"strings"
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/system"
@@ -37,7 +40,8 @@ func (s *Service) exportSection() system.Section {
 }
 
 // importRemotes adds the remotes this server does not have yet. They come
-// without credentials, so they stay unmounted until an admin enters them.
+// without credentials, so they stay unmounted until an admin enters them, and
+// lose the parameters that could start a program.
 func (s *Service) importRemotes(ctx context.Context, _ v1.Deps, raw json.RawMessage) ([]string, error) {
 	var list []exported
 	if err := json.Unmarshal(raw, &list); err != nil {
@@ -53,12 +57,24 @@ func (s *Service) importRemotes(ctx context.Context, _ v1.Deps, raw json.RawMess
 			notes = append(notes, "remote "+e.Name+" is already there and stays as it is")
 			continue
 		}
+		var dropped []string
+		maps.DeleteFunc(e.Params, func(k, v string) bool {
+			drop := startsProgram(paramKey(k), v)
+			if drop {
+				dropped = append(dropped, k)
+			}
+			return drop
+		})
 		in := Input{Name: e.Name, Type: e.Type, Path: &e.Path, Mount: e.Mount, Params: e.Params}
 		if _, err := s.create(ctx, in, false); err != nil {
 			notes = append(notes, "remote "+e.Name+" was left out: "+problem(err).Error())
 			continue
 		}
 		notes = append(notes, "remote "+e.Name+" is added without its credentials, enter them before you mount it")
+		if len(dropped) > 0 {
+			slices.Sort(dropped)
+			notes = append(notes, "remote "+e.Name+" came in without "+strings.Join(dropped, ", ")+", which could make rclone start a program on this server")
+		}
 	}
 	return notes, nil
 }

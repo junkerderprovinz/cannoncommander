@@ -56,7 +56,7 @@ func (s *Service) create(ctx context.Context, in Input, mount bool) (Remote, err
 	if err := s.checkMount(r.Mount, "", rows); err != nil {
 		return Remote{}, err
 	}
-	set, _, token, picked, err := s.params(ctx, p, in.Params)
+	set, _, token, picked, err := s.params(ctx, p, in.Params, nil)
 	if err != nil {
 		return Remote{}, err
 	}
@@ -126,15 +126,15 @@ func (s *Service) Update(ctx context.Context, name string, in Input) (Remote, er
 	if err != nil {
 		return Remote{}, err
 	}
-	set, unset, token, picked, err := s.params(ctx, p, in.Params)
-	if err != nil {
-		return Remote{}, err
-	}
-	picked = withSetupAnswers(old.Type, picked)
 	stored, err := s.section(ctx, name)
 	if err != nil {
 		return Remote{}, err
 	}
+	set, unset, token, picked, err := s.params(ctx, p, in.Params, stored)
+	if err != nil {
+		return Remote{}, err
+	}
+	picked = withSetupAnswers(old.Type, picked)
 	if token == "" {
 		token = stored["token"]
 	}
