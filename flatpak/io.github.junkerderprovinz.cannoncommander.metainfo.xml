@@ -80,6 +80,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.6.3" date="2026-12-23">
+      <description>
+        <p>CannonCommander 1.6.3 closes a security hole, so please update soon.</p>
+      </description>
+      <url type="details">https://github.com/junkerderprovinz/cannoncommander/releases/tag/v1.6.3</url>
+    </release>
     <release version="1.6.2" date="2026-12-21">
       <description>
         <p>Both panels come back where you left them, and the bug report brings everything needed to look into a problem.</p>

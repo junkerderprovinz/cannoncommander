@@ -4,6 +4,23 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.6.3 (2026-12-23)
+
+CannonCommander 1.6.3 closes a security hole, so please update soon.
+
+## ⚡ Improved
+
+- **You see why a source or a remote wasn't saved.** The window shows the server's reason.
+- **A remote that can start a program is marked.** Settings › Remotes names the option, so you can remove a remote you didn't set up yourself.
+- **Fresh libraries.** GlimStone 5.3.4.
+
+## 🐛 Fixed
+
+- **A remote can't start a program on the server.** An admin, or an API token with write access, could give a remote an option that makes rclone run a command. Without a password, everyone who reaches the port is an admin. CannonCommander refuses these options on new and changed remotes. Sources and remotes also stay out of its data folder and away from the programs it runs.
+- **A remote on a folder of this server follows the rules for that folder.** Each file is checked again once rclone has written it, so copying into such a remote takes longer. It can't set its own `encoding`, a cache over it can't use `tmp_upload_path`, and rclone makes no public links for it. CannonCommander's own share links still work, and cloud remotes are as fast as before.
+- **rclone comes back after a failed start.** If it quit before it answered, CannonCommander never started it again.
+- **The field you type in stays visible in light mode.** It turned white and vanished on a white card. It takes a hint of your accent colour instead.
+
 ## v1.6.2 (2026-12-21)
 
 Both panels come back where you left them, and the bug report brings everything needed to look into a problem.
