@@ -75,6 +75,15 @@ func (s *service) saveSources(list []settings.StoredSource) (Sources, error) {
 	old, _ := s.configured()
 	for _, src := range list {
 		saved := slices.ContainsFunc(old.Sources, func(o settings.StoredSource) bool { return filepath.Clean(o.Path) == src.Path })
+		if info, err := os.Stat(src.Path); err != nil || !info.IsDir() {
+			gone := v1.Errorf(http.StatusBadRequest, src.Path+" is not a folder on the server")
+			// The page's own sentence names no path, so it only fits the
+			// folder being added.
+			if !saved {
+				gone.Code = "noFolder"
+			}
+			return Sources{}, gone
+		}
 		if why := s.ownFolder(src.Path); why != "" && !saved {
 			return Sources{}, v1.Errorf(http.StatusBadRequest, why+", so it cannot be a source")
 		}
@@ -124,9 +133,6 @@ func cleanSources(list []settings.StoredSource) error {
 			return fmt.Errorf("%s: the folder needs a full path such as /mnt/user", s.Name)
 		}
 		s.Path = filepath.Clean(p)
-		if info, err := os.Stat(s.Path); err != nil || !info.IsDir() {
-			return fmt.Errorf("%s is not a folder on the server", s.Path)
-		}
 		if paths[s.Path] {
 			return fmt.Errorf("%s is already a source", s.Path)
 		}

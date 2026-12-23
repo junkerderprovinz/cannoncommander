@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -243,6 +244,17 @@ func TestSourcesAreCheckedAndSavedForTheNextStart(t *testing.T) {
 		if code := f.call("jdp", "PUT", "/admin/sources", bad, nil); code != 400 {
 			t.Errorf("%s: %d, want 400", bad, code)
 		}
+	}
+	var missing *v1.Problem
+	if _, err := f.svc.saveSources([]settings.StoredSource{{Name: "A", Path: filepath.Join(f.share, "nope")}}); !errors.As(err, &missing) || missing.Code != "noFolder" {
+		t.Errorf("a missing folder answers %v", err)
+	}
+	gone := settings.StoredSource{Name: "Gone", Path: filepath.Join(f.share, "gone")}
+	if err := settings.WriteStoredSources(f.svc.sourcesFile(), []settings.StoredSource{gone}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.svc.saveSources([]settings.StoredSource{gone}); !errors.As(err, &missing) || missing.Code != "" || !strings.HasPrefix(missing.Detail, gone.Path) {
+		t.Errorf("a saved source without its folder answers %v", err)
 	}
 
 	body := `{"sources":[{"name":" Shares ","path":"` + js(f.share) + `","indexed":true,"skipHidden":true,"exclude":[" *.tmp ","/appdata/plex/","*.tmp",""]},{"name":"Filme","path":"` + js(filme) + `","readOnly":true}]}`

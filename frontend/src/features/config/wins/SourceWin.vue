@@ -2,7 +2,7 @@
 import { pathField } from '@/ui/picker';
 import { FieldRow, FieldRowGroup, PathField, SubCard, TextArea, TextField, Toggle } from '@glimstone/vue';
 import { onMounted, ref } from 'vue';
-import { admin, exists, type Source } from '@/api/admin';
+import { admin, type Source } from '@/api/admin';
 import { toast } from '@/core/toast';
 import { cancelBtn, type WinEntry } from '@/core/windows';
 import { attempt, c, fail, refusal, stepFoot } from '@/features/config/shared';
@@ -29,8 +29,6 @@ async function save() {
   const n = name.value.trim(), p = path.value.trim().replace(/\/+$/, '') || '/';
   if (!n) return fail(c('sources.needName'), nameEl.value?.input);
   if (props.all.some((x) => x !== s && x.name.toLowerCase() === n.toLowerCase())) return fail(c('nameTaken'), nameEl.value?.input);
-  // The server checks every folder on save, so only a new one is looked up here first.
-  if (p !== s?.path && !(await exists(p))) return fail(c('noFolder'), pathEl.value?.input);
   if (props.all.some((x) => x !== s && x.path === p)) return fail(c('sources.pathTaken'), pathEl.value?.input);
   const patterns = exclude.value.split('\n').map((x) => x.trim().replace(/^\/+|\/+$/g, '')).filter(Boolean);
   for (const pat of patterns) {

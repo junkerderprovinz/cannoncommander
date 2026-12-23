@@ -19,6 +19,7 @@ async function server(url: string, init: RequestInit = {}) {
   const body = init.body ? JSON.parse(String(init.body)) : {};
   if (method !== 'GET') sent.push({ method, path, body });
   if (method === 'PUT' && refused) return new Response(JSON.stringify({ title: 'Bad Request', status: 400, detail: refused }), { status: 400, headers: { 'Content-Type': 'application/problem+json' } });
+  if (path === '/fs/list') return new Response('{}', { status: 404, headers: { 'Content-Type': 'application/problem+json' } });
   const out = path === '/admin/sources' ? { sources: SOURCES, devices: [], restartNeeded: false } : path === '/admin/index' ? { sources: [] } : {};
   return new Response(JSON.stringify(out), { status: 200, headers: { 'Content-Type': 'application/json' } });
 }
@@ -69,6 +70,23 @@ describe('saving a source', () => {
     expect(sent.map((s) => s.path)).toEqual(['/admin/sources']);
     expect(toasts.map((x) => x.text)).toEqual([refused]);
     expect(q('#a-sname')).not.toBeNull();
+  });
+});
+
+describe('adding a source', () => {
+  it('takes a folder outside the sources there are', async () => {
+    await open();
+    await click([...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === de.sources.add));
+    const fill = (sel: string, text: string) => {
+      const input = q(sel) as HTMLInputElement;
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+    };
+    fill('#a-sname', 'Backup');
+    fill('#a-spath', '/backup');
+    await settle();
+    await click(verb());
+    expect(sent).toMatchObject([{ method: 'PUT', path: '/admin/sources', body: { sources: [...SOURCES, { name: 'Backup', path: '/backup' }] } }]);
   });
 });
 
