@@ -35,7 +35,7 @@ const dataMarker = ".cc-data"
 // that turns the sign in off. A container sees this folder as /config, while a
 // share on the same disk usually shows it under appdata, so the places a source
 // usually has it are searched for the marker, and the mounts of the container
-// tell where else it shows up.
+// tell where else it shows up. A configured source in the folder is left out.
 func (r *Resolver) WithDataFolder(dir string) *Resolver {
 	if abs, err := filepath.Abs(dir); err == nil {
 		dir = abs
@@ -47,16 +47,21 @@ func (r *Resolver) WithDataFolder(dir string) *Resolver {
 	if data, err := os.ReadFile("/proc/self/mountinfo"); err == nil {
 		places = append(places, mountedElsewhere(string(data), dir)...)
 	}
-	cur := r.current()
-	next := *cur
-	next.data = places
-	next.marked = nil
-	for _, s := range cur.sources {
-		for _, p := range places {
-			if rel, err := filepath.Rel(s.Root, p); err == nil && rel != "." && inside(s.Root, p) {
-				next.marked = append(next.marked, path.Join(s.Mount, filepath.ToSlash(rel)))
-			}
+	next := *r.current()
+	next.data = withFollowed(places)
+	next.configured = slices.DeleteFunc(slices.Clone(next.configured), func(s *Source) bool {
+		if remoteRoot(s.Root) {
+			return false
 		}
+		if root, err := followed(s.Root); err != nil || !inData(root, next.data) {
+			return false
+		}
+		logger.Warningf("source %s is left out: %s holds CannonCommander's own data", s.Name, s.Root)
+		return true
+	})
+	next.marked = nil
+	next = *next.laidOut()
+	for _, s := range next.sources {
 		// Looking into a disk for the marker would wake it. A disk or pool
 		// holds the folder where the user shares have it. A network drive
 		// answers each folder slowly while its cache is cold, and only the
@@ -67,17 +72,39 @@ func (r *Resolver) WithDataFolder(dir string) *Resolver {
 		for _, rel := range markedFolders(s.Root) {
 			next.marked = append(next.marked, path.Join(s.Mount, rel))
 		}
+		if root, err := followed(s.Root); err == nil {
+			next.marked = append(next.marked, placesIn(s.Mount, root, next.data)...)
+		}
 	}
 	next.close()
 	return r.withSet(&next)
 }
 
-// close finds the closed paths: the marked ones, and those of them that lie
-// in the user shares or on a disk or pool also on all the others.
+// close finds the closed paths: the marked ones, those where a source holds the
+// data, and those of them that lie in the user shares or on a disk or pool also
+// on all the others.
 func (s *sourceSet) close() {
-	s.closed = append(slices.Clone(s.marked), s.onEveryVolume(s.marked)...)
+	paths := slices.Clone(s.marked)
+	for _, src := range s.sources {
+		paths = append(paths, placesIn(src.Mount, src.Root, s.data)...)
+	}
+	s.closed = append(paths, s.onEveryVolume(paths)...)
 	slices.Sort(s.closed)
 	s.closed = slices.Compact(s.closed)
+}
+
+// placesIn returns the API paths of those folders in data that lie in root, the
+// folder on disk that shows up at mount. A root inside one is closed as a whole.
+func placesIn(mount, root string, data []string) []string {
+	var out []string
+	for _, d := range data {
+		if inside(d, root) {
+			out = append(out, mount)
+		} else if rel, err := filepath.Rel(root, d); err == nil && inside(root, d) {
+			out = append(out, path.Join(mount, filepath.ToSlash(rel)))
+		}
+	}
+	return out
 }
 
 // onEveryVolume returns the paths in the user shares and on each disk and pool
@@ -202,29 +229,56 @@ func (r *Resolver) HoldsData(dir string, also ...string) bool {
 	if err != nil {
 		return true
 	}
-	folders := append(also, r.current().data...)
-	for _, c := range r.current().closed {
+	folders := append(r.dataFolders(), withFollowed(also)...)
+	return inData(real, folders) || slices.ContainsFunc(folders, func(f string) bool { return inside(real, f) })
+}
+
+// InData reports whether the folder dir on disk, with its links followed, is
+// the app's data folder or lies in it.
+func (r *Resolver) InData(dir string) bool {
+	real, err := followed(dir)
+	return err == nil && inData(real, r.dataFolders())
+}
+
+// dataFolders are the folders on disk that hold the app's data, by the paths
+// the app knows and by those the sources show.
+func (r *Resolver) dataFolders() []string {
+	cur := r.current()
+	folders := slices.Clone(cur.data)
+	for _, c := range cur.closed {
 		if loc, err := r.Resolve(c); err == nil {
 			folders = append(folders, filepath.Join(loc.Source.Root, filepath.FromSlash(loc.Index)))
 		}
 	}
-	for _, f := range folders {
-		at, err := followed(f)
-		if err != nil {
-			at = f
-		}
-		if inside(real, f) || inside(real, at) || inside(at, real) {
-			return true
-		}
+	return withFollowed(folders)
+}
+
+// inData reports whether dir lies in one of folders or below a marker.
+func inData(dir string, folders []string) bool {
+	if slices.ContainsFunc(folders, func(f string) bool { return inside(f, dir) }) {
+		return true
 	}
-	for p := real; ; p = filepath.Dir(p) {
-		if exists(filepath.Join(p, dataMarker)) {
+	for {
+		if exists(filepath.Join(dir, dataMarker)) {
 			return true
 		}
-		if p == filepath.Dir(p) {
+		up := filepath.Dir(dir)
+		if up == dir {
 			return false
 		}
+		dir = up
 	}
+}
+
+// withFollowed returns dirs and the folders their links lead to.
+func withFollowed(dirs []string) []string {
+	out := slices.Clone(dirs)
+	for _, d := range dirs {
+		if real, err := followed(d); err == nil && real != d {
+			out = append(out, real)
+		}
+	}
+	return out
 }
 
 func followed(dir string) (string, error) {

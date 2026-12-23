@@ -70,6 +70,15 @@ func (s *service) saveSources(list []settings.StoredSource) (Sources, error) {
 	if err := cleanSources(list); err != nil {
 		return Sources{}, v1.Errorf(http.StatusBadRequest, err.Error())
 	}
+	// A source saved earlier may stay, since the server leaves it out when it
+	// starts and the page sends the whole list.
+	old, _ := s.configured()
+	for _, src := range list {
+		saved := slices.ContainsFunc(old.Sources, func(o settings.StoredSource) bool { return filepath.Clean(o.Path) == src.Path })
+		if !saved && s.deps.FS.InData(src.Path) {
+			return Sources{}, v1.Errorf(http.StatusBadRequest, src.Path+" holds CannonCommander's own data, so it cannot be a source")
+		}
+	}
 	file := s.sourcesFile()
 	if file == "" {
 		return Sources{}, fmt.Errorf("the place for saved sources is unknown")

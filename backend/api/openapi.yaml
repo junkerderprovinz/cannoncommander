@@ -5043,9 +5043,10 @@ paths:
       description: |
         Replaces the whole list. The sources are saved in sources.json next
         to the config file and take over from the config on the next start.
-        Every folder has to exist, names and folders are unique. An exclude
-        pattern is a name, a path below the source, or a name with a star at
-        its start or end, such as *.tmp or backup-*.
+        Every folder has to exist and lie outside CannonCommander's own data,
+        names and folders are unique. An exclude pattern is a name, a path
+        below the source, or a name with a star at its start or end, such as
+        *.tmp or backup-*.
       x-access: admin
       requestBody:
         required: true

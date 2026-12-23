@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -262,6 +263,64 @@ func TestSourcesAreCheckedAndSavedForTheNextStart(t *testing.T) {
 	}
 	if code := f.call("anna", "PUT", "/admin/sources", body, nil); code != 403 {
 		t.Fatalf("user saves sources: %d", code)
+	}
+}
+
+func TestASourceInTheDataFolderIsRefused(t *testing.T) {
+	f := newFixture(t)
+	base := filepath.Dir(f.share)
+	data := filepath.Join(base, "config")
+	if err := os.MkdirAll(filepath.Join(data, "rclone"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	f.svc.deps.FS = f.svc.deps.FS.WithDataFolder(data)
+	list := func(paths ...string) string {
+		var out []string
+		for i, p := range paths {
+			out = append(out, `{"name":"S`+strconv.Itoa(i)+`","path":"`+js(p)+`","exclude":[]}`)
+		}
+		return `[` + strings.Join(out, ",") + `]`
+	}
+	places := []string{data, filepath.Join(data, "rclone")}
+	link := filepath.Join(base, "link")
+	if os.Symlink(data, link) == nil {
+		places = append(places, link, filepath.Join(link, "rclone"))
+	}
+	for _, p := range places {
+		if code := f.call("jdp", "PUT", "/admin/sources", `{"sources":`+list(f.share, p)+`}`, nil); code != 400 {
+			t.Errorf("saving %s: %d, want 400", p, code)
+		}
+	}
+	if _, err := os.Stat(f.svc.sourcesFile()); err == nil {
+		t.Error("a refused list was saved")
+	}
+
+	file := exportFile{App: exportApp, Sections: map[string]json.RawMessage{"sources": json.RawMessage(list(append(places, f.share)...))}}
+	res, err := f.svc.importFile(context.Background(), file, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Notes) != len(places) {
+		t.Errorf("notes %q", res.Notes)
+	}
+	saved, _, err := settings.ReadStoredSources(f.svc.sourcesFile())
+	if err != nil || len(saved) != 1 || saved[0].Path != f.share {
+		t.Errorf("imported %+v, %v", saved, err)
+	}
+
+	if code := f.call("jdp", "PUT", "/admin/sources", `{"sources":`+list(base)+`}`, nil); code != 200 {
+		t.Errorf("a source above the data: %d", code)
+	}
+
+	// The page sends the whole list, so one saved earlier must not block it.
+	if err := settings.WriteStoredSources(f.svc.sourcesFile(), []settings.StoredSource{{Name: "S0", Path: data}}); err != nil {
+		t.Fatal(err)
+	}
+	if code := f.call("jdp", "PUT", "/admin/sources", `{"sources":`+list(data, f.share)+`}`, nil); code != 200 {
+		t.Errorf("adding a source next to a saved one: %d", code)
+	}
+	if code := f.call("jdp", "PUT", "/admin/sources", `{"sources":`+list(data, filepath.Join(data, "rclone"))+`}`, nil); code != 400 {
+		t.Errorf("adding another folder of the data: %d, want 400", code)
 	}
 }
 

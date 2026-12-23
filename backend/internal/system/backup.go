@@ -93,8 +93,16 @@ func (s *service) ownSections() {
 			if err := json.Unmarshal(raw, &list); err != nil {
 				return nil, err
 			}
+			var notes []string
+			list = slices.DeleteFunc(list, func(src settings.StoredSource) bool {
+				if !s.deps.FS.InData(src.Path) {
+					return false
+				}
+				notes = append(notes, "source "+src.Name+" was left out: "+src.Path+" holds CannonCommander's own data")
+				return true
+			})
 			_, err := s.saveSources(list)
-			return nil, err
+			return notes, err
 		},
 	})
 	RegisterSection(Section{

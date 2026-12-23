@@ -141,6 +141,73 @@ func TestHoldsDataFindsTheDataFolderOnDisk(t *testing.T) {
 	}
 }
 
+func TestASourceInTheDataFolderIsLeftOut(t *testing.T) {
+	root, data := t.TempDir(), t.TempDir()
+	writeAll(t, data, "cannoncommander.sqlite", "rclone/rclone.conf")
+	places := []string{data, filepath.Join(data, "rclone")}
+	link := filepath.Join(t.TempDir(), "link")
+	if os.Symlink(data, link) == nil {
+		places = append(places, link, filepath.Join(link, "rclone"))
+	}
+	for _, place := range places {
+		r, err := New(nil, Source{Name: "Shares", Mount: "/mnt/user", Root: root}, Source{Name: "Data", Mount: "/data", Root: place})
+		if err != nil {
+			t.Fatal(err)
+		}
+		r = r.WithDataFolder(data)
+		r.SetDevices("cache")
+		if slices.ContainsFunc(r.Sources(), func(s Source) bool { return s.Name == "Data" }) {
+			t.Errorf("%s is still a source", place)
+		}
+		admin := dataFolderUser(root)
+		admin.Permissions.Admin = true
+		if _, err := r.Check(admin, "/data", View); err == nil {
+			t.Errorf("%s still opens", place)
+		}
+		if _, err := r.Check(admin, "/mnt/user", View); err != nil {
+			t.Errorf("the other source next to %s is gone: %v", place, err)
+		}
+	}
+}
+
+func TestTheDataFolderDeepInALinkedSourceIsClosed(t *testing.T) {
+	root := t.TempDir()
+	data := filepath.Join(root, "srv", "docker", "stacks", "cannoncommander")
+	writeAll(t, data, "cannoncommander.sqlite")
+	link := filepath.Join(t.TempDir(), "link")
+	if err := os.Symlink(root, link); err != nil {
+		t.Skip("needs symlinks")
+	}
+	r, err := New(nil, Source{Name: "All", Mount: "/all", Root: link})
+	if err != nil {
+		t.Fatal(err)
+	}
+	r = r.WithDataFolder(data)
+	u := dataFolderUser(link)
+	for _, p := range []string{"/all/srv/docker/stacks/cannoncommander", "/all/srv/docker/stacks/cannoncommander/cannoncommander.sqlite"} {
+		if _, err := r.Reach(u, p, View); !errors.Is(err, ErrNotFound) {
+			t.Errorf("%s: %v", p, err)
+		}
+	}
+	if _, err := r.Reach(u, "/all/srv/docker/stacks", View); err != nil {
+		t.Error(err)
+	}
+}
+
+func TestAPoolThatIsTheDataFolderIsClosed(t *testing.T) {
+	mnt := unraidMnt(t)
+	r := sharesAndRemotes(t, mnt, nil).WithDevices(mnt).WithDataFolder(filepath.Join(mnt, "fastcache"))
+	r.SetDevices("cache", "fastcache")
+	admin := dataFolderUser(mnt)
+	admin.Permissions.Admin = true
+	if _, err := r.Check(admin, "/mnt/fastcache", View); !errors.Is(err, ErrNotFound) {
+		t.Errorf("the pool: %v", err)
+	}
+	if _, err := r.Check(admin, "/mnt/cache", View); err != nil {
+		t.Errorf("another pool: %v", err)
+	}
+}
+
 // mountinfo of a container on Unraid whose /config comes from an exclusive
 // share on the cache pool, next to /mnt mapped as a whole.
 const unraidMountinfo = `6504 6494 259:1 /test/cc\040l7/config /config rw,noatime shared:57 - xfs /dev/nvme1n1p1 rw
