@@ -5,7 +5,7 @@ import { onMounted, ref } from 'vue';
 import { admin, exists, type Source } from '@/api/admin';
 import { toast } from '@/core/toast';
 import { cancelBtn, type WinEntry } from '@/core/windows';
-import { attempt, c, fail, stepFoot } from '@/features/config/shared';
+import { attempt, c, fail, refusal, stepFoot } from '@/features/config/shared';
 import HouseBody from '@/ui/house/HouseBody.vue';
 import { scene } from '@/ui/house/scenes';
 
@@ -38,7 +38,7 @@ async function save() {
     if (why) return fail(why, at('#a-sex'));
   }
   const next: Source = { name: n, path: p, readOnly: readOnly.value, indexed: indexed.value, skipHidden: skipHidden.value, exclude: patterns };
-  const done = await attempt(admin.saveSources(s ? props.all.map((x) => (x === s ? next : x)) : [...props.all, next]), at('#a-sex'));
+  const done = await attempt(admin.saveSources(s ? props.all.map((x) => (x === s ? next : x)) : [...props.all, next]), pathEl.value?.input, refusal);
   if (!done) return;
   props.win.close();
   toast(done.value.restartNeeded ? c('sources.savedRestart') : s ? c('saved') : c('added', { name: n }));

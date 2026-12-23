@@ -41,10 +41,16 @@ export function fail(text: string, el?: Element | null): void {
   shake(el);
 }
 
+const translated = (e: unknown) => (e instanceof ApiError && serverText(e.problem?.code, e.problem?.params)) || c('notSaved');
+
+// The server's own sentence, which is English where it has no code. It is for the forms where only that sentence says
+// what to change.
+export const refusal = (e: unknown) => (e instanceof ApiError ? e.message : c('notSaved'));
+
 // A save the server may refuse. On a refusal the server's reason or a plain note shows and the field shakes, and the
 // window stays for another try, so the caller only goes on with a result.
-export const attempt = <T>(p: Promise<T>, el?: Element | null) => p.then((value) => ({ value }), (e: unknown) => {
-  fail((e instanceof ApiError && serverText(e.problem?.code, e.problem?.params)) || c('notSaved'), el);
+export const attempt = <T>(p: Promise<T>, el?: Element | null, words = translated) => p.then((value) => ({ value }), (e: unknown) => {
+  fail(words(e), el);
   return null;
 });
 

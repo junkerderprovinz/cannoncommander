@@ -9,7 +9,7 @@ import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { go } from '@/core/views';
 import { win } from '@/core/windows';
-import { ago, attempt, c, cn, fail, soon } from '@/features/config/shared';
+import { ago, attempt, c, cn, fail, refusal, soon } from '@/features/config/shared';
 import DriveNameField from '@/files/DriveNameField.vue';
 import { namingDrive, renameDrive, sourceDrive } from '@/files/driveNames';
 import { t } from '@/i18n';
@@ -94,7 +94,7 @@ function remove(s: Source) {
     art: scene('removesource'), head: c('sources.removeAsk', { name: s.name }), sub: c('sources.removeSub', { path: s.path }),
     verb: c('remove'), g: 'IconTrash', sure: t('core.sureRemove'),
     run: async () => {
-      if (!(await attempt(admin.saveSources(sources.value.filter((x) => x !== s))))) return;
+      if (!(await attempt(admin.saveSources(sources.value.filter((x) => x !== s)), null, refusal))) return;
       await load();
       toast(c('removed', { name: s.name }));
     },

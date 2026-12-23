@@ -36,6 +36,7 @@ type Sent = { method: string; path: string; body: Record<string, unknown> };
 let sent: Sent[] = [];
 let tested: RemoteTest;
 let answerTest: Promise<void>;
+let refused = '';
 
 function answer(status: number, body?: unknown) {
   return new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': status >= 400 ? 'application/problem+json' : 'application/json' } });
@@ -50,6 +51,7 @@ async function server(url: string, init: RequestInit = {}) {
     await answerTest;
     return answer(200, tested);
   }
+  if (refused && method !== 'GET') return answer(400, { title: 'Bad Request', status: 400, detail: refused });
   if (path === '/remotes' && method === 'POST') return answer(201, { ...body, label: '', mounted: true, mountOnStart: true });
   if (path.startsWith('/remotes/') && method === 'PUT') return answer(200, { ...body, label: '', mounted: true, mountOnStart: true });
   return answer(204);
@@ -63,6 +65,7 @@ beforeAll(async () => {
 });
 beforeEach(() => {
   sent = [];
+  refused = '';
   tested = { ok: true, entries: 3, free: 2 * 1024 ** 3 };
   answerTest = Promise.resolve();
   vi.stubGlobal('fetch', vi.fn(server));
@@ -220,6 +223,25 @@ describe('the window that adds a remote', () => {
     expect(events.close).toHaveBeenCalledOnce();
     expect(events.saved).toHaveBeenCalledOnce();
     expect(toasts.at(-1)?.text).toBe('nextcloud is mounted at /remotes/nextcloud');
+  });
+
+  it('says why the server refused the remote and stays open', async () => {
+    refused = "/config holds CannonCommander's own data, so a remote cannot open it";
+    const events = await open();
+    await click(tile('Nextcloud'));
+    await type(field('url'), 'https://cloud.example');
+    await click(footButton('Add'));
+    expect(toasts.at(-1)?.text).toBe(refused);
+    expect(events.close).not.toHaveBeenCalled();
+  });
+
+  it('asks to try again when the server cannot be reached', async () => {
+    await open();
+    await click(tile('Nextcloud'));
+    await type(field('url'), 'https://cloud.example');
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))));
+    await click(footButton('Add'));
+    expect(toasts.at(-1)?.text).toBe("That didn't work. Please try again in a moment");
   });
 
   it('sends nothing while a field rclone needs is empty', async () => {

@@ -11,7 +11,7 @@ import { ApiError } from '@/api/client';
 import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
 import { t } from '@/i18n';
-import { c, fail } from '@/features/config/shared';
+import { c, fail, refusal } from '@/features/config/shared';
 import { pathField } from '@/ui/picker';
 import { copyWords, shake } from '@/ui/kit';
 import { loadCatalog, nameAndKind, optionLabel, productName, providerHint, providerName, providerPicker, questionLabel, splitOptions, suggestName, testVerdict } from '../remotes';
@@ -167,7 +167,7 @@ async function save() {
   } catch (e) {
     // rclone's setup has a choice to make first, which the test brings up.
     if (e instanceof ApiError && e.problem?.code === 'setupQuestion') return void test();
-    return fail(c('notSaved'), at('#a-rname'));
+    return fail(refusal(e), at('#a-rname'));
   }
   emit('close');
   toast(out.error ? c('remotes.savedNotMounted', { name: n }) : isNew ? c('remotes.addedAt', { name: n, mount: m }) : c('saved'), out.error ? 'warn' : 'ok');
