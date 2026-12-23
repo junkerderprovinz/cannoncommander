@@ -241,7 +241,7 @@ func (s *service) granted(ctx context.Context, token string, write bool) (grant,
 // save replaces the file with what read delivers. The new content lands
 // next to the file first, so a broken transfer never leaves half a
 // document, and the file keeps its permissions.
-func save(loc ccfs.Location, info os.FileInfo, write func(*os.File) error) error {
+func save(fsys *ccfs.Resolver, loc ccfs.Location, info os.FileInfo, write func(*os.File) error) error {
 	dir, name := filepath.Split(loc.Real)
 	tmp, err := os.CreateTemp(dir, "."+name+".*.cc-part")
 	if err != nil {
@@ -259,7 +259,7 @@ func save(loc ccfs.Location, info os.FileInfo, write func(*os.File) error) error
 	if err := tmp.Close(); err != nil {
 		return err
 	}
-	return os.Rename(tmp.Name(), loc.Real)
+	return fsys.Place(tmp.Name(), loc.Real)
 }
 
 func ext(p string) string { return strings.ToLower(strings.TrimPrefix(path.Ext(p), ".")) }

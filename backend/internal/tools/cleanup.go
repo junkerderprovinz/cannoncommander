@@ -135,9 +135,13 @@ func (c *cleaner) walk(dir ccfs.Location) (bool, error) {
 			empty = false
 			continue
 		}
-		c.scan.Scanned++
 		p := path.Join(dir.Path, name)
 		real := filepath.Join(dir.Real, name)
+		if c.fs.CheckBehind(real, ccfs.View) != nil {
+			empty = false
+			continue
+		}
+		c.scan.Scanned++
 		info, err := d.Info()
 		if err != nil {
 			empty = false

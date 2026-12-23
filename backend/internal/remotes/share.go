@@ -26,15 +26,15 @@ func (s *Service) fsOf(ctx context.Context, name string) (string, error) {
 		return "", err
 	case !ok:
 		return "", v1.Coded(http.StatusBadRequest, "noRemote", "there is no remote called "+name).With("name", name)
-	case r.Type == "local":
-		return "", errNoPublicLinks
 	}
 	params, err := s.section(ctx, name)
 	if err != nil {
 		return "", err
 	}
-	if err := s.checkFolder(ctx, r.Type, "", params); err != nil {
-		return "", err
+	// A link may hand out no file of this server, and an upload here would pass
+	// every check of the file manager.
+	if to, err := s.behind(ctx, r.Type, params, 0); err != nil || to != nil {
+		return "", errNoPublicLinks
 	}
 	return name + ":", nil
 }

@@ -176,7 +176,7 @@ func (h handlers) filePut(w http.ResponseWriter, r *http.Request) error {
 	if len(data) > editMax {
 		return v1.Coded(http.StatusRequestEntityTooLarge, "tooBigToEdit", "this text is too big for the editor")
 	}
-	if err := writeFile(loc.Real, data, info); err != nil {
+	if err = writeFile(h.fs, loc.Real, data, info); err != nil {
 		return err
 	}
 	saved, err := os.Stat(loc.Real)
@@ -196,7 +196,7 @@ func (h handlers) filePut(w http.ResponseWriter, r *http.Request) error {
 // writeFile saves data through a part file and a rename, so a crash leaves
 // the old file whole. A file with hard links is written in place instead,
 // because the rename would cut it off from its other names.
-func writeFile(real string, data []byte, old os.FileInfo) error {
+func writeFile(fsys *ccfs.Resolver, real string, data []byte, old os.FileInfo) error {
 	if old != nil {
 		if st, err := statFile(real); err == nil && st.nlink > 1 {
 			return os.WriteFile(real, data, old.Mode().Perm())
@@ -226,7 +226,7 @@ func writeFile(real string, data []byte, old os.FileInfo) error {
 		}
 	}
 	if err == nil {
-		err = os.Rename(part, real)
+		err = fsys.Place(part, real)
 	}
 	if err != nil {
 		_ = os.Remove(part)

@@ -243,7 +243,7 @@ func fetch(ctx context.Context, run *jobs.Run, p FetchParams, dest ccfs.Location
 	}
 	if err == nil {
 		name = ccfs.FreeName(dest.Real, name)
-		err = os.Rename(part, filepath.Join(dest.Real, name))
+		err = run.Deps().FS.Place(part, filepath.Join(dest.Real, name))
 	}
 	if err != nil {
 		os.Remove(part)

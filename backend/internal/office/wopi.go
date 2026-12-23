@@ -270,7 +270,7 @@ func (s *service) putFile(w http.ResponseWriter, r *http.Request) error {
 			return v1.WriteJSON(w, r, http.StatusConflict, map[string]int{"COOLStatusCode": 1010})
 		}
 	}
-	err = save(loc, info, func(f *os.File) error {
+	err = save(s.fs, loc, info, func(f *os.File) error {
 		_, err := io.Copy(f, http.MaxBytesReader(w, r.Body, maxDocument))
 		return err
 	})

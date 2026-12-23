@@ -258,6 +258,9 @@ func (s *Store) Restore(id string) (string, error) {
 	if err := ccfs.Contained(parent); err != nil {
 		return "", err
 	}
+	if err := s.fs.CheckBehind(parent.Real, ccfs.Create); err != nil {
+		return "", err
+	}
 	if err := os.MkdirAll(parent.Real, 0o777); err != nil {
 		return "", err
 	}
@@ -301,7 +304,7 @@ func (s *Store) Drop(ctx context.Context, run *jobs.Run, id string) error {
 	if run != nil {
 		err = jobs.RemoveTree(ctx, run, loc.Real)
 	} else {
-		err = os.RemoveAll(loc.Real)
+		err = s.fs.RemoveAll(loc.Real)
 	}
 	if err != nil {
 		return err

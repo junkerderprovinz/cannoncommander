@@ -111,6 +111,9 @@ func (s *Service) touch(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
+	if err = s.settle(loc.Real); err != nil {
+		return err
+	}
 	info, err := os.Stat(loc.Real)
 	if err != nil {
 		return err
@@ -120,6 +123,16 @@ func (s *Service) touch(w http.ResponseWriter, r *http.Request) error {
 	out.Undo = s.record(u, undo.Step{Kind: StepTouch, Name: path.Base(loc.Path), Count: 1, Path: path.Dir(loc.Path)},
 		entryData{Path: loc.Path, MTime: info.ModTime()})
 	return v1.WriteJSON(w, r, http.StatusCreated, out)
+}
+
+// settle waits until the new file real has reached its place, and takes it away
+// again when it cannot get there.
+func (s *Service) settle(real string) error {
+	err := s.fs.Settle(real)
+	if err != nil {
+		_ = os.Remove(real)
+	}
+	return err
 }
 
 type renameRequest struct {

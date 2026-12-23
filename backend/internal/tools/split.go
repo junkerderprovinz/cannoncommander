@@ -163,7 +163,7 @@ func writePart(ctx context.Context, run *jobs.Run, p string, r io.Reader) error 
 		err = cerr
 	}
 	if err == nil {
-		err = os.Rename(part, p)
+		err = run.Deps().FS.Place(part, p)
 	}
 	if err != nil {
 		os.Remove(part)
@@ -336,7 +336,7 @@ func runCombine(ctx context.Context, run *jobs.Run) error {
 		return errSum
 	}
 	name = ccfs.FreeName(dest.Real, name)
-	if err := os.Rename(part, filepath.Join(dest.Real, name)); err != nil {
+	if err := fsys.Place(part, filepath.Join(dest.Real, name)); err != nil {
 		os.Remove(part)
 		return err
 	}

@@ -181,7 +181,7 @@ func runPack(ctx context.Context, run *jobs.Run) error {
 	})
 	if err == nil {
 		name = ccfs.FreeName(dest.Real, name)
-		err = os.Rename(part, filepath.Join(dest.Real, name))
+		err = fsys.Place(part, filepath.Join(dest.Real, name))
 	}
 	if err != nil {
 		_ = os.Remove(part)
@@ -340,7 +340,11 @@ func runUnpack(ctx context.Context, run *jobs.Run) error {
 			loc, err := fsys.Check(u, path.Join(into, top), perm)
 			return err == nil && fsys.Carry(ctx, u, loc, perm) == nil
 		}
-		res, err := unpackOne(ctx, run, real, target, opts, archives.ExtractOptions{Clash: st.Clash, Prefix: st.Inner[it.Seq], Only: st.Items, May: may, MayReplace: mayReplace})
+		x := archives.ExtractOptions{Clash: st.Clash, Prefix: st.Inner[it.Seq], Only: st.Items, May: may, MayReplace: mayReplace}
+		if fsys.LeadsBack(target) {
+			x.Settle = func(part string) error { return fsys.Settle(filepath.Join(target, filepath.FromSlash(part))) }
+		}
+		res, err := unpackOne(ctx, run, real, target, opts, x)
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}

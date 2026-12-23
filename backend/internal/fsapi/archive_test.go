@@ -17,6 +17,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 )
 
 func (f fixture) archive(t *testing.T, user string, body any) *httptest.ResponseRecorder {
@@ -192,5 +194,26 @@ func TestArchiveFilesListsWhatTheArchiveWouldHold(t *testing.T) {
 	want := map[string]int64{"Bilder/2025/IMG_0001.jpg": 10, "Bilder/2025/sommer/IMG_0002.jpg": 3}
 	if !maps.Equal(got, want) {
 		t.Errorf("files %v", got)
+	}
+}
+
+func TestADownloadLeavesOutWhatAMountedRemoteKeepsShut(t *testing.T) {
+	f := newFixture(t)
+	put(t, filepath.Join(f.share, "remote", "a.txt"), []byte("a"))
+	put(t, filepath.Join(f.share, "remote", "cfg", "rclone.conf"), []byte("secret"))
+	f.fs.SetBehind(filepath.Join(f.share, "remote"), func(p string) ([]string, error) {
+		if strings.HasPrefix(p, "cfg") {
+			return nil, ccfs.ErrNotFound
+		}
+		return nil, nil
+	}, nil)
+	for _, format := range []string{FormatZip, FormatTgz} {
+		if rec := f.archive(t, "jdp", archiveRequest{Paths: []string{"/mnt/user/remote/cfg"}, Format: format}); rec.Code != http.StatusNotFound {
+			t.Errorf("%s of the closed folder: %d", format, rec.Code)
+		}
+	}
+	got := zipEntries(t, f.archive(t, "jdp", archiveRequest{Paths: []string{"/mnt/user/remote"}}))
+	if want := []string{"remote/", "remote/a.txt"}; !slices.Equal(keys(got), want) {
+		t.Errorf("entries %v", keys(got))
 	}
 }

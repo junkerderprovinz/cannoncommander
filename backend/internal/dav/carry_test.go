@@ -2,6 +2,7 @@ package dav_test
 
 import (
 	"net/http"
+	"strings"
 	"testing"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
@@ -50,4 +51,22 @@ func TestAPathRuleOrAReadRuleKeepsAFolderInPlace(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestACopyLeavesOutWhatAMountedRemoteKeepsShut(t *testing.T) {
+	e := newEnv(t)
+	e.write("remote/a.txt", "a")
+	e.write("remote/cfg/rclone.conf", "secret")
+	e.deps.FS.SetBehind(e.real("remote"), func(p string) ([]string, error) {
+		if strings.HasPrefix(p, "cfg") {
+			return nil, ccfs.ErrNotFound
+		}
+		return nil, nil
+	}, nil)
+	e.ask("admin", "COPY", "/mnt/user/remote", "", e.dest("/mnt/user/copy"))
+	if e.exists("copy/cfg/rclone.conf") {
+		t.Error("the closed file was copied")
+	}
+	e.want(e.ask("admin", "GET", "/mnt/user/remote/a.txt", "", nil), http.StatusOK)
+	e.want(e.ask("admin", "GET", "/mnt/user/remote/cfg/rclone.conf", "", nil), http.StatusNotFound)
 }

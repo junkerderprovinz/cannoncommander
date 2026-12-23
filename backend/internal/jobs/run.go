@@ -384,6 +384,12 @@ func RemoveTree(ctx context.Context, run *Run, path string) error {
 	if err != nil {
 		return err
 	}
+	// A folder behind a mounted remote can become a link while the job runs.
+	if fsys := run.Deps().FS; fsys != nil {
+		if err := fsys.CheckBehind(path, ccfs.Delete); err != nil {
+			return err
+		}
+	}
 	if info.IsDir() {
 		entries, err := os.ReadDir(path)
 		if err != nil {

@@ -668,7 +668,7 @@ func (t *transfer) file(ctx context.Context, src, dst node, info fs.FileInfo, re
 			return err
 		}
 	}
-	if err := os.Rename(part, dst.real); err != nil {
+	if err := t.s.fs.Place(part, dst.real); err != nil {
 		return err
 	}
 	t.remember(src, dst, inNew)
@@ -789,7 +789,7 @@ func (t *transfer) discard(ctx context.Context, dst node) error {
 			}
 		}
 	}
-	if err := os.RemoveAll(dst.real); err != nil {
+	if err := t.s.fs.RemoveAll(dst.real); err != nil {
 		return err
 	}
 	fschange.Removed(dst.api)

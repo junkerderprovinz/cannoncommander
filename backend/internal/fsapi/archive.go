@@ -174,6 +174,12 @@ func (wk *archiveWalk) entry(loc ccfs.Location, name string, top bool) error {
 		// Gone between reading the folder and getting here.
 		return nil
 	}
+	if err := wk.fs.CheckBehind(loc.Real, ccfs.View|ccfs.Download); err != nil {
+		if top {
+			return err
+		}
+		return nil
+	}
 	if info.Mode()&fs.ModeSymlink != 0 {
 		// Linked folders could loop or lead anywhere, linked files come
 		// along when they stay inside the bound.

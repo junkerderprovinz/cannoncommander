@@ -71,7 +71,7 @@ func (h handlers) describe(src *ccfs.Source, refs []folderRef) {
 			r.item.Picture = pickPicture(f.Pictures)
 			continue
 		}
-		if time.Now().After(deadline) {
+		if time.Now().After(deadline) || h.fs.CheckBehind(r.real, ccfs.View) != nil {
 			continue
 		}
 		if n, pics, ok := peek(r.real); ok {

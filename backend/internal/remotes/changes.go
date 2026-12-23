@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/gtsteffaniak/go-logger/logger"
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
@@ -327,17 +328,98 @@ func (s *Service) mountOn(ctx context.Context, r row, rows []row) error {
 	if err != nil {
 		return err
 	}
+	to, err := s.behind(ctx, r.Type, params, 0)
+	if err != nil {
+		return err
+	}
 	vfs := map[string]any{"CacheMode": m.Cache}
 	if m.Cache != system.CacheOff {
 		vfs["CacheMaxSize"] = fmt.Sprintf("%dM", cacheShare(m.CacheSize, rows))
 	}
-	opts := map[string]any{"VolumeName": r.Name}
-	return s.rc.call(ctx, "mount/mount", map[string]any{"fs": r.fs(), "mountPoint": r.Mount, "vfsOpt": vfs, "mountOpt": opts}, nil)
+	in := map[string]any{"fs": r.fs(), "mountPoint": r.Mount, "vfsOpt": vfs, "mountOpt": map[string]any{"VolumeName": r.Name}}
+	if to != nil {
+		// A name in another Unicode form would reach a file that was not checked.
+		in["_config"] = map[string]any{"NoUnicodeNormalization": true}
+		s.fs.SetBehind(r.Mount, func(p string) ([]string, error) { return to(below(r.Path, p)) }, func(p string) error { return s.settle(r, p) })
+	}
+	if err := s.rc.call(ctx, "mount/mount", in, nil); err != nil {
+		s.fs.SetBehind(r.Mount, nil, nil)
+		return err
+	}
+	return nil
+}
+
+// settle waits until rclone has written the closed file p of the mounted remote r
+// to its folder, which it would otherwise put off for some seconds.
+func (s *Service) settle(r row, p string) error {
+	info, err := os.Stat(filepath.Join(r.Mount, filepath.FromSlash(p)))
+	if err != nil {
+		return err
+	}
+	ctx := context.Background()
+	pushed := -1
+	began := time.Now()
+	for wait := time.Millisecond; ; wait = min(2*wait, 100*time.Millisecond) {
+		up, err := s.pending(ctx, r, p)
+		switch {
+		case err != nil:
+			return err
+		case up == nil:
+			var st struct {
+				Item *struct{ Size int64 } `json:"item"`
+			}
+			if err := s.rc.call(ctx, "operations/stat", map[string]string{"fs": r.fs(), "remote": p}, &st); err != nil {
+				return err
+			}
+			if st.Item != nil && st.Item.Size == info.Size() {
+				return nil
+			}
+			// rclone queues the file a moment after it was closed.
+			if time.Since(began) > 10*time.Second {
+				return errNotWritten
+			}
+		case up.Uploading:
+		case pushed < 0:
+			// It may be gone from the queue by now, which the next look shows.
+			_ = s.rc.call(ctx, "vfs/queue-set-expiry", map[string]any{"fs": r.fs(), "id": up.ID, "expiry": -1}, nil)
+			pushed = up.Tries
+		case up.Tries > pushed:
+			return errNotWritten
+		}
+		time.Sleep(wait)
+	}
+}
+
+var errNotWritten = errors.New("rclone could not write the file to the folder of the remote")
+
+// upload is a file rclone has yet to write to a remote.
+type upload struct {
+	Name      string `json:"name"`
+	ID        int    `json:"id"`
+	Tries     int    `json:"tries"`
+	Uploading bool   `json:"uploading"`
+}
+
+// pending finds p among the files rclone has yet to write to r.
+func (s *Service) pending(ctx context.Context, r row, p string) (*upload, error) {
+	var out struct {
+		Queue []upload `json:"queue"`
+	}
+	if err := s.rc.call(ctx, "vfs/queue", map[string]string{"fs": r.fs()}, &out); err != nil {
+		return nil, err
+	}
+	for _, up := range out.Queue {
+		if up.Name == p {
+			return &up, nil
+		}
+	}
+	return nil, nil
 }
 
 func (s *Service) unmountRow(ctx context.Context, r row) error {
 	if err := s.rc.call(ctx, "mount/unmount", map[string]string{"mountPoint": r.Mount}, nil); err != nil {
 		return v1.Errorf(http.StatusConflict, "could not unmount "+r.Name+", a program may still have files open there: "+mountMessage(err))
 	}
+	s.fs.SetBehind(r.Mount, nil, nil)
 	return nil
 }

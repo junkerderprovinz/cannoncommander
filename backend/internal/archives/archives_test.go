@@ -8,12 +8,15 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"runtime"
 	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files")
@@ -306,6 +309,50 @@ func TestClashRules(t *testing.T) {
 		if _, err := os.Stat(filepath.Join(dest, "set", "mine.txt")); (err == nil) != c.kept {
 			t.Errorf("%s: the existing file kept is %v", c.clash, err == nil)
 		}
+	}
+}
+
+func TestAFileIsAskedForAgainBeforeItGetsItsName(t *testing.T) {
+	base := makeTree(t)
+	out := filepath.Join(t.TempDir(), "set.zip")
+	if err := Pack(context.Background(), out, base, []string{"set"}, PackOptions{Format: Zip, Level: 1}); err != nil {
+		t.Fatal(err)
+	}
+	a, err := Open(out, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	dest := t.TempDir()
+	swapped := false
+	res, err := Extract(a, dest, ExtractOptions{
+		May: func(p string) bool { return !swapped || path.Base(p) != "readme.txt" },
+		Settle: func(part string) error {
+			if _, serr := os.Stat(filepath.Join(dest, part)); serr != nil {
+				t.Errorf("%s was not written yet: %v", part, serr)
+			}
+			swapped = true
+			return nil
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Skipped) != 1 || path.Base(res.Skipped[0]) != "readme.txt" {
+		t.Errorf("skipped %v", res.Skipped)
+	}
+	files := 0
+	_ = filepath.WalkDir(dest, func(p string, d fs.DirEntry, _ error) error {
+		if !d.IsDir() {
+			files++
+		}
+		if ccfs.Reserved(d.Name()) || d.Name() == "readme.txt" {
+			t.Errorf("%s is there", p)
+		}
+		return nil
+	})
+	if int64(files) != res.Files || files == 0 {
+		t.Errorf("%d files on disk, %d counted", files, res.Files)
 	}
 }
 

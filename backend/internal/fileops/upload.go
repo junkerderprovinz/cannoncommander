@@ -522,7 +522,7 @@ func (s *Service) land(ctx context.Context, part, final string, row uploadRow, l
 			return err
 		}
 	}
-	if err := os.Rename(part, final); err != nil {
+	if err := s.fs.Place(part, final); err != nil {
 		return err
 	}
 	if err := tx.Commit(); err != nil {

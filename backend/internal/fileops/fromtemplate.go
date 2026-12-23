@@ -47,6 +47,9 @@ func (s *Service) fromTemplate(w http.ResponseWriter, r *http.Request) error {
 		}
 		return err
 	}
+	if err := s.settle(loc.Real); err != nil {
+		return err
+	}
 	info, err := os.Stat(loc.Real)
 	if err != nil {
 		return err

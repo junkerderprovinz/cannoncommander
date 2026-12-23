@@ -143,6 +143,9 @@ func (h handlers) rate(w http.ResponseWriter, r *http.Request) error {
 		if err == nil {
 			err = h.s.Rate(r.Context(), f, req.Stars)
 		}
+		if err == nil {
+			err = h.fs.Settle(f.Real)
+		}
 		if err != nil {
 			fail := failure(p, err)
 			if c, ok := fail.Params["copy"].(string); ok {

@@ -380,7 +380,7 @@ func writeSums(run *jobs.Run, st checksumStored, a Algo, sums []FileSum) error {
 	if err != nil {
 		return err
 	}
-	if err := os.Rename(part, save.Real); err != nil {
+	if err := run.Deps().FS.Place(part, save.Real); err != nil {
 		os.Remove(part)
 		return err
 	}

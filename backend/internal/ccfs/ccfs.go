@@ -108,6 +108,8 @@ type sourceSet struct {
 	held, heldAt held
 	// linked are the folders the links among the configured roots lead to.
 	linked map[string]string
+	// behind are the mounted remotes that open folders of this server.
+	behind map[string]mounted
 }
 
 func (r *Resolver) current() *sourceSet { return r.set.Load() }

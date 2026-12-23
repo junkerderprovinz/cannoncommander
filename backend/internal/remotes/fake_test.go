@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -53,6 +54,9 @@ const fakeProviders = `{"providers":[
  {"Name":"tardigrade","Description":"Storj (old name)","Hide":true,"Options":[]},
  {"Name":"local","Description":"Local Disk","Hide":true,"Options":[]},
  {"Name":"combine","Description":"Combine several remotes into one","Hide":true,"Options":[{"Name":"upstreams"}]},
+ {"Name":"crypt","Hide":true,"Options":[{"Name":"remote"},{"Name":"password","IsPassword":true}]},
+ {"Name":"cache","Hide":true,"Options":[{"Name":"remote"}]},
+ {"Name":"compress","Hide":true,"Options":[{"Name":"remote"}]},
  {"Name":"union","Description":"Union merges the contents of several upstream fs","Hide":true,"Options":[{"Name":"upstreams"}]}
 ]}`
 
@@ -78,6 +82,10 @@ type fakeRC struct {
 	calls         []string
 	lists         []string
 	unmountRefuse bool
+	// queue are the files still to be written, and expired says what happens to
+	// one that is due.
+	queue   []upload
+	expired func(id int)
 	// stored holds what was uploaded, by fs and path, as gdrive:a/b.txt.
 	stored map[string]string
 }
@@ -120,6 +128,8 @@ type rcIn struct {
 	MountOpt   map[string]any  `json:"mountOpt"`
 	Clear      string          `json:"clear"`
 	Remote     string          `json:"remote"`
+	Arg        []string        `json:"arg"`
+	Id         int             `json:"id"`
 }
 
 func (f *fakeRC) fail(w http.ResponseWriter, msg string) {
@@ -235,20 +245,39 @@ func (f *fakeRC) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		default:
 			reply(map[string]any{"list": []map[string]any{{"Name": "a"}, {"Name": "b"}}})
 		}
+	case "vfs/queue":
+		reply(map[string]any{"queue": f.queue})
+	case "vfs/queue-set-expiry":
+		f.expired(in.Id)
+		reply(map[string]any{})
+	case "backend/command":
+		// Encrypted names are the plain ones backwards.
+		var out []string
+		for _, p := range in.Arg {
+			parts := strings.Split(p, "/")
+			for i, name := range parts {
+				b := []byte(name)
+				slices.Reverse(b)
+				parts[i] = string(b)
+			}
+			out = append(out, strings.Join(parts, "/"))
+		}
+		reply(map[string]any{"result": out})
 	case "operations/about":
 		reply(map[string]int64{"total": 100, "used": 40, "free": 60})
 	case "operations/fsinfo":
-		params, _ := f.remoteOf(in.Fs)
+		params, root := f.remoteOf(in.Fs)
 		if params == nil {
 			f.fail(w, "didn't find section in config file")
 			return
 		}
-		reply(map[string]any{"Name": in.Fs, "Features": map[string]bool{"About": true, "PublicLink": params["type"] == "drive"}})
+		name, _, _ := strings.Cut(in.Fs, ":")
+		reply(map[string]any{"Name": name, "Root": path.Base(root), "Features": map[string]bool{"About": true, "PublicLink": params["type"] == "drive"}})
 	case "operations/stat":
 		key := in.Fs + in.Remote
 		var item any
 		if _, ok := f.stored[key]; ok {
-			item = map[string]any{"Path": in.Remote, "IsDir": false}
+			item = map[string]any{"Path": in.Remote, "IsDir": false, "Size": len(f.stored[key])}
 		}
 		for k := range f.stored {
 			if strings.HasPrefix(k, key+"/") {

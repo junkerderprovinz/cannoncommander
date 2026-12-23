@@ -203,7 +203,7 @@ func (s *session) RemoveAll(_ context.Context, name string) error {
 	if err != nil {
 		return err
 	}
-	if err := os.RemoveAll(loc.Real); err != nil {
+	if err := s.h.deps.FS.RemoveAll(loc.Real); err != nil {
 		return s.fail(err)
 	}
 	fschange.Removed(loc.Path)
@@ -230,7 +230,7 @@ func (s *session) Rename(_ context.Context, oldName, newName string) error {
 	}
 	err = os.Rename(from.Real, to.Real)
 	if ccfs.CrossDevice(err) {
-		err = moveAcross(from.Real, to.Real)
+		err = moveAcross(s.h.deps.FS, from.Real, to.Real)
 	}
 	if err != nil {
 		return s.fail(err)
@@ -245,7 +245,7 @@ func (s *session) Rename(_ context.Context, oldName, newName string) error {
 
 // moveAcross copies to a part name, so that the target only shows up whole,
 // and deletes the source once the target stands.
-func moveAcross(from, to string) error {
+func moveAcross(fsys *ccfs.Resolver, from, to string) error {
 	tmp, err := partName(to)
 	if err != nil {
 		return err
@@ -254,11 +254,11 @@ func moveAcross(from, to string) error {
 		_ = os.RemoveAll(tmp)
 		return err
 	}
-	if err := os.Rename(tmp, to); err != nil {
+	if err := fsys.Place(tmp, to); err != nil {
 		_ = os.RemoveAll(tmp)
 		return err
 	}
-	return os.RemoveAll(from)
+	return fsys.RemoveAll(from)
 }
 
 func (s *session) change(dir string) *watch.Change {
@@ -399,12 +399,13 @@ func (f *file) Readdir(int) ([]fs.FileInfo, error) {
 		return nil, err
 	}
 	// Below a real folder only links can lead anywhere else, so plain entries
-	// can skip following them, which adds up in a big folder.
+	// can skip following them, which adds up in a big folder. A mounted remote
+	// shows links as plain entries.
 	target, err := fsys.Followed(f.loc)
 	if err != nil {
 		return nil, err
 	}
-	direct := target.Path == f.loc.Path
+	direct := target.Path == f.loc.Path && !fsys.LeadsBack(f.loc.Real)
 	for _, d := range entries {
 		name := d.Name()
 		if closedName(name) || !fsys.Visible(s.u, f.loc, name) {
@@ -475,7 +476,7 @@ func (p *part) Close() error {
 		err = os.Chtimes(p.tmp, p.mtime, p.mtime)
 	}
 	if err == nil {
-		err = os.Rename(p.tmp, p.target.Real)
+		err = s.h.deps.FS.Place(p.tmp, p.target.Real)
 	}
 	if err != nil {
 		_ = os.Remove(p.tmp)

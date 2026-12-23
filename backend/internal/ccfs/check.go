@@ -109,6 +109,9 @@ func (r *Resolver) check(u *users.User, p string, perm Perm, carried bool) (Loca
 			return Location{}, ErrReadOnly
 		}
 	}
+	if err := r.CheckBehind(loc.Real, perm); err != nil {
+		return Location{}, err
+	}
 	return loc, nil
 }
 
@@ -140,6 +143,9 @@ func (r *Resolver) Visible(u *users.User, dir Location, name string) bool {
 // reads the path, and many callers ask it for every entry of a walk, which
 // would be too slow with a look at the disk for each.
 func (r *Resolver) Follows(u *users.User, loc Location, perm Perm) error {
+	if err := r.CheckBehind(loc.Real, perm); err != nil {
+		return err
+	}
 	target, err := r.Followed(loc)
 	if err != nil {
 		return err
@@ -243,11 +249,13 @@ func (r *Resolver) Whole(ctx context.Context, u *users.User, loc Location, perm 
 	if r.holdsClosed(top.Path) || perm&writePerms != 0 && r.holdsHeld(top.Path) {
 		return ErrProtected
 	}
-	if r.rules == nil {
-		return nil
-	}
-	if b, ok := r.rules.(belowRules); ok && !b.Below(u, top.Path) {
-		return nil
+	if !r.LeadsBack(top.Real) {
+		if r.rules == nil {
+			return nil
+		}
+		if b, ok := r.rules.(belowRules); ok && !b.Below(u, top.Path) {
+			return nil
+		}
 	}
 	return r.walk(ctx, u, top, perm, false)
 }
@@ -257,6 +265,9 @@ func (r *Resolver) Whole(ctx context.Context, u *users.User, loc Location, perm 
 // of the app's own lies inside. carried asks as Carry does.
 func (r *Resolver) Unruled(u *users.User, p string, carried bool) bool {
 	if r.holdsClosed(p) || r.holdsHeld(p) {
+		return false
+	}
+	if loc, err := r.Resolve(p); err != nil || r.LeadsBack(loc.Real) {
 		return false
 	}
 	if r.rules == nil {
@@ -289,7 +300,7 @@ func (r *Resolver) Carry(ctx context.Context, u *users.User, loc Location, perm 
 	if r.holdsClosed(top.Path) || perm&writePerms != 0 && r.holdsHeld(top.Path) {
 		return ErrProtected
 	}
-	if !b.CarryBelow(u, top.Path) {
+	if !b.CarryBelow(u, top.Path) && !r.LeadsBack(top.Real) {
 		return nil
 	}
 	return r.walk(ctx, u, top, perm, true)

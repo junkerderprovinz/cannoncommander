@@ -40,6 +40,10 @@ type ExtractOptions struct {
 	// is skipped.
 	May        func(name string) bool
 	MayReplace func(top string) bool
+	// Settle is for a target whose folders can turn into links meanwhile. Each
+	// file is then written under a part name first, handed to Settle, and gets its
+	// own name when May still allows it.
+	Settle func(part string) error
 }
 
 // ExtractResult says what landed where.
@@ -213,8 +217,7 @@ func (x *extractor) entry(e Entry, open Opener) error {
 		return err
 	}
 	defer rc.Close()
-	if err := x.write(p, e, rc); err != nil {
-		_ = x.root.Remove(p)
+	if done, err := x.file(p, e, rc); err != nil || !done {
 		return err
 	}
 	x.links[e.Name] = p
@@ -236,6 +239,37 @@ func (x *extractor) clear(p string) error {
 		return x.root.RemoveAll(p)
 	}
 	return x.root.Remove(p)
+}
+
+// file unpacks r to p, unless May refuses it in the end.
+func (x *extractor) file(p string, e Entry, r io.Reader) (done bool, err error) {
+	if x.o.Settle == nil {
+		if err := x.write(p, e, r); err != nil {
+			_ = x.root.Remove(p)
+			return false, err
+		}
+		return true, nil
+	}
+	part := path.Join(path.Dir(p), "."+path.Base(p)+ccfs.PartSuffix)
+	defer func() {
+		if !done {
+			_ = x.root.Remove(part)
+		}
+	}()
+	if err := x.write(part, e, r); err != nil {
+		return false, err
+	}
+	if err := x.o.Settle(part); err != nil {
+		return false, err
+	}
+	if !x.o.May(p) {
+		x.res.Skipped = append(x.res.Skipped, p)
+		return false, nil
+	}
+	if err := x.root.Rename(part, p); err != nil {
+		return false, err
+	}
+	return true, nil
 }
 
 func (x *extractor) write(p string, e Entry, r io.Reader) error {
@@ -304,8 +338,8 @@ func (x *extractor) hardLink(e Entry, p string) error {
 		if serr != nil {
 			return serr
 		}
-		if werr := x.write(p, Entry{Mode: info.Mode(), ModTime: info.ModTime()}, in); werr != nil {
-			return werr
+		if done, err := x.file(p, Entry{Mode: info.Mode(), ModTime: info.ModTime()}, in); err != nil || !done {
+			return err
 		}
 	}
 	x.links[e.Name] = p

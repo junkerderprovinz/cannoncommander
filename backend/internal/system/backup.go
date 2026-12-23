@@ -237,6 +237,9 @@ func (s *service) postExport(w http.ResponseWriter, r *http.Request) error {
 	if err := out.Close(); err != nil {
 		return err
 	}
+	if err := s.deps.FS.Settle(out.Name()); err != nil {
+		return err
+	}
 	return v1.WriteJSON(w, r, http.StatusCreated, map[string]any{"path": target, "size": len(data) + 1})
 }
 

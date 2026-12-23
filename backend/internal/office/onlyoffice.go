@@ -226,7 +226,7 @@ func (s *service) fetchInto(r *http.Request, server, raw string, loc ccfs.Locati
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("the document server answered %s", resp.Status)
 	}
-	return save(loc, info, func(f *os.File) error {
+	return save(s.fs, loc, info, func(f *os.File) error {
 		_, err := io.Copy(f, resp.Body)
 		return err
 	})
