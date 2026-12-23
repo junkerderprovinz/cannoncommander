@@ -17,11 +17,13 @@ var programs = []Input{
 	{Type: "sftp", Params: map[string]string{`"ssh"`: "true"}},
 	{Type: "memory", Params: map[string]string{"ssh": "true"}},
 	{Type: "webdav", Params: map[string]string{"bearer_token_command": "true"}},
+	{Type: "memory", Params: map[string]string{"shared_credentials_file": "/mnt/user/aws"}},
 	{Type: "memory", Params: map[string]string{"global.password_command": "true"}},
 	{Type: "memory", Params: map[string]string{"override.metadata_mapper": "true"}},
 	{Type: "alias", Params: map[string]string{"remote": `:sftp,ssh="true":`}},
 	{Type: "alias", Params: map[string]string{"remote": "nas,ssh=true:"}},
 	{Type: "alias", Params: map[string]string{"remote": `:webdav,url="https://x",Bearer_Token_Command=true:`}},
+	{Type: "alias", Params: map[string]string{"remote": ":s3,env_auth,shared_credentials_file=/mnt/user/aws:bucket"}},
 	{Type: "alias", Params: map[string]string{"remote": ":memory,global.password_command=true:"}},
 	{Type: "alias", Params: map[string]string{"remote": `:alias,remote=":sftp,ssh=""true"":":`}},
 	{Type: "alias", Params: map[string]string{"remote": ":sftp%(description)s:", "description": "x"}},
@@ -90,7 +92,7 @@ func TestASavedCommandStaysUntilItIsCleared(t *testing.T) {
 func TestImportLeavesOutWhatStartsAProgram(t *testing.T) {
 	f := newFixture(t)
 	raw, _ := json.Marshal([]exported{
-		{Name: "nas", Type: "sftp", Params: map[string]string{"host": "nas.lan", "SSH": "true", "global.password_command": "true"}},
+		{Name: "nas", Type: "sftp", Params: map[string]string{"host": "nas.lan", "SSH": "true", "global.password_command": "true", "shared_credentials_file": "/mnt/user/aws"}},
 		{Name: "docs", Type: "alias", Params: map[string]string{"remote": ":sftp,ssh=true:", "description": "Docs"}},
 	})
 	notes, err := f.s.exportSection().Import(context.Background(), v1.Deps{}, raw)
@@ -103,20 +105,16 @@ func TestImportLeavesOutWhatStartsAProgram(t *testing.T) {
 	if sec := f.rc.section("docs"); !maps.Equal(sec, map[string]string{"type": "alias", "description": "Docs"}) {
 		t.Errorf("docs %v", sec)
 	}
-	if !slices.ContainsFunc(notes, func(n string) bool { return strings.Contains(n, "SSH, global.password_command") }) {
+	if !slices.ContainsFunc(notes, func(n string) bool { return strings.Contains(n, "SSH, global.password_command, shared_credentials_file") }) {
 		t.Errorf("notes %q", notes)
 	}
 }
 
 func TestTheFormDoesNotOfferCommands(t *testing.T) {
-	f := newFixture(t)
-	var out Catalog
-	f.call("jdp", "GET", "/remotes/types?advanced=true", nil, &out)
-	for _, ty := range out.Types {
-		for _, o := range ty.Options {
-			if o.Name == "ssh" || o.Name == "bearer_token_command" {
-				t.Errorf("%s offers %s", ty.ID, o.Name)
-			}
-		}
+	offered := types([]provider{{Name: "any", Options: []option{
+		{Name: "host"}, {Name: "ssh"}, {Name: "bearer_token_command"}, {Name: "shared_credentials_file"},
+	}}}, true)[0].Options
+	if len(offered) != 1 || offered[0].Name != "host" {
+		t.Errorf("offers %+v", offered)
 	}
 }
