@@ -1,6 +1,7 @@
 package remotes
 
 import (
+	"cmp"
 	"context"
 	"encoding/csv"
 	"io/fs"
@@ -55,11 +56,12 @@ func (s *Service) checkFolder(ctx context.Context, typ, dir string, params map[s
 		return err
 	}
 	for _, dir := range dirs {
+		shown := cmp.Or(dir, "the working folder")
 		if s.fs.HoldsData(dir, s.cfg.Dir) {
-			return v1.Errorf(http.StatusBadRequest, dir+" holds CannonCommander's own data, so a remote cannot open it")
+			return v1.Errorf(http.StatusBadRequest, shown+" holds CannonCommander's own data, so a remote cannot open it")
 		}
 		if s.fs.HoldsPrograms(dir) {
-			return v1.Errorf(http.StatusBadRequest, dir+" holds programs CannonCommander runs, so a remote cannot open it")
+			return v1.Errorf(http.StatusBadRequest, shown+" holds programs CannonCommander runs, so a remote cannot open it")
 		}
 	}
 	return nil
