@@ -4,7 +4,7 @@ CannonCommander can read, change and delete everything you map into it, so it de
 
 ## The short checklist {#checklist}
 
-1. [Set a password](getting-started/first-start.md#password) right after the install.
+1. [Set a password](getting-started/first-start.md#password) before others can reach CannonCommander.
 2. Turn on [two-factor authentication](access/two-factor.md) for admins.
 3. Reach it from outside only through a [reverse proxy](configuration/reverse-proxy.md) with https, or through a VPN.
 4. Give people the [role and area](access/users.md) they need, not more.
@@ -12,8 +12,8 @@ CannonCommander can read, change and delete everything you map into it, so it de
 
 ## How it protects you {#how}
 
-- **Sign-in.** Without a password CannonCommander opens for everyone who reaches it. Once an account has a password, every visitor signs in. Wrong passwords slow down each name and lock out an address for 15 minutes, see [Wrong passwords](access/sign-in.md#limit).
-- **The data folder is locked.** The database and `config.yaml` in `/config` cannot be opened through the file manager, not even by an admin, even when `/config` lies inside a share you mapped. The programs CannonCommander runs can be read but not changed. In the container the same goes for system folders such as `/usr`, which no new source or remote can open.
+- **Sign-in.** A password is optional. Without one, everyone who reaches the port can do everything an admin can. Once an account has a password, every visitor signs in. Wrong passwords slow down each name and lock out an address for 15 minutes, see [Wrong passwords](access/sign-in.md#limit).
+- **The data folder is locked.** The database and `config.yaml` in `/config` cannot be opened through the file manager, not even by an admin, even when `/config` lies inside a share you mapped. A remote that leads there is not mounted. The programs CannonCommander runs can be read but not changed. In the container the same goes for system folders such as `/usr`, which no new source or remote can open.
 - **Users and rules.** Admins see everything. Everyone else stays inside an area of their own, and [access rules](access/rules.md) hide a folder or make it read only. The rules apply to the interface, WebDAV, share links and API tokens alike, and disk shares are for admins only.
 - **API tokens** can be read only. New tokens, passkeys and sign-in services need a sign-in from the last few minutes or your password again. An admin can see and revoke the sessions, tokens and passkeys of every user, and block an account.
 - **Unraid write access** is off until you switch it on, because the emhttpd socket controls the whole array.

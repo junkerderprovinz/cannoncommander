@@ -28,4 +28,4 @@ You land in the two panels, with your user shares on both sides:
 The variables `PUID`, `PGID` and `UMASK` are explained under [Permissions](../configuration/permissions.md).
 
 !!! tip "Next step"
-    Anyone who reaches port 8480 can use CannonCommander until you set a password. Do that now: [First start](first-start.md).
+    Everyone who reaches port 8480 can do everything in CannonCommander until you set a password. Set one before others can reach it: [First start](first-start.md).

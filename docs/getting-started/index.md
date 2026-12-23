@@ -12,4 +12,4 @@ Both show the same interface. The container adds what only a server can do: seve
 ![The two panels right after the first start.](../assets/screenshots/panels-dark.png#only-dark)
 ![The two panels right after the first start.](../assets/screenshots/panels-light.png#only-light)
 
-Once it runs, read [First start](first-start.md). It opens without a sign-in until you set a password.
+Once it runs, read [First start](first-start.md). It opens without a sign-in until you set a password, and until then everyone who reaches the port can do everything. Set one before others can reach it.

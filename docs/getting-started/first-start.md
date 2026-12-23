@@ -1,6 +1,6 @@
 # First start
 
-CannonCommander opens right away as the user `admin`, without a sign-in. That makes the first look easy, but anyone who reaches the port can use it. Setting a password takes a minute.
+CannonCommander opens right away as the user `admin`, without a sign-in. A password is optional, but without one everyone who reaches the port can do everything the admin can. Set one before others can reach CannonCommander. It takes a minute.
 
 On the very first visit a welcome window asks for one window or two. The panels follow your pick at once, and ++ctrl+1++ and ++ctrl+2++ switch later on.
 

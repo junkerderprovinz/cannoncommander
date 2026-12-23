@@ -331,7 +331,7 @@ Set `PUID` and `PGID` to your own user's IDs: `id` over SSH shows them, and the 
 
 <sub>The Synology logo is a trademark of Synology Inc. and the QNAP logo a trademark of QNAP Systems, Inc., both registered in Taiwan and other regions.</sub>
 
-Then open port 8480. CannonCommander opens without a sign-in until you set a password under **Settings > Account & security**. [First start](https://junkerderprovinz.github.io/cannoncommander/getting-started/first-start/)
+Then open port 8480. CannonCommander opens without a sign-in until you set a password under **Settings > Account & security**. A password is optional, but without one everyone who reaches the port can do everything, so set one before others can reach it. [First start](https://junkerderprovinz.github.io/cannoncommander/getting-started/first-start/)
 
 <br>
 
@@ -343,7 +343,7 @@ Most settings live in the interface under **Settings**. Folders, permissions, th
 
 <p><a id="8-security" href="#8-security"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/8-security-dark.svg"><img src=".github/assets/sections/8-security.svg" alt="8. Security" width="100%"></picture></a></p>
 
-CannonCommander can read, change and delete everything you map into it, so set a password, keep it on your network or behind https, and read the [security checklist](https://junkerderprovinz.github.io/cannoncommander/security/).
+CannonCommander can read, change and delete everything you map into it, so keep it on your network or behind https, set a password before others can reach it, and read the [security checklist](https://junkerderprovinz.github.io/cannoncommander/security/).
 
 If you find a security problem, please report it privately through [GitHub's security advisories](https://github.com/junkerderprovinz/cannoncommander/security/advisories/new) rather than in a public issue. I will get back to you as soon as I can.
 

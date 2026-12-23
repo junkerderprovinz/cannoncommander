@@ -27,4 +27,4 @@ After the first click you see the two panels:
 
 To show other folders, add them under **Settings > Sources**. See [Folders](../configuration/folders.md).
 
-Then set a password: [First start](first-start.md).
+Set a password before others can reach CannonCommander: [First start](first-start.md).

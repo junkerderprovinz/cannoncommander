@@ -44,4 +44,4 @@ More on this under [Folders](../configuration/folders.md).
 !!! note "The Docker socket"
     Add `-v /var/run/docker.sock:/var/run/docker.sock`, or uncomment that line in compose.yaml, and CannonCommander finds unused Docker leftovers for the [storeroom](../configuration/unraid.md#storeroom) and the [office servers](../integrations/office.md#connect) running next to it. The socket controls every container, so only map it if you trust everyone with an admin account.
 
-Then set a password: [First start](first-start.md).
+Set a password before others can reach CannonCommander: [First start](first-start.md).
