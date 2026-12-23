@@ -2553,6 +2553,7 @@
     "create": "Loo",
     "rename": "Nimeta ümber",
     "taken": "See nimi on siin juba olemas",
+    "renameAnyway": "Kas nimetada {name} ikkagi ümber?",
     "folderWithSel": "Uus kaust valikuga",
     "onlyHere": "See töötab ainult selle kausta failidega",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "{n} faili ei õnnestunud üles laadida. Vali need uuesti, siis jätkub üleslaadimine viimasest tükist."
     },
     "oneFailed": "Faili {name} ei õnnestunud üles laadida: {error}"
+  },
+  "usedby": {
+    "head": "Kasutab",
+    "container": "Konteiner {name}, kui {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "veel 1",
+      "other": "veel {n}"
+    }
   },
   "viewer": {
     "title": "Vaata",

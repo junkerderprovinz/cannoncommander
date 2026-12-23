@@ -2471,6 +2471,7 @@
     "create": "新建",
     "rename": "重命名",
     "taken": "这里已有同名项",
+    "renameAnyway": "仍要重命名 {name} 吗？",
     "folderWithSel": "用所选内容新建文件夹",
     "onlyHere": "只能用于此文件夹中的文件",
     "goIn": {
@@ -3599,6 +3600,14 @@
       "other": "{n} 个文件上传失败。再次选择它们，上传会从最后一块继续。"
     },
     "oneFailed": "{name} 上传失败：{error}"
+  },
+  "usedby": {
+    "head": "正在使用的",
+    "container": "容器 {name}，映射为 {at}",
+    "vm": "虚拟机 {name}，{at}",
+    "more": {
+      "other": "另有 {n} 个"
+    }
   },
   "viewer": {
     "title": "查看",

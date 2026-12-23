@@ -5,6 +5,7 @@
   "create": "Anlegen",
   "rename": "Umbenennen",
   "taken": "Diesen Namen gibt es hier schon",
+  "renameAnyway": "{name} trotzdem umbenennen?",
   "folderWithSel": "Neuer Ordner mit Auswahl",
   "onlyHere": "Das geht nur mit Dateien aus diesem Ordner",
   "goIn": { "one": "1 Objekt kommt gleich hinein.", "other": "{n} Objekte kommen gleich hinein." },

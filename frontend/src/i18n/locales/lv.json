@@ -2635,6 +2635,7 @@
     "create": "Izveidot",
     "rename": "Pārdēvēt",
     "taken": "Šāds nosaukums šeit jau ir",
+    "renameAnyway": "Tomēr pārdēvēt {name}?",
     "folderWithSel": "Jauna mape ar atlasīto",
     "onlyHere": "Tas darbojas tikai ar šīs mapes failiem",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "{n} failus neizdevās augšupielādēt. Izvēlies tos vēlreiz, tad augšupielāde turpināsies no pēdējā gabala."
     },
     "oneFailed": "{name} neizdevās augšupielādēt: {error}"
+  },
+  "usedby": {
+    "head": "Izmanto",
+    "container": "Konteiners {name}, kā {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "zero": "vēl {n}",
+      "one": "vēl {n}",
+      "other": "vēl {n}"
+    }
   },
   "viewer": {
     "title": "Skatīt",

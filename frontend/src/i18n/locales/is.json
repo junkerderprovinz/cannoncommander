@@ -2553,6 +2553,7 @@
     "create": "Búa til",
     "rename": "Endurnefna",
     "taken": "Þetta heiti er þegar til hér",
+    "renameAnyway": "Endurnefna {name} samt?",
     "folderWithSel": "Ný mappa með valinu",
     "onlyHere": "Þetta virkar aðeins með skrám úr þessari möppu",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "Ekki tókst að hlaða upp {n} skrám. Veldu þær aftur og upphleðslan heldur áfram frá síðasta bút."
     },
     "oneFailed": "Ekki tókst að hlaða upp {name}: {error}"
+  },
+  "usedby": {
+    "head": "Í notkun hjá",
+    "container": "Gámur {name}, sem {at}",
+    "vm": "Sýndarvél {name}, {at}",
+    "more": {
+      "one": "{n} í viðbót",
+      "other": "{n} í viðbót"
+    }
   },
   "viewer": {
     "title": "Skoða",

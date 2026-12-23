@@ -2717,6 +2717,7 @@
     "create": "Vytvoriť",
     "rename": "Premenovať",
     "taken": "Tento názov tu už existuje",
+    "renameAnyway": "Napriek tomu premenovať {name}?",
     "folderWithSel": "Nový priečinok s výberom",
     "onlyHere": "To ide len so súbormi z tohto priečinka",
     "goIn": {
@@ -3995,6 +3996,17 @@
       "other": "{n} súborov sa nepodarilo nahrať. Vyberte ich znova a nahrávanie nadviaže pri poslednom kúsku."
     },
     "oneFailed": "{name} sa nepodarilo nahrať: {error}"
+  },
+  "usedby": {
+    "head": "Používa",
+    "container": "Kontajner {name}, ako {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 ďalší",
+      "few": "{n} ďalšie",
+      "many": "{n} ďalšieho",
+      "other": "{n} ďalších"
+    }
   },
   "viewer": {
     "title": "Zobraziť",

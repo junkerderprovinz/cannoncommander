@@ -2553,6 +2553,7 @@
     "create": "Luo",
     "rename": "Nimeä uudelleen",
     "taken": "Tämä nimi on jo käytössä täällä",
+    "renameAnyway": "Nimetäänkö {name} silti uudelleen?",
     "folderWithSel": "Uusi kansio valinnasta",
     "onlyHere": "Tämä toimii vain tämän kansion tiedostoilla",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "{n} tiedostoa ei voitu ladata. Valitse ne uudelleen, niin lataus jatkuu viimeisestä palasta."
     },
     "oneFailed": "Tiedostoa {name} ei voitu ladata: {error}"
+  },
+  "usedby": {
+    "head": "Käyttäjät",
+    "container": "Kontti {name}, polkuna {at}",
+    "vm": "Virtuaalikone {name}, {at}",
+    "more": {
+      "one": "1 muu",
+      "other": "{n} muuta"
+    }
   },
   "viewer": {
     "title": "Katsele",

@@ -2717,6 +2717,7 @@
     "create": "Utwórz",
     "rename": "Zmień nazwę",
     "taken": "Ta nazwa już tu istnieje",
+    "renameAnyway": "Mimo to zmienić nazwę {name}?",
     "folderWithSel": "Nowy folder z zaznaczeniem",
     "onlyHere": "To działa tylko z plikami z tego folderu",
     "goIn": {
@@ -3995,6 +3996,17 @@
       "other": "Nie udało się przesłać {n} pliku. Wybierz je ponownie, a przesyłanie ruszy od ostatniego kawałka."
     },
     "oneFailed": "Nie udało się przesłać {name}: {error}"
+  },
+  "usedby": {
+    "head": "Używane przez",
+    "container": "Kontener {name}, jako {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "jeszcze {n}",
+      "few": "jeszcze {n}",
+      "many": "jeszcze {n}",
+      "other": "jeszcze {n}"
+    }
   },
   "viewer": {
     "title": "Podgląd",

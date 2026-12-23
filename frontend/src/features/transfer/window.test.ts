@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
 import { ops } from '@/api/ops';
+import { usedby } from '@/api/usedby';
 import { actions } from '@/core/actions';
 import { menuState } from '@/core/menu';
 import { type WinEntry, winStack } from '@/core/windows';
@@ -28,8 +29,9 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function open(id: string, pf: object = { conflicts: [], bytes: 3072 }) {
+async function open(id: string, pf: object = { conflicts: [], bytes: 3072 }, users: object = {}) {
   vi.spyOn(usePanels(), 'sel').mockReturnValue(files);
+  vi.spyOn(usedby, 'of').mockResolvedValue(users as never);
   vi.spyOn(ops, 'preflight').mockResolvedValue(pf as never);
   await actions[id]!.run();
   const w = winStack.at(-1)!;
@@ -61,6 +63,19 @@ describe('the copy window', () => {
   it('asks the same for a move', async () => {
     await open('move');
     expect(text('.house-head')).toBe('2 Objekte verschieben?');
+  });
+
+  it('names the containers that use what a move takes away', async () => {
+    usePanels().T().path = '/mnt/user/Fotos';
+    await open('move', undefined, { '/mnt/user/Fotos/a.jpg': [{ kind: 'container', name: 'immich', at: '/photos/a.jpg' }] });
+    expect(usedby.of).toHaveBeenCalledWith(['/mnt/user/Fotos/a.jpg', '/mnt/user/Fotos/b.jpg']);
+    expect(text('.in-use li')).toBe('Container immich, als /photos/a.jpg');
+  });
+
+  it('asks nobody about the users of what it only copies', async () => {
+    await open('copy');
+    expect(usedby.of).not.toHaveBeenCalled();
+    expect(document.querySelector('.in-use')).toBeNull();
   });
 
   it('crosses out the disk that has no room, says why and offers one that has', async () => {

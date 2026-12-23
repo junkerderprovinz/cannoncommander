@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Job, ops, type TrashItem } from '@/api/ops';
+import { type PathUser, usedby } from '@/api/usedby';
 import { prefs } from '@/core/prefs';
 import { toasts } from '@/core/toast';
 import { type WinEntry, winStack } from '@/core/windows';
@@ -28,6 +29,7 @@ beforeEach(() => {
   winStack.splice(0);
   toasts.splice(0);
   vi.restoreAllMocks();
+  vi.spyOn(usedby, 'of').mockResolvedValue({});
   Object.assign(prefs, { confirmDelete: true, trash: true, keepJobWindow: false, quietToasts: false });
 });
 
@@ -58,6 +60,18 @@ describe('the delete window', () => {
     expect(route(w)).toMatchObject({ fromLabel: 'dokumente', toLabel: 'Papierkorb' });
     expect(w.foot.map((f) => f.label)).toEqual(['Abbrechen', 'Endgültig löschen', 'In den Papierkorb']);
     expect(w.foot.find((f) => f.primary)!.label).toBe('In den Papierkorb');
+  });
+
+  it('names the containers that use what it deletes once the server says, without waiting for it', async () => {
+    let answer!: (users: Record<string, PathUser[]>) => void;
+    const asked = vi.spyOn(usedby, 'of').mockReturnValue(new Promise((r) => { answer = r; }));
+    const w = ask();
+    expect(asked).toHaveBeenCalledWith(['/mnt/user/dokumente/a.txt', '/mnt/user/dokumente/b.txt']);
+    expect(w.props).not.toHaveProperty('users');
+    const paperless: PathUser = { kind: 'container', name: 'paperless', state: 'running', at: '/consume/a.txt' };
+    answer({ '/mnt/user/dokumente/a.txt': [paperless] });
+    await settle();
+    expect(w.props).toMatchObject({ users: [paperless] });
   });
 
   it('wants a second click to delete for good, and never shows a red button', () => {

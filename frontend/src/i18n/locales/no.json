@@ -2553,6 +2553,7 @@
     "create": "Opprett",
     "rename": "Gi nytt navn",
     "taken": "Det navnet finnes allerede her",
+    "renameAnyway": "Gi {name} nytt navn likevel?",
     "folderWithSel": "Ny mappe med utvalget",
     "onlyHere": "Det fungerer bare med filer fra denne mappen",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "{n} filer kunne ikke lastes opp. Velg dem igjen, så fortsetter opplastingen fra den siste biten."
     },
     "oneFailed": "{name} kunne ikke lastes opp: {error}"
+  },
+  "usedby": {
+    "head": "I bruk av",
+    "container": "Container {name}, som {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 til",
+      "other": "{n} til"
+    }
   },
   "viewer": {
     "title": "Vis",

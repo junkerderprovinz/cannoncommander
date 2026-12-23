@@ -15,6 +15,7 @@ import { followJob, inWindow, jobWindow } from '@/features/jobs/follow';
 import { objects, placeName } from '@/features/jobs/label';
 import { pathOf } from '@/features/transfer/paths';
 import { undoAct } from '@/features/undo/act';
+import { usersOf } from '@/features/usedby/usedby';
 import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import { useTrash } from '@/stores/trash';
@@ -75,11 +76,11 @@ async function removeForGood(paths: string[], what: string, after?: () => void) 
 export function deleteItems(sel: Entry[], path: string, { forever = false, after }: { forever?: boolean; after?: () => void } = {}) {
   const { days, system } = useTrash();
   const what = sel.length === 1 ? sel[0]!.name : objects(sel.length);
-  const start = pile(sel);
+  const start = pile(sel), paths = sel.map((k) => pathOf(k, path));
   // The confirm window shows the job it started; a delete that asks nothing first opens one for it.
   const doIt = async (toTrash: boolean, w?: WinEntry) => {
     try {
-      const job = await useJobs().start({ kind: toTrash ? 'trash' : 'delete', params: { paths: sel.map((k) => pathOf(k, path)) } });
+      const job = await useJobs().start({ kind: toTrash ? 'trash' : 'delete', params: { paths } });
       usePanels().T().marked = new Set();
       followJob(w ?? jobWindow(t('trash.delete')), job, way(path, start, toTrash));
       whenThrough(job, (j) => {
@@ -118,6 +119,7 @@ export function deleteItems(sel: Entry[], path: string, { forever = false, after
       ...(bin ? [{ label: t('trash.toTrash'), g: 'IconTrash', primary: true, run: go(true) }] : []),
     ],
   });
+  void usersOf(paths).then((users) => { ask.users = users; });
 }
 
 const sizeOf = (list: TrashItem[]) => list.reduce((a, e) => a + (e.size || 0), 0);

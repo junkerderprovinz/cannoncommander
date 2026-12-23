@@ -2471,6 +2471,7 @@
     "create": "Buat",
     "rename": "Ganti nama",
     "taken": "Nama ini sudah ada di sini",
+    "renameAnyway": "Tetap ganti nama {name}?",
     "folderWithSel": "Folder baru dengan pilihan",
     "onlyHere": "Ini hanya bisa dengan berkas dari folder ini",
     "goIn": {
@@ -3599,6 +3600,14 @@
       "other": "{n} berkas tidak bisa diunggah. Pilih lagi berkasnya, lalu unggahan berlanjut dari potongan terakhir."
     },
     "oneFailed": "{name} tidak bisa diunggah: {error}"
+  },
+  "usedby": {
+    "head": "Dipakai oleh",
+    "container": "Kontainer {name}, sebagai {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "other": "{n} lagi"
+    }
   },
   "viewer": {
     "title": "Lihat",

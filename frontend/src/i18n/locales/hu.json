@@ -2553,6 +2553,7 @@
     "create": "Létrehozás",
     "rename": "Átnevezés",
     "taken": "Ez a név itt már foglalt",
+    "renameAnyway": "Mégis átnevezed ezt: {name}?",
     "folderWithSel": "Új mappa a kijelöltekkel",
     "onlyHere": "Ez csak az ebben a mappában lévő fájlokkal működik",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "{n} fájlt nem sikerült feltölteni. Válassza ki őket újra, és a feltöltés az utolsó darabnál folytatódik."
     },
     "oneFailed": "{name} feltöltése nem sikerült: {error}"
+  },
+  "usedby": {
+    "head": "Használja",
+    "container": "{name} konténer, mint {at}",
+    "vm": "{name} VM, {at}",
+    "more": {
+      "one": "még 1",
+      "other": "még {n}"
+    }
   },
   "viewer": {
     "title": "Megtekintés",

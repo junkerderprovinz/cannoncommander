@@ -2553,6 +2553,7 @@
     "create": "Crear",
     "rename": "Renomear",
     "taken": "Ese nome xa existe aquí",
+    "renameAnyway": "Renomear {name} de todos os xeitos?",
     "folderWithSel": "Cartafol novo coa selección",
     "onlyHere": "Isto só funciona con ficheiros deste cartafol",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "Non se puideron subir {n} ficheiros. Escólleos de novo e a subida continúa desde o último anaco."
     },
     "oneFailed": "Non se puido subir {name}: {error}"
+  },
+  "usedby": {
+    "head": "En uso por",
+    "container": "Contedor {name}, como {at}",
+    "vm": "MV {name}, {at}",
+    "more": {
+      "one": "1 máis",
+      "other": "{n} máis"
+    }
   },
   "viewer": {
     "title": "Ver",

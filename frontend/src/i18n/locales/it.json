@@ -2635,6 +2635,7 @@
     "create": "Crea",
     "rename": "Rinomina",
     "taken": "Questo nome esiste già qui",
+    "renameAnyway": "Rinominare {name} comunque?",
     "folderWithSel": "Nuova cartella con la selezione",
     "onlyHere": "Funziona solo con file di questa cartella",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "{n} file non sono stati caricati. Sceglili di nuovo e si riprenderà dall'ultimo blocco."
     },
     "oneFailed": "Impossibile caricare {name}: {error}"
+  },
+  "usedby": {
+    "head": "In uso da",
+    "container": "Container {name}, come {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 altro",
+      "many": "altri {n}",
+      "other": "altri {n}"
+    }
   },
   "viewer": {
     "title": "Visualizza",

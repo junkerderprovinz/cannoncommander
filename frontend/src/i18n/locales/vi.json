@@ -2471,6 +2471,7 @@
     "create": "Tạo",
     "rename": "Đổi tên",
     "taken": "Ở đây đã có tên này",
+    "renameAnyway": "Vẫn đổi tên {name}?",
     "folderWithSel": "Thư mục mới chứa mục đã chọn",
     "onlyHere": "Chỉ dùng được với tệp trong thư mục này",
     "goIn": {
@@ -3599,6 +3600,14 @@
       "other": "{n} tệp chưa tải lên được. Hãy chọn lại chúng, việc tải lên sẽ tiếp tục từ phần cuối."
     },
     "oneFailed": "Không tải lên được {name}: {error}"
+  },
+  "usedby": {
+    "head": "Đang được dùng bởi",
+    "container": "Container {name}, dưới dạng {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "other": "thêm {n}"
+    }
   },
   "viewer": {
     "title": "Xem",

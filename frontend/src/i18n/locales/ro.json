@@ -2635,6 +2635,7 @@
     "create": "Creează",
     "rename": "Redenumește",
     "taken": "Acest nume există deja aici",
+    "renameAnyway": "Redenumești {name} oricum?",
     "folderWithSel": "Dosar nou cu selecția",
     "onlyHere": "Asta merge doar cu fișiere din acest dosar",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "{n} de fișiere nu au putut fi încărcate. Alege-le din nou și încărcarea continuă de la ultima bucată."
     },
     "oneFailed": "{name} nu a putut fi încărcat: {error}"
+  },
+  "usedby": {
+    "head": "Folosit de",
+    "container": "Containerul {name}, ca {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "încă {n}",
+      "few": "încă {n}",
+      "other": "încă {n}"
+    }
   },
   "viewer": {
     "title": "Vizualizare",

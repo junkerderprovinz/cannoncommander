@@ -4,12 +4,14 @@ import { Select } from '@glimstone/vue/Select';
 import { ConfirmButton, FieldRow, FieldRowGroup, IconButton, Pill, SubCard, TextField, Toggle } from '@glimstone/vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { RenameMask, RenamePreset, RenameRow } from '@/api/tools';
+import type { PathUser } from '@/api/usedby';
 import { G, glyphComponent } from '@/core/glyphs';
 import { t } from '@/i18n';
+import InUse from '@/features/usedby/InUse.vue';
 import { confirmWords, plural, pressPrimary, selectOptions } from '@/ui/kit';
 import { BUILT_IN, CASES } from './presets';
 
-export interface RenameState { o: RenameMask; rows: RenameRow[]; bad: boolean; count: number; own: RenamePreset[]; preset: string }
+export interface RenameState { o: RenameMask; rows: RenameRow[]; bad: boolean; count: number; own: RenamePreset[]; preset: string; users?: PathUser[] }
 const props = defineProps<{ st: RenameState; savePreset: () => void; dropPreset: () => void }>();
 
 const TOKENS = ['N', 'E', 'C', 'D', 'P'];
@@ -71,6 +73,7 @@ const missingTip = (r: RenameRow) => t('rename.withoutTip', { names: r.missing!.
     </SubCard>
   </div>
   <SubCard class="bk-fill"><div class="bk-tools"><span id="m-count" class="glim-eyebrow">{{ t('rename.count', { objects: plural(st.count, 'ui.objects'), changes: plural(changed, 'rename.changes') }) }}</span></div>
+    <InUse v-if="st.users" :users="st.users" />
     <div class="bk-mhead"><span>{{ t('rename.before') }}</span><span></span><span>{{ t('rename.after') }}</span><span></span></div>
     <div id="m-list" class="bk-list">
       <div v-for="r in st.rows" :key="r.path" class="bk-mrow" :class="{ same: r.new === r.old }">

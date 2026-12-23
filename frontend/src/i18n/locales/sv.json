@@ -2553,6 +2553,7 @@
     "create": "Skapa",
     "rename": "Byt namn",
     "taken": "Det namnet finns redan här",
+    "renameAnyway": "Byt namn på {name} ändå?",
     "folderWithSel": "Ny mapp med markeringen",
     "onlyHere": "Det fungerar bara med filer från den här mappen",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "{n} filer kunde inte laddas upp. Välj dem igen så fortsätter uppladdningen från den senaste biten."
     },
     "oneFailed": "{name} kunde inte laddas upp: {error}"
+  },
+  "usedby": {
+    "head": "Används av",
+    "container": "Container {name}, som {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 till",
+      "other": "{n} till"
+    }
   },
   "viewer": {
     "title": "Visa",

@@ -2471,6 +2471,7 @@
     "create": "作成",
     "rename": "名前の変更",
     "taken": "この名前はすでにあります",
+    "renameAnyway": "それでも {name} の名前を変更しますか？",
     "folderWithSel": "選択した項目で新しいフォルダー",
     "onlyHere": "このフォルダーのファイルでのみ使えます",
     "goIn": {
@@ -3599,6 +3600,14 @@
       "other": "{n} 個のファイルをアップロードできませんでした。もう一度選ぶと、最後の部分から再開します。"
     },
     "oneFailed": "{name} をアップロードできませんでした: {error}"
+  },
+  "usedby": {
+    "head": "使用しているもの",
+    "container": "コンテナ {name}（{at} として）",
+    "vm": "VM {name}（{at}）",
+    "more": {
+      "other": "ほか {n} 件"
+    }
   },
   "viewer": {
     "title": "表示",

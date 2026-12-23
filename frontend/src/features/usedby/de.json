@@ -1,0 +1,6 @@
+{
+  "head": "Wird genutzt von",
+  "container": "Container {name}, als {at}",
+  "vm": "VM {name}, {at}",
+  "more": { "one": "1 weiterer", "other": "{n} weitere" }
+}

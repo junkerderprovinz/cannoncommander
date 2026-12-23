@@ -2635,6 +2635,7 @@
     "create": "Criar",
     "rename": "Mudar o nome",
     "taken": "Esse nome já existe aqui",
+    "renameAnyway": "Mudar o nome de {name} mesmo assim?",
     "folderWithSel": "Pasta nova com a seleção",
     "onlyHere": "Isto só funciona com ficheiros desta pasta",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "Não foi possível carregar {n} ficheiros. Escolha-os novamente e o carregamento continua a partir do último bloco."
     },
     "oneFailed": "Não foi possível carregar {name}: {error}"
+  },
+  "usedby": {
+    "head": "Em uso por",
+    "container": "Contentor {name}, como {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "mais 1",
+      "many": "mais {n}",
+      "other": "mais {n}"
+    }
   },
   "viewer": {
     "title": "Ver",

@@ -2635,6 +2635,7 @@
     "create": "Crea",
     "rename": "Canvia el nom",
     "taken": "Aquest nom ja existeix aquí",
+    "renameAnyway": "Vols canviar el nom de {name} igualment?",
     "folderWithSel": "Carpeta nova amb la selecció",
     "onlyHere": "Això només funciona amb fitxers d'aquesta carpeta",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "No s'han pogut pujar {n} fitxers. Torneu-los a triar i continuaran des de l'últim tros."
     },
     "oneFailed": "No s'ha pogut pujar {name}: {error}"
+  },
+  "usedby": {
+    "head": "En ús per",
+    "container": "Contenidor {name}, com a {at}",
+    "vm": "MV {name}, {at}",
+    "more": {
+      "one": "1 més",
+      "many": "{n} més",
+      "other": "{n} més"
+    }
   },
   "viewer": {
     "title": "Visualitza",

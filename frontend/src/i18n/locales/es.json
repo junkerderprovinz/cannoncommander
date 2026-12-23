@@ -2635,6 +2635,7 @@
     "create": "Crear",
     "rename": "Cambiar nombre",
     "taken": "Ese nombre ya existe aquí",
+    "renameAnyway": "¿Cambiar el nombre de {name} de todos modos?",
     "folderWithSel": "Carpeta nueva con la selección",
     "onlyHere": "Esto solo funciona con archivos de esta carpeta",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "No se han podido subir {n} archivos. Vuelve a elegirlos y seguirán desde el último trozo."
     },
     "oneFailed": "No se ha podido subir {name}: {error}"
+  },
+  "usedby": {
+    "head": "En uso por",
+    "container": "Contenedor {name}, como {at}",
+    "vm": "MV {name}, {at}",
+    "more": {
+      "one": "1 más",
+      "many": "{n} más",
+      "other": "{n} más"
+    }
   },
   "viewer": {
     "title": "Ver",

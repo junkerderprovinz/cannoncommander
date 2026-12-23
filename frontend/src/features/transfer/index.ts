@@ -15,6 +15,7 @@ import { plural, t, tl } from '@/i18n';
 import { diskName, jobError, jobLabel, objects, placeName } from '@/features/jobs/label';
 import { elevationAnswers } from '@/features/elevate/answers';
 import { undoAct } from '@/features/undo/act';
+import { usersOf } from '@/features/usedby/usedby';
 import { useUnraid } from '@/features/unraid/state';
 import { useClipboard } from '@/stores/clipboard';
 import { useJobs } from '@/stores/jobs';
@@ -196,6 +197,7 @@ function transferWindow(kind: 'copy' | 'move' | 'link') {
     startBody: kind === 'link' ? undefined : VerifyBox, foot: [cancelBtn(), go()],
   });
   if (kind === 'link') return;
+  if (kind === 'move') void usersOf(items.map((k) => pathOf(k, from))).then((users) => { st.users = users; });
   // The check runs again as the target changes, so the space warning follows it.
   let asked = 0, timer: ReturnType<typeof setTimeout> | undefined;
   watch(() => st.dest, () => {

@@ -2635,6 +2635,7 @@
     "create": "Créer",
     "rename": "Renommer",
     "taken": "Ce nom existe déjà ici",
+    "renameAnyway": "Renommer {name} quand même ?",
     "folderWithSel": "Nouveau dossier avec la sélection",
     "onlyHere": "Cela ne fonctionne qu'avec des fichiers de ce dossier",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "{n} fichiers n'ont pas pu être envoyés. Choisissez-les de nouveau, l'envoi reprendra au dernier morceau."
     },
     "oneFailed": "Impossible d'envoyer {name} : {error}"
+  },
+  "usedby": {
+    "head": "Utilisé par",
+    "container": "Conteneur {name}, en tant que {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "{n} de plus",
+      "many": "{n} de plus",
+      "other": "{n} de plus"
+    }
   },
   "viewer": {
     "title": "Afficher",

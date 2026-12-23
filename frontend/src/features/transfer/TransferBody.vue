@@ -4,6 +4,7 @@
 import { FieldRow, PathField, Pill } from '@glimstone/vue';
 import { computed } from 'vue';
 import type { Preflight, Rule } from '@/api/ops';
+import type { PathUser } from '@/api/usedby';
 import { fmtSize } from '@/core/format';
 import type { Entry } from '@/files/entries';
 import { plural, t } from '@/i18n';
@@ -22,6 +23,7 @@ export interface TransferState {
   rule: Rule;
   verify: boolean;
   pf: Preflight | null;
+  users?: PathUser[];
 }
 const props = defineProps<{ st: TransferState; close?: () => void }>();
 
@@ -40,7 +42,7 @@ const sub = computed(() => (props.st.kind === 'link' ? t('transfer.linkTip') : t
 </script>
 
 <template>
-  <HouseBody :head="head" :sub="sub" :route="route" :full="!!space" :close="close">
+  <HouseBody :head="head" :sub="sub" :route="route" :full="!!space" :users="st.users" :close="close">
     <FieldRow :label="t('transfer.to')" class="house-field"><PathField v-model="st.dest" v-bind="pathField('dest')" /></FieldRow>
     <SpacePanel v-if="space" :space="space" :dest="clean(st.dest)" @dest="(p) => ensureDir(p).then(() => { st.dest = p; })" />
     <FieldRow v-if="same.length" :label="t('transfer.sameSkip')" :hint="t('transfer.sameSkipTip')">

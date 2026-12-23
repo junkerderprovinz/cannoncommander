@@ -2717,6 +2717,7 @@
     "create": "Sukurti",
     "rename": "Pervardyti",
     "taken": "Toks pavadinimas čia jau yra",
+    "renameAnyway": "Vis tiek pervardyti {name}?",
     "folderWithSel": "Naujas aplankas su pasirinktais",
     "onlyHere": "Tai veikia tik su šio aplanko failais",
     "goIn": {
@@ -3995,6 +3996,17 @@
       "other": "{n} failų įkelti nepavyko. Pasirink juos dar kartą, tada bus tęsiama nuo paskutinės dalies."
     },
     "oneFailed": "{name} įkelti nepavyko: {error}"
+  },
+  "usedby": {
+    "head": "Naudoja",
+    "container": "Konteineris {name}, kaip {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "dar {n}",
+      "few": "dar {n}",
+      "many": "dar {n}",
+      "other": "dar {n}"
+    }
   },
   "viewer": {
     "title": "Peržiūrėti",

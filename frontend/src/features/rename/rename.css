@@ -22,3 +22,4 @@
 .re-ta { flex: 1; min-width: 0; resize: none; border: 0; outline: none; background: transparent; color: var(--stone-text); padding: .7rem .8rem; font-size: 13px; line-height: 1.6; white-space: pre; overflow: auto; }
 .re-warn { margin: 0 0 .5rem; padding: .45rem .7rem; border-radius: var(--radius-control); background: color-mix(in srgb, var(--status-fail-solid, #ff6b72) 16%, transparent); font-size: 13px; line-height: 1.45; }
 @media (max-width: 900px) { .re-main { grid-template-columns: 1fr; grid-template-rows: minmax(12rem, 1fr) minmax(0, 1fr); } }
+.bk-mren .in-use { margin-block: .4rem; }

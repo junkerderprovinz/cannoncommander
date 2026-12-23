@@ -2553,6 +2553,7 @@
     "create": "Aanmaken",
     "rename": "Hernoemen",
     "taken": "Deze naam bestaat hier al",
+    "renameAnyway": "{name} toch hernoemen?",
     "folderWithSel": "Nieuwe map met selectie",
     "onlyHere": "Dit werkt alleen met bestanden uit deze map",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "{n} bestanden konden niet worden geüpload. Kies ze opnieuw, dan gaat het verder bij het laatste stuk."
     },
     "oneFailed": "{name} kon niet worden geüpload: {error}"
+  },
+  "usedby": {
+    "head": "In gebruik door",
+    "container": "Container {name}, als {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "nog 1",
+      "other": "nog {n}"
+    }
   },
   "viewer": {
     "title": "Bekijken",

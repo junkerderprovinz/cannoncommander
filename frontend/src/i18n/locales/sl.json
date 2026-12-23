@@ -2717,6 +2717,7 @@
     "create": "Ustvari",
     "rename": "Preimenuj",
     "taken": "To ime tukaj že obstaja",
+    "renameAnyway": "Vseeno preimenovati {name}?",
     "folderWithSel": "Nova mapa z izborom",
     "onlyHere": "To gre samo z datotekami iz te mape",
     "goIn": {
@@ -3995,6 +3996,17 @@
       "other": "{n} datotek ni bilo mogoče naložiti. Izberite jih znova in nalaganje se nadaljuje pri zadnjem kosu."
     },
     "oneFailed": "{name} ni bilo mogoče naložiti: {error}"
+  },
+  "usedby": {
+    "head": "Uporablja",
+    "container": "Vsebnik {name}, kot {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "še {n}",
+      "two": "še {n}",
+      "few": "še {n}",
+      "other": "še {n}"
+    }
   },
   "viewer": {
     "title": "Ogled",

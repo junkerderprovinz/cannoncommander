@@ -2635,6 +2635,7 @@
     "create": "Stvori",
     "rename": "Preimenuj",
     "taken": "Taj naziv ovdje već postoji",
+    "renameAnyway": "Ipak preimenovati {name}?",
     "folderWithSel": "Nova mapa s odabirom",
     "onlyHere": "To ide samo s datotekama iz ove mape",
     "goIn": {
@@ -3863,6 +3864,16 @@
       "other": "{n} datoteka nije se moglo prenijeti. Ponovno ih odaberite i nastavlja se od zadnjeg dijela."
     },
     "oneFailed": "{name} se nije mogla prenijeti: {error}"
+  },
+  "usedby": {
+    "head": "Koristi",
+    "container": "Kontejner {name}, kao {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "još {n}",
+      "few": "još {n}",
+      "other": "još {n}"
+    }
   },
   "viewer": {
     "title": "Pregledaj",

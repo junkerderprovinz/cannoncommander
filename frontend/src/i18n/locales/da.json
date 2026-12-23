@@ -2553,6 +2553,7 @@
     "create": "Opret",
     "rename": "Omdøb",
     "taken": "Det navn findes allerede her",
+    "renameAnyway": "Omdøb {name} alligevel?",
     "folderWithSel": "Ny mappe med det valgte",
     "onlyHere": "Det virker kun med filer fra denne mappe",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "{n} filer kunne ikke uploades. Vælg dem igen, så fortsætter det fra det sidste stykke."
     },
     "oneFailed": "{name} kunne ikke uploades: {error}"
+  },
+  "usedby": {
+    "head": "I brug af",
+    "container": "Container {name}, som {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 mere",
+      "other": "{n} mere"
+    }
   },
   "viewer": {
     "title": "Vis",

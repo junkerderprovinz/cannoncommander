@@ -2553,6 +2553,7 @@
     "create": "Sortu",
     "rename": "Aldatu izena",
     "taken": "Izen hori badago jada hemen",
+    "renameAnyway": "{name} izena aldatu hala ere?",
     "folderWithSel": "Karpeta berria hautapenarekin",
     "onlyHere": "Hau karpeta honetako fitxategiekin bakarrik dabil",
     "goIn": {
@@ -3731,6 +3732,15 @@
       "other": "Ezin izan dira {n} fitxategi igo. Aukeratu berriro, eta igoerak azken zatitik jarraituko du."
     },
     "oneFailed": "Ezin izan da {name} igo: {error}"
+  },
+  "usedby": {
+    "head": "Hauek erabiltzen dute",
+    "container": "{name} edukiontzia, {at} gisa",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 gehiago",
+      "other": "{n} gehiago"
+    }
   },
   "viewer": {
     "title": "Ikusi",
