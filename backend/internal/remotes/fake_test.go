@@ -11,6 +11,7 @@ import (
 	"maps"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -21,6 +22,7 @@ import (
 	_ "modernc.org/sqlite"
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/migrate"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/users"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/system"
@@ -48,7 +50,10 @@ const fakeProviders = `{"providers":[
  {"Name":"drive","Description":"Google Drive","Options":[
   {"Name":"client_id"},{"Name":"client_secret"},{"Name":"token","Advanced":true},{"Name":"scope"}]},
  {"Name":"memory","Description":"In memory object storage system.","Options":[]},
- {"Name":"tardigrade","Description":"Storj (old name)","Hide":true,"Options":[]}
+ {"Name":"tardigrade","Description":"Storj (old name)","Hide":true,"Options":[]},
+ {"Name":"local","Description":"Local Disk","Hide":true,"Options":[]},
+ {"Name":"combine","Description":"Combine several remotes into one","Hide":true,"Options":[{"Name":"upstreams"}]},
+ {"Name":"union","Description":"Union merges the contents of several upstream fs","Hide":true,"Options":[{"Name":"upstreams"}]}
 ]}`
 
 // fakeKey is the host key every SSH server of the tests shows.
@@ -359,6 +364,20 @@ func (f *fakeRC) mounted(p string) bool {
 	return ok
 }
 
+// remotesBeside resolves the paths below the mount folder and closes the data
+// folder that holds rclone's.
+func remotesBeside(t *testing.T, cfg Config) *ccfs.Resolver {
+	t.Helper()
+	if err := os.MkdirAll(cfg.Dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	fs, err := ccfs.New(nil, ccfs.Source{Name: "Remotes", Mount: "/remotes", Root: cfg.Root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return fs.WithDataFolder(filepath.Dir(cfg.Dir))
+}
+
 type fixture struct {
 	t    *testing.T
 	h    http.Handler
@@ -378,11 +397,12 @@ func newFixture(t *testing.T) *fixture {
 	if _, err := migrate.Apply(context.Background(), db, migrate.Main); err != nil {
 		t.Fatal(err)
 	}
-	cfg := Config{Root: filepath.Join(base, "remotes")}
+	cfg := Config{Root: filepath.Join(base, "remotes"), Dir: filepath.Join(base, "config", "rclone")}
 	mounting := func(context.Context) (system.Mounting, error) {
 		return system.Mounting{Automount: true, Cache: system.CacheWrites, CacheSize: 10}, nil
 	}
 	s := newService(cfg, store{db}, mounting)
+	s.fs = remotesBeside(t, cfg)
 	fake, client := newFakeRC(t)
 	s.rc = client
 	s.readKey = func(_ context.Context, host, _ string) (HostKey, error) {

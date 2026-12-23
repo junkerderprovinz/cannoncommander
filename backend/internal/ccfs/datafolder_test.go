@@ -110,6 +110,37 @@ func TestADataFolderOutsideEverySourceClosesNothing(t *testing.T) {
 	}
 }
 
+func TestHoldsDataFindsTheDataFolderOnDisk(t *testing.T) {
+	root, data := t.TempDir(), t.TempDir()
+	writeAll(t, root, "appdata/plex/config.xml", "other/"+dataMarker, "other/sub/x")
+	writeAll(t, data, "rclone/rclone.conf")
+	links := os.Symlink(data, filepath.Join(root, "appdata", "cannoncommander")) == nil
+	r, err := New(nil, Source{Name: "Shares", Mount: "/mnt/user", Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	r = r.WithDataFolder(data)
+	want := map[string]bool{
+		data:                                    true,
+		filepath.Join(data, "rclone"):           true,
+		filepath.Join(data, "rclone", "new"):    true,
+		filepath.Dir(data):                      true,
+		data + "-2":                             false,
+		filepath.Join(root, "appdata", "plex"):  false,
+		filepath.Join(root, "other", "sub"):     true,
+		filepath.Join(root, "appdata", "ghost"): false,
+	}
+	if links {
+		want[filepath.Join(root, "appdata")] = true
+		want[filepath.Join(root, "appdata", "cannoncommander", "rclone")] = true
+	}
+	for dir, holds := range want {
+		if got := r.HoldsData(dir); got != holds {
+			t.Errorf("HoldsData(%s) = %v", dir, got)
+		}
+	}
+}
+
 // mountinfo of a container on Unraid whose /config comes from an exclusive
 // share on the cache pool, next to /mnt mapped as a whole.
 const unraidMountinfo = `6504 6494 259:1 /test/cc\040l7/config /config rw,noatime shared:57 - xfs /dev/nvme1n1p1 rw

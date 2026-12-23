@@ -97,8 +97,10 @@ type sourceSet struct {
 	// shares opened so far.
 	volumes []Volume
 	shares  []*Source
-	// marked are the API paths where the app's own data shows up, and closed
-	// adds them on every volume of the user shares.
+	// data are the folders on disk the app's own data is known by, marked the
+	// API paths where it shows up, and closed adds them on every volume of the
+	// user shares.
+	data   []string
 	marked []string
 	closed []string
 }

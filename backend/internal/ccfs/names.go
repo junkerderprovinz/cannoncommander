@@ -49,6 +49,7 @@ func (r *Resolver) WithDataFolder(dir string) *Resolver {
 	}
 	cur := r.current()
 	next := *cur
+	next.data = places
 	next.marked = nil
 	for _, s := range cur.sources {
 		for _, p := range places {
@@ -191,6 +192,47 @@ func (r *Resolver) isClosed(p string) bool {
 // holdsClosed reports whether the app's data lies below p.
 func (r *Resolver) holdsClosed(p string) bool {
 	return slices.ContainsFunc(r.current().closed, func(c string) bool { return within(c, p) })
+}
+
+// HoldsData reports whether the folder dir on disk, with its links followed,
+// lies in the app's data or in one of the folders in also, or holds one of
+// them. A link to nowhere counts, since what it names can still appear there.
+func (r *Resolver) HoldsData(dir string, also ...string) bool {
+	real, err := followed(dir)
+	if err != nil {
+		return true
+	}
+	folders := append(also, r.current().data...)
+	for _, c := range r.current().closed {
+		if loc, err := r.Resolve(c); err == nil {
+			folders = append(folders, filepath.Join(loc.Source.Root, filepath.FromSlash(loc.Index)))
+		}
+	}
+	for _, f := range folders {
+		at, err := followed(f)
+		if err != nil {
+			at = f
+		}
+		if inside(real, f) || inside(real, at) || inside(at, real) {
+			return true
+		}
+	}
+	for p := real; ; p = filepath.Dir(p) {
+		if exists(filepath.Join(p, dataMarker)) {
+			return true
+		}
+		if p == filepath.Dir(p) {
+			return false
+		}
+	}
+}
+
+func followed(dir string) (string, error) {
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		return "", err
+	}
+	return evalExisting(abs)
 }
 
 func reservedPath(p string) bool {

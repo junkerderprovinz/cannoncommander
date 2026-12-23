@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"maps"
-	"slices"
 	"strings"
 	"testing"
 
@@ -105,7 +104,7 @@ func TestImportLeavesOutWhatStartsAProgram(t *testing.T) {
 	if sec := f.rc.section("docs"); !maps.Equal(sec, map[string]string{"type": "alias", "description": "Docs"}) {
 		t.Errorf("docs %v", sec)
 	}
-	if !slices.ContainsFunc(notes, func(n string) bool { return strings.Contains(n, "SSH, global.password_command, shared_credentials_file") }) {
+	if !strings.Contains(strings.Join(notes, "\n"), "SSH, global.password_command, shared_credentials_file") {
 		t.Errorf("notes %q", notes)
 	}
 }

@@ -36,7 +36,9 @@ func Routes(r *v1.Router) {
 // out through one of them.
 func For(d v1.Deps) *Service {
 	svc, _ := v1.Shared(d, "remotes", func() (*Service, error) {
-		return newService(ConfigFromEnv(), store{d.DB}, mountingOf(d)), nil
+		s := newService(ConfigFromEnv(), store{d.DB}, mountingOf(d))
+		s.fs = d.FS
+		return s, nil
 	})
 	return svc
 }

@@ -14,6 +14,7 @@ import (
 
 	"github.com/gtsteffaniak/go-logger/logger"
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/system"
 )
 
@@ -37,6 +38,7 @@ type Service struct {
 	db       store
 	rc       *rcClient
 	d        *daemon
+	fs       *ccfs.Resolver
 	mounting func(context.Context) (system.Mounting, error)
 	// readKey asks an SSH server for its key. Tests answer it themselves.
 	readKey func(ctx context.Context, host, port string) (HostKey, error)

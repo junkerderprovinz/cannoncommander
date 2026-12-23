@@ -60,6 +60,9 @@ func (s *Service) create(ctx context.Context, in Input, mount bool) (Remote, err
 	if err != nil {
 		return Remote{}, err
 	}
+	if err := s.checkFolder(ctx, r, row{}, set, nil); err != nil {
+		return Remote{}, err
+	}
 	if err := s.createSection(ctx, name, r.Type, set, token, withSetupAnswers(r.Type, picked)); err != nil {
 		s.forget(name)
 		return Remote{}, asked(err)
@@ -132,6 +135,9 @@ func (s *Service) Update(ctx context.Context, name string, in Input) (Remote, er
 	}
 	set, unset, token, picked, err := s.params(ctx, p, in.Params, stored)
 	if err != nil {
+		return Remote{}, err
+	}
+	if err := s.checkFolder(ctx, next, old, set, stored); err != nil {
 		return Remote{}, err
 	}
 	picked = withSetupAnswers(old.Type, picked)

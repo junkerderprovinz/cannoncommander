@@ -48,6 +48,7 @@ func realService(t *testing.T) (*Service, string) {
 		return system.Mounting{Automount: true, Cache: system.CacheWrites, CacheSize: 1}, nil
 	}
 	s := newService(cfg, store{db}, mounting)
+	s.fs = remotesBeside(t, cfg)
 	t.Cleanup(s.Stop)
 	return s, data
 }
