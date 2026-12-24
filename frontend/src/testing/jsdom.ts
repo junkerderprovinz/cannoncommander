@@ -1,3 +1,5 @@
+import { afterAll } from 'vitest';
+
 // jsdom lays nothing out and leaves out the calls that scroll, which pages make
 // to keep the picked row or tile in sight. The tests that run in node have no
 // elements at all.
@@ -15,3 +17,14 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
+
+// Features start intervals that last as long as the page. In a test the page ends with
+// the file, and an interval left behind would fire into the next file without a document.
+const intervals: ReturnType<typeof setInterval>[] = [];
+const every = globalThis.setInterval;
+globalThis.setInterval = ((...args: Parameters<typeof setInterval>) => {
+  const id = every(...args);
+  intervals.push(id);
+  return id;
+}) as typeof setInterval;
+afterAll(() => intervals.forEach(clearInterval));
