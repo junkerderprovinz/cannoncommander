@@ -26,7 +26,6 @@ async function server(url: string, init: RequestInit = {}) {
 
 beforeAll(() => {
   addMessages('config', { de });
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
 });
 beforeEach(() => {
   setActivePinia(createPinia());

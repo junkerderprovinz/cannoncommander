@@ -67,7 +67,6 @@ beforeEach(() => {
   answerTest = Promise.resolve();
   answerMount = Promise.resolve();
   vi.stubGlobal('fetch', vi.fn(server));
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
 });
 
 let app: ReturnType<typeof createApp> | undefined;
