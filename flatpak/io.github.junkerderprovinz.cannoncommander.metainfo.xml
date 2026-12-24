@@ -80,7 +80,7 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
-    <release version="1.6.3" date="2026-12-23">
+    <release version="1.6.3" date="2026-12-24">
       <description>
         <p>CannonCommander 1.6.3 closes a security hole, so please update soon.</p>
       </description>

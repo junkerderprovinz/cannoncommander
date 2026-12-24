@@ -4,7 +4,7 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
-## v1.6.3 (2026-12-23)
+## v1.6.3 (2026-12-24)
 
 CannonCommander 1.6.3 closes a security hole, so please update soon.
 
