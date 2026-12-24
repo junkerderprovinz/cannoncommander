@@ -3900,9 +3900,7 @@
       "prevTrack": "Piesa anterioară",
       "nextTrack": "Piesa următoare",
       "cantPlay": "Din păcate, browserul nu poate reda acest fișier. Descărcarea merge însă mereu.",
-      "noPlay": "Din păcate, acest videoclip nu poate fi redat aici.",
-      "noPlayOpen": "Playerul tău video îl poate deschide însă.",
-      "noPlayDownload": "Descarcă-l și deschide-l în playerul tău video."
+      "noPlay": "Din păcate, acest videoclip nu poate fi redat aici."
     },
     "langs": {
       "de": "Germană",

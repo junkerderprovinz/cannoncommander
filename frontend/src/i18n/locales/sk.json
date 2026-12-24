@@ -4032,9 +4032,7 @@
       "prevTrack": "Predchádzajúca skladba",
       "nextTrack": "Ďalšia skladba",
       "cantPlay": "Tento súbor prehliadač bohužiaľ nevie prehrať. Stiahnutie však funguje vždy.",
-      "noPlay": "Toto video sa tu bohužiaľ nedá prehrať.",
-      "noPlayOpen": "Váš prehrávač videa ho však otvorí.",
-      "noPlayDownload": "Stiahnite si ho a otvorte v prehrávači videa."
+      "noPlay": "Toto video sa tu bohužiaľ nedá prehrať."
     },
     "langs": {
       "de": "Nemčina",

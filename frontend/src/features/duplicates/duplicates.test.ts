@@ -75,3 +75,15 @@ describe('removing duplicate copies', () => {
     await vi.waitFor(() => expect(toasts.map((x) => x.text)).toEqual(['1 Kopie endgültig gelöscht, 1 KB frei']));
   });
 });
+
+describe('a folder without duplicates', () => {
+  it('says how many files it looked through', async () => {
+    vi.spyOn(tools, 'duplicates').mockResolvedValue(job('duplicates', { result: { files: 7, wasted: 0, groups: [] } } as never));
+    win({ title: 'Doppelte Dateien', body: DupsBody });
+    app = createApp({ render: () => h(DupsBody, { root: HERE, win: winStack.at(-1)!, close: () => {} }) });
+    const el = document.body.appendChild(document.createElement('div'));
+    app.mount(el);
+    await vi.waitFor(() => expect(el.querySelector('.glim-empty')).toBeTruthy());
+    expect(el.querySelector('.glim-empty .glim-empty-hint')?.textContent).toBe('7 Dateien durchsucht');
+  });
+});

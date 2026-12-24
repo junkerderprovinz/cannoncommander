@@ -3768,9 +3768,7 @@
       "prevTrack": "Vorige track",
       "nextTrack": "Volgende track",
       "cantPlay": "Helaas kan de browser dit bestand niet afspelen. Downloaden lukt wel altijd.",
-      "noPlay": "Helaas kan deze video hier niet worden afgespeeld.",
-      "noPlayOpen": "Je videospeler kan hem wel openen.",
-      "noPlayDownload": "Download hem en open hem in je videospeler."
+      "noPlay": "Helaas kan deze video hier niet worden afgespeeld."
     },
     "langs": {
       "de": "Duits",

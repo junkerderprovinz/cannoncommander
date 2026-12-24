@@ -3900,9 +3900,7 @@
       "prevTrack": "Brano precedente",
       "nextTrack": "Brano successivo",
       "cantPlay": "Purtroppo il browser non può riprodurre questo file. Scaricarlo però funziona sempre.",
-      "noPlay": "Purtroppo questo video non si può riprodurre qui.",
-      "noPlayOpen": "Il tuo lettore video però lo apre.",
-      "noPlayDownload": "Scaricalo e aprilo nel tuo lettore video."
+      "noPlay": "Purtroppo questo video non si può riprodurre qui."
     },
     "langs": {
       "de": "Tedesco",

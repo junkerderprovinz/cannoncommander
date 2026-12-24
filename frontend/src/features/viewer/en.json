@@ -34,9 +34,7 @@
     "prevTrack": "Previous track",
     "nextTrack": "Next track",
     "cantPlay": "Sorry, your browser can't play this file. Downloading it always works, though.",
-    "noPlay": "Sorry, this video can't play here.",
-    "noPlayOpen": "Your video player can open it, though.",
-    "noPlayDownload": "Download it and open it in your video player."
+    "noPlay": "Sorry, this video can't play here."
   },
   "langs": {
     "de": "German", "en": "English", "fr": "French", "es": "Spanish", "it": "Italian", "nl": "Dutch", "pl": "Polish",

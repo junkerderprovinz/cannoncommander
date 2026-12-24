@@ -3768,9 +3768,7 @@
       "prevTrack": "Edellinen kappale",
       "nextTrack": "Seuraava kappale",
       "cantPlay": "Selain ei valitettavasti voi toistaa tätä tiedostoa. Lataaminen onnistuu kuitenkin aina.",
-      "noPlay": "Tätä videota ei valitettavasti voi toistaa täällä.",
-      "noPlayOpen": "Videosoittimesi avaa sen kuitenkin.",
-      "noPlayDownload": "Lataa se ja avaa se videosoittimessasi."
+      "noPlay": "Tätä videota ei valitettavasti voi toistaa täällä."
     },
     "langs": {
       "de": "Saksa",
