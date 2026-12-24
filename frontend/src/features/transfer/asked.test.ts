@@ -135,6 +135,17 @@ describe('a question on the way to a copy', () => {
     expect(w.props).toMatchObject({ id: 'j7' });
   });
 
+  it('keeps showing the name it answered while the copy starts', async () => {
+    waitingStart();
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight({ conflicts: [{ key: 'Brief.txt', source: side, target: side }] }));
+    fromWindow();
+    await vi.waitFor(() => expect(top().title).toBe('Konflikte'));
+    press('Ersetzen');
+    await settle();
+    const { conflicts, st } = top().props as { conflicts: { key: string }[]; st: { at: number } };
+    expect(conflicts[st.at]?.key).toBe('Brief.txt');
+  });
+
   it('about the parity check stays in front until the copy has started', async () => {
     const start = waitingStart();
     vi.spyOn(ops, 'preflight').mockResolvedValue(preflight({ parityBusy: true }));

@@ -21,8 +21,10 @@ function conflictWindow(conflicts: JobConflict[], dest: string, kind: string, on
   function answer(v: Choice, label: string) {
     const all = forAll(), rest = all ? conflicts.slice(st.at) : [conflicts[st.at]!];
     for (const c of rest) choice[c.key] = pick(v, c);
-    st.at += rest.length;
-    if (st.at < conflicts.length) return false;
+    if (st.at + rest.length < conflicts.length) {
+      st.at += rest.length;
+      return false;
+    }
     answered = true;
     if (hold) holdOpen(w, label, hold);
     onAnswer(choice, all ? v : null);
