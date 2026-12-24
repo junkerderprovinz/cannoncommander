@@ -50,6 +50,28 @@ describe('a foot button that wants a second click', () => {
     expect(run).not.toHaveBeenCalled();
   });
 
+  it('turns into a draining danger button while its question stands, as a ConfirmButton does', async () => {
+    win({ title: 'Löschen', body: 'x', foot: [{ label: 'Endgültig löschen', sure: 'Wirklich löschen?', run: () => false }] });
+    await nextTick();
+    expect(button('Endgültig löschen')!.classList).not.toContain('glim-confirm-button--armed');
+    button('Endgültig löschen')!.click();
+    await nextTick();
+    expect(button('Wirklich löschen?')!.classList).toContain('glim-confirm-button--armed');
+    button('Wirklich löschen?')!.click();
+    await nextTick();
+    expect(button('Wirklich löschen?')!.classList).toContain('glim-confirm-button--armed');
+  });
+
+  it('drops the danger look when it calms down', async () => {
+    win({ title: 'Löschen', body: 'x', foot: [{ label: 'Endgültig löschen', sure: 'Wirklich löschen?' }] });
+    await nextTick();
+    button('Endgültig löschen')!.click();
+    await nextTick();
+    vi.advanceTimersByTime(4000);
+    await nextTick();
+    expect(button('Endgültig löschen')!.classList).not.toContain('glim-confirm-button--armed');
+  });
+
   it('tells its window while the question stands, so the window can show what the second click does', async () => {
     const onArm = vi.fn();
     win({ title: 'Löschen', body: 'x', foot: [{ label: 'Endgültig löschen', sure: 'Wirklich löschen?', onArm }, { label: 'In den Papierkorb', primary: true }] });

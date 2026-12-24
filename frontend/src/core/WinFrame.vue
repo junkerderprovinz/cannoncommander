@@ -30,7 +30,12 @@ const actions = computed<WindowAction[]>(() => props.w.foot.flatMap((f, k) => (f
   disabled: f.disabled,
   busy: f.busy || answered.value === k,
   wayOut: isWayOut(f),
-  attrs: { ...f.attrs, 'data-f': String(k), ...(f.tone ? { 'data-tone': f.tone } : {}) },
+  attrs: {
+    ...f.attrs,
+    'data-f': String(k),
+    ...(f.tone ? { 'data-tone': f.tone } : {}),
+    ...(armed.value === k ? { class: 'glim-confirm-button glim-confirm-button--armed' } : {}),
+  },
   onClick: () => { press(f, k); return false as const; },
 }])));
 const text = computed(() => ({ cancel: t('core.cancel'), close: t('core.close') }));
