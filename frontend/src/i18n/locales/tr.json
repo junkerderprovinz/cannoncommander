@@ -3740,7 +3740,8 @@
     "more": {
       "one": "{n} tane daha",
       "other": "{n} tane daha"
-    }
+    },
+    "moveAnyway": "{what} yine de taşınsın mı?"
   },
   "viewer": {
     "title": "Görüntüle",

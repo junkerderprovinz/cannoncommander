@@ -115,7 +115,7 @@ describe('Umbenennen', () => {
   });
 
   describe('of an entry a container uses', () => {
-    const plex = { kind: 'container' as const, name: 'plex', state: 'running', at: '/config' };
+    const plex = { kind: 'container' as const, name: 'plex', state: 'running', at: '/config', holds: true };
     const start = () => {
       vi.spyOn(usedby, 'of').mockResolvedValue({ '/home/jdp/b.txt': [plex] });
       const renamed = vi.spyOn(ops, 'rename').mockResolvedValue({ path: '/home/jdp/c.txt' });
@@ -151,6 +151,16 @@ describe('Umbenennen', () => {
       await saved;
       expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
     });
+  });
+
+  it('renames a file inside a folder a container uses without asking', async () => {
+    vi.spyOn(usedby, 'of').mockResolvedValue({ '/home/jdp/b.txt': [{ kind: 'container', name: 'plex', at: '/movies/b.txt' }] });
+    const renamed = vi.spyOn(ops, 'rename').mockResolvedValue({ path: '/home/jdp/c.txt' });
+    row(cursorOn('b.txt'));
+    run('rename');
+    await saveInline('c.txt');
+    expect(winStack).toHaveLength(0);
+    expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
   });
 
   it('renames an entry nothing uses without asking', async () => {

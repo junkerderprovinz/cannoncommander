@@ -3740,7 +3740,8 @@
     "more": {
       "one": "1 till",
       "other": "{n} till"
-    }
+    },
+    "moveAnyway": "Flytta {what} ändå?"
   },
   "viewer": {
     "title": "Visa",

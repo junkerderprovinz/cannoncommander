@@ -4006,7 +4006,8 @@
       "few": "dar {n}",
       "many": "dar {n}",
       "other": "dar {n}"
-    }
+    },
+    "moveAnyway": "Vis tiek perkelti {what}?"
   },
   "viewer": {
     "title": "Peržiūrėti",

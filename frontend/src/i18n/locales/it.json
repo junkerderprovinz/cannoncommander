@@ -3873,7 +3873,8 @@
       "one": "1 altro",
       "many": "altri {n}",
       "other": "altri {n}"
-    }
+    },
+    "moveAnyway": "Spostare {what} comunque?"
   },
   "viewer": {
     "title": "Visualizza",

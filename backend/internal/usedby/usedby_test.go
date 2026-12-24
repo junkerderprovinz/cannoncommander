@@ -16,8 +16,8 @@ func TestAContainerShowsWhereItSeesTheFolder(t *testing.T) {
 	}
 	got := b.users("/mnt/user/appdata", "/mnt/user/media/filme/Alien", "/mnt/user/isos")
 	want := []User{
-		{Kind: "container", Name: "plex", State: "running", At: "/config"},
-		{Kind: "container", Name: "sonarr", State: "exited", At: "/config"},
+		{Kind: "container", Name: "plex", State: "running", At: "/config", Holds: true},
+		{Kind: "container", Name: "sonarr", State: "exited", At: "/config", Holds: true},
 	}
 	if !slices.Equal(got["/mnt/user/appdata"], want) {
 		t.Errorf("appdata: %+v", got["/mnt/user/appdata"])
@@ -46,7 +46,7 @@ func TestTheAppsOwnContainerIsLeftOut(t *testing.T) {
 	}
 	b.svc.self = []string{"0123456789ab"}
 	got := b.users("/mnt/user/appdata")
-	if want := []User{{Kind: "container", Name: "plex", State: "running", At: "/config"}}; !slices.Equal(got["/mnt/user/appdata"], want) {
+	if want := []User{{Kind: "container", Name: "plex", State: "running", At: "/config", Holds: true}}; !slices.Equal(got["/mnt/user/appdata"], want) {
 		t.Errorf("got %+v", got)
 	}
 }
@@ -69,14 +69,15 @@ func TestAVMShowsItsDisksIsosAndSharedFolders(t *testing.T) {
     </filesystem>
 `)
 	got := b.users("/mnt/user/domains", "/mnt/cache/isos/Win11.iso", "/mnt/user/projects", "/mnt/user/projects/web/site")
-	if want := []User{{Kind: "vm", Name: "Windows 11", State: "running", At: "/mnt/user/domains/Windows 11/vdisk1.img"}}; !slices.Equal(got["/mnt/user/domains"], want) {
+	if want := []User{{Kind: "vm", Name: "Windows 11", State: "running", At: "/mnt/user/domains/Windows 11/vdisk1.img", Holds: true}}; !slices.Equal(got["/mnt/user/domains"], want) {
 		t.Errorf("domains: %+v", got["/mnt/user/domains"])
 	}
-	if want := []User{{Kind: "vm", Name: "Windows 11", State: "running", At: "/mnt/user/isos/Win11.iso"}}; !slices.Equal(got["/mnt/cache/isos/Win11.iso"], want) {
+	if want := []User{{Kind: "vm", Name: "Windows 11", State: "running", At: "/mnt/user/isos/Win11.iso", Holds: true}}; !slices.Equal(got["/mnt/cache/isos/Win11.iso"], want) {
 		t.Errorf("iso: %+v", got["/mnt/cache/isos/Win11.iso"])
 	}
-	want := []User{{Kind: "vm", Name: "Ubuntu", State: "stopped", At: "/mnt/user/projects/web"}}
-	if !slices.Equal(got["/mnt/user/projects"], want) || !slices.Equal(got["/mnt/user/projects/web/site"], want) {
+	whole := []User{{Kind: "vm", Name: "Ubuntu", State: "stopped", At: "/mnt/user/projects/web", Holds: true}}
+	within := []User{{Kind: "vm", Name: "Ubuntu", State: "stopped", At: "/mnt/user/projects/web"}}
+	if !slices.Equal(got["/mnt/user/projects"], whole) || !slices.Equal(got["/mnt/user/projects/web/site"], within) {
 		t.Errorf("shared folder: %+v", got)
 	}
 }

@@ -23,15 +23,22 @@ type Config struct {
 	// while the machine runs.
 	VMs     string
 	Running string
+	// Mnt holds the user shares, and Views returns the folders below it that
+	// each show them. Without Views no two paths mean the same folder.
+	Mnt   string
+	Views func() []string
 }
 
 // User is a container or a virtual machine that uses a path. At is where a
 // container sees the path, or the disk, image or shared folder of a VM.
+// Holds says the path is what the user uses or holds all of it, rather than
+// lying inside it.
 type User struct {
 	Kind  string `json:"kind"`
 	Name  string `json:"name"`
 	State string `json:"state,omitempty"`
 	At    string `json:"at"`
+	Holds bool   `json:"holds,omitempty"`
 }
 
 // Service answers which users a path has.
@@ -67,15 +74,20 @@ type use struct {
 // one without users.
 func (s *Service) Users(ctx context.Context, paths []string) map[string][]User {
 	uses := append(s.containerUses(ctx), s.vmUses()...)
+	l := layout{mnt: s.cfg.Mnt}
+	if s.cfg.Views != nil {
+		l.views = s.cfg.Views()
+	}
 	out := map[string][]User{}
 	for _, p := range paths {
 		var found []User
 		for _, u := range uses {
-			rel, ok := hit(p, u.src)
+			rel, ok := l.hit(p, u.src)
 			if !ok {
 				continue
 			}
 			user := u.user
+			user.Holds = rel == ""
 			if u.user.Kind == "container" {
 				user.At = path.Join(u.dest, rel)
 			}

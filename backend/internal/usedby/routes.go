@@ -10,15 +10,28 @@ import (
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/dockerengine"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/unraid"
 )
 
 //go:embed openapi.yaml
 var contract []byte
 
 // ConfigFromEnv returns the places of a stock Unraid server with CC_VMS and
-// CC_VMS_RUNNING applied.
+// CC_VMS_RUNNING applied. The views of the user shares follow the pools and
+// disks Unraid has mounted, and there are none off Unraid.
 func ConfigFromEnv() Config {
-	c := Config{VMs: "/etc/libvirt/qemu", Running: "/var/run/libvirt/qemu"}
+	svc := unraid.Default()
+	c := Config{
+		VMs: "/etc/libvirt/qemu", Running: "/var/run/libvirt/qemu",
+		Mnt: filepath.ToSlash(filepath.Dir(svc.UserShares())),
+		Views: func() []string {
+			st, err := svc.State()
+			if err != nil {
+				return nil
+			}
+			return append([]string{"user", "user0"}, st.Devices()...)
+		},
+	}
 	if _, err := os.Stat(dockerengine.Socket); err == nil {
 		c.Docker = dockerengine.Socket
 	}

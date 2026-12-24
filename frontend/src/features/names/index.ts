@@ -3,7 +3,6 @@
 import { ops } from '@/api/ops';
 import { action, actions, run } from '@/core/actions';
 import { toast } from '@/core/toast';
-import { cancelBtn, win } from '@/core/windows';
 import { isDrive, panelPlace, renameDrive } from '@/files/driveNames';
 import { onInlineSave, startInline } from '@/files/inline';
 import { join } from '@/files/paths';
@@ -13,11 +12,10 @@ import { usePanels } from '@/stores/panels';
 import { useJobs } from '@/stores/jobs';
 import { jobError } from '@/features/jobs/label';
 import { undoAct } from '@/features/undo/act';
-import { usersOf } from '@/features/usedby/usedby';
+import { goOnAnyway } from '@/features/usedby/usedby';
 import { freeName, namesIn, reveal } from '@/ui/tools';
-import HouseBody from '@/ui/house/HouseBody.vue';
 import { houseName } from '@/ui/house/name';
-import { made, type Named, scene } from '@/ui/house/scenes';
+import { made, type Named } from '@/ui/house/scenes';
 
 // A duplicate sits next to its original under a free "Kopie" name, as on a Mac.
 export function copyName(name: string, taken: Set<string>, word: string) {
@@ -37,18 +35,9 @@ async function follow(folder: string, panel: number, name: string) {
   if (idx >= 0 && F.T(panel).path === folder) F.T(panel).cursor = idx;
 }
 
-// A container or VM that uses the entry loses it under the old name, so a rename of one in use asks once first. It
-// answers whether the entry was renamed.
+// A container or VM that uses the entry loses it under the old name. It answers whether the entry was renamed.
 async function renameUsed(folder: string, from: string, to: string) {
-  const users = await usersOf([join(folder, from)]);
-  const go = !users.length || await new Promise<boolean>((resolve) => {
-    win({
-      title: t('names.rename'), house: 'scene', body: HouseBody,
-      props: { head: t('names.renameAnyway', { name: from }), art: scene('unsaved'), users },
-      foot: [cancelBtn(), { label: t('names.rename'), g: 'IconPencil', primary: true, run: () => { resolve(true); } }],
-      onClose: () => resolve(false),
-    });
-  });
+  const go = await goOnAnyway([join(folder, from)], t('names.rename'), t('names.renameAnyway', { name: from }), t('names.rename'), 'IconPencil');
   if (go) await ops.rename(join(folder, from), to);
   return go;
 }

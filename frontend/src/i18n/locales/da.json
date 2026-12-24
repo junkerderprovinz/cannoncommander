@@ -3740,7 +3740,8 @@
     "more": {
       "one": "1 mere",
       "other": "{n} mere"
-    }
+    },
+    "moveAnyway": "Flyt {what} alligevel?"
   },
   "viewer": {
     "title": "Vis",

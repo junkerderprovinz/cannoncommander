@@ -3607,7 +3607,8 @@
     "vm": "VM {name}, {at}",
     "more": {
       "other": "thêm {n}"
-    }
+    },
+    "moveAnyway": "Vẫn di chuyển {what}?"
   },
   "viewer": {
     "title": "Xem",

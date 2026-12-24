@@ -15,7 +15,7 @@ import { plural, t, tl } from '@/i18n';
 import { diskName, jobError, jobLabel, objects, placeName } from '@/features/jobs/label';
 import { elevationAnswers } from '@/features/elevate/answers';
 import { undoAct } from '@/features/undo/act';
-import { usersOf } from '@/features/usedby/usedby';
+import { goOnAnyway, usersOf } from '@/features/usedby/usedby';
 import { useUnraid } from '@/features/unraid/state';
 import { useClipboard } from '@/stores/clipboard';
 import { useJobs } from '@/stores/jobs';
@@ -136,6 +136,11 @@ function follow(job: Job, asked: Transfer, kind: 'copy' | 'move') {
 export async function transfer(job: Transfer) {
   if (job.kind === 'link') return makeLinks(job, 0);
   const kind = job.kind, params = paramsOf(job);
+  // The move window already names who uses what it takes; a paste or a drop asks here.
+  if (kind === 'move' && !job.win) {
+    const what = job.items.length === 1 ? job.items[0]!.name : objects(job.items.length);
+    if (!(await goOnAnyway(params.sources, verbOf(kind), t('usedby.moveAnyway', { what }), verbOf(kind), 'IconMove'))) return;
+  }
   let pf: Preflight;
   try { pf = await ops.preflight(kind, params); } catch (e) { return warn(e); }
   const u = pf.unraid;

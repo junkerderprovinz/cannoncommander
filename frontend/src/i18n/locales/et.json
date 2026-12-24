@@ -3740,7 +3740,8 @@
     "more": {
       "one": "veel 1",
       "other": "veel {n}"
-    }
+    },
+    "moveAnyway": "Kas teisaldada {what} ikkagi?"
   },
   "viewer": {
     "title": "Vaata",

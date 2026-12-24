@@ -35,7 +35,10 @@ func newBox(t *testing.T) *box {
 	b := &box{t: t, engine: &engine{}}
 	srv := httptest.NewServer(b.engine)
 	t.Cleanup(srv.Close)
-	b.svc = New(Config{VMs: filepath.Join(root, "qemu"), Running: filepath.Join(root, "run")})
+	b.svc = New(Config{
+		VMs: filepath.Join(root, "qemu"), Running: filepath.Join(root, "run"),
+		Mnt: "/mnt", Views: func() []string { return tower.views },
+	})
 	b.svc.docker = dockerengine.New(srv.Client(), srv.URL)
 	return b
 }

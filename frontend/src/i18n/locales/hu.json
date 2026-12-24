@@ -3740,7 +3740,8 @@
     "more": {
       "one": "még 1",
       "other": "még {n}"
-    }
+    },
+    "moveAnyway": "Mégis áthelyezed ezt: {what}?"
   },
   "viewer": {
     "title": "Megtekintés",

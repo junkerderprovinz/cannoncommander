@@ -4006,7 +4006,8 @@
       "few": "{n} ďalšie",
       "many": "{n} ďalšieho",
       "other": "{n} ďalších"
-    }
+    },
+    "moveAnyway": "Napriek tomu presunúť {what}?"
   },
   "viewer": {
     "title": "Zobraziť",

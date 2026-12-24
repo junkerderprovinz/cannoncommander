@@ -2,24 +2,28 @@ package usedby
 
 import (
 	"path"
+	"slices"
 	"strings"
 )
 
-// apart are the folders below /mnt that hold something other than the user
-// shares, so their paths compare as they are.
-var apart = map[string]bool{"disks": true, "remotes": true, "addons": true, "rootshare": true}
+// layout names the folders below mnt that each show the user shares: on
+// Unraid the user share, the array without the pools, each pool and each
+// disk. Without views every path compares as it is.
+type layout struct {
+	mnt   string
+	views []string
+}
 
-// view returns p the way every Unraid view of the user shares sees it. The
-// user share, the array without the pools, each pool and each disk all show
-// /mnt/<view>/<share>/x, which becomes share:/<share>/x.
-func view(p string) string {
+// view returns p the way every view of the user shares sees it, so that
+// /mnt/<view>/<share>/x becomes share:/<share>/x.
+func (l layout) view(p string) string {
 	p = path.Clean(p)
-	rest, ok := strings.CutPrefix(p, "/mnt/")
-	if !ok {
+	rest, ok := strings.CutPrefix(p, strings.TrimSuffix(l.mnt, "/")+"/")
+	if !ok || l.mnt == "" {
 		return p
 	}
 	top, sub, _ := strings.Cut(rest, "/")
-	if apart[top] {
+	if !slices.Contains(l.views, top) {
 		return p
 	}
 	return "share:/" + sub
@@ -29,13 +33,12 @@ func inside(p, dir string) bool {
 	return p == dir || strings.HasPrefix(p, strings.TrimSuffix(dir, "/")+"/")
 }
 
-// hit reports whether changing p gets in the way of whatever uses src. That
-// is so when src is p or lies inside it, and when p lies inside src, then rel
-// is the path of p inside src. A src at share level or above holds every
-// folder of a share, as a file manager's container does, and counts only
-// when it is p or inside it.
-func hit(p, src string) (rel string, ok bool) {
-	vp, vs := view(p), view(src)
+// hit reports whether changing p gets in the way of whatever uses src: src is
+// p or lies inside it, or p lies inside src and rel is its path there. A src at
+// share level or above, such as a file manager's mount, counts only as the
+// first.
+func (l layout) hit(p, src string) (rel string, ok bool) {
+	vp, vs := l.view(p), l.view(src)
 	if inside(vs, vp) {
 		return "", true
 	}

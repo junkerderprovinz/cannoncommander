@@ -2,6 +2,7 @@
 // its toast comes once the job is through, and a delete shows its job in a window until that goes to the background.
 import { reactive } from 'vue';
 import { type Job, type JobItem, ops, type TrashItem } from '@/api/ops';
+import type { PathUser } from '@/api/usedby';
 import { fmtSize } from '@/core/format';
 import { host, windowsPaths } from '@/core/host';
 import { prefs } from '@/core/prefs';
@@ -93,33 +94,39 @@ export function deleteItems(sel: Entry[], path: string, { forever = false, after
     }
   };
   const bin = prefs.trash !== false, trash = bin && !forever;
+  // Even a delete that asks nothing first asks when a container or VM uses all of what it takes away.
   if (!prefs.confirmDelete && !forever) {
-    void doIt(trash);
+    void usersOf(paths).then((users) => (users.some((u) => u.holds) ? confirm(users) : doIt(trash)));
     return;
   }
-  const size = fmtSize(sel.reduce((a, k) => a + (k.size || 0), 0)) || '0 B';
-  const ask = reactive<Record<string, unknown>>({});
-  const show = (toTrash: boolean) => Object.assign(ask, {
-    head: toTrash ? t('trash.trashAsk', { what }) : t('trash.purgeAsk', { what }),
-    sub: !toTrash ? t('trash.whereGone', { size }) : system ? t('trash.whereSystem', { size, bin: binName() }) : t('trash.whereTrash', { size, days }),
-    route: way(path, start, toTrash),
-  });
-  show(trash);
-  const go = (toTrash: boolean) => () => {
-    show(toTrash);
-    void doIt(toTrash, w);
-    return false;
-  };
-  // Waiting for its second click, the delete for good already shows where it leads.
-  const w = win({
-    title: t('trash.delete'), house: 'route', body: HouseBody, props: ask,
-    foot: [
-      cancelBtn(),
-      { label: t('trash.forever'), g: 'IconTrash', primary: !bin, sure: t('core.sureDelete'), onArm: (on) => show(!on && trash), run: go(false) },
-      ...(bin ? [{ label: t('trash.toTrash'), g: 'IconTrash', primary: true, run: go(true) }] : []),
-    ],
-  });
-  void usersOf(paths).then((users) => { ask.users = users; });
+  confirm();
+
+  function confirm(users?: PathUser[]) {
+    const size = fmtSize(sel.reduce((a, k) => a + (k.size || 0), 0)) || '0 B';
+    const ask = reactive<Record<string, unknown>>({});
+    const show = (toTrash: boolean) => Object.assign(ask, {
+      head: toTrash ? t('trash.trashAsk', { what }) : t('trash.purgeAsk', { what }),
+      sub: !toTrash ? t('trash.whereGone', { size }) : system ? t('trash.whereSystem', { size, bin: binName() }) : t('trash.whereTrash', { size, days }),
+      route: way(path, start, toTrash),
+    });
+    show(trash);
+    const go = (toTrash: boolean) => () => {
+      show(toTrash);
+      void doIt(toTrash, w);
+      return false;
+    };
+    // Waiting for its second click, the delete for good already shows where it leads.
+    const w = win({
+      title: t('trash.delete'), house: 'route', body: HouseBody, props: ask,
+      foot: [
+        cancelBtn(),
+        { label: t('trash.forever'), g: 'IconTrash', primary: !bin, sure: t('core.sureDelete'), onArm: (on) => show(!on && trash), run: go(false) },
+        ...(bin ? [{ label: t('trash.toTrash'), g: 'IconTrash', primary: true, run: go(true) }] : []),
+      ],
+    });
+    if (users) ask.users = users;
+    else void usersOf(paths).then((found) => { ask.users = found; });
+  }
 }
 
 const sizeOf = (list: TrashItem[]) => list.reduce((a, e) => a + (e.size || 0), 0);

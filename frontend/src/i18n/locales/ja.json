@@ -3607,7 +3607,8 @@
     "vm": "VM {name}（{at}）",
     "more": {
       "other": "ほか {n} 件"
-    }
+    },
+    "moveAnyway": "それでも {what} を移動しますか？"
   },
   "viewer": {
     "title": "表示",

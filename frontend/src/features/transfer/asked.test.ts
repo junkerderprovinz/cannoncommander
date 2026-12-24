@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Item } from '@/api/client';
 import { type Job, ops, type Preflight } from '@/api/ops';
+import { type PathUser, usedby } from '@/api/usedby';
 import { run } from '@/core/actions';
 import { host } from '@/core/host';
 import { winStack } from '@/core/windows';
@@ -102,5 +103,37 @@ describe('the questions before a copy', () => {
     const trap = { device: 'disk1', count: 1, size: 1, files: [], targets: [{ disk: 'disk2', free: 100 }] };
     const w = await asks({ unraid: { trap, linkable: false, wakes: [] } });
     expect(w).toMatchObject({ title: 'Dieselbe Datei', house: 'warn' });
+  });
+});
+
+describe('a move without its window', () => {
+  const plex: PathUser = { kind: 'container', name: 'plex', state: 'running', at: '/config', holds: true };
+  const move = (users: PathUser[]) => {
+    vi.spyOn(usedby, 'of').mockResolvedValue({ [`${HERE}/Brief.txt`]: users });
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight());
+    void usePanels().transfer('move', [{ name: 'Brief.txt' } as never], THERE, HERE);
+  };
+
+  it('asks first when a container uses all of what it takes away', async () => {
+    move([plex]);
+    await vi.waitFor(() => expect(winStack).toHaveLength(1));
+    expect(top().props).toMatchObject({ head: 'Brief.txt trotzdem verschieben?', users: [plex] });
+    expect(ops.startJob).not.toHaveBeenCalled();
+    press('Verschieben');
+    await vi.waitFor(() => expect(ops.startJob).toHaveBeenCalled());
+  });
+
+  it('stays where it is when the question is put away', async () => {
+    move([plex]);
+    await vi.waitFor(() => expect(winStack).toHaveLength(1));
+    top().close();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(ops.preflight).not.toHaveBeenCalled();
+    expect(ops.startJob).not.toHaveBeenCalled();
+  });
+
+  it('moves what a container only sees inside without asking', async () => {
+    move([{ ...plex, holds: undefined }]);
+    await vi.waitFor(() => expect(ops.startJob).toHaveBeenCalled());
   });
 });

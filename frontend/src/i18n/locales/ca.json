@@ -3873,7 +3873,8 @@
       "one": "1 més",
       "many": "{n} més",
       "other": "{n} més"
-    }
+    },
+    "moveAnyway": "Vols moure {what} igualment?"
   },
   "viewer": {
     "title": "Visualitza",

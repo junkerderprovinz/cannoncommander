@@ -3607,7 +3607,8 @@
     "vm": "VM {name}, {at}",
     "more": {
       "other": "{n}개 더"
-    }
+    },
+    "moveAnyway": "그래도 {what}을(를) 옮길까요?"
   },
   "viewer": {
     "title": "보기",

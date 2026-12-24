@@ -3873,7 +3873,8 @@
       "one": "još {n}",
       "few": "još {n}",
       "other": "još {n}"
-    }
+    },
+    "moveAnyway": "Ipak premjestiti {what}?"
   },
   "viewer": {
     "title": "Pregledaj",

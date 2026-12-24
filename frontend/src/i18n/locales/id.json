@@ -3607,7 +3607,8 @@
     "vm": "VM {name}, {at}",
     "more": {
       "other": "{n} lagi"
-    }
+    },
+    "moveAnyway": "Tetap pindahkan {what}?"
   },
   "viewer": {
     "title": "Lihat",

@@ -3740,7 +3740,8 @@
     "more": {
       "one": "1 til",
       "other": "{n} til"
-    }
+    },
+    "moveAnyway": "Flytt {what} likevel?"
   },
   "viewer": {
     "title": "Vis",

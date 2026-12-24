@@ -3740,7 +3740,8 @@
     "more": {
       "one": "1 máis",
       "other": "{n} máis"
-    }
+    },
+    "moveAnyway": "Mover {what} de todos os xeitos?"
   },
   "viewer": {
     "title": "Ver",

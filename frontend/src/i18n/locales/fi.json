@@ -3740,7 +3740,8 @@
     "more": {
       "one": "1 muu",
       "other": "{n} muuta"
-    }
+    },
+    "moveAnyway": "Siirretäänkö {what} silti?"
   },
   "viewer": {
     "title": "Katsele",

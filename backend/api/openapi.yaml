@@ -11091,6 +11091,9 @@ components:
         at:
           type: string
           description: Where a container sees the path, or the disk, image or folder of a VM.
+        holds:
+          type: boolean
+          description: The path is what the user uses or holds all of it, rather than lying inside it.
     Remote:
       type: object
       required: [name, type, path, mount, label, mounted, mountOnStart]

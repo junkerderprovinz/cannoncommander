@@ -3740,7 +3740,8 @@
     "more": {
       "one": "{n} í viðbót",
       "other": "{n} í viðbót"
-    }
+    },
+    "moveAnyway": "Færa {what} samt?"
   },
   "viewer": {
     "title": "Skoða",

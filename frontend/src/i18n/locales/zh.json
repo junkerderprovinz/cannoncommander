@@ -3607,7 +3607,8 @@
     "vm": "虚拟机 {name}，{at}",
     "more": {
       "other": "另有 {n} 个"
-    }
+    },
+    "moveAnyway": "仍要移动 {what} 吗？"
   },
   "viewer": {
     "title": "查看",

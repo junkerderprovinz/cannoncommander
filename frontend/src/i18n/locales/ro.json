@@ -3873,7 +3873,8 @@
       "one": "încă {n}",
       "few": "încă {n}",
       "other": "încă {n}"
-    }
+    },
+    "moveAnyway": "Muți {what} oricum?"
   },
   "viewer": {
     "title": "Vizualizare",

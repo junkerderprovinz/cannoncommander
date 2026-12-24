@@ -3740,7 +3740,8 @@
     "more": {
       "one": "{n} और",
       "other": "{n} और"
-    }
+    },
+    "moveAnyway": "फिर भी {what} को ले जाएँ?"
   },
   "viewer": {
     "title": "देखें",

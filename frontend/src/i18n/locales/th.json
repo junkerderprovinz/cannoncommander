@@ -3607,7 +3607,8 @@
     "vm": "VM {name}, {at}",
     "more": {
       "other": "อีก {n} รายการ"
-    }
+    },
+    "moveAnyway": "ย้าย {what} ต่อไปหรือไม่"
   },
   "viewer": {
     "title": "ดู",

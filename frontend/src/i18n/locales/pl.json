@@ -4006,7 +4006,8 @@
       "few": "jeszcze {n}",
       "many": "jeszcze {n}",
       "other": "jeszcze {n}"
-    }
+    },
+    "moveAnyway": "Mimo to przenieść {what}?"
   },
   "viewer": {
     "title": "Podgląd",

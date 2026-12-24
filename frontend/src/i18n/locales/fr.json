@@ -3873,7 +3873,8 @@
       "one": "{n} de plus",
       "many": "{n} de plus",
       "other": "{n} de plus"
-    }
+    },
+    "moveAnyway": "Déplacer {what} quand même ?"
   },
   "viewer": {
     "title": "Afficher",

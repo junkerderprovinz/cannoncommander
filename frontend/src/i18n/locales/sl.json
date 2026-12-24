@@ -4006,7 +4006,8 @@
       "two": "še {n}",
       "few": "še {n}",
       "other": "še {n}"
-    }
+    },
+    "moveAnyway": "Vseeno premakniti {what}?"
   },
   "viewer": {
     "title": "Ogled",

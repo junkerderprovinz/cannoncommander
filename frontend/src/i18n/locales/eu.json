@@ -3740,7 +3740,8 @@
     "more": {
       "one": "1 gehiago",
       "other": "{n} gehiago"
-    }
+    },
+    "moveAnyway": "{what} mugitu hala ere?"
   },
   "viewer": {
     "title": "Ikusi",

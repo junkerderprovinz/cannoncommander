@@ -4006,7 +4006,8 @@
       "few": "{n} další",
       "many": "{n} dalšího",
       "other": "{n} dalších"
-    }
+    },
+    "moveAnyway": "Přesto přesunout {what}?"
   },
   "viewer": {
     "title": "Zobrazit",

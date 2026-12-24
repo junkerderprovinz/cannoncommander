@@ -3873,7 +3873,8 @@
       "zero": "vēl {n}",
       "one": "vēl {n}",
       "other": "vēl {n}"
-    }
+    },
+    "moveAnyway": "Tomēr pārvietot {what}?"
   },
   "viewer": {
     "title": "Skatīt",

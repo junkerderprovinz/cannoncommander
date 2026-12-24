@@ -44,6 +44,30 @@ async function deleteUnasked() {
   await settle();
 }
 
+describe('a delete that asks nothing first', () => {
+  const plex: PathUser = { kind: 'container', name: 'plex', state: 'running', at: '/config', holds: true };
+  const unasked = (users: PathUser[]) => {
+    prefs.confirmDelete = false;
+    vi.spyOn(usedby, 'of').mockResolvedValue({ '/mnt/user/appdata/plex': users });
+    const started = vi.spyOn(ops, 'startJob').mockResolvedValue(running);
+    deleteItems([{ name: 'plex', dir: true } as Entry], '/mnt/user/appdata');
+    return started;
+  };
+
+  it('still asks when a container uses all of what it deletes', async () => {
+    const started = unasked([plex]);
+    await settle();
+    expect(started).not.toHaveBeenCalled();
+    expect(winStack.at(-1)!.props).toMatchObject({ head: 'plex in den Papierkorb legen?', users: [plex] });
+  });
+
+  it('goes ahead when a container only sees something inside it', async () => {
+    const started = unasked([{ ...plex, holds: undefined }]);
+    await settle();
+    expect(started).toHaveBeenCalled();
+  });
+});
+
 describe('the delete window', () => {
   const ask = (forever = false) => {
     vi.spyOn(ops, 'startJob').mockResolvedValue(running);
