@@ -13,6 +13,7 @@ import { reloadRemotes, remoteError } from '@/features/remotes/store';
 import { loadCatalog, markOf, remoteKind, testVerdict } from '../remotes';
 import RemoteWin from '../wins/RemoteWin.vue';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 type Mounting = AppSettings['remotes'];
 const remotes = ref<Remote[]>([]);
@@ -104,7 +105,7 @@ function remove(r: Remote) {
     </div>
     <EmptyState v-else-if="rclone && !rclone.installed" nested :glyph="emptyArt('cloud')" :title="c('remotes.noRclone')" :hint="c('remotes.noRcloneHint')" />
     <EmptyState v-else nested :glyph="emptyArt('cloud')" :title="c('remotes.none')" />
-    <div :class="remotes.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('remotes.add')" label-key="IconAdd" @click="edit(null)" /></div>
+    <div v-button-row :class="remotes.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('remotes.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('remotes.mounting')">
     <FieldRow label="rclone" :hint="c('remotes.rcloneTip')"><Pill class="mono">{{ rcloneTool ? toolLine(rcloneTool) : '' }}</Pill></FieldRow>
