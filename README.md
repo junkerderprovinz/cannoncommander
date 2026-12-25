@@ -11,8 +11,9 @@
   <a href="https://hub.docker.com/r/junkerderprovinz/cannoncommander"><img src="https://img.shields.io/docker/pulls/junkerderprovinz/cannoncommander?style=for-the-badge&logo=docker&logoColor=white&label=Pulls&color=1d99f3" alt="Docker Pulls" height="36"></a>&nbsp;
   <a href="https://hub.docker.com/r/junkerderprovinz/cannoncommander"><img src="https://img.shields.io/docker/image-size/junkerderprovinz/cannoncommander/latest?style=for-the-badge&logo=docker&logoColor=white&label=Size&color=1d99f3" alt="Image Size" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/cannoncommander/pkgs/container/cannoncommander"><img src="https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-success?style=for-the-badge&logo=linux&logoColor=white" alt="Arch" height="36"></a>&nbsp;
-  <a href="https://vuejs.org"><img src="https://img.shields.io/badge/Web-Go%20%7C%20Vue-42b883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Go and Vue" height="36"></a>&nbsp;
   <a href="https://rclone.org"><img src="https://img.shields.io/badge/Remotes-rclone-3f79b7?style=for-the-badge&logoColor=white" alt="rclone" height="36"></a>&nbsp;
+  <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" height="36"></a>&nbsp;
+  <a href="https://vuejs.org"><img src="https://img.shields.io/badge/Vue-42b883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue" height="36"></a>&nbsp;
   <a href="https://unraid.net"><img src="https://img.shields.io/badge/Unraid-Template-f15a2c?style=for-the-badge&logo=unraid&logoColor=white" alt="Unraid" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&logo=gnu&logoColor=white" alt="License: AGPL-3.0" height="36"></a>
 </p>
