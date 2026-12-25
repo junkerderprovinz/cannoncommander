@@ -3646,9 +3646,7 @@
       "prevTrack": "Bài trước",
       "nextTrack": "Bài sau",
       "cantPlay": "Rất tiếc, trình duyệt không phát được tệp này. Nhưng tải xuống thì lúc nào cũng được.",
-      "noPlay": "Rất tiếc, video này không phát được ở đây.",
-      "noPlayOpen": "Nhưng trình phát video của bạn mở được.",
-      "noPlayDownload": "Hãy tải xuống rồi mở bằng trình phát video của bạn."
+      "noPlay": "Rất tiếc, video này không phát được ở đây."
     },
     "langs": {
       "de": "Tiếng Đức",

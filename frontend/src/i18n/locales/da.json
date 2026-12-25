@@ -3779,9 +3779,7 @@
       "prevTrack": "Forrige nummer",
       "nextTrack": "Næste nummer",
       "cantPlay": "Desværre kan browseren ikke afspille denne fil. Men download virker altid.",
-      "noPlay": "Desværre kan denne video ikke afspilles her.",
-      "noPlayOpen": "Din videoafspiller kan dog åbne den.",
-      "noPlayDownload": "Download den, og åbn den i din videoafspiller."
+      "noPlay": "Desværre kan denne video ikke afspilles her."
     },
     "langs": {
       "de": "Tysk",

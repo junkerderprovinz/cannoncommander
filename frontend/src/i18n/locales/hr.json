@@ -3912,9 +3912,7 @@
       "prevTrack": "Prethodna pjesma",
       "nextTrack": "Sljedeća pjesma",
       "cantPlay": "Preglednik nažalost ne može reproducirati ovu datoteku. Preuzimanje ipak uvijek radi.",
-      "noPlay": "Ovaj se videozapis ovdje nažalost ne može reproducirati.",
-      "noPlayOpen": "Vaš ga videoplayer ipak može otvoriti.",
-      "noPlayDownload": "Preuzmite ga i otvorite u svom videoplayeru."
+      "noPlay": "Ovaj se videozapis ovdje nažalost ne može reproducirati."
     },
     "langs": {
       "de": "Njemački",

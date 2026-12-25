@@ -3779,9 +3779,7 @@
       "prevTrack": "Önceki parça",
       "nextTrack": "Sonraki parça",
       "cantPlay": "Maalesef tarayıcı bu dosyayı oynatamıyor. Ama indirmek her zaman olur.",
-      "noPlay": "Maalesef bu video burada oynatılamıyor.",
-      "noPlayOpen": "Ama video oynatıcınız açabilir.",
-      "noPlayDownload": "İndirip video oynatıcınızda açın."
+      "noPlay": "Maalesef bu video burada oynatılamıyor."
     },
     "langs": {
       "de": "Almanca",

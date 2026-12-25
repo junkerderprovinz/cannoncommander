@@ -3912,9 +3912,7 @@
       "prevTrack": "Titre précédent",
       "nextTrack": "Titre suivant",
       "cantPlay": "Désolé, le navigateur ne peut pas lire ce fichier. Le téléchargement, lui, fonctionne toujours.",
-      "noPlay": "Désolé, cette vidéo ne peut pas être lue ici.",
-      "noPlayOpen": "Votre lecteur vidéo peut l'ouvrir, lui.",
-      "noPlayDownload": "Téléchargez-la et ouvrez-la dans votre lecteur vidéo."
+      "noPlay": "Désolé, cette vidéo ne peut pas être lue ici."
     },
     "langs": {
       "de": "Allemand",

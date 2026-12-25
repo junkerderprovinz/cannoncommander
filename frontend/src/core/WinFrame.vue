@@ -2,7 +2,7 @@
 // One window of the stack, drawn by GlimStone's Window. A locked window ignores Escape and a click beside it.
 import { windowFocusTarget } from '@glimstone/core';
 import { Window, type WindowAction } from '@glimstone/vue';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { t } from '@/i18n';
 import '@/ui/house/house.css';
 import { glyphComponent } from './glyphs';
@@ -12,7 +12,13 @@ const props = defineProps<{ w: WinEntry }>();
 const frame = ref<InstanceType<typeof Window> | null>(null);
 // The button waiting for its second click, which forgets the question when that click does not come.
 const armed = ref<number | null>(null);
+// The answered button keeps its question and turns busy until the window moves on or closes.
+const answered = ref<number | null>(null);
 let calm: ReturnType<typeof setTimeout> | undefined;
+watch(() => props.w.foot, () => {
+  armed.value = null;
+  answered.value = null;
+});
 
 // Window counts its start slot once, at mount, so a body that brings one later says so through the text instead.
 const start = computed(() => props.w.foot.find((f) => f.start !== undefined)?.start);
@@ -22,8 +28,14 @@ const actions = computed<WindowAction[]>(() => props.w.foot.flatMap((f, k) => (f
   glyph: f.g ? glyphComponent(f.g) : undefined,
   primary: f.primary,
   disabled: f.disabled,
+  busy: f.busy || answered.value === k,
   wayOut: isWayOut(f),
-  attrs: { ...f.attrs, 'data-f': String(k), ...(f.tone ? { 'data-tone': f.tone } : {}) },
+  attrs: {
+    ...f.attrs,
+    'data-f': String(k),
+    ...(f.tone ? { 'data-tone': f.tone } : {}),
+    ...(armed.value === k ? { class: 'glim-confirm-button glim-confirm-button--armed' } : {}),
+  },
   onClick: () => { press(f, k); return false as const; },
 }])));
 const text = computed(() => ({ cancel: t('core.cancel'), close: t('core.close') }));
@@ -31,8 +43,14 @@ const bar = computed(() => props.w.house === 'tool' || props.w.house === 'view')
 const X = glyphComponent('IconClose');
 
 function press(f: FootButton, k: number) {
+  if (answered.value !== null) return;
   clearTimeout(calm);
-  if (f.sure && armed.value !== k) {
+  if (f.sure && armed.value === k) {
+    answered.value = k;
+    if (!f.run || f.run(props.w.el!) !== false) props.w.close();
+    return;
+  }
+  if (f.sure) {
     disarm();
     armed.value = k;
     f.onArm?.(true);

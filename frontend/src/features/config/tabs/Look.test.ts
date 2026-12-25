@@ -10,7 +10,6 @@ import Look from './Look.vue';
 let app: ReturnType<typeof createApp> | undefined;
 beforeEach(async () => {
   setActivePinia(createPinia());
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   addMessages('config', { en });
   await setLanguage('en');
   prefs.language = 'en';

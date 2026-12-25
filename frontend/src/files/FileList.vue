@@ -389,6 +389,9 @@ const cutOf = (k: Entry) => !!F.clip?.cut && F.clip.from === tab.value.path && F
       <div v-if="virtual && range.after" class="vpad" aria-hidden="true" :style="{ height: pad(range.after) }"></div>
     </template>
     <div v-if="band.frame.on" class="band" aria-hidden="true" :style="{ left: band.frame.x + 'px', top: band.frame.y + 'px', width: band.frame.w + 'px', height: band.frame.h + 'px' }"></div>
-    <EmptyState v-if="!list.length && F.loaded(i)" nested :glyph="emptyArt(tab.filter ? 'search' : 'folder')" :title="tab.filter ? t('files.nothingFound', { q: tab.filter }) : t('files.empty')" :hint="tab.filter ? (tab.deep === false ? t('files.searchedHere') : t('files.searchedDeep')) : undefined" />
+    <!-- Where the filter looked shows nowhere else, and the list has no card title with an (i) for it. -->
+    <EmptyState v-if="!list.length && F.loaded(i)" nested :glyph="emptyArt(tab.filter ? 'search' : 'folder')" :title="tab.filter ? t('files.nothingFound', { q: tab.filter }) : t('files.empty')">
+      <p v-if="tab.filter" class="glim-empty-hint">{{ tab.deep === false ? t('files.searchedHere') : t('files.searchedDeep') }}</p>
+    </EmptyState>
   </div>
 </template>

@@ -3779,9 +3779,7 @@
       "prevTrack": "Forrige spor",
       "nextTrack": "Neste spor",
       "cantPlay": "Nettleseren kan dessverre ikke spille av denne filen. Men nedlasting fungerer alltid.",
-      "noPlay": "Denne videoen kan dessverre ikke spilles av her.",
-      "noPlayOpen": "Videospilleren din kan likevel åpne den.",
-      "noPlayDownload": "Last den ned og åpne den i videospilleren din."
+      "noPlay": "Denne videoen kan dessverre ikke spilles av her."
     },
     "langs": {
       "de": "Tysk",

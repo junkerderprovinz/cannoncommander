@@ -155,7 +155,8 @@ onBeforeUnmount(() => { clearTimeout(typing); stopJob(); });
           </div>
         </section>
       </template>
-      <EmptyState v-else nested :glyph="emptyArt('clean')" :title="t('duplicates.none')" :hint="plural(res.files, 'duplicates.scanned')" />
+      <!-- How many files were looked through shows nowhere else, and the list has no card title with an (i) for it. -->
+      <EmptyState v-else nested :glyph="emptyArt('clean')" :title="t('duplicates.none')"><p class="glim-empty-hint">{{ plural(res.files, 'duplicates.scanned') }}</p></EmptyState>
     </div>
   </SubCard>
 </template>

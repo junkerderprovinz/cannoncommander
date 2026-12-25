@@ -3,7 +3,7 @@
 // nobody has to know that Nextcloud is WebDAV underneath. The fields come from rclone's own description of the
 // backend: what it needs first, everything else folded below. Google, Microsoft and the other clouds that sign in
 // through a browser get the token from rclone authorize on a computer with one, pasted here.
-import { Button, CopyField, EmptyState, FieldRow, FieldRowGroup, PathField, PickerWindow, Pill, SubCard, TextField, Window, type PickerItem, type PickerText, type PickGroup, type WindowAction } from '@glimstone/vue';
+import { Button, CopyField, EmptyState, FieldRow, FieldRowGroup, Notice, PathField, PickerWindow, Pill, SubCard, TextField, Window, type PickerItem, type PickerText, type PickGroup, type WindowAction } from '@glimstone/vue';
 import { Select } from '@glimstone/vue/Select';
 import { computed, nextTick, onMounted, reactive, ref, shallowRef, watch } from 'vue';
 import { admin, type Provider, type Remote, type RemoteCatalog, type RemoteInput, type RemoteTest, type SetupQuestion } from '@/api/admin';
@@ -215,7 +215,7 @@ onMounted(() => {
 <template>
   <component :is="host" v-bind="hostProps" @pick="pick" @back="back" @close="emit('close')">
     <template v-if="host === Window || typeId" #default>
-      <EmptyState v-if="broken" nested :glyph="emptyArt('broken')" :title="c('remotes.noCatalog')" :hint="broken" />
+      <template v-if="broken"><EmptyState nested :glyph="emptyArt('broken')" :title="c('remotes.noCatalog')" /><Notice tone="fail">{{ broken }}</Notice></template>
       <EmptyState v-else-if="!cat" nested :title="c('remotes.loading')" />
       <EmptyState v-else-if="!type" nested :glyph="emptyArt('broken')" :title="c('remotes.unknownType', { type: typeId })" />
       <div v-else ref="form">

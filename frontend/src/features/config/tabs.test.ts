@@ -28,7 +28,6 @@ vi.mock('@/api/admin', async (original) => {
 beforeAll(() => {
   setActivePinia(createPinia());
   // The README buttons fit their words to their width, which jsdom does not measure.
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   addMessages('config', { de });
   // The address a test sign-in comes back to, which opens the account's tile.
   history.replaceState(null, '', '/?signin=testOk');

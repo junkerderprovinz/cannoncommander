@@ -20,6 +20,7 @@ import { houseAsk } from '@/ui/house/ask';
 import { scene } from '@/ui/house/scenes';
 import ArrowLoopWin, { type ArrowLoopForm } from '../wins/ArrowLoopWin.vue';
 import OfficeWin, { type OfficeForm } from '../wins/OfficeWin.vue';
+import { vButtonRow } from '@/ui/buttonRow';
 
 type Test = 'idle' | 'busy' | 'ok' | 'bad';
 // The card carries the marks of thirty clients, which only this tab needs.
@@ -165,7 +166,7 @@ async function test(what: What, key = '') {
       </div>
       <template v-else>
         <EmptyState nested :glyph="emptyArt('files')" :title="c('integrations.noOffice')" />
-        <div class="glim-empty-foot"><Button data-office-pick :label="c('integrations.pickOffice')" label-key="IconAdd" @click="picking = 'pick'" /></div>
+        <div v-button-row class="glim-empty-foot"><Button data-office-pick :label="c('integrations.pickOffice')" label-key="IconAdd" @click="picking = 'pick'" /></div>
       </template>
     </Card>
     <OfficeWin v-if="picking" :selected="office.kind" :url="office.url" :secret-set="office.secretSet" :edit="picking === 'edit'" :found="found"
@@ -184,11 +185,11 @@ async function test(what: What, key = '') {
             <TextField v-model="p.here" placeholder="/mnt/user" :aria-label="c('integrations.here')" width="medium" mono @change="savePaths" /><G n="IconForward" class="a-to" /><TextField v-model="p.there" placeholder="/data" :aria-label="c('integrations.there')" width="medium" mono @change="savePaths" /><IconButton :glyph="glyphComponent('IconTrash')" :tip="c('remove')" @click="removePath(i)" />
           </FieldRow>
         </div>
-        <div class="a-foot"><Button :label="c('integrations.addPath')" label-key="IconAdd" @click="paths.push({ here: '', there: '' })" /></div>
+        <div v-button-row class="a-foot"><Button :label="c('integrations.addPath')" label-key="IconAdd" @click="paths.push({ here: '', there: '' })" /></div>
       </template>
       <template v-else>
         <EmptyState nested :glyph="emptyArt('synced')" :title="c('integrations.alNone')" />
-        <div class="glim-empty-foot"><Button data-arrowloop-add :label="c('integrations.alConnect')" label-key="IconAdd" @click="openAl" /></div>
+        <div v-button-row class="glim-empty-foot"><Button data-arrowloop-add :label="c('integrations.alConnect')" label-key="IconAdd" @click="openAl" /></div>
       </template>
     </Card>
   </template>

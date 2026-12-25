@@ -27,6 +27,7 @@ import ProofWin from './ProofWin.vue';
 import { renameKey } from './rename';
 import { mcpUrl } from './snippets';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const user = useUser();
 const data = ref<McpKeys | null>(null), every = ref<McpKeys | null>(null);
@@ -138,7 +139,7 @@ watch(admin, (yes) => { if (yes) void load(); });
   <Card :title="c('mcp.title')" :hint="c('mcp.hint')" data-mcp="card">
     <template v-if="empty">
       <EmptyState nested :glyph="emptyArt('key')" :title="c('mcp.noClient')" />
-      <div class="glim-empty-foot"><Button id="mcp-choose" :label="c('mcp.choose')" label-key="IconLink" @click="choose" /></div>
+      <div v-button-row class="glim-empty-foot"><Button id="mcp-choose" :label="c('mcp.choose')" label-key="IconLink" @click="choose" /></div>
     </template>
     <template v-else>
       <FieldRow :label="c('mcp.status')"><Pill :tone="working ? 'ok' : 'neutral'" data-mcp="status">{{ status }}</Pill></FieldRow>
@@ -165,7 +166,7 @@ watch(admin, (yes) => { if (yes) void load(); });
         </div>
         <EmptyState v-else nested :glyph="emptyArt('key')" :title="c('mcp.noKeys')" />
         <template v-if="revoked.length">
-          <div class="a-foot"><Button :label="cn(revoked.length, 'mcp.revokedList')" :label-key="showRevoked ? 'IconCollapse' : 'IconExpand'" data-mcp="revoked" @click="showRevoked = !showRevoked" /></div>
+          <div v-button-row class="a-foot"><Button :label="cn(revoked.length, 'mcp.revokedList')" :label-key="showRevoked ? 'IconCollapse' : 'IconExpand'" data-mcp="revoked" @click="showRevoked = !showRevoked" /></div>
           <div v-if="showRevoked" class="a-list">
             <ListRow v-for="k in revoked" :key="k.id" :name="k.label" :tip="c('mcp.revokedAt', { date: fmtDate(k.revokedAt) })" :action="logAction(k)" :menu="rowMenu([c('remove'), 'IconTrash', () => purge(k)])">
               <template #tile><span class="mcp-row-mark mcp-muted"><ClientMark :client="clientById(k.client)" for-key /></span></template>

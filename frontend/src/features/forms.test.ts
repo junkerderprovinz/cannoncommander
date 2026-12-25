@@ -31,7 +31,6 @@ beforeAll(() => {
   setLanguage('de');
   setActivePinia(createPinia());
   Object.assign(host, { desktop: false, os: 'linux' });
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   vi.stubGlobal('matchMedia', (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
   vi.stubGlobal('fetch', vi.fn(async () => new Response('[]', { status: 404 })));
   usePanels();

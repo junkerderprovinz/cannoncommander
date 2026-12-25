@@ -24,6 +24,7 @@ let tested: RemoteTest;
 let answerTest: Promise<void>;
 let answerMount: Promise<void>;
 let refused = '';
+let rclone = { installed: true, running: true };
 
 function answer(status: number, body?: unknown) {
   return new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': status >= 400 ? 'application/problem+json' : 'application/json' } });
@@ -33,7 +34,7 @@ async function server(url: string, init: RequestInit = {}) {
   const body = init.body ? JSON.parse(String(init.body)) : {};
   if (method !== 'GET') sent.push({ method, path, body });
   if (refused && method !== 'GET') return answer(400, { title: 'Bad Request', status: 400, detail: refused });
-  if (path === '/remotes' && method === 'GET') return answer(200, { remotes, rclone: { installed: true, running: true } });
+  if (path === '/remotes' && method === 'GET') return answer(200, { remotes, rclone });
   if (path === '/remotes/types') return answer(200, CATALOG);
   if (path === '/admin/app') return answer(200, { remotes: { automount: true, cache: 'writes', cacheSize: 50 } });
   if (path === '/system') return answer(200, { deployment: 'container', tools: { rclone: { available: true, version: 'v1.71.0', path: '/usr/bin/rclone' } } });
@@ -58,6 +59,7 @@ beforeAll(async () => {
 beforeEach(() => {
   sent = [];
   refused = '';
+  rclone = { installed: true, running: true };
   toasts.splice(0);
   remotes = [
     remote('nextcloud', { provider: 'nextcloud', params: { url: 'https://cloud.example', vendor: 'nextcloud' }, secrets: ['pass'] }),
@@ -67,7 +69,6 @@ beforeEach(() => {
   answerTest = Promise.resolve();
   answerMount = Promise.resolve();
   vi.stubGlobal('fetch', vi.fn(server));
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
 });
 
 let app: ReturnType<typeof createApp> | undefined;
@@ -210,5 +211,23 @@ describe('the list of remotes', () => {
     await open();
     await click(button('backups', 'edit'));
     expect([...document.querySelectorAll('[data-glim-title]')].map((w) => w.getAttribute('data-glim-title'))).toContain('Edit remote');
+  });
+});
+
+describe('without rclone', () => {
+  const card = () => document.querySelector<HTMLElement>(`[data-glim="Card"][data-glim-title="${en.remotes.title}"]`)!;
+
+  it('explains at the card title how rclone comes to this server', async () => {
+    remotes = [];
+    rclone = { installed: false, running: false };
+    await open();
+    expect(card().textContent).toContain(en.remotes.noRclone);
+    expect(card().querySelector('.glim-info-icon')?.getAttribute('aria-label')).toBe(en.remotes.noRcloneHint);
+  });
+
+  it('keeps the card title plain while rclone is there', async () => {
+    remotes = [];
+    await open();
+    expect(card().querySelector('.glim-info-icon')).toBeNull();
   });
 });

@@ -75,7 +75,6 @@ beforeEach(() => {
   onDesktop.value = false;
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => server(url, init)));
   vi.stubGlobal('WebSocket', FakeSocket);
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
 });
 afterEach(() => {

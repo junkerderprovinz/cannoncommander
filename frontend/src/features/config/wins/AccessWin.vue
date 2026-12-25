@@ -14,6 +14,7 @@ import { scene } from '@/ui/house/scenes';
 import { rowAction } from '@/ui/kit';
 import { device } from '../sessions';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const props = defineProps<{ user: User; changed: () => void }>();
 const who = props.user.full || props.user.name;
@@ -95,5 +96,5 @@ const tokenTip = (t: Token) => c('security.tokenCreated', { date: fmtDate(t.crea
     </div>
     <EmptyState v-else nested :glyph="emptyArt('key')" :title="c('access.noPasskeys')" />
   </SubCard>
-  <div v-if="any" class="a-foot"><Button data-acc-all :label="c('access.endAll')" label-key="IconKeyRevoke" @click="endAll" /></div>
+  <div v-button-row v-if="any" class="a-foot"><Button data-acc-all :label="c('access.endAll')" label-key="IconKeyRevoke" @click="endAll" /></div>
 </template>

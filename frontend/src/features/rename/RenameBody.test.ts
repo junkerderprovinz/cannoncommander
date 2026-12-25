@@ -21,7 +21,6 @@ describe('an own rename preset', () => {
       o: { name: '[N]', ext: '[E]', start: 1, step: 1, find: '', repl: '', regex: false, case: 'keep' }, rows: [], bad: false, count: 0,
       own: [{ name: 'Urlaub', options: { name: '[N]', ext: '[E]', start: 1, step: 1, find: '', repl: '', regex: false, case: 'keep' } }], preset: 'own:Urlaub',
     });
-    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
     app = createApp({ render: () => h(RenameBody, { st, savePreset: () => {}, dropPreset }) });
     app.mount(document.body.appendChild(document.createElement('div')));
     await nextTick();
