@@ -179,3 +179,20 @@ jobs:
             docker buildx imagetools create --tag "${HUB}:latest" "${HUB}:${version}"
             echo "${HUB}:latest is ${version}"
           fi
+
+  # The channel names have to stay as they are: itch.io keys its downloads on
+  # them, and a renamed channel shows up as a second file on the page.
+  itch-io:
+    needs: publish
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    uses: junkerderprovinz/junkerderprovinz/.github/workflows/itch-io.yml@7771a004f1ccc88a619b284acfc942f1bdedcb8d # main
+    with:
+      game: cannoncommander
+      files: |
+        windows-amd64 cannoncommander-windows-amd64-installer.exe
+        windows-arm64 cannoncommander-windows-arm64-installer.exe
+        mac-universal cannoncommander-macos-universal.zip
+        linux-amd64 cannoncommander-linux-amd64.AppImage
+        linux-arm64 cannoncommander-linux-arm64.AppImage
+    secrets:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
