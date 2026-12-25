@@ -116,8 +116,8 @@ github.com/hexops/gotextdiff v1.0.3 h1:gitA9+qJrrTCsiCl7+kh75nPqQt1cx4ZkudSTLoUq
 github.com/hexops/gotextdiff v1.0.3/go.mod h1:pSWU5MAI3yDq+fZBTazCSJysOMbxWL1BSow5/V2vxeg=
 github.com/jessevdk/go-flags v1.4.0/go.mod h1:4FA24M0QyGHXBuZZK/XkWh8h0e1EYbRYJSGM75WSRxI=
 github.com/jessevdk/go-flags v1.5.0/go.mod h1:Fw0T6WPc1dYxT4mKEZRfG5kJhaTDP9pj1c2EWnYs/m4=
-github.com/junkerderprovinz/parleyport v1.5.4 h1:EMn+NsWAp7o5JET2ZGuvse6MaZ9x6zxtQERetJOxgTI=
-github.com/junkerderprovinz/parleyport v1.5.4/go.mod h1:x6z5PNImKiz+p1RZ5k6C6eMX859K2Pq0oLIjxJclXP8=
+github.com/junkerderprovinz/parleyport v1.6.4 h1:GixvNNgoHhVZXs52saVwtnT5frSsKVFKQP44/lyxQXg=
+github.com/junkerderprovinz/parleyport v1.6.4/go.mod h1:95We6jdXvueRyCZB+mxzNDZSSww3MWmUfXITlE53AVo=
 github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
 github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
 github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
