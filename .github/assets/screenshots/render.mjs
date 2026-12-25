@@ -2,7 +2,7 @@
 // ground by scripts/frame_screenshots.py, once in a dark frame for GitHub's dark page and once in a light one.
 //
 // `capture` first takes the interface from the fixture server, the real app against the prototype's made-up tree,
-// at 1080x720 in three times the pixels, into captures/. The MCP endpoint reads nas.local:8480, the template's
+// at 1104x736 in three times the pixels, into captures/. The MCP endpoint reads nas.local:8480, the template's
 // default port. Without an argument the pictures are drawn from those captures, which needs uv. Names after it
 // limit either step to those pictures.
 //
@@ -19,20 +19,15 @@ const { chromium } = createRequire(join(repo, 'prototype', 'package.json'))('pla
 
 const HOST = 'nas.local';
 const PORT = 8480;
-const VIEW = { width: 1080, height: 720 };
+// Both panels stand side by side from 1101 pixels on, and 3:2 is the shape of the drawn window.
+const VIEW = { width: 1104, height: 736 };
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const panel = (tab, i) => tab.locator(`[data-panel="${i}"]`);
 
-// A click low in a panel's list makes it the active one without touching a row. Up to 1100 pixels wide only the
-// active panel shows, and the dots in its bar bring up the other one.
+// A click low in a panel's list makes it the active one without touching a row.
 async function focus(tab, i) {
   const box = await panel(tab, i).boundingBox();
-  if (!box) {
-    await tab.locator(`[data-pswitch="${i}"]:visible`).first().click();
-    await sleep(500);
-    return;
-  }
   await tab.mouse.click(box.x + box.width / 2, box.y + box.height - 70);
 }
 
@@ -57,6 +52,8 @@ async function settings(tab, page) {
 const SHOTS = [
   {
     name: 'panels',
+    // Beside the sidebar the two panels would cut the names short and with them the cache badges.
+    prefs: { side: false },
     async prepare(tab) {
       await focus(tab, 1);
       await go(tab, '/mnt/user/backups');
@@ -90,13 +87,9 @@ const SHOTS = [
   },
   {
     name: 'preview',
-    prefs: { sidePane: true },
+    // Two panels beside the pane would leave each list too narrow for its names.
+    prefs: { sidePane: true, side: false, dual: false },
     async prepare(tab) {
-      await tab.keyboard.press('Control+b');
-      await sleep(600);
-      await focus(tab, 1);
-      await go(tab, '/mnt/user/fotos');
-      await focus(tab, 0);
       await go(tab, '/mnt/user/fotos/Urlaub');
       await row(tab, 'DSC_0004.jpg').click();
     },
@@ -184,7 +177,7 @@ const ON_THE_COMPUTER = {
 };
 
 async function capture(browser, shot) {
-  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 3, colorScheme: 'dark', locale: 'en-US', timezoneId: 'Europe/Vienna' });
+  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 3, colorScheme: 'dark', locale: 'en-GB', timezoneId: 'Europe/Vienna' });
   const tab = await ctx.newPage();
   const now = JSON.parse(readFileSync(join(repo, 'testing', 'fixture', 'prototype.json'), 'utf8')).now;
   await tab.clock.install({ time: now + 60_000 });

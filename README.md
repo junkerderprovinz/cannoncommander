@@ -110,7 +110,7 @@ If it has earned a place on your server, toss a coin to your knight: it helps co
 The folders, files and keys in these pictures are made up. The [documentation](https://junkerderprovinz.github.io/cannoncommander/) has a picture for every step.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/panels.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/panels-light.png" alt="One panel in a browser with the downloads share and two more tabs, and shortcuts, remotes and the folder tree in the sidebar" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/panels.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/panels-light.png" alt="Two panels in a browser: the downloads share with two more tabs on the left and the backups share on the right" width="100%"></picture>
 </p>
 
 ### Your server's files, side by side
@@ -125,7 +125,7 @@ Both panels have tabs, and a badge marks the files that still sit on the cache.
 
 ### Press F5. Keep working.
 
-Copies run as jobs in the background, and a hard link saves the space where Unraid allows one.
+F5 shows the way from the folder to the target and asks once before it copies. The copy then runs as a job in the background, and Hard link in the right-click menu saves the space where Unraid allows one.
 
 <br>
 
