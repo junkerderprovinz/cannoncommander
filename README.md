@@ -13,6 +13,7 @@
   <a href="https://rclone.org"><img src="https://img.shields.io/badge/Remotes-rclone-3f79b7?style=for-the-badge&logoColor=white" alt="rclone" height="36"></a>&nbsp;
   <a href="https://go.dev"><img src="https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" height="36"></a>&nbsp;
   <a href="https://vuejs.org"><img src="https://img.shields.io/badge/Framework-Vue-42b883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue" height="36"></a>&nbsp;
+  <a href="https://wails.io"><img src="https://img.shields.io/badge/Desktop-Wails-DF0000?style=for-the-badge&logo=wails&logoColor=white" alt="Wails" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&logo=gnu&logoColor=white" alt="License: AGPL-3.0" height="36"></a>
 </p>
 
