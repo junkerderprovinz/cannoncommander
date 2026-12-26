@@ -41,7 +41,6 @@ describe('the rename window', () => {
     rows: [{ path: '/mnt/user/appdata/plex', old: 'plex', new: 'plex-alt' }], bad: false, count: 1, own: [], preset: '', users,
   });
   const show = async (state: RenameState) => {
-    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
     app = createApp({ render: () => h(RenameBody, { st: state, savePreset: () => {}, dropPreset: () => {} }) });
     app.mount(document.body.appendChild(document.createElement('div')));
     await nextTick();
