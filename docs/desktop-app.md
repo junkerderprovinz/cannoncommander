@@ -18,7 +18,14 @@ CannonCommander also runs as a program on Windows, macOS and Linux, with the sam
 === "Linux"
 
     - The installer for [x64](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64-installer) or [ARM](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64-installer). Make it executable and run it.
-    - The Flatpak for [x64](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64.flatpak) or [ARM](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64.flatpak).
+    - The Flatpak from the [Flatpak repository](https://junkerderprovinz.github.io/flatpak/). Add it once, and new versions come through `flatpak update` or your software centre like your other Flatpaks:
+
+        ```sh
+        flatpak remote-add --user --if-not-exists junkerderprovinz https://junkerderprovinz.github.io/flatpak/junkerderprovinz.flatpakrepo
+        flatpak install junkerderprovinz io.github.junkerderprovinz.cannoncommander
+        ```
+
+        For a computer that should not add the repository, each release also carries the Flatpak file for [x64](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64.flatpak) or [ARM](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64.flatpak).
     - The AppImage for [x64](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-amd64.AppImage) or [ARM](https://github.com/junkerderprovinz/cannoncommander/releases/latest/download/cannoncommander-linux-arm64.AppImage). It brings GTK and WebKitGTK along and starts on Ubuntu 22.04 and anything newer. Make it executable and start it from wherever you keep it. Its helper programs go into a `modules` folder next to it.
     - A zip on the [releases page](https://github.com/junkerderprovinz/cannoncommander/releases/latest) that runs from any folder.
 

@@ -180,6 +180,21 @@ jobs:
             echo "${HUB}:latest is ${version}"
           fi
 
+  # The Flatpak repository rebuilds from the newest release of every app and
+  # would otherwise only see this one on its weekly run. A job of its own, so
+  # an expired token cannot hold up the image or itch.io.
+  flatpak-repo:
+    needs: publish
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Update the Flatpak repository
+        env:
+          GH_TOKEN: ${{ secrets.FLATPAK_DISPATCH_TOKEN }}
+        run: gh api repos/junkerderprovinz/flatpak/dispatches -f event_type=release
+
   # The channel names have to stay as they are: itch.io keys its downloads on
   # them, and a renamed channel shows up as a second file on the page.
   itch-io:
