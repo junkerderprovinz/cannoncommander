@@ -2471,6 +2471,7 @@
     "create": "Buat",
     "rename": "Ganti nama",
     "taken": "Nama ini sudah ada di sini",
+    "renameAnyway": "Tetap ganti nama {name}?",
     "folderWithSel": "Folder baru dengan pilihan",
     "onlyHere": "Ini hanya bisa dengan berkas dari folder ini",
     "goIn": {
@@ -3600,6 +3601,15 @@
     },
     "oneFailed": "{name} tidak bisa diunggah: {error}"
   },
+  "usedby": {
+    "head": "Dipakai oleh",
+    "container": "Kontainer {name}, sebagai {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "other": "{n} lagi"
+    },
+    "moveAnyway": "Tetap pindahkan {what}?"
+  },
   "viewer": {
     "title": "Lihat",
     "quickview": "Pratinjau di panel lain",
@@ -3636,9 +3646,7 @@
       "prevTrack": "Lagu sebelumnya",
       "nextTrack": "Lagu berikutnya",
       "cantPlay": "Maaf, browser Anda tidak bisa memutar berkas ini. Tetapi mengunduhnya selalu bisa.",
-      "noPlay": "Maaf, video ini tidak bisa diputar di sini.",
-      "noPlayOpen": "Tetapi pemutar video Anda bisa membukanya.",
-      "noPlayDownload": "Unduh dan buka di pemutar video Anda."
+      "noPlay": "Maaf, video ini tidak bisa diputar di sini."
     },
     "langs": {
       "de": "Jerman",

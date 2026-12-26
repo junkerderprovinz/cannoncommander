@@ -12,6 +12,7 @@ import { c } from '@/features/config/shared';
 import { ruleGlyph, ruleName, whoName } from '../roles';
 import RuleWin from '../wins/RuleWin.vue';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const rules = ref<Rule[]>([]), users = ref<User[]>([]);
 // The probe outlives a visit to another tab, as somebody checking a rule goes back and forth.
@@ -90,7 +91,7 @@ const probeState = { who: 'anna', path: '/mnt/user/backups' };
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="emptyArt('shield')" :title="c('rules.none')" />
-    <div :class="rules.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('rules.add')" label-key="IconAdd" @click="edit(null)" /></div>
+    <div v-button-row :class="rules.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('rules.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('rules.probe')">
     <FieldRowGroup>

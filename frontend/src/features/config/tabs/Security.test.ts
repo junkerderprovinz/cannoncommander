@@ -24,7 +24,6 @@ const sent: unknown[] = [];
 
 beforeAll(() => {
   addMessages('config', { de });
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
 });
 beforeEach(() => {
   asked.length = 0;
@@ -64,17 +63,19 @@ async function mount() {
   await settle();
 }
 const cards = () => [...document.querySelectorAll<HTMLElement>('[data-signin-card]')].map((c) => c.dataset.signinCard);
+const rows = () => [...document.querySelectorAll<HTMLElement>('[data-signin-card="signIn"] [data-signin-row]')].map((r) => r.dataset.signinRow);
 
 describe('the account and security tab', () => {
   it('draws the sign-in tile without the accounts, which the Users tab manages', async () => {
     await mount();
-    expect(cards()).toEqual(['password', 'twoFactor', 'passkeys', 'sessions', 'tokens', 'services']);
+    expect(cards()).toEqual(['signIn', 'sessions', 'tokens', 'services']);
+    expect(rows()).toEqual(['password', 'twoFactor', 'passkeys', 'askPassword']);
     expect(asked).not.toContain('GET accounts');
   });
 
-  it('asks about the password check inside the password card', async () => {
+  it('asks about the password check inside the sign-in card', async () => {
     await mount();
-    expect(document.querySelector('[data-signin-card="password"] [data-signin-tile="ask-password"]')).not.toBeNull();
+    expect(document.querySelector('[data-signin-card="signIn"] [data-signin-row="askPassword"]')).not.toBeNull();
   });
 
   it('shows the service of config.yaml as coming from there, with nothing to edit, remove or switch', async () => {
@@ -106,9 +107,9 @@ describe('the account and security tab', () => {
     Object.assign(me, { password: false, via: 'service', service: 'config' });
     try {
       await mount();
-      expect(document.querySelector('[data-signin-card="password"]')?.textContent).toContain('Du meldest dich über Pocket ID an, deshalb hat dieses Konto hier kein Passwort.');
-      expect(document.querySelector('[data-signin-card="twoFactor"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
-      expect(document.querySelector('[data-signin-card="passkeys"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
+      expect(document.querySelector('[data-signin-card="signIn"]')?.textContent).toContain('Du meldest dich über Pocket ID an, deshalb hat dieses Konto hier kein Passwort.');
+      expect(document.querySelector('[data-signin-row="twoFactor"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
+      expect(document.querySelector('[data-signin-row="passkeys"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
     } finally {
       Object.assign(me, { password: true, via: 'password', service: undefined });
     }

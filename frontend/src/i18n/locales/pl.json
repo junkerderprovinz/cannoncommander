@@ -2717,6 +2717,7 @@
     "create": "Utwórz",
     "rename": "Zmień nazwę",
     "taken": "Ta nazwa już tu istnieje",
+    "renameAnyway": "Mimo to zmienić nazwę {name}?",
     "folderWithSel": "Nowy folder z zaznaczeniem",
     "onlyHere": "To działa tylko z plikami z tego folderu",
     "goIn": {
@@ -3996,6 +3997,18 @@
     },
     "oneFailed": "Nie udało się przesłać {name}: {error}"
   },
+  "usedby": {
+    "head": "Używane przez",
+    "container": "Kontener {name}, jako {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "jeszcze {n}",
+      "few": "jeszcze {n}",
+      "many": "jeszcze {n}",
+      "other": "jeszcze {n}"
+    },
+    "moveAnyway": "Mimo to przenieść {what}?"
+  },
   "viewer": {
     "title": "Podgląd",
     "quickview": "Podgląd w drugim oknie",
@@ -4032,9 +4045,7 @@
       "prevTrack": "Poprzedni utwór",
       "nextTrack": "Następny utwór",
       "cantPlay": "Niestety przeglądarka nie potrafi odtworzyć tego pliku. Pobranie działa jednak zawsze.",
-      "noPlay": "Niestety tego filmu nie da się tu odtworzyć.",
-      "noPlayOpen": "Twój odtwarzacz wideo jednak go otworzy.",
-      "noPlayDownload": "Pobierz go i otwórz w swoim odtwarzaczu wideo."
+      "noPlay": "Niestety tego filmu nie da się tu odtworzyć."
     },
     "langs": {
       "de": "Niemiecki",

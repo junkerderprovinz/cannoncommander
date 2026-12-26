@@ -15,6 +15,7 @@ import ClientMark from './ClientMark.vue';
 import { type ConfigPaths, type McpClient, OTHER_CLIENT, snippetFor } from './clients';
 import OAuthRows from './OAuthRows.vue';
 import { KEY_PLACEHOLDER, KEY_VARIABLE } from './snippets';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const POLL = 3000;
 const OS: [keyof ConfigPaths, string][] = [['windows', 'Windows'], ['macos', 'macOS'], ['linux', 'Linux'], ['unix', 'macOS, Linux']];
@@ -146,7 +147,7 @@ onBeforeUnmount(() => clearInterval(timer));
             <template v-else>
               <FieldRow :label="c('sources.name')"><TextField id="mcp-label" ref="nameField" v-model="label" :placeholder="c('mcp.namePh')" width="medium" maxlength="64" @keydown.enter="make" /></FieldRow>
               <FieldRow :label="c('mcp.write')" :hint="c('mcp.writeTip', { perCall: data?.writeLimits.entriesPerCall ?? 0, perHour: data?.writeLimits.entriesPerHour ?? 0 })"><Toggle v-model="write" data-mcp="newWrite" /></FieldRow>
-              <div class="a-foot"><Button id="mcp-make" :label="c('mcp.makeKey')" label-key="IconKey" tone="accent" @click="make" /></div>
+              <div v-button-row class="a-foot"><Button id="mcp-make" :label="c('mcp.makeKey')" label-key="IconKey" tone="accent" @click="make" /></div>
             </template>
           </template>
           <div v-else class="mcp-step">

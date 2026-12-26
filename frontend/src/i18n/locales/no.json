@@ -2553,6 +2553,7 @@
     "create": "Opprett",
     "rename": "Gi nytt navn",
     "taken": "Det navnet finnes allerede her",
+    "renameAnyway": "Gi {name} nytt navn likevel?",
     "folderWithSel": "Ny mappe med utvalget",
     "onlyHere": "Det fungerer bare med filer fra denne mappen",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "{name} kunne ikke lastes opp: {error}"
   },
+  "usedby": {
+    "head": "I bruk av",
+    "container": "Container {name}, som {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 til",
+      "other": "{n} til"
+    },
+    "moveAnyway": "Flytt {what} likevel?"
+  },
   "viewer": {
     "title": "Vis",
     "quickview": "Forhåndsvis i det andre panelet",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Forrige spor",
       "nextTrack": "Neste spor",
       "cantPlay": "Nettleseren kan dessverre ikke spille av denne filen. Men nedlasting fungerer alltid.",
-      "noPlay": "Denne videoen kan dessverre ikke spilles av her.",
-      "noPlayOpen": "Videospilleren din kan likevel åpne den.",
-      "noPlayDownload": "Last den ned og åpne den i videospilleren din."
+      "noPlay": "Denne videoen kan dessverre ikke spilles av her."
     },
     "langs": {
       "de": "Tysk",

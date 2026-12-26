@@ -176,14 +176,15 @@ onBeforeUnmount(() => { stop?.abort(); dropTextJob(); offHits(); clearTimeout(ti
     <div id="s-list" ref="list" class="bk-list" role="listbox" :aria-label="t('search.hitsLabel')">
       <template v-if="!empty">
         <EmptyState v-if="!res.found" nested :glyph="emptyArt('pick')" :title="t('search.noFolder')" />
-        <EmptyState v-else-if="res.unknown.length" nested :glyph="emptyArt('filter')" :title="t('search.unknown', { fields: res.unknown.map((u) => t('search.field', { name: u })).join(', ') })" :hint="t('search.unknownHint')" />
+        <!-- The hit list fills the window without a card title, so what would go into an (i) stays as a line under the empty state. -->
+        <EmptyState v-else-if="res.unknown.length" nested :glyph="emptyArt('filter')" :title="t('search.unknown', { fields: res.unknown.map((u) => t('search.field', { name: u })).join(', ') })"><p class="glim-empty-hint">{{ t('search.unknownHint') }}</p></EmptyState>
         <template v-else-if="shown.length">
           <div v-for="(h, i) in shown" :key="h.at + '/' + h.name" class="bk-row bk-hit" :class="{ cur: i === cur }" :data-bk-hit="i" role="option" :aria-selected="i === cur" @click="clickHit($event, i)">
             <GlyphTile :glyph="glyphComponent(glyphOf(h))" ground :quiet="!h.dir" /><span class="bk-name">{{ h.name }}</span><span class="bk-path muted mono" :title="h.at || '/'"><bdi>{{ h.at || '/' }}</bdi></span>
             <Pill class="glim-num"><SizeText :k="h" /></Pill><Pill class="glim-num">{{ fmtDate(h.time) }}</Pill>
           </div>
         </template>
-        <EmptyState v-else-if="!res.reading" nested :glyph="emptyArt('filter')" :title="t('search.nothing')" :hint="t('search.nothingHint')" />
+        <EmptyState v-else-if="!res.reading" nested :glyph="emptyArt('filter')" :title="t('search.nothing')"><p class="glim-empty-hint">{{ t('search.nothingHint') }}</p></EmptyState>
       </template>
     </div>
   </SubCard>

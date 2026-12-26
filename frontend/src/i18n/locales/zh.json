@@ -2471,6 +2471,7 @@
     "create": "新建",
     "rename": "重命名",
     "taken": "这里已有同名项",
+    "renameAnyway": "仍要重命名 {name} 吗？",
     "folderWithSel": "用所选内容新建文件夹",
     "onlyHere": "只能用于此文件夹中的文件",
     "goIn": {
@@ -3600,6 +3601,15 @@
     },
     "oneFailed": "{name} 上传失败：{error}"
   },
+  "usedby": {
+    "head": "正在使用的",
+    "container": "容器 {name}，映射为 {at}",
+    "vm": "虚拟机 {name}，{at}",
+    "more": {
+      "other": "另有 {n} 个"
+    },
+    "moveAnyway": "仍要移动 {what} 吗？"
+  },
   "viewer": {
     "title": "查看",
     "quickview": "在另一个面板中预览",
@@ -3636,9 +3646,7 @@
       "prevTrack": "上一首",
       "nextTrack": "下一首",
       "cantPlay": "抱歉，浏览器无法播放此文件。不过下载总是可以的。",
-      "noPlay": "抱歉，此视频无法在这里播放。",
-      "noPlayOpen": "不过你的视频播放器可以打开它。",
-      "noPlayDownload": "下载后用你的视频播放器打开即可。"
+      "noPlay": "抱歉，此视频无法在这里播放。"
     },
     "langs": {
       "de": "德语",

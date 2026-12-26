@@ -11,6 +11,7 @@ import { plural, t } from '@/i18n';
 import { askSteps } from './askSteps';
 import { keyOf, nameOf, SECTIONS, sections, stepLine } from './storeroom';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const emit = defineEmits<{ summary: [text: string] }>();
 const scan = ref<StoreroomScan | null>(null);
@@ -75,7 +76,7 @@ async function act(op: StoreroomOp, refs: StoreroomRef[]) {
           <span class="du-dname"><G :n="gr.g" /><span class="du-dtext"><span class="n">{{ nameOf(f) }}</span><span v-if="f.path" class="sub mono"><bdi>{{ f.path }}</bdi></span></span></span>
           <span class="glim-num r">{{ f.size ? fmtSize(f.size) : '' }}</span>
         </div>
-        <div class="du-room-foot">
+        <div v-button-row class="du-room-foot">
           <InfoBubble v-if="gr.id === 'image'" :tip="t('diskusage.storeroom.forGood')" />
           <Button :label="gr.id === 'image' ? t('diskusage.storeroom.discard') : t('diskusage.storeroom.store')" :label-key="gr.id === 'image' ? 'IconTrash' : 'IconArchive'" :disabled="!canWrite" :data-store="gr.id" @click="act('store', pickedFinds.filter((r) => (r.kind === 'cache' ? 'image' : r.kind) === gr.id))" />
         </div>
@@ -89,7 +90,7 @@ async function act(op: StoreroomOp, refs: StoreroomRef[]) {
             <Pill>{{ t('diskusage.storeroom.since', { date: fmtDate(Date.parse(e.at)) }) }}</Pill>
             <span class="glim-num r">{{ e.size ? fmtSize(e.size) : '' }}</span>
           </div>
-          <div class="du-room-foot">
+          <div v-button-row class="du-room-foot">
             <Button :label="t('diskusage.storeroom.restore')" label-key="IconRestore" :disabled="!canWrite" data-restore @click="act('restore', pickedRoom)" />
             <Button :label="t('diskusage.storeroom.discard')" label-key="IconTrash" :disabled="!canWrite" data-discard @click="act('discard', pickedRoom)" />
           </div>

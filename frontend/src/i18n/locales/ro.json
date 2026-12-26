@@ -2635,6 +2635,7 @@
     "create": "Creează",
     "rename": "Redenumește",
     "taken": "Acest nume există deja aici",
+    "renameAnyway": "Redenumești {name} oricum?",
     "folderWithSel": "Dosar nou cu selecția",
     "onlyHere": "Asta merge doar cu fișiere din acest dosar",
     "goIn": {
@@ -3864,6 +3865,17 @@
     },
     "oneFailed": "{name} nu a putut fi încărcat: {error}"
   },
+  "usedby": {
+    "head": "Folosit de",
+    "container": "Containerul {name}, ca {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "încă {n}",
+      "few": "încă {n}",
+      "other": "încă {n}"
+    },
+    "moveAnyway": "Muți {what} oricum?"
+  },
   "viewer": {
     "title": "Vizualizare",
     "quickview": "Previzualizare în celălalt panou",
@@ -3900,9 +3912,7 @@
       "prevTrack": "Piesa anterioară",
       "nextTrack": "Piesa următoare",
       "cantPlay": "Din păcate, browserul nu poate reda acest fișier. Descărcarea merge însă mereu.",
-      "noPlay": "Din păcate, acest videoclip nu poate fi redat aici.",
-      "noPlayOpen": "Playerul tău video îl poate deschide însă.",
-      "noPlayDownload": "Descarcă-l și deschide-l în playerul tău video."
+      "noPlay": "Din păcate, acest videoclip nu poate fi redat aici."
     },
     "langs": {
       "de": "Germană",

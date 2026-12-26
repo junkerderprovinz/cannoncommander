@@ -2471,6 +2471,7 @@
     "create": "Tạo",
     "rename": "Đổi tên",
     "taken": "Ở đây đã có tên này",
+    "renameAnyway": "Vẫn đổi tên {name}?",
     "folderWithSel": "Thư mục mới chứa mục đã chọn",
     "onlyHere": "Chỉ dùng được với tệp trong thư mục này",
     "goIn": {
@@ -3600,6 +3601,15 @@
     },
     "oneFailed": "Không tải lên được {name}: {error}"
   },
+  "usedby": {
+    "head": "Đang được dùng bởi",
+    "container": "Container {name}, dưới dạng {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "other": "thêm {n}"
+    },
+    "moveAnyway": "Vẫn di chuyển {what}?"
+  },
   "viewer": {
     "title": "Xem",
     "quickview": "Xem trước trong khung kia",
@@ -3636,9 +3646,7 @@
       "prevTrack": "Bài trước",
       "nextTrack": "Bài sau",
       "cantPlay": "Rất tiếc, trình duyệt không phát được tệp này. Nhưng tải xuống thì lúc nào cũng được.",
-      "noPlay": "Rất tiếc, video này không phát được ở đây.",
-      "noPlayOpen": "Nhưng trình phát video của bạn mở được.",
-      "noPlayDownload": "Hãy tải xuống rồi mở bằng trình phát video của bạn."
+      "noPlay": "Rất tiếc, video này không phát được ở đây."
     },
     "langs": {
       "de": "Tiếng Đức",

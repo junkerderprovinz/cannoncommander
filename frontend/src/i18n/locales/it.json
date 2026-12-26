@@ -2635,6 +2635,7 @@
     "create": "Crea",
     "rename": "Rinomina",
     "taken": "Questo nome esiste già qui",
+    "renameAnyway": "Rinominare {name} comunque?",
     "folderWithSel": "Nuova cartella con la selezione",
     "onlyHere": "Funziona solo con file di questa cartella",
     "goIn": {
@@ -3864,6 +3865,17 @@
     },
     "oneFailed": "Impossibile caricare {name}: {error}"
   },
+  "usedby": {
+    "head": "In uso da",
+    "container": "Container {name}, come {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 altro",
+      "many": "altri {n}",
+      "other": "altri {n}"
+    },
+    "moveAnyway": "Spostare {what} comunque?"
+  },
   "viewer": {
     "title": "Visualizza",
     "quickview": "Anteprima nell'altro pannello",
@@ -3900,9 +3912,7 @@
       "prevTrack": "Brano precedente",
       "nextTrack": "Brano successivo",
       "cantPlay": "Purtroppo il browser non può riprodurre questo file. Scaricarlo però funziona sempre.",
-      "noPlay": "Purtroppo questo video non si può riprodurre qui.",
-      "noPlayOpen": "Il tuo lettore video però lo apre.",
-      "noPlayDownload": "Scaricalo e aprilo nel tuo lettore video."
+      "noPlay": "Purtroppo questo video non si può riprodurre qui."
     },
     "langs": {
       "de": "Tedesco",

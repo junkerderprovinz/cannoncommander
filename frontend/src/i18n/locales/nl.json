@@ -2553,6 +2553,7 @@
     "create": "Aanmaken",
     "rename": "Hernoemen",
     "taken": "Deze naam bestaat hier al",
+    "renameAnyway": "{name} toch hernoemen?",
     "folderWithSel": "Nieuwe map met selectie",
     "onlyHere": "Dit werkt alleen met bestanden uit deze map",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "{name} kon niet worden geüpload: {error}"
   },
+  "usedby": {
+    "head": "In gebruik door",
+    "container": "Container {name}, als {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "nog 1",
+      "other": "nog {n}"
+    },
+    "moveAnyway": "{what} toch verplaatsen?"
+  },
   "viewer": {
     "title": "Bekijken",
     "quickview": "Voorbeeld in het andere paneel",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Vorige track",
       "nextTrack": "Volgende track",
       "cantPlay": "Helaas kan de browser dit bestand niet afspelen. Downloaden lukt wel altijd.",
-      "noPlay": "Helaas kan deze video hier niet worden afgespeeld.",
-      "noPlayOpen": "Je videospeler kan hem wel openen.",
-      "noPlayDownload": "Download hem en open hem in je videospeler."
+      "noPlay": "Helaas kan deze video hier niet worden afgespeeld."
     },
     "langs": {
       "de": "Duits",

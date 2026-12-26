@@ -2553,6 +2553,7 @@
     "create": "Luo",
     "rename": "Nimeä uudelleen",
     "taken": "Tämä nimi on jo käytössä täällä",
+    "renameAnyway": "Nimetäänkö {name} silti uudelleen?",
     "folderWithSel": "Uusi kansio valinnasta",
     "onlyHere": "Tämä toimii vain tämän kansion tiedostoilla",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "Tiedostoa {name} ei voitu ladata: {error}"
   },
+  "usedby": {
+    "head": "Käyttäjät",
+    "container": "Kontti {name}, polkuna {at}",
+    "vm": "Virtuaalikone {name}, {at}",
+    "more": {
+      "one": "1 muu",
+      "other": "{n} muuta"
+    },
+    "moveAnyway": "Siirretäänkö {what} silti?"
+  },
   "viewer": {
     "title": "Katsele",
     "quickview": "Esikatselu toisessa paneelissa",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Edellinen kappale",
       "nextTrack": "Seuraava kappale",
       "cantPlay": "Selain ei valitettavasti voi toistaa tätä tiedostoa. Lataaminen onnistuu kuitenkin aina.",
-      "noPlay": "Tätä videota ei valitettavasti voi toistaa täällä.",
-      "noPlayOpen": "Videosoittimesi avaa sen kuitenkin.",
-      "noPlayDownload": "Lataa se ja avaa se videosoittimessasi."
+      "noPlay": "Tätä videota ei valitettavasti voi toistaa täällä."
     },
     "langs": {
       "de": "Saksa",

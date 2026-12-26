@@ -2553,6 +2553,7 @@
     "create": "Crear",
     "rename": "Renomear",
     "taken": "Ese nome xa existe aquí",
+    "renameAnyway": "Renomear {name} de todos os xeitos?",
     "folderWithSel": "Cartafol novo coa selección",
     "onlyHere": "Isto só funciona con ficheiros deste cartafol",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "Non se puido subir {name}: {error}"
   },
+  "usedby": {
+    "head": "En uso por",
+    "container": "Contedor {name}, como {at}",
+    "vm": "MV {name}, {at}",
+    "more": {
+      "one": "1 máis",
+      "other": "{n} máis"
+    },
+    "moveAnyway": "Mover {what} de todos os xeitos?"
+  },
   "viewer": {
     "title": "Ver",
     "quickview": "Vista previa no outro panel",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Pista anterior",
       "nextTrack": "Pista seguinte",
       "cantPlay": "Vaia, o navegador non pode reproducir este ficheiro. Descargalo funciona sempre.",
-      "noPlay": "Vaia, este vídeo non se pode reproducir aquí.",
-      "noPlayOpen": "O teu reprodutor de vídeo si pode abrilo.",
-      "noPlayDownload": "Descárgao e ábreo co teu reprodutor de vídeo."
+      "noPlay": "Vaia, este vídeo non se pode reproducir aquí."
     },
     "langs": {
       "de": "Alemán",

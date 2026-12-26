@@ -2717,6 +2717,7 @@
     "create": "Vytvořit",
     "rename": "Přejmenovat",
     "taken": "Tento název tu už existuje",
+    "renameAnyway": "Přesto přejmenovat {name}?",
     "folderWithSel": "Nová složka s výběrem",
     "onlyHere": "To jde jen se soubory z této složky",
     "goIn": {
@@ -3996,6 +3997,18 @@
     },
     "oneFailed": "{name} se nepodařilo nahrát: {error}"
   },
+  "usedby": {
+    "head": "Používá",
+    "container": "Kontejner {name}, jako {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 další",
+      "few": "{n} další",
+      "many": "{n} dalšího",
+      "other": "{n} dalších"
+    },
+    "moveAnyway": "Přesto přesunout {what}?"
+  },
   "viewer": {
     "title": "Zobrazit",
     "quickview": "Náhled ve druhém okně",
@@ -4032,9 +4045,7 @@
       "prevTrack": "Předchozí skladba",
       "nextTrack": "Další skladba",
       "cantPlay": "Tento soubor prohlížeč bohužel neumí přehrát. Stažení ale funguje vždy.",
-      "noPlay": "Toto video tady bohužel přehrát nejde.",
-      "noPlayOpen": "Váš přehrávač videa ho ale otevře.",
-      "noPlayDownload": "Stáhněte si ho a otevřete v přehrávači videa."
+      "noPlay": "Toto video tady bohužel přehrát nejde."
     },
     "langs": {
       "de": "Němčina",

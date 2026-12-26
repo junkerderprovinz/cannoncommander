@@ -110,65 +110,92 @@ If it has earned a place on your server, toss a coin to your knight: it helps co
 The folders, files and keys in these pictures are made up. The [documentation](https://junkerderprovinz.github.io/cannoncommander/) has a picture for every step.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/panels.png" alt="Two panels in a browser: the downloads share with two more tabs on the left, the backups share on the right, and shortcuts, remotes and the folder tree in the sidebar" width="100%">
-  <br><em>Tabs in both panels, and badges for the files that still sit on the cache.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/panels.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/panels-light.png" alt="Two panels in a browser: the downloads share with two more tabs on the left and the backups share on the right" width="100%"></picture>
 </p>
+
+### Your server's files, side by side
+
+Both panels have tabs, and a badge marks the files that still sit on the cache.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/copy.png" alt="The copy window for a film and a zip file going from downloads to backups, with the choice between a copy and a hard link and the rule for files that already exist" width="100%">
-  <br><em>Copies run as jobs in the background, and a hard link saves the space where Unraid allows one.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/copy.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/copy-light.png" alt="The window that asks before two items are copied from downloads to backups, with the target folder and a check afterwards" width="100%"></picture>
 </p>
+
+### Press F5. Keep working.
+
+F5 shows the way from the folder to the target and asks once before it copies. The copy then runs as a job in the background, and Hard link in the right-click menu saves the space where Unraid allows one.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/remotes.png" alt="The window for adding a remote, with a search field and a grid of cloud providers, each with its logo" width="100%">
-  <br><em>Every provider rclone speaks, browsed like a share on the server.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/remotes.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/remotes-light.png" alt="The window for adding a remote, with a search field and a grid of cloud providers, each with its logo" width="100%"></picture>
 </p>
+
+### Any cloud, just another folder
+
+You browse every provider rclone speaks like a share on the server.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/preview.png" alt="Two panels of holiday photos with the preview pane on the right, showing the picture with its size, format, camera, date and place" width="100%">
-  <br><em>The preview pane shows the file under the cursor, with the camera data of a photo.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/preview.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/preview-light.png" alt="Holiday photos in one panel with the preview pane on the right, showing the picture with its size, format, camera, date and place" width="100%"></picture>
 </p>
+
+### See the photo, not just its name
+
+The preview pane shows the file under the cursor, with the camera data of a photo.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/quicklook.png" alt="A holiday photo at night shown large over the panels after pressing Space, with its size, dimensions, date, owner and permissions beside it" width="100%">
-  <br><em>Space opens a quick look at the file under the cursor, and the arrow keys walk through the folder.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/quicklook.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/quicklook-light.png" alt="A holiday photo at night shown large over the panels after pressing Space, with its size, dimensions, date, owner and permissions on top" width="100%"></picture>
 </p>
+
+### Press Space. Look closer.
+
+Space opens a quick look at the file under the cursor, and the arrow keys walk through the folder.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/gallery.png" alt="A folder of photos from 2026 shown as large tiles in one wide panel" width="100%">
-  <br><em>Details, columns, tiles, a gallery and more, remembered per folder.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/gallery.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/gallery-light.png" alt="A folder of photos from 2026 shown as large tiles in one wide panel" width="100%"></picture>
 </p>
+
+### Nine views. Every folder keeps its own.
+
+Pick details, columns, tiles, a gallery or another view, and each folder remembers it.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/editor.png" alt="The editor with a compose file and a Go file open in tabs, syntax colours, line numbers and a status bar" width="100%">
-  <br><em>F4 opens the editor, with tabs, syntax colours and find and replace.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/editor.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/editor-light.png" alt="The editor with a compose file and a Go file open in tabs, syntax colours, line numbers and a status bar" width="100%"></picture>
 </p>
+
+### Fix the compose file. No SSH needed.
+
+F4 opens the editor, with tabs, syntax colours and find and replace.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/mcp.png" alt="The MCP server card in the settings: its status, the endpoint, a button to connect a client and two keys with their calls today and last use" width="100%">
-  <br><em>The built-in MCP server lets the AI assistants you already use work with your files, each through its own key.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/mcp.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/mcp-light.png" alt="The MCP server card in the settings: its status, the endpoint, a button to connect a client and two keys with their calls today and last use" width="100%"></picture>
 </p>
+
+### Let your AI in, with its own key
+
+The built-in MCP server lets the AI assistants you already use work with your files, each through its own key.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/desktop.png" alt="The desktop app at its first start, asking whether it should work as in Explorer or like a commander" width="100%">
-  <br><em>The desktop app works on your own computer and asks once how you like to work.</em>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/desktop.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/cannoncommander/main/.github/assets/screenshots/desktop-light.png" alt="The desktop app at its first start, asking whether it should work as in Explorer or like a commander" width="100%"></picture>
 </p>
+
+### Explorer or F-keys? Your call.
+
+The desktop app works on your own computer and asks once how you like to work.
 
 <br>
 

@@ -1,0 +1,13 @@
+.in-use {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  padding: .6rem .8rem;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--status-warn-solid, #FF832B) 14%, var(--stone-surface2));
+  font-size: 13px;
+  line-height: 1.45;
+}
+.in-use > svg { flex: none; width: 1rem; height: 1rem; margin-top: .1rem; color: var(--status-warn-solid, #FF832B); }
+.in-use b { font-weight: 650; }
+.in-use ul { margin: .15rem 0 0; padding: 0; list-style: none; color: var(--stone-text-sub); overflow-wrap: anywhere; }

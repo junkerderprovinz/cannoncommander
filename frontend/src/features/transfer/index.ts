@@ -15,6 +15,7 @@ import { plural, t, tl } from '@/i18n';
 import { diskName, jobError, jobLabel, objects, placeName } from '@/features/jobs/label';
 import { elevationAnswers } from '@/features/elevate/answers';
 import { undoAct } from '@/features/undo/act';
+import { goOnAnyway, usersOf } from '@/features/usedby/usedby';
 import { useUnraid } from '@/features/unraid/state';
 import { useClipboard } from '@/stores/clipboard';
 import { useJobs } from '@/stores/jobs';
@@ -58,20 +59,20 @@ async function makeLinks(job: Transfer, files: number) {
   toast(plural(n, 'transfer.linked'));
 }
 
-function askParity(size: number) {
+function askParity(size: number, hold: WinEntry[]) {
   const props = { head: t('transfer.parityAsk'), sub: t('transfer.parityText', { size: fmtSize(size) || '0 B' }), art: scene('parity') };
   return ask<'now' | 'later'>({ title: t('transfer.parityTitle'), house: 'scene', body: HouseBody, props }, [
     { label: t('transfer.parityLater'), g: 'IconQueued', answer: 'later' },
     { label: t('transfer.parityNow'), g: 'IconPlay', primary: true, answer: 'now' },
-  ], false);
+  ], false, hold);
 }
 
-function linkWindow(job: Transfer, pf: Preflight) {
+function linkWindow(job: Transfer, pf: Preflight, hold: WinEntry[]) {
   const u = pf.unraid!, kind = job.kind as 'copy' | 'move';
   return ask<'link' | 'go'>({ title: t('transfer.linksTitle'), house: 'warn', body: LinksBody, props: { kind, dest: job.dest, links: u.links, linkable: u.linkable } }, [
     ...(u.linkable ? [{ label: t('transfer.linkWay'), g: 'IconLink', answer: 'link' as const }] : []),
     { label: t(`transfer.anyway.${kind}`), g: kind === 'copy' ? 'IconCopy' : 'IconMove', primary: true, answer: 'go' as const },
-  ]);
+  ], true, hold);
 }
 
 // The trap names both safe ways: disk to disk, or share to share, which is the same folder seen from above.
@@ -132,22 +133,38 @@ function follow(job: Job, asked: Transfer, kind: 'copy' | 'move') {
   });
 }
 
+// A question on the way stays in front until the transfer shows in its window, so the window under it never comes back
+// in between.
 export async function transfer(job: Transfer) {
+  const held: WinEntry[] = [];
+  try {
+    return await steps(job, held);
+  } finally {
+    for (const w of held) w.close();
+  }
+}
+
+async function steps(job: Transfer, held: WinEntry[]) {
   if (job.kind === 'link') return makeLinks(job, 0);
   const kind = job.kind, params = paramsOf(job);
+  // The move window already names who uses what it takes; a paste or a drop asks here.
+  if (kind === 'move' && !job.win) {
+    const what = job.items.length === 1 ? job.items[0]!.name : objects(job.items.length);
+    if (!(await goOnAnyway(params.sources, verbOf(kind), t('usedby.moveAnyway', { what }), verbOf(kind), 'IconMove'))) return;
+  }
   let pf: Preflight;
   try { pf = await ops.preflight(kind, params); } catch (e) { return warn(e); }
   const u = pf.unraid;
   if (u?.trap) return sameFileWindow(job, pf);
   if (u?.links?.count) {
-    const answer = await linkWindow(job, pf);
+    const answer = await linkWindow(job, pf, held);
     if (answer === 'link') return makeLinks(job, u.links.count);
     if (answer !== 'go') return;
   }
   let waitForParity = false;
   if (pf.parityBusy && prefs.parityWait !== false) {
     if (!pf.big) {
-      const answer = await askParity(pf.bytes);
+      const answer = await askParity(pf.bytes, held);
       if (!answer) return;
       waitForParity = answer === 'later';
     } else toast(t('transfer.parityWaits'), 'warn');
@@ -161,7 +178,7 @@ export async function transfer(job: Transfer) {
     } catch (e) { return warn(e); }
   }
   if (pf.conflicts.length && params.rule === 'ask') {
-    const decisions = await resolveConflicts(pf.conflicts, job.dest, kind);
+    const decisions = await resolveConflicts(pf.conflicts, job.dest, kind, held);
     if (!decisions) return;
     params.decisions = decisions;
   }
@@ -196,6 +213,7 @@ function transferWindow(kind: 'copy' | 'move' | 'link') {
     startBody: kind === 'link' ? undefined : VerifyBox, foot: [cancelBtn(), go()],
   });
   if (kind === 'link') return;
+  if (kind === 'move') void usersOf(items.map((k) => pathOf(k, from))).then((users) => { st.users = users; });
   // The check runs again as the target changes, so the space warning follows it.
   let asked = 0, timer: ReturnType<typeof setTimeout> | undefined;
   watch(() => st.dest, () => {

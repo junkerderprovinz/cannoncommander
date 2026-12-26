@@ -13,6 +13,7 @@ import { reloadRemotes, remoteError } from '@/features/remotes/store';
 import { loadCatalog, markOf, remoteKind, testVerdict } from '../remotes';
 import RemoteWin from '../wins/RemoteWin.vue';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 type Mounting = AppSettings['remotes'];
 const remotes = ref<Remote[]>([]);
@@ -90,7 +91,7 @@ function remove(r: Remote) {
 </script>
 
 <template>
-  <Card :title="c('remotes.title')">
+  <Card :title="c('remotes.title')" :hint="rclone && !rclone.installed ? c('remotes.noRcloneHint') : undefined">
     <div v-if="remotes.length" class="a-conns">
       <ConnectionRow v-for="r in remotes" :key="r.name" :name="r.name" :mark="markFor(r)" :status="remoteKind(r, providers)" :test="tests[r.name]"
         :text="rowText" :actions="actionsOf(r)" @test="test(r)" @edit="edit(r)" @remove="remove(r)">
@@ -102,9 +103,9 @@ function remove(r: Remote) {
         <p class="a-conn-path mono">{{ r.mount }}</p>
       </ConnectionRow>
     </div>
-    <EmptyState v-else-if="rclone && !rclone.installed" nested :glyph="emptyArt('cloud')" :title="c('remotes.noRclone')" :hint="c('remotes.noRcloneHint')" />
+    <EmptyState v-else-if="rclone && !rclone.installed" nested :glyph="emptyArt('cloud')" :title="c('remotes.noRclone')" />
     <EmptyState v-else nested :glyph="emptyArt('cloud')" :title="c('remotes.none')" />
-    <div :class="remotes.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('remotes.add')" label-key="IconAdd" @click="edit(null)" /></div>
+    <div v-button-row :class="remotes.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('remotes.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('remotes.mounting')">
     <FieldRow label="rclone" :hint="c('remotes.rcloneTip')"><Pill class="mono">{{ rcloneTool ? toolLine(rcloneTool) : '' }}</Pill></FieldRow>

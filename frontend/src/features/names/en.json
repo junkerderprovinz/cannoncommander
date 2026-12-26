@@ -5,6 +5,7 @@
   "create": "Create",
   "rename": "Rename",
   "taken": "This name exists here already",
+  "renameAnyway": "Rename {name} anyway?",
   "folderWithSel": "New folder with selection",
   "onlyHere": "This only works with files from this folder",
   "goIn": { "one": "1 item goes in right away.", "other": "{n} items go in right away." },

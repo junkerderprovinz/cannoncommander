@@ -2553,6 +2553,7 @@
     "create": "Loo",
     "rename": "Nimeta ümber",
     "taken": "See nimi on siin juba olemas",
+    "renameAnyway": "Kas nimetada {name} ikkagi ümber?",
     "folderWithSel": "Uus kaust valikuga",
     "onlyHere": "See töötab ainult selle kausta failidega",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "Faili {name} ei õnnestunud üles laadida: {error}"
   },
+  "usedby": {
+    "head": "Kasutab",
+    "container": "Konteiner {name}, kui {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "veel 1",
+      "other": "veel {n}"
+    },
+    "moveAnyway": "Kas teisaldada {what} ikkagi?"
+  },
   "viewer": {
     "title": "Vaata",
     "quickview": "Eelvaade teises paneelis",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Eelmine lugu",
       "nextTrack": "Järgmine lugu",
       "cantPlay": "Brauser ei saa seda faili kahjuks esitada. Allalaadimine töötab aga alati.",
-      "noPlay": "Seda videot ei saa siin kahjuks esitada.",
-      "noPlayOpen": "Sinu videopleier saab selle siiski avada.",
-      "noPlayDownload": "Laadi see alla ja ava oma videopleieris."
+      "noPlay": "Seda videot ei saa siin kahjuks esitada."
     },
     "langs": {
       "de": "Saksa",

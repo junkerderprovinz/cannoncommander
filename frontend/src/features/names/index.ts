@@ -1,6 +1,6 @@
 // Neuer Ordner (F7), Neue Datei (Umschalt+F4) and Umbenennen (F2). The server keeps each as an undo step, so Strg+Z
 // takes it back without a toast asking first.
-import { type FsChanged, ops } from '@/api/ops';
+import { ops } from '@/api/ops';
 import { action, actions, run } from '@/core/actions';
 import { toast } from '@/core/toast';
 import { isDrive, panelPlace, renameDrive } from '@/files/driveNames';
@@ -12,6 +12,7 @@ import { usePanels } from '@/stores/panels';
 import { useJobs } from '@/stores/jobs';
 import { jobError } from '@/features/jobs/label';
 import { undoAct } from '@/features/undo/act';
+import { goOnAnyway } from '@/features/usedby/usedby';
 import { freeName, namesIn, reveal } from '@/ui/tools';
 import { houseName } from '@/ui/house/name';
 import { made, type Named } from '@/ui/house/scenes';
@@ -34,10 +35,17 @@ async function follow(folder: string, panel: number, name: string) {
   if (idx >= 0 && F.T(panel).path === folder) F.T(panel).cursor = idx;
 }
 
+// A container or VM that uses the entry loses it under the old name. It answers whether the entry was renamed.
+async function renameUsed(folder: string, from: string, to: string) {
+  const go = await goOnAnyway([join(folder, from)], t('names.rename'), t('names.renameAnyway', { name: from }), t('names.rename'), 'IconPencil');
+  if (go) await ops.rename(join(folder, from), to);
+  return go;
+}
+
 // A name the row cannot take throws, so the field stays open and says why. The mark goes along with the entry.
 async function renameInline(folder: string, from: string, to: string, panel: number) {
   if (useListing().lists.get(folder)?.items.some((k) => k.name === to)) throw new Error(t('names.taken'));
-  await ops.rename(join(folder, from), to);
+  if (!(await renameUsed(folder, from, to))) return;
   const tab = usePanels().T(panel);
   if (tab.path === folder && tab.marked.delete(from)) tab.marked.add(to);
   await follow(folder, panel, to);
@@ -46,7 +54,7 @@ async function renameInline(folder: string, from: string, to: string, panel: num
 // The row shows the field only where the entry is drawn as a row of its own, not in the column view.
 const drawnRow = (panel: number, idx: number) => !!document.querySelector(`.panel[data-panel="${panel}"] .list:not(.view-columns) > .row[data-idx="${idx}"] .t`);
 
-function nameWindow(pic: Named, title: string, value: string, verb: string, glyph: string, stem: boolean, apply: (name: string) => Promise<FsChanged | void>, old?: string, hint?: string, field?: string) {
+function nameWindow(pic: Named, title: string, value: string, verb: string, glyph: string, stem: boolean, apply: (name: string) => Promise<unknown>, old?: string, hint?: string, field?: string) {
   const F = usePanels(), listing = useListing(), folder = F.T().path, panel = F.active;
   houseName({
     head: title, sub: hint, value, old, stem, field, verb, g: glyph, takenText: t('names.taken'),
@@ -113,6 +121,6 @@ export default function setup() {
     const k = sel[0]!, folder = k.at || here(), idx = F.entries().indexOf(k);
     if (isDrive(join(folder, k.name))) return renameDrive(join(folder, k.name), panelPlace(F.active));
     if (drawnRow(F.active, idx)) return startInline(F.active, folder, k.name);
-    return nameWindow('rename', t('names.rename'), k.name, t('names.rename'), 'IconPencil', !k.dir, (name) => ops.rename(join(folder, k.name), name), k.name);
+    return nameWindow('rename', t('names.rename'), k.name, t('names.rename'), 'IconPencil', !k.dir, (name) => renameUsed(folder, k.name, name), k.name);
   } });
 }

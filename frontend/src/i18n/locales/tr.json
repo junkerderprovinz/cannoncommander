@@ -2553,6 +2553,7 @@
     "create": "Oluştur",
     "rename": "Yeniden adlandır",
     "taken": "Bu ad burada zaten var",
+    "renameAnyway": "{name} yine de yeniden adlandırılsın mı?",
     "folderWithSel": "Seçimle yeni klasör",
     "onlyHere": "Bu yalnızca bu klasördeki dosyalarla olur",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "{name} yüklenemedi: {error}"
   },
+  "usedby": {
+    "head": "Kullanan",
+    "container": "Container {name}, {at} olarak",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "{n} tane daha",
+      "other": "{n} tane daha"
+    },
+    "moveAnyway": "{what} yine de taşınsın mı?"
+  },
   "viewer": {
     "title": "Görüntüle",
     "quickview": "Diğer panelde önizleme",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Önceki parça",
       "nextTrack": "Sonraki parça",
       "cantPlay": "Maalesef tarayıcı bu dosyayı oynatamıyor. Ama indirmek her zaman olur.",
-      "noPlay": "Maalesef bu video burada oynatılamıyor.",
-      "noPlayOpen": "Ama video oynatıcınız açabilir.",
-      "noPlayDownload": "İndirip video oynatıcınızda açın."
+      "noPlay": "Maalesef bu video burada oynatılamıyor."
     },
     "langs": {
       "de": "Almanca",

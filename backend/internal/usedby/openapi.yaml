@@ -1,0 +1,67 @@
+tag:
+  name: usedby
+  description: |
+    The Docker containers and virtual machines that use a folder or file,
+    asked before it is moved, renamed or deleted. A container counts with
+    each bind mount at or inside the path, and with one around it that is
+    deeper than a whole share. A VM counts with its disk images, ISOs and
+    shared folders. On Unraid the user share, each pool and each disk are
+    views of the same share. Without an answer from the Docker engine or
+    libvirt's folder nothing of that kind is in use.
+paths:
+  /usedby:
+    post:
+      operationId: usedBy
+      summary: Who uses these paths
+      description: Paths the user cannot see are left out, like those nothing uses.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paths]
+              properties:
+                paths:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: The users of each path that has any.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [users]
+                properties:
+                  users:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        $ref: "#/components/schemas/PathUser"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+components:
+  schemas:
+    PathUser:
+      type: object
+      required: [kind, name, at]
+      properties:
+        kind:
+          type: string
+          enum: [container, vm]
+        name:
+          type: string
+        state:
+          type: string
+          description: The container's state as Docker says it, running or stopped for a VM.
+        at:
+          type: string
+          description: Where a container sees the path, or the disk, image or folder of a VM.
+        holds:
+          type: boolean
+          description: The path is what the user uses or holds all of it, rather than lying inside it.

@@ -2553,6 +2553,7 @@
     "create": "Skapa",
     "rename": "Byt namn",
     "taken": "Det namnet finns redan här",
+    "renameAnyway": "Byt namn på {name} ändå?",
     "folderWithSel": "Ny mapp med markeringen",
     "onlyHere": "Det fungerar bara med filer från den här mappen",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "{name} kunde inte laddas upp: {error}"
   },
+  "usedby": {
+    "head": "Används av",
+    "container": "Container {name}, som {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 till",
+      "other": "{n} till"
+    },
+    "moveAnyway": "Flytta {what} ändå?"
+  },
   "viewer": {
     "title": "Visa",
     "quickview": "Förhandsgranska i den andra panelen",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Föregående spår",
       "nextTrack": "Nästa spår",
       "cantPlay": "Webbläsaren kan tyvärr inte spela upp den här filen. Men att ladda ned den fungerar alltid.",
-      "noPlay": "Tyvärr kan den här videon inte spelas upp här.",
-      "noPlayOpen": "Din videospelare kan däremot öppna den.",
-      "noPlayDownload": "Ladda ned den och öppna den i din videospelare."
+      "noPlay": "Tyvärr kan den här videon inte spelas upp här."
     },
     "langs": {
       "de": "Tyska",

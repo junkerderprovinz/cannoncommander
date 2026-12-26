@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { type App, createApp, h, nextTick } from 'vue';
+import { addMessages } from '@/i18n';
+import usedbyDe from '@/features/usedby/de.json';
+import usedbyEn from '@/features/usedby/en.json';
 import HouseBody from './HouseBody.vue';
 import { end, scene } from './scenes';
+
+addMessages('usedby', { de: usedbyDe, en: usedbyEn });
 
 let app: App | undefined;
 afterEach(() => { app?.unmount(); app = undefined; });
@@ -70,5 +75,27 @@ describe('the body of a house window', () => {
     const w = mount({ head: 'Spalten', art: scene('columns'), layout: 'form' }, () => h('input', { id: 'q' }));
     expect(w.find('.house--form .house-stage [data-part="table"]')).not.toBeNull();
     expect(w.find('.house--form .house-main #q')).not.toBeNull();
+  });
+
+  it('names the containers and VMs that use what it would take away', () => {
+    const w = mount({
+      head: 'Urlaub in den Papierkorb legen?', route: route(), users: [
+        { kind: 'container', name: 'plex', state: 'running', at: '/config' },
+        { kind: 'vm', name: 'Windows 11', state: 'stopped', at: '/mnt/user/domains/Windows 11/vdisk1.img' },
+      ],
+    });
+    expect(w.find('.in-use b')!.textContent).toBe('Wird genutzt von');
+    expect(w.findAll('.in-use li').map((li) => li.textContent)).toEqual(['Container plex, als /config', 'VM Windows 11, /mnt/user/domains/Windows 11/vdisk1.img']);
+  });
+
+  it('counts the rest of a long list of users in one line', () => {
+    const users = ['a', 'b', 'c', 'd', 'e', 'f'].map((name) => ({ kind: 'container' as const, name, at: '/data' }));
+    const w = mount({ head: 'Daten verschieben?', route: route(), users });
+    expect(w.findAll('.in-use li').map((li) => li.textContent)).toEqual(['Container a, als /data', 'Container b, als /data', 'Container c, als /data', '3 weitere']);
+  });
+
+  it('adds nothing while nobody uses it', () => {
+    const w = mount({ head: 'Urlaub in den Papierkorb legen?', route: route(), users: [] });
+    expect(w.find('.in-use')).toBeNull();
   });
 });

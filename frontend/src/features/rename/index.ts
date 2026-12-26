@@ -11,6 +11,7 @@ import { cancelBtn, win, type WinEntry } from '@/core/windows';
 import { join } from '@/files/paths';
 import { t, tl } from '@/i18n';
 import { undoAct } from '@/features/undo/act';
+import { usersOf } from '@/features/usedby/usedby';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
 import { houseName } from '@/ui/house/name';
@@ -40,6 +41,7 @@ function multiRename() {
     rows: sel.map((k) => ({ path: join(k.at || dir, k.name), old: k.name, new: k.name })), bad: false, count: sel.length, own: [], preset: '',
   });
   tools.presets().then((items) => { st.own = items; }, () => {});
+  void usersOf(paths).then((users) => { st.users = users; });
 
   async function apply() {
     try {

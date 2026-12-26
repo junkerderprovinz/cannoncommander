@@ -2635,6 +2635,7 @@
     "create": "Crear",
     "rename": "Cambiar nombre",
     "taken": "Ese nombre ya existe aquí",
+    "renameAnyway": "¿Cambiar el nombre de {name} de todos modos?",
     "folderWithSel": "Carpeta nueva con la selección",
     "onlyHere": "Esto solo funciona con archivos de esta carpeta",
     "goIn": {
@@ -3864,6 +3865,17 @@
     },
     "oneFailed": "No se ha podido subir {name}: {error}"
   },
+  "usedby": {
+    "head": "En uso por",
+    "container": "Contenedor {name}, como {at}",
+    "vm": "MV {name}, {at}",
+    "more": {
+      "one": "1 más",
+      "many": "{n} más",
+      "other": "{n} más"
+    },
+    "moveAnyway": "¿Mover {what} de todos modos?"
+  },
   "viewer": {
     "title": "Ver",
     "quickview": "Vista previa en el otro panel",
@@ -3900,9 +3912,7 @@
       "prevTrack": "Pista anterior",
       "nextTrack": "Pista siguiente",
       "cantPlay": "Lo sentimos, el navegador no puede reproducir este archivo. Descargarlo funciona siempre.",
-      "noPlay": "Lo sentimos, este vídeo no se puede reproducir aquí.",
-      "noPlayOpen": "Tu reproductor de vídeo sí puede abrirlo.",
-      "noPlayDownload": "Descárgalo y ábrelo con tu reproductor de vídeo."
+      "noPlay": "Lo sentimos, este vídeo no se puede reproducir aquí."
     },
     "langs": {
       "de": "Alemán",

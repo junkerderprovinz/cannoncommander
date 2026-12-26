@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Item } from '@/api/client';
 import { type Job, ops, type Preflight } from '@/api/ops';
+import { type PathUser, usedby } from '@/api/usedby';
 import { run } from '@/core/actions';
 import { host } from '@/core/host';
 import { winStack } from '@/core/windows';
@@ -102,5 +103,101 @@ describe('the questions before a copy', () => {
     const trap = { device: 'disk1', count: 1, size: 1, files: [], targets: [{ disk: 'disk2', free: 100 }] };
     const w = await asks({ unraid: { trap, linkable: false, wakes: [] } });
     expect(w).toMatchObject({ title: 'Dieselbe Datei', house: 'warn' });
+  });
+});
+
+describe('a move without its window', () => {
+  const plex: PathUser = { kind: 'container', name: 'plex', state: 'running', at: '/config', holds: true };
+  const move = (users: PathUser[]) => {
+    vi.spyOn(usedby, 'of').mockResolvedValue({ [`${HERE}/Brief.txt`]: users });
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight());
+    void usePanels().transfer('move', [{ name: 'Brief.txt' } as never], THERE, HERE);
+  };
+
+  it('asks first when a container uses all of what it takes away', async () => {
+    move([plex]);
+    await vi.waitFor(() => expect(winStack).toHaveLength(1));
+    expect(top().props).toMatchObject({ head: 'Brief.txt trotzdem verschieben?', users: [plex] });
+    expect(ops.startJob).not.toHaveBeenCalled();
+    press('Verschieben');
+    await vi.waitFor(() => expect(ops.startJob).toHaveBeenCalled());
+  });
+
+  it('stays where it is when the question is put away', async () => {
+    move([plex]);
+    await vi.waitFor(() => expect(winStack).toHaveLength(1));
+    top().close();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(ops.preflight).not.toHaveBeenCalled();
+    expect(ops.startJob).not.toHaveBeenCalled();
+  });
+
+  it('moves what a container only sees inside without asking', async () => {
+    move([{ ...plex, holds: undefined }]);
+    await vi.waitFor(() => expect(ops.startJob).toHaveBeenCalled());
+  });
+});
+
+describe('a question on the way to a copy', () => {
+  const side = { path: '', dir: false, size: 1, mtime: '2026-04-16T13:18:00Z' };
+  const settle = () => new Promise((r) => setTimeout(r, 0));
+  const waitingStart = () => {
+    let go!: (j: Job) => void;
+    vi.spyOn(ops, 'startJob').mockReturnValue(new Promise((r) => { go = r; }));
+    return (j: Job) => go(j);
+  };
+  const fromWindow = () => {
+    run('copy');
+    const w = top();
+    (w.props!.st as { dest: string }).dest = THERE;
+    press('Kopieren');
+    return w;
+  };
+
+  it('stays in front until the copy has started, so the window under it never shows in between', async () => {
+    const start = waitingStart();
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight({ conflicts: [{ key: 'Brief.txt', source: side, target: side }] }));
+    const w = fromWindow();
+    await vi.waitFor(() => expect(top().title).toBe('Konflikte'));
+    press('Ersetzen');
+    await settle();
+    expect(top().title).toBe('Konflikte');
+    expect(top().foot.filter((f) => f.label).every((f) => f.disabled)).toBe(true);
+    start(started);
+    await vi.waitFor(() => expect(winStack).toEqual([w]));
+    expect(w.props).toMatchObject({ id: 'j7' });
+  });
+
+  it('keeps showing the name it answered while the copy starts', async () => {
+    waitingStart();
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight({ conflicts: [{ key: 'Brief.txt', source: side, target: side }] }));
+    fromWindow();
+    await vi.waitFor(() => expect(top().title).toBe('Konflikte'));
+    press('Ersetzen');
+    await settle();
+    const { conflicts, st } = top().props as { conflicts: { key: string }[]; st: { at: number } };
+    expect(conflicts[st.at]?.key).toBe('Brief.txt');
+  });
+
+  it('about the parity check stays in front until the copy has started', async () => {
+    const start = waitingStart();
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight({ parityBusy: true }));
+    const w = fromWindow();
+    await vi.waitFor(() => expect(top().title).not.toBe(w.title));
+    const asked = top();
+    press('Jetzt');
+    await settle();
+    expect(top()).toBe(asked);
+    start(started);
+    await vi.waitFor(() => expect(winStack).toEqual([w]));
+  });
+
+  it('goes away with the copy window when the start fails', async () => {
+    vi.spyOn(ops, 'startJob').mockRejectedValue(new Error('kaputt'));
+    vi.spyOn(ops, 'preflight').mockResolvedValue(preflight({ conflicts: [{ key: 'Brief.txt', source: side, target: side }] }));
+    fromWindow();
+    await vi.waitFor(() => expect(top().title).toBe('Konflikte'));
+    press('Ersetzen');
+    await vi.waitFor(() => expect(winStack).toHaveLength(0));
   });
 });

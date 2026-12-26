@@ -308,7 +308,7 @@ describe('fonts', () => {
       constructor(public family: string, public source: ArrayBuffer) { faces.push(this); }
       load() { return broken ? Promise.reject(new Error('no font')) : Promise.resolve(this); }
     });
-    Object.defineProperty(document, 'fonts', { configurable: true, value: { add: () => {}, delete: (f: unknown) => dropped.push(f) } });
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { ready: Promise.resolve(), add: () => {}, delete: (f: unknown) => dropped.push(f) } });
   });
 
   it('shows a font in its own letters', async () => {

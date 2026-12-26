@@ -64,7 +64,6 @@ const settings = (more: Record<string, unknown> = {}) => ({
 
 beforeAll(() => {
   addMessages('config', { de });
-  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
 });
 beforeEach(() => {
   setActivePinia(createPinia());

@@ -6,7 +6,7 @@ import { closeMenu } from './menu';
 // wayOut marks a button that leaves the window by itself, so Window adds no Abbrechen or Schließen beside it. tone colours
 // a button that carries a verdict, such as a connection test that worked or failed.
 export interface FootButton {
-  label?: string; g?: string; primary?: boolean; disabled?: boolean; wayOut?: boolean; start?: string; tone?: 'ok' | 'danger'; attrs?: Record<string, string>;
+  label?: string; g?: string; primary?: boolean; disabled?: boolean; busy?: boolean; wayOut?: boolean; start?: string; tone?: 'ok' | 'danger'; attrs?: Record<string, string>;
   // What the button asks on its first click; only a second click runs it.
   sure?: string;
   // Told when that question goes up and when it calms down again.
@@ -67,3 +67,11 @@ export function win(opts: WinOptions): WinEntry {
 }
 
 export const closeWin = () => winStack.at(-1)?.close();
+
+// A question that has its answer stays in front, quiet and with the pressed button busy, until what it led to shows.
+// hold collects it for whoever closes it then, so the window under it never comes back in between.
+export function holdOpen(w: WinEntry, pressed: string | undefined, hold: WinEntry[]) {
+  w.foot = w.foot.map((f) => (f.label ? { ...f, disabled: true, busy: f.label === pressed } : f));
+  w.locked = true;
+  hold.push(w);
+}

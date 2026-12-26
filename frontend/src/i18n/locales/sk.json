@@ -2717,6 +2717,7 @@
     "create": "Vytvoriť",
     "rename": "Premenovať",
     "taken": "Tento názov tu už existuje",
+    "renameAnyway": "Napriek tomu premenovať {name}?",
     "folderWithSel": "Nový priečinok s výberom",
     "onlyHere": "To ide len so súbormi z tohto priečinka",
     "goIn": {
@@ -3996,6 +3997,18 @@
     },
     "oneFailed": "{name} sa nepodarilo nahrať: {error}"
   },
+  "usedby": {
+    "head": "Používa",
+    "container": "Kontajner {name}, ako {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 ďalší",
+      "few": "{n} ďalšie",
+      "many": "{n} ďalšieho",
+      "other": "{n} ďalších"
+    },
+    "moveAnyway": "Napriek tomu presunúť {what}?"
+  },
   "viewer": {
     "title": "Zobraziť",
     "quickview": "Náhľad v druhom okne",
@@ -4032,9 +4045,7 @@
       "prevTrack": "Predchádzajúca skladba",
       "nextTrack": "Ďalšia skladba",
       "cantPlay": "Tento súbor prehliadač bohužiaľ nevie prehrať. Stiahnutie však funguje vždy.",
-      "noPlay": "Toto video sa tu bohužiaľ nedá prehrať.",
-      "noPlayOpen": "Váš prehrávač videa ho však otvorí.",
-      "noPlayDownload": "Stiahnite si ho a otvorte v prehrávači videa."
+      "noPlay": "Toto video sa tu bohužiaľ nedá prehrať."
     },
     "langs": {
       "de": "Nemčina",

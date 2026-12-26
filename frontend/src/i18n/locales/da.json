@@ -2553,6 +2553,7 @@
     "create": "Opret",
     "rename": "Omdøb",
     "taken": "Det navn findes allerede her",
+    "renameAnyway": "Omdøb {name} alligevel?",
     "folderWithSel": "Ny mappe med det valgte",
     "onlyHere": "Det virker kun med filer fra denne mappe",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "{name} kunne ikke uploades: {error}"
   },
+  "usedby": {
+    "head": "I brug af",
+    "container": "Container {name}, som {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 mere",
+      "other": "{n} mere"
+    },
+    "moveAnyway": "Flyt {what} alligevel?"
+  },
   "viewer": {
     "title": "Vis",
     "quickview": "Forhåndsvisning i det andet panel",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Forrige nummer",
       "nextTrack": "Næste nummer",
       "cantPlay": "Desværre kan browseren ikke afspille denne fil. Men download virker altid.",
-      "noPlay": "Desværre kan denne video ikke afspilles her.",
-      "noPlayOpen": "Din videoafspiller kan dog åbne den.",
-      "noPlayDownload": "Download den, og åbn den i din videoafspiller."
+      "noPlay": "Desværre kan denne video ikke afspilles her."
     },
     "langs": {
       "de": "Tysk",

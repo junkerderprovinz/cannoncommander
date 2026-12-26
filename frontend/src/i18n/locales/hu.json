@@ -2553,6 +2553,7 @@
     "create": "Létrehozás",
     "rename": "Átnevezés",
     "taken": "Ez a név itt már foglalt",
+    "renameAnyway": "Mégis átnevezed ezt: {name}?",
     "folderWithSel": "Új mappa a kijelöltekkel",
     "onlyHere": "Ez csak az ebben a mappában lévő fájlokkal működik",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "{name} feltöltése nem sikerült: {error}"
   },
+  "usedby": {
+    "head": "Használja",
+    "container": "{name} konténer, mint {at}",
+    "vm": "{name} VM, {at}",
+    "more": {
+      "one": "még 1",
+      "other": "még {n}"
+    },
+    "moveAnyway": "Mégis áthelyezed ezt: {what}?"
+  },
   "viewer": {
     "title": "Megtekintés",
     "quickview": "Előnézet a másik ablakban",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Előző szám",
       "nextTrack": "Következő szám",
       "cantPlay": "Ezt a fájlt a böngésző sajnos nem tudja lejátszani. A letöltés viszont mindig működik.",
-      "noPlay": "Ezt a videót sajnos itt nem lehet lejátszani.",
-      "noPlayOpen": "A videolejátszód viszont meg tudja nyitni.",
-      "noPlayDownload": "Töltsd le, és nyisd meg a videolejátszódban."
+      "noPlay": "Ezt a videót sajnos itt nem lehet lejátszani."
     },
     "langs": {
       "de": "Német",

@@ -2,9 +2,11 @@
 // The body of a house window: a picture of what will happen above the question, and below it whatever the window
 // asks for. A route window shows where things come from and where they go, and its way fills as the job runs.
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import type { PathUser } from '@/api/usedby';
 import { glyphComponent } from '@/core/glyphs';
 import { dial, moving } from '@/core/motion';
 import { t } from '@/i18n';
+import InUse from '@/features/usedby/InUse.vue';
 import { broke, flier, full as noRoom, seal } from './scenes';
 import './house.css';
 
@@ -24,6 +26,8 @@ const props = withDefaults(defineProps<{
   // A move leaves its source behind, so the source fades while the job runs.
   leaving?: boolean;
   layout?: 'scene' | 'route' | 'name' | 'choice' | 'warn' | 'form';
+  // The containers and VMs that would lose what the window moves, renames or deletes.
+  users?: PathUser[];
   close?: () => void;
 }>(), { phase: 'ask', pct: 0, layout: 'scene' });
 
@@ -89,6 +93,7 @@ onBeforeUnmount(() => clearTimeout(launcher));
     <div class="house-main">
       <h3 class="house-head">{{ head }}</h3>
       <p v-if="sub" class="house-sub">{{ sub }}</p>
+      <InUse v-if="users" :users="users" />
       <slot />
     </div>
   </div>

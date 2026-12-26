@@ -2717,6 +2717,7 @@
     "create": "Ustvari",
     "rename": "Preimenuj",
     "taken": "To ime tukaj že obstaja",
+    "renameAnyway": "Vseeno preimenovati {name}?",
     "folderWithSel": "Nova mapa z izborom",
     "onlyHere": "To gre samo z datotekami iz te mape",
     "goIn": {
@@ -3996,6 +3997,18 @@
     },
     "oneFailed": "{name} ni bilo mogoče naložiti: {error}"
   },
+  "usedby": {
+    "head": "Uporablja",
+    "container": "Vsebnik {name}, kot {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "še {n}",
+      "two": "še {n}",
+      "few": "še {n}",
+      "other": "še {n}"
+    },
+    "moveAnyway": "Vseeno premakniti {what}?"
+  },
   "viewer": {
     "title": "Ogled",
     "quickview": "Predogled v drugem oknu",
@@ -4032,9 +4045,7 @@
       "prevTrack": "Prejšnja skladba",
       "nextTrack": "Naslednja skladba",
       "cantPlay": "Te datoteke brskalnik žal ne more predvajati. Prenos pa vedno deluje.",
-      "noPlay": "Tega videoposnetka tukaj žal ni mogoče predvajati.",
-      "noPlayOpen": "Vaš predvajalnik videa ga lahko odpre.",
-      "noPlayDownload": "Prenesite ga in ga odprite v svojem predvajalniku videa."
+      "noPlay": "Tega videoposnetka tukaj žal ni mogoče predvajati."
     },
     "langs": {
       "de": "Nemščina",

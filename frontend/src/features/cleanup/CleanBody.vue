@@ -56,7 +56,8 @@ const all = (group: string, rows: CleanupFind[]) => rows.every((f) => props.st.p
             <span v-if="f.to" class="cl-to mono"><G n="IconForward" />{{ f.to.split('/').pop() }}</span><Pill>{{ noteOf(gr.id, f) }}</Pill>
           </div>
         </section>
-        <EmptyState v-if="!groups.length" nested :glyph="emptyArt('clean')" :title="t('cleanup.clean')" :hint="t('cleanup.scanned', { objects: plural(st.scan.scanned, 'ui.objects') })" />
+        <!-- How many objects were looked through shows nowhere else, and the list has no card title with an (i) for it. -->
+        <EmptyState v-if="!groups.length" nested :glyph="emptyArt('clean')" :title="t('cleanup.clean')"><p class="glim-empty-hint">{{ t('cleanup.scanned', { objects: plural(st.scan.scanned, 'ui.objects') }) }}</p></EmptyState>
       </template>
     </div>
   </SubCard>

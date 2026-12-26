@@ -12,6 +12,7 @@ import { houseAsk } from '@/ui/house/ask';
 import { scene } from '@/ui/house/scenes';
 import ConnectWin from './ConnectWin.vue';
 import { shownTarget, tileMark, whyNot } from './targets';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const targets = ref<ShareTarget[]>([]);
 const load = async () => {
@@ -59,7 +60,7 @@ function disconnect(x: Row) {
       </ConnectionRow>
     </div>
     <EmptyState v-else nested :glyph="emptyArt('link')" :title="t('share.targets.none')" />
-    <div :class="rows.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="t('share.targets.add')" label-key="IconAdd" @click="connecting = true" /></div>
+    <div v-button-row :class="rows.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="t('share.targets.add')" label-key="IconAdd" @click="connecting = true" /></div>
   </Card>
   <ConnectWin v-if="connecting" :own-gone="ownGone" @added="load" @close="connecting = false" />
 </template>

@@ -2471,6 +2471,7 @@
     "create": "Cipta",
     "rename": "Namakan semula",
     "taken": "Nama ini sudah ada di sini",
+    "renameAnyway": "Namakan semula {name} juga?",
     "folderWithSel": "Folder baharu dengan pilihan",
     "onlyHere": "Ini hanya boleh dengan fail dari folder ini",
     "goIn": {
@@ -3600,6 +3601,15 @@
     },
     "oneFailed": "{name} tidak dapat dimuat naik: {error}"
   },
+  "usedby": {
+    "head": "Digunakan oleh",
+    "container": "Bekas {name}, sebagai {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "other": "{n} lagi"
+    },
+    "moveAnyway": "Alih {what} juga?"
+  },
   "viewer": {
     "title": "Lihat",
     "quickview": "Pratonton dalam panel lain",
@@ -3636,9 +3646,7 @@
       "prevTrack": "Lagu sebelumnya",
       "nextTrack": "Lagu seterusnya",
       "cantPlay": "Maaf, pelayar anda tidak dapat memainkan fail ini. Tetapi memuat turunnya sentiasa boleh.",
-      "noPlay": "Maaf, video ini tidak dapat dimainkan di sini.",
-      "noPlayOpen": "Tetapi pemain video anda boleh membukanya.",
-      "noPlayDownload": "Muat turun dan buka dalam pemain video anda."
+      "noPlay": "Maaf, video ini tidak dapat dimainkan di sini."
     },
     "langs": {
       "de": "Jerman",

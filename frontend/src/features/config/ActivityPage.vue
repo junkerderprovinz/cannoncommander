@@ -10,6 +10,7 @@ import { go } from '@/core/views';
 import { usePanels } from '@/stores/panels';
 import { ago, c } from '@/features/config/shared';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 // The server's event types and their glyphs. A type it adds later shows with its own name and the log glyph.
 const KINDS: Record<string, string> = {
@@ -65,7 +66,7 @@ function open(a: Activity) {
         <SubCard class="a-stat"><span class="glim-num">{{ today }}</span><span>{{ c('activity.today') }}</span></SubCard>
         <SubCard class="a-stat"><span class="glim-num">{{ people }}</span><span>{{ c('activity.people') }}</span></SubCard>
       </div>
-      <div v-if="filtered" class="a-foot"><Button :label="c('activity.reset')" label-key="IconClose" @click="act.who = act.what = null" /></div>
+      <div v-button-row v-if="filtered" class="a-foot"><Button :label="c('activity.reset')" label-key="IconClose" @click="act.who = act.what = null" /></div>
     </Card>
     <Card :title="filtered ? c('activity.filtered') : c('activity.allEntries')">
       <div class="a-actlist">

@@ -15,6 +15,7 @@ import { roleName } from '../roles';
 import GroupWin from '../wins/GroupWin.vue';
 import UserWin from '../wins/UserWin.vue';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const users = ref<User[]>([]), groups = ref<Group[]>([]), shares = ref<Share[]>([]);
 const myName = () => useUser().me.name;
@@ -70,7 +71,7 @@ function removeGroup(g: Group) {
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="emptyArt('people')" :title="c('users.nobody')" />
-    <div :class="users.length ? 'a-foot' : 'glim-empty-foot'"><Button data-uadd :label="c('users.add')" label-key="IconAdd" @click="editUser(null)" /></div>
+    <div v-button-row :class="users.length ? 'a-foot' : 'glim-empty-foot'"><Button data-uadd :label="c('users.add')" label-key="IconAdd" @click="editUser(null)" /></div>
   </Card>
   <Card :title="c('users.groups')">
     <div v-if="groups.length" class="a-rows">
@@ -80,6 +81,6 @@ function removeGroup(g: Group) {
       </ListRow>
     </div>
     <EmptyState v-else nested :glyph="emptyArt('people')" :title="c('users.noGroups')" />
-    <div :class="groups.length ? 'a-foot' : 'glim-empty-foot'"><Button data-gadd :label="c('users.addGroup')" label-key="IconAdd" @click="editGroup(null)" /></div>
+    <div v-button-row :class="groups.length ? 'a-foot' : 'glim-empty-foot'"><Button data-gadd :label="c('users.addGroup')" label-key="IconAdd" @click="editGroup(null)" /></div>
   </Card>
 </template>

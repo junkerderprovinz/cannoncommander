@@ -18,6 +18,7 @@ import { scene } from '@/ui/house/scenes';
 import { rowAction, rowMenu } from '@/ui/kit';
 import SourceWin from '../wins/SourceWin.vue';
 import { emptyArt } from '@/ui/art/empty';
+import { vButtonRow } from '@/ui/buttonRow';
 
 const sources = ref<Source[]>([]);
 const devices = ref<Device[]>([]);
@@ -122,7 +123,7 @@ function remove(s: Source) {
     <FieldRow v-if="restartNeeded" :label="c('sources.restart')" :hint="c('sources.restartTip')">
       <Pill tone="warn">{{ c('sources.restartPill') }}</Pill><Button :label="c('sources.toRestart')" label-key="IconRefresh" @click="go('settings', 'system')" />
     </FieldRow>
-    <div class="a-foot"><Button data-add :label="c('sources.add')" label-key="IconAdd" @click="edit(null)" /></div>
+    <div v-button-row class="a-foot"><Button data-add :label="c('sources.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card v-if="devices.length" :title="c('sources.devices')">
     <div class="a-list">

@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
+import { t } from '@/i18n';
 import { newTab, usePanels } from '@/stores/panels';
 import { registerFileActions } from './actions';
 import Panel from './Panel.vue';
@@ -92,6 +93,19 @@ describe('the tabs of a panel', () => {
     point(document, 'pointerup', 200);
     await nextTick();
     expect(names()).toEqual(['/mnt/a', '/mnt/b', '/mnt/c']);
+    app.unmount();
+  });
+});
+
+describe('an empty list', () => {
+  it('says under a filter that found nothing where it looked', async () => {
+    const F = usePanels();
+    expect(await F.go('/mnt/user/fotos', 0)).toBe(true);
+    Object.assign(F.T(0), { filter: 'urlaub', deep: false });
+    const app = await mountPanel();
+    await vi.waitFor(() => expect(document.querySelector('.glim-empty')).not.toBeNull());
+    expect(document.querySelector('.glim-empty .glim-empty-hint')?.textContent).toBe(t('files.searchedHere'));
+    Object.assign(F.T(0), { filter: '', deep: undefined });
     app.unmount();
   });
 });

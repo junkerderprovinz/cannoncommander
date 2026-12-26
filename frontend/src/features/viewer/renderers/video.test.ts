@@ -141,6 +141,12 @@ describe('a video that does not play here', () => {
     expect(launch).toHaveBeenCalledWith(path);
   });
 
+  it('leaves it to the button what can still be done with the file', async () => {
+    answer({ play: 'none' });
+    await mount();
+    expect(document.querySelector('.glim-empty-hint')).toBeNull();
+  });
+
   it('offers the file for download in the browser', async () => {
     answer({ play: 'none' });
     await mount();

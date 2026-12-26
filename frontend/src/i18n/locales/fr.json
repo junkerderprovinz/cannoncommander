@@ -2635,6 +2635,7 @@
     "create": "Créer",
     "rename": "Renommer",
     "taken": "Ce nom existe déjà ici",
+    "renameAnyway": "Renommer {name} quand même ?",
     "folderWithSel": "Nouveau dossier avec la sélection",
     "onlyHere": "Cela ne fonctionne qu'avec des fichiers de ce dossier",
     "goIn": {
@@ -3864,6 +3865,17 @@
     },
     "oneFailed": "Impossible d'envoyer {name} : {error}"
   },
+  "usedby": {
+    "head": "Utilisé par",
+    "container": "Conteneur {name}, en tant que {at}",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "{n} de plus",
+      "many": "{n} de plus",
+      "other": "{n} de plus"
+    },
+    "moveAnyway": "Déplacer {what} quand même ?"
+  },
   "viewer": {
     "title": "Afficher",
     "quickview": "Aperçu dans l'autre panneau",
@@ -3900,9 +3912,7 @@
       "prevTrack": "Titre précédent",
       "nextTrack": "Titre suivant",
       "cantPlay": "Désolé, le navigateur ne peut pas lire ce fichier. Le téléchargement, lui, fonctionne toujours.",
-      "noPlay": "Désolé, cette vidéo ne peut pas être lue ici.",
-      "noPlayOpen": "Votre lecteur vidéo peut l'ouvrir, lui.",
-      "noPlayDownload": "Téléchargez-la et ouvrez-la dans votre lecteur vidéo."
+      "noPlay": "Désolé, cette vidéo ne peut pas être lue ici."
     },
     "langs": {
       "de": "Allemand",

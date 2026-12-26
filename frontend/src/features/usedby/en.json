@@ -1,0 +1,7 @@
+{
+  "head": "In use by",
+  "container": "Container {name}, as {at}",
+  "vm": "VM {name}, {at}",
+  "more": { "one": "1 more", "other": "{n} more" },
+  "moveAnyway": "Move {what} anyway?"
+}

@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, api, toItem } from '@/api/client';
 import { ops } from '@/api/ops';
+import { usedby } from '@/api/usedby';
 import { action, actions, run } from '@/core/actions';
 import { host } from '@/core/host';
 import { winStack } from '@/core/windows';
@@ -10,11 +11,14 @@ import { endInline, inline, saveInline } from '@/files/inline';
 import { addMessages } from '@/i18n';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
+import usedbyDe from '@/features/usedby/de.json';
+import usedbyEn from '@/features/usedby/en.json';
 import de from './de.json';
 import en from './en.json';
 import setup, { copyName } from './index';
 
 addMessages('names', { de, en });
+addMessages('usedby', { de: usedbyDe, en: usedbyEn });
 
 describe('copyName', () => {
   it('puts the word before the ending', () => {
@@ -41,6 +45,7 @@ describe('Umbenennen', () => {
     files = ['a.txt', 'b.txt'];
     vi.spyOn(api, 'fsList').mockImplementation(async (path) => ({ path, items: [...files.map((n) => file(n)), file('Citizen.Vigilante.2026.German.DTSHD.DL.2160p.UHD.BluRay.DV.HDR.x265-VECTOR', true)], etag: files.join() }));
     vi.spyOn(api, 'fsTree').mockResolvedValue({ path: '/', items: [] });
+    vi.spyOn(usedby, 'of').mockResolvedValue({});
     winStack.splice(0);
     endInline();
     setup();
@@ -107,6 +112,64 @@ describe('Umbenennen', () => {
     run('rename');
     await saveInline('a/b.txt');
     expect(inline).toMatchObject({ panel: 0, name: 'b.txt', error: 'Ein Name darf kein / enthalten' });
+  });
+
+  describe('of an entry a container uses', () => {
+    const plex = { kind: 'container' as const, name: 'plex', state: 'running', at: '/config', holds: true };
+    const start = () => {
+      vi.spyOn(usedby, 'of').mockResolvedValue({ '/home/jdp/b.txt': [plex] });
+      const renamed = vi.spyOn(ops, 'rename').mockResolvedValue({ path: '/home/jdp/c.txt' });
+      row(cursorOn('b.txt'));
+      run('rename');
+      return { renamed, saved: saveInline('c.txt') };
+    };
+
+    it('asks once first and names who uses it', async () => {
+      const { renamed, saved } = start();
+      await vi.waitFor(() => expect(winStack).toHaveLength(1));
+      expect(winStack[0]!.props).toMatchObject({ head: 'b.txt trotzdem umbenennen?', users: [plex] });
+      expect(winStack[0]!.foot.map((f) => f.label)).toEqual(['Abbrechen', 'Umbenennen']);
+      expect(renamed).not.toHaveBeenCalled();
+      winStack[0]!.close();
+      await saved;
+    });
+
+    it('keeps its name when the question is put away', async () => {
+      const { renamed, saved } = start();
+      await vi.waitFor(() => expect(winStack).toHaveLength(1));
+      winStack[0]!.close();
+      await saved;
+      expect(renamed).not.toHaveBeenCalled();
+      expect(inline.panel).toBe(-1);
+    });
+
+    it('renames it once that is confirmed', async () => {
+      const { renamed, saved } = start();
+      await vi.waitFor(() => expect(winStack).toHaveLength(1));
+      winStack[0]!.foot.find((f) => f.primary)!.run!(document.body);
+      winStack[0]!.close();
+      await saved;
+      expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
+    });
+  });
+
+  it('renames a file inside a folder a container uses without asking', async () => {
+    vi.spyOn(usedby, 'of').mockResolvedValue({ '/home/jdp/b.txt': [{ kind: 'container', name: 'plex', at: '/movies/b.txt' }] });
+    const renamed = vi.spyOn(ops, 'rename').mockResolvedValue({ path: '/home/jdp/c.txt' });
+    row(cursorOn('b.txt'));
+    run('rename');
+    await saveInline('c.txt');
+    expect(winStack).toHaveLength(0);
+    expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
+  });
+
+  it('renames an entry nothing uses without asking', async () => {
+    const renamed = vi.spyOn(ops, 'rename').mockResolvedValue({ path: '/home/jdp/c.txt' });
+    row(cursorOn('b.txt'));
+    run('rename');
+    await saveInline('c.txt');
+    expect(winStack).toHaveLength(0);
+    expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
   });
 
   it('keeps a renamed entry selected where the sorting puts it', async () => {

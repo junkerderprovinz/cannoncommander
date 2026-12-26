@@ -2553,6 +2553,7 @@
     "create": "Sortu",
     "rename": "Aldatu izena",
     "taken": "Izen hori badago jada hemen",
+    "renameAnyway": "{name} izena aldatu hala ere?",
     "folderWithSel": "Karpeta berria hautapenarekin",
     "onlyHere": "Hau karpeta honetako fitxategiekin bakarrik dabil",
     "goIn": {
@@ -3732,6 +3733,16 @@
     },
     "oneFailed": "Ezin izan da {name} igo: {error}"
   },
+  "usedby": {
+    "head": "Hauek erabiltzen dute",
+    "container": "{name} edukiontzia, {at} gisa",
+    "vm": "VM {name}, {at}",
+    "more": {
+      "one": "1 gehiago",
+      "other": "{n} gehiago"
+    },
+    "moveAnyway": "{what} mugitu hala ere?"
+  },
   "viewer": {
     "title": "Ikusi",
     "quickview": "Aurrebista beste panelean",
@@ -3768,9 +3779,7 @@
       "prevTrack": "Aurreko pista",
       "nextTrack": "Hurrengo pista",
       "cantPlay": "Barkatu, nabigatzaileak ezin du fitxategi hau erreproduzitu. Deskargatzeak beti funtzionatzen du, ordea.",
-      "noPlay": "Barkatu, bideo hau ezin da hemen erreproduzitu.",
-      "noPlayOpen": "Zure bideo-erreproduzitzaileak ireki dezake, ordea.",
-      "noPlayDownload": "Deskargatu eta ireki zure bideo-erreproduzitzailean."
+      "noPlay": "Barkatu, bideo hau ezin da hemen erreproduzitu."
     },
     "langs": {
       "de": "Alemana",
