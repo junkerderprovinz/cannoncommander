@@ -37,6 +37,9 @@ export function providerName(id: string) {
   return !e ? id : e.word ? c(`remotes.p.${id}`) : e.name;
 }
 
+// The three tiles a new remote starts from: a cloud, object storage, or a server with what is built on one.
+export type AddKind = 'cloud' | 'storage' | 'protocol';
+
 // "SMB / Windows share" becomes the tile's name and a word its search finds.
 export function nameAndKind(label: string): { name: string; sub?: string } {
   const at = label.indexOf(' / ');

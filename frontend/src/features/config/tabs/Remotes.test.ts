@@ -214,8 +214,39 @@ describe('the list of remotes', () => {
   });
 });
 
+describe('adding', () => {
+  const addCard = () => document.querySelector<HTMLElement>(`[data-glim="Card"][data-glim-title="${en.remotes.add}"]`)!;
+  const tiles = () => [...addCard().querySelectorAll<HTMLButtonElement>('.glim-choice')];
+  const windowTitles = () => [...document.querySelectorAll('[data-glim-title]')].map((w) => w.getAttribute('data-glim-title'));
+
+  it('offers a cloud, object storage and a server as tiles with their pictures, above the remotes', async () => {
+    await open();
+    expect(tiles().map((b) => b.querySelector('.glim-choice-title')?.textContent)).toEqual([en.remotes.cloudTile, en.remotes.g.storage, en.remotes.serverTile]);
+    expect(tiles().map((b) => b.querySelector('.glim-choice-sub')?.textContent)).toEqual([en.remotes.cloudSub, en.remotes.storageSub, en.remotes.serverSub]);
+    expect(tiles().every((b) => b.querySelector('.glim-choice-art svg'))).toBe(true);
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-glim="Card"]')].map((c) => c.dataset.glimTitle);
+    expect(cards.slice(0, 2)).toEqual([en.remotes.add, en.remotes.title]);
+  });
+
+  it('opens the products of the picked tile only, under its own title', async () => {
+    await open();
+    await click(tiles()[2]!);
+    expect(windowTitles()).toContain(en.remotes.addServer);
+    const shown = [...document.querySelectorAll('.glim-provider-pick .glim-readme-btn-name')].map((b) => b.textContent?.trim());
+    expect(shown).toContain(en.remotes.p.alias);
+    expect(shown).not.toContain('Nextcloud');
+  });
+
+  it('leaves out the card of the remotes while there is none', async () => {
+    remotes = [];
+    await open();
+    expect(document.querySelector(`[data-glim="Card"][data-glim-title="${en.remotes.title}"]`)).toBeNull();
+    expect(tiles()).toHaveLength(3);
+  });
+});
+
 describe('without rclone', () => {
-  const card = () => document.querySelector<HTMLElement>(`[data-glim="Card"][data-glim-title="${en.remotes.title}"]`)!;
+  const card = () => document.querySelector<HTMLElement>(`[data-glim="Card"][data-glim-title="${en.remotes.add}"]`)!;
 
   it('explains at the card title how rclone comes to this server', async () => {
     remotes = [];
@@ -223,6 +254,7 @@ describe('without rclone', () => {
     await open();
     expect(card().textContent).toContain(en.remotes.noRclone);
     expect(card().querySelector('.glim-info-icon')?.getAttribute('aria-label')).toBe(en.remotes.noRcloneHint);
+    expect(card().querySelector('.glim-choice')).toBeNull();
   });
 
   it('keeps the card title plain while rclone is there', async () => {

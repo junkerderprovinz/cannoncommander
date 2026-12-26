@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
+import { glyphBoth } from '@/core/glyphs';
 import { addMessages } from '@/i18n';
 import de from '../de.json';
 import { takeArrivedFromUrl } from '../arrived';
@@ -107,6 +108,13 @@ describe('the account and security tab', () => {
     } finally {
       Object.assign(config, { on: true, paused: false });
     }
+  });
+
+  it('gives the passkey button the passkey glyph', async () => {
+    await mount();
+    const want = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    want.innerHTML = glyphBoth('IconPasskey').svg;
+    expect(ways()[1]?.querySelector('svg')?.innerHTML).toBe(want.innerHTML);
   });
 
   it('sends an account from a sign-in service there for its password and greys two-factor and passkeys', async () => {
