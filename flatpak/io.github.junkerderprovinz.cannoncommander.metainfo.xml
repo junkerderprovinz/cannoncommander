@@ -80,6 +80,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.6.4" date="2026-12-26">
+      <description>
+        <p>Before you move, rename or delete a folder, CannonCommander tells you which containers and VMs use it.</p>
+      </description>
+      <url type="details">https://github.com/junkerderprovinz/cannoncommander/releases/tag/v1.6.4</url>
+    </release>
     <release version="1.6.3" date="2026-12-24">
       <description>
         <p>CannonCommander 1.6.3 closes a security hole, so please update soon.</p>

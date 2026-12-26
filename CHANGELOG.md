@@ -4,6 +4,32 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.6.4 (2026-12-26)
+
+Before you move, rename or delete a folder, CannonCommander tells you which containers and VMs use it.
+
+## ✨ Added
+
+- **You see who uses a folder before you change it.** If CannonCommander can reach the Docker engine or libvirt, as on Unraid, the move, rename and delete windows list the containers and VMs that use the selection and the path each one sees it under. When one of them holds the whole path, you're asked before anything happens.
+- **A new remote starts from a tile.** Settings › Remotes opens with three tiles: Cloud, Object storage and Server. Each one opens the picker with only its own kind, and your remotes are listed below once you have one.
+
+## 🎨 Design
+
+- **The sign-in card has a button for each way in.** Account & security starts with an empty card holding buttons for the password, two-factor and passkeys. The passkey button shows a passkey picture.
+- **Settings use more of a wide screen.** The pages grow up to 1100 pixels wide.
+- **Notices sit where they belong.** An rclone error shows as a red notice. The note about a missing rclone moves into the (i) of the Remotes card.
+- **Card buttons stay on one line while they fit.**
+
+## ⚡ Improved
+
+- **Fresh libraries.** GlimStone 5.4.0 and ParleyPort 1.6.4.
+
+## 🐛 Fixed
+
+- **The copy window doesn't flash behind a question.** A conflict, link or parity question closed before the copy appeared, so the copy window flashed up in between. A confirmed second press also jumped back to its first label while the answer was still on its way.
+- **Cancelling the password question just ends the change.** You no longer get a warning for it.
+- **Signing in is safer.** After you sign out other sessions, change your password or switch two-factor, the next sensitive change asks for your password again. A second reset code no longer cancels the first one. Wrong reset codes only hold back the address they come from, so a stranger can't block your own reset.
+
 ## v1.6.3 (2026-12-24)
 
 CannonCommander 1.6.3 closes a security hole, so please update soon.
