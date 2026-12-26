@@ -11,7 +11,7 @@ import { signIn } from './kit';
 import './texts';
 
 // Codes of CannonCommander's own beside the kit's, and those a browser answers with.
-export const ERROR_CODES = [...SIGN_IN_ERRORS, 'offline', 'cancelled', 'othersSignIn', 'passwordsOff', 'ownBlock', 'noSignIn'] as const;
+export const ERROR_CODES = [...SIGN_IN_ERRORS, 'offline', 'cancelled', 'othersSignIn', 'passwordsOff', 'ownBlock', 'noSignIn', 'passkeyExists'] as const;
 export const ARRIVED_CODES = [...SIGN_IN_REDIRECTS, 'notAdmitted'] as const;
 
 const s = (key: string) => t('signin.' + key);
@@ -64,7 +64,7 @@ export function reauthText(): SignInReauthText {
   return {
     title: s('reauth.head'), text: s('reauth.sub'), password: s('password'), confirm: s('reauth.confirm'),
     cancel: t('core.cancel'), close: t('core.close'), ...eyeWords(),
-    wrong: s('errors.wrongPassword'), off: s('errors.confirmOff'), failed: s('failed'),
+    wrong: s('errors.wrongPassword'), off: s('errors.confirmOff'), failed: s('failed'), throttled: s('arrived.throttled'),
   };
 }
 
@@ -97,8 +97,8 @@ export function tileText(): SignInTileText {
       title: tile('twoFactor.title'), hint: tile('twoFactor.hint'), state: tile('twoFactor.state'), on: tile('twoFactor.on'),
       none: tile('twoFactor.none'), setUp: tile('twoFactor.setUp'), codesLeft: tile('twoFactor.codes'),
       codesLeftValue: counted('twoFactor.codesLeft'), newCodes: tile('twoFactor.newCodes'), turnOff: tile('twoFactor.turnOff'),
-      setupTitle: tile('twoFactor.setupTitle'), scan: tile('twoFactor.scan'), qr: tile('twoFactor.qr'), key: tile('twoFactor.key'),
-      code: tile('twoFactor.code'), confirm: tile('twoFactor.turnOn'), sixDigits: tile('twoFactor.sixDigits'),
+      setupTitle: tile('twoFactor.setupTitle'), qr: tile('twoFactor.qr'), key: tile('twoFactor.key'),
+      code: tile('twoFactor.code'), offCode: tile('twoFactor.offCode'), confirm: tile('twoFactor.turnOn'), sixDigits: tile('twoFactor.sixDigits'),
       codesTitle: tile('twoFactor.codes'), codesText: tile('twoFactor.codesText'), copyCodes: tile('twoFactor.copyCodes'),
       codesSaved: tile('twoFactor.codesSaved'), turnedOn: tile('twoFactor.turnedOn'), newCodesReady: tile('twoFactor.newCodesReady'),
       offTitle: tile('twoFactor.offTitle'), offText: tile('twoFactor.offText'), offConfirm: tile('twoFactor.turnOff'),

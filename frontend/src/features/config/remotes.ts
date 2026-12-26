@@ -37,7 +37,7 @@ export function providerName(id: string) {
   return !e ? id : e.word ? c(`remotes.p.${id}`) : e.name;
 }
 
-// "SMB / Windows share" becomes the tile's name and its second line.
+// "SMB / Windows share" becomes the tile's name and a word its search finds.
 export function nameAndKind(label: string): { name: string; sub?: string } {
   const at = label.indexOf(' / ');
   return at < 0 ? { name: label } : { name: label.slice(0, at), sub: label.slice(at + 3) };
@@ -67,7 +67,7 @@ export function providerPicker(offered: readonly Pick<Provider, 'id' | 'backend'
     own: (e) => {
       const { name, sub } = e.word ? nameAndKind(c(`remotes.p.${e.id}`)) : { name: e.name, sub: undefined };
       const why = providerHint(e.id), behind = e.group === 'protocol' || e.group === 'layered';
-      return { label: name, sub, terms: [backends.get(e.id)!], hint: behind ? why : undefined, tip: behind ? undefined : why };
+      return { label: name, terms: [backends.get(e.id)!, ...(sub ? [sub] : [])], hint: behind ? why : undefined, tip: behind ? undefined : why };
     },
   });
 }

@@ -7,6 +7,7 @@ import { type Prefs, prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import type { FootButton, WinEntry } from '@/core/windows';
 import { plural, serverText, t } from '@/i18n';
+import { ReauthCancelled } from '@/signin/kit';
 import { shake } from '@/ui/kit';
 
 export const c = (key: string, params?: Record<string, string | number>) => t('config.' + key, params);
@@ -50,7 +51,7 @@ export const refusal = (e: unknown) => (e instanceof ApiError ? e.message : c('n
 // A save the server may refuse. On a refusal the server's reason or a plain note shows and the field shakes, and the
 // window stays for another try, so the caller only goes on with a result.
 export const attempt = <T>(p: Promise<T>, el?: Element | null, words = translated) => p.then((value) => ({ value }), (e: unknown) => {
-  fail(words(e), el);
+  if (!(e instanceof ReauthCancelled)) fail(words(e), el);
   return null;
 });
 

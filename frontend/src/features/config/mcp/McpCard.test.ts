@@ -5,6 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { restoreNotices } from '@glimstone/core';
 import { createApp, h, nextTick } from 'vue';
 import WindowHost from '@/core/WindowHost.vue';
+import { toasts } from '@/core/toast';
 import { winStack } from '@/core/windows';
 import { addMessages } from '@/i18n';
 import { reauthClient } from '@/signin/kit';
@@ -146,6 +147,18 @@ describe('the MCP server card', () => {
     const made = { method: 'POST', path: '/mcp/keys', body: { label: 'Cursor', client: 'cursor', canWrite: false } };
     expect(sent).toEqual([made, { method: 'POST', path: '/api/signin/v1/me/confirm', body: { password: 'geheim' } }, made]);
     expect(document.body.innerHTML).toContain('ccmcp_fresh');
+  });
+
+  it('keeps the window quiet when the password question is cancelled', async () => {
+    await mount();
+    await click(q('#mcp-choose'));
+    await click(q('[data-client="cursor"] button'));
+    toasts.splice(0);
+    await click(q('#mcp-make'));
+    await click([...passwordWin()!.querySelectorAll('button')].find((b) => b.textContent?.includes('Abbrechen'))!);
+    expect(passwordWin()).toBeNull();
+    expect(toasts.map((x) => x.text)).toEqual([]);
+    expect(q('#mcp-make')).not.toBeNull();
   });
 
   it('picks a client and reads a key\'s log in tool windows', async () => {

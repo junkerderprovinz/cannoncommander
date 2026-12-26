@@ -122,14 +122,15 @@ describe('the provider picker', () => {
     }
   });
 
-  it('says the names that are words in the reader language, with a kind as the second line, and keeps a brand as it is', () => {
+  it('says the names that are words in the reader language, finds a tile by its kind, and keeps a brand as it is', () => {
     expect(providerName('s3')).toBe('Custom S3');
     expect(providerName('nextcloud')).toBe('Nextcloud');
     setLanguage('de');
     try {
       expect(providerName('crypt')).toBe('Verschlüsselt');
       const [smb, crypt] = pick('smb', 'crypt').items;
-      expect([smb!.label, smb!.sub]).toEqual(['SMB', 'Windows-Freigabe']);
+      expect(smb!.label).toBe('SMB');
+      expect(smb!.terms).toContain('Windows-Freigabe');
       expect(crypt!.label).toBe('Verschlüsselt');
       expect(crypt!.terms).toContain('Encrypted');
     } finally {

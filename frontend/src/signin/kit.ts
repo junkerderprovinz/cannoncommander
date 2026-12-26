@@ -47,14 +47,13 @@ function shareQuestion(kit: SignInReauth) {
 
   let pending: Promise<boolean> | null = null;
   const ask = (): Promise<boolean> => {
-    if (listeners.size === 0) return Promise.resolve(false);
     pending ??= new Promise<boolean>((resolve) => {
       waiting = resolve;
       update({ asking: true, password: '', error: null });
     }).finally(() => (pending = null));
     return pending;
   };
-  return { reauth, ask };
+  return { reauth, ask, canAsk: () => listeners.size > 0 };
 }
 
 const question = shareQuestion(signIn.reauth);
@@ -63,12 +62,16 @@ export const reauthClient = { ...signIn, reauth: question.reauth };
 
 const wantsPassword = (e: unknown) => e instanceof ApiError && e.problem?.code === 'signInAgain' && e.problem.params?.askPassword === true;
 
+// The person closed the password question, so the change ends without a word.
+export class ReauthCancelled extends Error {}
+
 // Runs a change of CannonCommander's API, and once more after the password when it wants a fresh sign-in.
 export async function withPassword<T>(change: () => Promise<T>): Promise<T> {
   try {
     return await change();
   } catch (e) {
-    if (!wantsPassword(e) || !(await question.ask())) throw e;
+    if (!wantsPassword(e) || !question.canAsk()) throw e;
+    if (!(await question.ask())) throw new ReauthCancelled();
     return change();
   }
 }

@@ -6,7 +6,7 @@ import { onMounted, ref } from 'vue';
 import { ApiError } from '@/api/client';
 import { cancelBtn, type WinEntry } from '@/core/windows';
 import { c, fail, stepFoot } from '@/features/config/shared';
-import { withPassword } from '@/signin/kit';
+import { ReauthCancelled, withPassword } from '@/signin/kit';
 import HouseBody from '@/ui/house/HouseBody.vue';
 import { copyWords } from '@/ui/kit';
 
@@ -23,6 +23,7 @@ async function go() {
   try {
     key = await withPassword(props.run);
   } catch (e) {
+    if (e instanceof ReauthCancelled) return;
     return fail(e instanceof ApiError ? e.message : c('notSaved'));
   }
   if (!key) {

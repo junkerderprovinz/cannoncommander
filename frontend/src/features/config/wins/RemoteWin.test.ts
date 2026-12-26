@@ -118,8 +118,14 @@ describe('the window that adds a remote', () => {
     expect(search().placeholder).toBe('Search providers');
     expect(eyebrows()).toEqual(['Clouds', 'Object storage', 'Servers and protocols', 'On another remote', 'Other rclone backends: 1']);
     expect(tiles()).toEqual(['Nextcloud', 'MinIO', 'Custom S3', 'SMB', 'WebDAV', 'Encrypted', 'quatrix']);
-    expect(tile('SMB').querySelector('.glim-readme-btn-sub')?.textContent).toBe('Windows share');
+    expect(tile('SMB').querySelector('.glim-readme-btn-sub')).toBeNull();
     expect(footLabels()).toEqual(['Close']);
+  });
+
+  it('finds a product by what kind of thing it is', async () => {
+    await open();
+    await type(search(), 'Windows share');
+    expect(tiles()).toEqual(['SMB']);
   });
 
   it('finds a product by rclone\'s name for it and says which tiles take the rest when nothing matches', async () => {
