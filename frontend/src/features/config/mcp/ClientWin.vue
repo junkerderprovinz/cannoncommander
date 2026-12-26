@@ -8,7 +8,7 @@ import { ApiError } from '@/api/client';
 import { mcp, type McpKeys, type McpOAuth, type McpSecret } from '@/api/mcp';
 import { closeBtn, type WinEntry } from '@/core/windows';
 import { c, fail, stepFoot } from '@/features/config/shared';
-import { withPassword } from '@/signin/kit';
+import { ReauthCancelled, withPassword } from '@/signin/kit';
 import { copyText, copyWords, segItems } from '@/ui/kit';
 import HouseBody from '@/ui/house/HouseBody.vue';
 import ClientMark from './ClientMark.vue';
@@ -55,6 +55,7 @@ async function make() {
   try {
     got = await withPassword(() => mcp.create(name, other ? '' : props.client.id, write.value));
   } catch (e) {
+    if (e instanceof ReauthCancelled) return;
     return fail(e instanceof ApiError ? e.message : c('notSaved'), nameField.value?.input);
   }
   created.value = { key: got.key, id: got.item.id };

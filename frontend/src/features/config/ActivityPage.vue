@@ -21,7 +21,7 @@ const KINDS: Record<string, string> = {
   accessCreate: 'IconShieldOn', accessUpdate: 'IconShieldOn', accessDelete: 'IconShieldOn',
   quotaCreate: 'IconSliders', quotaUpdate: 'IconSliders', quotaDelete: 'IconSliders',
   login: 'IconSignIn', logout: 'IconSignOut', signup: 'IconSignIn',
-  passkeyRegister: 'IconKey', passkeyDelete: 'IconKey', tokenCreate: 'IconKey', tokenDelete: 'IconKey',
+  passkeyRegister: 'IconPasskey', passkeyDelete: 'IconPasskey', tokenCreate: 'IconKey', tokenDelete: 'IconKey',
   terminalOpen: 'IconCode', terminalClose: 'IconCode', folderCreate: 'IconFolderAdd', trash: 'IconTrashFiles', restore: 'IconRestore',
 };
 const all = ref<Activity[]>([]), users = ref<User[]>([]);

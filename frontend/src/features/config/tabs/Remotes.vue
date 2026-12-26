@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { segItems } from '@/ui/kit';
-import { Button, Card, ConnectionRow, EmptyState, FieldRow, Pill, Selector, Toggle, type ConnectionAction, type ConnectionTest } from '@glimstone/vue';
+import { Card, ConnectionRow, EmptyState, FieldRow, Pill, Selector, Toggle, type ConnectionAction, type ConnectionTest } from '@glimstone/vue';
 import { computed, onMounted, reactive, ref, shallowRef } from 'vue';
 import { admin, type AppSettings, type Provider, type Rclone, type Remote, type RemoteTest, type Tool } from '@/api/admin';
 import { glyphComponent } from '@/core/glyphs';
@@ -10,10 +10,10 @@ import { t } from '@/i18n';
 import { houseAsk } from '@/ui/house/ask';
 import { scene } from '@/ui/house/scenes';
 import { reloadRemotes, remoteError } from '@/features/remotes/store';
-import { loadCatalog, markOf, remoteKind, testVerdict } from '../remotes';
+import { EMPTY_ART } from '@glimstone/core';
+import { type AddKind, loadCatalog, markOf, remoteKind, testVerdict } from '../remotes';
 import RemoteWin from '../wins/RemoteWin.vue';
 import { emptyArt } from '@/ui/art/empty';
-import { vButtonRow } from '@/ui/buttonRow';
 
 type Mounting = AppSettings['remotes'];
 const remotes = ref<Remote[]>([]);
@@ -68,9 +68,14 @@ const actionsOf = (r: Remote): ConnectionAction[] => [{
   busy: switching[r.name], onClick: () => { void mount(r); },
 }];
 
-// The remote in the window, null for a new one.
-const editing = shallowRef<{ remote: Remote | null } | null>(null);
-const edit = (r: Remote | null) => { editing.value = { remote: r }; };
+// The remote in the window, null for a new one, which starts from the kind its tile picked.
+const editing = shallowRef<{ remote: Remote | null; kind?: AddKind } | null>(null);
+const edit = (r: Remote | null, kind?: AddKind) => { editing.value = { remote: r, kind }; };
+const KINDS = computed(() => [
+  { kind: 'cloud' as const, art: EMPTY_ART['empty-cloud'], title: c('remotes.cloudTile'), sub: c('remotes.cloudSub') },
+  { kind: 'storage' as const, art: EMPTY_ART['empty-storage'], title: c('remotes.g.storage'), sub: c('remotes.storageSub') },
+  { kind: 'protocol' as const, art: EMPTY_ART['empty-protocol'], title: c('remotes.serverTile'), sub: c('remotes.serverSub') },
+]);
 function saved() {
   void load();
   void reloadRemotes();
@@ -91,8 +96,17 @@ function remove(r: Remote) {
 </script>
 
 <template>
-  <Card :title="c('remotes.title')" :hint="rclone && !rclone.installed ? c('remotes.noRcloneHint') : undefined">
-    <div v-if="remotes.length" class="a-conns">
+  <Card :title="c('remotes.add')" :hint="rclone && !rclone.installed ? c('remotes.noRcloneHint') : undefined">
+    <EmptyState v-if="rclone && !rclone.installed" nested :glyph="emptyArt('cloud')" :title="c('remotes.noRclone')" />
+    <div v-else class="glim-choice-grid">
+      <button v-for="k in KINDS" :key="k.kind" type="button" class="glim-choice glim-choice--stacked" :data-add="k.kind" @click="edit(null, k.kind)">
+        <span class="glim-choice-art" v-html="k.art" />
+        <span><span class="glim-choice-title">{{ k.title }}</span><span class="glim-choice-sub">{{ k.sub }}</span></span>
+      </button>
+    </div>
+  </Card>
+  <Card v-if="remotes.length" :title="c('remotes.title')">
+    <div class="a-conns">
       <ConnectionRow v-for="r in remotes" :key="r.name" :name="r.name" :mark="markFor(r)" :status="remoteKind(r, providers)" :test="tests[r.name]"
         :text="rowText" :actions="actionsOf(r)" @test="test(r)" @edit="edit(r)" @remove="remove(r)">
         <template #badges>
@@ -103,9 +117,6 @@ function remove(r: Remote) {
         <p class="a-conn-path mono">{{ r.mount }}</p>
       </ConnectionRow>
     </div>
-    <EmptyState v-else-if="rclone && !rclone.installed" nested :glyph="emptyArt('cloud')" :title="c('remotes.noRclone')" />
-    <EmptyState v-else nested :glyph="emptyArt('cloud')" :title="c('remotes.none')" />
-    <div v-button-row :class="remotes.length ? 'a-foot' : 'glim-empty-foot'"><Button data-add :label="c('remotes.add')" label-key="IconAdd" @click="edit(null)" /></div>
   </Card>
   <Card :title="c('remotes.mounting')">
     <FieldRow label="rclone" :hint="c('remotes.rcloneTip')"><Pill class="mono">{{ rcloneTool ? toolLine(rcloneTool) : '' }}</Pill></FieldRow>
@@ -113,5 +124,5 @@ function remove(r: Remote) {
     <FieldRow :label="c('remotes.cache')" :hint="c('remotes.cacheTip')"><Selector v-model="cache" :items="segItems([['off', c('remotes.cacheOff')], ['writes', c('remotes.cacheWrites')], ['full', c('remotes.cacheFull')]])" size="sm" activation="manual" inline button-height /></FieldRow>
     <FieldRow v-if="cache !== 'off'" :label="c('remotes.atMost')" :hint="c('remotes.atMostTip')"><Selector v-model="cacheSize" :items="segItems([[10, '10 GB'], [50, '50 GB'], [200, '200 GB']])" size="sm" activation="manual" inline button-height /></FieldRow>
   </Card>
-  <RemoteWin v-if="editing" :remote="editing.remote" :all="remotes" @saved="saved" @close="editing = null" />
+  <RemoteWin v-if="editing" :remote="editing.remote" :kind="editing.kind" :all="remotes" @saved="saved" @close="editing = null" />
 </template>

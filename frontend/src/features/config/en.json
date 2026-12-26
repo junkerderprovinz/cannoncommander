@@ -88,7 +88,7 @@
   },
   "remotes": {
     "rcloneTip": "Mounts the remotes. The program comes with the container.",
-    "title": "Remotes", "add": "Add a remote", "edit": "Edit remote", "remove": "Remove remote", "removeAsk": "Remove {name}?", "none": "No remote yet", "noRclone": "rclone is missing here",
+    "title": "Remotes", "add": "Add a remote", "cloudTile": "Cloud", "cloudSub": "Nextcloud, Google Drive and many more", "storageSub": "S3, MinIO or Garage", "serverTile": "Server", "serverSub": "SFTP, SMB or WebDAV", "addCloud": "Connect a cloud", "addBucket": "Connect object storage", "addServer": "Connect a server or share", "edit": "Edit remote", "remove": "Remove remote", "removeAsk": "Remove {name}?", "noRclone": "rclone is missing here",
     "noRcloneHint": "CannonCommander mounts remotes with rclone, which comes with the container. Install rclone on this server and start CannonCommander again.",
     "removeText1": "{name} is unmounted and forgotten, along with its credentials.", "removeText2": "The files at {type} stay where they are.", "mount": "Mount",
     "unmount": "Unmount", "mounted": "{name} is mounted", "unmounted": "{name} is unmounted", "unmountedPill": "Unmounted", "mounting": "Mounting",

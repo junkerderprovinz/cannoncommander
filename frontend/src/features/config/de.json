@@ -88,7 +88,7 @@
   },
   "remotes": {
     "rcloneTip": "Hängt die Fernziele ein. Das Programm ist im Container dabei.",
-    "title": "Fernziele", "add": "Fernziel hinzufügen", "edit": "Fernziel bearbeiten", "remove": "Fernziel entfernen", "removeAsk": "{name} entfernen?", "none": "Noch kein Fernziel",
+    "title": "Fernziele", "add": "Fernziel hinzufügen", "cloudTile": "Cloud", "cloudSub": "Nextcloud, Google Drive und viele mehr", "storageSub": "S3, MinIO oder Garage", "serverTile": "Server", "serverSub": "SFTP, SMB oder WebDAV", "addCloud": "Cloud verbinden", "addBucket": "Objektspeicher verbinden", "addServer": "Server oder Freigabe verbinden", "edit": "Fernziel bearbeiten", "remove": "Fernziel entfernen", "removeAsk": "{name} entfernen?", 
     "noRclone": "rclone fehlt hier",
     "noRcloneHint": "Fernziele hängt CannonCommander mit rclone ein, das im Container mitkommt. Installiere rclone auf diesem Server und starte CannonCommander danach neu.",
     "removeText1": "{name} wird ausgehängt und vergessen, mit den Zugangsdaten.", "removeText2": "Die Dateien bei {type} bleiben, wo sie sind.",

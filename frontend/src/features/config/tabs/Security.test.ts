@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
+import { glyphBoth } from '@/core/glyphs';
 import { addMessages } from '@/i18n';
 import de from '../de.json';
 import { takeArrivedFromUrl } from '../arrived';
@@ -64,13 +65,20 @@ async function mount() {
 }
 const cards = () => [...document.querySelectorAll<HTMLElement>('[data-signin-card]')].map((c) => c.dataset.signinCard);
 const rows = () => [...document.querySelectorAll<HTMLElement>('[data-signin-card="signIn"] [data-signin-row]')].map((r) => r.dataset.signinRow);
+const ways = () => ['two-factor-set-up', 'passkey-ask-add'].map((hook) => document.querySelector<HTMLButtonElement>(`[data-signin-card="signIn"] [data-signin-tile="${hook}"]`));
 
 describe('the account and security tab', () => {
   it('draws the sign-in tile without the accounts, which the Users tab manages', async () => {
     await mount();
     expect(cards()).toEqual(['signIn', 'sessions', 'tokens', 'services']);
-    expect(rows()).toEqual(['password', 'twoFactor', 'passkeys', 'askPassword']);
+    expect(rows()).toEqual(['password', 'askPassword']);
     expect(asked).not.toContain('GET accounts');
+  });
+
+  it('offers two-factor and a passkey as buttons until they are set up', async () => {
+    await mount();
+    expect(ways().map((b) => b?.textContent?.trim())).toEqual(['Zwei-Faktor einrichten', 'Passkey hinzufügen']);
+    expect(ways().map((b) => b?.disabled)).toEqual([false, false]);
   });
 
   it('asks about the password check inside the sign-in card', async () => {
@@ -102,14 +110,20 @@ describe('the account and security tab', () => {
     }
   });
 
-  it('sends an account from a sign-in service there for its password, two-factor and passkeys', async () => {
+  it('gives the passkey button the passkey glyph', async () => {
+    await mount();
+    const want = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    want.innerHTML = glyphBoth('IconPasskey').svg;
+    expect(ways()[1]?.querySelector('svg')?.innerHTML).toBe(want.innerHTML);
+  });
+
+  it('sends an account from a sign-in service there for its password and greys two-factor and passkeys', async () => {
     const me = GET.me as Record<string, unknown>;
     Object.assign(me, { password: false, via: 'service', service: 'config' });
     try {
       await mount();
       expect(document.querySelector('[data-signin-card="signIn"]')?.textContent).toContain('Du meldest dich über Pocket ID an, deshalb hat dieses Konto hier kein Passwort.');
-      expect(document.querySelector('[data-signin-row="twoFactor"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
-      expect(document.querySelector('[data-signin-row="passkeys"]')?.textContent).toContain('Das läuft über deinen Anmeldedienst');
+      expect(ways().map((b) => b?.disabled)).toEqual([true, true]);
     } finally {
       Object.assign(me, { password: true, via: 'password', service: undefined });
     }

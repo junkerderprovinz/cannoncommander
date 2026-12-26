@@ -14,12 +14,14 @@ import { t } from '@/i18n';
 import { c, fail, refusal } from '@/features/config/shared';
 import { pathField } from '@/ui/picker';
 import { copyWords, shake } from '@/ui/kit';
-import { loadCatalog, nameAndKind, optionLabel, productName, providerHint, providerName, providerPicker, questionLabel, splitOptions, suggestName, testVerdict } from '../remotes';
+import { type AddKind, loadCatalog, nameAndKind, optionLabel, productName, providerHint, providerName, providerPicker, questionLabel, splitOptions, suggestName, testVerdict } from '../remotes';
 import RemoteField from './RemoteField.vue';
 import { emptyArt } from '@/ui/art/empty';
 
-// start opens a new remote straight at the fields of one product.
-const props = defineProps<{ remote: Remote | null; all: Remote[]; start?: string }>();
+const KIND_GROUPS: Record<AddKind, string[]> = { cloud: ['cloud'], storage: ['storage'], protocol: ['protocol', 'layered', 'more'] };
+const KIND_TITLES: Record<AddKind, string> = { cloud: 'remotes.addCloud', storage: 'remotes.addBucket', protocol: 'remotes.addServer' };
+// start opens a new remote straight at the fields of one product, kind offers the groups of one tile on the Remotes tab.
+const props = defineProps<{ remote: Remote | null; all: Remote[]; start?: string; kind?: AddKind }>();
 const emit = defineEmits<{ saved: []; close: [] }>();
 const r = props.remote, isNew = !r;
 const taken = props.all.filter((x) => x !== r).map((x) => x.name);
@@ -53,14 +55,16 @@ const pathWord = computed(() => type.value?.pathHint ?? 'folder');
 
 // The products in the catalog's groups, then the backends without a product, under their rclone names.
 const picker = computed(() => providerPicker(cat.value?.providers ?? []));
+const shown = (group?: string) => !props.kind || KIND_GROUPS[props.kind].includes(group ?? '');
 const groups = computed<PickGroup[]>(() => [
   ...picker.value.groups,
   { id: 'more', title: c('remotes.pickMore', { count: cat.value?.unlisted.length ?? 0 }) },
-]);
+].filter((g) => shown(g.id)));
 const items = computed<PickerItem[]>(() => [
   ...picker.value.items,
   ...(cat.value?.unlisted ?? []).map((b) => ({ id: b, label: b, group: 'more', mark: glyphComponent('IconCloud') })),
-]);
+].filter((i) => shown(i.group)));
+const addTitle = computed(() => c(props.kind ? KIND_TITLES[props.kind] : 'remotes.add'));
 const tileName = (id: string, fallback: string) => (cat.value?.providers.some((x) => x.id === id) ? nameAndKind(providerName(id)).name : fallback);
 // The picker fills in the query itself.
 const pickText = computed<PickerText>(() => ({
@@ -194,8 +198,8 @@ const actions = computed<WindowAction[]>(() => {
 const host = computed(() => (isNew && cat.value ? PickerWindow : Window));
 const hostProps = computed(() => {
   const start = verdict.value || undefined;
-  if (host.value === PickerWindow) return { search: true, title: c('remotes.add'), items: items.value, groups: groups.value, text: pickText.value, actions: actions.value, start };
-  return { title: isNew ? c('remotes.add') : c('remotes.edit'), actions: actions.value, start, text: { cancel: t('core.cancel'), close: t('core.close') }, closeOnBackdrop: !type.value };
+  if (host.value === PickerWindow) return { search: true, title: addTitle.value, items: items.value, groups: groups.value, text: pickText.value, actions: actions.value, start };
+  return { title: isNew ? addTitle.value : c('remotes.edit'), actions: actions.value, start, text: { cancel: t('core.cancel'), close: t('core.close') }, closeOnBackdrop: !type.value };
 });
 
 function nameTyped() {

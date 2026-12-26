@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, call, json } from '@/api/client';
-import { reauthClient, withPassword } from './kit';
+import { ReauthCancelled, reauthClient, withPassword } from './kit';
 import './texts';
 
 const stale = (askPassword: boolean) => new ApiError(403, { type: '', title: 'Forbidden', status: 403, code: 'signInAgain', params: { askPassword } });
@@ -54,7 +54,7 @@ describe('a change that wants a fresh sign-in', () => {
     await question.submit();
     expect(question.state()).toMatchObject({ asking: true, error: 'wrongPassword', refused: 1 });
     question.cancel();
-    await expect(result).rejects.toBe(refusal);
+    await expect(result).rejects.toBeInstanceOf(ReauthCancelled);
     expect(change).toHaveBeenCalledTimes(1);
     stop();
   });
