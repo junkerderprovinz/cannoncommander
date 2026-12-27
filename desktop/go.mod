@@ -10,6 +10,7 @@ replace github.com/junkerderprovinz/cannoncommander/backend => ../backend
 
 require (
 	github.com/bodgit/sevenzip v1.6.5
+	github.com/go-ole/go-ole v1.3.0
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/junkerderprovinz/cannoncommander/backend v0.0.0
 	github.com/wailsapp/wails/v3 v3.1.0
@@ -39,7 +40,6 @@ require (
 	github.com/gen2brain/go-fitz v1.28.3 // indirect
 	github.com/go-errors/errors v1.5.1 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
-	github.com/go-ole/go-ole v1.3.0 // indirect
 	github.com/go-playground/locales v0.14.2 // indirect
 	github.com/go-playground/universal-translator v0.18.2 // indirect
 	github.com/go-playground/validator/v10 v10.30.6 // indirect
