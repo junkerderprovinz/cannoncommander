@@ -1,3 +1,4 @@
-# Documentation site toolchain (MkDocs Material).
-# Pinned to a recent stable line so CI builds the site reproducibly.
+# Material stays below 10, which rewrites the theming system.
 mkdocs-material>=9.5,<10
+# German pages beside the English ones, see plugins.i18n in mkdocs.yml.
+mkdocs-static-i18n>=1.2,<2

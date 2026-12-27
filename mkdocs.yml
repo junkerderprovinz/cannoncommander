@@ -46,9 +46,14 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
+extra_css:
+  # Flag images for the language menu, since Windows shows flag emoji as letter pairs.
+  - assets/flags.css
+
 extra:
   docs_theme:
     accent: "#FCC419"
+    flags: true
     hero:
       claim: Mark the files.
       accent: Press F5.
@@ -60,6 +65,25 @@ extra:
 
 plugins:
   - search
+  # A page has its German text beside it: panels.md and panels.de.md. The same goes for pictures.
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+        - locale: de
+          name: Deutsch
+          site_description: Ein Dateimanager mit zwei Fenstern für Unraid und andere Server im Browser, und als App für Windows, macOS und Linux.
+          nav_translations:
+            Getting started: Loslegen
+            Using it: Bedienung
+            Users and access: Benutzer und Zugriff
+            Integrations: Anbindungen
+            Configuration: Einrichtung
 
 markdown_extensions:
   - admonition

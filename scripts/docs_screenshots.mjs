@@ -1,11 +1,12 @@
 // Takes the pictures of the documentation site from the real interface, running against the fixture server and its
 // made-up tree, the way .github/assets/screenshots/render.mjs takes the README pictures. Each one is the bare interface
 // at 1440x900 unless the shot names its own view, without a frame, saved to docs/assets/screenshots/. A shot marked
-// light is taken in both themes, as name-dark.png and name-light.png.
+// light is taken in both themes, as name-dark.png and name-light.png. With --de the interface is German and the files
+// keep the fixture's German names, saved as name.de.png beside the English ones for the German pages.
 //
 // Needs npm ci in frontend/ and prototype/. A fixture server already listening on the port is used as it is.
 //
-// Run: node scripts/docs_screenshots.mjs [name ...]
+// Run: node scripts/docs_screenshots.mjs [--de] [name ...]
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -19,9 +20,30 @@ const HOST = 'nas.local';
 const PORT = 8480;
 const VIEW = { width: 1440, height: 900 };
 
+const DE = process.argv.includes('--de');
+// What the recipes click, in the words of the German interface.
+const UI = {
+  View: 'Ansicht', Tools: 'Werkzeuge', File: 'Datei', Go: 'Gehe zu', Settings: 'Einstellungen', Layout: 'Darstellung',
+  'Keyboard shortcuts': 'Tastenkürzel', General: 'Allgemein', Shares: 'Freigaben', Remotes: 'Fernziele', Sources: 'Quellen',
+  System: 'System', Info: 'Info', Integrations: 'Anbindungen', 'Account & security': 'Konto & Sicherheit',
+  'Users & groups': 'Benutzer & Gruppen', 'Access rules': 'Zugriffsregeln', 'Choose columns': 'Spalten wählen',
+  Synchronise: 'Synchronisieren', 'Duplicate files': 'Doppelte Dateien', 'Make checksums': 'Prüfsummen erstellen',
+  Trash: 'Papierkorb', Share: 'Freigeben', Activity: 'Aktivität', Jobs: 'Aufgaben', Colour: 'Farbe', Tags: 'Schlagworte',
+  'Mark differences': 'Unterschiede markieren', Copy: 'Kopieren', 'In the background': 'Im Hintergrund',
+  'Set a password': 'Passwort setzen', 'API tokens': 'API-Tokens', 'Create a token': 'Token erstellen',
+  'Add a user': 'Benutzer anlegen', 'Add a rule': 'Regel anlegen', Office: 'Office', 'Pick an office server': 'Office-Server wählen',
+  WebDAV: 'WebDAV', 'MCP server': 'MCP-Server', 'Choose a client': 'Client wählen', Terminal: 'Terminal',
+};
+const ui = (label) => {
+  if (!DE) return label;
+  if (!(label in UI)) throw new Error(`no German label for ${label}`);
+  return UI[label];
+};
+// What the recipes type, where a word for word translation of the name would not do.
+const TYPED = { compare: 'vergleich', 'Here are the photos from the weekend': 'Hier sind die Fotos vom Wochenende' };
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const panel = (tab, i) => tab.locator(`[data-panel="${i}"]`);
-const row = (tab, i, name) => panel(tab, i).getByText(name, { exact: true }).first();
+const row = (tab, i, name) => panel(tab, i).getByText(local(name), { exact: true }).first();
 // A plain click marks the first name, and Ctrl adds the rest without dropping it.
 async function mark(tab, i, first, ...rest) {
   await row(tab, i, first).click();
@@ -38,7 +60,7 @@ async function focus(tab, i) {
 async function go(tab, path) {
   await tab.keyboard.press('Control+l');
   await sleep(300);
-  await tab.keyboard.type(path);
+  await tab.keyboard.type(local(path));
   await tab.keyboard.press('Enter');
   await sleep(800);
 }
@@ -51,18 +73,18 @@ async function pair(tab, left, right) {
 }
 
 async function menu(tab, top, item) {
-  await tab.getByRole('menuitem', { name: top, exact: true }).click();
+  await tab.getByRole('menuitem', { name: ui(top), exact: true }).click();
   await sleep(400);
   if (item) {
-    await tab.getByRole('menuitem', { name: item, exact: true }).first().click();
+    await tab.getByRole('menuitem', { name: ui(item), exact: true }).first().click();
     await sleep(900);
   }
 }
 
 async function settings(tab, page) {
-  await tab.getByRole('button', { name: 'Settings' }).click();
+  await tab.getByRole('button', { name: ui('Settings') }).click();
   await sleep(800);
-  await tab.getByText(page, { exact: true }).first().click();
+  await tab.getByText(ui(page), { exact: true }).first().click();
   await sleep(1000);
 }
 
@@ -73,17 +95,17 @@ async function card(tab, badge) {
     const c = b.closest('.glim-notch-card');
     c.style.scrollMarginTop = '70px';
     c.scrollIntoView();
-  }, badge);
+  }, ui(badge));
   await sleep(500);
 }
 
 async function toggle(tab, badge) {
-  const c = tab.locator('.glim-notch-card').filter({ has: tab.locator('.glim-badge', { hasText: new RegExp(`^${badge}$`, 'i') }) });
+  const c = tab.locator('.glim-notch-card').filter({ has: tab.locator('.glim-badge', { hasText: new RegExp(`^${ui(badge)}$`, 'i') }) });
   await c.locator('[role="switch"], input[type="checkbox"]').first().click({ force: true });
   await sleep(1200);
 }
 
-const button = (tab, name) => tab.getByRole('button', { name, exact: true }).last();
+const button = (tab, name) => tab.getByRole('button', { name: ui(name), exact: true }).last();
 
 const NOW = JSON.parse(readFileSync(join(repo, 'testing', 'fixture', 'prototype.json'), 'utf8')).now;
 const MIN = 60_000;
@@ -159,7 +181,7 @@ const SHOTS = [
     async prepare(tab) {
       await tab.keyboard.press('Control+k');
       await sleep(800);
-      await tab.keyboard.type('compare');
+      await tab.keyboard.type(local('compare'));
     },
   },
   {
@@ -205,7 +227,7 @@ const SHOTS = [
       await focus(tab, 0);
       await go(tab, '/mnt/user/photos/2026');
       await menu(tab, 'View');
-      await tab.getByRole('menuitem', { name: 'Layout' }).hover();
+      await tab.getByRole('menuitem', { name: ui('Layout') }).hover();
     },
   },
   {
@@ -294,7 +316,7 @@ const SHOTS = [
       await tab.keyboard.press('Control+m');
       await sleep(1200);
       const name = dialog(tab).locator('input').first();
-      await name.fill('Holiday-[C3]');
+      await name.fill(local('Holiday-[C3]'));
       await sleep(800);
     },
   },
@@ -357,7 +379,7 @@ const SHOTS = [
       await pair(tab, '/mnt/user/photos/Holiday', '/mnt/user/backups');
       await row(tab, 0, 'DSC_0004.jpg').click();
       await menu(tab, 'File', 'Share');
-      await dialog(tab).locator('textarea').fill('Here are the photos from the weekend');
+      await dialog(tab).locator('textarea').fill(local('Here are the photos from the weekend'));
     },
   },
   { name: 'settings-shares', prepare: (tab) => settings(tab, 'Shares') },
@@ -367,7 +389,7 @@ const SHOTS = [
       await pair(tab, '/mnt/user/downloads', '/mnt/user/backups');
       await row(tab, 0, 'setup-notes.md').click({ button: 'right' });
       await sleep(600);
-      await tab.getByRole('menuitem', { name: 'Colour' }).hover();
+      await tab.getByRole('menuitem', { name: ui('Colour') }).hover();
       await sleep(800);
     },
     keepPointer: true,
@@ -378,7 +400,7 @@ const SHOTS = [
       await pair(tab, '/mnt/user/downloads', '/mnt/user/backups');
       await row(tab, 0, 'setup-notes.md').click({ button: 'right' });
       await sleep(600);
-      await tab.getByRole('menuitem', { name: 'Tags' }).click();
+      await tab.getByRole('menuitem', { name: ui('Tags') }).click();
       await sleep(800);
     },
   },
@@ -504,7 +526,7 @@ const SHOTS = [
     name: 'user-add',
     async prepare(tab) {
       await settings(tab, 'Users & groups');
-      await tab.getByText('Add a user').click();
+      await tab.getByText(ui('Add a user')).click();
       await sleep(800);
       const fields = dialog(tab).locator('input');
       await fields.nth(0).fill('lena');
@@ -516,7 +538,7 @@ const SHOTS = [
     name: 'rule-add',
     async prepare(tab) {
       await settings(tab, 'Access rules');
-      await tab.getByText('Add a rule').click();
+      await tab.getByText(ui('Add a rule')).click();
       await sleep(800);
     },
   },
@@ -548,7 +570,7 @@ const SHOTS = [
     name: 'mcp',
     async prepare(tab) {
       await settings(tab, 'Integrations');
-      await tab.waitForFunction(() => /2 keys active/.test(document.body.innerText));
+      await tab.waitForFunction((de) => (de ? /2 Schlüssel aktiv/ : /2 keys active/).test(document.body.innerText), DE);
       await card(tab, 'MCP server');
     },
   },
@@ -557,7 +579,7 @@ const SHOTS = [
     async prepare(tab) {
       await settings(tab, 'Integrations');
       await card(tab, 'MCP server');
-      await tab.getByText('Choose a client').click();
+      await tab.getByText(ui('Choose a client')).click();
       await sleep(1000);
     },
   },
@@ -566,7 +588,7 @@ const SHOTS = [
     async prepare(tab) {
       await settings(tab, 'Integrations');
       await card(tab, 'MCP server');
-      await tab.getByText('Choose a client').click();
+      await tab.getByText(ui('Choose a client')).click();
       await sleep(1000);
       await dialog(tab).getByText('Claude Code', { exact: true }).click();
       await sleep(1200);
@@ -715,6 +737,8 @@ const OUT = { fixed: ENGLISH, rules: [rule(NAMES, WORD), rule(STEPS, STEP)] };
 const english = translator(OUT);
 const german = translator({ rules: [rule(back(NAMES), WORD), rule(back(STEPS), STEP)] });
 const namesIn = translator({ rules: [rule(back(NAMES), WORD)] });
+// The recipes name files and folders in English. The German pictures take them as the fixture has them.
+const local = (s) => (DE ? TYPED[s] ?? german(s) : s);
 
 // Job results and folder changes arrive as server events, which tab.route cannot rewrite, so the page does it.
 function englishEvents(translator, out) {
@@ -739,6 +763,8 @@ const inGerman = (v) => typeof v === 'string' ? (v.includes('/') ? german(v) : v
   : Array.isArray(v) ? v.map(inGerman)
     : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, inGerman(x)])) : v;
 
+const inGermanKit = (body) => body && JSON.parse(german(JSON.stringify(body)).replaceAll('"name":"Phone"', '"name":"Handy"'));
+
 function toFixture(request) {
   // The fetch runs in Node, which knows nothing of the browser's mapping for the made-up host.
   const url = new URL(request.url().replace(`//${HOST}:`, '//127.0.0.1:'));
@@ -753,18 +779,18 @@ function toFixture(request) {
 }
 
 async function capture(browser, shot, theme) {
-  const ctx = await browser.newContext({ viewport: { ...VIEW, ...shot.view }, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Vienna' });
+  const ctx = await browser.newContext({ viewport: { ...VIEW, ...shot.view }, colorScheme: theme, locale: DE ? 'de-DE' : 'en-US', timezoneId: 'Europe/Vienna' });
   const tab = await ctx.newPage();
   await tab.clock.install({ time: NOW + MIN });
   await tab.addInitScript((prefs) => {
     if (sessionStorage.getItem('seeded')) return;
     localStorage.setItem('cannoncommander-prefs', JSON.stringify(prefs));
     sessionStorage.setItem('seeded', '1');
-  }, { language: 'en', theme, motion: 'off', ...shot.prefs });
-  await tab.addInitScript(`(${englishEvents})(${translator}, ${JSON.stringify(OUT)})`);
+  }, { language: DE ? 'de' : 'en', theme, motion: 'off', ...shot.prefs });
+  if (!DE) await tab.addInitScript(`(${englishEvents})(${translator}, ${JSON.stringify(OUT)})`);
   await tab.route(`**${KIT}**`, (route) => {
     const path = new URL(route.request().url()).pathname;
-    const known = KIT_ANSWERS[path.slice(KIT.length)];
+    const known = DE ? inGermanKit(KIT_ANSWERS[path.slice(KIT.length)]) : KIT_ANSWERS[path.slice(KIT.length)];
     const body = shot.api?.[path] ? shot.api[path](known ?? {}) : known;
     if (!body || route.request().method() !== 'GET') return route.fulfill({ status: 404, json: { error: 'notFound' } });
     return body.status ? route.fulfill({ status: body.status, json: { error: 'signInFirst' } }) : route.fulfill({ json: body });
@@ -773,7 +799,7 @@ async function capture(browser, shot, theme) {
     if (route.request().resourceType() === 'eventsource') return route.continue();
     const path = new URL(route.request().url()).pathname;
     if (shot.desktop && path in ON_THE_COMPUTER) return route.fulfill({ json: ON_THE_COMPUTER[path] });
-    const res = await route.fetch(toFixture(route.request()));
+    const res = await route.fetch(DE ? { url: route.request().url().replace(`//${HOST}:`, '//127.0.0.1:') } : toFixture(route.request()));
     const change = shot.api?.[path];
     if (change) {
       const body = change(await res.json().catch(() => ({})));
@@ -785,7 +811,7 @@ async function capture(browser, shot, theme) {
     if (shot.desktop && path === '/api/v1/system') {
       body = JSON.stringify({ ...JSON.parse(body), deployment: 'desktop', os: 'linux' });
     }
-    await route.fulfill({ response: res, body: english(body) });
+    await route.fulfill({ response: res, body: DE ? body : english(body) });
   });
   await tab.goto(`http://${shot.host ?? HOST}:${PORT}/`, { timeout: 240_000 });
   await tab.waitForLoadState('networkidle');
@@ -796,13 +822,13 @@ async function capture(browser, shot, theme) {
   // Notes from earlier steps, such as a disk spinning up, would cover the picture.
   if (!shot.toasts) await tab.addStyleTag({ content: '.glim-toast-stack { display: none !important; }' });
   await sleep(1200);
-  const file = shot.light ? `${shot.name}-${theme}.png` : `${shot.name}.png`;
+  const file = `${shot.name}${shot.light ? `-${theme}` : ''}${DE ? '.de' : ''}.png`;
   await tab.screenshot({ path: join(out, file), caret: 'hide' });
   await ctx.close();
   return file;
 }
 
-const names = process.argv.slice(2);
+const names = process.argv.slice(2).filter((a) => a !== '--de');
 const shots = names.length ? SHOTS.filter((s) => names.includes(s.name)) : SHOTS;
 if (shots.length < names.length) throw new Error(`no such picture: ${names.filter((n) => !SHOTS.some((s) => s.name === n)).join(', ')}`);
 
