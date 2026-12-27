@@ -3133,7 +3133,7 @@
       "how": {
         "own": "Linkki osoittaa CannonCommanderiisi ja lataa suoraan levyltäsi ilman kopiota. Siksi {name} pitää tavoittaa myös ulkopuolelta.",
         "castleparcel": "Tiedostot menevät palveluun {name} salattuna kopiona. Avaimen tietää vain linkki.",
-        "rclone": "Tiedostot menevät kopiona etäkohteen {name} kautta kansioon CannonCommander/Geteilt ja jaetaan sieltä.",
+        "rclone": "Tiedostot menevät kopiona etäkohteen {name} kautta kansioon CannonCommander/Shared ja jaetaan sieltä.",
         "nextcloud": "Tiedostot menevät kopiona palveluun {name}, jossa niille tehdään julkinen jako.",
         "upload": "Tiedostot ladataan palveluun {name}, ja linkki tulee sieltä."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Luot sen palvelun {name} asetuksissa.",
       "appPasswordTip": "Luot sen Nextcloudissasi kohdassa Asetukset, Turvallisuus.",
       "remote": "Etäkohde",
-      "remoteTip": "Jaetut tiedostot päätyvät sinne kansioon CannonCommander/Geteilt.",
+      "remoteTip": "Jaetut tiedostot päätyvät sinne kansioon CannonCommander/Shared.",
       "pickRemote": "Valitse etäkohde",
       "noRemote": "Sinulla ei ole vielä etäkohdetta palvelulle {name}.",
       "newRemote": "Määritä etäkohde",

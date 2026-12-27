@@ -3133,7 +3133,7 @@
       "how": {
         "own": "A hivatkozás az Ön CannonCommanderére mutat, és közvetlenül a lemezéről tölt be, másolat nélkül. Ehhez kívülről is elérhetőnek kell lennie ennek: {name}.",
         "castleparcel": "A fájlok titkosított másolatként kerülnek ide: {name}. A kulcsot csak a hivatkozás ismeri.",
-        "rclone": "A fájlok másolatként a(z) {name} távoli célon keresztül kerülnek a CannonCommander/Geteilt mappába, és onnan lesznek megosztva.",
+        "rclone": "A fájlok másolatként a(z) {name} távoli célon keresztül kerülnek a CannonCommander/Shared mappába, és onnan lesznek megosztva.",
         "nextcloud": "A fájlok másolatként kerülnek ide: {name}. Ott nyilvános megosztás jön létre.",
         "upload": "A fájlok feltöltődnek ide: {name}, és a hivatkozás onnan jön."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Ezt a(z) {name} beállításaiban hozhatja létre.",
       "appPasswordTip": "Ezt a Nextcloudban a Beállítások, Biztonság alatt hozhatja létre.",
       "remote": "Távoli cél",
-      "remoteTip": "A megosztott fájlok ott a CannonCommander/Geteilt mappába kerülnek.",
+      "remoteTip": "A megosztott fájlok ott a CannonCommander/Shared mappába kerülnek.",
       "pickRemote": "Távoli cél kiválasztása",
       "noRemote": "Ehhez még nincs távoli célja: {name}.",
       "newRemote": "Távoli cél beállítása",

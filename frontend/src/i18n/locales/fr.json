@@ -3235,7 +3235,7 @@
       "how": {
         "own": "Le lien pointe vers votre CannonCommander et charge en direct depuis votre disque, sans copie. Pour cela, {name} doit être joignable de l'extérieur.",
         "castleparcel": "Les fichiers partent chez {name} sous forme de copie chiffrée. Seul le lien connaît la clé.",
-        "rclone": "Les fichiers partent en copie par le stockage distant {name} vers CannonCommander/Geteilt et sont partagés depuis là.",
+        "rclone": "Les fichiers partent en copie par le stockage distant {name} vers CannonCommander/Shared et sont partagés depuis là.",
         "nextcloud": "Les fichiers partent chez {name} en copie, et un partage public y est créé pour eux.",
         "upload": "Les fichiers sont envoyés chez {name}, et le lien vient de là-bas."
       },
@@ -3276,7 +3276,7 @@
       "tokenTip": "Vous le créez dans les paramètres de {name}.",
       "appPasswordTip": "Vous le créez dans votre Nextcloud, sous Paramètres, Sécurité.",
       "remote": "Stockage distant",
-      "remoteTip": "Les fichiers partagés y arrivent dans le dossier CannonCommander/Geteilt.",
+      "remoteTip": "Les fichiers partagés y arrivent dans le dossier CannonCommander/Shared.",
       "pickRemote": "Choisir un stockage distant",
       "noRemote": "Vous n'avez pas encore de stockage distant pour {name}.",
       "newRemote": "Configurer un stockage distant",

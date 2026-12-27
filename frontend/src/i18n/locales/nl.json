@@ -3133,7 +3133,7 @@
       "how": {
         "own": "De link wijst naar jouw CannonCommander en laadt live van je schijf, zonder kopie. Daarvoor moet {name} van buitenaf bereikbaar zijn.",
         "castleparcel": "De bestanden gaan als versleutelde kopie naar {name}. Alleen de link kent de sleutel.",
-        "rclone": "De bestanden gaan als kopie via het externe doel {name} naar CannonCommander/Geteilt en worden vanaf daar gedeeld.",
+        "rclone": "De bestanden gaan als kopie via het externe doel {name} naar CannonCommander/Shared en worden vanaf daar gedeeld.",
         "nextcloud": "De bestanden gaan als kopie naar {name}, waar ze openbaar worden gedeeld.",
         "upload": "De bestanden worden naar {name} geüpload en de link komt daarvandaan."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Dat maak je aan in de instellingen van {name}.",
       "appPasswordTip": "Dat maak je aan in je Nextcloud onder Instellingen, Beveiliging.",
       "remote": "Extern doel",
-      "remoteTip": "Gedeelde bestanden komen daar in de map CannonCommander/Geteilt terecht.",
+      "remoteTip": "Gedeelde bestanden komen daar in de map CannonCommander/Shared terecht.",
       "pickRemote": "Extern doel kiezen",
       "noRemote": "Je hebt nog geen extern doel voor {name}.",
       "newRemote": "Extern doel instellen",

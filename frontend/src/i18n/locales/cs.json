@@ -3337,7 +3337,7 @@
       "how": {
         "own": "Odkaz vede na váš CannonCommander a načítá živě z vašeho disku, bez kopie. K tomu musí být {name} dostupný zvenku.",
         "castleparcel": "Soubory jdou do {name} jako šifrovaná kopie. Klíč zná jen odkaz.",
-        "rclone": "Soubory jdou jako kopie přes vzdálený cíl {name} do CannonCommander/Geteilt a sdílejí se odtamtud.",
+        "rclone": "Soubory jdou jako kopie přes vzdálený cíl {name} do CannonCommander/Shared a sdílejí se odtamtud.",
         "nextcloud": "Soubory jdou do {name} jako kopie a tam pro ně vznikne veřejné sdílení.",
         "upload": "Soubory se nahrají do {name} a odkaz přijde odtamtud."
       },
@@ -3378,7 +3378,7 @@
       "tokenTip": "Vytvoříte ho v nastavení {name}.",
       "appPasswordTip": "Vytvoříte ho ve svém Nextcloudu v části Nastavení, Zabezpečení.",
       "remote": "Vzdálený cíl",
-      "remoteTip": "Sdílené soubory tam skončí ve složce CannonCommander/Geteilt.",
+      "remoteTip": "Sdílené soubory tam skončí ve složce CannonCommander/Shared.",
       "pickRemote": "Vybrat vzdálený cíl",
       "noRemote": "Pro {name} zatím nemáte žádný vzdálený cíl.",
       "newRemote": "Nastavit vzdálený cíl",

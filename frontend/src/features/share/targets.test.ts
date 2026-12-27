@@ -53,8 +53,16 @@ describe('share targets', () => {
 
   it('says how sharing through each kind goes, with the place it goes to', () => {
     expect(howItGoes('castleparcel', 'parcel.example.org')).toContain('parcel.example.org');
-    expect(howItGoes('rclone', 'drive-privat')).toContain('CannonCommander/Geteilt');
+    expect(howItGoes('rclone', 'drive-privat')).toContain('CannonCommander/Shared');
     expect(howItGoes('gokapi', 'g.example')).toBe(howItGoes('zipline', 'g.example'));
+  });
+
+  it('names the cloud folder by the name the server writes to, in every language', () => {
+    const tables = { de, en, ...import.meta.glob('/src/i18n/locales/*.json', { eager: true, import: 'default' }) };
+    for (const [lang, table] of Object.entries(tables)) {
+      const folders = JSON.stringify(table).match(/CannonCommander\/[\w-]+/g) ?? [];
+      expect(new Set(folders), lang).toEqual(new Set(['CannonCommander/Shared']));
+    }
   });
 
   it('explains every code a target can answer with, and passes the reason of a refusal on', () => {

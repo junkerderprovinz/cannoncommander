@@ -3235,7 +3235,7 @@
       "how": {
         "own": "Linkul duce la CannonCommander-ul tău și încarcă direct de pe discul tău, fără copie. Pentru asta, {name} trebuie să fie accesibil din afară.",
         "castleparcel": "Fișierele ajung la {name} ca o copie criptată. Cheia o știe doar linkul.",
-        "rclone": "Fișierele ajung ca o copie, prin destinația remote {name}, în CannonCommander/Geteilt și sunt partajate de acolo.",
+        "rclone": "Fișierele ajung ca o copie, prin destinația remote {name}, în CannonCommander/Shared și sunt partajate de acolo.",
         "nextcloud": "Fișierele ajung la {name} ca o copie, iar acolo se creează pentru ele o partajare publică.",
         "upload": "Fișierele se încarcă la {name}, iar linkul vine de acolo."
       },
@@ -3276,7 +3276,7 @@
       "tokenTip": "Îl creezi în setările din {name}.",
       "appPasswordTip": "O creezi în Nextcloud-ul tău, la Setări, Securitate.",
       "remote": "Destinație remote",
-      "remoteTip": "Fișierele partajate ajung acolo în dosarul CannonCommander/Geteilt.",
+      "remoteTip": "Fișierele partajate ajung acolo în dosarul CannonCommander/Shared.",
       "pickRemote": "Alege destinația remote",
       "noRemote": "Încă nu ai nicio destinație remote pentru {name}.",
       "newRemote": "Configurează o destinație remote",
