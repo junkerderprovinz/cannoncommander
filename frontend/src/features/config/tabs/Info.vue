@@ -3,7 +3,7 @@
 import { componentText, type ComponentRow, type UpdateRoute, type UpdateState } from '@glimstone/core';
 import { InfoComponentsCard, InfoHelpCard } from '@glimstone/vue';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import { admin, type AppSettings, type Modules, type System, type Tool, type UpdateCheck } from '@/api/admin';
+import { admin, type AppSettings, type Modules, type System, type Tool, type UpdateCheck, type UpdateNow } from '@/api/admin';
 import { run } from '@/core/actions';
 import { glyphComponent } from '@/core/glyphs';
 import { toast } from '@/core/toast';
@@ -44,8 +44,10 @@ const autoUpdate = computed({
 
 const latest = ref<UpdateCheck | null>(null);
 const checked = ref<UpdateState>({ kind: 'unchecked' });
-// A check nobody pressed for stays quiet when GitHub does not answer.
+const asked = ref<UpdateNow | null>(null);
+// A check nobody pressed for stays quiet when GitHub does not answer. Looking again after a failed update starts afresh.
 async function check(quiet = false) {
+  if (!asked.value?.running) asked.value = null;
   checked.value = { kind: 'checking' };
   const got = await admin.checkUpdate().catch(() => null);
   latest.value = got;
@@ -57,14 +59,43 @@ async function check(quiet = false) {
 watch(autoUpdate, (on) => { if (on) void check(true); });
 watch(refused, (why, before) => { if (why && !before) void check(true); });
 
-const state = computed<UpdateState>(() => (latest.value?.ready ? { kind: 'ready', version: plain(latest.value.ready) } : checked.value));
-// The desktop app restarts into a version it has put in place. Short of that, a new version is installed the way the
-// copy came, which its release page explains.
-const route = computed<UpdateRoute>(() => (state.value.kind === 'ready' ? 'install' : 'guide'));
+// The desktop app outside a Flatpak puts a new version in place itself, on Update now too, and restarts into it. Any
+// other copy is updated the way it came, which its release page explains.
+const installs = computed(() => sys.value?.deployment === 'desktop' && !sys.value.flatpak);
+const route = computed<UpdateRoute>(() => (installs.value ? 'install' : 'guide'));
+const failures = { noTask: 'app.updateNoTask', denied: 'app.updateDenied', nothingNewer: 'app.updateNothingNewer', failed: 'app.updateFailed' };
+const state = computed<UpdateState>(() => {
+  const ready = asked.value?.ready || latest.value?.ready;
+  if (ready) return { kind: 'ready', version: plain(ready) };
+  const now = asked.value;
+  // The scheduled task that updates the copy installed for all users tells nobody how far it has come.
+  if (now?.running) return now.fraction < 0 ? { kind: 'checking' } : { kind: 'downloading', percent: Math.round(now.fraction * 100) };
+  if (now?.failed) return { kind: 'failed', reason: c(failures[now.failed]) };
+  return checked.value;
+});
+let updatePoll: number | undefined;
+function followUpdate() {
+  window.clearTimeout(updatePoll);
+  updatePoll = window.setTimeout(async () => {
+    const got = await admin.updateProgress().catch(() => null);
+    if (got) asked.value = got;
+    if (!got || got.running) followUpdate();
+  }, 1000);
+}
+async function updateNow() {
+  asked.value = await admin.updateNow().catch((): UpdateNow => ({ running: false, fraction: 0, failed: 'failed' }));
+  if (asked.value.running) followUpdate();
+}
+// An update started before the page opened is still shown.
+watch(installs, (on) => {
+  if (on) admin.updateProgress().then((u) => { if (u.running) { asked.value = u; followUpdate(); } }, () => {});
+});
+onUnmounted(() => window.clearTimeout(updatePoll));
 const releasePage = computed(() => latest.value?.releaseUrl || `${REPO}/releases/latest`);
-// A new version's notes are not in this build, so they open on its release page.
+// A new version's notes are not in this build, so they open on its release page, which also stays the way to it when
+// Update now fails.
 function whatsNew() {
-  if (state.value.kind === 'available' || state.value.kind === 'ready') open(releasePage.value);
+  if (latest.value?.updateAvailable || state.value.kind === 'ready') open(releasePage.value);
   else run('whatsNew');
 }
 
@@ -110,6 +141,8 @@ const rows = computed<ComponentRow[]>(() => {
     helper('Ghostscript', tools.gs, c('info.ghostscriptTip'), { repoUrl: 'https://github.com/ArtifexSoftware/ghostpdl-downloads' }),
   ];
 });
+// The card says which version waits, so its button needs no number.
+const versionText = computed(() => ({ ...words.value.versionCard, restart: () => c('app.restartNow') }));
 // GlimStone's own words for its row end without a full stop, which every (i) here has.
 const componentsText = computed(() => ({ ...words.value.componentsCard, design: c('info.glimstoneTip') }));
 
@@ -120,7 +153,7 @@ const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
 <template>
   <VersionCard
     v-model:auto-update="autoUpdate"
-    :text="words.versionCard"
+    :text="versionText"
     name="CannonCommander"
     :version="plain(sys?.version)"
     :repo-url="REPO"
@@ -128,6 +161,7 @@ const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
     :state="state"
     :auto-refused="refused"
     :on-check="() => void check()"
+    :on-update="() => void updateNow()"
     :on-restart="() => void admin.restart()"
     :guide-url="releasePage"
     :on-whats-new="whatsNew"
