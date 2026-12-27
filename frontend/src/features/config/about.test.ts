@@ -40,7 +40,7 @@ describe('the About card', () => {
     for (const [label, name, appeal] of [[de.info.coffeeButton, 'CoffeeDialog', de.info.appeal], [de.info.crypto, 'CryptoDonateDialog', de.info.cryptoAppeal], ['PayPal', 'PaypalDialog', de.info.appeal]] as const) {
       await press(label);
       expect(document.querySelector('.glim-modal-backdrop [data-glim]')?.getAttribute('data-glim'), label).toBe(name);
-      expect(document.querySelector('.glim-give-appeal')?.textContent, label).toBe(appeal);
+      expect(document.querySelector('.glim-window-sub')?.textContent?.trim(), label).toBe(appeal);
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
       await nextTick();
       expect(document.querySelector('.glim-modal-backdrop'), label).toBeNull();
