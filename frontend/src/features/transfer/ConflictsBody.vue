@@ -44,8 +44,8 @@ watch(() => props.st.at, () => { broken.value = new Set(); });
           <img v-if="image && !broken.has(s.key)" class="house-photo" :src="api.thumbUrl(s.side.path, 'large', Date.parse(s.side.mtime))" alt="" @error="broken = new Set([...broken, s.key])">
           <span v-else class="house-tile" v-html="pic"></span>
           <b>{{ s.label }}</b>
-          <span class="glim-num" :class="{ win: s.bigger }">{{ size(s.side) }}<em v-if="s.bigger"> {{ t('transfer.bigger') }}</em></span>
-          <span class="glim-num" :class="{ win: s.newer }">{{ fmtTime(Date.parse(s.side.mtime)) }}<em v-if="s.newer"> {{ t('transfer.newer') }}</em></span>
+          <span class="glim-num" :class="{ win: s.bigger }">{{ size(s.side) }} <em v-if="s.bigger">{{ t('transfer.bigger') }}</em></span>
+          <span class="glim-num" :class="{ win: s.newer }">{{ fmtTime(Date.parse(s.side.mtime)) }} <em v-if="s.newer">{{ t('transfer.newer') }}</em></span>
         </div>
       </div>
     </template>

@@ -134,6 +134,7 @@ describe('the body of the conflict window', () => {
     const sides = [...document.querySelectorAll('.house-versus .house-side')];
     expect(sides.map((s) => s.querySelector('b')?.textContent)).toEqual(['Neu', 'Vorhanden']);
     expect([...sides[0]!.querySelectorAll('em')].map((e) => e.textContent?.trim())).toEqual(['größer', 'neuer']);
+    expect([...sides[0]!.querySelectorAll('.glim-num')].map((n) => n.textContent)).toEqual([expect.stringMatching(/\S größer$/), expect.stringMatching(/\S neuer$/)]);
     expect(sides[1]!.querySelectorAll('em')).toHaveLength(0);
   });
 
