@@ -3316,7 +3316,7 @@
     "open": "Åpne terminal her",
     "another": "En terminal til",
     "adminsOnly": "Bare administratorer kan åpne terminalen.",
-    "off": "Terminalen er fortsatt slått av. Du kan slå den på under Innstillinger, Integrasjoner.",
+    "off": "Terminalen er fortsatt slått av. Du kan slå den på under Innstillinger, System.",
     "toSettings": "Til innstillingene",
     "connecting": "Kobler til serveren …",
     "again": "Start på nytt",

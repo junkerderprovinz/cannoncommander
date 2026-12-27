@@ -3316,7 +3316,7 @@
     "open": "Terminal hier openen",
     "another": "Nog een terminal",
     "adminsOnly": "Alleen admins kunnen de terminal openen.",
-    "off": "De terminal staat nog uit. Je kunt hem aanzetten onder Instellingen, Integraties.",
+    "off": "De terminal staat nog uit. Je kunt hem aanzetten onder Instellingen, Systeem.",
     "toSettings": "Naar de instellingen",
     "connecting": "Verbinden met de server …",
     "again": "Opnieuw starten",

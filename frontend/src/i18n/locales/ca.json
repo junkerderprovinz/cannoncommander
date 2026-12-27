@@ -3419,7 +3419,7 @@
     "open": "Obre un terminal aquí",
     "another": "Un altre terminal",
     "adminsOnly": "Només els administradors poden obrir el terminal.",
-    "off": "El terminal encara està desactivat. El podeu activar a Configuració, Integracions.",
+    "off": "El terminal encara està desactivat. El podeu activar a Configuració, Sistema.",
     "toSettings": "Ves a la configuració",
     "connecting": "S'està connectant al servidor …",
     "again": "Torna a començar",

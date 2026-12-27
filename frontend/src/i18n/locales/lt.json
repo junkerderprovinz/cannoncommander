@@ -3522,7 +3522,7 @@
     "open": "Atidaryti terminalą čia",
     "another": "Dar vienas terminalas",
     "adminsOnly": "Terminalą gali atidaryti tik administratoriai.",
-    "off": "Terminalas dar išjungtas. Jį gali įjungti skiltyje Nustatymai, Integracijos.",
+    "off": "Terminalas dar išjungtas. Jį gali įjungti skiltyje Nustatymai, Sistema.",
     "toSettings": "Į nustatymus",
     "connecting": "Jungiamasi prie serverio …",
     "again": "Pradėti iš naujo",

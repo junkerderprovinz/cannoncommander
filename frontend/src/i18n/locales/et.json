@@ -3316,7 +3316,7 @@
     "open": "Ava siin terminal",
     "another": "Veel üks terminal",
     "adminsOnly": "Terminali saavad avada ainult administraatorid.",
-    "off": "Terminal on veel välja lülitatud. Saad selle sisse lülitada jaotises Seaded, Integratsioonid.",
+    "off": "Terminal on veel välja lülitatud. Saad selle sisse lülitada jaotises Seaded, Süsteem.",
     "toSettings": "Seadete juurde",
     "connecting": "Ühendan serveriga …",
     "again": "Alusta uuesti",

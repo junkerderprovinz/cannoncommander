@@ -3522,7 +3522,7 @@
     "open": "Otwórz tu terminal",
     "another": "Kolejny terminal",
     "adminsOnly": "Terminal mogą otwierać tylko administratorzy.",
-    "off": "Terminal jest jeszcze wyłączony. Możesz go włączyć w Ustawienia, Integracje.",
+    "off": "Terminal jest jeszcze wyłączony. Możesz go włączyć w Ustawienia, System.",
     "toSettings": "Do ustawień",
     "connecting": "Łączenie z serwerem …",
     "again": "Uruchom ponownie",

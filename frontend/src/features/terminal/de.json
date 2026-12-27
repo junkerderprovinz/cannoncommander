@@ -3,7 +3,7 @@
   "open": "Terminal hier öffnen",
   "another": "Noch ein Terminal",
   "adminsOnly": "Das Terminal können nur Admins öffnen.",
-  "off": "Das Terminal ist noch ausgeschaltet. Du kannst es in den Einstellungen unter Integrationen einschalten.",
+  "off": "Das Terminal ist noch ausgeschaltet. Du kannst es in den Einstellungen unter System einschalten.",
   "toSettings": "Zu den Einstellungen",
   "connecting": "Verbinde mit dem Server …",
   "again": "Neu starten",

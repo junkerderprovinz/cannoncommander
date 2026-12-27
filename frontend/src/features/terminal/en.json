@@ -3,7 +3,7 @@
   "open": "Open terminal here",
   "another": "Another terminal",
   "adminsOnly": "Only admins can open the terminal.",
-  "off": "The terminal is still switched off. You can switch it on in the settings under Integrations.",
+  "off": "The terminal is still switched off. You can switch it on in the settings under System.",
   "toSettings": "Go to the settings",
   "connecting": "Connecting to the server …",
   "again": "Start again",

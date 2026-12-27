@@ -3419,7 +3419,7 @@
     "open": "Abrir terminal aqui",
     "another": "Outro terminal",
     "adminsOnly": "Só os administradores podem abrir o terminal.",
-    "off": "O terminal ainda está desligado. Pode ligá-lo em Definições, Integrações.",
+    "off": "O terminal ainda está desligado. Pode ligá-lo em Definições, Sistema.",
     "toSettings": "Ir para as definições",
     "connecting": "A ligar ao servidor …",
     "again": "Começar de novo",

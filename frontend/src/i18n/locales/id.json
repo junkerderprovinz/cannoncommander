@@ -3213,7 +3213,7 @@
     "open": "Buka terminal di sini",
     "another": "Terminal lain",
     "adminsOnly": "Hanya admin yang bisa membuka terminal.",
-    "off": "Terminal masih dimatikan. Silakan nyalakan di Pengaturan, Integrasi.",
+    "off": "Terminal masih dimatikan. Silakan nyalakan di Pengaturan, Sistem.",
     "toSettings": "Ke pengaturan",
     "connecting": "Menghubungkan ke server …",
     "again": "Mulai lagi",

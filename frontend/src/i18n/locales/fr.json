@@ -3419,7 +3419,7 @@
     "open": "Ouvrir un terminal ici",
     "another": "Un autre terminal",
     "adminsOnly": "Seuls les admins peuvent ouvrir le terminal.",
-    "off": "Le terminal est encore désactivé. Vous pouvez l'activer dans Réglages, Intégrations.",
+    "off": "Le terminal est encore désactivé. Vous pouvez l'activer dans Réglages, Système.",
     "toSettings": "Aller aux réglages",
     "connecting": "Connexion au serveur …",
     "again": "Recommencer",

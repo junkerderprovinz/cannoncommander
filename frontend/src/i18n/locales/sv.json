@@ -3316,7 +3316,7 @@
     "open": "Öppna terminal här",
     "another": "En terminal till",
     "adminsOnly": "Bara admins kan öppna terminalen.",
-    "off": "Terminalen är fortfarande avstängd. Du kan slå på den under Inställningar, Integrationer.",
+    "off": "Terminalen är fortfarande avstängd. Du kan slå på den under Inställningar, System.",
     "toSettings": "Till inställningarna",
     "connecting": "Ansluter till servern …",
     "again": "Starta om",

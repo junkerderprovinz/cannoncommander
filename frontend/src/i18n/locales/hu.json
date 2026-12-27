@@ -3316,7 +3316,7 @@
     "open": "Terminál megnyitása itt",
     "another": "Még egy terminál",
     "adminsOnly": "A terminált csak rendszergazdák nyithatják meg.",
-    "off": "A terminál még ki van kapcsolva. A Beállítások, Integrációk alatt kapcsolhatja be.",
+    "off": "A terminál még ki van kapcsolva. A Beállítások, Rendszer alatt kapcsolhatja be.",
     "toSettings": "A beállításokhoz",
     "connecting": "Kapcsolódás a szerverhez …",
     "again": "Újraindítás",

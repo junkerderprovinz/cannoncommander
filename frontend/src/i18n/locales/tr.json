@@ -3316,7 +3316,7 @@
     "open": "Burada terminal aç",
     "another": "Bir terminal daha",
     "adminsOnly": "Terminali yalnızca yöneticiler açabilir.",
-    "off": "Terminal hâlâ kapalı. Ayarlar, Entegrasyonlar altında açabilirsin.",
+    "off": "Terminal hâlâ kapalı. Ayarlar, Sistem altında açabilirsin.",
     "toSettings": "Ayarlara git",
     "connecting": "Sunucuya bağlanılıyor …",
     "again": "Yeniden başlat",

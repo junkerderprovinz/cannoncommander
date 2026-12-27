@@ -97,7 +97,7 @@ describe('askTerminal', () => {
     as('admin');
     await askTerminal('/mnt/user');
     expect(toasts).toHaveLength(1);
-    expect(toasts[0]!.text).toBe('Das Terminal ist noch ausgeschaltet. Du kannst es in den Einstellungen unter Integrationen einschalten.');
+    expect(toasts[0]!.text).toBe('Das Terminal ist noch ausgeschaltet. Du kannst es in den Einstellungen unter System einschalten.');
     expect(toasts[0]!.act?.label).toBe('Zu den Einstellungen');
     expect(winStack).toHaveLength(0);
   });
