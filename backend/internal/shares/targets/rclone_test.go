@@ -90,10 +90,10 @@ func TestRcloneCopiesAFolderAndLinksIt(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if f.files["drive:CannonCommander/Geteilt/Urlaub/2025/meer.jpg"] != "wellen" || f.files["drive:CannonCommander/Geteilt/Urlaub/strand.jpg"] != "sonne" {
+	if f.files["drive:CannonCommander/Shared/Urlaub/2025/meer.jpg"] != "wellen" || f.files["drive:CannonCommander/Shared/Urlaub/strand.jpg"] != "sonne" {
 		t.Errorf("files %v", f.files)
 	}
-	if link.URL != "https://drive.example.org/CannonCommander/Geteilt/Urlaub" {
+	if link.URL != "https://drive.example.org/CannonCommander/Shared/Urlaub" {
 		t.Errorf("link %q", link.URL)
 	}
 }
@@ -106,7 +106,7 @@ func TestRcloneLinksASingleFileItself(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if f.links["drive:CannonCommander/Geteilt/bericht.pdf"] == "" || f.links["drive:CannonCommander/Geteilt/bericht (1).pdf"] == "" {
+	if f.links["drive:CannonCommander/Shared/bericht.pdf"] == "" || f.links["drive:CannonCommander/Shared/bericht (1).pdf"] == "" {
 		t.Errorf("links %v", f.links)
 	}
 }

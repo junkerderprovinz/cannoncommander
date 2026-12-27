@@ -46,19 +46,19 @@ func TestAnUploadLandsOnTheRemoteAndGetsALink(t *testing.T) {
 	f := newFixture(t)
 	f.withRemote("gdrive", "drive")
 	ctx := context.Background()
-	if err := f.s.Upload(ctx, "gdrive", "CannonCommander/Geteilt/Urlaub", "strand.jpg", strings.NewReader("sonne")); err != nil {
+	if err := f.s.Upload(ctx, "gdrive", "CannonCommander/Shared/Urlaub", "strand.jpg", strings.NewReader("sonne")); err != nil {
 		t.Fatal(err)
 	}
-	if got := f.rc.file("gdrive:CannonCommander/Geteilt/Urlaub/strand.jpg"); got != "sonne" {
+	if got := f.rc.file("gdrive:CannonCommander/Shared/Urlaub/strand.jpg"); got != "sonne" {
 		t.Errorf("stored %q", got)
 	}
-	for p, want := range map[string]bool{"CannonCommander/Geteilt/Urlaub": true, "CannonCommander/Geteilt/Urlaub/strand.jpg": true, "CannonCommander/Geteilt/Ferien": false} {
+	for p, want := range map[string]bool{"CannonCommander/Shared/Urlaub": true, "CannonCommander/Shared/Urlaub/strand.jpg": true, "CannonCommander/Shared/Ferien": false} {
 		if got, err := f.s.Exists(ctx, "gdrive", p); err != nil || got != want {
 			t.Errorf("%s exists %v, %v", p, got, err)
 		}
 	}
-	link, err := f.s.PublicLink(ctx, "gdrive", "CannonCommander/Geteilt/Urlaub")
-	if err != nil || link != "https://drive.example.org/gdrive:CannonCommander/Geteilt/Urlaub" {
+	link, err := f.s.PublicLink(ctx, "gdrive", "CannonCommander/Shared/Urlaub")
+	if err != nil || link != "https://drive.example.org/gdrive:CannonCommander/Shared/Urlaub" {
 		t.Errorf("link %q, %v", link, err)
 	}
 }
@@ -68,17 +68,17 @@ func TestRemoveTakesAFolderOrAFileAway(t *testing.T) {
 	f.withRemote("gdrive", "drive")
 	ctx := context.Background()
 	for _, p := range [][2]string{{"Urlaub", "strand.jpg"}, {"Urlaub/2025", "meer.jpg"}, {"", "bericht.pdf"}} {
-		if err := f.s.Upload(ctx, "gdrive", path.Join("CannonCommander/Geteilt", p[0]), p[1], strings.NewReader("x")); err != nil {
+		if err := f.s.Upload(ctx, "gdrive", path.Join("CannonCommander/Shared", p[0]), p[1], strings.NewReader("x")); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if err := f.s.Remove(ctx, "gdrive", "CannonCommander/Geteilt/Urlaub"); err != nil {
+	if err := f.s.Remove(ctx, "gdrive", "CannonCommander/Shared/Urlaub"); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.s.Remove(ctx, "gdrive", "CannonCommander/Geteilt/bericht.pdf"); err != nil {
+	if err := f.s.Remove(ctx, "gdrive", "CannonCommander/Shared/bericht.pdf"); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.s.Remove(ctx, "gdrive", "CannonCommander/Geteilt/weg"); err != nil {
+	if err := f.s.Remove(ctx, "gdrive", "CannonCommander/Shared/weg"); err != nil {
 		t.Errorf("removing what is gone: %v", err)
 	}
 	if n := f.rc.count(); n != 0 {

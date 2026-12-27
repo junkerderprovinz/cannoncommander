@@ -174,11 +174,11 @@ func TestNextcloudSharesAFolderWithItsTree(t *testing.T) {
 	if link.URL != "https://cloud.example.org/s/tok7" {
 		t.Errorf("link %q", link.URL)
 	}
-	if got := f.files["/CannonCommander/Geteilt/Urlaub/2025/meer.jpg"]; got != "wellen" {
+	if got := f.files["/CannonCommander/Shared/Urlaub/2025/meer.jpg"]; got != "wellen" {
 		t.Errorf("meer.jpg holds %q, files %v", got, f.files)
 	}
 	share := f.shares["7"]
-	if share.Get("path") != "/CannonCommander/Geteilt/Urlaub" || share.Get("shareType") != "3" || share.Get("permissions") != "1" {
+	if share.Get("path") != "/CannonCommander/Shared/Urlaub" || share.Get("shareType") != "3" || share.Get("permissions") != "1" {
 		t.Errorf("share %v", share)
 	}
 	if share.Get("password") != "lang genug" || share.Get("expireDate") != time.Now().Add(48*time.Hour).UTC().Format("2006-01-02") {
@@ -194,10 +194,10 @@ func TestNextcloudGivesASecondShareOfTheSameNameItsOwnFolder(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if f.files["/CannonCommander/Geteilt/bericht.pdf"] != "eins" || f.files["/CannonCommander/Geteilt/bericht (1).pdf"] != "zwei" {
+	if f.files["/CannonCommander/Shared/bericht.pdf"] != "eins" || f.files["/CannonCommander/Shared/bericht (1).pdf"] != "zwei" {
 		t.Errorf("files %v", f.files)
 	}
-	if f.shares["8"].Get("path") != "/CannonCommander/Geteilt/bericht (1).pdf" {
+	if f.shares["8"].Get("path") != "/CannonCommander/Shared/bericht (1).pdf" {
 		t.Errorf("second share %v", f.shares["8"])
 	}
 }
@@ -221,7 +221,7 @@ func TestNextcloudRevokeTakesTheShareAndTheFilesDown(t *testing.T) {
 	if err := tg.Revoke(context.Background(), link); err != nil {
 		t.Fatal(err)
 	}
-	if len(f.shares) != 0 || f.dirs["/CannonCommander/Geteilt/Urlaub"] || len(f.files) != 0 {
+	if len(f.shares) != 0 || f.dirs["/CannonCommander/Shared/Urlaub"] || len(f.files) != 0 {
 		t.Errorf("left shares %v, files %v", f.shares, f.files)
 	}
 	if err := tg.Revoke(context.Background(), link); err != nil {

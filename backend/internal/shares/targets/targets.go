@@ -214,4 +214,4 @@ func single(name string, files []File) bool {
 }
 
 // folder is where the copies go on targets that keep folders.
-const folder = "CannonCommander/Geteilt"
+const folder = "CannonCommander/Shared"
