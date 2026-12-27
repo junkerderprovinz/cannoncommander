@@ -245,6 +245,12 @@ func (s *shell) SetAutoUpdate(on bool) error {
 
 func (s *shell) UpdateReady() string { return s.up.readyVersion() }
 
+var _ desktop.Updates = (*shell)(nil)
+
+func (s *shell) UpdateState() desktop.UpdateState { return s.up.state() }
+
+func (s *shell) UpdateNow() error { return s.up.request(s.machineFile) }
+
 func (s *shell) Restart() {
 	s.restart.Store(true)
 	s.app.Quit()
