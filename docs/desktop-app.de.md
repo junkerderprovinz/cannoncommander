@@ -58,6 +58,8 @@ Einmal am Tag sucht die App nach einem neuen Release, prüft den Download gegen 
 
 **Automatisch aktualisieren** unter **Einstellungen > Info** schaltet das ab, und **Nach Updates suchen** daneben geht trotzdem. Das Flatpak aktualisiert sich über `flatpak update` oder dein Software-Center.
 
+Sobald eine neue Version da ist, installiert sie **Jetzt aktualisieren** dort sofort, auch wenn **Automatisch aktualisieren** aus ist, und **Jetzt neu starten** startet sie. Die Kopie für alle Benutzer unter Windows überlässt auch das der geplanten Aufgabe.
+
 ## Hilfsprogramme {#helpers}
 
 Die App bringt ffmpeg für Vorschaubilder und Videos mit, 7-Zip für 7z-Archive, MuPDF für PDF-Seiten und Ghostscript für EPS- und PostScript-Dateien. Das Flatpak hat sein eigenes Ghostscript eingebaut. Unter Windows und Linux lädt der Installer die Hilfsprogramme getrennt herunter, und jedes Update erneuert sie. Auf dem Mac stecken sie in der App. Fehlt eins, holt **Einstellungen > Info** es wieder.
