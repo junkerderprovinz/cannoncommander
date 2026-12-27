@@ -3337,7 +3337,7 @@
       "how": {
         "own": "Nuoroda veda į tavo CannonCommander ir įkelia failus tiesiai iš tavo disko, be kopijos. Tam {name} turi būti pasiekiamas iš išorės.",
         "castleparcel": "Failai keliauja į {name} kaip šifruota kopija. Raktą žino tik nuoroda.",
-        "rclone": "Failai kaip kopija per nuotolinę vietą {name} keliauja į CannonCommander/Geteilt ir yra bendrinami iš ten.",
+        "rclone": "Failai kaip kopija per nuotolinę vietą {name} keliauja į CannonCommander/Shared ir yra bendrinami iš ten.",
         "nextcloud": "Failai keliauja į {name} kaip kopija, ir ten sukuriamas viešas bendrinimas.",
         "upload": "Failai įkeliami į {name}, o nuoroda gaunama iš ten."
       },
@@ -3378,7 +3378,7 @@
       "tokenTip": "Jį sukuri {name} nustatymuose.",
       "appPasswordTip": "Jį sukuri savo Nextcloud skiltyje Nustatymai, Saugumas.",
       "remote": "Nuotolinė vieta",
-      "remoteTip": "Bendrinami failai ten patenka į aplanką CannonCommander/Geteilt.",
+      "remoteTip": "Bendrinami failai ten patenka į aplanką CannonCommander/Shared.",
       "pickRemote": "Pasirink nuotolinę vietą",
       "noRemote": "Dar neturi nuotolinės vietos, skirtos {name}.",
       "newRemote": "Nustatyti nuotolinę vietą",

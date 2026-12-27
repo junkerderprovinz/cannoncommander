@@ -3133,7 +3133,7 @@
       "how": {
         "own": "Estekak zure CannonCommander-era darama eta zuzenean kargatzen du zure diskotik, kopiarik gabe. Horretarako, {name} kanpotik eskuragarri egon behar da.",
         "castleparcel": "Fitxategiak kopia zifratu gisa doaz {name} zerbitzura. Gakoa estekak bakarrik daki.",
-        "rclone": "Fitxategiak kopia gisa doaz {name} urrunekoaren bidez CannonCommander/Geteilt karpetara, eta handik partekatzen dira.",
+        "rclone": "Fitxategiak kopia gisa doaz {name} urrunekoaren bidez CannonCommander/Shared karpetara, eta handik partekatzen dira.",
         "nextcloud": "Fitxategiak kopia gisa doaz {name} zerbitzura, eta han partekatze publiko bat sortzen da haientzat.",
         "upload": "Fitxategiak {name} zerbitzura igotzen dira, eta esteka handik dator."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "{name} zerbitzuaren ezarpenetan sortzen duzu.",
       "appPasswordTip": "Zure Nextcloud-en sortzen duzu, Ezarpenak, Segurtasuna atalean.",
       "remote": "Urrunekoa",
-      "remoteTip": "Partekatutako fitxategiak han CannonCommander/Geteilt karpetan amaitzen dute.",
+      "remoteTip": "Partekatutako fitxategiak han CannonCommander/Shared karpetan amaitzen dute.",
       "pickRemote": "Aukeratu urruneko bat",
       "noRemote": "Oraindik ez duzu urrunekorik {name} zerbitzurako.",
       "newRemote": "Konfiguratu urruneko bat",

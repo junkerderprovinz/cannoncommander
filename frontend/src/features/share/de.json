@@ -87,7 +87,7 @@
     "how": {
       "own": "Der Link zeigt auf deinen CannonCommander und lädt live von deiner Platte, ohne Kopie. Dafür muss {name} von außen erreichbar sein.",
       "castleparcel": "Die Dateien gehen verschlüsselt als Kopie zu {name}. Den Schlüssel kennt nur der Link.",
-      "rclone": "Die Dateien gehen als Kopie über das Fernziel {name} nach CannonCommander/Geteilt und werden dort freigegeben.",
+      "rclone": "Die Dateien gehen als Kopie über das Fernziel {name} nach CannonCommander/Shared und werden dort freigegeben.",
       "nextcloud": "Die Dateien gehen als Kopie zu {name}. Dort entsteht eine öffentliche Freigabe.",
       "upload": "Die Dateien werden zu {name} hochgeladen, und der Link kommt von dort."
     },
@@ -128,7 +128,7 @@
     "tokenTip": "Den legst du in den Einstellungen von {name} an.",
     "appPasswordTip": "Das legst du in deiner Nextcloud unter Einstellungen, Sicherheit an.",
     "remote": "Fernziel",
-    "remoteTip": "Geteilte Dateien landen dort im Ordner CannonCommander/Geteilt.",
+    "remoteTip": "Geteilte Dateien landen dort im Ordner CannonCommander/Shared.",
     "pickRemote": "Fernziel wählen",
     "noRemote": "Für {name} hast du noch kein Fernziel.",
     "newRemote": "Fernziel einrichten",

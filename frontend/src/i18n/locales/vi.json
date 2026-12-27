@@ -3031,7 +3031,7 @@
       "how": {
         "own": "Liên kết trỏ đến CannonCommander của bạn và tải trực tiếp từ ổ đĩa của bạn, không cần bản sao. Vì vậy {name} phải truy cập được từ bên ngoài.",
         "castleparcel": "Các tệp được gửi đến {name} dưới dạng bản sao đã mã hóa. Chỉ liên kết mới biết khóa.",
-        "rclone": "Các tệp được gửi dưới dạng bản sao qua đích từ xa {name} vào CannonCommander/Geteilt và được chia sẻ từ đó.",
+        "rclone": "Các tệp được gửi dưới dạng bản sao qua đích từ xa {name} vào CannonCommander/Shared và được chia sẻ từ đó.",
         "nextcloud": "Các tệp được gửi đến {name} dưới dạng bản sao, và ở đó một lượt chia sẻ công khai được tạo cho chúng.",
         "upload": "Các tệp được tải lên {name}, và liên kết đến từ đó."
       },
@@ -3072,7 +3072,7 @@
       "tokenTip": "Bạn tạo nó trong phần cài đặt của {name}.",
       "appPasswordTip": "Bạn tạo nó trong Nextcloud của bạn, ở Cài đặt, Bảo mật.",
       "remote": "Đích từ xa",
-      "remoteTip": "Các tệp được chia sẻ sẽ nằm ở đó trong thư mục CannonCommander/Geteilt.",
+      "remoteTip": "Các tệp được chia sẻ sẽ nằm ở đó trong thư mục CannonCommander/Shared.",
       "pickRemote": "Chọn đích từ xa",
       "noRemote": "Bạn chưa có đích từ xa nào cho {name}.",
       "newRemote": "Thiết lập đích từ xa",

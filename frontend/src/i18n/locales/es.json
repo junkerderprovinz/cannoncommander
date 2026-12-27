@@ -3235,7 +3235,7 @@
       "how": {
         "own": "El enlace apunta a tu CannonCommander y carga en directo desde tu disco, sin copia. Para eso, {name} tiene que ser accesible desde fuera.",
         "castleparcel": "Los archivos van a {name} como copia cifrada. Solo el enlace conoce la clave.",
-        "rclone": "Los archivos van como copia por el remoto {name} a CannonCommander/Geteilt y se comparten desde allí.",
+        "rclone": "Los archivos van como copia por el remoto {name} a CannonCommander/Shared y se comparten desde allí.",
         "nextcloud": "Los archivos van a {name} como copia, y allí se crea un enlace público para ellos.",
         "upload": "Los archivos se suben a {name}, y el enlace sale de allí."
       },
@@ -3276,7 +3276,7 @@
       "tokenTip": "Lo creas en los ajustes de {name}.",
       "appPasswordTip": "La creas en tu Nextcloud, en Ajustes, Seguridad.",
       "remote": "Remoto",
-      "remoteTip": "Allí, los archivos compartidos acaban en la carpeta CannonCommander/Geteilt.",
+      "remoteTip": "Allí, los archivos compartidos acaban en la carpeta CannonCommander/Shared.",
       "pickRemote": "Elegir un remoto",
       "noRemote": "Todavía no tienes ningún remoto para {name}.",
       "newRemote": "Configurar un remoto",

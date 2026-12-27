@@ -3133,7 +3133,7 @@
       "how": {
         "own": "Tengillinn vísar á CannonCommander hjá þér og sækir beint af disknum þínum, án afrits. Til þess þarf {name} að vera aðgengilegt utan frá.",
         "castleparcel": "Skrárnar fara dulritaðar sem afrit til {name}. Aðeins tengillinn þekkir lykilinn.",
-        "rclone": "Skrárnar fara sem afrit um fjartenginguna {name} í CannonCommander/Geteilt og er deilt þaðan.",
+        "rclone": "Skrárnar fara sem afrit um fjartenginguna {name} í CannonCommander/Shared og er deilt þaðan.",
         "nextcloud": "Skrárnar fara sem afrit til {name}, þar sem opinber deiling verður til.",
         "upload": "Skránum er hlaðið upp til {name} og tengillinn kemur þaðan."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Þú býrð hann til í stillingum {name}.",
       "appPasswordTip": "Þú býrð það til í Nextcloud undir Stillingar, Öryggi.",
       "remote": "Fjartenging",
-      "remoteTip": "Deildar skrár lenda þar í möppunni CannonCommander/Geteilt.",
+      "remoteTip": "Deildar skrár lenda þar í möppunni CannonCommander/Shared.",
       "pickRemote": "Velja fjartengingu",
       "noRemote": "Þú ert ekki enn með fjartengingu fyrir {name}.",
       "newRemote": "Setja upp fjartengingu",

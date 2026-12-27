@@ -3031,7 +3031,7 @@
       "how": {
         "own": "Tautan mengarah ke CannonCommander Anda dan memuat langsung dari disk Anda, tanpa salinan. Untuk itu, {name} harus bisa dijangkau dari luar.",
         "castleparcel": "Berkas dikirim ke {name} sebagai salinan terenkripsi. Kuncinya hanya ada di tautan.",
-        "rclone": "Berkas dikirim sebagai salinan lewat remote {name} ke CannonCommander/Geteilt dan dibagikan dari sana.",
+        "rclone": "Berkas dikirim sebagai salinan lewat remote {name} ke CannonCommander/Shared dan dibagikan dari sana.",
         "nextcloud": "Berkas dikirim ke {name} sebagai salinan, lalu di sana dibuat tautan berbagi publik.",
         "upload": "Berkas diunggah ke {name}, dan tautannya datang dari sana."
       },
@@ -3072,7 +3072,7 @@
       "tokenTip": "Token ini Anda buat di pengaturan {name}.",
       "appPasswordTip": "Kata sandi ini Anda buat di Nextcloud Anda, di Pengaturan, Keamanan.",
       "remote": "Remote",
-      "remoteTip": "Berkas yang dibagikan masuk ke folder CannonCommander/Geteilt di sana.",
+      "remoteTip": "Berkas yang dibagikan masuk ke folder CannonCommander/Shared di sana.",
       "pickRemote": "Pilih remote",
       "noRemote": "Anda belum punya remote untuk {name}.",
       "newRemote": "Siapkan remote",

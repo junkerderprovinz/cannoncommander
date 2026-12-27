@@ -3235,7 +3235,7 @@
       "how": {
         "own": "Saite ved uz tavu CannonCommander un ielādē failus tieši no tava diska, bez kopijas. Tāpēc {name} jābūt sasniedzamam no ārpuses.",
         "castleparcel": "Faili nonāk pie {name} kā šifrēta kopija. Atslēgu zina tikai saite.",
-        "rclone": "Faili kā kopija caur attālo vietu {name} nonāk mapē CannonCommander/Geteilt un tiek koplietoti no turienes.",
+        "rclone": "Faili kā kopija caur attālo vietu {name} nonāk mapē CannonCommander/Shared un tiek koplietoti no turienes.",
         "nextcloud": "Faili nonāk pie {name} kā kopija, un tur tiek izveidots publisks koplietojums.",
         "upload": "Faili tiek augšupielādēti uz {name}, un saite nāk no turienes."
       },
@@ -3276,7 +3276,7 @@
       "tokenTip": "To izveido {name} iestatījumos.",
       "appPasswordTip": "To izveido savā Nextcloud sadaļā Iestatījumi, Drošība.",
       "remote": "Attālā vieta",
-      "remoteTip": "Koplietotie faili tur nonāk mapē CannonCommander/Geteilt.",
+      "remoteTip": "Koplietotie faili tur nonāk mapē CannonCommander/Shared.",
       "pickRemote": "Izvēlies attālo vietu",
       "noRemote": "Pakalpojumam {name} tev vēl nav attālās vietas.",
       "newRemote": "Iestatīt attālo vietu",

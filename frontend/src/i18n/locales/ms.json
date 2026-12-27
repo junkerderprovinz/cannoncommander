@@ -3031,7 +3031,7 @@
       "how": {
         "own": "Pautan menghala ke CannonCommander anda dan memuatkan terus dari cakera anda, tanpa salinan. Untuk itu, {name} mesti boleh dicapai dari luar.",
         "castleparcel": "Fail dihantar ke {name} sebagai salinan yang disulitkan. Hanya pautan yang tahu kuncinya.",
-        "rclone": "Fail dihantar sebagai salinan melalui storan jauh {name} ke CannonCommander/Geteilt dan dikongsi dari situ.",
+        "rclone": "Fail dihantar sebagai salinan melalui storan jauh {name} ke CannonCommander/Shared dan dikongsi dari situ.",
         "nextcloud": "Fail dihantar ke {name} sebagai salinan, dan di situ satu perkongsian awam dibuat.",
         "upload": "Fail dimuat naik ke {name}, dan pautannya datang dari situ."
       },
@@ -3072,7 +3072,7 @@
       "tokenTip": "Anda membuatnya dalam tetapan {name}.",
       "appPasswordTip": "Anda membuatnya dalam Nextcloud anda di bawah Tetapan, Keselamatan.",
       "remote": "Storan jauh",
-      "remoteTip": "Fail yang dikongsi masuk ke folder CannonCommander/Geteilt di situ.",
+      "remoteTip": "Fail yang dikongsi masuk ke folder CannonCommander/Shared di situ.",
       "pickRemote": "Pilih storan jauh",
       "noRemote": "Anda belum ada storan jauh untuk {name}.",
       "newRemote": "Sediakan storan jauh",

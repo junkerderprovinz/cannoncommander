@@ -3235,7 +3235,7 @@
       "how": {
         "own": "L'enllaç apunta al vostre CannonCommander i carrega en directe des del vostre disc, sense cap còpia. Per això, {name} ha de ser accessible des de fora.",
         "castleparcel": "Els fitxers van a {name} com a còpia xifrada. Només l'enllaç coneix la clau.",
-        "rclone": "Els fitxers van com a còpia pel remot {name} a CannonCommander/Geteilt i es comparteixen des d'allà.",
+        "rclone": "Els fitxers van com a còpia pel remot {name} a CannonCommander/Shared i es comparteixen des d'allà.",
         "nextcloud": "Els fitxers van a {name} com a còpia, i allà se'n crea una compartició pública.",
         "upload": "Els fitxers es pugen a {name}, i l'enllaç surt d'allà."
       },
@@ -3276,7 +3276,7 @@
       "tokenTip": "El creeu a la configuració de {name}.",
       "appPasswordTip": "La creeu al vostre Nextcloud, a Paràmetres, Seguretat.",
       "remote": "Remot",
-      "remoteTip": "Allà, els fitxers compartits van a parar a la carpeta CannonCommander/Geteilt.",
+      "remoteTip": "Allà, els fitxers compartits van a parar a la carpeta CannonCommander/Shared.",
       "pickRemote": "Tria un remot",
       "noRemote": "Encara no teniu cap remot per a {name}.",
       "newRemote": "Configura un remot",

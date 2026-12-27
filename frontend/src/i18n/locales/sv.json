@@ -3133,7 +3133,7 @@
       "how": {
         "own": "Länken pekar på din CannonCommander och läser direkt från din disk, utan kopia. Därför måste {name} gå att nå utifrån.",
         "castleparcel": "Filerna skickas till {name} som en krypterad kopia. Bara länken känner till nyckeln.",
-        "rclone": "Filerna skickas som en kopia via fjärrmålet {name} till CannonCommander/Geteilt och delas därifrån.",
+        "rclone": "Filerna skickas som en kopia via fjärrmålet {name} till CannonCommander/Shared och delas därifrån.",
         "nextcloud": "Filerna skickas som en kopia till {name}, där en offentlig delning skapas för dem.",
         "upload": "Filerna laddas upp till {name}, och länken kommer därifrån."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Du skapar en i inställningarna för {name}.",
       "appPasswordTip": "Du skapar ett i din Nextcloud under Inställningar, Säkerhet.",
       "remote": "Fjärrmål",
-      "remoteTip": "Delade filer hamnar där i mappen CannonCommander/Geteilt.",
+      "remoteTip": "Delade filer hamnar där i mappen CannonCommander/Shared.",
       "pickRemote": "Välj fjärrmål",
       "noRemote": "Du har inget fjärrmål för {name} än.",
       "newRemote": "Konfigurera ett fjärrmål",

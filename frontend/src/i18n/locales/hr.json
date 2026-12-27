@@ -3235,7 +3235,7 @@
       "how": {
         "own": "Poveznica vodi na vaš CannonCommander i učitava izravno s vašeg diska, bez kopije. Za to {name} mora biti dostupan izvana.",
         "castleparcel": "Datoteke idu na {name} kao šifrirana kopija. Ključ zna samo poveznica.",
-        "rclone": "Datoteke idu kao kopija preko udaljene pohrane {name} u CannonCommander/Geteilt i ondje se dijele.",
+        "rclone": "Datoteke idu kao kopija preko udaljene pohrane {name} u CannonCommander/Shared i ondje se dijele.",
         "nextcloud": "Datoteke idu na {name} kao kopija i ondje nastaje javno dijeljenje.",
         "upload": "Datoteke se prenose na {name}, a poveznica dolazi odande."
       },
@@ -3276,7 +3276,7 @@
       "tokenTip": "Njega stvarate u postavkama za {name}.",
       "appPasswordTip": "Nju stvarate u svojem Nextcloudu pod Postavke, Sigurnost.",
       "remote": "Udaljena pohrana",
-      "remoteTip": "Dijeljene datoteke ondje završavaju u mapi CannonCommander/Geteilt.",
+      "remoteTip": "Dijeljene datoteke ondje završavaju u mapi CannonCommander/Shared.",
       "pickRemote": "Odaberi udaljenu pohranu",
       "noRemote": "Za {name} još nemate udaljenu pohranu.",
       "newRemote": "Postavi udaljenu pohranu",

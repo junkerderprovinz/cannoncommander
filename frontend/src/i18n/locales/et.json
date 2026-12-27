@@ -3133,7 +3133,7 @@
       "how": {
         "own": "Link viitab sinu CannonCommanderile ja laadib otse sinu kettalt, ilma koopiata. Selleks peab {name} olema väljastpoolt kättesaadav.",
         "castleparcel": "Failid lähevad teenusesse {name} krüptitud koopiana. Võtit teab ainult link.",
-        "rclone": "Failid lähevad koopiana kaugsihtkoha {name} kaudu kausta CannonCommander/Geteilt ja neid jagatakse sealt.",
+        "rclone": "Failid lähevad koopiana kaugsihtkoha {name} kaudu kausta CannonCommander/Shared ja neid jagatakse sealt.",
         "nextcloud": "Failid lähevad koopiana teenusesse {name} ja seal luuakse neile avalik jagamine.",
         "upload": "Failid laaditakse üles teenusesse {name} ja link tuleb sealt."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Selle saad luua teenuse {name} seadistustes.",
       "appPasswordTip": "Selle saad luua oma Nextcloudis jaotises Seadistused, Turvalisus.",
       "remote": "Kaugsihtkoht",
-      "remoteTip": "Jagatud failid jõuavad seal kausta CannonCommander/Geteilt.",
+      "remoteTip": "Jagatud failid jõuavad seal kausta CannonCommander/Shared.",
       "pickRemote": "Vali kaugsihtkoht",
       "noRemote": "Sul pole veel kaugsihtkohta teenuse {name} jaoks.",
       "newRemote": "Seadista kaugsihtkoht",

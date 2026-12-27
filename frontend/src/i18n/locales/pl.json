@@ -3337,7 +3337,7 @@
       "how": {
         "own": "Link prowadzi do twojego CannonCommandera i wczytuje pliki prosto z twojego dysku, bez kopii. Dlatego {name} musi być dostępny z zewnątrz.",
         "castleparcel": "Pliki trafiają do {name} jako zaszyfrowana kopia. Klucz zna tylko link.",
-        "rclone": "Pliki trafiają jako kopia przez zdalny cel {name} do CannonCommander/Geteilt i stamtąd są udostępniane.",
+        "rclone": "Pliki trafiają jako kopia przez zdalny cel {name} do CannonCommander/Shared i stamtąd są udostępniane.",
         "nextcloud": "Pliki trafiają do {name} jako kopia i tam powstaje publiczne udostępnienie.",
         "upload": "Pliki są przesyłane do {name}, a link przychodzi stamtąd."
       },
@@ -3378,7 +3378,7 @@
       "tokenTip": "Tworzysz go w ustawieniach {name}.",
       "appPasswordTip": "Tworzysz je w Nextcloud w sekcji Ustawienia, Bezpieczeństwo.",
       "remote": "Zdalny cel",
-      "remoteTip": "Udostępniane pliki trafiają tam do folderu CannonCommander/Geteilt.",
+      "remoteTip": "Udostępniane pliki trafiają tam do folderu CannonCommander/Shared.",
       "pickRemote": "Wybierz zdalny cel",
       "noRemote": "Nie masz jeszcze zdalnego celu dla {name}.",
       "newRemote": "Skonfiguruj zdalny cel",

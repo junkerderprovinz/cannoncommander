@@ -3133,7 +3133,7 @@
       "how": {
         "own": "Bağlantı senin CannonCommander'ına gider ve dosyaları kopya olmadan doğrudan diskinden yükler. Bunun için {name} dışarıdan erişilebilir olmalı.",
         "castleparcel": "Dosyalar şifreli bir kopya olarak {name} hizmetine gider. Anahtarı yalnızca bağlantı bilir.",
-        "rclone": "Dosyalar bir kopya olarak {name} uzak konumu üzerinden CannonCommander/Geteilt klasörüne gider ve oradan paylaşılır.",
+        "rclone": "Dosyalar bir kopya olarak {name} uzak konumu üzerinden CannonCommander/Shared klasörüne gider ve oradan paylaşılır.",
         "nextcloud": "Dosyalar bir kopya olarak {name} hizmetine gider ve orada onlar için herkese açık bir paylaşım oluşturulur.",
         "upload": "Dosyalar {name} hizmetine yüklenir ve bağlantı oradan gelir."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Bunu {name} ayarlarında oluşturursun.",
       "appPasswordTip": "Bunu Nextcloud'unda Ayarlar, Güvenlik altında oluşturursun.",
       "remote": "Uzak konum",
-      "remoteTip": "Paylaşılan dosyalar orada CannonCommander/Geteilt klasörüne düşer.",
+      "remoteTip": "Paylaşılan dosyalar orada CannonCommander/Shared klasörüne düşer.",
       "pickRemote": "Uzak konum seç",
       "noRemote": "{name} için henüz bir uzak konumun yok.",
       "newRemote": "Uzak konum kur",

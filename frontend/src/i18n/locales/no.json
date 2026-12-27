@@ -3133,7 +3133,7 @@
       "how": {
         "own": "Lenken peker til din CannonCommander og laster direkte fra disken din, uten kopi. Da må {name} kunne nås utenfra.",
         "castleparcel": "Filene går til {name} som en kryptert kopi. Bare lenken kjenner nøkkelen.",
-        "rclone": "Filene går som kopi via det eksterne målet {name} til CannonCommander/Geteilt og deles derfra.",
+        "rclone": "Filene går som kopi via det eksterne målet {name} til CannonCommander/Shared og deles derfra.",
         "nextcloud": "Filene går til {name} som kopi, og der opprettes en offentlig deling.",
         "upload": "Filene lastes opp til {name}, og lenken kommer derfra."
       },
@@ -3174,7 +3174,7 @@
       "tokenTip": "Det lager du i innstillingene til {name}.",
       "appPasswordTip": "Det lager du i Nextcloud under Innstillinger, Sikkerhet.",
       "remote": "Eksternt mål",
-      "remoteTip": "Delte filer havner der i mappen CannonCommander/Geteilt.",
+      "remoteTip": "Delte filer havner der i mappen CannonCommander/Shared.",
       "pickRemote": "Velg eksternt mål",
       "noRemote": "Du har ikke noe eksternt mål for {name} ennå.",
       "newRemote": "Sett opp eksternt mål",

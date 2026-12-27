@@ -3031,7 +3031,7 @@
       "how": {
         "own": "リンクはあなたの CannonCommander を指し、コピーせずにディスクから直接読み込みます。そのため {name} に外部からアクセスできる必要があります。",
         "castleparcel": "ファイルは暗号化されたコピーとして {name} に送られます。鍵を知っているのはリンクだけです。",
-        "rclone": "ファイルはリモート {name} を通じて CannonCommander/Geteilt にコピーされ、そこから共有されます。",
+        "rclone": "ファイルはリモート {name} を通じて CannonCommander/Shared にコピーされ、そこから共有されます。",
         "nextcloud": "ファイルはコピーとして {name} に送られ、そこで公開共有が作られます。",
         "upload": "ファイルは {name} にアップロードされ、リンクはそこで発行されます。"
       },
@@ -3072,7 +3072,7 @@
       "tokenTip": "{name} の設定で作成できます。",
       "appPasswordTip": "Nextcloud の「設定」の「セキュリティ」で作成できます。",
       "remote": "リモート",
-      "remoteTip": "共有したファイルはそこの CannonCommander/Geteilt フォルダーに入ります。",
+      "remoteTip": "共有したファイルはそこの CannonCommander/Shared フォルダーに入ります。",
       "pickRemote": "リモートを選択",
       "noRemote": "{name} 用のリモートがまだありません。",
       "newRemote": "リモートを設定",

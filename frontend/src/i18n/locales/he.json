@@ -3235,7 +3235,7 @@
       "how": {
         "own": "הקישור מוביל ל־CannonCommander שלך וטוען ישירות מהדיסק שלך, בלי עותק. לשם כך {name} צריך להיות נגיש מבחוץ.",
         "castleparcel": "הקבצים נשלחים אל {name} כעותק מוצפן. רק הקישור יודע את המפתח.",
-        "rclone": "הקבצים נשלחים כעותק דרך היעד המרוחק {name} אל CannonCommander/Geteilt ומשותפים משם.",
+        "rclone": "הקבצים נשלחים כעותק דרך היעד המרוחק {name} אל CannonCommander/Shared ומשותפים משם.",
         "nextcloud": "הקבצים נשלחים אל {name} כעותק, ושם נוצר עבורם שיתוף ציבורי.",
         "upload": "הקבצים מועלים אל {name}, והקישור מגיע משם."
       },
@@ -3276,7 +3276,7 @@
       "tokenTip": "יוצרים אותו בהגדרות של {name}.",
       "appPasswordTip": "יוצרים אותה ב־Nextcloud שלך תחת הגדרות, אבטחה.",
       "remote": "יעד מרוחק",
-      "remoteTip": "קבצים משותפים נשמרים שם בתיקייה CannonCommander/Geteilt.",
+      "remoteTip": "קבצים משותפים נשמרים שם בתיקייה CannonCommander/Shared.",
       "pickRemote": "בחירת יעד מרוחק",
       "noRemote": "עדיין אין לך יעד מרוחק עבור {name}.",
       "newRemote": "הגדרת יעד מרוחק",

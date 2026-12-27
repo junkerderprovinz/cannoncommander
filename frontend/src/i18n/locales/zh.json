@@ -3031,7 +3031,7 @@
       "how": {
         "own": "链接指向你的 CannonCommander，直接从你的磁盘实时读取，不会复制。为此，{name} 必须能从外部访问。",
         "castleparcel": "文件会加密复制到 {name}。只有链接知道密钥。",
-        "rclone": "文件会通过远程存储 {name} 复制到 CannonCommander/Geteilt，并从那里分享。",
+        "rclone": "文件会通过远程存储 {name} 复制到 CannonCommander/Shared，并从那里分享。",
         "nextcloud": "文件会复制到 {name}，并在那里创建公开分享。",
         "upload": "文件会上传到 {name}，链接由那里生成。"
       },
@@ -3072,7 +3072,7 @@
       "tokenTip": "可以在 {name} 的设置中创建。",
       "appPasswordTip": "可以在你的 Nextcloud 的“设置，安全”中创建。",
       "remote": "远程存储",
-      "remoteTip": "分享的文件会放在那里的 CannonCommander/Geteilt 文件夹中。",
+      "remoteTip": "分享的文件会放在那里的 CannonCommander/Shared 文件夹中。",
       "pickRemote": "选择远程存储",
       "noRemote": "你还没有用于 {name} 的远程存储。",
       "newRemote": "设置远程存储",
