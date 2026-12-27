@@ -1,6 +1,6 @@
 # The config file
 
-Most settings live in the interface under **Settings**. A few, such as single sign-on or the proxy setup, live in `/config/config.yaml`, which the container writes with good defaults on its first start.
+Most settings live in the interface under **Settings**. A few, such as the proxy setup, live only in `/config/config.yaml`, which the container writes with good defaults on its first start.
 
 ## Edit config.yaml {#edit}
 
@@ -24,12 +24,12 @@ CannonCommander itself does not open its own data folder, see [Security](../secu
 An admin can save every setting to a file and load it on another server:
 
 1. Open **Settings > System**.
-2. **Export** writes the settings to a file.
+2. Under **Back up the settings**, **Export** writes them to a file.
 3. On the new server, **Import** reads it back.
 
 ![Settings, System: back up the settings with Export and Import, the log level and the restart.](../assets/screenshots/system.png)
 
-The same page sets the **Log** level and **Restart**s the service.
+The **Service** card on the same page sets the **Log** level and has **Restart**.
 
 ## Environment variables {#env}
 

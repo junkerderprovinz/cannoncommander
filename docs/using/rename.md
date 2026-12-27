@@ -4,16 +4,18 @@ Rename a whole set of files with a pattern, and see every new name before anythi
 
 ## A single file {#one}
 
-++f2++ renames the file under the cursor right in the list. ++enter++ keeps the new name, ++esc++ the old one.
+++f2++ turns the name into a field right in the row, with a file's name selected up to its extension. ++enter++ or a click elsewhere keeps the new name, ++esc++ the old one. A name that is taken or not allowed says why under the field. With several files marked, ++f2++ opens **Rename many**.
 
 ## Many files with a pattern {#pattern}
 
 1. Mark the files.
 2. Press ++ctrl+m++ or choose **Edit > Rename many**.
-3. Type a pattern into **Name**, such as `Urlaub-[C]`. The right side shows the new names as you type.
+3. Type a pattern into **Name**, such as `Holiday-[C3]`. The right side shows the new names as you type.
 4. Click **Rename**. ++ctrl+z++ takes it back.
 
-![The Rename many window: the pattern Urlaub-[C] in the name field, the building blocks below, and the preview with old and new names.](../assets/screenshots/rename.png)
+When CannonCommander can reach Docker or libvirt, the window lists the containers and VMs that use the marked files, see [Who uses a folder](jobs.md#used-by).
+
+![The Rename many window: the pattern Holiday-[C3] in the name field, the building blocks below, and the preview with old and new names.](../assets/screenshots/rename.png)
 
 ## Building blocks {#tokens}
 
@@ -30,13 +32,13 @@ Rename a whole set of files with a pattern, and see every new name before anythi
 | `[R]` | Resolution, such as 1920x1080 |
 | `[S2]` and `[F2]` | Season and episode from a name such as S01E02 |
 
-Click a block in the window and it goes into the pattern.
+Click a block in the window and it goes into the pattern. **Ending** takes a pattern of its own, and **Counter** sets where the count starts and its step.
 
 ## Examples {#examples}
 
 | Pattern | Before | After |
 |---|---|---|
-| `Urlaub-[C3]` | `DSC_0001.jpg` | `Urlaub-001.jpg` |
+| `Holiday-[C3]` | `DSC_0001.jpg` | `Holiday-001.jpg` |
 | `[A] [K]` | `IMG_0203.jpg` | `2026-06-06 Pixel 9.jpg` |
 | `[I] - [T]` | `track01.flac` | `Kevin MacLeod - Monkeys Spinning Monkeys.flac` |
 | `Pioneer One S[S2]E[F2]` | `pioneer.one.s01e03.mkv` | `Pioneer One S01E03.mkv` |

@@ -1,6 +1,6 @@
-# MOS, ZimaOS, CasaOS and umbrelOS
+# App stores
 
-CannonCommander is in the app stores of these systems too. Each install takes a few clicks and shows the system's own storage folder.
+CannonCommander is in the app stores of MOS, ZimaOS, CasaOS and umbrelOS, and TrueNAS takes it as a ready-made file. Each install shows the system's own storage folder.
 
 === "MOS"
 
@@ -20,10 +20,12 @@ CannonCommander is in the app stores of these systems too. Each install takes a 
     2. Install **CannonCommander** from it.
     3. Open it from the home screen. It shows umbrelOS's storage folder.
 
-After the first click you see the two panels:
+=== "TrueNAS"
 
-![The two panels after the install.](../assets/screenshots/panels-dark.png#only-dark)
-![The two panels after the install.](../assets/screenshots/panels-light.png#only-light)
+    1. Copy the [TrueNAS file](https://github.com/junkerderprovinz/truenas-apps/blob/main/apps/cannoncommander.yaml).
+    2. In TrueNAS, open **Apps**, then **Discover Apps**, and choose **Install via YAML** in the menu beside **Custom App**.
+    3. Name the app `cannoncommander` and paste the file. Replace `tank` with the name of your pool and save.
+    4. Open `http://<your server>:8480`. It shows your pools.
 
 To show other folders, add them under **Settings > Sources**. See [Folders](../configuration/folders.md).
 

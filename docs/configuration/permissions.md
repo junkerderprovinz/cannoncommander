@@ -13,11 +13,12 @@ On other servers, set `PUID` and `PGID` to the user who owns your files. `id` on
 
 ## The capabilities it keeps {#capabilities}
 
-The server runs as `nobody` and keeps four capabilities of root. The Unraid template sets them for you:
+The server runs as `nobody` and keeps a few capabilities of root, each only when the container has it. Docker and the Unraid template grant them:
 
 - `CHOWN` and `FOWNER` let **Set permissions the Unraid way** hand files to `nobody:users`.
 - `DAC_READ_SEARCH` reads files that only root may read, such as the share settings in `/boot/config`.
 - `DAC_OVERRIDE` writes where only root may write, such as Unraid's notification folder and the folders on the flash the [storeroom](unraid.md#storeroom) clears away from.
+- `NET_BIND_SERVICE` opens port 80 where ports below 1024 belong to root, such as in an LXC on Proxmox.
 
 The file manager's own [users](../access/users.md) and [rules](../access/rules.md) still decide what each person sees and changes.
 

@@ -17,13 +17,13 @@ Each panel shows a folder, with tabs if you want more. Mark files on one side, p
 
 ![The copy window for a film and a zip file going from downloads to backups.](assets/screenshots/copy.png)
 
-A copy, move or delete becomes a job on the server. You keep working while it runs, follow its speed, pause it or cap it, and close the browser without stopping it. Deleted files land in a trash first.
+A copy, move or delete becomes a job on the server. You keep working while it runs, follow its speed, pause it or cap it, and close the browser without stopping it. Deleted files go to a trash first.
 
 [Copy and move](using/jobs.md) · [Trash and undo](using/trash.md)
 
 ## Every cloud, browsed like a folder {#remotes}
 
-![The window for adding a remote, with a search field and a grid of providers.](assets/screenshots/remote-add.png)
+![The window for adding a remote, with a grid of providers.](assets/screenshots/remote-add.png)
 
 SFTP, SMB, WebDAV, S3 and the big cloud drives mount through rclone and show up in the folder tree next to your shares.
 
@@ -33,7 +33,7 @@ SFTP, SMB, WebDAV, S3 and the big cloud drives mount through rclone and show up 
 
 ![A holiday photo shown large over the panels, with its size, date and permissions beside it.](assets/screenshots/quicklook.png)
 
-++space++ shows the file under the cursor large, with its details. The arrow keys walk through the folder. Pictures, videos, music, PDFs, text, code and Office files all open this way.
+++space++ shows the file under the cursor large, with its details, and the arrow keys walk through the folder. Pictures, videos, music, PDFs, Office and Adobe files, mails, fonts, web pages, text and code all open this way.
 
 [Quick look and preview](using/quick-look.md)
 

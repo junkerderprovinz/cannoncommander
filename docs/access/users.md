@@ -2,7 +2,7 @@
 
 Give each person an account of their own, with a role and a folder they stay inside.
 
-![Settings, Users & groups: Junker der Provinz as admin, Anna as user in the photos, Gast read only in the films, and the groups admins and familie.](../assets/screenshots/users.png)
+![Settings, Users & groups: Junker der Provinz as admin, Anna as user in the photos, Guest read only in the movies, and the groups admins and family.](../assets/screenshots/users.png)
 
 ## Add a user {#add}
 
@@ -30,7 +30,15 @@ The owner, the account that set the first password, always stays an admin. Nobod
 
 ## Groups {#groups}
 
-A group bundles people so an [access rule](rules.md) can apply to all of them at once. **Add a group**, give it a name, then add members from the user's window.
+A group bundles people so an [access rule](rules.md) can apply to all of them at once. Click **Add a group**, give it a name and switch on its **Members**. The user's window has the same switches under **Groups**.
+
+## Change a password {#password}
+
+Open the user and click **Set a new one** next to **Password**. The new password signs the person out everywhere. Switch on **Also end tokens and passkeys** to take those away as well. You change your own password under [Account & security](sign-in.md#change).
+
+## Sessions, tokens and passkeys {#access}
+
+Open the user and click **View** next to **Access**. The window lists the person's sessions, API tokens and passkeys. End them one by one, or all at once with **End all access**. The password stays.
 
 ## Block a user {#block}
 
@@ -38,6 +46,6 @@ Open the user and switch on **Blocked**. The account signs in nowhere until you 
 
 ## Remove a user {#remove}
 
-Open the user and choose **Remove user**. Their files stay where they are, and their share links stop working.
+Open **More actions** on the user's row and choose **Remove**. Their files stay where they are, and their share links stop working.
 
 In the desktop app there are no users. It runs for you alone, see [Desktop app](../desktop-app.md).

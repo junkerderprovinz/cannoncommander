@@ -4,16 +4,14 @@
 
 1. Mark the files and folders.
 2. Press ++alt+p++ or choose **File > Pack**.
-3. Give the archive a name and pick a **Format**:
-    - **zip** opens on every system without an extra program.
-    - **tar.zst** is the fastest and keeps rights and owners.
-    - **7z** packs the smallest.
-    - **rar** needs the rar program on the server.
-4. Pick a **Compression**. Photos, videos and music hardly get smaller, so **None** saves time for them.
-5. Add a **Password** if you like. zip, 7z and rar encrypt with AES-256.
-6. Click **Pack**. It runs as a job and the archive lands in the other panel's folder.
+3. Give the archive a **Name**. It lands in the **Folder** below, which starts with the other panel's folder.
+4. **More options** opens the rest:
+    - **Format**: **zip** opens on every system without an extra program, **tar.zst** is the fastest and keeps rights and owners, **7z** packs the smallest, and **rar** needs the rar program on the server.
+    - **Compression**: photos, videos and music hardly get smaller, so **None** saves time for them.
+    - **Password**: zip, 7z and rar encrypt with AES-256.
+5. Click **Pack**. It runs as a job.
 
-![The Pack window: two files, the name, the formats zip, tar.zst, 7z and rar, the compression and the target folder.](../assets/screenshots/pack.png)
+![The Pack window: two files, the name of the archive and the target folder.](../assets/screenshots/pack.png)
 
 ## Look inside an archive {#browse}
 
@@ -23,10 +21,11 @@ Double click an archive, or press ++enter++ on it. It opens like a folder, read 
 
 ## Unpack {#unpack}
 
-1. Mark one or more archives.
+1. Mark one or more archives, or files inside an open archive.
 2. Press ++alt+u++ or choose **File > Unpack**.
-3. **Into a folder of its own** keeps each archive's files apart.
-4. Choose what happens when a file exists already, and click **Unpack**.
+3. Check the **Folder**. **Into a folder of its own** keeps each archive's files apart.
+4. Choose what happens **When it exists already**: Skip, Keep both or Replace. An encrypted archive asks for its password.
+5. Click **Unpack**.
 
 ZIP, 7z, RAR, TAR and its compressed kinds all unpack.
 

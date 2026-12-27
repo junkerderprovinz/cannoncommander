@@ -23,11 +23,11 @@ A source is a folder CannonCommander shows at the top of the folder tree, with a
 
 1. Click **Add a source**.
 2. Give it a **Name**, such as Disk 3, and pick the **Folder**.
-3. Choose whether to **Read in for search**, and which names to leave out, such as `cache` or `*.tmp`.
+3. Choose whether to **Read in for search**, and list names to leave out under **Don't read in**, such as `cache` or `*.tmp`.
 4. Switch on **Read only** if nobody, admins included, should change anything there.
 5. Restart CannonCommander when the page asks for it.
 
-To browse a single disk or pool, add it here, such as `/mnt/disk3`.
+Admins reach the disks and pools below `/mnt` without adding them, and the **Disks and pools** card lists them. Add one here, such as `/mnt/disk3`, to give it a place at the top of the folder tree.
 
 ### On other servers {#other}
 
@@ -35,4 +35,4 @@ CannonCommander starts with `/mnt/user`. On a server without that folder, add yo
 
 ## The desktop app {#desktop}
 
-The desktop app starts with your home folder. On Windows every drive is a source, on a Mac your home folder and `/Volumes`, on Linux your home folder and whichever of `/media`, `/run/media` and `/mnt` exist. **Settings > Sources** changes that list.
+On Windows every drive is a source, and on a Mac your home folder and `/Volumes`. On Linux the one source is the whole computer from `/`, with only your home folder read in for search. **Settings > Sources** changes that list.

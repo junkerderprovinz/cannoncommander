@@ -11,8 +11,8 @@ The Unraid template sets everything up for a normal server. The defaults are fin
 
 You land in the two panels, with your user shares on both sides:
 
-![The two panels after the install: downloads on the left, the user shares on the right.](../assets/screenshots/panels-dark.png#only-dark)
-![The two panels after the install: downloads on the left, the user shares on the right.](../assets/screenshots/panels-light.png#only-light)
+![The two panels after the install: downloads on the left, backups on the right.](../assets/screenshots/panels-dark.png#only-dark)
+![The two panels after the install: downloads on the left, backups on the right.](../assets/screenshots/panels-light.png#only-light)
 
 ## What the template maps {#mappings}
 
@@ -26,6 +26,8 @@ You land in the two panels, with your user shares on both sides:
 | Unraid settings | `/boot/config`, read only | Share settings, for placing files and for permissions |
 
 The variables `PUID`, `PGID` and `UMASK` are explained under [Permissions](../configuration/permissions.md).
+
+The advanced view has more fields, off or empty until you need them: **Docker socket**, **Docker templates** and **Compose stacks** for the [storeroom](../configuration/unraid.md#storeroom) and the [office servers](../integrations/office.md#connect), and **Unraid write access**, **emhttpd socket** and **Unraid notifications** for [spinning disks down and notifications](../configuration/unraid.md#write).
 
 !!! tip "Next step"
     Everyone who reaches port 8480 can do everything in CannonCommander until you set a password. Set one before others can reach it: [First start](first-start.md).

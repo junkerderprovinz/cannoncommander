@@ -1,7 +1,7 @@
 // Takes the pictures of the documentation site from the real interface, running against the fixture server and its
-// made-up tree, the way .github/assets/screenshots/render.mjs takes the README pictures. Each one is the bare
-// interface at 1440x900, without a frame, saved to docs/assets/screenshots/. A shot marked light is taken in both
-// themes, as name-dark.png and name-light.png.
+// made-up tree, the way .github/assets/screenshots/render.mjs takes the README pictures. Each one is the bare interface
+// at 1440x900 unless the shot names its own view, without a frame, saved to docs/assets/screenshots/. A shot marked
+// light is taken in both themes, as name-dark.png and name-light.png.
 //
 // Needs npm ci in frontend/ and prototype/. A fixture server already listening on the port is used as it is.
 //
@@ -22,10 +22,10 @@ const VIEW = { width: 1440, height: 900 };
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const panel = (tab, i) => tab.locator(`[data-panel="${i}"]`);
 const row = (tab, i, name) => panel(tab, i).getByText(name, { exact: true }).first();
-// A plain click only moves the cursor, so the first name is marked with Ctrl as well.
+// A plain click marks the first name, and Ctrl adds the rest without dropping it.
 async function mark(tab, i, first, ...rest) {
   await row(tab, i, first).click();
-  for (const name of [...rest, first]) await row(tab, i, name).click({ modifiers: ['Control'] });
+  for (const name of rest) await row(tab, i, name).click({ modifiers: ['Control'] });
 }
 const dialog = (tab) => tab.locator('.glim-window').last();
 
@@ -103,7 +103,7 @@ const KIT_ANSWERS = {
       { id: 'a2', via: 'passkey', created: ago(20 * DAY), seen: ago(120 * MIN), from: '192.168.30.50', agent: 'Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0', current: false },
     ],
   },
-  'me/tokens': { tokens: [{ id: 't1', name: 'backup-skript', scopes: ['all'], created: ago(30 * DAY), used: ago(DAY) }] },
+  'me/tokens': { tokens: [{ id: 't1', name: 'backup-script', scopes: ['all'], created: ago(30 * DAY), used: ago(DAY) }] },
   'me/passkeys': {
     passkeys: [
       { id: 'p1', name: 'Windows Hello', created: ago(60 * DAY), used: ago(3 * MIN), rpID: 'localhost', synced: false, here: true },
@@ -144,7 +144,7 @@ const SHOTS = [
       await go(tab, '/mnt/user/backups');
       await focus(tab, 0);
       await tab.keyboard.press('Control+t');
-      await go(tab, '/mnt/user/fotos');
+      await go(tab, '/mnt/user/photos');
       await tab.keyboard.press('Control+t');
       await go(tab, '/mnt/user/isos');
       await tab.keyboard.press('Control+Tab');
@@ -175,14 +175,14 @@ const SHOTS = [
     name: 'copy',
     async prepare(tab) {
       await pair(tab, '/mnt/user/downloads', '/mnt/user/backups');
-      await mark(tab, 0, 'Big.Buck.Bunny.2008.1080p.mkv', 'Fotos-Urlaub-2026.zip');
+      await mark(tab, 0, 'Big.Buck.Bunny.2008.1080p.mkv', 'Photos-Holiday-2026.zip');
       await tab.keyboard.press('F5');
     },
   },
   {
     name: 'quicklook', prefs: { quickInfo: true },
     async prepare(tab) {
-      await pair(tab, '/mnt/user/fotos/Urlaub', '/mnt/user/fotos/2026');
+      await pair(tab, '/mnt/user/photos/Holiday', '/mnt/user/photos/2026');
       await row(tab, 0, 'DSC_0006.jpg').click();
       await tab.keyboard.press('Space');
       await sleep(3000);
@@ -195,7 +195,7 @@ const SHOTS = [
       await sleep(600);
       // Without the sidebar the panels move, so only the right one is steered.
       await focus(tab, 1);
-      await go(tab, '/mnt/user/fotos/Urlaub');
+      await go(tab, '/mnt/user/photos/Holiday');
       await row(tab, 1, 'DSC_0004.jpg').click();
     },
   },
@@ -203,16 +203,16 @@ const SHOTS = [
     name: 'menu-layout',
     async prepare(tab) {
       await focus(tab, 0);
-      await go(tab, '/mnt/user/fotos/2026');
+      await go(tab, '/mnt/user/photos/2026');
       await menu(tab, 'View');
       await tab.getByRole('menuitem', { name: 'Layout' }).hover();
     },
   },
   {
-    name: 'gallery', light: true, prefs: { folderViews: { '/mnt/user/fotos/2026': 'large' } },
+    name: 'gallery', light: true, prefs: { folderViews: { '/mnt/user/photos/2026': 'large' } },
     async prepare(tab) {
       await focus(tab, 0);
-      await go(tab, '/mnt/user/fotos/2026');
+      await go(tab, '/mnt/user/photos/2026');
       await tab.keyboard.press('Control+1');
       await sleep(800);
       await row(tab, 0, 'IMG_0203.jpg').click();
@@ -228,7 +228,7 @@ const SHOTS = [
   {
     name: 'quick-filter',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/fotos/2026', '/mnt/user/fotos');
+      await pair(tab, '/mnt/user/photos/2026', '/mnt/user/photos');
       await tab.keyboard.press('/');
       await sleep(300);
       await tab.keyboard.type('IMG_021');
@@ -247,7 +247,7 @@ const SHOTS = [
   {
     name: 'compare',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/dokumente', '/mnt/user/backups/dokumente');
+      await pair(tab, '/mnt/user/documents', '/mnt/user/backups/documents');
       await tab.keyboard.press('Control+Shift+c');
       await sleep(1500);
     },
@@ -255,7 +255,7 @@ const SHOTS = [
   {
     name: 'compare-marked', toasts: true,
     async prepare(tab) {
-      await pair(tab, '/mnt/user/dokumente', '/mnt/user/backups/dokumente');
+      await pair(tab, '/mnt/user/documents', '/mnt/user/backups/documents');
       await tab.keyboard.press('Control+Shift+c');
       await sleep(1500);
       await button(tab, 'Mark differences').click();
@@ -265,7 +265,7 @@ const SHOTS = [
   {
     name: 'sync',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/dokumente', '/mnt/user/backups/dokumente');
+      await pair(tab, '/mnt/user/documents', '/mnt/user/backups/documents');
       await menu(tab, 'Tools', 'Synchronise');
       await sleep(800);
     },
@@ -273,7 +273,7 @@ const SHOTS = [
   {
     name: 'duplicates',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/fotos', '/mnt/user/backups');
+      await pair(tab, '/mnt/user/photos', '/mnt/user/backups');
       await menu(tab, 'Tools', 'Duplicate files');
       await sleep(1500);
     },
@@ -289,19 +289,19 @@ const SHOTS = [
   {
     name: 'rename',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/fotos/Urlaub', '/mnt/user/fotos');
+      await pair(tab, '/mnt/user/photos/Holiday', '/mnt/user/photos');
       await tab.keyboard.press('Control+a');
       await tab.keyboard.press('Control+m');
       await sleep(1200);
       const name = dialog(tab).locator('input').first();
-      await name.fill('Urlaub-[C3]');
+      await name.fill('Holiday-[C3]');
       await sleep(800);
     },
   },
   {
     name: 'pack',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/dokumente', '/mnt/user/backups');
+      await pair(tab, '/mnt/user/documents', '/mnt/user/backups');
       await mark(tab, 0, 'docker-compose.yml', 'server.go');
       await tab.keyboard.press('Alt+p');
       await sleep(1200);
@@ -311,7 +311,7 @@ const SHOTS = [
     name: 'archive',
     async prepare(tab) {
       await pair(tab, '/mnt/user/downloads', '/mnt/user/backups');
-      await row(tab, 0, 'Fotos-Urlaub-2026.zip').dblclick();
+      await row(tab, 0, 'Photos-Holiday-2026.zip').dblclick();
       await sleep(1500);
     },
   },
@@ -328,7 +328,7 @@ const SHOTS = [
     name: 'editor',
     async prepare(tab) {
       await focus(tab, 1);
-      await go(tab, '/mnt/user/dokumente');
+      await go(tab, '/mnt/user/documents');
       await mark(tab, 1, 'docker-compose.yml', 'server.go');
       await tab.keyboard.press('F4');
       await sleep(2500);
@@ -337,7 +337,7 @@ const SHOTS = [
   {
     name: 'viewer',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/fotos/Urlaub', '/mnt/user/fotos');
+      await pair(tab, '/mnt/user/photos/Holiday', '/mnt/user/photos');
       await row(tab, 0, 'DSC_0004.jpg').click();
       await tab.keyboard.press('F3');
       await sleep(2500);
@@ -354,7 +354,7 @@ const SHOTS = [
   {
     name: 'share',
     async prepare(tab) {
-      await pair(tab, '/mnt/user/fotos/Urlaub', '/mnt/user/backups');
+      await pair(tab, '/mnt/user/photos/Holiday', '/mnt/user/backups');
       await row(tab, 0, 'DSC_0004.jpg').click();
       await menu(tab, 'File', 'Share');
       await dialog(tab).locator('textarea').fill('Here are the photos from the weekend');
@@ -384,10 +384,51 @@ const SHOTS = [
   },
   {
     name: 'properties',
+    view: { height: 1180 },
     async prepare(tab) {
       await pair(tab, '/mnt/user/downloads', '/mnt/user/backups');
       await row(tab, 0, 'setup-notes.md').click();
       await tab.keyboard.press('Alt+Enter');
+      await sleep(1200);
+    },
+  },
+  {
+    name: 'conflict',
+    async prepare(tab) {
+      await pair(tab, '/mnt/user/documents', '/mnt/user/backups/documents');
+      await row(tab, 0, 'Taxes 2025.xlsx').click();
+      await tab.keyboard.press('F5');
+      await sleep(1000);
+      await button(tab, 'Copy').click();
+      await sleep(1500);
+    },
+  },
+  {
+    name: 'move-in-use',
+    // The fixture knows no Docker or libvirt, so the answer comes from here.
+    api: {
+      '/api/v1/usedby': () => ({
+        users: {
+          '/mnt/user/isos': [
+            { kind: 'container', name: 'netbootxyz', state: 'running', at: '/assets', holds: true },
+            { kind: 'vm', name: 'Ubuntu', state: 'running', at: '/mnt/user/isos/ubuntu-24.04.3-desktop-amd64.iso' },
+          ],
+        },
+      }),
+    },
+    async prepare(tab) {
+      await pair(tab, '/mnt/user', '/mnt/user/backups');
+      await row(tab, 0, 'isos').click();
+      await tab.keyboard.press('F6');
+      await sleep(1500);
+    },
+  },
+  {
+    name: 'delete',
+    async prepare(tab) {
+      await pair(tab, '/mnt/user/downloads', '/mnt/user/backups');
+      await row(tab, 0, 'setup-notes.md').click();
+      await tab.keyboard.press('F8');
       await sleep(1200);
     },
   },
@@ -396,7 +437,7 @@ const SHOTS = [
     name: 'remote-add',
     async prepare(tab) {
       await settings(tab, 'Remotes');
-      await tab.getByText('Add a remote', { exact: true }).first().click();
+      await tab.locator('[data-add="cloud"]').click();
       await sleep(1500);
     },
   },
@@ -404,7 +445,7 @@ const SHOTS = [
     name: 'remote-sftp',
     async prepare(tab) {
       await settings(tab, 'Remotes');
-      await tab.getByText('Add a remote', { exact: true }).first().click();
+      await tab.locator('[data-add="protocol"]').click();
       await sleep(1500);
       await dialog(tab).getByText('SFTP', { exact: true }).first().click();
       await sleep(1000);
@@ -419,7 +460,7 @@ const SHOTS = [
       await focus(tab, 0);
       await go(tab, '/remotes/gdrive');
       await focus(tab, 1);
-      await go(tab, '/mnt/user/dokumente');
+      await go(tab, '/mnt/user/documents');
       await focus(tab, 0);
     },
   },
@@ -487,19 +528,20 @@ const SHOTS = [
     },
   },
   {
-    name: 'webdav',
+    name: 'office-tiles',
     async prepare(tab) {
       await settings(tab, 'Integrations');
-      await card(tab, 'WebDAV and rclone');
-      await toggle(tab, 'WebDAV and rclone');
+      await card(tab, 'Office');
+      await button(tab, 'Pick an office server').click();
+      await sleep(1200);
     },
   },
   {
-    name: 'terminal-switch',
+    name: 'webdav',
     async prepare(tab) {
-      await settings(tab, 'Integrations');
-      await card(tab, 'Terminal');
-      await toggle(tab, 'Terminal');
+      await settings(tab, 'Shares');
+      await card(tab, 'WebDAV');
+      await toggle(tab, 'WebDAV');
     },
   },
   {
@@ -532,6 +574,15 @@ const SHOTS = [
   },
   { name: 'sources', prepare: (tab) => settings(tab, 'Sources') },
   { name: 'system', prepare: (tab) => settings(tab, 'System') },
+  // The fixture keeps the switch, so it comes after the plain System page.
+  {
+    name: 'terminal-switch',
+    async prepare(tab) {
+      await settings(tab, 'System');
+      await card(tab, 'Terminal');
+      await toggle(tab, 'Terminal');
+    },
+  },
   { name: 'info', prepare: (tab) => settings(tab, 'Info') },
   {
     name: 'activity',
@@ -550,6 +601,9 @@ const SHOTS = [
       await tab.keyboard.press('F5');
       await sleep(1000);
       await button(tab, 'Copy').click();
+      await sleep(300);
+      // The copy window stays with its job and would cover the list, unless the copy was quick enough to close it.
+      await button(tab, 'In the background').click({ timeout: 1500 }).catch(() => {});
       await sleep(300);
       await menu(tab, 'Tools', 'Jobs');
     },
@@ -571,17 +625,135 @@ async function fixture() {
   return child;
 }
 
-// The fixture's sample files and key names were written in German, and the compose file names another port than the
-// template.
+// The fixture's tree, sample files and settings were written in German, and the unit tests and goldens depend on those
+// names. So every answer is put into English on its way to the page, and every path the page sends goes back into
+// German before the fixture sees it.
+const NAMES = [
+  ['fotos', 'photos'], ['Fotos', 'Photos'], ['Urlaub', 'Holiday'], ['urlaub', 'holiday'],
+  ['dokumente', 'documents'], ['Dokumente', 'Documents'], ['filme', 'movies'], ['Filme', 'Movies'],
+  ['serien', 'series'], ['Staffel', 'Season'], ['musik', 'music'], ['Musik', 'Music'],
+  ['unfertig', 'incomplete'], ['teil1', 'part1'], ['altes-iso', 'old-iso'], ['Bewerbung', 'Application'],
+  ['Rechnung', 'Invoice'], ['rechnung', 'invoice'], ['alte-rechnung', 'old-invoice'],
+  ['Oktober', 'October'], ['März', 'March'],
+  ['Steuer', 'Taxes'], ['Präsentation', 'Presentation'], ['Mietvertrag', 'Lease'], ['Einkaufsliste', 'Shopping-list'],
+  ['notizen.txt', 'notes.txt'], ['notizen-leer.txt', 'notes-empty.txt'], ['alte-notizen.txt', 'old-notes.txt'],
+  ['Notiz: wichtig?.txt', 'Note: important?.txt'], ['aktuell.md', 'current.md'], ['beste-bilder.txt', 'best-pictures.txt'],
+  ['Lebenslauf', 'Resume'], ['Notizbuch', 'Notebook'], ['test-ordner', 'test-folder'], ['Strand', 'Beach'],
+  ['backup-skript', 'backup-script'], ['nas-keller', 'nas-basement'], ['keller', 'basement'], ['archiv', 'archive'],
+  ['wichtig', 'important'], ['prüfen', 'review'], ['fertig', 'done'], ['für Anna', 'for Anna'],
+  ['gast', 'guest'], ['Gast', 'Guest'], ['familie', 'family'], ['Alles, auch Einstellungen', 'Everything, settings too'],
+  ['USB-Stick', 'USB stick'], ['Fernziele', 'Remotes'], ['Erster Versuch', 'First try'],
+  ['Große Abbilder', 'Large images'], ['Diesen Monat geändert', 'Changed this month'],
+];
+// Too short to be safe anywhere but as a whole step of a path.
+const STEPS = [['alt', 'old'], ['leer', 'empty'], ['neu', 'new']];
+// Only ever read, so they need no way back: the sample texts, a few labels, and the compose file's port, which differs
+// from the template's.
 const ENGLISH = [
   ['# Nur im internen Netz, CannonCommander spricht ihn über den Namen an', '# Internal network only, CannonCommander reaches it by name'],
-  ['8443:8080', '8480:80'],
+  ['networks: [intern]', 'networks: [internal]'], ['  intern:', '  internal:'],
+  ['8443:8080', '8480:80'], ['8443  CannonCommander', '8480  CannonCommander'],
   ['Claude Code auf dem Laptop', 'Claude Code on the laptop'],
   ['"name":"Handy"', '"name":"Phone"'],
+  ['Rohes Disk-Image', 'Raw disk image'], ['CRC-Fehler bei', 'CRC error in'],
+  ['dateien.example.org', 'files.example.org'],
+  ['# Server neu aufsetzen', '# Setting the server up again'],
+  ['Kurze Liste für den Fall, dass der USB-Stick stirbt.', 'A short list for when the USB stick dies.'],
+  ['## Vorher', '## Before'], ['## Danach', '## After'],
+  ['Flash-Backup liegt in', 'Flash backup is in'],
+  ['Lizenzschlüssel im Passwortmanager', 'Licence key in the password manager'],
+  ['Neuen Stick mit dem **USB Creator** vorbereiten', 'Prepare a new stick with the **USB Creator**'],
+  ['Backup auf den neuen Stick entpacken', 'Unpack the backup onto the new stick'],
+  ['Lizenz auf den neuen Stick übertragen', 'Move the licence to the new stick'],
+  ['Array starten, Docker-Container prüfen', 'Start the array, check the Docker containers'],
+  ['Die Disk-Zuordnung steht in', 'The disk assignment is in'],
+  ['Ohne die Datei die Platten nach Seriennummer zuordnen.', 'Without that file, match the drives by serial number.'],
+  ['| Platte | Seriennummer | Rolle |', '| Drive | Serial number | Role |'],
+  ['Mehr dazu im [Unraid-Handbuch]', 'More in the [Unraid manual]'],
+  ['Server-Notizen', 'Server notes'],
+  ['Parity-Check läuft jeden ersten Sonntag im Monat um 3 Uhr.', 'The parity check runs on the first Sunday of every month at 3 am.'],
+  ['Disk 2 zeigt 8 umgeschriebene Sektoren, beobachten.', 'Disk 2 shows 8 reallocated sectors, keep an eye on it.'],
+  ['Cache-Pool ist ein Mirror aus zwei 1-TB-NVMe.', 'The cache pool is a mirror of two 1 TB NVMe drives.'],
+  ['Zu erledigen', 'To do'],
+  ['USV-Akku tauschen (gekauft am 12.03.2023)', 'Replace the UPS battery (bought in March 2023)'],
+  ['appdata-Backup auf den Keller-NAS spiegeln', 'Mirror the appdata backup to the NAS in the basement'],
+  ['Plex auf das neue Image umstellen', 'Move Plex to the new image'],
+  ['# Einkaufsliste', '# Shopping list'], ['- [ ] Milch', '- [ ] Milk'], ['Brot vom Bäcker', 'Bread from the bakery'],
+  ['Kaffeebohnen', 'Coffee beans'], ['Batterien AA für die Fernbedienung', 'AA batteries for the remote'],
+  ['SATA-Kabel, 50 cm, 2 Stück', 'SATA cables, 50 cm, two of them'],
+  ['Für das Fotobuch 2026', 'For the 2026 photo book'], ['Sonnenaufgang am See', 'Sunrise at the lake'],
+  ['Berge, Blick nach Westen', 'Mountains, looking west'], ['Abendlicht', 'Evening light'],
+  ['Strand am ersten Tag', 'Beach on the first day'], ['Hafen bei Nacht', 'Harbour at night'],
+  ['# Notizbuch', '# Notebook'], ['## Ideen', '## Ideas'], ['## Bücher', '## Books'],
+  ['Fotos automatisch nach Jahr sortieren', 'Sort photos by year automatically'],
+  ['Backups einmal im Monat testweise zurückspielen', 'Restore a backup once a month as a test'],
+  ['*Der Name des Windes*, angefangen im Oktober.', '*The Name of the Wind*, started in October.'],
 ];
 
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Names also travel URL-encoded, and the longest goes first, so a whole name wins over a word inside it.
+function rule(pairs, [before, after]) {
+  const forms = new Map(pairs.flatMap(([from, to]) => {
+    const encoded = encodeURIComponent(from);
+    return encoded === from ? [[from, to]] : [[from, to], [encoded, encodeURIComponent(to)]];
+  }));
+  const any = [...forms.keys()].sort((a, b) => b.length - a.length).map(escape).join('|');
+  return [`${before}(?:${any})${after}`, [...forms]];
+}
+// Uses nothing from outside, so the page can build the same one for the server's events.
+function translator({ fixed = [], rules }) {
+  const steps = rules.map(([source, forms]) => {
+    const pattern = new RegExp(source, 'gu'), map = new Map(forms);
+    return (s) => s.replace(pattern, (m) => map.get(m));
+  });
+  return (s) => steps.reduce((t, step) => step(t), fixed.reduce((t, [from, to]) => t.replaceAll(from, to), s));
+}
+const WORD = ['(?:(?<![\\p{L}\\p{N}])|(?<=%2F|%20))', '(?![\\p{L}\\p{N}])'];
+const STEP = ['(?<=^|[/"]|%2F)', '(?=$|[/"?&\\s]|%2F)'];
+const back = (pairs) => pairs.map(([de, en]) => [en, de]);
+const OUT = { fixed: ENGLISH, rules: [rule(NAMES, WORD), rule(STEPS, STEP)] };
+const english = translator(OUT);
+const german = translator({ rules: [rule(back(NAMES), WORD), rule(back(STEPS), STEP)] });
+const namesIn = translator({ rules: [rule(back(NAMES), WORD)] });
+
+// Job results and folder changes arrive as server events, which tab.route cannot rewrite, so the page does it.
+function englishEvents(translator, out) {
+  const english = translator(out), wrapped = new WeakMap();
+  const wrap = (fn) => {
+    if (typeof fn !== 'function') return fn;
+    if (!wrapped.has(fn)) {
+      wrapped.set(fn, function (e) {
+        return fn.call(this, e instanceof MessageEvent ? new MessageEvent(e.type, { data: english(e.data), lastEventId: e.lastEventId, origin: e.origin }) : e);
+      });
+    }
+    return wrapped.get(fn);
+  };
+  window.EventSource = class extends window.EventSource {
+    addEventListener(type, fn, options) { super.addEventListener(type, wrap(fn), options); }
+    removeEventListener(type, fn, options) { super.removeEventListener(type, wrapped.get(fn) ?? fn, options); }
+  };
+}
+
+// Only strings that hold a path go back: a bare word such as a column kind can be English on both sides.
+const inGerman = (v) => typeof v === 'string' ? (v.includes('/') ? german(v) : v)
+  : Array.isArray(v) ? v.map(inGerman)
+    : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, inGerman(x)])) : v;
+
+function toFixture(request) {
+  // The fetch runs in Node, which knows nothing of the browser's mapping for the made-up host.
+  const url = new URL(request.url().replace(`//${HOST}:`, '//127.0.0.1:'));
+  url.pathname = url.pathname.split('/').map((p) => {
+    const plain = decodeURIComponent(p), changed = namesIn(plain);
+    return changed === plain ? p : encodeURIComponent(changed);
+  }).join('/');
+  for (const [k, v] of [...url.searchParams]) if (v.includes('/') && german(v) !== v) url.searchParams.set(k, german(v));
+  const sent = request.postData();
+  const json = sent && /json/.test(request.headers()['content-type'] || '');
+  return { url: url.href, ...(json && { postData: JSON.stringify(inGerman(JSON.parse(sent))) }) };
+}
+
 async function capture(browser, shot, theme) {
-  const ctx = await browser.newContext({ viewport: VIEW, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Vienna' });
+  const ctx = await browser.newContext({ viewport: { ...VIEW, ...shot.view }, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Vienna' });
   const tab = await ctx.newPage();
   await tab.clock.install({ time: NOW + MIN });
   await tab.addInitScript((prefs) => {
@@ -589,6 +761,7 @@ async function capture(browser, shot, theme) {
     localStorage.setItem('cannoncommander-prefs', JSON.stringify(prefs));
     sessionStorage.setItem('seeded', '1');
   }, { language: 'en', theme, motion: 'off', ...shot.prefs });
+  await tab.addInitScript(`(${englishEvents})(${translator}, ${JSON.stringify(OUT)})`);
   await tab.route(`**${KIT}**`, (route) => {
     const path = new URL(route.request().url()).pathname;
     const known = KIT_ANSWERS[path.slice(KIT.length)];
@@ -600,12 +773,11 @@ async function capture(browser, shot, theme) {
     if (route.request().resourceType() === 'eventsource') return route.continue();
     const path = new URL(route.request().url()).pathname;
     if (shot.desktop && path in ON_THE_COMPUTER) return route.fulfill({ json: ON_THE_COMPUTER[path] });
-    // The fetch runs in Node, which knows nothing of the browser's mapping for the made-up host.
-    const res = await route.fetch({ url: route.request().url().replace(`//${HOST}:`, '//127.0.0.1:') });
+    const res = await route.fetch(toFixture(route.request()));
     const change = shot.api?.[path];
     if (change) {
       const body = change(await res.json().catch(() => ({})));
-      return body.status ? route.fulfill({ status: body.status, json: { status: body.status } }) : route.fulfill({ response: res, json: body });
+      return body.status ? route.fulfill({ status: body.status, json: { status: body.status } }) : route.fulfill({ response: res, status: 200, json: body });
     }
     const type = res.headers()['content-type'] || '';
     if (!/json|text/.test(type)) return route.fulfill({ response: res });
@@ -613,8 +785,7 @@ async function capture(browser, shot, theme) {
     if (shot.desktop && path === '/api/v1/system') {
       body = JSON.stringify({ ...JSON.parse(body), deployment: 'desktop', os: 'linux' });
     }
-    for (const [from, to] of ENGLISH) body = body.replaceAll(from, to);
-    await route.fulfill({ response: res, body });
+    await route.fulfill({ response: res, body: english(body) });
   });
   await tab.goto(`http://${shot.host ?? HOST}:${PORT}/`, { timeout: 240_000 });
   await tab.waitForLoadState('networkidle');

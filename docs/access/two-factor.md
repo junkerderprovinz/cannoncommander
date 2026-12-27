@@ -1,17 +1,17 @@
 # Two-factor and passkeys
 
-Both live under **Settings > Account & security**, and both wait until your account has a password.
+Both live in the **Sign-in** card under **Settings > Account & security**. Their buttons stay grey until your account has a password.
 
-![Account & security: the password, the password check on changes, two-factor authentication turned on with 8 recovery codes left, and two passkeys.](../assets/screenshots/account.png)
+![Account & security: the Sign-in card with the password, the password check on changes, two-factor authentication turned on with 8 recovery codes left, and two passkeys.](../assets/screenshots/account.png)
 
 ## Turn on two-factor authentication {#totp}
 
-1. Under **Two-factor authentication**, click **Set up**.
+1. Click **Set up two-factor**.
 2. Scan the QR code with an authenticator app, such as Aegis, 2FAS or your password manager. Or type the key in by hand.
 3. Enter the six digits the app shows and click **Turn on**.
 4. Save the ten **recovery codes** somewhere safe and click **I've saved them**. Each one signs you in once if your phone is missing.
 
-From now on CannonCommander asks for a code after the password.
+From then on CannonCommander asks for a code after the password. The card shows a row for two-factor authentication with the recovery codes left:
 
 - **Make new ones** replaces the recovery codes, and the old ones stop working.
 - **Turn off** asks for a code from the app or a recovery code.
@@ -20,13 +20,13 @@ From now on CannonCommander asks for a code after the password.
 
 A passkey signs you in with your fingerprint, your face or your device's PIN. Your password keeps working.
 
-1. Under **Passkeys**, click **Add a passkey**.
+1. Click **Add a passkey**.
 2. Give it a name, such as Laptop, and click **Continue**.
 3. Confirm in your browser's window.
 
 Next time, the browser offers the passkey as soon as you click into the password field.
 
-Browsers tie a passkey to a domain name with a trusted certificate, such as `https://files.example.com`. On a plain `http://` address in your network the card says so instead. A passkey you added under another address shows which one it works at.
+Browsers tie a passkey to a domain name with a trusted certificate, such as `https://files.example.com`. On a plain `http://` address in your network the button stays grey and says why. A passkey you added under another address shows which one it works at.
 
 ## Accounts from a sign-in service {#service}
 

@@ -1,23 +1,23 @@
 # Troubleshooting
 
-Most problems come down to a mapping, a permission or a proxy setting. Here are the usual ones.
+Most problems come down to a mapping, a permission or a proxy setting.
 
 ## First look {#first}
 
 **Settings > Info** shows the version, whether an update is out, and whether the helper programs are there.
 
-![Settings, Info: the version, updates, the helper programs ffmpeg, 7-Zip and MuPDF, and the help card with GitHub, email, handbook and bug report.](assets/screenshots/info.png)
+![Settings, Info: the version, updates, the helper programs rclone, ffmpeg, 7-Zip, MuPDF and Ghostscript, and the help card with GitHub, Discord, handbook and bug report.](assets/screenshots/info.png)
 
 ## Common problems {#common}
 
 ??? question "I see no files, or only some shares"
-    CannonCommander shows the folders below `/mnt/user`. Check that `/mnt` is mapped into the container. On another server, add your folders under **Settings > Sources**, see [Folders](configuration/folders.md).
+    CannonCommander shows the folders below `/mnt/user`, so check that `/mnt` is mapped into the container. On another server, add your folders under **Settings > Sources**, see [Folders](configuration/folders.md).
 
 ??? question "A disk or pool is missing"
-    Disks and pools are for admins only. To browse one, add it under **Settings > Sources**. On Unraid the `/mnt` mapping needs the access mode **RW/Slave**, otherwise disks mounted later stay invisible.
+    Disks and pools are for admins only. Add one under **Settings > Sources** to browse it. On Unraid the `/mnt` mapping needs the access mode **RW/Slave**, or disks mounted later stay invisible.
 
 ??? question "Permission denied when copying or deleting"
-    The server writes as `PUID:PGID`. Check that this user may write in the folder, see [Permissions](configuration/permissions.md). Files a container wrote as root can be handed back with **Tools > Set permissions the Unraid way**.
+    The server writes as `PUID:PGID`, so this user needs write access to the folder, see [Permissions](configuration/permissions.md). **Tools > Set permissions the Unraid way** hands back files a container wrote as root.
 
 ??? question "Files I wrote cannot be changed over SMB"
     Keep `UMASK` at `000` on Unraid, so new files match the share's rights.
@@ -41,10 +41,13 @@ Most problems come down to a mapping, a permission or a proxy setting. Here are 
     Set `externalUrl` in `config.yaml`, see [Reverse proxy](configuration/reverse-proxy.md#config).
 
 ??? question "Videos do not play"
-    Switch on **Play videos in the browser** under **Settings > File list**. It converts MKV and similar formats while they play.
+    Turn on **Play videos in the browser** under **Settings > File list** to convert MKV and similar formats while they play.
+
+??? question "The desktop app does not update"
+    Look at `update.log` in the app's [data folder](desktop-app.md#data). On Windows, the copy installed for all users logs to `%ProgramData%\CannonCommander\update.log`. The Flatpak updates through `flatpak update` only.
 
 ??? question "I forgot my password"
-    Click **Forgot password?** on the sign-in page and take the code from the container log. See [Forgot the password](access/sign-in.md#reset) for the steps and what the reset ends. Another admin can also set a new password for you under **Settings > Users & groups**.
+    Click **Forgot password?** on the sign-in page and take the code from the container log, see [Forgot the password](access/sign-in.md#reset). Another admin can also set a new password for you under **Settings > Users & groups**.
 
 ## The activity log {#activity}
 
@@ -54,13 +57,13 @@ Most problems come down to a mapping, a permission or a proxy setting. Here are 
 
 ## The log {#log}
 
-**Settings > System > Log** switches between Errors only, Normal and Detailed. The container log in Unraid's Docker tab, or `docker logs cannoncommander`, shows it.
+**Settings > System > Log** sets the level: Errors only, Normal or Detailed. Read it in the container log in Unraid's Docker tab or with `docker logs cannoncommander`. The desktop app writes `cannoncommander.log` in its [data folder](desktop-app.md#data).
 
 ## Report a problem {#report}
 
-1. As an admin, open **Settings > Info** and click **Bug report** on the help card. It downloads a ZIP with the system and its limits, a five second CPU profile, goroutines and memory, the helper programs, the sources and their index, your settings with every secret removed, the jobs and the recent log. Its `manifest.json` lists what was taken out, and `summary.md` at its top says what looks wrong.
+1. As an admin, click **Bug report** on the help card under **Settings > Info**. It downloads a ZIP with the system and its limits, a five second CPU profile, goroutines and memory, the helper programs, the sources and their index, your settings without secrets, the jobs and the recent log. `manifest.json` lists what was taken out, and `summary.md` says what looks wrong.
 2. [Open an issue](https://github.com/junkerderprovinz/cannoncommander/issues) and attach the file.
 
-The log covers this process since its last start. If the container restarted after the problem, add the lines from `docker logs` too.
+The log in the ZIP starts at the last start. If the container restarted after the problem, add the lines from `docker logs` too.
 
-Questions are welcome in the [support thread](https://forums.unraid.net/topic/201231-support-junkerderprovinz-cannoncommand/).
+Questions are welcome on [Discord](https://discord.gg/derwJMJtb2) and in the [support thread](https://forums.unraid.net/topic/201231-support-junkerderprovinz-cannoncommand/).

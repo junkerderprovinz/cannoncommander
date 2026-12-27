@@ -2,7 +2,7 @@
 
 Rules hide a folder inside someone's area or make it read only, for one user, a group or everybody.
 
-![Settings, Access rules: backups hidden for Anna, films read only for Gast, and *.partial* files hidden for everybody, with a check below.](../assets/screenshots/rules.png)
+![Settings, Access rules: backups hidden for Anna, movies read only for Guest, and *.partial* files hidden for everybody, with a check below.](../assets/screenshots/rules.png)
 
 ## Add a rule {#add}
 
@@ -26,7 +26,7 @@ The first rule that fits wins. **Allow** lifts a rule further down, for example 
 | 1 | Anna | `/mnt/user/backups/anna` | Allow |
 | 2 | Anna | `/mnt/user/backups` | Hide |
 
-Move a rule up or down with its arrows.
+Move a rule with **Up** or **Down** under **More actions** on its row.
 
 ## Check a rule {#check}
 

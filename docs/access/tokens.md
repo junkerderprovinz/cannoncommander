@@ -2,7 +2,7 @@
 
 Scripts, WebDAV clients and other programs sign in with an API token instead of your password. A token can be limited to reading, and it never does more than you may.
 
-![The API tokens card with one token, backup-skript, that may read and write, and the button Create a token.](../assets/screenshots/account-tokens.png)
+![The API tokens card with one token, backup-script, that may read and write, and the button Create a token.](../assets/screenshots/account-tokens.png)
 
 ## Create a token {#create}
 
@@ -13,7 +13,7 @@ Tokens work before CannonCommander has a password too. A token made then stands 
 3. Give it a **Name**, such as `backup-script`.
 4. Pick the **Rights**: Read, or Read and write.
 5. Pick how long it is **Valid for**: 30 days, 90 days, 1 year or always.
-6. Click **Create**. If your sign-in is older than a few minutes, CannonCommander asks for your password first.
+6. Click **Create**. If your sign-in is older than 10 minutes, CannonCommander asks for your password first, see [Password check on changes](sign-in.md#ask).
 7. Copy the token. It is shown only this once.
 
 ![The window Create a token: a name, the rights Read or Read and write, and valid for 30 days, 90 days, 1 year or always.](../assets/screenshots/token-add.png)
@@ -36,6 +36,6 @@ A token acts as you, with your role, your area and your [access rules](rules.md)
 
 ## Revoke a token {#revoke}
 
-Click **Revoke** next to the token. Programs using it are turned away at once. An admin can see and revoke the tokens of every user in their window under **Settings > Users & groups**.
+Click **Revoke** on the token's row. Programs using it are turned away at once. An admin sees and revokes the tokens of every user under **Settings > Users & groups**: open the user and click **View** next to **Access**.
 
 A password reset through the container log ends every token, see [Forgot the password](sign-in.md#reset).

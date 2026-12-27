@@ -1,27 +1,27 @@
 # Sign-in services
 
-A sign-in service signs people in over OpenID Connect: Pocket ID, authentik, Authelia, Keycloak, Kanidm, Zitadel or any other. The sign-in page then shows its button below the password:
+People can sign in through an OpenID Connect service: Pocket ID, authentik, Authelia, Keycloak, Kanidm, Zitadel or any other. Its button shows below the password:
 
 ![The sign-in page with the Pocket ID button below the password sign-in.](../assets/screenshots/sign-in-oidc.png)
 
-You set one up in the app or in `config.yaml`. Either way, CannonCommander needs its address in `http.externalUrl`, so the service can send people back, see [Reverse proxy](reverse-proxy.md#config). For a service in `config.yaml` that address must be https, or CannonCommander does not start.
+Set one up in the app or in `config.yaml`. Either way, `http.externalUrl` must hold CannonCommander's address so the service can send people back, see [Reverse proxy](reverse-proxy.md#config). For a service in `config.yaml` that address must be https, or CannonCommander does not start.
 
 ## In the app {#app}
 
-You can add one before CannonCommander has a password. Then the first test sign-in that works makes your account at the service the owner and turns the service on, and from then on everyone signs in. Turning the last service off opens CannonCommander again. Set a password as well, so you still get in when the service is down.
+You can add one before CannonCommander has a password. The first successful test sign-in then makes your account at the service the owner and turns the service on, and from then on everyone signs in. Turning the last service off opens CannonCommander again. Set a password as well, so you still get in when the service is down.
 
-1. Open **Settings > Account & security** and click **Add a sign-in service** at the bottom.
+1. Open **Settings > Account & security** and click **Add a sign-in service** in the **Sign-in services** card.
 2. Pick your service from the list, or **Other sign-in service** for any other.
-3. Create an application for CannonCommander at the service and give it the **Redirect address** the form shows. The button next to it copies it.
-4. Fill in the service's **Address**, the **Client ID** and the **Client secret**. Pasting both into **Client ID** at once fills both fields, as two lines, as `id:secret` or as the JSON many services hand out.
-5. Pick the **Role for newcomers**. Whoever the service lets in for the first time gets it, and it stays User unless you change it.
-6. Save, then click **Test sign-in**. The button shows up on the sign-in page once a test sign-in has worked.
+3. Create an application for CannonCommander at the service and give it the **Redirect address** the form shows (the button next to it copies it).
+4. Fill in the service's **Address**, the **Client ID** and the **Client secret**. Pasting both into **Client ID** fills both fields, as two lines, as `id:secret` or as the JSON many services hand out.
+5. Pick the **Role for newcomers**, given to everyone the service lets in for the first time. The default is User.
+6. Click **Test sign-in** and sign in at the service. Once that works, the service turns on and its button shows up on the sign-in page.
 
-**More settings** holds the name on the button, the scopes and the claims for the name and the groups. For the services in the list CannonCommander knows them already.
+**More settings** holds the **Name on the sign-in page**, the **Scopes**, and the claims in **Name from** and **Groups from**. The services in the list fill these in for you.
 
 ## In config.yaml {#config}
 
-The short form is enough for the services in the list. CannonCommander recognises them by their address:
+For the services in the list the short form is enough, since CannonCommander recognises them by their address:
 
 ```yaml
 http:
@@ -41,7 +41,7 @@ Give the service this redirect address, then restart the container:
 https://files.example.com/api/auth/oidc/callback
 ```
 
-The service shows up in **Sign-in services** marked **from config.yaml**, and you change it in the file.
+The service shows up in **Sign-in services** marked **from config.yaml**. Change it in the file.
 
 !!! note "Closed without a password"
     With a service in `config.yaml`, CannonCommander stays closed even before anyone has a password. Only the service lets people in.
@@ -62,7 +62,7 @@ The service shows up in **Sign-in services** marked **from config.yaml**, and yo
 
 A service on your own certificate needs `caFile`. CannonCommander does not start with `disableVerifyTLS`.
 
-A service CannonCommander does not recognise, with a name of its own and your own certificate:
+An unrecognised service with its own name and your own certificate:
 
 ```yaml
 oidc:
@@ -77,7 +77,7 @@ oidc:
 
 ### Who gets in {#who}
 
-- Someone who signs in for the first time gets an account on the spot, with the role User.
+- A first sign-in creates an account with the role User.
 - Members of `adminGroup` become admins. Whoever leaves the group is a user again at the next sign-in.
 - `userGroups` lets in only the groups you list.
 

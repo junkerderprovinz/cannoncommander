@@ -1,35 +1,21 @@
 # Office files
 
-CannonCommander previews Word, Excel and PowerPoint files on its own. With an office server of yours, they also open for editing in the browser, in the quick look and with ++f3++.
+CannonCommander previews Word, Excel, PowerPoint and OpenDocument files on its own. With an office server of yours, they also open for editing in the browser, in the quick look and with ++f3++.
 
 ## Connect an office server {#connect}
 
-When your office server runs as a container on the same server, CannonCommander finds it for you:
+1. Open **Settings > Integrations** and click **Pick an office server** in the **Office** card.
+2. Click the tile of your server: OnlyOffice, Euro-Office or Collabora.
+3. When that server runs as a container next to CannonCommander, the click connects it. CannonCommander takes the address and, for OnlyOffice and Euro-Office, the JWT secret from the container, tests the connection and saves it.
+4. Otherwise enter its **Server address**, the one it answers at in the browser, and for OnlyOffice and Euro-Office the **JWT secret** from the office container's `JWT_SECRET`. Without the secret they turn every file away. Click **Connect**.
 
-1. Open **Settings > Integrations**. The **Office** card lists each OnlyOffice, Euro-Office or Collabora container under **Found on this server**, with the address it answers at.
-2. Click **Connect**. CannonCommander takes the address and, for OnlyOffice and Euro-Office, the JWT secret from the container, tests the connection and saves it.
-3. The row now says **Connected**, and the fields above show the address.
+![The Office card with no office server connected and the button Pick an office server.](../assets/screenshots/office.png)
 
-This needs the Docker socket, `/var/run/docker.sock`, mounted into the container, as the Unraid template offers under **Docker socket**. CannonCommander only reads from it here.
+![The window Pick an office server with the tiles Collabora Online, Euro-Office and OnlyOffice.](../assets/screenshots/office-tiles.png)
 
-Then open a document with ++f3++ and choose **Open in** with the name of your server.
+The connected server shows as a row with **Test**, **Edit** and **Remove**. Open a document with ++f3++ and choose **Open in** with the name of your server.
 
-### Without the Docker socket {#probe}
-
-On the desktop app, in a Proxmox container or on umbrelOS, CannonCommander does not see other containers. The card shows **Look for an office server** instead:
-
-1. Enter the machine your office server runs on, such as `tower.lan` or `192.168.1.20`. It starts with the host you opened CannonCommander at.
-2. Click **Search**. CannonCommander asks that one machine on the ports office servers usually listen on: 80, 8080, 9900 and 9943 (Euro-Office on Unraid), 443, 9980 (Collabora) and 35201 (Euro-Office on umbrelOS). It never asks any other machine.
-3. Click **Connect** next to what it found, then enter the **JWT secret** for OnlyOffice or Euro-Office. You find it in the office container's configuration as `JWT_SECRET`.
-
-### By hand {#manual}
-
-1. Pick your server under **Office server**.
-2. Enter its **Server address**, the one it answers at in the browser.
-3. Enter the **JWT secret**. Without it OnlyOffice and Euro-Office turn every file away.
-4. Click **Test**. The button says whether the connection works.
-
-![The Office card with the office server set to None, the Videos and pictures card with thumbnails, and the ArrowLoop card with its address and paths.](../assets/screenshots/office.png)
+Finding the container needs the Docker socket, `/var/run/docker.sock`, mounted into CannonCommander's container, as the Unraid template offers under **Docker socket**. CannonCommander only reads from it here. In the desktop app, in a Proxmox container or on umbrelOS there is no socket, so you enter the address.
 
 ### Which address it picks {#address}
 
@@ -53,13 +39,13 @@ aliasgroup1=https://cloud.example.com:443
 aliasgroup2=http://tower.lan:8480
 ```
 
-When the container's setting names other servers only, the found row says so and names the address to add. Restart Collabora afterwards.
+When the container's setting names other servers only, connecting says so and names the address to add. Restart Collabora afterwards.
 
 Collabora serves https with a certificate of its own by default, which CannonCommander and the browser do not trust. Behind a reverse proxy, start it with `extra_params=--o:ssl.enable=false --o:ssl.termination=true` and connect the proxy's https address.
 
 ## An OnlyOffice server without JWT_SECRET {#own-secret}
 
-An OnlyOffice container started without `JWT_SECRET` makes up a secret of its own and keeps it inside the container. The found row then says so. Connect, then read the secret with
+An OnlyOffice container started without `JWT_SECRET` makes up a secret of its own and keeps it inside the container, so connecting asks for it. Read it with
 
 ```
 docker exec <container> /var/www/onlyoffice/documentserver/npm/json -f /etc/onlyoffice/documentserver/local.json 'services.CoAuthoring.secret.session.string'
@@ -69,7 +55,7 @@ and enter it under **JWT secret**. Setting `JWT_SECRET` on the container is simp
 
 ## What CannonCommander reads {#privacy}
 
-Listing the office servers reads the image name, the addresses and the ports of the running containers. It looks at the environment of office containers only, and the secret never leaves the server: the page only learns whether there is one. Only a click on **Connect** copies it into CannonCommander's settings, the same place a secret you type in goes.
+Finding the office servers reads the image name, the addresses and the ports of the running containers. It looks at the environment of office containers only, and the secret never leaves the server: the page only learns whether there is one. Only a click on the tile copies it into CannonCommander's settings, the same place a secret you type in goes.
 
 ## Videos and pictures {#media}
 
@@ -81,3 +67,7 @@ Listing the office servers reads the image name, the addresses and the ports of 
 ## ArrowLoop {#arrowloop}
 
 [ArrowLoop](https://github.com/junkerderprovinz/arrowloop) plans recurring syncs. Click **Connect ArrowLoop** in its card and enter its address and an API token. Once connected, **Plan in ArrowLoop** in the [sync window](../using/compare.md#sync) hands it a folder pair. If ArrowLoop sees the shares under other paths, such as `/data` instead of `/mnt/user`, add the pair under **Paths**.
+
+## Share providers {#providers}
+
+**Settings > Integrations** also connects the providers a share link can go through, such as CastleParcel, Nextcloud or a cloud drive. See [Share through a provider](../using/shares.md#providers).
