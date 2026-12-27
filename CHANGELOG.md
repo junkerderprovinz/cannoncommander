@@ -4,6 +4,29 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.6.5 (2026-12-27)
+
+**TL;DR:** The manual is rewritten, shorter and up to date, and now comes in German too. Files you share to a cloud land in a folder with an English name, and two small slips in the interface are fixed. Nothing to do on your side.
+
+## ✨ Added
+
+- **The manual in German.** Every page of the [documentation](https://junkerderprovinz.github.io/cannoncommander/) also comes in German, with pictures of the German interface. The language menu at the bottom of the sidebar switches between German and English.
+
+## ⚡ Improved
+
+- **A shorter manual that matches the app.** Every page was checked against the current interface and cut down to what you need, and every picture was taken again. New sections cover your last session, the sidebar, name conflicts, hard links, who uses a folder, ratings and the office server tiles.
+- **Fresh libraries.** GlimStone 5.4.2.
+
+## 🐛 Fixed
+
+- **Files shared to a cloud land in CannonCommander/Shared.** The folder had a German name in every language. Links you made before keep working, and their files stay where they are.
+- **The conflict window keeps its spaces.** The sizes and dates of the two files ran into "larger" and "newer", as in "50 MBlarger".
+- **The terminal hint points at the right place.** When the terminal is off, the hint sends you to Settings › System, where the switch is, instead of Integrations.
+
+## 🌐 Translations
+
+- The terminal hint and the cloud folder hints are corrected in every language.
+
 ## v1.6.4 (2026-12-26)
 
 Before you move, rename or delete a folder, CannonCommander tells you which containers and VMs use it.

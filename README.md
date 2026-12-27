@@ -184,7 +184,7 @@ The folders, files and keys in these pictures are made up. The [documentation](h
 - **People and rules.** Users, groups, access rules, two-factor authentication, passkeys, API tokens and sign-in services over OIDC.
 - **AI assistants, with your rights**, through the built-in MCP server.
 
-Every feature with pictures and step-by-step guides: **[the documentation](https://junkerderprovinz.github.io/cannoncommander/)**.
+Every feature with pictures and step-by-step guides, in English and German: **[the documentation](https://junkerderprovinz.github.io/cannoncommander/)**.
 
 <br>
 
