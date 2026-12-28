@@ -476,6 +476,31 @@ func TestSystemSaysWhetherTheBuildIsARelease(t *testing.T) {
 	}
 }
 
+func TestTheReleaseNotesEndAtTheRunningRelease(t *testing.T) {
+	saved := version.Version
+	t.Cleanup(func() { version.Version = saved })
+	version.Version = "v1.2.0-4-gabc1234"
+	f := newFixture(t)
+	var got struct {
+		Notes []struct {
+			Version string `json:"version"`
+			Body    string `json:"body"`
+		} `json:"notes"`
+	}
+	if code := f.call("anna", "GET", "/system/release-notes", "", &got); code != 200 {
+		t.Fatalf("get: %d", code)
+	}
+	if len(got.Notes) != 3 || got.Notes[0].Version != "v1.2.0" || got.Notes[2].Version != "v1.0.0" {
+		t.Fatalf("notes = %+v, want v1.2.0, v1.1.0 and v1.0.0", got.Notes)
+	}
+	if !strings.HasPrefix(got.Notes[0].Body, "CannonCommander shows every drive") {
+		t.Errorf("the notes of v1.2.0 start with %.40q", got.Notes[0].Body)
+	}
+	if code := f.call("", "GET", "/system/release-notes", "", nil); code != http.StatusUnauthorized {
+		t.Errorf("without a sign-in: %d", code)
+	}
+}
+
 func TestVersionNumberIsFoundInToolOutput(t *testing.T) {
 	for out, want := range map[string]string{
 		"ffmpeg version 7.1.1-static https://johnvansickle.com Copyright": "7.1.1",

@@ -1276,18 +1276,9 @@
     },
     "news": {
       "title": "Nytt i {v}",
-      "allSeen": "Markera alla som sedda · {n}",
-      "showAll": "Visa alla igen · {n}",
-      "go": "Gå dit",
-      "intro": "Den första versionen: CannonCommander som filhanterare med två paneler för Unraid, plus allt som en server med flera personer behöver.",
-      "files": "Två paneler med flikar, mappträd och funktionstangenter",
-      "look": "Tema, accentfärg, hörn och radhöjd efter din smak",
-      "users": "Användare och grupper: alla med en roll och ett eget område",
-      "rules": "Åtkomstregler och ett test av vem som ser vad",
-      "remotes": "Fjärrmål via rclone, från SFTP till Google Drive",
-      "shares": "Delningar med utgångsdatum och lösenord",
-      "security": "Tvåfaktorsautentisering, nycklar och API-tokens",
-      "activity": "Aktivitet: vem som gjorde vad och när"
+      "older": "Tidigare versioner",
+      "releases": "Alla versioner på GitHub",
+      "failed": "Versionsinformationen kunde inte läsas in."
     },
     "docs": {
       "keys": "Kortkommandon",

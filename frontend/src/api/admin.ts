@@ -119,6 +119,7 @@ export interface System {
   features: { office: { kind: OfficeKind; url?: string }; thumbs: boolean; videoPreview: boolean; webdav: boolean; mupdf: boolean; ghostscript: boolean; terminal: boolean };
 }
 // ready is the version the desktop app has put in place for its next start.
+export interface ReleaseNote { version: string; body: string }
 export interface UpdateCheck { version: string; latest: string; updateAvailable: boolean; releaseUrl?: string; ready?: string }
 export interface Imported { sections: string[]; notes: string[]; restartNeeded: boolean }
 // The desktop app's helper programs: whether it fetches them and how a fetch goes. ready means they work after a restart.
@@ -188,6 +189,8 @@ export const admin = {
   diagnostics: () => file('/admin/diagnostics'),
   system: async (): Promise<System> => { const s = await get<Wire<System, 'started'>>('/system'); return { ...s, started: ms(s.started)! }; },
   checkUpdate: () => write<UpdateCheck>('POST', '/system/update'),
+  // The running release first, then every older one.
+  releaseNotes: async () => (await get<{ notes: ReleaseNote[] }>('/system/release-notes')).notes,
   modules: () => get<Modules>('/modules'),
   fetchModules: () => write<Modules>('POST', '/modules'),
   notifyUnraid: (subject: string, description: string) => write('POST', '/unraid/notify/test', { subject, description }),

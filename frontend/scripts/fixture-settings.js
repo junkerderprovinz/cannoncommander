@@ -1,11 +1,18 @@
 // The settings pages, the account and the labels in the shape of /api/v1, as the contracts in
 // backend/internal/*/openapi.yaml describe it, with the prototype's made-up people and sources. It keeps changes in
 // memory, so a page can be clicked through as it will work against the server. Share links live in fixture-tools.js.
+import { readdirSync, readFileSync } from 'node:fs';
 import { PASSWORDS } from './fixture-auth.js';
 import { clock } from './fixture-clock.js';
 import { createFixture } from './fixture.js';
 // What rclone 1.75 says it can reach, through the server's provider table, with the advanced options left out.
 import CATALOG from './fixture-remotes.json' with { type: 'json' };
+
+// The notes the server carries, all of them, as a build without a version number gets them.
+const NOTES = new URL('../../backend/internal/releasenotes/notes/', import.meta.url);
+const releaseNotes = () => readdirSync(NOTES).filter((n) => n.endsWith('.md'))
+  .map((n) => ({ version: n.slice(0, -3), body: readFileSync(new URL(n, NOTES), 'utf8').trim() }))
+  .sort((a, b) => b.version.localeCompare(a.version, 'en', { numeric: true }));
 
 const MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = KB * 1024, GB = MB * 1024, TB = GB * 1024;
 const iso = (t) => (t == null ? null : new Date(t).toISOString());
@@ -477,6 +484,7 @@ export function settingsFixtureMiddleware() {
       if (!isDir(path)) return isFile(path) ? [400, 'a terminal opens in a folder on disk', 'notAFolder'] : [404, 'path not found', 'notFound'];
       return 204;
     }],
+    ['GET', '/system/release-notes', () => ({ notes: releaseNotes() })],
     ['POST', '/system/update', () => ({ version: '0.1.0', latest: '0.1.0', updateAvailable: false, releaseUrl: 'https://github.com/junkerderprovinz/cannoncommander/releases/tag/v0.1.0' })],
     ['POST', '/unraid/notify/test', () => 204],
 

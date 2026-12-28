@@ -1276,18 +1276,9 @@
     },
     "news": {
       "title": "Nýtt í {v}",
-      "allSeen": "Merkja allt sem séð · {n}",
-      "showAll": "Sýna allt aftur · {n}",
-      "go": "Fara þangað",
-      "intro": "Fyrsta útgáfan: CannonCommander sem skráastjóri með tveimur gluggum fyrir Unraid, ásamt öllu sem þjónn með mörgum notendum þarf.",
-      "files": "Tveir gluggar með flipum, möppuskipan og aðgerðalyklum",
-      "look": "Þema, áherslulitur, horn og línuhæð eftir þínum smekk",
-      "users": "Notendur og hópar: hver manneskja með hlutverk og eigið svæði",
-      "rules": "Aðgangsreglur og prófun á því hver sér hvað",
-      "remotes": "Fjartengingar í gegnum rclone, frá SFTP til Google Drive",
-      "shares": "Deilingar með gildistíma og lykilorði",
-      "security": "Tveggja þátta auðkenning, aðgangslyklar og API-tókar",
-      "activity": "Virkni: hver gerði hvað og hvenær"
+      "older": "Eldri útgáfur",
+      "releases": "Allar útgáfur á GitHub",
+      "failed": "Ekki tókst að hlaða útgáfuupplýsingum."
     },
     "docs": {
       "keys": "Flýtilyklar",

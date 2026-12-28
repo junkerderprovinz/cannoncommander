@@ -1276,18 +1276,9 @@
     },
     "news": {
       "title": "{v} sürümünde yeni",
-      "allSeen": "Tümünü görüldü olarak işaretle · {n}",
-      "showAll": "Yeniden tümünü göster · {n}",
-      "go": "Oraya git",
-      "intro": "İlk sürüm: Unraid için iki panelli bir dosya yöneticisi olarak CannonCommander ve birden fazla kişinin kullandığı bir sunucunun ihtiyaç duyduğu her şey.",
-      "files": "Sekmeli iki panel, klasör ağacı ve işlev tuşları",
-      "look": "Tema, vurgu rengi, köşeler ve satır yüksekliği zevkine göre",
-      "users": "Kullanıcılar ve gruplar: herkesin bir rolü ve kendi alanı var",
-      "rules": "Erişim kuralları ve kimin neyi gördüğünü sınama",
-      "remotes": "rclone üzerinden uzak konumlar, SFTP'den Google Drive'a",
-      "shares": "Bitiş tarihli ve parolalı paylaşımlar",
-      "security": "İki adımlı doğrulama, geçiş anahtarları ve API token'ları",
-      "activity": "Etkinlik: kim neyi ne zaman yaptı"
+      "older": "Önceki sürümler",
+      "releases": "GitHub’daki tüm sürümler",
+      "failed": "Sürüm notları yüklenemedi."
     },
     "docs": {
       "keys": "Klavye kısayolları",

@@ -1230,18 +1230,9 @@
     },
     "news": {
       "title": "Baru di {v}",
-      "allSeen": "Tandai semua sudah dilihat · {n}",
-      "showAll": "Tampilkan semua lagi · {n}",
-      "go": "Ke sana",
-      "intro": "Versi pertama: CannonCommander sebagai pengelola berkas dua panel untuk Unraid, dengan semua yang dibutuhkan server yang dipakai banyak orang.",
-      "files": "Dua panel dengan tab, pohon folder, dan tombol fungsi",
-      "look": "Tema, warna aksen, sudut, dan tinggi baris sesuai selera Anda",
-      "users": "Pengguna & grup: setiap orang dengan peran dan areanya sendiri",
-      "rules": "Aturan akses dan uji siapa melihat apa",
-      "remotes": "Remote lewat rclone, dari SFTP sampai Google Drive",
-      "shares": "Tautan berbagi dengan tanggal kedaluwarsa dan kata sandi",
-      "security": "Autentikasi dua faktor, passkey, dan token API",
-      "activity": "Aktivitas: siapa melakukan apa dan kapan"
+      "older": "Versi sebelumnya",
+      "releases": "Semua versi di GitHub",
+      "failed": "Catatan rilis tidak dapat dimuat."
     },
     "docs": {
       "keys": "Pintasan keyboard",

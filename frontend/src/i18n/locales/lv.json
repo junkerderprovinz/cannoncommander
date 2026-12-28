@@ -1322,18 +1322,9 @@
     },
     "news": {
       "title": "Jaunais versijā {v}",
-      "allSeen": "Atzīmēt visus kā redzētus · {n}",
-      "showAll": "Atkal rādīt visus · {n}",
-      "go": "Doties turp",
-      "intro": "Pirmā versija: CannonCommander kā divu paneļu failu pārvaldnieks Unraid, kopā ar visu, kas vajadzīgs serverim ar vairākiem cilvēkiem.",
-      "files": "Divi paneļi ar cilnēm, mapju koku un funkciju taustiņiem",
-      "look": "Motīvs, akcenta krāsa, stūri un rindas augstums pēc tavas gaumes",
-      "users": "Lietotāji un grupas: katram sava loma un savs apgabals",
-      "rules": "Piekļuves noteikumi un pārbaude, kas ko redz",
-      "remotes": "Attālās vietas caur rclone, no SFTP līdz Google Drive",
-      "shares": "Koplietojumi ar derīguma termiņu un paroli",
-      "security": "Divu faktoru autentifikācija, piekļuves atslēgas un API marķieri",
-      "activity": "Darbības: kas, ko un kad darījis"
+      "older": "Iepriekšējās versijas",
+      "releases": "Visas versijas GitHub",
+      "failed": "Neizdevās ielādēt versijas piezīmes."
     },
     "docs": {
       "keys": "Īsinājumtaustiņi",

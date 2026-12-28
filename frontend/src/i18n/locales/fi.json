@@ -1276,18 +1276,9 @@
     },
     "news": {
       "title": "Uutta versiossa {v}",
-      "allSeen": "Merkitse kaikki nähdyiksi · {n}",
-      "showAll": "Näytä kaikki taas · {n}",
-      "go": "Siirry",
-      "intro": "Ensimmäinen versio: CannonCommander kaksipaneelisena tiedostonhallintana Unraidille sekä kaikki, mitä usean käyttäjän palvelin tarvitsee.",
-      "files": "Kaksi paneelia välilehtineen, kansiopuu ja toimintonäppäimet",
-      "look": "Teema, korostusväri, kulmat ja rivin korkeus makusi mukaan",
-      "users": "Käyttäjät ja ryhmät: jokaisella rooli ja oma alue",
-      "rules": "Käyttösäännöt ja testi siitä, kuka näkee mitä",
-      "remotes": "Etäkohteet rclonen kautta, SFTP:stä Google Driveen",
-      "shares": "Jaot vanhenemispäivällä ja salasanalla",
-      "security": "Kaksivaiheinen tunnistautuminen, pääsyavaimet ja API-tunnukset",
-      "activity": "Toiminta: kuka teki mitä ja milloin"
+      "older": "Aiemmat versiot",
+      "releases": "Kaikki versiot GitHubissa",
+      "failed": "Julkaisutietoja ei voitu ladata."
     },
     "docs": {
       "keys": "Pikanäppäimet",

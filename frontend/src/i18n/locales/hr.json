@@ -1322,18 +1322,9 @@
     },
     "news": {
       "title": "Novo u {v}",
-      "allSeen": "Označi sve kao viđeno · {n}",
-      "showAll": "Ponovno prikaži sve · {n}",
-      "go": "Idi onamo",
-      "intro": "Prva verzija: CannonCommander kao upravitelj datoteka s dva panela za Unraid, uz sve što treba poslužitelju s više osoba.",
-      "files": "Dva panela s karticama, stablom mapa i funkcijskim tipkama",
-      "look": "Tema, boja isticanja, kutovi i visina retka po vašem ukusu",
-      "users": "Korisnici i grupe: svaka osoba s ulogom i vlastitim područjem",
-      "rules": "Pravila pristupa i provjera tko što vidi",
-      "remotes": "Udaljene pohrane preko rclonea, od SFTP-a do Google Drivea",
-      "shares": "Dijeljene poveznice s rokom valjanosti i lozinkom",
-      "security": "Dvofaktorska autentifikacija, pristupni ključevi i API tokeni",
-      "activity": "Aktivnost: tko je što i kada napravio"
+      "older": "Starije verzije",
+      "releases": "Sve verzije na GitHubu",
+      "failed": "Bilješke o verziji nije moguće učitati."
     },
     "docs": {
       "keys": "Tipkovnički prečaci",

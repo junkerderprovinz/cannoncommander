@@ -1276,18 +1276,9 @@
     },
     "news": {
       "title": "Novo en {v}",
-      "allSeen": "Marcar todo como visto · {n}",
-      "showAll": "Amosar todo de novo · {n}",
-      "go": "Ir alí",
-      "intro": "A primeira versión: CannonCommander como xestor de ficheiros de dous paneis para Unraid, con todo o que precisa un servidor de varias persoas.",
-      "files": "Dous paneis con pestanas, árbore de cartafoles e teclas de función",
-      "look": "Tema, cor de acento, esquinas e altura das filas ao teu gusto",
-      "users": "Usuarios e grupos: cada persoa cun rol e unha área propia",
-      "rules": "Regras de acceso e unha proba de quen ve que",
-      "remotes": "Remotos mediante rclone, de SFTP a Google Drive",
-      "shares": "Ligazóns compartidas con data de caducidade e contrasinal",
-      "security": "Autenticación en dous pasos, chaves de acceso e tokens de API",
-      "activity": "Actividade: quen fixo que e cando"
+      "older": "Versións anteriores",
+      "releases": "Todas as versións en GitHub",
+      "failed": "Non se puideron cargar as notas da versión."
     },
     "docs": {
       "keys": "Atallos de teclado",

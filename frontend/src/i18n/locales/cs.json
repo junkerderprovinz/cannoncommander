@@ -1368,18 +1368,9 @@
     },
     "news": {
       "title": "Novinky ve verzi {v}",
-      "allSeen": "Označit vše jako viděné · {n}",
-      "showAll": "Znovu ukázat vše · {n}",
-      "go": "Přejít",
-      "intro": "První verze: CannonCommander jako dvoupanelový správce souborů pro Unraid a k tomu vše, co potřebuje server pro více lidí.",
-      "files": "Dvě okna s kartami, stromem složek a funkčními klávesami",
-      "look": "Motiv, barva zvýraznění, rohy a výška řádků podle vašeho vkusu",
-      "users": "Uživatelé a skupiny: každý člověk s rolí a vlastním prostorem",
-      "rules": "Pravidla přístupu a zkouška, kdo co vidí",
-      "remotes": "Vzdálené cíle přes rclone, od SFTP po Google Drive",
-      "shares": "Sdílení s datem vypršení a heslem",
-      "security": "Dvoufázové ověření, přístupové klíče a tokeny API",
-      "activity": "Aktivita: kdo co kdy udělal"
+      "older": "Starší verze",
+      "releases": "Všechny verze na GitHubu",
+      "failed": "Poznámky k verzi se nepodařilo načíst."
     },
     "docs": {
       "keys": "Klávesové zkratky",

@@ -131,7 +131,7 @@ const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
     :on-restart="() => void admin.restart()"
     :guide-url="releasePage"
     :on-whats-new="whatsNew"
-    :unseen="unseen()"
+    :unseen="unseen(sys?.version ?? '')"
     :open-url="open"
   />
   <InfoComponentsCard :text="componentsText" name="CannonCommander" :rows="rows" :open-url="open" />

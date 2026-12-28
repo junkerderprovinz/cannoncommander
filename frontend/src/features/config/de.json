@@ -266,12 +266,7 @@
     "copyAddress": "Adresse kopieren", "xrpNote": "Kein Destination Tag und kein Memo nötig."
   },
   "news": {
-    "title": "Neu in {v}", "allSeen": "Alle als gesehen markieren · {n}", "showAll": "Wieder alle zeigen · {n}", "go": "Hingehen",
-    "intro": "Die erste Fassung: CannonCommander als Dateimanager mit zwei Fenstern für Unraid, dazu alles, was ein Server mit mehreren Personen braucht.",
-    "files": "Zwei Fenster mit Tabs, Ordnerbaum und Funktionstasten", "look": "Design, Akzentfarbe, Ecken und Zeilenhöhe nach deinem Geschmack",
-    "users": "Benutzer & Gruppen: jede Person mit Rolle und eigenem Bereich", "rules": "Zugriffsregeln und eine Probe, wer was sieht",
-    "remotes": "Fernziele über rclone, von SFTP bis Google Drive", "shares": "Freigaben mit Ablaufdatum und Passwort",
-    "security": "Zwei-Faktor-Authentifizierung, Passkeys und API-Tokens", "activity": "Aktivität: wer wann was getan hat"
+    "title": "Neu in {v}", "older": "Frühere Versionen", "releases": "Alle Versionen auf GitHub", "failed": "Die Versionshinweise ließen sich nicht laden."
   },
   "docs": {
     "keys": "Tastenkürzel",

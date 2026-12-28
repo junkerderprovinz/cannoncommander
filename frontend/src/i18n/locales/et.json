@@ -1276,18 +1276,9 @@
     },
     "news": {
       "title": "Uus versioonis {v}",
-      "allSeen": "Märgi kõik nähtuks · {n}",
-      "showAll": "Näita kõiki uuesti · {n}",
-      "go": "Mine",
-      "intro": "Esimene versioon: CannonCommander kahe paneeliga failihaldurina Unraidile ning kõik, mida mitme inimesega server vajab.",
-      "files": "Kaks paneeli vahekaartidega, kaustapuu ja funktsiooniklahvid",
-      "look": "Teema, rõhuvärv, nurgad ja rea kõrgus sinu maitse järgi",
-      "users": "Kasutajad ja rühmad: igaühel roll ja oma ala",
-      "rules": "Juurdepääsureeglid ja test, kes mida näeb",
-      "remotes": "Kaugsihtkohad rclone kaudu, SFTP-st Google Drive'ini",
-      "shares": "Jagamised aegumiskuupäeva ja parooliga",
-      "security": "Kaheastmeline autentimine, pääsuvõtmed ja API-load",
-      "activity": "Tegevus: kes tegi mida ja millal"
+      "older": "Varasemad versioonid",
+      "releases": "Kõik versioonid GitHubis",
+      "failed": "Versiooni märkmeid ei õnnestunud laadida."
     },
     "docs": {
       "keys": "Kiirklahvid",

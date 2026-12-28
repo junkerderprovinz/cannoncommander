@@ -34,14 +34,18 @@
 .a-codes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
 .a-codes span { height: 2rem; display: grid; place-items: center; border-radius: var(--radius-control); background: var(--stone-surface3); letter-spacing: .06em; }
 @media (max-width: 760px) { .a-totp { flex-direction: column; align-items: stretch; } .a-qr { align-self: center; } .a-codes { grid-template-columns: repeat(2, 1fr); } }
-.a-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #6fdc8c; box-shadow: 0 0 6px #6fdc8c; flex: none; }
-.a-dot.seen { background: var(--stone-text-muted); box-shadow: none; }
-.a-newtop { display: flex; justify-content: flex-end; }
-.a-release { position: relative; padding-top: 1.4rem; margin-top: .6rem; }
-.a-release > .a-text { margin: 0 0 .4rem; }
-.a-newlist { display: flex; flex-direction: column; gap: 2px; }
-.a-newrow { display: grid; grid-template-columns: .5rem 2rem 1fr auto; align-items: center; gap: .6rem; min-height: 2.6rem; padding: 0 .5rem; border-radius: var(--radius-control); background: var(--stone-surface); }
-.a-newrow.seen .t { color: var(--stone-text-muted); }
+.a-notes { line-height: 1.55; color: var(--stone-text-sub); }
+.a-notes > :first-child { margin-top: 0; }
+.a-notes > :last-child { margin-bottom: 0; }
+.a-notes p, .a-notes ul { margin: .5rem 0; }
+.a-notes ul { padding-inline-start: 1.25rem; }
+.a-notes li + li { margin-top: .3rem; }
+.a-notes h4 { margin: 1.1rem 0 .3rem; font-size: inherit; font-weight: 600; color: var(--stone-text); }
+.a-notes h5 { margin: .8rem 0 .2rem; font-size: inherit; font-weight: 600; }
+.a-notes strong { font-weight: 600; color: var(--stone-text); }
+.a-notes code { padding: 0 .3em; border-radius: var(--radius-control); background: var(--stone-surface3); font-size: .92em; }
+.a-notes a { color: var(--accent-ink); }
+.a-notes hr { margin: 1rem 0; border: 0; border-top: 1px solid var(--stone-surface3); }
 .a-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
 .a-stat { gap: .1rem; }
 .a-stat span:first-child { font-size: 22px; font-weight: 600; }

@@ -5275,6 +5275,30 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
       tags: [system]
+  /system/release-notes:
+    get:
+      operationId: releaseNotesGet
+      summary: Release notes up to the running version
+      description: |
+        The notes the binary carries, newest first, from the running release
+        down to the first. A build between two releases counts as the older
+        one, a build without a version number gets every note.
+      responses:
+        "200":
+          description: The notes.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notes]
+                properties:
+                  notes:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ReleaseNote"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+      tags: [system]
   /admin/app/restart:
     post:
       operationId: appRestart
@@ -11365,6 +11389,16 @@ components:
           type: string
           description: The version the desktop app has put in place for its next start.
           example: 0.2.0
+    ReleaseNote:
+      type: object
+      required: [version, body]
+      properties:
+        version:
+          type: string
+          example: v1.6.5
+        body:
+          type: string
+          description: The notes in Markdown, as .github/release-notes holds them.
     SettingsFileRequest:
       type: object
       required: [path]

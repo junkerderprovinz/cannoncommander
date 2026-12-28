@@ -1276,18 +1276,9 @@
     },
     "news": {
       "title": "Berria {v} bertsioan",
-      "allSeen": "Markatu dena ikusitako gisa · {n}",
-      "showAll": "Erakutsi dena berriro · {n}",
-      "go": "Joan hara",
-      "intro": "Lehen bertsioa: CannonCommander bi paneleko fitxategi-kudeatzaile gisa Unraid-erako, eta hainbat pertsonako zerbitzari batek behar duen guztia.",
-      "files": "Bi panel fitxekin, karpeta-zuhaitzarekin eta funtzio-teklekin",
-      "look": "Gaia, nabarmentze-kolorea, izkinak eta errenkaden altuera zure gustura",
-      "users": "Erabiltzaileak eta taldeak: pertsona bakoitza bere rolarekin eta eremuarekin",
-      "rules": "Sarbide-arauak eta nork zer ikusten duen egiaztatzeko proba",
-      "remotes": "Urrunekoak rclone bidez, SFTPtik Google Drive-ra",
-      "shares": "Partekatzeak iraungitze-datarekin eta pasahitzarekin",
-      "security": "Bi urratseko autentifikazioa, sarbide-gakoak eta API tokenak",
-      "activity": "Jarduera: nork zer egin duen eta noiz"
+      "older": "Aurreko bertsioak",
+      "releases": "Bertsio guztiak GitHub-en",
+      "failed": "Ezin izan dira bertsioaren oharrak kargatu."
     },
     "docs": {
       "keys": "Lasterbide-teklak",
