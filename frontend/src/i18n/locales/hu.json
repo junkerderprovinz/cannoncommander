@@ -1281,18 +1281,9 @@
     },
     "news": {
       "title": "Újdonságok: {v}",
-      "allSeen": "Mind megjelölése látottként · {n}",
-      "showAll": "Mind megjelenítése újra · {n}",
-      "go": "Odaugrás",
-      "intro": "Az első változat: a CannonCommander kétpaneles fájlkezelőként az Unraidhez, és mellé minden, amire egy többfelhasználós szervernek szüksége van.",
-      "files": "Két ablak lapokkal, mappafával és funkcióbillentyűkkel",
-      "look": "Téma, kiemelőszín, sarkok és sormagasság ízlése szerint",
-      "users": "Felhasználók és csoportok: mindenki szerepkörrel és saját területtel",
-      "rules": "Hozzáférési szabályok és egy próba, hogy ki mit lát",
-      "remotes": "Távoli célok rclone-nal, az SFTP-től a Google Drive-ig",
-      "shares": "Megosztások lejárati dátummal és jelszóval",
-      "security": "Kétlépcsős azonosítás, azonosítókulcsok és API-tokenek",
-      "activity": "Tevékenység: ki mit és mikor csinált"
+      "older": "Korábbi verziók",
+      "releases": "Minden verzió a GitHubon",
+      "failed": "A kiadási megjegyzéseket nem sikerült betölteni."
     },
     "docs": {
       "keys": "Billentyűparancsok",

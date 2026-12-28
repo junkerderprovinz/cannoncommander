@@ -1327,18 +1327,9 @@
     },
     "news": {
       "title": "Novetats de la {v}",
-      "allSeen": "Marca-ho tot com a vist · {n}",
-      "showAll": "Torna a mostrar-ho tot · {n}",
-      "go": "Ves-hi",
-      "intro": "La primera versió: el CannonCommander com a gestor de fitxers de dos panells per a l'Unraid, amb tot el que necessita un servidor que fan servir diverses persones.",
-      "files": "Dos panells amb pestanyes, arbre de carpetes i tecles de funció",
-      "look": "Tema, color d'èmfasi, cantonades i alçada de les files al vostre gust",
-      "users": "Usuaris i grups: cada persona amb un rol i una àrea pròpia",
-      "rules": "Regles d'accés i una prova de qui veu què",
-      "remotes": "Remots amb rclone, des de SFTP fins a Google Drive",
-      "shares": "Comparticions amb data de caducitat i contrasenya",
-      "security": "Autenticació de dos factors, claus d'accés i testimonis d'API",
-      "activity": "Activitat: qui ha fet què i quan"
+      "older": "Versions anteriors",
+      "releases": "Totes les versions a GitHub",
+      "failed": "No s’han pogut carregar les notes de la versió."
     },
     "docs": {
       "keys": "Dreceres de teclat",

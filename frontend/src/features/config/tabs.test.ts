@@ -3,14 +3,13 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
 import { host } from '@/core/host';
 import { actions } from '@/core/actions';
-import { go, settingsTabs, view } from '@/core/views';
+import { settingsTabs, view } from '@/core/views';
 import { prefs, setPref } from '@/core/prefs';
 import { storedOled } from '@glimstone/core';
 import { addMessages } from '@/i18n';
 import de from './de.json';
 import setupKeys from '@/features/keys';
 import setupShellMenu from '@/features/shellmenu';
-import { NEWS } from './help';
 import setup from '.';
 
 const { APP, SYS } = vi.hoisted(() => ({
@@ -77,10 +76,7 @@ describe('the settings', () => {
     }
   });
 
-  it('lead to the account after a test sign-in and from the news', () => {
-    expect(view).toMatchObject({ id: 'settings', arg: 'security' });
-    go('files');
-    NEWS.find((n) => n.id === 'security')!.go();
+  it('lead to the account after a test sign-in', () => {
     expect(view).toMatchObject({ id: 'settings', arg: 'security' });
   });
 

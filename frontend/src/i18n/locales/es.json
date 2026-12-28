@@ -1327,18 +1327,9 @@
     },
     "news": {
       "title": "Novedades de {v}",
-      "allSeen": "Marcar todo como visto · {n}",
-      "showAll": "Volver a mostrar todo · {n}",
-      "go": "Ir allí",
-      "intro": "La primera versión: CannonCommander como gestor de archivos de dos paneles para Unraid, con todo lo que necesita un servidor que usan varias personas.",
-      "files": "Dos paneles con pestañas, árbol de carpetas y teclas de función",
-      "look": "Tema, color de acento, esquinas y altura de fila a tu gusto",
-      "users": "Usuarios y grupos: cada persona con su rol y su propia zona",
-      "rules": "Reglas de acceso y una prueba de quién ve qué",
-      "remotes": "Remotos mediante rclone, desde SFTP hasta Google Drive",
-      "shares": "Enlaces compartidos con fecha de caducidad y contraseña",
-      "security": "Autenticación en dos pasos, llaves de acceso y tokens de API",
-      "activity": "Actividad: quién hizo qué y cuándo"
+      "older": "Versiones anteriores",
+      "releases": "Todas las versiones en GitHub",
+      "failed": "No se pudieron cargar las notas de la versión."
     },
     "docs": {
       "keys": "Atajos de teclado",

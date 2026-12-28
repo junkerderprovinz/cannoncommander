@@ -10,7 +10,9 @@ import (
 	"strings"
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/releasenotes"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/search"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/version"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/settings"
 )
@@ -51,6 +53,7 @@ type service struct {
 func bind(r *v1.Router, s *service) {
 	r.Handle("GET /system", s.getSystem)
 	r.Handle("POST /system/update", s.update)
+	r.Handle("GET /system/release-notes", s.getReleaseNotes)
 	r.Handle("GET /admin/sources", s.getSources)
 	r.Handle("PUT /admin/sources", s.putSources)
 	r.Handle("POST /admin/integrations/test", s.testIntegration)
@@ -74,6 +77,10 @@ func (s *service) getSystem(w http.ResponseWriter, r *http.Request) error {
 	still := in
 	still.Uptime = 0
 	return v1.WriteJSONTagged(w, r, http.StatusOK, in, still)
+}
+
+func (s *service) getReleaseNotes(w http.ResponseWriter, r *http.Request) error {
+	return v1.WriteJSON(w, r, http.StatusOK, map[string]any{"notes": releasenotes.UpTo(version.Version)})
 }
 
 func (s *service) getSources(w http.ResponseWriter, r *http.Request) error {

@@ -1235,18 +1235,9 @@
     },
     "news": {
       "title": "{v} 新功能",
-      "allSeen": "全部标为已读 · {n}",
-      "showAll": "重新显示全部 · {n}",
-      "go": "前往",
-      "intro": "第一个版本：CannonCommander，一款面向 Unraid 的双面板文件管理器，并带有多人共用服务器所需的一切。",
-      "files": "带标签页、文件夹树和功能键的双面板",
-      "look": "主题、强调色、圆角和行高随你喜欢",
-      "users": "用户和组：每个人都有自己的角色和范围",
-      "rules": "访问规则，以及谁能看到什么的测试",
-      "remotes": "通过 rclone 连接远程存储，从 SFTP 到 Google Drive",
-      "shares": "带过期日期和密码的分享",
-      "security": "双重验证、通行密钥和 API 令牌",
-      "activity": "活动：谁在何时做了什么"
+      "older": "更早的版本",
+      "releases": "GitHub 上的所有版本",
+      "failed": "无法加载版本说明。"
     },
     "docs": {
       "keys": "键盘快捷键",

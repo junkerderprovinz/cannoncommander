@@ -1235,18 +1235,9 @@
     },
     "news": {
       "title": "Mới trong {v}",
-      "allSeen": "Đánh dấu tất cả là đã xem · {n}",
-      "showAll": "Hiện lại tất cả · {n}",
-      "go": "Đến đó",
-      "intro": "Phiên bản đầu tiên: CannonCommander là trình quản lý tệp hai khung cho Unraid, kèm mọi thứ một máy chủ nhiều người dùng cần.",
-      "files": "Hai khung với thẻ, cây thư mục và phím chức năng",
-      "look": "Chủ đề, màu nhấn, góc và chiều cao dòng theo ý bạn",
-      "users": "Người dùng và nhóm: mỗi người có vai trò và vùng riêng",
-      "rules": "Quy tắc truy cập và phép thử ai thấy gì",
-      "remotes": "Đích từ xa qua rclone, từ SFTP đến Google Drive",
-      "shares": "Chia sẻ có ngày hết hạn và mật khẩu",
-      "security": "Xác thực hai lớp, passkey và API token",
-      "activity": "Hoạt động: ai đã làm gì và khi nào"
+      "older": "Các phiên bản trước",
+      "releases": "Mọi phiên bản trên GitHub",
+      "failed": "Không tải được ghi chú phát hành."
     },
     "docs": {
       "keys": "Phím tắt",

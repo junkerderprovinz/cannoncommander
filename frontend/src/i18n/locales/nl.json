@@ -1281,18 +1281,9 @@
     },
     "news": {
       "title": "Nieuw in {v}",
-      "allSeen": "Alles als gezien markeren · {n}",
-      "showAll": "Weer alles tonen · {n}",
-      "go": "Erheen",
-      "intro": "De eerste versie: CannonCommander als bestandsbeheerder met twee panelen voor Unraid, met alles wat een server met meerdere mensen nodig heeft.",
-      "files": "Twee panelen met tabbladen, mappenstructuur en functietoetsen",
-      "look": "Thema, accentkleur, hoeken en regelhoogte naar je eigen smaak",
-      "users": "Gebruikers en groepen: iedereen met een rol en een eigen gebied",
-      "rules": "Toegangsregels en een proef wie wat ziet",
-      "remotes": "Externe doelen via rclone, van SFTP tot Google Drive",
-      "shares": "Gedeelde links met vervaldatum en wachtwoord",
-      "security": "Tweestapsverificatie, passkeys en API-tokens",
-      "activity": "Activiteit: wie wat wanneer heeft gedaan"
+      "older": "Eerdere versies",
+      "releases": "Alle versies op GitHub",
+      "failed": "De release-opmerkingen konden niet worden geladen."
     },
     "docs": {
       "keys": "Sneltoetsen",

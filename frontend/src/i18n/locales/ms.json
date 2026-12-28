@@ -1235,18 +1235,9 @@
     },
     "news": {
       "title": "Baharu dalam {v}",
-      "allSeen": "Tanda semua sudah dilihat · {n}",
-      "showAll": "Tunjukkan semua semula · {n}",
-      "go": "Pergi ke sana",
-      "intro": "Versi pertama: CannonCommander sebagai pengurus fail dua panel untuk Unraid, dengan semua yang diperlukan oleh pelayan yang dikongsi ramai orang.",
-      "files": "Dua panel dengan tab, pepohon folder dan kekunci fungsi",
-      "look": "Tema, warna aksen, bucu dan ketinggian baris mengikut citarasa anda",
-      "users": "Pengguna & kumpulan: setiap orang dengan peranan dan kawasan sendiri",
-      "rules": "Peraturan akses dan ujian siapa melihat apa",
-      "remotes": "Storan jauh melalui rclone, dari SFTP hingga Google Drive",
-      "shares": "Pautan kongsi dengan tarikh tamat tempoh dan kata laluan",
-      "security": "Pengesahan dua faktor, kunci laluan dan token API",
-      "activity": "Aktiviti: siapa membuat apa dan bila"
+      "older": "Versi terdahulu",
+      "releases": "Semua versi di GitHub",
+      "failed": "Nota keluaran tidak dapat dimuatkan."
     },
     "docs": {
       "keys": "Pintasan papan kekunci",

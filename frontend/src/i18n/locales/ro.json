@@ -1327,18 +1327,9 @@
     },
     "news": {
       "title": "Nou în {v}",
-      "allSeen": "Marchează tot ca văzut · {n}",
-      "showAll": "Arată din nou tot · {n}",
-      "go": "Mergi acolo",
-      "intro": "Prima versiune: CannonCommander ca manager de fișiere cu două panouri pentru Unraid, plus tot ce îi trebuie unui server cu mai multe persoane.",
-      "files": "Două panouri cu file, arbore de dosare și taste funcționale",
-      "look": "Temă, culoare de accent, colțuri și înălțimea rândurilor după gustul tău",
-      "users": "Utilizatori și grupuri: fiecare persoană cu un rol și o zonă proprie",
-      "rules": "Reguli de acces și o probă pentru cine ce vede",
-      "remotes": "Destinații remote prin rclone, de la SFTP la Google Drive",
-      "shares": "Partajări cu dată de expirare și parolă",
-      "security": "Autentificare în doi pași, chei de acces și tokenuri API",
-      "activity": "Activitate: cine ce a făcut și când"
+      "older": "Versiuni anterioare",
+      "releases": "Toate versiunile pe GitHub",
+      "failed": "Notele versiunii nu au putut fi încărcate."
     },
     "docs": {
       "keys": "Comenzi rapide de la tastatură",

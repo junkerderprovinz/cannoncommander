@@ -223,6 +223,29 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+  /system/release-notes:
+    get:
+      operationId: releaseNotesGet
+      summary: Release notes up to the running version
+      description: |
+        The notes the binary carries, newest first, from the running release
+        down to the first. A build between two releases counts as the older
+        one, a build without a version number gets every note.
+      responses:
+        "200":
+          description: The notes.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notes]
+                properties:
+                  notes:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ReleaseNote"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
   /admin/app/restart:
     post:
       operationId: appRestart
@@ -460,6 +483,16 @@ components:
           type: string
           enum: [noTask, denied, nothingNewer, failed]
           description: Why the last request put no new version in place. noTask and denied say the scheduled task could not be started.
+    ReleaseNote:
+      type: object
+      required: [version, body]
+      properties:
+        version:
+          type: string
+          example: v1.6.5
+        body:
+          type: string
+          description: The notes in Markdown, as .github/release-notes holds them.
     SettingsFileRequest:
       type: object
       required: [path]

@@ -1373,18 +1373,9 @@
     },
     "news": {
       "title": "Naujienos {v}",
-      "allSeen": "Pažymėti visas kaip matytas · {n}",
-      "showAll": "Vėl rodyti visas · {n}",
-      "go": "Eiti ten",
-      "intro": "Pirmoji versija: CannonCommander kaip dviejų skydelių failų tvarkyklė Unraid, kartu su viskuo, ko reikia serveriui su keliais žmonėmis.",
-      "files": "Du skydeliai su skirtukais, aplankų medžiu ir funkciniais klavišais",
-      "look": "Tema, akcento spalva, kampai ir eilutės aukštis pagal tavo skonį",
-      "users": "Naudotojai ir grupės: kiekvienas su vaidmeniu ir savo sritimi",
-      "rules": "Prieigos taisyklės ir patikra, kas ką mato",
-      "remotes": "Nuotolinės vietos per rclone, nuo SFTP iki Google Drive",
-      "shares": "Bendrinimai su galiojimo pabaiga ir slaptažodžiu",
-      "security": "Dviejų veiksnių autentifikavimas, slaptaraktai ir API žetonai",
-      "activity": "Veikla: kas ką ir kada padarė"
+      "older": "Ankstesnės versijos",
+      "releases": "Visos versijos „GitHub“",
+      "failed": "Nepavyko įkelti versijos pastabų."
     },
     "docs": {
       "keys": "Spartieji klavišai",

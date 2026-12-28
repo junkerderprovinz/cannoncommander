@@ -1373,18 +1373,9 @@
     },
     "news": {
       "title": "Novo v {v}",
-      "allSeen": "Označi vse kot videno · {n}",
-      "showAll": "Znova pokaži vse · {n}",
-      "go": "Pojdi tja",
-      "intro": "Prva različica: CannonCommander kot upravitelj datotek z dvema oknoma za Unraid, poleg tega pa vse, kar potrebuje strežnik za več oseb.",
-      "files": "Dve okni z zavihki, drevesom map in funkcijskimi tipkami",
-      "look": "Tema, barva poudarka, vogali in višina vrstic po vašem okusu",
-      "users": "Uporabniki in skupine: vsaka oseba z vlogo in lastnim območjem",
-      "rules": "Pravila dostopa in preizkus, kdo kaj vidi",
-      "remotes": "Oddaljeni cilji prek rclone, od SFTP do Google Drive",
-      "shares": "Deljenja z datumom poteka in geslom",
-      "security": "Dvostopenjsko preverjanje, ključi za dostop in žetoni API",
-      "activity": "Dejavnost: kdo je kaj in kdaj naredil"
+      "older": "Starejše različice",
+      "releases": "Vse različice na GitHubu",
+      "failed": "Opomb k različici ni bilo mogoče naložiti."
     },
     "docs": {
       "keys": "Bližnjice na tipkovnici",
