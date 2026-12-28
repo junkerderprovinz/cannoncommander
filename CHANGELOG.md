@@ -4,6 +4,18 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.6.7 (2026-12-28)
+
+**TL;DR:** If you sign in at the same moment your password changes, CannonCommander now keeps the new password. The sign-in comes from ParleyPort 1.6.5, which carries this fix. You don't need to do anything.
+
+## ⚡ Improved
+
+- **ParleyPort 1.6.5.** The sign-in kit moves up and brings websocket 1.8.17.
+
+## 🐛 Fixed
+
+- **A sign-in during a password change keeps the new password.** If you signed in at the same moment the password changed, CannonCommander could hold on to the old one. Now it only ever takes the password that is in force.
+
 ## v1.6.6 (2026-12-28)
 
 **TL;DR:** The desktop app can update itself on request, the accent row offers your system's colour, and What's new shows the release notes of the version you run. After a move, the folder you moved from shows the change right away. Nothing to do on your side.
