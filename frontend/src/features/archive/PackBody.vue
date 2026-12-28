@@ -37,8 +37,8 @@ watchEffect(() => { props.st.file = ok.value && props.st.name.trim() ? freeName(
     <p v-else-if="!st.name.trim()" class="house-err">{{ t('ui.noName') }}</p>
     <p v-else-if="st.file && st.file !== wanted" class="house-hint">{{ t('archive.takenTip') }}</p>
     <div v-if="st.more" class="house-opts">
-      <FieldRow :label="t('archive.format')" :hint="t('archive.formatTip')"><Selector id="k-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" inline button-height /></FieldRow>
-      <FieldRow :label="t('archive.level')" :hint="t('archive.levelTip')"><Selector id="k-level" v-model="st.level" :items="segItems(levels)" size="sm" activation="manual" inline button-height /></FieldRow>
+      <FieldRow :label="t('archive.format')" :hint="t('archive.formatTip')"><Selector id="k-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" button-height /></FieldRow>
+      <FieldRow :label="t('archive.level')" :hint="t('archive.levelTip')"><Selector id="k-level" v-model="st.level" :items="segItems(levels)" size="sm" activation="manual" button-height /></FieldRow>
       <FieldRow :label="t('archive.password')" :hint="t('archive.passwordTip')"><PasswordField id="k-pw" v-model="st.password" width="grow" :placeholder="t('archive.noPassword')" :disabled="tar" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
     </div>
   </HouseBody>

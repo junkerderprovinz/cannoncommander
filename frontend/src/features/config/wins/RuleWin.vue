@@ -53,7 +53,7 @@ onMounted(async () => {
 <template>
   <HouseBody :head="isNew ? c('rules.add') : c('rules.edit')" :sub="c('rules.sub')" :art="art" layout="form" :close="close">
     <SubCard>
-      <FieldRow :label="c('rules.appliesTo')"><Selector id="a-rkind" v-model="kindModel" :items="segItems([['user', c('rules.user')], ['group', c('rules.groupWord')], ['all', c('rules.all')]])" size="sm" activation="manual" inline button-height /></FieldRow>
+      <FieldRow :label="c('rules.appliesTo')"><Selector id="a-rkind" v-model="kindModel" :items="segItems([['user', c('rules.user')], ['group', c('rules.groupWord')], ['all', c('rules.all')]])" size="sm" activation="manual" button-height /></FieldRow>
       <FieldRow v-if="kind === 'user'" :label="c('rules.user')"><Select v-model="d.who" :options="selectOptions(users.map((u) => [u.name, u.full]))" /></FieldRow>
       <FieldRow v-else-if="kind === 'group'" :label="c('rules.groupWord')">
         <Select v-if="groups.length" v-model="d.who" :options="selectOptions(groups.map((g) => ['@' + g, g]))" />

@@ -55,8 +55,8 @@ const lacking = computed(() => lacks(caps.value, here.value.title));
       </SubCard>
     </template>
     <div v-else class="house-opts">
-      <FieldRow v-if="caps.expiry" :label="t('share.valid')" data-opt="exp"><Selector v-model="f.exp" :items="segItems(expiry)" size="sm" activation="manual" inline button-height /></FieldRow>
-      <FieldRow v-if="caps.limit" :label="t('share.limit')" :hint="t('share.limitTip')" data-opt="limit"><Selector v-model="f.limit" :items="segItems(limitChoices())" size="sm" activation="manual" inline button-height /></FieldRow>
+      <FieldRow v-if="caps.expiry" :label="t('share.valid')" data-opt="exp"><Selector v-model="f.exp" :items="segItems(expiry)" size="sm" activation="manual" button-height /></FieldRow>
+      <FieldRow v-if="caps.limit" :label="t('share.limit')" :hint="t('share.limitTip')" data-opt="limit"><Selector v-model="f.limit" :items="segItems(limitChoices())" size="sm" activation="manual" button-height /></FieldRow>
       <FieldRow v-if="caps.password" :label="t('share.withPassword')" data-opt="pw"><Toggle v-model="f.pw" /></FieldRow>
       <FieldRow v-if="caps.password && f.pw" :label="t('share.password')"><PasswordField v-model="f.pass" :placeholder="t('share.passwordPlaceholder')" autocomplete="new-password" width="wide" :text="eyeWords()" /></FieldRow>
       <p v-if="lacking" class="house-hint cs-lacks">{{ lacking }}</p>

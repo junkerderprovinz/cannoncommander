@@ -86,16 +86,16 @@ function resetOrder() {
   <Card :title="c('look.display')">
     <FieldRow :label="c('look.language')"><LanguagePicker v-model="language" :languages="spoken" width="hug" list-id="a-langs" /></FieldRow>
     <FieldRow :label="words.region.label" :hint="words.region.hint"><RegionPicker v-model="region" :lang="ownLocale()" :text="words.region" width="hug" list-id="a-regions" /></FieldRow>
-    <FieldRow :label="c('look.theme')" :hint="c('look.themeTip')"><Selector v-model="P.theme" :items="segItems([['dark', c('look.dark'), 'IconMoon'], ['light', c('look.light'), 'IconSun'], ['system', c('look.system'), 'IconThemeSystem']])" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="c('look.theme')" :hint="c('look.themeTip')"><Selector v-model="P.theme" :items="segItems([['dark', c('look.dark'), 'IconMoon'], ['light', c('look.light'), 'IconSun'], ['system', c('look.system'), 'IconThemeSystem']])" size="sm" activation="manual" button-height /></FieldRow>
     <FieldRow :label="c('look.oled')" :hint="c('look.oledTip')"><Toggle id="a-oled" :model-value="oled" :refused="oledRefused" @update:model-value="setOled" /></FieldRow>
     <FieldRow :label="words.tone.label" :hint="words.tone.hint">
-      <Selector id="a-tone-strength" :label="words.tone.strength" :model-value="prefs.toneStrength" :items="segItems(strengths)" size="sm" activation="manual" inline button-height @press="(v) => setPref('toneStrength', v)" />
+      <Selector id="a-tone-strength" :label="words.tone.strength" :model-value="prefs.toneStrength" :items="segItems(strengths)" size="sm" activation="manual" button-height @press="(v) => setPref('toneStrength', v)" />
     </FieldRow>
-    <FieldRow :label="c('look.corners')" :hint="c('look.cornersTip')"><Selector id="a-shape" :model-value="prefs.shape" :items="segItems(shapes)" size="sm" activation="manual" inline button-height @press="(v) => setPref('shape', shapePressed(v, prefs.shape))" /></FieldRow>
-    <FieldRow :label="c('look.motion')" :hint="c('look.motionTip')"><Selector id="a-motion" :model-value="prefs.motion" :items="segItems(motions)" size="sm" activation="manual" inline button-height @press="(v) => setPref('motion', motionPressed(v, prefs.motion))" /></FieldRow>
-    <FieldRow :label="c('look.lighting')" :hint="c('look.lightingTip')"><Selector id="a-light" :model-value="prefs.light" :items="segItems(lights)" size="sm" activation="manual" inline button-height @press="(v) => setPref('light', lightPressed(v, prefs.light))" /></FieldRow>
-    <FieldRow :label="c('look.icons')" :hint="c('look.iconsTip')"><Selector id="a-glyphs" v-model="P.glyphs" :items="segItems(glyphStyles)" size="sm" activation="manual" inline button-height /></FieldRow>
-    <FieldRow :label="c('look.layout')" :hint="c('look.layoutTip')"><Selector id="a-layout" v-model="P.layout" :items="segItems(layouts)" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="c('look.corners')" :hint="c('look.cornersTip')"><Selector id="a-shape" :model-value="prefs.shape" :items="segItems(shapes)" size="sm" activation="manual" button-height @press="(v) => setPref('shape', shapePressed(v, prefs.shape))" /></FieldRow>
+    <FieldRow :label="c('look.motion')" :hint="c('look.motionTip')"><Selector id="a-motion" :model-value="prefs.motion" :items="segItems(motions)" size="sm" activation="manual" button-height @press="(v) => setPref('motion', motionPressed(v, prefs.motion))" /></FieldRow>
+    <FieldRow :label="c('look.lighting')" :hint="c('look.lightingTip')"><Selector id="a-light" :model-value="prefs.light" :items="segItems(lights)" size="sm" activation="manual" button-height @press="(v) => setPref('light', lightPressed(v, prefs.light))" /></FieldRow>
+    <FieldRow :label="c('look.icons')" :hint="c('look.iconsTip')"><Selector id="a-glyphs" v-model="P.glyphs" :items="segItems(glyphStyles)" size="sm" activation="manual" button-height /></FieldRow>
+    <FieldRow :label="c('look.layout')" :hint="c('look.layoutTip')"><Selector id="a-layout" v-model="P.layout" :items="segItems(layouts)" size="sm" activation="manual" button-height /></FieldRow>
     <FieldRow :label="c('look.quiet')" :hint="c('look.quietTip')"><Toggle v-model="P.quietToasts" /></FieldRow>
     <FieldRow v-if="host.desktop" :label="t('shellmenu.icons')" :hint="t(host.os === 'linux' ? 'shellmenu.iconsTipLinux' : 'shellmenu.iconsTip')"><Toggle :model-value="prefs.systemIcons === true" data-pref="systemIcons" @update:model-value="(on: boolean) => setPref('systemIcons', on)" /></FieldRow>
     <SandboxRow v-if="SandboxRow && host.desktop && host.os === 'linux'" />
@@ -104,9 +104,9 @@ function resetOrder() {
   </Card>
   <ListCard />
   <Card :title="c('look.labels')">
-    <FieldRow :label="c('look.buttons')" :hint="c('look.buttonsTip')"><Selector v-model="P.labelsButtons" :items="segItems(labelModes)" size="sm" activation="manual" inline button-height /></FieldRow>
-    <FieldRow :label="c('look.sidebar')"><Selector v-model="P.labelsSidebar" :items="segItems(labelModes)" size="sm" activation="manual" inline button-height /></FieldRow>
-    <FieldRow :label="c('look.tabs')" :hint="c('look.tabsTip')"><Selector v-model="P.labelsTabs" :items="segItems(labelModes)" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="c('look.buttons')" :hint="c('look.buttonsTip')"><Selector v-model="P.labelsButtons" :items="segItems(labelModes)" size="sm" activation="manual" button-height /></FieldRow>
+    <FieldRow :label="c('look.sidebar')"><Selector v-model="P.labelsSidebar" :items="segItems(labelModes)" size="sm" activation="manual" button-height /></FieldRow>
+    <FieldRow :label="c('look.tabs')" :hint="c('look.tabsTip')"><Selector v-model="P.labelsTabs" :items="segItems(labelModes)" size="sm" activation="manual" button-height /></FieldRow>
   </Card>
   <Card :title="c('look.colours')">
     <!-- While the rainbow owns the colours the accent row stays visible but dimmed, and its bubble says how to get it back. -->

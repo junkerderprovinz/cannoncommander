@@ -30,7 +30,7 @@ const what = computed(() => {
   <HouseBody :head="t('archive.unpackAsk', { what })" :sub="st.size != null ? t('archive.yields', { size: fmtSize(st.size) || '0 B' }) : undefined" :route="route" :close="close">
     <FieldRow :label="t('archive.folder')" class="house-field"><PathField v-model="st.dest" v-bind="pathField('x-dest')" /></FieldRow>
     <p v-if="ok === false" class="house-err">{{ t('ui.noFolder') }}</p>
-    <FieldRow :label="t('archive.clash')" :hint="t('archive.clashTip')"><Selector id="x-clash" v-model="st.clash" :items="segItems(clashes)" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="t('archive.clash')" :hint="t('archive.clashTip')"><Selector id="x-clash" v-model="st.clash" :items="segItems(clashes)" size="sm" activation="manual" button-height /></FieldRow>
     <FieldRow v-if="st.locked" :label="t('archive.unpackPassword')" :hint="t('archive.unpackPasswordTip')" class="house-field"><PasswordField id="x-pw" v-model="st.password" width="grow" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
   </HouseBody>
 </template>

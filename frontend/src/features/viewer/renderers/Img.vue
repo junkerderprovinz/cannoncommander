@@ -82,7 +82,7 @@ defineExpose({
   <template v-else>
     <div class="cv-bar">
       <Pill v-if="many" class="glim-num">{{ t('viewer.img.of', { i: i + 1, n: sibs.length }) }}</Pill><span class="grow"></span>
-      <Selector id="cv-zoom" v-model="zoom" :items="segItems([['fit', t('viewer.img.fit'), 'IconCompact'], ['full', '100 %', 'IconSearch']])" size="sm" activation="manual" inline button-height />
+      <Selector id="cv-zoom" v-model="zoom" :items="segItems([['fit', t('viewer.img.fit'), 'IconCompact'], ['full', '100 %', 'IconSearch']])" size="sm" activation="manual" button-height />
     </div>
     <div id="cv-stage" ref="stage" class="cv-stage" :class="[zoom, { panning }]" @mousedown="down" @mousemove="move" @mouseup="up" @mouseleave="up">
       <div class="cv-pic" :style="picStyle"><img :src="src" alt="" draggable="false" @load="loaded"></div>

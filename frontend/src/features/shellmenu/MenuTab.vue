@@ -26,7 +26,7 @@ const shownGroups = (kind: MenuKind) => groups(kind).map((g) => g.map(rowOf).fil
           <span class="sm-acts">
             <IconButton class="sm-move" :glyph="glyphComponent('IconMoveUp')" :tip="t('shellmenu.up', { name: r.label })" :disabled="i === 0" @click="move(kind, r.id, -1)" />
             <IconButton class="sm-move" :glyph="glyphComponent('IconMoveDown')" :tip="t('shellmenu.down', { name: r.label })" :disabled="i === g.length - 1" @click="move(kind, r.id, 1)" />
-            <Selector :model-value="whenOf(kind, r.id)" :items="whenItems()" size="sm" activation="manual" inline button-height @update:model-value="(w: When) => setWhen(kind, r.id, w)" />
+            <Selector :model-value="whenOf(kind, r.id)" :items="whenItems()" size="sm" activation="manual" button-height @update:model-value="(w: When) => setWhen(kind, r.id, w)" />
           </span>
         </FieldRow>
       </div>

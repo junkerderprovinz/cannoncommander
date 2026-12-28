@@ -35,7 +35,7 @@ onMounted(async () => {
   <EmptyState v-if="failed" nested :glyph="emptyArt('broken')" :title="t('viewer.failed')" />
   <article v-else-if="compact" class="cv-md compact" v-html="md(text ?? '')"></article>
   <template v-else>
-    <div class="cv-bar"><span class="grow"></span><Selector id="cv-mdv" v-model="mode" :items="segItems([['md', t('viewer.md.rendered')], ['src', t('viewer.md.source')]])" size="sm" activation="manual" inline button-height /></div>
+    <div class="cv-bar"><span class="grow"></span><Selector id="cv-mdv" v-model="mode" :items="segItems([['md', t('viewer.md.rendered')], ['src', t('viewer.md.source')]])" size="sm" activation="manual" button-height /></div>
     <div class="cv-scroll">
       <article v-if="mode === 'md'" class="cv-md" v-html="md(text ?? '')"></article>
       <div v-else class="cv-code wrap"><div class="cv-lines"><div v-for="(l, k) in lines" :key="k" class="ln">{{ l || ' ' }}</div></div></div>

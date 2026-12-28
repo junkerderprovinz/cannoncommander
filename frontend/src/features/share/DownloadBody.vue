@@ -19,7 +19,7 @@ watch(() => props.st.format, (f) => { props.st.name = `${props.st.base}.${f === 
 
 <template>
   <HouseBody :head="t('share.downloadAsk', { what })" :sub="t('share.downloadSub', { size })" :route="route" :close="close">
-    <FieldRow :label="t('share.format')" :hint="t('share.formatTip')"><Selector id="dl-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="t('share.format')" :hint="t('share.formatTip')"><Selector id="dl-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" button-height /></FieldRow>
     <FieldRow :label="t('share.fileName')" class="house-field"><TextField id="dl-name" v-model="st.name" width="grow" /></FieldRow>
   </HouseBody>
 </template>

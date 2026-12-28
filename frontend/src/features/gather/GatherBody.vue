@@ -37,10 +37,10 @@ const head = computed(() => {
   <HouseBody layout="warn" :art="art" :close="close" :head="head" :sub="t('gather.warn')">
     <div class="house-opts">
       <FieldRow :label="t('gather.folder')" :hint="t('gather.folderTip')"><PathField v-model="st.path" v-bind="pathField('g-dir')" /></FieldRow>
-      <FieldRow :label="t('gather.task')" :hint="t('gather.taskTip')"><Selector id="g-mode" v-model="st.mode" :items="segItems(MODES)" size="sm" activation="manual" inline button-height /></FieldRow>
+      <FieldRow :label="t('gather.task')" :hint="t('gather.taskTip')"><Selector id="g-mode" v-model="st.mode" :items="segItems(MODES)" size="sm" activation="manual" button-height /></FieldRow>
       <div id="g-pick">
         <FieldRow v-if="st.valid && options.length" :label="st.mode === 'gather' ? t('gather.target') : t('gather.source')" :hint="st.mode === 'gather' ? t('gather.targetTip') : t('gather.sourceTip')">
-          <Selector :id="st.mode === 'gather' ? 'g-target' : 'g-source'" v-model="st.disk" :items="segItems(options)" size="sm" activation="manual" inline button-height />
+          <Selector :id="st.mode === 'gather' ? 'g-target' : 'g-source'" v-model="st.disk" :items="segItems(options)" size="sm" activation="manual" button-height />
         </FieldRow>
       </div>
     </div>

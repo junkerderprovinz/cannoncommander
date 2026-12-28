@@ -31,8 +31,8 @@ const art = scene('samefile');
       </table>
       <p v-if="trap.files.length > 6">{{ plural(trap.files.length - 6, 'transfer.more') }}</p>
     </div>
-    <FieldRow :label="t('transfer.wayLabel')" :hint="t('transfer.wayTip')"><Selector id="u-way" v-model="st.way" :items="segItems(ways)" size="sm" activation="manual" inline button-height /></FieldRow>
-    <div v-if="st.way === 'disk'" id="u-diskrow"><FieldRow :label="t('transfer.targetDisk')" :hint="t('transfer.targetDiskTip', { disk: diskName(trap.device) })"><Selector id="u-disk" v-model="st.disk" :items="segItems(disks)" size="sm" activation="manual" inline button-height /></FieldRow></div>
+    <FieldRow :label="t('transfer.wayLabel')" :hint="t('transfer.wayTip')"><Selector id="u-way" v-model="st.way" :items="segItems(ways)" size="sm" activation="manual" button-height /></FieldRow>
+    <div v-if="st.way === 'disk'" id="u-diskrow"><FieldRow :label="t('transfer.targetDisk')" :hint="t('transfer.targetDiskTip', { disk: diskName(trap.device) })"><Selector id="u-disk" v-model="st.disk" :items="segItems(disks)" size="sm" activation="manual" button-height /></FieldRow></div>
     <p id="u-plan" class="house-hint">{{ plan }}</p>
   </HouseBody>
 </template>

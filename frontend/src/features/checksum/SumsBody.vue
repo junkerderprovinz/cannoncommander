@@ -39,7 +39,7 @@ const width = (r: SumRow) => (r.state === 'done' ? 1 : r.state === 'read' ? 0.6 
 
 <template>
   <HouseBody :head="head" :sub="sub" :route="route" :phase="phase" :pct="job ? pctOf(job) : 0" :close="close">
-    <FieldRow :label="t('checksum.algo')" :hint="t('checksum.algoTip')"><Selector id="c-algo" v-model="st.algo" :items="segItems(algos)" size="sm" activation="manual" inline button-height /></FieldRow>
+    <FieldRow :label="t('checksum.algo')" :hint="t('checksum.algoTip')"><Selector id="c-algo" v-model="st.algo" :items="segItems(algos)" size="sm" activation="manual" button-height /></FieldRow>
     <div id="c-list" class="bk-list house-list">
       <div v-for="(r, i) in st.rows" :id="`c-row-${i}`" :key="r.name" class="bk-sum">
         <GlyphTile :glyph="glyphComponent(glyphOf({ name: r.name }))" ground quiet /><span class="bk-name" :title="r.name">{{ r.name }}</span>

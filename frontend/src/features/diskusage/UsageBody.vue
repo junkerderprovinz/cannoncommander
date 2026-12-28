@@ -312,7 +312,7 @@ const role = computed(() => ({ tree: 'tree', largest: 'listbox', types: 'list', 
 </script>
 
 <template>
-  <div class="du-top"><div id="du-crumbs" class="pathbar du-pathbar"><Crumbs :path="cur" attr="data-du-cd" @go="go" /></div><Selector id="du-view" :model-value="mode" :items="segItems(VIEWS)" size="sm" activation="manual" inline button-height @press="setView" /></div>
+  <div class="du-top"><div id="du-crumbs" class="pathbar du-pathbar"><Crumbs :path="cur" attr="data-du-cd" @go="go" /></div><Selector id="du-view" :model-value="mode" :items="segItems(VIEWS)" size="sm" activation="manual" button-height @press="setView" /></div>
   <SubCard v-show="!away" class="du-well">
     <div id="du-body" ref="body" :class="bodyClass" tabindex="0" :role="role" @click="click" @dblclick="dblclick" @contextmenu="context" @keydown="key">
       <template v-if="mode === 'tree'">
@@ -358,7 +358,7 @@ const role = computed(() => ({ tree: 'tree', largest: 'listbox', types: 'list', 
   </SubCard>
   <div v-if="mode === 'map'" class="du-legend">
     <span class="du-legend-name">{{ t('diskusage.colourBy') }}</span>
-    <Selector id="du-colour" :model-value="colour" :items="COLOURS" :label="t('diskusage.colourBy')" size="sm" inline @update:model-value="setColour" />
+    <Selector id="du-colour" :model-value="colour" :items="COLOURS" :label="t('diskusage.colourBy')" size="sm" @update:model-value="setColour" />
     <div v-if="keys.length" class="du-keys">
       <span v-for="k in keys" :key="k.key" class="du-key" tabindex="0" :data-key="k.key" @pointerenter="hl = k.key" @pointerleave="hl = null" @focus="hl = k.key" @blur="hl = null"><i :style="{ background: k.fill }"></i>{{ k.name }}<span class="glim-num">{{ fmtSize(k.v) || '0 B' }}</span></span>
     </div>

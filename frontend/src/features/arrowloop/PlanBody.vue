@@ -17,7 +17,7 @@ const every = computed(() => (['hourly', 'daily', 'weekly'] as const).map((e) =>
   <HouseBody :head="t('arrowloop.title')" :sub="t('arrowloop.sub')" :art="art" layout="form" :close="close">
     <SubCard @keydown.enter="pressPrimary">
       <FieldRow :label="t('arrowloop.name')" :hint="t('arrowloop.nameTip')"><TextField id="al-name" v-model="st.name" width="medium" /></FieldRow>
-      <FieldRow :label="t('arrowloop.every')"><Selector id="al-when" v-model="st.every" :items="segItems(every)" size="sm" activation="manual" inline button-height /></FieldRow>
+      <FieldRow :label="t('arrowloop.every')"><Selector id="al-when" v-model="st.every" :items="segItems(every)" size="sm" activation="manual" button-height /></FieldRow>
       <FieldRow :label="t('arrowloop.at')" :hint="t('arrowloop.atTip')"><TextField id="al-time" v-model="st.at" maxlength="5" width="short" mono /></FieldRow>
     </SubCard>
   </HouseBody>

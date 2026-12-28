@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
     </div>
     <div v-if="cur" class="du-col">
       <section class="glim-subcard du-chart">
-        <div class="du-chart-head"><h3 class="glim-subcard-title"><span>{{ t('diskusage.drives.history', { name: nameOf(cur) }) }}</span></h3><Selector id="du-range" v-model="weeks" :items="rangeItems" :label="t('diskusage.drives.range')" size="sm" inline /></div>
+        <div class="du-chart-head"><h3 class="glim-subcard-title"><span>{{ t('diskusage.drives.history', { name: nameOf(cur) }) }}</span></h3><Selector id="du-range" v-model="weeks" :items="rangeItems" :label="t('diskusage.drives.range')" size="sm" /></div>
         <div ref="box" class="du-chart-box">
           <svg v-if="chart" role="img" :aria-label="t('diskusage.drives.chartLabel', { name: nameOf(cur), weeks: plural(weeks, 'diskusage.drives.weeks') })" :viewBox="`0 0 ${size.w || 560} ${size.h || 240}`" @pointermove="move" @pointerleave="hover = null">
             <g v-for="tk in chart.ticks" :key="tk.label"><line class="grid" :x1="PAD.l" :x2="(size.w || 560) - PAD.r" :y1="tk.y" :y2="tk.y" /><text class="axis glim-num" :x="PAD.l - 8" :y="tk.y + 4" text-anchor="end">{{ pct(tk.label / 100) }}</text></g>
