@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { DEFAULT_PREFS, prefs, setPref } from './prefs';
+import { setSystemAccent, storageKey } from '@glimstone/core';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_PREFS, PREFS_KEY, prefs, setPref } from './prefs';
 
 const root = document.documentElement;
 
@@ -34,5 +35,23 @@ describe('the look on the root', () => {
   it('keeps a found stone', () => {
     setPref('light', 'stone');
     expect(root.dataset.light).toBe('stone');
+  });
+});
+
+describe('the system colour', () => {
+  afterEach(() => {
+    setSystemAccent(undefined);
+    localStorage.clear();
+    setPref('accent', DEFAULT_PREFS.accent);
+  });
+
+  it('paints a page set to it from the start, before the system answers again', async () => {
+    localStorage.setItem(storageKey('system-accent'), '#0078D7');
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ accent: 'system' }));
+    vi.resetModules();
+    const fresh = await import('./prefs');
+    fresh.applyPrefs();
+    expect(fresh.prefs.accent).toBe('system');
+    expect(root.style.getPropertyValue('--accent')).toBe('#0078D7');
   });
 });

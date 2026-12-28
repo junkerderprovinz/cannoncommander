@@ -1,8 +1,9 @@
-import { componentText, dismissedNoticeCount, restoreNotices, setNoticeDismissed } from '@glimstone/core';
+import { componentText, DEFAULT_ACCENT, dismissedNoticeCount, restoreNotices, setNoticeDismissed, setSystemAccent } from '@glimstone/core';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
-import { prefs } from '@/core/prefs';
+import { prefs, setPref } from '@/core/prefs';
+import { followShellAccent } from '@/features/accent/desktop';
 import { addMessages, languages, locale, setLanguage, setRegion } from '@/i18n';
 import en from '../en.json';
 import Look from './Look.vue';
@@ -119,4 +120,44 @@ it('keeps the ground tone\'s colours in the colours card, under the accent', () 
   const row = tone.closest('[data-glim="FieldRow"]')!;
   expect(tone.closest('[data-glim="Card"]')?.textContent).toContain('Accent colour');
   expect(row.previousElementSibling?.querySelector('#a-accent')).not.toBeNull();
+});
+
+describe('the accent row', () => {
+  const system = () => document.querySelector<HTMLButtonElement>('#a-accent .glim-accent-system');
+  const painted = () => document.documentElement.style.getPropertyValue('--accent');
+  const shellSays = (accent: string) => vi.stubGlobal('fetch', vi.fn(async () => Response.json({ accent })));
+
+  afterEach(() => {
+    setSystemAccent(undefined);
+    setPref('accent', DEFAULT_ACCENT);
+    vi.unstubAllGlobals();
+  });
+
+  it('offers the system colour once the desktop app reads one', async () => {
+    expect(system()).toBeNull();
+    shellSays('#0078D7');
+    followShellAccent();
+    await vi.waitFor(() => expect(system()).not.toBeNull());
+    expect(system()!.getAttribute('aria-label')).toBe(componentText('en').accentChoice.system);
+  });
+
+  it('keeps the system colour picked and paints in it', async () => {
+    shellSays('#0078D7');
+    followShellAccent();
+    await vi.waitFor(() => expect(system()).not.toBeNull());
+    system()!.click();
+    await nextTick();
+    expect(prefs.accent).toBe('system');
+    expect(painted()).toBe('#0078D7');
+  });
+
+  it('reads the colour again when the window comes back to the front', async () => {
+    shellSays('#0078D7');
+    followShellAccent();
+    await vi.waitFor(() => expect(system()).not.toBeNull());
+    setPref('accent', 'system');
+    shellSays('#E0383E');
+    dispatchEvent(new Event('focus'));
+    await vi.waitFor(() => expect(painted()).toBe('#E0383E'));
+  });
 });

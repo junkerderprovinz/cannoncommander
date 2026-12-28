@@ -6763,6 +6763,29 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
       tags: [window]
+  /window/accent:
+    get:
+      operationId: windowAccent
+      summary: The accent colour the computer is set to
+      description: |
+        Read again on every call, since the colour changes in the system's
+        settings while the app runs.
+      responses:
+        "200":
+          description: The system's accent, empty where it names none.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SystemAccent"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Not the desktop app (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+      tags: [window]
   /window/quicklook:
     get:
       operationId: windowQuickLookOffered
@@ -11850,6 +11873,13 @@ components:
       properties:
         maximised:
           type: boolean
+    SystemAccent:
+      type: object
+      required: [accent]
+      properties:
+        accent:
+          type: string
+          description: The colour as "#RRGGBB", or "" where the system names none.
     QuickLookOpen:
       type: object
       required: [open]

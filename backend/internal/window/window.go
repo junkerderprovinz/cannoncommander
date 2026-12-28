@@ -24,6 +24,7 @@ func Routes(r *v1.Router) {
 	r.Handle("PUT /window", put)
 	r.Handle("POST /window/minimise", minimise)
 	r.Handle("POST /window/close", closeWindow)
+	r.Handle("GET /window/accent", accent)
 	r.Handle("GET /window/quicklook", lookOffered)
 	r.Handle("PUT /window/quicklook", openLook)
 	r.Handle("PUT /window/quicklook/shape", shapeLook)
@@ -87,6 +88,15 @@ func closeWindow(w http.ResponseWriter, r *http.Request) error {
 	win.CloseWindow()
 	w.WriteHeader(http.StatusNoContent)
 	return nil
+}
+
+// accent is GET /window/accent.
+func accent(w http.ResponseWriter, r *http.Request) error {
+	a, ok := desktop.Current().(desktop.Accent)
+	if !ok {
+		return errNotOffered
+	}
+	return v1.WriteJSON(w, r, http.StatusOK, map[string]string{"accent": a.SystemAccent()})
 }
 
 func quickLook() (desktop.QuickLook, error) {

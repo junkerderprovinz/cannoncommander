@@ -32,6 +32,7 @@ import (
 	"github.com/junkerderprovinz/cannoncommander/backend/cmd"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/flatpak"
+	"github.com/junkerderprovinz/cannoncommander/desktop/accent"
 )
 
 // The window, the taskbar and the installer show one mark.
@@ -348,6 +349,10 @@ func (s *shell) MaximiseWindow(on bool) {
 func (s *shell) MinimiseWindow() { s.window.Load().Minimise() }
 
 func (s *shell) CloseWindow() { s.window.Load().Close() }
+
+var _ desktop.Accent = (*shell)(nil)
+
+func (s *shell) SystemAccent() string { return accent.Read() }
 
 // onScreen reports whether the title bar of a window at b would show on one
 // of the screens, so a window last seen on a screen since unplugged opens in
