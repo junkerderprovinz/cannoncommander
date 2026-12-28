@@ -82,6 +82,13 @@ describe('the components card', () => {
     expect(row('Ghostscript')?.textContent).toContain('10.08.0');
   });
 
+  it('leaves rclone out of the desktop app, which mounts no remotes', async () => {
+    api.system.mockResolvedValue(system('desktop'));
+    api.modules.mockResolvedValue(idle);
+    await mount();
+    expect(rows().map(nameOf)).toEqual(['7-Zip', 'ffmpeg', 'Ghostscript', 'MuPDF', 'GlimStone']);
+  });
+
   it('offers no download in the container, whose image brings the programs', async () => {
     api.system.mockResolvedValue(system('container'));
     api.modules.mockRejectedValue(new Error('desktopOnly'));

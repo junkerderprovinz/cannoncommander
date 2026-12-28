@@ -102,8 +102,10 @@ function helper(name: string, tool: Tool | undefined, hint: string, where: Pick<
 const rows = computed<ComponentRow[]>(() => {
   const tools = sys.value?.tools;
   if (!tools) return [];
+  // The desktop app mounts no remotes, so its modules bring no rclone to fetch.
+  const remotes = sys.value?.deployment === 'desktop' ? [] : [helper('rclone', tools.rclone, c('info.rcloneTip'), { repoUrl: 'https://github.com/rclone/rclone' })];
   return [
-    helper('rclone', tools.rclone, c('info.rcloneTip'), { repoUrl: 'https://github.com/rclone/rclone' }),
+    ...remotes,
     helper('ffmpeg', tools.ffmpeg, c('info.ffmpegTip'), { releasePage: 'https://ffmpeg.org/download.html#releases' }),
     helper('7-Zip', tools['7zz'], c('info.sevenZipTip'), { repoUrl: 'https://github.com/ip7z/7zip' }),
     helper('MuPDF', tools.mutool, c('info.mupdfTip'), { releasePage: 'https://mupdf.com/releases' }),
