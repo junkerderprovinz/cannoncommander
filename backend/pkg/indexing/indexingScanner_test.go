@@ -1,6 +1,7 @@
 package indexing
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -171,6 +172,41 @@ func TestAQuickScanAfterARestartReadsAFolderTheIndexHeldEmpty(t *testing.T) {
 	}
 	if got, err := again.db.GetItem(again.Name, "/cloud/d/S01E01/episode.mkv"); err != nil || got == nil {
 		t.Errorf("file in the folder after the quick scan: %+v, %v", got, err)
+	}
+}
+
+func TestAQuickScanReadsAFolderThatChangedWhileTheLastScanRan(t *testing.T) {
+	folders := []string{"d"}
+	for i := range 200 {
+		folders = append(folders, fmt.Sprintf("n%03d", i))
+	}
+	idx, s := quickScanIndex(t, folders...)
+	now := time.Now()
+	for _, f := range folders {
+		if err := os.Chtimes(filepath.Join(idx.Path, "cloud", f), now, now); err != nil {
+			t.Fatal(err)
+		}
+	}
+	began := time.Now()
+	if err := s.runChildScan(true); err != nil {
+		t.Fatal(err)
+	}
+	ended := time.Now()
+
+	// An unpacker writes into d after the scan read it, before the scan ends.
+	put(t, idx.Path, "cloud/d/S01E01/episode.mkv")
+	during := began.Add(ended.Sub(began) / 2)
+	for _, dir := range []string{"cloud/d/S01E01", "cloud/d"} {
+		if err := os.Chtimes(filepath.Join(idx.Path, dir), during, during); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	if err := s.runChildScan(true); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := idx.db.GetItem(idx.Name, "/cloud/d/S01E01/episode.mkv"); err != nil || got == nil {
+		t.Errorf("file written during the previous scan: %+v, %v", got, err)
 	}
 }
 

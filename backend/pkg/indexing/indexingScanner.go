@@ -139,8 +139,10 @@ func (s *Scanner) runRootScan(quick bool) error {
 		s.updateComplexity()
 	}
 
+	// The start, not the end: a folder that changes after the scan read it
+	// must still look changed to the next one.
 	s.statsMu.Lock()
-	s.lastScanned = time.Now()
+	s.lastScanned = startTime
 	s.statsMu.Unlock()
 	s.checkForNewChildDirectories()
 	if err := s.idx.db.ShrinkMemory(); err != nil {
@@ -252,7 +254,7 @@ func (s *Scanner) runChildScan(quick bool) error {
 	}
 
 	s.withStatsLock(func() {
-		s.lastScanned = time.Now()
+		s.lastScanned = startTime
 	})
 	return nil
 }
