@@ -422,8 +422,9 @@ button.psep:hover { background: var(--hover); color: var(--stone-text); }
     animation: cc-menu-row-in var(--motion-menu-dur, 240ms) ease-out both;
     animation-delay: min(calc(var(--row-i, 0) * var(--motion-menu-step, 16ms)), calc(var(--motion-menu-step, 16ms) * 12));
   }
-  /* Ahead of GlimStone's own entrance, which rises a short way on a plain ease at every level. */
-  .glim-modal-backdrop > .glim-modal-card {
+  /* Ahead of GlimStone's own entrance, which rises a short way on a plain ease at every level. A rule outside a layer
+     beats GlimStone's layered exit, so the copy a closed window leaves behind is kept out, or it would enter again. */
+  .glim-modal-backdrop:not([data-leaving]) > .glim-modal-card {
     animation: cc-win-in var(--motion-win-dur, 380ms) var(--motion-page-ease, ease-out) both, glim-fade-in calc(var(--motion-win-dur, 380ms) * .6) ease-out both;
   }
   /* GlimStone's row entrance rises 6px at every level; this one takes the distance from the level and swings
