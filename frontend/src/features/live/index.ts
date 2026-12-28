@@ -4,18 +4,24 @@
 import './live.css';
 import { watch } from 'vue';
 import { writes } from '@/api/client';
+import type { JobCreate } from '@/api/ops';
 import { isMenuOpen } from '@/core/menu';
 import { prefs } from '@/core/prefs';
 import { view } from '@/core/views';
 import { winStack } from '@/core/windows';
 import { fresh } from '@/files/fresh';
-import { join } from '@/files/paths';
+import { join, parent } from '@/files/paths';
 import { useJobs } from '@/stores/jobs';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
 
 const GLOW = 2500;
 const OWN = 1000;
+
+function foldersOf(req: JobCreate) {
+  const { sources = [], paths = [], dest } = req.params as { sources?: string[]; paths?: string[]; dest?: string };
+  return new Set([...sources, ...paths].map(parent).concat(dest ? [dest] : []));
+}
 
 export default function setup() {
   const listing = useListing(), F = usePanels(), jobs = useJobs();
@@ -46,7 +52,8 @@ export default function setup() {
   }
 
   // A change this page caused, by a step it asked for a moment ago or a job of its own that ended, shows at once and
-  // without the glow. A job tells the folders it changed before it says it is done, so its end hands those on too.
+  // without the glow. The watcher hears of a job's last steps only after the job says it is done, so a job of this page
+  // reads the folders it worked in again itself when it ends.
   const own = () => Date.now() - writes.at < OWN;
   listing.setGate((path) => {
     if (own()) return true;
@@ -55,5 +62,6 @@ export default function setup() {
     return false;
   });
   setInterval(() => { if (prefs.liveRefresh !== false && !busy()) [...pending].forEach((p) => refresh(p)); }, 700);
+  jobs.onStarted((job, req) => jobs.whenDone(job, () => foldersOf(req).forEach((p) => refresh(p, false))));
   jobs.onEnded(() => [...pending].forEach((p) => refresh(p, false)));
 }
