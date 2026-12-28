@@ -4,7 +4,7 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
-## v1.6.8 (2026-12-28)
+## v1.6.8 (2026-12-29)
 
 **TL;DR:** A search finds files that another program wrote while CannonCommander was reading the folder. A window you confirm goes away without flashing up once more.
 
