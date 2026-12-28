@@ -4,6 +4,19 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
+## v1.6.8 (2026-12-28)
+
+**TL;DR:** A search finds files that another program wrote while CannonCommander was reading the folder. A window you confirm goes away without flashing up once more.
+
+## ⚡ Improved
+
+- **GlimStone 5.4.6.** The interface moves to the newest GlimStone. Its changes are for apps with a fortress phrase, so CannonCommander looks the same.
+
+## 🐛 Fixed
+
+- **A search finds what an unpacker wrote during a scan.** When a program such as a downloader kept writing into a folder during a long scan, CannonCommander treated that folder as already read, so a search like `*.mkv` missed the files in its subfolders. Each scan now counts from the moment it started, so the next one reads such a folder again.
+- **A confirmed window closes without coming back.** After you confirmed a question, for example Really delete? or Replace in a name conflict, the window could show up again for a moment before it closed. It now fades out.
+
 ## v1.6.7 (2026-12-28)
 
 **TL;DR:** If you sign in at the same moment your password changes, CannonCommander now keeps the new password. The sign-in comes from ParleyPort 1.6.5, which carries this fix. You don't need to do anything.
