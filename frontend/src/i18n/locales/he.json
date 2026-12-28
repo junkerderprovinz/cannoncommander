@@ -5019,7 +5019,8 @@
         "wrongCurrent": "הסיסמה הנוכחית לא נכונה",
         "remove": "הסרת הסיסמה",
         "removeTitle": "להסיר את הסיסמה?",
-        "removeText": "בלי סיסמה, CannonCommander נפתח לכל מי שמגיע לכתובת שלו. יחד איתה נעלם גם:",
+        "removeText": "בלי סיסמה, CannonCommander נפתח לכל מי שמגיע לכתובת שלו.",
+        "removeGoes": "יחד איתה נעלם גם:",
         "goes": {
           "twoFactor": "אימות דו-שלבי",
           "passkeys": {

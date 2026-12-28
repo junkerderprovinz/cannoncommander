@@ -4699,7 +4699,8 @@
         "wrongCurrent": "当前密码不正确",
         "remove": "移除密码",
         "removeTitle": "要移除密码吗？",
-        "removeText": "没有密码时，CannonCommander 对任何能访问其地址的人开放。以下内容也会一并移除：",
+        "removeText": "没有密码时，CannonCommander 对任何能访问其地址的人开放。",
+        "removeGoes": "以下内容也会一并移除：",
         "goes": {
           "twoFactor": "双重身份验证",
           "passkeys": {

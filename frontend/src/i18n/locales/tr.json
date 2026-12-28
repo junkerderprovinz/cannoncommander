@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Mevcut parola doğru değil",
         "remove": "Parolayı kaldır",
         "removeTitle": "Parola kaldırılsın mı?",
-        "removeText": "Parola olmadan CannonCommander adresine ulaşan herkese açılır. Onunla birlikte bunlar da gider:",
+        "removeText": "Parola olmadan CannonCommander adresine ulaşan herkese açılır.",
+        "removeGoes": "Onunla birlikte bunlar da gider:",
         "goes": {
           "twoFactor": "İki faktörlü kimlik doğrulama",
           "passkeys": {

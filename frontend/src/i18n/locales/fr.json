@@ -5019,7 +5019,8 @@
         "wrongCurrent": "Le mot de passe actuel n'est pas le bon",
         "remove": "Retirer le mot de passe",
         "removeTitle": "Supprimer le mot de passe ?",
-        "removeText": "Sans mot de passe, CannonCommander s'ouvre à toute personne qui atteint son adresse. Ceci disparaît aussi :",
+        "removeText": "Sans mot de passe, CannonCommander s'ouvre à toute personne qui atteint son adresse.",
+        "removeGoes": "Ceci disparaît aussi :",
         "goes": {
           "twoFactor": "Authentification à deux facteurs",
           "passkeys": {

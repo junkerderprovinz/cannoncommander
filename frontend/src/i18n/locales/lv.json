@@ -5019,7 +5019,8 @@
         "wrongCurrent": "Pašreizējā parole nav pareiza",
         "remove": "Noņemt paroli",
         "removeTitle": "Noņemt paroli?",
-        "removeText": "Bez paroles CannonCommander atveras ikvienam, kas sasniedz tā adresi. Līdz ar to pazūd arī:",
+        "removeText": "Bez paroles CannonCommander atveras ikvienam, kas sasniedz tā adresi.",
+        "removeGoes": "Līdz ar to pazūd arī:",
         "goes": {
           "twoFactor": "Divfaktoru autentifikācija",
           "passkeys": {

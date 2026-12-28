@@ -4699,7 +4699,8 @@
         "wrongCurrent": "현재 비밀번호가 맞지 않습니다",
         "remove": "비밀번호 제거",
         "removeTitle": "비밀번호를 제거할까요?",
-        "removeText": "비밀번호가 없으면 CannonCommander는 주소에 접속하는 누구에게나 열립니다. 다음 항목도 함께 사라집니다:",
+        "removeText": "비밀번호가 없으면 CannonCommander는 주소에 접속하는 누구에게나 열립니다.",
+        "removeGoes": "다음 항목도 함께 사라집니다:",
         "goes": {
           "twoFactor": "2단계 인증",
           "passkeys": {

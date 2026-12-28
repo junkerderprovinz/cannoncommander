@@ -5179,7 +5179,8 @@
         "wrongCurrent": "Obecne hasło jest nieprawidłowe",
         "remove": "Usuń hasło",
         "removeTitle": "Usunąć hasło?",
-        "removeText": "Bez hasła CannonCommander otwiera się dla każdego, kto dotrze do jego adresu. Razem z nim znika:",
+        "removeText": "Bez hasła CannonCommander otwiera się dla każdego, kto dotrze do jego adresu.",
+        "removeGoes": "Razem z nim znika:",
         "goes": {
           "twoFactor": "Uwierzytelnianie dwuskładnikowe",
           "passkeys": {

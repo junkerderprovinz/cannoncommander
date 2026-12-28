@@ -5499,7 +5499,8 @@
         "wrongCurrent": "كلمة المرور الحالية غير صحيحة",
         "remove": "إزالة كلمة المرور",
         "removeTitle": "إزالة كلمة المرور؟",
-        "removeText": "بدون كلمة مرور يُفتح CannonCommander لكل من يصل إلى عنوانه. ويزول معها أيضًا:",
+        "removeText": "بدون كلمة مرور يُفتح CannonCommander لكل من يصل إلى عنوانه.",
+        "removeGoes": "ويزول معها أيضًا:",
         "goes": {
           "twoFactor": "المصادقة الثنائية",
           "passkeys": {

@@ -4859,7 +4859,8 @@
         "wrongCurrent": "O contrasinal actual non é correcto",
         "remove": "Quitar o contrasinal",
         "removeTitle": "Queres quitar o contrasinal?",
-        "removeText": "Sen contrasinal, CannonCommander ábrese para calquera que chegue ao seu enderezo. Con el vai tamén:",
+        "removeText": "Sen contrasinal, CannonCommander ábrese para calquera que chegue ao seu enderezo.",
+        "removeGoes": "Con el vai tamén:",
         "goes": {
           "twoFactor": "Autenticación de dous factores",
           "passkeys": {

@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Het huidige wachtwoord klopt niet",
         "remove": "Wachtwoord verwijderen",
         "removeTitle": "Wachtwoord verwijderen?",
-        "removeText": "Zonder wachtwoord opent CannonCommander voor iedereen die het adres bereikt. Dit verdwijnt ook:",
+        "removeText": "Zonder wachtwoord opent CannonCommander voor iedereen die het adres bereikt.",
+        "removeGoes": "Dit verdwijnt ook:",
         "goes": {
           "twoFactor": "Tweestapsverificatie",
           "passkeys": {

@@ -5019,7 +5019,8 @@
         "wrongCurrent": "A palavra-passe atual não está certa",
         "remove": "Remover palavra-passe",
         "removeTitle": "Remover a palavra-passe?",
-        "removeText": "Sem palavra-passe, o CannonCommander abre para qualquer pessoa que alcance o seu endereço. Com ela vai também:",
+        "removeText": "Sem palavra-passe, o CannonCommander abre para qualquer pessoa que alcance o seu endereço.",
+        "removeGoes": "Com ela vai também:",
         "goes": {
           "twoFactor": "Autenticação de dois fatores",
           "passkeys": {

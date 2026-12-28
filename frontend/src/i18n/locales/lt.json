@@ -5179,7 +5179,8 @@
         "wrongCurrent": "Dabartinis slaptažodis neteisingas",
         "remove": "Pašalinti slaptažodį",
         "removeTitle": "Pašalinti slaptažodį?",
-        "removeText": "Be slaptažodžio CannonCommander atsidaro kiekvienam, kas pasiekia jo adresą. Kartu dingsta:",
+        "removeText": "Be slaptažodžio CannonCommander atsidaro kiekvienam, kas pasiekia jo adresą.",
+        "removeGoes": "Kartu dingsta:",
         "goes": {
           "twoFactor": "Dviejų veiksnių autentifikavimas",
           "passkeys": {

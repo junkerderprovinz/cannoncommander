@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Praegune parool ei ole õige",
         "remove": "Eemalda parool",
         "removeTitle": "Kas eemaldada parool?",
-        "removeText": "Ilma paroolita avaneb CannonCommander igaühele, kes selle aadressini jõuab. Koos sellega kaob:",
+        "removeText": "Ilma paroolita avaneb CannonCommander igaühele, kes selle aadressini jõuab.",
+        "removeGoes": "Koos sellega kaob:",
         "goes": {
           "twoFactor": "Kaheastmeline autentimine",
           "passkeys": {

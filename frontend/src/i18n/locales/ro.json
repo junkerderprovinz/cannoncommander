@@ -5019,7 +5019,8 @@
         "wrongCurrent": "Parola actuală nu este corectă",
         "remove": "Elimină parola",
         "removeTitle": "Elimini parola?",
-        "removeText": "Fără parolă, CannonCommander se deschide pentru oricine ajunge la adresa lui. Odată cu ea dispare și:",
+        "removeText": "Fără parolă, CannonCommander se deschide pentru oricine ajunge la adresa lui.",
+        "removeGoes": "Odată cu ea dispare și:",
         "goes": {
           "twoFactor": "Autentificare cu doi factori",
           "passkeys": {

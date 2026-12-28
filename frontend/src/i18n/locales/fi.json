@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Nykyinen salasana on väärä",
         "remove": "Poista salasana",
         "removeTitle": "Poistetaanko salasana?",
-        "removeText": "Ilman salasanaa CannonCommander aukeaa kaikille, jotka tavoittavat sen osoitteen. Samalla poistuu:",
+        "removeText": "Ilman salasanaa CannonCommander aukeaa kaikille, jotka tavoittavat sen osoitteen.",
+        "removeGoes": "Samalla poistuu:",
         "goes": {
           "twoFactor": "Kaksivaiheinen tunnistautuminen",
           "passkeys": {

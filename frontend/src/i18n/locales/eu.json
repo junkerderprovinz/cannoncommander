@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Uneko pasahitza ez da zuzena",
         "remove": "Kendu pasahitza",
         "removeTitle": "Pasahitza kendu nahi duzu?",
-        "removeText": "Pasahitzik gabe, CannonCommander bere helbidera iristen den edonorentzat irekitzen da. Harekin batera hau ere badoa:",
+        "removeText": "Pasahitzik gabe, CannonCommander bere helbidera iristen den edonorentzat irekitzen da.",
+        "removeGoes": "Harekin batera hau ere badoa:",
         "goes": {
           "twoFactor": "Bi faktoreko autentifikazioa",
           "passkeys": {

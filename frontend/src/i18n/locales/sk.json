@@ -5179,7 +5179,8 @@
         "wrongCurrent": "Súčasné heslo nesedí",
         "remove": "Odobrať heslo",
         "removeTitle": "Odstrániť heslo?",
-        "removeText": "Bez hesla sa CannonCommander otvorí každému, kto sa dostane na jeho adresu. Spolu s ním zmizne:",
+        "removeText": "Bez hesla sa CannonCommander otvorí každému, kto sa dostane na jeho adresu.",
+        "removeGoes": "Spolu s ním zmizne:",
         "goes": {
           "twoFactor": "Dvojfaktorové overenie",
           "passkeys": {

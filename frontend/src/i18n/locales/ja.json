@@ -4699,7 +4699,8 @@
         "wrongCurrent": "現在のパスワードが正しくありません",
         "remove": "パスワードを削除",
         "removeTitle": "パスワードを削除しますか？",
-        "removeText": "パスワードがないと、CannonCommander はアドレスにアクセスした誰にでも開きます。次のものも一緒に消えます:",
+        "removeText": "パスワードがないと、CannonCommander はアドレスにアクセスした誰にでも開きます。",
+        "removeGoes": "次のものも一緒に消えます:",
         "goes": {
           "twoFactor": "2要素認証",
           "passkeys": {

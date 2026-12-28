@@ -4699,7 +4699,8 @@
         "wrongCurrent": "Kata laluan semasa tidak betul",
         "remove": "Buang kata laluan",
         "removeTitle": "Buang kata laluan?",
-        "removeText": "Tanpa kata laluan, CannonCommander terbuka kepada sesiapa yang sampai ke alamatnya. Yang turut hilang:",
+        "removeText": "Tanpa kata laluan, CannonCommander terbuka kepada sesiapa yang sampai ke alamatnya.",
+        "removeGoes": "Yang turut hilang:",
         "goes": {
           "twoFactor": "Pengesahan dua faktor",
           "passkeys": {

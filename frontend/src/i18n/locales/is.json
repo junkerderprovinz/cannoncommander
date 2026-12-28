@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Núverandi lykilorð er ekki rétt",
         "remove": "Fjarlægja lykilorð",
         "removeTitle": "Fjarlægja lykilorðið?",
-        "removeText": "Án lykilorðs opnast CannonCommander öllum sem ná í vistfang þess. Þetta fer líka:",
+        "removeText": "Án lykilorðs opnast CannonCommander öllum sem ná í vistfang þess.",
+        "removeGoes": "Þetta fer líka:",
         "goes": {
           "twoFactor": "Tveggja þátta auðkenning",
           "passkeys": {

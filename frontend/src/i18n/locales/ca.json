@@ -5019,7 +5019,8 @@
         "wrongCurrent": "La contrasenya actual no és correcta",
         "remove": "Elimina la contrasenya",
         "removeTitle": "Voleu treure la contrasenya?",
-        "removeText": "Sense contrasenya, CannonCommander s'obre a qualsevol persona que arribi a la seva adreça. Amb ella també se'n va:",
+        "removeText": "Sense contrasenya, CannonCommander s'obre a qualsevol persona que arribi a la seva adreça.",
+        "removeGoes": "Amb ella també se'n va:",
         "goes": {
           "twoFactor": "Autenticació de dos factors",
           "passkeys": {

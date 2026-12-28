@@ -4859,7 +4859,8 @@
         "wrongCurrent": "A jelenlegi jelszó nem stimmel",
         "remove": "Jelszó eltávolítása",
         "removeTitle": "Eltávolítja a jelszót?",
-        "removeText": "Jelszó nélkül a CannonCommander mindenkinek megnyílik, aki eléri a címét. Vele együtt ez is megszűnik:",
+        "removeText": "Jelszó nélkül a CannonCommander mindenkinek megnyílik, aki eléri a címét.",
+        "removeGoes": "Vele együtt ez is megszűnik:",
         "goes": {
           "twoFactor": "Kéttényezős hitelesítés",
           "passkeys": {

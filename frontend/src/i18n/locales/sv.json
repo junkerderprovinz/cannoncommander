@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Det nuvarande lösenordet stämmer inte",
         "remove": "Ta bort lösenordet",
         "removeTitle": "Ta bort lösenordet?",
-        "removeText": "Utan lösenord öppnar CannonCommander för alla som når adressen. Det här försvinner också:",
+        "removeText": "Utan lösenord öppnar CannonCommander för alla som når adressen.",
+        "removeGoes": "Det här försvinner också:",
         "goes": {
           "twoFactor": "Tvåfaktorsautentisering",
           "passkeys": {

@@ -4699,7 +4699,8 @@
         "wrongCurrent": "Kata sandi saat ini salah",
         "remove": "Hapus kata sandi",
         "removeTitle": "Hapus kata sandi?",
-        "removeText": "Tanpa kata sandi, CannonCommander terbuka bagi siapa pun yang mencapai alamatnya. Yang ikut hilang:",
+        "removeText": "Tanpa kata sandi, CannonCommander terbuka bagi siapa pun yang mencapai alamatnya.",
+        "removeGoes": "Yang ikut hilang:",
         "goes": {
           "twoFactor": "Autentikasi dua faktor",
           "passkeys": {

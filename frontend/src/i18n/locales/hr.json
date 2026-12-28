@@ -5019,7 +5019,8 @@
         "wrongCurrent": "Trenutačna lozinka nije točna",
         "remove": "Ukloni lozinku",
         "removeTitle": "Ukloniti lozinku?",
-        "removeText": "Bez lozinke CannonCommander se otvara svakome tko dođe do njegove adrese. S njom nestaje i:",
+        "removeText": "Bez lozinke CannonCommander se otvara svakome tko dođe do njegove adrese.",
+        "removeGoes": "S njom nestaje i:",
         "goes": {
           "twoFactor": "Dvofaktorska autentifikacija",
           "passkeys": {

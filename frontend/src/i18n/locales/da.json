@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Den nuværende adgangskode er ikke rigtig",
         "remove": "Fjern adgangskode",
         "removeTitle": "Fjern adgangskoden?",
-        "removeText": "Uden adgangskode åbner CannonCommander for alle, der når adressen. Dette forsvinder også:",
+        "removeText": "Uden adgangskode åbner CannonCommander for alle, der når adressen.",
+        "removeGoes": "Dette forsvinder også:",
         "goes": {
           "twoFactor": "Tofaktorgodkendelse",
           "passkeys": {

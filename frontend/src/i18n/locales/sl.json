@@ -5179,7 +5179,8 @@
         "wrongCurrent": "Trenutno geslo ni pravilno",
         "remove": "Odstrani geslo",
         "removeTitle": "Odstranim geslo?",
-        "removeText": "Brez gesla se CannonCommander odpre vsakomur, ki doseže njegov naslov. Z njim izgine tudi:",
+        "removeText": "Brez gesla se CannonCommander odpre vsakomur, ki doseže njegov naslov.",
+        "removeGoes": "Z njim izgine tudi:",
         "goes": {
           "twoFactor": "Dvostopenjsko preverjanje pristnosti",
           "passkeys": {

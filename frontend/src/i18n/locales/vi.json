@@ -4699,7 +4699,8 @@
         "wrongCurrent": "Mật khẩu hiện tại không đúng",
         "remove": "Gỡ mật khẩu",
         "removeTitle": "Gỡ mật khẩu?",
-        "removeText": "Không có mật khẩu, CannonCommander mở cho bất kỳ ai truy cập được địa chỉ của nó. Những thứ này cũng mất theo:",
+        "removeText": "Không có mật khẩu, CannonCommander mở cho bất kỳ ai truy cập được địa chỉ của nó.",
+        "removeGoes": "Những thứ này cũng mất theo:",
         "goes": {
           "twoFactor": "Xác thực hai yếu tố",
           "passkeys": {

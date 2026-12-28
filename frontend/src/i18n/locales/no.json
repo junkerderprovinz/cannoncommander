@@ -4859,7 +4859,8 @@
         "wrongCurrent": "Det nåværende passordet stemmer ikke",
         "remove": "Fjern passordet",
         "removeTitle": "Fjerne passordet?",
-        "removeText": "Uten passord åpner CannonCommander for alle som når adressen. Dette forsvinner også:",
+        "removeText": "Uten passord åpner CannonCommander for alle som når adressen.",
+        "removeGoes": "Dette forsvinner også:",
         "goes": {
           "twoFactor": "Tofaktorautentisering",
           "passkeys": {
