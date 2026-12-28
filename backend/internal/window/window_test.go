@@ -44,6 +44,13 @@ func (a *lookApp) ShapeQuickLook(s desktop.Shape) { a.shape = s }
 func (a *lookApp) ResetQuickLook()                { a.reset = true }
 func (a *lookApp) PinQuickLook()                  { a.pins++ }
 
+type accentApp struct {
+	plainApp
+	accent string
+}
+
+func (a *accentApp) SystemAccent() string { return a.accent }
+
 func server(t *testing.T, app desktop.App) *httptest.Server {
 	t.Helper()
 	desktop.Use(app, desktop.Options{})
@@ -168,6 +175,27 @@ func TestWithoutItsOwnWindowTheQuickLookStaysInThePage(t *testing.T) {
 	} {
 		if status, got := call(t, srv, op.method, op.path, map[string]any{}); status != http.StatusNotFound || got["code"] != "desktopOnly" {
 			t.Errorf("%s %s: %d %v", op.method, op.path, status, got)
+		}
+	}
+}
+
+func TestTheWindowTellsTheSystemsAccent(t *testing.T) {
+	app := &accentApp{accent: "#0078D7"}
+	srv := server(t, app)
+	if status, got := call(t, srv, http.MethodGet, "/window/accent", nil); status != http.StatusOK || got["accent"] != "#0078D7" {
+		t.Fatalf("accent: %d %v", status, got)
+	}
+	app.accent = ""
+	if status, got := call(t, srv, http.MethodGet, "/window/accent", nil); status != http.StatusOK || got["accent"] != "" {
+		t.Fatalf("no accent: %d %v", status, got)
+	}
+}
+
+func TestAnAppThatCannotReadTheAccentHasNone(t *testing.T) {
+	for name, app := range map[string]desktop.App{"no app": nil, "older app": plainApp{}} {
+		srv := server(t, app)
+		if status, got := call(t, srv, http.MethodGet, "/window/accent", nil); status != http.StatusNotFound || got["code"] != "desktopOnly" {
+			t.Errorf("%s: %d %v", name, status, got)
 		}
 	}
 }

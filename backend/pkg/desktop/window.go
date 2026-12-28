@@ -13,6 +13,13 @@ type Window interface {
 	CloseWindow()
 }
 
+// Accent reads the accent colour the computer's settings name, which the
+// page offers beside its own colours. The server finds it on Current.
+type Accent interface {
+	// SystemAccent is "#RRGGBB", or "" where the system names no colour.
+	SystemAccent() string
+}
+
 // QuickLook is the quick look's own window, which the page fills and which
 // floats beside the main window where the system lets a frameless window do
 // so. The server finds it on Current.

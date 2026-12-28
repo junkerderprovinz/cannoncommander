@@ -9,11 +9,13 @@ import MenuHost from '@/core/MenuHost.vue';
 import { mergeServerPrefs, PREFS_KEY } from '@/core/prefs';
 import ToastHost from '@/core/ToastHost.vue';
 import { addFeatureTexts } from '@/features';
+import { followShellAccent } from '@/features/accent/desktop';
 import QuickLookWindow from './QuickLookWindow.vue';
 
 export async function startQuickLook() {
   addFeatureTexts();
   void loadHost();
+  followShellAccent();
   mergeServerPrefs(await api.prefs().catch(() => ({})));
   // The app's window keeps the settings in the browser's storage, so a new theme or language reaches this page too.
   addEventListener('storage', (e) => { if (e.key === PREFS_KEY && e.newValue) mergeServerPrefs(JSON.parse(e.newValue)); });

@@ -2,6 +2,7 @@
 import {
   applyAccent, applyDisco, applyGlyphs, applyLayout, applyLight, applyMotion, applyRainbow, applyShape, applyTone, applyToneStrength,
   DEFAULT_ACCENT, DEFAULT_GLYPHS, DEFAULT_LABEL_MODE, DEFAULT_LAYOUT, DEFAULT_LIGHT, DEFAULT_TONE_STRENGTH, labelModeChanged, RAINBOW, setLabelMode,
+  setSystemAccent, storageKey,
 } from '@glimstone/core';
 import { reactive } from 'vue';
 
@@ -41,6 +42,9 @@ export function migratePrefs(saved: Record<string, unknown>) {
 function stored(): Record<string, unknown> {
   try { return migratePrefs(JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch { return {}; }
 }
+
+// GlimStone keeps the system's colour from the last start, so a page set to it opens in it before the source answers.
+try { setSystemAccent(localStorage.getItem(storageKey('system-accent')) ?? undefined); } catch { /* the default shows until then */ }
 
 const kept = stored();
 export const prefs = reactive({ ...structuredClone(DEFAULT_PREFS), ...kept }) as Prefs;
