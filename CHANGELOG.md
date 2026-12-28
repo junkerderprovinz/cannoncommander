@@ -10,7 +10,7 @@ Every release is written by hand. The full notes for each release are in
 
 ## ⚡ Improved
 
-- **ParleyPort 1.6.5.** The sign-in kit moves up and brings websocket 1.8.17.
+- **ParleyPort 1.6.5 and PommelPorter 1.3.5.** The sign-in kit moves up and brings websocket 1.8.17. The Windows installer follows GlimStone 5.4.5, and when a step fails its notes no longer cover the buttons.
 
 ## 🐛 Fixed
 
