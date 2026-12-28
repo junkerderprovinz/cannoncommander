@@ -35,9 +35,9 @@ describe('the About card', () => {
       .toEqual(['glim-tile-coffee', 'glim-tile-paypal', 'glim-tile-bitcoin']);
   });
 
-  it('opens each way to give in a window of its own that starts with the appeal and closes on Escape', async () => {
+  it('opens each way to give in a window of its own that closes on Escape, crypto without the appeal', async () => {
     await mount();
-    for (const [label, name, appeal] of [[de.info.coffeeButton, 'CoffeeDialog', de.info.appeal], [de.info.crypto, 'CryptoDonateDialog', de.info.cryptoAppeal], ['PayPal', 'PaypalDialog', de.info.appeal]] as const) {
+    for (const [label, name, appeal] of [[de.info.coffeeButton, 'CoffeeDialog', de.info.appeal], [de.info.crypto, 'CryptoDonateDialog', undefined], ['PayPal', 'PaypalDialog', de.info.appeal]] as const) {
       await press(label);
       expect(document.querySelector('.glim-modal-backdrop [data-glim]')?.getAttribute('data-glim'), label).toBe(name);
       expect(document.querySelector('.glim-window-sub')?.textContent?.trim(), label).toBe(appeal);
