@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"io"
 	"log"
 	"net/http"
@@ -14,7 +16,9 @@ import (
 
 	"github.com/junkerderprovinz/cannoncommander/backend/cmd"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/appimage"
+	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/flatpak"
+	"github.com/junkerderprovinz/cannoncommander/desktop/schedtask"
 	"github.com/junkerderprovinz/cannoncommander/desktop/update"
 )
 
@@ -29,15 +33,39 @@ var (
 
 const checkEvery = 24 * time.Hour
 
+// Update now on the installed copy starts the scheduled task as the person
+// signed in and follows it every taskPoll. The task has taskGrace to show up
+// as running. The tests stand in for the task.
+var (
+	startTask        = func() error { return schedtask.Run(updateTask) }
+	taskRunning      = func() (bool, error) { return schedtask.Running(updateTask) }
+	installedVersion = func() string { return update.InstalledVersion(product) }
+	taskPoll         = 2 * time.Second
+	taskGrace        = 15 * time.Second
+)
+
+// requestLasts is how long the task honours a request from Update now. One
+// the task never saw is past by its next daily run.
+const requestLasts = 10 * time.Minute
+
+var (
+	errNothingNewer = errors.New("there is no newer release to install")
+	errTaskEnded    = errors.New("the update task ended without a new version in place, see update.log in the installation's folder under ProgramData")
+)
+
 // updater keeps the desktop app current. It is the only caller of
-// update.Updater in its process, so there is never more than one update in
-// flight.
+// update.Updater in its process, and busy keeps the daily check and Update
+// now from running at the same time.
 type updater struct {
-	u     *update.Updater
-	log   *log.Logger
+	u    *update.Updater
+	log  *log.Logger
+	busy atomic.Bool
 	// ready is the version waiting for the next start, which the Info page
 	// offers a restart for.
 	ready atomic.Pointer[string]
+	// asked is how the last Update now went.
+	mu    sync.Mutex
+	asked desktop.UpdateState
 	// swapping is held while the program is being replaced, and by stop for
 	// good, so the process never exits halfway through a swap.
 	swapping sync.Mutex
@@ -57,7 +85,9 @@ func newUpdater(logger *log.Logger) *updater {
 	if image := appimage.Path(); image != "" {
 		u.ForAppImage(image)
 	}
-	return &updater{log: logger, u: u}
+	up := &updater{log: logger, u: u}
+	u.Progress = up.downloaded
+	return up
 }
 
 // openUpdateLog appends to the log at path, since a windowed program on
@@ -118,7 +148,7 @@ func (up *updater) follow(ctx context.Context) {
 			return
 		case <-tick.C:
 		}
-		if v := update.InstalledVersion(product); update.Newer(v, cmd.Version()) {
+		if v := installedVersion(); update.Newer(v, cmd.Version()) {
 			up.ready.Store(&v)
 			return
 		}
@@ -126,19 +156,27 @@ func (up *updater) follow(ctx context.Context) {
 }
 
 func (up *updater) once(ctx context.Context) {
-	rel, err := up.u.Check(ctx)
-	if err != nil {
-		up.log.Printf("update: %v", err)
+	if !up.busy.CompareAndSwap(false, true) {
 		return
 	}
-	if rel == nil {
+	defer up.busy.Store(false)
+	if v, err := up.swap(ctx); err != nil {
+		up.log.Printf("update: %v", err)
+	} else if v == "" {
 		up.log.Printf("update: no newer release")
-		return
+	}
+}
+
+// swap downloads the newest release and puts it in place for the next start.
+// It returns the version it put there, or "" when none is newer.
+func (up *updater) swap(ctx context.Context) (string, error) {
+	rel, err := up.u.Check(ctx)
+	if err != nil || rel == nil {
+		return "", err
 	}
 	download, err := up.u.Fetch(ctx, rel)
 	if err != nil {
-		up.log.Printf("update: not updating to %s: %v", rel.Version, err)
-		return
+		return "", fmt.Errorf("not updating to %s: %w", rel.Version, err)
 	}
 	defer os.Remove(download)
 
@@ -146,11 +184,142 @@ func (up *updater) once(ctx context.Context) {
 	err = up.u.Swap(download, rel)
 	up.swapping.Unlock()
 	if err != nil {
-		up.log.Printf("update: not updating to %s: %v", rel.Version, err)
-		return
+		return "", fmt.Errorf("not updating to %s: %w", rel.Version, err)
 	}
 	up.log.Printf("update: %s is in place and starts next time", rel.Version)
 	up.ready.Store(&rel.Version)
+	return rel.Version, nil
+}
+
+// request is the Info page's Update now, which goes past the switch. It
+// returns at once and puts the newest release in place in the background:
+// through the scheduled task for the copy installed for all users, whose
+// switch file is switchFile, and as the daily check does for any other copy,
+// for which switchFile is "". One already under way goes on.
+func (up *updater) request(switchFile string) error {
+	if flatpak.ID() != "" {
+		return errors.ErrUnsupported
+	}
+	if !up.busy.CompareAndSwap(false, true) {
+		return nil
+	}
+	start := desktop.UpdateState{}
+	if switchFile != "" {
+		start.Fraction = -1
+	}
+	up.setAsked(start)
+	go func() {
+		defer up.busy.Store(false)
+		ctx, cancel := context.WithTimeout(context.Background(), time.Hour)
+		defer cancel()
+		var v string
+		var err error
+		if switchFile != "" {
+			v, err = up.throughTask(ctx, switchFile)
+		} else {
+			v, err = up.swap(ctx)
+		}
+		if err == nil && v == "" {
+			err = errNothingNewer
+		}
+		if err != nil {
+			up.log.Printf("update: %v", err)
+			up.setAsked(desktop.UpdateState{Failed: failure(err)})
+			return
+		}
+		up.setAsked(desktop.UpdateState{})
+	}()
+	return nil
+}
+
+// throughTask leaves the request where the task reads its switch, starts the
+// task and waits for it to end. It returns the version the task put in
+// place.
+func (up *updater) throughTask(ctx context.Context, switchFile string) (string, error) {
+	// The daily run may have been first, and the task would then find
+	// nothing newer than the program it put in place.
+	if v := up.installedNewer(); v != "" {
+		return v, nil
+	}
+	if err := requestUpdate(switchFile, time.Now()); err != nil {
+		return "", err
+	}
+	started := time.Now()
+	if err := startTask(); err != nil {
+		return "", err
+	}
+	for seen := false; ; {
+		select {
+		case <-ctx.Done():
+			return "", ctx.Err()
+		case <-time.After(taskPoll):
+		}
+		running, err := taskRunning()
+		if err != nil {
+			return "", err
+		}
+		if running {
+			seen = true
+		} else if seen || time.Since(started) >= taskGrace {
+			break
+		}
+	}
+	if v := up.installedNewer(); v != "" {
+		return v, nil
+	}
+	return "", errTaskEnded
+}
+
+// installedNewer is a newer version the task put in place of the installed
+// copy, or "".
+func (up *updater) installedNewer() string {
+	v := installedVersion()
+	if !update.Newer(v, up.u.Version) {
+		return ""
+	}
+	up.ready.Store(&v)
+	return v
+}
+
+// failure is the word the Info page puts a failed Update now in.
+func failure(err error) string {
+	switch {
+	case errors.Is(err, schedtask.ErrNoTask):
+		return "noTask"
+	case errors.Is(err, schedtask.ErrDenied):
+		return "denied"
+	case errors.Is(err, errNothingNewer):
+		return "nothingNewer"
+	}
+	return "failed"
+}
+
+// state is how Update now goes, for the Info page.
+func (up *updater) state() desktop.UpdateState {
+	up.mu.Lock()
+	s := up.asked
+	up.mu.Unlock()
+	s.Running = up.busy.Load()
+	if s.Ready = up.readyVersion(); s.Ready != "" {
+		s.Failed = ""
+	}
+	return s
+}
+
+func (up *updater) setAsked(s desktop.UpdateState) {
+	up.mu.Lock()
+	up.asked = s
+	up.mu.Unlock()
+}
+
+// downloaded keeps how far a download has come.
+func (up *updater) downloaded(done, total int64) {
+	if total <= 0 {
+		return
+	}
+	up.mu.Lock()
+	up.asked.Fraction = float64(done) / float64(total)
+	up.mu.Unlock()
 }
 
 // readyVersion is the version waiting for the next start, or "".

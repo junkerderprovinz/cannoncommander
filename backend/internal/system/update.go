@@ -3,13 +3,16 @@ package system
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
 	"sync"
 	"time"
 
+	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/version"
+	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"golang.org/x/mod/semver"
 )
 
@@ -85,4 +88,37 @@ func (s *service) cachedUpdate(ctx context.Context) (UpdateCheck, error) {
 	}
 	s.updates.at, s.updates.got = time.Now(), got
 	return got, nil
+}
+
+var errNoUpdateNow = v1.Coded(http.StatusNotFound, "desktopOnly", "only the desktop app outside a Flatpak puts a new version in place itself")
+
+func appUpdates() (desktop.Updates, error) {
+	u, ok := desktop.Current().(desktop.Updates)
+	if !ok {
+		return nil, errNoUpdateNow
+	}
+	return u, nil
+}
+
+// getUpdateNow is GET /admin/app/update.
+func getUpdateNow(w http.ResponseWriter, r *http.Request) error {
+	u, err := appUpdates()
+	if err != nil {
+		return err
+	}
+	return v1.WriteJSON(w, r, http.StatusOK, u.UpdateState())
+}
+
+// postUpdateNow is POST /admin/app/update.
+func postUpdateNow(w http.ResponseWriter, r *http.Request) error {
+	u, err := appUpdates()
+	if err != nil {
+		return err
+	}
+	if err := u.UpdateNow(); errors.Is(err, errors.ErrUnsupported) {
+		return errNoUpdateNow
+	} else if err != nil {
+		return err
+	}
+	return v1.WriteJSON(w, r, http.StatusAccepted, u.UpdateState())
 }

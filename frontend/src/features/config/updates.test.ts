@@ -9,7 +9,7 @@ import Info from './tabs/Info.vue';
 import System from './tabs/System.vue';
 
 const { api, settings, system } = vi.hoisted(() => ({
-  api: { app: vi.fn(), system: vi.fn(), checkUpdate: vi.fn(), saveApp: vi.fn(), restart: vi.fn() },
+  api: { app: vi.fn(), system: vi.fn(), checkUpdate: vi.fn(), saveApp: vi.fn(), restart: vi.fn(), updateNow: vi.fn(), updateProgress: vi.fn() },
   settings: (autoUpdate: boolean) => ({
     office: { kind: 'none', url: '' }, arrowloop: { url: '' }, previews: { thumbs: true, video: false }, webdav: false, terminal: false,
     remotes: { automount: true, cache: 'off', cacheSize: 0 }, updates: { autoUpdate }, logLevel: 'info',
@@ -38,6 +38,7 @@ beforeEach(() => {
   api.system.mockResolvedValue(system());
   api.checkUpdate.mockResolvedValue({ version: '1.0.0', latest: '1.1.0', updateAvailable: true, releaseUrl: RELEASE });
   api.saveApp.mockImplementation(async (change: { updates?: { autoUpdate: boolean } }) => settings(change.updates?.autoUpdate ?? true));
+  api.updateProgress.mockResolvedValue({ running: false, fraction: 0 });
 });
 
 let app: ReturnType<typeof createApp> | undefined;
@@ -45,6 +46,7 @@ afterEach(() => {
   app?.unmount();
   document.body.innerHTML = '';
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 async function mount(tab: Component) {
@@ -136,8 +138,75 @@ describe('the version card', () => {
     api.checkUpdate.mockResolvedValue({ version: '1.0.0', latest: '1.1.0', updateAvailable: true, releaseUrl: RELEASE, ready: '1.1.0' });
     api.app.mockResolvedValue(settings(true));
     await mount(Info);
-    button(words.restart('1.1.0'))!.click();
+    button(de.app.restartNow)!.click();
     expect(api.restart).toHaveBeenCalledTimes(1);
+  });
+
+  it('updates the desktop app at once, with the switch off too, and offers to restart into the new version', async () => {
+    vi.useFakeTimers();
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
+    api.app.mockResolvedValue(settings(false));
+    api.updateNow.mockResolvedValue({ running: true, fraction: -1 });
+    await mount(Info);
+    button(words.check)!.click();
+    for (let i = 0; i < 4; i++) await nextTick();
+    expect(button(words.guide)).toBeUndefined();
+    button(words.update)!.click();
+    for (let i = 0; i < 4; i++) await nextTick();
+    expect(api.updateNow).toHaveBeenCalledTimes(1);
+    expect(card().querySelector('.glim-version-state')?.textContent).toContain(words.checking);
+    expect(button(words.update)).toBeUndefined();
+
+    api.updateProgress.mockResolvedValue({ running: false, fraction: -1, ready: '1.1.0' });
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(card().querySelector('.glim-version-state')?.textContent).toContain(words.ready('1.1.0'));
+    button(de.app.restartNow)!.click();
+    expect(api.restart).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows how far the download of a copy that replaces itself has come', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'linux' }));
+    api.app.mockResolvedValue(settings(true));
+    api.updateNow.mockResolvedValue({ running: true, fraction: 0.42 });
+    await mount(Info);
+    button(words.update)!.click();
+    for (let i = 0; i < 4; i++) await nextTick();
+    expect(card().querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('42');
+  });
+
+  it('says calmly why the task did not start and keeps the release page within reach', async () => {
+    vi.useFakeTimers();
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
+    api.app.mockResolvedValue(settings(true));
+    api.updateNow.mockResolvedValue({ running: true, fraction: -1 });
+    await mount(Info);
+    button(words.update)!.click();
+    for (let i = 0; i < 4; i++) await nextTick();
+    api.updateProgress.mockResolvedValue({ running: false, fraction: -1, failed: 'denied' });
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(card().querySelector('.glim-version-note')?.textContent).toBe(de.app.updateDenied);
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    button(words.whatsNew)!.click();
+    expect(open).toHaveBeenCalledWith(RELEASE, '_blank', 'noopener');
+    expect(button(words.check)).toBeDefined();
+  });
+
+  it('follows an update that was under way before the page opened', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
+    api.app.mockResolvedValue(settings(false));
+    api.updateProgress.mockResolvedValue({ running: true, fraction: -1 });
+    await mount(Info);
+    expect(card().querySelector('.glim-version-state')?.textContent).toContain(words.checking);
+  });
+
+  it('leaves a Flatpak on the release page', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'linux', flatpak: true }));
+    api.app.mockResolvedValue(settings(false));
+    await mount(Info);
+    expect(button(words.update)).toBeUndefined();
+    expect(button(words.guide)).toBeDefined();
+    expect(api.updateProgress).not.toHaveBeenCalled();
   });
 
   it('shows the version as a plain link to its newest release, never as a button', async () => {

@@ -123,6 +123,9 @@ export interface UpdateCheck { version: string; latest: string; updateAvailable:
 export interface Imported { sections: string[]; notes: string[]; restartNeeded: boolean }
 // The desktop app's helper programs: whether it fetches them and how a fetch goes. ready means they work after a restart.
 export interface Modules { offered: boolean; running: boolean; fraction: number; ready: boolean; failed: boolean }
+// How the desktop app's Update now goes. fraction is -1 while the scheduled task updates the copy installed for all users,
+// which the app cannot watch. ready is the version waiting for the next start.
+export interface UpdateNow { running: boolean; fraction: number; ready?: string; failed?: 'noTask' | 'denied' | 'nothingNewer' | 'failed' }
 
 type Wire<T, K extends keyof T> = Omit<T, K> & { [P in K]: string | null };
 type WireUser = Wire<User, 'last' | 'pwChanged'>;
@@ -188,6 +191,8 @@ export const admin = {
   diagnostics: () => file('/admin/diagnostics'),
   system: async (): Promise<System> => { const s = await get<Wire<System, 'started'>>('/system'); return { ...s, started: ms(s.started)! }; },
   checkUpdate: () => write<UpdateCheck>('POST', '/system/update'),
+  updateNow: () => write<UpdateNow>('POST', '/admin/app/update'),
+  updateProgress: () => get<UpdateNow>('/admin/app/update'),
   modules: () => get<Modules>('/modules'),
   fetchModules: () => write<Modules>('POST', '/modules'),
   notifyUnraid: (subject: string, description: string) => write('POST', '/unraid/notify/test', { subject, description }),

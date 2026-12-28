@@ -239,6 +239,58 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+  /admin/app/update:
+    get:
+      operationId: appUpdateGet
+      summary: Follow Update now
+      description: |
+        How the update asked for with POST /admin/app/update goes, and the
+        version waiting for the next start.
+      x-access: admin
+      responses:
+        "200":
+          description: How the update goes.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateNowState"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not the desktop app, or one that does not replace itself (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      operationId: appUpdateNow
+      summary: Update now
+      description: |
+        The desktop app fetches the newest release in the background and puts
+        it in place for its next start, whether or not it updates
+        automatically. The copy installed for all users starts its scheduled
+        task for that. GET /admin/app/update follows it, and POST
+        /admin/app/restart starts the new version.
+      x-access: admin
+      responses:
+        "202":
+          description: The update has started or was running already.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateNowState"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not the desktop app, or a Flatpak, which the software centre updates (desktopOnly).
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /admin/app/export:
     get:
       operationId: appExportGet
@@ -389,6 +441,25 @@ components:
           type: string
           description: The version the desktop app has put in place for its next start.
           example: 0.2.0
+    UpdateNowState:
+      type: object
+      required: [running, fraction]
+      properties:
+        running:
+          type: boolean
+        fraction:
+          type: number
+          minimum: -1
+          maximum: 1
+          description: How far the download has come, or -1 while the app cannot see it, as when the scheduled task updates the copy installed for all users.
+        ready:
+          type: string
+          description: The version waiting for the next start.
+          example: 0.2.0
+        failed:
+          type: string
+          enum: [noTask, denied, nothingNewer, failed]
+          description: Why the last request put no new version in place. noTask and denied say the scheduled task could not be started.
     SettingsFileRequest:
       type: object
       required: [path]

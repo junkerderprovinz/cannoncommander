@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 )
@@ -104,10 +105,46 @@ func readAutoUpdate(path string) bool {
 	return f.AutoUpdate
 }
 
-// writeAutoUpdate rewrites that file in place. Its folder belongs to the
-// administrators and only the file is open to every user, so there is no
-// folder for a temporary file. The installer's other keys stay as they were.
+// writeAutoUpdate sets the switch in that file.
 func writeAutoUpdate(path string, on bool) error {
+	return writeMachineKey(path, "autoUpdate", json.RawMessage(strconv.FormatBool(on)))
+}
+
+// requestUpdate leaves Update now's request in that file for the scheduled
+// task, which honours it once whatever the switch says. A zero at takes the
+// request away.
+func requestUpdate(path string, at time.Time) error {
+	if at.IsZero() {
+		return writeMachineKey(path, "updateRequested", nil)
+	}
+	stamp, err := json.Marshal(at.UTC().Format(time.RFC3339))
+	if err != nil {
+		return err
+	}
+	return writeMachineKey(path, "updateRequested", stamp)
+}
+
+// requested reports whether that file holds a request recent enough to have
+// come from a click in the window at now.
+func requested(path string, now time.Time) bool {
+	body, err := os.ReadFile(path)
+	if err != nil {
+		return false
+	}
+	var f struct {
+		At time.Time `json:"updateRequested"`
+	}
+	if json.Unmarshal(body, &f) != nil || f.At.IsZero() {
+		return false
+	}
+	return now.Sub(f.At) <= requestLasts && f.At.Sub(now) <= time.Minute
+}
+
+// writeMachineKey rewrites that file in place with key set to value, or
+// without key where value is nil. Its folder belongs to the administrators
+// and only the file is open to every user, so there is no folder for a
+// temporary file. The installer's other keys stay as they were.
+func writeMachineKey(path, key string, value json.RawMessage) error {
 	var fields map[string]json.RawMessage
 	old, err := os.ReadFile(path)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
@@ -116,7 +153,11 @@ func writeAutoUpdate(path string, on bool) error {
 	if json.Unmarshal(old, &fields) != nil || fields == nil {
 		fields = map[string]json.RawMessage{}
 	}
-	fields["autoUpdate"] = json.RawMessage(strconv.FormatBool(on))
+	if value == nil {
+		delete(fields, key)
+	} else {
+		fields[key] = value
+	}
 	body, err := json.Marshal(fields)
 	if err != nil {
 		return err

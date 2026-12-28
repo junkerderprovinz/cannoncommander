@@ -250,6 +250,25 @@ func TestFetchVerifiesTheChecksum(t *testing.T) {
 	}
 }
 
+func TestFetchTellsHowFarTheDownloadHasCome(t *testing.T) {
+	rel := release(t, "v1.4.0").withSums(keep)
+	u := newUpdater(t, serve(t, rel), "v1.3.0")
+	var done, total int64
+	u.Progress = func(d, t int64) { done, total = d, t }
+	found, err := u.Check(context.Background())
+	if err != nil || found == nil {
+		t.Fatalf("check: %+v, %v", found, err)
+	}
+	download, err := u.Fetch(context.Background(), found)
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.Remove(download)
+	if size := int64(len(rel.files[assetName])); done != size || total != size {
+		t.Errorf("heard %d of %d bytes, want all %d", done, total, size)
+	}
+}
+
 func TestAnUpdateReplacesTheProgramAndIsNotFetchedTwice(t *testing.T) {
 	u := newUpdater(t, serve(t, release(t, "v1.4.0").withSums(keep)), "v1.3.0")
 	ctx := context.Background()

@@ -57,6 +57,8 @@ func bind(r *v1.Router, s *service) {
 	r.Handle("GET /admin/app", s.getApp)
 	r.Handle("PUT /admin/app", s.putApp)
 	r.Handle("POST /admin/app/restart", s.restart)
+	r.Handle("GET /admin/app/update", getUpdateNow)
+	r.Handle("POST /admin/app/update", postUpdateNow)
 	r.Handle("GET /admin/app/export", s.getExport)
 	r.Handle("POST /admin/app/export", s.postExport)
 	r.Handle("POST /admin/app/import", s.postImport)
