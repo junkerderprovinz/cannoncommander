@@ -85,17 +85,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.16.mod",
+        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.17.mod",
         "sha256": "e99008dd0bae685399bc916f456195c69595d8fdf937fd7932a6d89aaac2bfe9",
         "dest": "gomod/github.com/coder/websocket/@v",
-        "dest-filename": "v1.8.16.mod"
+        "dest-filename": "v1.8.17.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.16.zip",
-        "sha256": "af6a5a5c7078900d39c629e5a9c00ffd457d8ca2dec06c2c87e2d9a24550fdb2",
+        "url": "https://proxy.golang.org/github.com/coder/websocket/@v/v1.8.17.zip",
+        "sha256": "10a63ebef86070631b78af9f0a63bf732598b4bd31afe1ca28a04d0db0b123cc",
         "dest": "gomod/github.com/coder/websocket/@v",
-        "dest-filename": "v1.8.16.zip"
+        "dest-filename": "v1.8.17.zip"
     },
     {
         "type": "file",
@@ -533,17 +533,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.6.4.mod",
-        "sha256": "563f0226b46fcf7cab988c9f715d7424325d52c0810859679ac8685c37eb1775",
+        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.6.5.mod",
+        "sha256": "b924235e552cda98e2b30fd5603d4791863df01c2dd348ac833bb15968cd9871",
         "dest": "gomod/github.com/junkerderprovinz/parleyport/@v",
-        "dest-filename": "v1.6.4.mod"
+        "dest-filename": "v1.6.5.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.6.4.zip",
-        "sha256": "63543a39daa233c83a009bbd5aae00c3cb08b2021a3b86c5bcd105f545589731",
+        "url": "https://proxy.golang.org/github.com/junkerderprovinz/parleyport/@v/v1.6.5.zip",
+        "sha256": "110c503bdaeb5f29757d46a53e4ffd0d1852fb0daaa65bc853127d60674066a5",
         "dest": "gomod/github.com/junkerderprovinz/parleyport/@v",
-        "dest-filename": "v1.6.4.zip"
+        "dest-filename": "v1.6.5.zip"
     },
     {
         "type": "file",
