@@ -24,7 +24,7 @@ require (
 	github.com/bodgit/plumbing v1.3.0 // indirect
 	github.com/bodgit/windows v1.0.1 // indirect
 	github.com/boombuler/barcode v1.2.0 // indirect
-	github.com/coder/websocket v1.8.16 // indirect
+	github.com/coder/websocket v1.8.17 // indirect
 	github.com/coreos/go-oidc/v3 v3.22.0 // indirect
 	github.com/coreos/go-systemd/v22 v22.8.0 // indirect
 	github.com/creack/pty v1.1.24 // indirect
@@ -56,7 +56,7 @@ require (
 	github.com/gtsteffaniak/go-ffmpeg v1.8.0 // indirect
 	github.com/gtsteffaniak/go-logger v1.1.0 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
-	github.com/junkerderprovinz/parleyport v1.6.4 // indirect
+	github.com/junkerderprovinz/parleyport v1.6.5 // indirect
 	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/kovidgoyal/go-parallel v1.1.1 // indirect
