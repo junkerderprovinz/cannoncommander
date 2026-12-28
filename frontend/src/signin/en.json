@@ -48,7 +48,8 @@
       "wrongCurrent": "The current password isn't right",
       "remove": "Remove password",
       "removeTitle": "Remove the password?",
-      "removeText": "Without a password CannonCommander opens for anyone who reaches its address. These go with it:",
+      "removeText": "Without a password CannonCommander opens for anyone who reaches its address.",
+      "removeGoes": "These go with it:",
       "goes": {
         "twoFactor": "Two-factor authentication",
         "passkeys": {

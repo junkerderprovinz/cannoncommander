@@ -82,7 +82,7 @@ export function tileText(): SignInTileText {
       set: tile('password.set'), none: tile('password.none'), change: tile('password.change'), add: tile('password.add'),
       current: tile('password.current'), next: s('newPassword'), save: tile('password.save'), saved: tile('password.saved'),
       first: tile('password.first'), wrongCurrent: tile('password.wrongCurrent'), shortHint: s('shortHint'), shortSaved: s('longer'),
-      remove: tile('password.remove'), removeTitle: tile('password.removeTitle'), removeText: tile('password.removeText'),
+      remove: tile('password.remove'), removeTitle: tile('password.removeTitle'), removeText: tile('password.removeText'), removeGoes: tile('password.removeGoes'),
       goes: {
         twoFactor: tile('password.goes.twoFactor'), passkeys: counted('password.goes.passkeys'),
         services: tile('password.goes.services'), tokens: counted('password.goes.tokens'),
