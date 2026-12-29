@@ -1,4 +1,5 @@
-// The server's event stream. EventSource sends Last-Event-ID itself after a reconnect, so missed events arrive late, not never.
+// The server's event stream. EventSource sends Last-Event-ID itself after a reconnect, so missed events arrive late, not
+// never. Where it stays closed, a new stream takes its place and everything on screen loads again.
 // Each tab has its own client id; the folders it shows are registered under it, and fs.changed comes only for those.
 // In the desktop app the app itself speaks on the same stream, with types that start with desktop.
 import { api, BASE } from './client';
@@ -58,15 +59,57 @@ export function watch(paths: string[]) {
   sending = setTimeout(() => { if (source) api.watch(clientId, watched).catch(() => {}); }, 200);
 }
 
+// The server speaks up every 25 seconds, so a longer silence means a connection that died without a word.
+const SILENCE = 70_000;
+const FIRST_RETRY = 3000, LAST_RETRY = 30_000;
+let retry = FIRST_RETRY;
+let missed = false;
+let silence: ReturnType<typeof setTimeout> | undefined;
+let renewal: ReturnType<typeof setTimeout> | undefined;
+
+function heard() {
+  clearTimeout(silence);
+  silence = setTimeout(renew, SILENCE);
+}
+
+function renew() {
+  missed = true;
+  source?.close();
+  source = null;
+  connect();
+}
+
 export function connect() {
   if (source) return;
-  source = new EventSource(BASE + '/events?' + new URLSearchParams({ clientId }));
-  for (const type of handlers.keys()) source.addEventListener(type, listener(type));
-  // The server forgets a client's folders two minutes after its stream ends, so every new stream names them again.
-  source.addEventListener('open', () => { if (watched.length) api.watch(clientId, watched).catch(() => {}); });
+  const stream = source = new EventSource(BASE + '/events?' + new URLSearchParams({ clientId }));
+  heard();
+  for (const type of handlers.keys()) stream.addEventListener(type, listener(type));
+  stream.addEventListener('heartbeat', heard);
+  stream.addEventListener('open', () => {
+    heard();
+    retry = FIRST_RETRY;
+    // The server forgets a client's folders two minutes after its stream ends, so every new stream names them again.
+    if (watched.length) api.watch(clientId, watched).catch(() => {});
+    // A restarted server knows nothing of the events before it, so what is on screen loads again.
+    if (missed) emit({ type: 'resync' });
+    missed = false;
+  });
+  // A browser gives up for good when the server is unreachable or answers with an error, as it does while it updates.
+  stream.addEventListener('error', () => {
+    missed = true;
+    if (stream.readyState !== EventSource.CLOSED) return;
+    clearTimeout(silence);
+    clearTimeout(renewal);
+    renewal = setTimeout(renew, retry);
+    retry = Math.min(retry * 2, LAST_RETRY);
+  });
 }
 
 export function disconnect() {
+  clearTimeout(silence);
+  clearTimeout(renewal);
   source?.close();
   source = null;
+  missed = false;
+  retry = FIRST_RETRY;
 }
