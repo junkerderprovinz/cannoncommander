@@ -239,17 +239,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.16.mod",
+        "url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.17.mod",
         "sha256": "e7a39d89ad1e968d858a5b5179ab8a406a9c9fe918d99cbc77a4029657081fd6",
         "dest": "gomod/github.com/gabriel-vasile/mimetype/@v",
-        "dest-filename": "v1.4.16.mod"
+        "dest-filename": "v1.4.17.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.16.zip",
-        "sha256": "8b5a6b5e60c462072f9214676dc9a773f8c38844fa16eebeb37a2901abf26d3e",
+        "url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.17.zip",
+        "sha256": "c9d1016bb894fff59635986424b6a4a343350825a24a02420f6aefc2a5b9c28f",
         "dest": "gomod/github.com/gabriel-vasile/mimetype/@v",
-        "dest-filename": "v1.4.16.zip"
+        "dest-filename": "v1.4.17.zip"
     },
     {
         "type": "file",
@@ -337,17 +337,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/go-viper/mapstructure/v2/@v/v2.5.0.mod",
+        "url": "https://proxy.golang.org/github.com/go-viper/mapstructure/v2/@v/v2.6.0.mod",
         "sha256": "5393fe364f1a200c6a84ee2c7bf727f02c9e0b1f844ca13b188ca925f4718b08",
         "dest": "gomod/github.com/go-viper/mapstructure/v2/@v",
-        "dest-filename": "v2.5.0.mod"
+        "dest-filename": "v2.6.0.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/go-viper/mapstructure/v2/@v/v2.5.0.zip",
-        "sha256": "326f8e00f648af4ae8e6e18c606325e4206a92d6ed42f486dc2f4da8e1897547",
+        "url": "https://proxy.golang.org/github.com/go-viper/mapstructure/v2/@v/v2.6.0.zip",
+        "sha256": "114d6d6ce8ce910ce0fd718d848a65373177d855e920fc33870d50070a2ff77d",
         "dest": "gomod/github.com/go-viper/mapstructure/v2/@v",
-        "dest-filename": "v2.5.0.zip"
+        "dest-filename": "v2.6.0.zip"
     },
     {
         "type": "file",
@@ -477,31 +477,31 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-cache/@v/v1.1.0.mod",
+        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-cache/@v/v1.1.1.mod",
         "sha256": "fffb166cd86694c0f09d4694f55b5891da9c87ee3179ae5cc24d05a3b8a8d98c",
         "dest": "gomod/github.com/gtsteffaniak/go-cache/@v",
-        "dest-filename": "v1.1.0.mod"
+        "dest-filename": "v1.1.1.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-cache/@v/v1.1.0.zip",
-        "sha256": "9bdc307d33cfdd259b23ad114bc44ea343e2fccf68ae0f28ff174b633cf4b279",
+        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-cache/@v/v1.1.1.zip",
+        "sha256": "680a46667f75d16b83c901db1d9eccdf00e8daf945b6070af07bdeb391d8771d",
         "dest": "gomod/github.com/gtsteffaniak/go-cache/@v",
-        "dest-filename": "v1.1.0.zip"
+        "dest-filename": "v1.1.1.zip"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-ffmpeg/@v/v1.8.0.mod",
+        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-ffmpeg/@v/v1.9.0.mod",
         "sha256": "3b382ede6472139780dd8a99bebcf439c09695c01693450f5b30719a40ae7a87",
         "dest": "gomod/github.com/gtsteffaniak/go-ffmpeg/@v",
-        "dest-filename": "v1.8.0.mod"
+        "dest-filename": "v1.9.0.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-ffmpeg/@v/v1.8.0.zip",
-        "sha256": "2c956aafa6d1e3ca13f2a033d79f73586b40cbf43de160f1a4a6288b82bcce12",
+        "url": "https://proxy.golang.org/github.com/gtsteffaniak/go-ffmpeg/@v/v1.9.0.zip",
+        "sha256": "243e344e92a87d6101e432992db174ef78002ba55e22caa83907d12a12f37fa7",
         "dest": "gomod/github.com/gtsteffaniak/go-ffmpeg/@v",
-        "dest-filename": "v1.8.0.zip"
+        "dest-filename": "v1.9.0.zip"
     },
     {
         "type": "file",
@@ -603,17 +603,31 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.9.0.mod",
-        "sha256": "2489a2efb5a51e0a4d0c395e974be8a2eee0f0960b54d13eac9e8f9ac81ecb0e",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.11.0.mod",
+        "sha256": "9b786c7e264e17deef24205c01cc5dd0be32edaf7206ff3d2c1304d2d5709e10",
         "dest": "gomod/github.com/kovidgoyal/imaging/@v",
-        "dest-filename": "v1.9.0.mod"
+        "dest-filename": "v1.11.0.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.9.0.zip",
-        "sha256": "97cb93790bd0cfeafe5c3d19aa4638112379c2590a61abe10053eb0654785a70",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.11.0.zip",
+        "sha256": "4800b23924cf53e181a2e3ee9f20b7e73d8edf0f1c72b6ef415bd854fc1a8b43",
         "dest": "gomod/github.com/kovidgoyal/imaging/@v",
-        "dest-filename": "v1.9.0.zip"
+        "dest-filename": "v1.11.0.zip"
+    },
+    {
+        "type": "file",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/jxl/@v/v0.0.0-20261221082836-493582abae12.mod",
+        "sha256": "36522530476bdf2beb530543df6d70caccec7f7319365ca70d968d008e38ec8e",
+        "dest": "gomod/github.com/kovidgoyal/jxl/@v",
+        "dest-filename": "v0.0.0-20261221082836-493582abae12.mod"
+    },
+    {
+        "type": "file",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/jxl/@v/v0.0.0-20261221082836-493582abae12.zip",
+        "sha256": "4411fb7c19ed10e901be7604bf2549bf642c4cbb6acc222742e78d432f8cf6c9",
+        "dest": "gomod/github.com/kovidgoyal/jxl/@v",
+        "dest-filename": "v0.0.0-20261221082836-493582abae12.zip"
     },
     {
         "type": "file",
@@ -673,17 +687,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.1.35.mod",
+        "url": "https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.2.0.mod",
         "sha256": "e5b0678a90e42b5640663acce8363048754fe65da89982f6b61b848557eae420",
         "dest": "gomod/github.com/pierrec/lz4/v4/@v",
-        "dest-filename": "v4.1.35.mod"
+        "dest-filename": "v4.2.0.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.1.35.zip",
-        "sha256": "eabf4f26fe8f01253b49a7d998ebc36862dd9fe658e01f8aacf65cffb31d38b5",
+        "url": "https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.2.0.zip",
+        "sha256": "ea68076e69ea198f3a553f56e9e41f33af5f3746d75e1eb164230bf0028f6714",
         "dest": "gomod/github.com/pierrec/lz4/v4/@v",
-        "dest-filename": "v4.1.35.zip"
+        "dest-filename": "v4.2.0.zip"
     },
     {
         "type": "file",
@@ -726,20 +740,6 @@
         "sha256": "9be16c32c384d55d0f7bd7b03f1ff1e9a4e4b91b000f0aa87a567a01b9b82398",
         "dest": "gomod/github.com/remyoudompheng/bigfft/@v",
         "dest-filename": "v0.0.0-20230129092748-24d4a6f8daec.zip"
-    },
-    {
-        "type": "file",
-        "url": "https://proxy.golang.org/github.com/rwcarlsen/goexif/@v/v0.0.0-20190401172101-9e8deecbddbd.mod",
-        "sha256": "c2c4b69a438e080bf2624671594153b8d1de3c8c916f855ea0ce73cdfce8ede9",
-        "dest": "gomod/github.com/rwcarlsen/goexif/@v",
-        "dest-filename": "v0.0.0-20190401172101-9e8deecbddbd.mod"
-    },
-    {
-        "type": "file",
-        "url": "https://proxy.golang.org/github.com/rwcarlsen/goexif/@v/v0.0.0-20190401172101-9e8deecbddbd.zip",
-        "sha256": "98e8ce7bf484716bdf272f31ee01354599f4ec4b4ece7c04156c15b264d8f6ec",
-        "dest": "gomod/github.com/rwcarlsen/goexif/@v",
-        "dest-filename": "v0.0.0-20190401172101-9e8deecbddbd.zip"
     },
     {
         "type": "file",
@@ -827,17 +827,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/wailsapp/wails/v3/@v/v3.1.0.mod",
-        "sha256": "823c389ae2206de10ac54eff9815f27f6cca3b46d949899580fead3977f3d78e",
+        "url": "https://proxy.golang.org/github.com/wailsapp/wails/v3/@v/v3.2.0.mod",
+        "sha256": "96666072ed17cfb4809aae733f4a020a3fc5a376ab4742500ab0d101bd2e7054",
         "dest": "gomod/github.com/wailsapp/wails/v3/@v",
-        "dest-filename": "v3.1.0.mod"
+        "dest-filename": "v3.2.0.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/wailsapp/wails/v3/@v/v3.1.0.zip",
-        "sha256": "1b2217b78cc2288fe0feb0269857e27ba85599caee0bddd205ec33a51f492707",
+        "url": "https://proxy.golang.org/github.com/wailsapp/wails/v3/@v/v3.2.0.zip",
+        "sha256": "6093e357a0d22b0d5343032ff6c293fd03dbaa818057da3a37ee9a9d7054545c",
         "dest": "gomod/github.com/wailsapp/wails/v3/@v",
-        "dest-filename": "v3.1.0.zip"
+        "dest-filename": "v3.2.0.zip"
     },
     {
         "type": "file",
@@ -1093,17 +1093,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.2.mod",
-        "sha256": "ec4bce093af61e06a90aaebd5ea21cb0783368454ff92ee9441673e918260b31",
+        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.5.mod",
+        "sha256": "752eca46b54138dbeaee59d6c55f968db4f870f839cddfa1020cabf1f020ac4a",
         "dest": "gomod/modernc.org/libc/@v",
-        "dest-filename": "v1.83.2.mod"
+        "dest-filename": "v1.83.5.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.2.zip",
-        "sha256": "7f19c0168280c435db261bfdb8d61b0ddd6a0b774ad6d82f7df928342910016b",
+        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.5.zip",
+        "sha256": "f28e4a8d3dfe7121628f1486a2996783fc4677308583ea6e4ac0a815819971a6",
         "dest": "gomod/modernc.org/libc/@v",
-        "dest-filename": "v1.83.2.zip"
+        "dest-filename": "v1.83.5.zip"
     },
     {
         "type": "file",
