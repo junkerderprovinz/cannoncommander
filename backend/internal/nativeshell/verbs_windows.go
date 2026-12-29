@@ -45,6 +45,15 @@ func Properties(files []string) error {
 	})
 }
 
+// StartMenu is the folder of the person's own entries in the Start menu.
+func StartMenu() string {
+	dir, err := windows.KnownFolderPath(windows.FOLDERID_Programs, windows.KF_FLAG_CREATE)
+	if err != nil {
+		return ""
+	}
+	return dir
+}
+
 // CanRunAsAdmin reports whether Windows offers to start file as
 // administrator, which it does for programs and scripts it can run.
 func CanRunAsAdmin(file string) bool {

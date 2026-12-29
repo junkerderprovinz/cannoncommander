@@ -1,5 +1,5 @@
 // What the computer's own file manager offers in the desktop app: Explorer's menu on Windows, the actions of the other
-// file managers on Linux, its properties dialog, starting a program as administrator and its icons.
+// file managers on Linux, its properties dialog, starting a program as administrator, the Start menu and its icons.
 import { reactive } from 'vue';
 import { admin } from '@/api/admin';
 import { BASE, call, json, q } from '@/api/client';
@@ -19,16 +19,37 @@ import { usePanels } from '@/stores/panels';
 // Thumbnails says how thumbnails get drawn on Linux and whether the AppArmor rule that lets the sandbox in is wanted or
 // already there. The app takes a change of the rule on only when it starts again, which restart says is still due.
 export interface Thumbnails { way: 'sandbox' | 'service' | 'cache'; restricted: boolean; allowed: boolean; restart: boolean }
-export interface Offers { menu: '' | 'native' | 'actions'; properties: boolean; runAs: string[]; thumbnails?: Thumbnails }
+export interface Offers { menu: '' | 'native' | 'actions'; properties: boolean; runAs: string[]; startMenu: string[]; thumbnails?: Thumbnails }
 export interface ShellAction { key: string; label: string; icon?: string; group?: string }
 export interface ShellEntry { key: string; label: string; icon?: string; hidden: boolean }
 
-export const shell = reactive<Offers>({ menu: '', properties: false, runAs: [] });
+// started is the programs in the person's Start menu, by their paths.
+export const shell = reactive<Offers & { started: string[] }>({ menu: '', properties: false, runAs: [], startMenu: [], started: [] });
 
 export async function loadShell() {
   if (!host.desktop) return;
   const { body } = await call<Offers>('/shell');
   if (body) Object.assign(shell, body);
+  await loadStartMenu();
+}
+
+const startMenu = async (init?: RequestInit) => {
+  const { body } = await call<{ programs: string[] }>('/shell/startmenu', init);
+  if (body) shell.started = body.programs;
+};
+export const loadStartMenu = async () => { if (shell.startMenu.length) await startMenu(); };
+
+// Windows tells no upper from lower case in a path.
+export const inStartMenu = (path: string) => shell.started.some((p) => p.toLowerCase() === path.toLowerCase());
+
+export async function toggleStartMenu(path: string) {
+  const there = !inStartMenu(path);
+  try {
+    await startMenu(json('PUT', { path, there }));
+    toast(t(there ? 'shellmenu.startAdded' : 'shellmenu.startRemoved', { name: path.split('/').pop()!.replace(/\.[^.]+$/, '') }));
+  } catch (e) {
+    warn(e);
+  }
 }
 
 export const warn = (e: unknown) => toast(e instanceof Error ? e.message : String(e), 'warn');

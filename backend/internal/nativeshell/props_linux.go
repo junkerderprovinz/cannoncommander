@@ -124,6 +124,10 @@ func connect() (*dbus.Conn, error) {
 // through polkit.
 func CanRunAsAdmin(string) bool { return false }
 
+// StartMenu is empty, since the menu of a Linux desktop belongs to its
+// packages.
+func StartMenu() string { return "" }
+
 // RunAsAdmin returns ErrUnsupported, as the app does not ask for a password
 // through polkit.
 func RunAsAdmin(string) error { return ErrUnsupported }

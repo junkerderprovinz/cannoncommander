@@ -352,15 +352,15 @@ func idList(target string, dir bool) []byte {
 }
 
 // Write makes a shortcut at p to target, a path on a drive of this computer,
-// the way Explorer's "Create shortcut" does. Explorer finds the target by
-// the LinkInfo alone.
+// the way Explorer's "Create shortcut" does. A file opens with its own folder
+// as the working directory.
 func Write(p, target string, dir bool) error {
 	if len(target) < 3 || target[1] != ':' || target[2] != '\\' {
 		return errors.New("a shortcut needs a path on a drive, such as C:\\")
 	}
-	attrs := uint32(attrArchive)
+	attrs, flags := uint32(attrArchive), uint32(hasIDList|hasLinkInfo|hasWorkDir|isUnicode)
 	if dir {
-		attrs = attrDirectory
+		attrs, flags = attrDirectory, flags&^hasWorkDir
 	}
 	var b bytes.Buffer
 	put := func(v ...any) {
@@ -370,7 +370,7 @@ func Write(p, target string, dir bool) error {
 	}
 	put(uint32(headerSize))
 	b.Write(linkCLSID)
-	put(uint32(hasIDList|hasLinkInfo|isUnicode), attrs, make([]byte, 24), uint32(0), uint32(0), uint32(1), uint16(0), make([]byte, 10))
+	put(flags, attrs, make([]byte, 24), uint32(0), uint32(0), uint32(1), uint16(0), make([]byte, 10))
 
 	// Explorer resolves by the LinkInfo, while IShellLink::GetPath and with
 	// it most programs read the shell items, so both go in.
@@ -401,6 +401,14 @@ func Write(p, target string, dir bool) error {
 	b.Write(ansi)
 	b.WriteByte(0)
 	put(wide, uint16(0))
+	if !dir {
+		folder := target[:strings.LastIndexByte(target, '\\')]
+		if len(folder) == 2 {
+			folder += `\`
+		}
+		in := utf16.Encode([]rune(folder))
+		put(uint16(len(in)), in)
+	}
 	put(uint32(0))
 	return os.WriteFile(p, b.Bytes(), 0o666)
 }

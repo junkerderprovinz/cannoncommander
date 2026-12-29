@@ -129,8 +129,8 @@ tags:
       What the computer's own file manager offers for files, only in the
       desktop app, which runs on the user's own computer: Explorer's context
       menu and properties dialog on Windows, the actions other file managers
-      add on Linux, starting a program as administrator, and the system's
-      icons. The rows other programs put into the menu are kept, so a person
+      add on Linux, starting a program as administrator, the Start menu, and
+      the system's icons. The rows other programs put into the menu are kept, so a person
       can hide the ones they never want to see.
   - name: places
     description: |
@@ -841,6 +841,9 @@ paths:
                   type: string
                   enum: [lf, crlf, cr]
                   description: Rewrites every line break. Missing keeps them as sent.
+                elevate:
+                  type: boolean
+                  description: Save with administrator rights, after the system refused it. The new text goes into the file that is there, which keeps its owner and its rights. Only the desktop app does, elsewhere the answer is 409 notElevatable.
       responses:
         "200":
           description: Saved.
@@ -865,7 +868,7 @@ paths:
         "403":
           $ref: "#/components/responses/Forbidden"
         "409":
-          description: The folder for a new file is missing.
+          description: The folder for a new file is missing (noFolderForFile), or administrator rights were asked for where there are none to give (notElevatable).
           content:
             application/problem+json:
               schema:
@@ -5873,7 +5876,8 @@ paths:
         menu is native where the system draws its own context menu, as
         Windows does, and actions where the app lists what other file
         managers add. runAs lists the file types the computer starts as
-        administrator. thumbnails says on Linux how the system's
+        administrator, startMenu the types of programs that can go into the
+        Start menu, none where there is no such menu. thumbnails says on Linux how the system's
         thumbnails come about.
       responses:
         "200":
@@ -5882,7 +5886,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [menu, properties, runAs]
+                required: [menu, properties, runAs, startMenu]
                 properties:
                   menu:
                     type: string
@@ -5890,6 +5894,11 @@ paths:
                   properties:
                     type: boolean
                   runAs:
+                    type: array
+                    items:
+                      type: string
+                      example: .exe
+                  startMenu:
                     type: array
                     items:
                       type: string
@@ -6108,6 +6117,60 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/ShellDesktopOnly"
+        "502":
+          $ref: "#/components/responses/ShellFailed"
+      tags: [shell]
+  /shell/startmenu:
+    get:
+      operationId: shellStartMenu
+      summary: The programs in the person's Start menu
+      description: |
+        The programs that a shortcut right in the person's part of the Start
+        menu leads to, without those in its folders.
+      responses:
+        "200":
+          $ref: "#/components/responses/ShellStartMenu"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/ShellNoStartMenu"
+        "502":
+          $ref: "#/components/responses/ShellFailed"
+      tags: [shell]
+    put:
+      operationId: shellSetStartMenu
+      summary: Put a program into the Start menu or take it out
+      description: |
+        With there the program gets a shortcut in the person's part of the
+        Start menu, unless one leads to it already. Without it every
+        shortcut there that leads to the program is deleted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [path, there]
+              properties:
+                path:
+                  type: string
+                there:
+                  type: boolean
+      responses:
+        "200":
+          $ref: "#/components/responses/ShellStartMenu"
+        "400":
+          description: Not a program (notAProgram), or a bad request.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/ShellNoStartMenu"
         "502":
           $ref: "#/components/responses/ShellFailed"
       tags: [shell]
@@ -7852,6 +7915,24 @@ components:
             $ref: "#/components/schemas/Problem"
     ShellDesktopOnly:
       description: Not the desktop app (desktopOnly), or no such item.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    ShellStartMenu:
+      description: The programs in the Start menu.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [programs]
+            properties:
+              programs:
+                type: array
+                items:
+                  type: string
+    ShellNoStartMenu:
+      description: Not the desktop app (desktopOnly), no Start menu (noStartMenu), or no such item.
       content:
         application/problem+json:
           schema:

@@ -18,6 +18,8 @@ func Properties([]string) error { return ErrUnsupported }
 
 func CanRunAsAdmin(string) bool { return false }
 
+func StartMenu() string { return "" }
+
 func RunAsAdmin(string) error { return ErrUnsupported }
 
 func Icon(string, int) ([]byte, string, error) { return nil, "", ErrUnsupported }

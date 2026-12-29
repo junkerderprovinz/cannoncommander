@@ -53,6 +53,7 @@ type computer struct {
 	asked       []elevate.Op
 	resandboxed int
 	decline     bool
+	startMenu   string
 }
 
 func (c *computer) system() system {
@@ -103,6 +104,7 @@ func (c *computer) system() system {
 			c.sandbox.Sandboxed = c.sandbox.Allowed && c.sandbox.Profiled
 			return nil
 		},
+		startMenu: func() string { return c.startMenu },
 		typeIcon: func(name string, dir bool, px int) ([]byte, string, error) {
 			return []byte("type of " + name), "image/png", nil
 		},

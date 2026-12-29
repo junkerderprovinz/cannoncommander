@@ -9,6 +9,7 @@ For a file:
 - **View**, **Edit**, **Open with** and **Open**
 - **Cut**, **Copy to the clipboard**, **Rename** and **Copy path**
 - **Share** and **Pack**, **Unpack** for an archive and, on Windows, **Create shortcut**
+- **Add to the Start menu** for a program on Windows. Once the program is there, the entry reads **Remove from the Start menu**
 - **Colour**, **Tags**, and **Rating** for songs and photos
 - **Delete**
 - **Show more options**

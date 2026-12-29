@@ -1,7 +1,7 @@
 // The computer's own context menu: Weitere Optionen anzeigen near the end of the app's menu, with only the properties
 // below it. It opens the whole system menu after a right click with Shift, and Shift+F10 opens that at once. On Linux
-// the actions of the other file managers stand in for it. Beside it live Als Administrator ausführen, the way to the
-// system's properties dialog and the system's icons.
+// the actions of the other file managers stand in for it. Beside it live Als Administrator ausführen, Ins Startmenü
+// aufnehmen, the way to the system's properties dialog and the system's icons.
 import { h } from 'vue';
 import { action } from '@/core/actions';
 import { addTo } from '@/core/extend';
@@ -16,7 +16,7 @@ import { t, tl } from '@/i18n';
 import { usePanels } from '@/stores/panels';
 import { reachSystemMenu } from './index';
 import PropsWell from './PropsWell.vue';
-import { actionsSub, canAsk, iconUrl, loadShell, runAsAdmin, selection, shell, systemMenu, warn } from './shell';
+import { actionsSub, canAsk, iconUrl, inStartMenu, loadShell, loadStartMenu, runAsAdmin, selection, shell, systemMenu, toggleStartMenu, warn } from './shell';
 
 // The selection of the row menu, or the folder itself for the menu of its empty space.
 const pathsFor = (kind: 'row' | 'list') => (kind === 'list' ? [usePanels().T().path] : selection());
@@ -30,10 +30,10 @@ function moreOptions(kind: 'row' | 'list', x: number, y: number, extended: boole
     : { ...row, run: () => systemMenu(paths, x, y, { extended, background: kind === 'list' }) };
 }
 
-// programFor is the program the selection names, when Windows offers to start it as administrator.
-function programFor(sel: Entry[], path: string): string | null {
+// programFor is the one file of these types the selection names.
+function programFor(types: string[], sel: Entry[], path: string): string | null {
   const one = sel.length === 1 ? sel[0]! : null;
-  if (!one || one.dir || one.up || inArchive(path) || !shell.runAs.includes('.' + ext(one.name))) return null;
+  if (!one || one.dir || one.up || inArchive(path) || !types.includes('.' + ext(one.name))) return null;
   return join(one.at || path, one.name);
 }
 
@@ -54,9 +54,18 @@ export default function setup() {
     return props < 0 ? [...items, '-', more] : [...items.slice(0, props), more, '-', ...items.slice(props)];
   });
   // An action of its own, so it can take a key like any other.
-  const here = () => { const F = usePanels(); return programFor(F.sel(), F.T().path); };
-  action('runAs', { label: tl('shellmenu.runAs'), g: 'IconShieldOn', when: () => !!here(), run: () => { const p = here(); if (p) void runAsAdmin(p); } });
-  addOpenMenuItems((sel, path) => (programFor(sel, path) ? ['runAs'] : []));
+  const here = (types: string[]) => { const F = usePanels(); return programFor(types, F.sel(), F.T().path); };
+  action('runAs', { label: tl('shellmenu.runAs'), g: 'IconShieldOn', when: () => !!here(shell.runAs), run: () => { const p = here(shell.runAs); if (p) void runAsAdmin(p); } });
+  addOpenMenuItems((sel, path) => (programFor(shell.runAs, sel, path) ? ['runAs'] : []));
+  action('startMenu', {
+    label: () => { const p = here(shell.startMenu); return t(p && inStartMenu(p) ? 'shellmenu.startRemove' : 'shellmenu.startAdd'); },
+    g: 'IconApp',
+    when: () => !!here(shell.startMenu),
+    run: () => { const p = here(shell.startMenu); if (p) void toggleStartMenu(p); },
+  });
+  addOpenMenuItems((sel, path) => (programFor(shell.startMenu, sel, path) ? ['startMenu'] : []));
+  // A program can leave the Start menu in Explorer, while this window is not in front.
+  addEventListener('focus', () => { loadStartMenu().catch(warn); });
   action('systemMenu', { label: tl('shellmenu.more'), g: 'IconMore', when: () => !!shell.menu, run: fromKeyboard });
   bindKey('Shift+F10', 'systemMenu');
   addTo('entryIcons', (k, folder, px) => iconUrl(k, folder, px, prefs.systemIcons === true));

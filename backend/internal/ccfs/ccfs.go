@@ -170,6 +170,22 @@ func (r *Resolver) Sources() []Source {
 	return out
 }
 
+// PathOf turns a path on disk into the path of the API, or "" when none of
+// the sources holds it.
+func (r *Resolver) PathOf(real string) string {
+	if !filepath.IsAbs(real) {
+		return ""
+	}
+	for _, s := range r.current().sources {
+		rel, err := filepath.Rel(s.Root, real)
+		if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) || filepath.IsAbs(rel) {
+			continue
+		}
+		return path.Join(s.Mount, filepath.ToSlash(rel))
+	}
+	return ""
+}
+
 // Clean checks an API path and returns its canonical form. Paths have to be
 // absolute and may not contain "..", a NUL byte or an empty archive part.
 // The root of an archive comes back as /a.zip::/.

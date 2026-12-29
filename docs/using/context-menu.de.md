@@ -9,6 +9,7 @@ Für eine Datei:
 - **Ansehen**, **Bearbeiten**, **Öffnen mit** und **Öffnen**
 - **Ausschneiden**, **Kopieren in die Ablage**, **Umbenennen** und **Pfad kopieren**
 - **Freigeben** und **Verpacken**, bei einem Archiv auch **Entpacken** und unter Windows **Verknüpfung erstellen**
+- **Ins Startmenü aufnehmen** bei einem Programm unter Windows. Steht das Programm schon dort, heißt der Eintrag **Aus dem Startmenü nehmen**
 - **Farbe**, **Schlagworte** und bei Liedern und Fotos **Bewertung**
 - **Löschen**
 - **Weitere Optionen anzeigen**

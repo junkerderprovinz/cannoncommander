@@ -5,6 +5,7 @@ import type { Item } from '@/api/client';
 import { host } from '@/core/host';
 import { closeMenu, menuState, toGlim } from '@/core/menu';
 import { prefs } from '@/core/prefs';
+import * as toasts from '@/core/toast';
 import { loadDesktopFeatures, loadFeatures } from '@/features';
 import { registerFileActions } from '@/files/actions';
 import { listMenu, rowMenu } from '@/files/menus';
@@ -17,6 +18,7 @@ const HERE = '/C/Users/jdp/Downloads';
 const item = (name: string, dir = false): Item => ({ name, dir, size: 1, time: 0, mode: '0664', owner: 'jdp', group: 'jdp' });
 const isRow = (e: GlimEntry): e is GlimItem => e !== '-' && !('head' in e);
 let posted: { url: string; body: Record<string, unknown> }[] = [];
+let put: { path: string; there: boolean }[] = [];
 
 const shown = () => toGlim(menuState.list ?? []).filter(isRow);
 
@@ -46,14 +48,19 @@ beforeEach(() => {
   F.T().path = HERE;
   useListing().lists.set(HERE, { path: HERE, items: [item('setup.exe'), item('Brief.txt'), item('Fotos', true)] });
   Object.assign(host, { desktop: true, os: 'windows' });
-  Object.assign(shell, { menu: 'native', properties: true, runAs: ['.exe', '.cmd'] });
+  Object.assign(shell, { menu: 'native', properties: true, runAs: ['.exe', '.cmd'], startMenu: ['.exe'], started: [] });
   delete prefs.menuHidden;
   delete prefs.menuWhen;
   delete prefs.menuOrder;
   posted = [];
+  put = [];
   closeMenu();
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     if (init?.method === 'POST') posted.push({ url, body: JSON.parse(String(init.body)) });
+    if (url.endsWith('/shell/startmenu')) {
+      if (init?.method === 'PUT') put.push(JSON.parse(String(init.body)));
+      return Response.json({ programs: put.at(-1)?.there ? [put.at(-1)!.path] : [] });
+    }
     return new Response(null, { status: url.includes('/openwith') ? 404 : 204 });
   }));
 });
@@ -94,6 +101,30 @@ describe('the row menu in the desktop app', () => {
     const labels = shiftRows('setup.exe');
     expect(labels.indexOf('Als Administrator ausführen')).toBe(labels.indexOf('Öffnen') + 1);
     expect(shiftRows('Brief.txt')).not.toContain('Als Administrator ausführen');
+  });
+
+  it('puts a program into the Start menu and takes it out again', async () => {
+    const toast = vi.spyOn(toasts, 'toast').mockImplementation(() => undefined as never);
+    const row = (label: string) => shown().find((r) => r.label === label)!;
+    const labels = rows('setup.exe');
+    expect(labels.indexOf('Ins Startmenü aufnehmen')).toBe(labels.indexOf('Öffnen') + 1);
+    expect(rows('Brief.txt').join()).not.toContain('Startmenü');
+    rows('setup.exe');
+    row('Ins Startmenü aufnehmen').onSelect!();
+    await vi.waitFor(() => expect(toast).toHaveBeenCalledWith(expect.stringMatching(/^setup ist jetzt im Startmenü\./)));
+
+    expect(rows('setup.exe')).toContain('Aus dem Startmenü nehmen');
+    row('Aus dem Startmenü nehmen').onSelect!();
+    await vi.waitFor(() => expect(toast).toHaveBeenCalledWith('setup ist nicht mehr im Startmenü.'));
+    expect(rows('setup.exe')).toContain('Ins Startmenü aufnehmen');
+    expect(put).toEqual([{ path: HERE + '/setup.exe', there: true }, { path: HERE + '/setup.exe', there: false }]);
+  });
+
+  it('notices when a program left the Start menu elsewhere', async () => {
+    shell.started = [HERE + '/setup.exe'];
+    expect(rows('setup.exe')).toContain('Aus dem Startmenü nehmen');
+    dispatchEvent(new Event('focus'));
+    await vi.waitFor(() => expect(shell.started).toEqual([]));
   });
 
   it('keeps the cloud rows for Shift', () => {

@@ -2,7 +2,7 @@
 
 // Package shellapi gives the desktop app's window what the computer's own
 // file manager offers for files: its context menu, its properties dialog,
-// starting a program as administrator, and its icons.
+// starting a program as administrator, the Start menu, and its icons.
 package shellapi
 
 import (
@@ -58,7 +58,10 @@ type system struct {
 	typeIcon      func(string, bool, int) ([]byte, string, error)
 	sandboxing    func() nativeshell.SandboxState
 	resandbox     func()
-	elevate       func(context.Context, []elevate.Op) error
+	// startMenu is the folder of the person's own entries in the Start menu,
+	// or "" on a computer without one.
+	startMenu func() string
+	elevate   func(context.Context, []elevate.Op) error
 }
 
 var native = system{
@@ -74,6 +77,7 @@ var native = system{
 	typeIcon:      nativeshell.TypeIcon,
 	sandboxing:    nativeshell.Sandboxing,
 	resandbox:     nativeshell.Resandbox,
+	startMenu:     nativeshell.StartMenu,
 	elevate:       elevated,
 }
 
@@ -130,6 +134,8 @@ func bind(r *v1.Router, h *handlers) {
 	r.Handle("POST /shell/actions", h.runAction)
 	r.Handle("POST /shell/properties", h.properties)
 	r.Handle("POST /shell/runas", h.runAs)
+	r.Handle("GET /shell/startmenu", h.startMenu)
+	r.Handle("PUT /shell/startmenu", h.setStartMenu)
 	r.Handle("GET /shell/icon", h.icon)
 	r.Handle("GET /shell/entries", h.entries)
 	r.Handle("PUT /shell/entries/hidden", h.hide)
@@ -148,6 +154,8 @@ type offersJSON struct {
 	Menu       string   `json:"menu"`
 	Properties bool     `json:"properties"`
 	RunAs      []string `json:"runAs"`
+	// StartMenu lists the types of programs that can go into the Start menu.
+	StartMenu []string `json:"startMenu"`
 	// Thumbnails says on Linux how the system's thumbnails come about.
 	Thumbnails *thumbsJSON `json:"thumbnails,omitempty"`
 }
@@ -179,7 +187,7 @@ func thumbsOf(s nativeshell.SandboxState) thumbsJSON {
 
 // offers is GET /shell.
 func (h *handlers) offers(w http.ResponseWriter, r *http.Request) error {
-	out := offersJSON{Menu: "actions", Properties: h.sys.hasProperties(), RunAs: []string{}}
+	out := offersJSON{Menu: "actions", Properties: h.sys.hasProperties(), RunAs: []string{}, StartMenu: []string{}}
 	if h.sys.nativeMenu() {
 		out.Menu = "native"
 	}
@@ -187,6 +195,9 @@ func (h *handlers) offers(w http.ResponseWriter, r *http.Request) error {
 		if h.sys.canRunAsAdmin("program" + ext) {
 			out.RunAs = append(out.RunAs, ext)
 		}
+	}
+	if h.sys.startMenu() != "" {
+		out.StartMenu = startable
 	}
 	if runtime.GOOS == "linux" {
 		t := thumbsOf(h.sys.sandboxing())

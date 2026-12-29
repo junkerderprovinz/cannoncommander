@@ -14,7 +14,7 @@ export type When = 'always' | 'shift' | 'never';
 // keeps its place and always shows.
 export const CATALOGUE: Record<MenuKind, string[][]> = {
   row: [
-    ['folderOpen', 'folderOther', 'folderTab', 'folderBookmark', 'driveRename', 'view', 'edit', 'editBuiltIn', 'openWith', 'launch', 'runAs'],
+    ['folderOpen', 'folderOther', 'folderTab', 'folderBookmark', 'driveRename', 'view', 'edit', 'editBuiltIn', 'openWith', 'launch', 'runAs', 'startMenu'],
     ['clipCut', 'clipCopy', 'copy', 'move', 'rename', 'copyPath', 'folderLink'],
     ['share', 'collect', 'download', 'pack', 'unpack', 'testArchive', 'checksum', 'diff', 'symlink', 'hardlink', 'createShortcut'],
     ['labelColour', 'labelTags', 'rating', 'cloudKeep', 'cloudFree', 'eject'],
@@ -51,6 +51,7 @@ const ROWS: Record<string, { label: () => string; g: string; desktop?: boolean }
   driveRename: { label: () => t('drives.rename'), g: 'IconPencil', desktop: true },
   openWith: { label: () => t('openwith.menu'), g: 'IconExternalLink', desktop: true },
   runAs: { label: () => t('shellmenu.runAs'), g: 'IconShieldOn', desktop: true },
+  startMenu: { label: () => t('shellmenu.startAdd'), g: 'IconApp', desktop: true },
   labelColour: { label: () => t('labels.colour'), g: 'IconTabLook' },
   labelTags: { label: () => t('labels.tags'), g: 'IconHash' },
   rating: { label: () => t('rating.menu'), g: 'IconStar' },
