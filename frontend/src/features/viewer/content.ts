@@ -75,11 +75,11 @@ export interface ImageInfo { format?: string; label?: string; boot?: string; use
 export interface Stat { path: string; size: number; mtime: string; image?: ImageInfo }
 export const fsStat = async (path: string) => (await call<Stat>('/fs/stat' + q({ path }))).body!;
 
-export async function saveText(path: string, text: string, how: { encoding?: string; eol?: string; etag?: string }) {
+export async function saveText(path: string, text: string, how: { encoding?: string; eol?: string; etag?: string; elevate?: true }) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (how.etag) headers['If-Match'] = how.etag;
   const r = await call<{ size: number; mtime: string }>('/fs/file' + q({ path }), {
-    method: 'PUT', headers, body: JSON.stringify({ text, encoding: how.encoding, eol: how.eol }),
+    method: 'PUT', headers, body: JSON.stringify({ text, encoding: how.encoding, eol: how.eol, elevate: how.elevate }),
   });
   forgetText(path);
   return { ...r.body, etag: r.etag };

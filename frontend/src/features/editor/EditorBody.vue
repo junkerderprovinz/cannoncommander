@@ -210,7 +210,7 @@ async function save(d = cur.value): Promise<boolean> {
   if (d.readOnly) return toast(t('editor.readOnlyTip'), 'warn'), false;
   const now = s.doc.toString();
   try {
-    await writeDoc(d, now);
+    if (!(await writeDoc(d, now))) return false;
     savedTexts.set(d.id, s.doc);
     refreshDirty(d);
     toast(t('editor.saved', { name: d.name }));

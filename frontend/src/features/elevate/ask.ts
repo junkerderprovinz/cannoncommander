@@ -1,5 +1,5 @@
-// The question for administrator rights, and the changes that answer at once instead of running as a job: renaming
-// and creating. A system that refuses them asks here, and they go again with the rights.
+// The question for administrator rights, and the changes that answer at once instead of running as a job: renaming,
+// creating and saving from the editor. A system that refuses them asks here, and they go again with the rights.
 import { ApiError } from '@/api/client';
 import { host } from '@/core/host';
 import { toast } from '@/core/toast';
@@ -36,7 +36,7 @@ export async function elevated<T>(where: string, change: (elevate: true) => Prom
 
 // orElevated makes a change, and with administrator rights if the system refuses it and the person agrees. It answers
 // null when nothing changed and the person knows why.
-export async function orElevated<T>(kind: 'rename' | 'create', what: string, where: string, change: (elevate?: true) => Promise<T>): Promise<T | null> {
+export async function orElevated<T>(kind: 'rename' | 'create' | 'save', what: string, where: string, change: (elevate?: true) => Promise<T>): Promise<T | null> {
   try {
     return await change();
   } catch (e) {

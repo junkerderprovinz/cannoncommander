@@ -8,7 +8,8 @@
     "restore": "Um {what} wiederherzustellen, brauchst du Administratorrechte.",
     "undo": "Um {what} zurückzunehmen, brauchst du Administratorrechte.",
     "rename": "Um {what} umzubenennen, brauchst du Administratorrechte.",
-    "create": "Um {what} hier anzulegen, brauchst du Administratorrechte."
+    "create": "Um {what} hier anzulegen, brauchst du Administratorrechte.",
+    "save": "Um {what} zu speichern, brauchst du Administratorrechte."
   },
   "howWindows": "Mit Fortsetzen fragt Windows nach deiner Erlaubnis, danach macht CannonCommander weiter.",
   "howLinux": "Mit Fortsetzen fragt das System nach deinem Passwort, danach macht CannonCommander weiter.",

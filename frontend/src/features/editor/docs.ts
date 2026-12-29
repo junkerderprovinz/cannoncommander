@@ -2,6 +2,7 @@
 // converts it, and whether it has changed since.
 import { ApiError, call } from '@/api/client';
 import { host } from '@/core/host';
+import { orElevated } from '@/features/elevate/ask';
 import { saveText } from '@/features/viewer/content';
 import { joinPath } from '@/features/viewer/kinds';
 
@@ -86,8 +87,10 @@ export function makeDoc(name: string, folder: string, r: Read): Doc {
 export const newFile = (): Read => ({ text: '', encoding: 'utf-8', eol: eolOf(''), readOnly: false, cut: false });
 
 // Writes the text as the tab says, and only over the file as it was read, so a change made elsewhere meanwhile is
-// never lost unseen.
-export async function writeDoc(d: Doc, text: string) {
-  const got = await saveText(d.path, text, { encoding: d.encoding, eol: d.eol, etag: d.etag });
+// never lost unseen. It answers false when the file needs administrator rights and the person does not give them.
+export async function writeDoc(d: Doc, text: string): Promise<boolean> {
+  const got = await orElevated('save', d.name, d.name, (elevate) => saveText(d.path, text, { encoding: d.encoding, eol: d.eol, etag: d.etag, elevate }));
+  if (!got) return false;
   Object.assign(d, { etag: got.etag, saved: text, savedEncoding: d.encoding, savedEol: d.eol, dirty: false });
+  return true;
 }

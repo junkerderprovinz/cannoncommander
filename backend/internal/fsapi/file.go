@@ -17,6 +17,7 @@ import (
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/fileops"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/fschange"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/jobs"
 )
 
 // editMax is the largest file the editor opens. Past that a browser editor
@@ -53,6 +54,8 @@ type saveRequest struct {
 	Encoding string `json:"encoding"`
 	// EOL rewrites every line break, because the editor works with \n.
 	EOL string `json:"eol"`
+	// Elevate saves with administrator rights.
+	Elevate bool `json:"elevate"`
 }
 
 // contentTag follows the bytes, not the time. A tool that keeps the mtime
@@ -176,7 +179,15 @@ func (h handlers) filePut(w http.ResponseWriter, r *http.Request) error {
 	if len(data) > editMax {
 		return v1.Coded(http.StatusRequestEntityTooLarge, "tooBigToEdit", "this text is too big for the editor")
 	}
-	if err = writeFile(h.fs, loc.Real, data, info); err != nil {
+	switch {
+	case !req.Elevate:
+		err = writeFile(h.fs, loc.Real, data, info)
+	case exists:
+		err = jobs.SaveAsAdmin(r.Context(), loc.Real, data)
+	default:
+		err = jobs.PlaceAsAdmin(r.Context(), loc.Real, func(file string) error { return os.WriteFile(file, data, 0o666) })
+	}
+	if err != nil {
 		return err
 	}
 	saved, err := os.Stat(loc.Real)

@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"testing"
+
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/plainpath"
 )
 
 func file(t *testing.T, p, body string) {
@@ -42,6 +44,8 @@ func TestOnlyPlainAbsolutePathsPass(t *testing.T) {
 		{Kind: Copy, From: filepath.Join(dir, "a"), To: filepath.Join(dir, "a", "b")},
 		{Kind: Mkdir, From: filepath.Join(dir, "a")},
 		{Kind: Delete, From: filepath.Join(dir, "a\x00b")},
+		{Kind: Write, To: filepath.Join(dir, "a")},
+		{Kind: Write, From: filepath.Join(dir, "a"), To: filepath.Join(dir, "b"), Replace: true},
 	}
 	if runtime.GOOS == "windows" {
 		bad = append(bad, Op{Kind: Delete, From: `\\server\share\a`}, Op{Kind: Delete, From: `\\?\C:\a`}, Op{Kind: Delete, From: `\\.\PhysicalDrive0`})
@@ -55,6 +59,7 @@ func TestOnlyPlainAbsolutePathsPass(t *testing.T) {
 		{Kind: Delete, From: filepath.Join(dir, "a")},
 		{Kind: Copy, From: filepath.Join(dir, "a"), To: filepath.Join(dir, "b")},
 		{Kind: Mkdir, To: filepath.Join(dir, "neu")},
+		{Kind: Write, From: filepath.Join(dir, "a"), To: filepath.Join(dir, "b")},
 	}
 	for _, op := range good {
 		if err := op.check(); err != nil {
@@ -359,5 +364,56 @@ func TestAMoveChangesOnlyTheCaseOfAName(t *testing.T) {
 	entries, err := os.ReadDir(dir)
 	if err != nil || len(entries) != 1 || entries[0].Name() != "brief.TXT" {
 		t.Fatalf("%v, %v", entries, err)
+	}
+}
+
+func TestWriteChangesTheTextAndLeavesTheFile(t *testing.T) {
+	dir := t.TempDir()
+	from, to := filepath.Join(dir, "neu.txt"), filepath.Join(dir, "hosts")
+	file(t, to, "a long text that was there before")
+	if err := os.Chmod(to, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.Stat(to)
+	if err != nil {
+		t.Fatal(err)
+	}
+	file(t, from, "short")
+	if err := apply(Op{Kind: Write, From: from, To: to}); err != nil {
+		t.Fatal(err)
+	}
+	after, err := os.Stat(to)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if read(t, to) != "short" || !os.SameFile(before, after) || before.Mode() != after.Mode() {
+		t.Fatalf("%q, %v after %v", read(t, to), after.Mode(), before.Mode())
+	}
+}
+
+func TestWriteNeedsAFileToWriteInto(t *testing.T) {
+	dir := t.TempDir()
+	file(t, filepath.Join(dir, "neu.txt"), "neu")
+	file(t, filepath.Join(dir, "b", "x.txt"), "x")
+	if err := apply(Op{Kind: Write, From: filepath.Join(dir, "neu.txt"), To: filepath.Join(dir, "fehlt")}); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("missing file: %v", err)
+	}
+	if err := apply(Op{Kind: Write, From: filepath.Join(dir, "neu.txt"), To: filepath.Join(dir, "b")}); err == nil {
+		t.Error("wrote into a folder")
+	}
+}
+
+func TestWriteNeverGoesThroughALink(t *testing.T) {
+	dir := t.TempDir()
+	file(t, filepath.Join(dir, "neu.txt"), "neu")
+	file(t, filepath.Join(dir, "victim.txt"), "victim")
+	if err := os.Symlink(filepath.Join(dir, "victim.txt"), filepath.Join(dir, "a.txt")); err != nil {
+		t.Skip("no right to make symlinks here")
+	}
+	if err := apply(Op{Kind: Write, From: filepath.Join(dir, "neu.txt"), To: filepath.Join(dir, "a.txt")}); !errors.Is(err, plainpath.ErrLink) {
+		t.Fatalf("got %v", err)
+	}
+	if read(t, filepath.Join(dir, "victim.txt")) != "victim" {
+		t.Fatal("wrote through the link")
 	}
 }

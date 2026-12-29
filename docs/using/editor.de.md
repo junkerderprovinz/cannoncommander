@@ -38,3 +38,5 @@ Ganz unten: Zeile und Spalte, die Einrückung, die Zeilenenden, die Kodierung un
 ## Wenn jemand anderes die Datei geändert hat {#conflict}
 
 Hat sich die Datei auf dem Server geändert, während du sie bearbeitet hast, überschreibt CannonCommander sie nicht. Deine Fassung bleibt im Editor. Kopier also, was du brauchst, und lade die Datei neu, bevor du speicherst.
+
+Brauchst du für eine Datei Administratorrechte, etwa für die Datei `hosts` von Windows, fragt die Desktop-App beim Speichern danach. Besitzer und Rechte der Datei bleiben dabei, wie sie waren.

@@ -32,6 +32,9 @@ const (
 	// administrator rights; on Linux root has no trash of the person.
 	Recycle = "recycle"
 	Mkdir   = "mkdir"
+	// Write gives the file at To the content of From and leaves it its owner
+	// and its rights, which a new file in its place would not have.
+	Write = "write"
 	// AllowUserNamespaces puts in place the AppArmor profile that lets this
 	// program make user namespaces, and DisallowUserNamespaces removes it.
 	// Both take no paths and only exist on Linux.
@@ -59,7 +62,7 @@ type Op struct {
 func (o Op) check() error {
 	var need, none []string
 	switch o.Kind {
-	case Copy, Move:
+	case Copy, Move, Write:
 		need = []string{o.From, o.To}
 	case Delete, Recycle:
 		need, none = []string{o.From}, []string{o.To}
@@ -84,6 +87,9 @@ func (o Op) check() error {
 		}
 	}
 	if (o.Kind == Copy || o.Kind == Move) && within(o.To, o.From) && !o.changesCase() {
+		return ErrBadOp
+	}
+	if o.Kind == Write && o.Replace {
 		return ErrBadOp
 	}
 	if len(o.Skip) > 0 && o.Kind != Copy && o.Kind != Move || o.Parents && o.Kind != Copy && o.Kind != Move {
@@ -130,8 +136,8 @@ var recycle func(path string) error
 // and whoever runs the app could have put a link into them since, so right
 // before the work every part of both paths is checked, and the work itself
 // goes through folder handles opened one level at a time, which no link
-// leads out of. A merge never goes into a link at the target, and a file is
-// made anew rather than written through whatever was there.
+// leads out of. A merge never goes into a link at the target, and a copy makes
+// a file anew rather than writing through whatever was there.
 func apply(o Op) error {
 	if err := o.check(); err != nil {
 		return err
@@ -182,6 +188,9 @@ func apply(o Op) error {
 	}
 	defer dst.Close()
 	from, to := filepath.Base(o.From), filepath.Base(o.To)
+	if o.Kind == Write {
+		return writeInto(src, from, dst, to)
+	}
 	info, err := src.Lstat(from)
 	if err != nil {
 		return err
@@ -362,6 +371,50 @@ func copyFile(src *os.Root, from string, dst *os.Root, to string, info fs.FileIn
 		return err
 	}
 	return dst.Chtimes(to, info.ModTime(), info.ModTime())
+}
+
+// writeInto puts the content of from into the file at to. If that fails half
+// way, on a full disk say, the old content goes back.
+func writeInto(src *os.Root, from string, dst *os.Root, to string) error {
+	data, err := src.ReadFile(from)
+	if err != nil {
+		return err
+	}
+	info, err := dst.Lstat(to)
+	if err != nil {
+		return err
+	}
+	if link(dst, to, info) {
+		return &fs.PathError{Op: Write, Path: to, Err: plainpath.ErrLink}
+	}
+	f, err := dst.OpenFile(to, os.O_RDWR|noFollow, 0)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	if open, err := f.Stat(); err != nil {
+		return err
+	} else if !os.SameFile(info, open) || !open.Mode().IsRegular() {
+		return &fs.PathError{Op: Write, Path: to, Err: errors.ErrUnsupported}
+	}
+	old, err := io.ReadAll(f)
+	if err != nil {
+		return err
+	}
+	if err := overwrite(f, data); err != nil {
+		return errors.Join(err, overwrite(f, old))
+	}
+	return nil
+}
+
+func overwrite(f *os.File, data []byte) error {
+	if _, err := f.WriteAt(data, 0); err != nil {
+		return err
+	}
+	if err := f.Truncate(int64(len(data))); err != nil {
+		return err
+	}
+	return f.Sync()
 }
 
 // removeTree removes what a move took along: all of name but what skip

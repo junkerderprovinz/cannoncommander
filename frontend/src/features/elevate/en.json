@@ -8,7 +8,8 @@
     "restore": "You need administrator rights to restore {what}.",
     "undo": "You need administrator rights to take {what} back.",
     "rename": "You need administrator rights to rename {what}.",
-    "create": "You need administrator rights to create {what} here."
+    "create": "You need administrator rights to create {what} here.",
+    "save": "You need administrator rights to save {what}."
   },
   "howWindows": "Continue asks Windows for your permission, and then CannonCommander carries on.",
   "howLinux": "Continue asks the system for your password, and then CannonCommander carries on.",

@@ -635,6 +635,9 @@ paths:
                   type: string
                   enum: [lf, crlf, cr]
                   description: Rewrites every line break. Missing keeps them as sent.
+                elevate:
+                  type: boolean
+                  description: Save with administrator rights, after the system refused it. The new text goes into the file that is there, which keeps its owner and its rights. Only the desktop app does, elsewhere the answer is 409 notElevatable.
       responses:
         "200":
           description: Saved.
@@ -659,7 +662,7 @@ paths:
         "403":
           $ref: "#/components/responses/Forbidden"
         "409":
-          description: The folder for a new file is missing.
+          description: The folder for a new file is missing (noFolderForFile), or administrator rights were asked for where there are none to give (notElevatable).
           content:
             application/problem+json:
               schema:

@@ -38,3 +38,5 @@ At the bottom: line and column, the indentation, the line endings, the encoding 
 ## When someone else changed the file {#conflict}
 
 If the file changed on the server while you edited it, CannonCommander does not overwrite it. Your version stays in the editor, so copy what you need and reload the file before you save.
+
+If a file needs administrator rights, such as the `hosts` file of Windows, the desktop app asks for them when you save. The file keeps its owner and its permissions.
