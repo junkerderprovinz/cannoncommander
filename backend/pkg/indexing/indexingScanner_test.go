@@ -42,14 +42,17 @@ func TestCheckFolderModtime_unchangedPreservesHasPreviewAndHidden(t *testing.T) 
 	}
 
 	folderPath := "/photos/"
-	now := time.Now()
+	info, err := os.Stat(photosDir)
+	if err != nil {
+		t.Fatal(err)
+	}
 	stored := &iteminfo.FileInfo{
 		Path: folderPath,
 		ItemInfo: iteminfo.ItemInfo{
 			Name:       "photos",
 			Type:       "directory",
 			Size:       42,
-			ModTime:    now.Add(-time.Hour),
+			ModTime:    info.ModTime(),
 			Hidden:     true,
 			HasPreview: true,
 		},
@@ -207,6 +210,55 @@ func TestAQuickScanReadsAFolderThatChangedWhileTheLastScanRan(t *testing.T) {
 	}
 	if got, err := idx.db.GetItem(idx.Name, "/cloud/d/S01E01/episode.mkv"); err != nil || got == nil {
 		t.Errorf("file written during the previous scan: %+v, %v", got, err)
+	}
+}
+
+func TestAQuickScanReadsAFolderWhoseTimeDiffersFromTheIndex(t *testing.T) {
+	idx, s := quickScanIndex(t, "d")
+	if err := s.runQuickScanChild(); err != nil {
+		t.Fatal(err)
+	}
+
+	// A change the last scan missed: d is newer than its row, yet older
+	// than the start of that scan.
+	put(t, idx.Path, "cloud/d/S01E01/episode.mkv")
+	missed := s.lastScanned.Add(-30 * time.Minute)
+	for _, dir := range []string{"cloud/d/S01E01", "cloud/d"} {
+		if err := os.Chtimes(filepath.Join(idx.Path, dir), missed, missed); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	for range 2 {
+		if err := s.runQuickScanChild(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got, err := idx.db.GetItem(idx.Name, "/cloud/d/S01E01/episode.mkv"); err != nil || got == nil {
+		t.Errorf("file in a folder newer than its row: %+v, %v", got, err)
+	}
+}
+
+func TestReadingAFolderLeavesTheTimeOfTheFoldersInside(t *testing.T) {
+	idx, s := quickScanIndex(t, "d/S01")
+	if err := s.runQuickScanChild(); err != nil {
+		t.Fatal(err)
+	}
+
+	put(t, idx.Path, "cloud/d/S01/episode.mkv")
+	missed := s.lastScanned.Add(-30 * time.Minute)
+	if err := os.Chtimes(filepath.Join(idx.Path, "cloud/d/S01"), missed, missed); err != nil {
+		t.Fatal(err)
+	}
+	if err := idx.RefreshDirectory("/cloud/d/", false); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := s.runQuickScanChild(); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := idx.db.GetItem(idx.Name, "/cloud/d/S01/episode.mkv"); err != nil || got == nil {
+		t.Errorf("file in a folder only its parent was read for: %+v, %v", got, err)
 	}
 }
 

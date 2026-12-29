@@ -638,8 +638,9 @@ func (idx *Index) takeUnread(folderPath string) bool {
 	return idx.folderSizes.takeUnread(folderPath)
 }
 
-// checkFolderModtime checks if a folder's modtime changed since last scan
-// Returns (changed, error) where changed=true if modtime is after lastScanned, false otherwise
+// checkFolderModtime reads the folder at folderPath again when its modtime is
+// newer than the last scan or differs from its index row, and reports whether
+// it did.
 func (s *Scanner) checkFolderModtime(folderPath string) (bool, error) {
 	if s.idx.stopping() {
 		return false, errScanStopped
@@ -660,9 +661,11 @@ func (s *Scanner) checkFolderModtime(folderPath string) (bool, error) {
 		return false, err
 	}
 
-	// Compare folder modtime against when the last scan started
-	// If modtime is after last scan, the folder has been modified
-	modtimeChanged := info.ModTime().After(s.lastScanned) || s.idx.takeUnread(folderPath)
+	// A row holds the time its folder had when it was read, in whole seconds.
+	existing, indexed := s.idx.GetReducedMetadata(folderPath, true)
+	moved := indexed && existing.ModTime.Unix() != info.ModTime().Unix()
+	unread := s.idx.takeUnread(folderPath)
+	modtimeChanged := moved || unread || info.ModTime().After(s.lastScanned)
 
 	if modtimeChanged {
 		// Modtime changed - read directory contents and update database
@@ -720,7 +723,7 @@ func (s *Scanner) checkFolderModtime(folderPath string) (bool, error) {
 	}
 	hasPreview := false
 	hidden := IsHidden(realPath)
-	if existing, ok := s.idx.GetReducedMetadata(folderPath, true); ok && existing != nil {
+	if indexed {
 		hasPreview = existing.HasPreview
 		hidden = existing.Hidden
 	}

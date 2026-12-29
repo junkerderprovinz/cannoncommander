@@ -330,6 +330,7 @@ func (db *IndexDB) InsertItem(source, path string, info *iteminfo.FileInfo) erro
 		info.HasPreview,
 		time.Now().Unix(),
 		inode(info.Unix), nlink(info.Unix), uid(info.Unix), gid(info.Unix), mode(info.Unix),
+		info.Listed,
 	)
 	if err != nil {
 		if !sqlitebusy.IsBusyOrLocked(err) {
@@ -431,6 +432,7 @@ func (db *IndexDB) attemptBulkInsert(source string, items []*iteminfo.FileInfo) 
 			info.HasPreview,
 			nowUnix,
 			inode(info.Unix), nlink(info.Unix), uid(info.Unix), gid(info.Unix), mode(info.Unix),
+			info.Listed,
 		)
 		if err != nil {
 			if sqlitebusy.IsBusyOrLocked(err) {

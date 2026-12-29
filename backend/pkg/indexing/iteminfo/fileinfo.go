@@ -48,6 +48,9 @@ type FileInfo struct {
 	Path    string             `json:"path,omitempty"`    // path scoped to the associated index
 	// IsDir is the index DB is_dir column; Type alone can disagree (legacy or malformed rows).
 	IsDir bool `json:"-"`
+	// Listed marks a folder seen in the listing of its parent. Its row keeps
+	// the time it was last read at.
+	Listed bool `json:"-"`
 }
 
 // MediaMetadata contains metadata extracted from audio and video files

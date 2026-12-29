@@ -29,6 +29,7 @@ func (idx *Index) UpdateMetadata(info *iteminfo.FileInfo, scanner *Scanner, pers
 			folderItem := &iteminfo.FileInfo{
 				ItemInfo: *folder,
 				Path:     folderPath,
+				Listed:   true,
 			}
 			items = append(items, folderItem)
 		}
