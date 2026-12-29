@@ -38,6 +38,28 @@ describe('the buttons beside the path', () => {
   });
 });
 
+describe('the wheel over the files', () => {
+  async function turn(view: string, wheel: WheelEventInit) {
+    const F = usePanels();
+    F.setView(F.T(0), view);
+    const app = await mountPanel();
+    const list = document.querySelector<HTMLElement>('.list')!;
+    list.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, ...wheel }));
+    const left = list.scrollLeft;
+    app.unmount();
+    return left;
+  }
+
+  it('moves the list view sideways, the way its columns run', async () => {
+    expect(await turn('list', { deltaY: 120 })).toBe(120);
+  });
+
+  it('leaves a sideways wheel and the other views to the browser', async () => {
+    expect(await turn('list', { deltaX: 40, deltaY: 3 })).toBe(0);
+    expect(await turn('details', { deltaY: 120 })).toBe(0);
+  });
+});
+
 describe('the tabs of a panel', () => {
   // jsdom lays nothing out, so each tab is 80px wide and starts 90px after the one before it.
   const inBar = (el: HTMLElement) => !!el.parentElement?.matches('.ptabs');

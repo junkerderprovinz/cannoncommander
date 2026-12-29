@@ -18,6 +18,8 @@ Wähl **Ansicht > Darstellung** und eine der neun Ansichten, schalte mit ++ctrl+
 | Galerie | Quadratische Bilder ohne Namen, dicht gepackt |
 | Laufwerke | Platten und Pools mit ihrem Füllstand |
 
+In der Ansicht Liste ist eine Spalte so breit wie ihr längster Name, und das Mausrad scrollt seitwärts.
+
 ++ctrl++ und das Mausrad über der Liste zoomen von kompakten Zeilen über immer größere Kacheln bis zur Galerie.
 
 Große Kacheln in einem breiten Fenster (++ctrl+1++):

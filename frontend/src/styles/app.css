@@ -309,9 +309,9 @@ button.psep:hover { background: var(--hover); color: var(--stone-text); }
 .list.view-compact { --row-h: 1.6rem; }
 .view-compact .cell, .view-compact .name .t { font-size: 12px; }
 .view-compact .glyph > svg { width: .9rem; height: .9rem; }
-/* Explorer's list: names only, running down and then into the next column. */
-.list.view-list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, var(--row-h)); grid-auto-columns: minmax(12rem, 16rem); column-gap: .75rem; align-content: start; justify-content: start; overflow-x: auto; overflow-y: hidden; }
-.view-list .row.fitem { display: flex; align-items: center; min-width: 0; }
+/* Explorer's list: names only, running down and then into the next column, each as wide as its longest name. */
+.list.view-list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, var(--row-h)); grid-auto-columns: max-content; container-type: inline-size; column-gap: .75rem; align-content: start; justify-content: start; overflow-x: auto; overflow-y: hidden; }
+.view-list .row.fitem { display: flex; align-items: center; min-width: min(12rem, 100cqi); max-width: 100cqi; }
 .list.view-large { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
 .view-large .row .thumb svg { width: 3.4rem; height: 3.4rem; }
 .list.view-gallery { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .35rem; }

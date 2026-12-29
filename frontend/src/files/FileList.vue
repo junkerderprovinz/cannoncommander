@@ -168,7 +168,13 @@ const zoom = wheelZoom(() => ({ view: v.value, tile: tile.value }), (z: Zoom) =>
   if (swap && moving() && ms) nextTick(() => el.value?.animate([{ opacity: 0.35, offset: 0 }], { duration: ms, easing: 'ease-out' }));
 });
 function onWheel(e: WheelEvent) {
-  if (!el.value || !(e.ctrlKey || e.metaKey)) return;
+  const l = el.value;
+  if (!l) return;
+  if (!(e.ctrlKey || e.metaKey)) {
+    // The columns of the list view run sideways, so the wheel follows them.
+    if (v.value === 'list' && !e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) l.scrollLeft += getComputedStyle(l).direction === 'rtl' ? -e.deltaY : e.deltaY;
+    return;
+  }
   const a = anchorOf(e);
   if (!zoom(e)) return;
   e.preventDefault();

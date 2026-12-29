@@ -18,6 +18,8 @@ Choose **View > Layout** and one of the nine views, press ++ctrl+shift+v++ to st
 | Gallery | Square pictures without names, packed close |
 | Drives | Disks and pools with their fill level |
 
+In the list view, a column is as wide as its longest name, and the mouse wheel scrolls sideways.
+
 ++ctrl++ and the mouse wheel over the list zoom from compact rows through ever larger tiles to the gallery.
 
 Large tiles in one wide panel (++ctrl+1++):

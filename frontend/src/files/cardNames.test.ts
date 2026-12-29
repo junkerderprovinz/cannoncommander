@@ -13,3 +13,10 @@ describe('a name on a tile', () => {
     expect(name).toMatch(/overflow-wrap: anywhere/);
   });
 });
+
+describe('a name in the list view', () => {
+  it('sets the width of its column, up to the width of the panel', () => {
+    expect(body('.list.view-list')).toMatch(/grid-auto-columns: max-content;.*container-type: inline-size/);
+    expect(body('.view-list .row.fitem')).toMatch(/min-width: min\(12rem, 100cqi\); max-width: 100cqi/);
+  });
+});
