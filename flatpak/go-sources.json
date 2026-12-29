@@ -1093,17 +1093,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.5.mod",
+        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.6.mod",
         "sha256": "752eca46b54138dbeaee59d6c55f968db4f870f839cddfa1020cabf1f020ac4a",
         "dest": "gomod/modernc.org/libc/@v",
-        "dest-filename": "v1.83.5.mod"
+        "dest-filename": "v1.83.6.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.5.zip",
-        "sha256": "f28e4a8d3dfe7121628f1486a2996783fc4677308583ea6e4ac0a815819971a6",
+        "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.6.zip",
+        "sha256": "625a89a7e55425e7c19adf7cbbe602b584c0017a8694b649127d8ed6885823b2",
         "dest": "gomod/modernc.org/libc/@v",
-        "dest-filename": "v1.83.5.zip"
+        "dest-filename": "v1.83.6.zip"
     },
     {
         "type": "file",
