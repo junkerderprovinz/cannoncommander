@@ -1,5 +1,5 @@
 site_name: CannonCommander
-site_description: A two-pane file manager for Unraid and other servers in the browser, and a desktop app for Windows, macOS and Linux.
+site_description: A two-pane file manager for your server in the browser, and for your desk as an app.
 site_url: https://junkerderprovinz.github.io/cannoncommander/
 site_author: Junker der Provinz
 
@@ -77,7 +77,7 @@ plugins:
           default: true
         - locale: de
           name: Deutsch
-          site_description: Ein Dateimanager mit zwei Fenstern für Unraid und andere Server im Browser, und als App für Windows, macOS und Linux.
+          site_description: Ein Dateimanager mit zwei Fenstern, für den Server im Browser und für den Rechner als App.
           nav_translations:
             Getting started: Loslegen
             Using it: Bedienung

@@ -114,7 +114,7 @@ type cliRoot struct {
 }
 
 func (versionCmd) Run() error {
-	fmt.Printf(`CannonCommander, a two-panel file manager for Unraid
+	fmt.Printf(`CannonCommander, a two-panel file manager
 	Version 	 : %v
 	Commit 		 : %v
 	Link 		 : %v
@@ -179,7 +179,7 @@ func runCLI() (keepGoing bool, dbExists bool) {
 
 	parser, err := kong.New(&rootCLI,
 		kong.Name("cannoncommander"),
-		kong.Description("CannonCommander, a two-panel file manager for Unraid"),
+		kong.Description("CannonCommander, a two-panel file manager"),
 		kong.Bind(&rootCLI.Globals),
 	)
 	if err != nil {

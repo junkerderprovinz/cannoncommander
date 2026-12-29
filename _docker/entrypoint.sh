@@ -116,7 +116,7 @@ done
 if kill -0 "$pid" 2>/dev/null; then
   version="$(/app/cannoncommander version | sed -n 's/^[[:space:]]*Version[[:space:]]*:[[:space:]]*//p')"
   version="${version:-dev}"
-  /app/print-banner.sh "CannonCommander $version" "two-pane file manager for Unraid"
+  /app/print-banner.sh "CannonCommander $version" "two-pane file manager"
   printf '  \033[0;32m✓ CANNONCOMMANDER %s IS READY\033[0m - Open the WebUI now (port 80)\n\n' "$version"
 fi
 

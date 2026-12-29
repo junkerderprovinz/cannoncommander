@@ -1,4 +1,4 @@
-# CannonCommander: a two-pane file manager for Unraid in the browser
+# CannonCommander: a two-pane file manager in the browser
 #
 # GitHub:  https://github.com/junkerderprovinz/cannoncommander
 # Image:   ghcr.io/junkerderprovinz/cannoncommander
@@ -37,7 +37,7 @@ RUN npm run build:docker
 
 FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 LABEL org.opencontainers.image.title="cannoncommander" \
-      org.opencontainers.image.description="A two-pane file manager for Unraid in the browser." \
+      org.opencontainers.image.description="A two-pane file manager in your browser." \
       org.opencontainers.image.source="https://github.com/junkerderprovinz/cannoncommander" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
 COPY --from=ffmpeg [ "/ffmpeg", "/ffprobe", "/usr/local/bin/" ]

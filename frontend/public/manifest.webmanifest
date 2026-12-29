@@ -1,7 +1,7 @@
 {
   "name": "CannonCommander",
   "short_name": "Cannon",
-  "description": "Dateimanager für deinen Unraid-Server, mit zwei Fenstern wie Krusader",
+  "description": "Dateimanager mit zwei Fenstern wie Krusader",
   "lang": "de",
   "id": "./",
   "start_url": "./",
