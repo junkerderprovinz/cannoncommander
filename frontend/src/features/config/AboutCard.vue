@@ -27,7 +27,6 @@ watch(open, async (now) => {
 onUnmounted(() => document.removeEventListener('keydown', onKey));
 
 const coffeeArt = () => h(BrandMark, { svg: COFFEE_BUTTON_SVG });
-const appeal = () => c('info.appeal');
 
 // The desktop window opens no popups on macOS and Linux, and PayPal's login lives in one.
 const paypalOutside = computed(() => host.desktop && host.os !== 'windows');
@@ -40,12 +39,7 @@ const preset = ref<string | null>('25');
 const typed = ref('');
 const typedValid = computed(() => parseAmount(typed.value) !== null);
 const status = ref<'idle' | 'done' | 'failed'>('idle');
-watch(typed, () => { if (typedValid.value) preset.value = null; });
-function pickPreset(amount: string) {
-  preset.value = amount;
-  typed.value = '';
-}
-const amount = () => (typedValid.value ? parseAmount(typed.value) : preset.value);
+const amount = () => preset.value ?? parseAmount(typed.value);
 const buttonsRef = usePaypalButtons(() => ({
   config: PAYPAL,
   frequency: frequency.value,
@@ -79,27 +73,26 @@ function pick(next: CryptoCoin, on: CryptoNetwork) {
       v-if="open === 'coffee'"
       ref="dialog"
       :widget-url="COFFEE_WIDGET"
-      :text="{ title: 'Buy Me a Coffee', appeal: appeal(), intro: c('info.coffeeIntro'), closeLabel: t('core.close') }"
+      :text="{ title: 'Buy Me a Coffee', closeLabel: t('core.close') }"
       @close="close"
     />
     <PaypalDialog
       v-else-if="open === 'paypal'"
       ref="dialog"
       v-model:frequency="frequency"
+      v-model:preset="preset"
       v-model:typed="typed"
       :text="{
-        title: 'PayPal', appeal: appeal(), intro: c('info.paypalIntro'), frequencyLabel: c('info.often'),
+        title: 'PayPal', frequencyLabel: c('info.often'),
         frequencies: { once: c('info.once'), month: c('info.monthly'), year: c('info.yearly') },
         amountLabel: c('info.amount'), otherAmount: c('info.otherAmount'), loading: c('info.paypalLoading'),
         thanks: c('info.paypalThanks'), failed: c('info.paypalFailed'), closeLabel: t('core.close'),
       }"
       :amounts="PAYPAL_AMOUNTS"
       currency-symbol="€"
-      :preset="preset"
       :typed-valid="typedValid"
       :buttons-ref="buttonsRef"
       :status="status"
-      @update:preset="pickPreset"
       @close="close"
     >
       <template #selector="{ labelledBy, options, value, onChange }">
