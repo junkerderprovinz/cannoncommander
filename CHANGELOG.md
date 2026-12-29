@@ -4,7 +4,7 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
-## v1.6.10 (2026-12-29)
+## v1.6.10 (2026-12-30)
 
 **TL;DR:** On Windows and Linux desktops, CannonCommander now asks for administrator rights when you rename, create or save something in a protected folder, as it already did for copying. On Windows you can also add a program to the Start menu from the context menu. After the update, reload any CannonCommander tab that is still open.
 
