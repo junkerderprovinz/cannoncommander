@@ -2047,7 +2047,9 @@
       "delete": "Da biste izbrisali {what}, trebate administratorska prava.",
       "trash": "Da biste premjestili {what} u smeće, trebate administratorska prava.",
       "restore": "Da biste vratili {what}, trebate administratorska prava.",
-      "undo": "Da biste poništili {what}, trebate administratorska prava."
+      "undo": "Da biste poništili {what}, trebate administratorska prava.",
+      "rename": "Da biste preimenovali {what}, trebate administratorska prava.",
+      "create": "Da biste ovdje stvorili {what}, trebate administratorska prava."
     },
     "howWindows": "Kad nastavite, Windows traži vaše dopuštenje, a zatim CannonCommander nastavlja.",
     "howLinux": "Kad nastavite, sustav traži vašu lozinku, a zatim CannonCommander nastavlja.",

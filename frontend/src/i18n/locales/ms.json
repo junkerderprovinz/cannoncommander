@@ -1899,7 +1899,9 @@
       "delete": "Anda perlukan hak pentadbir untuk memadam {what}.",
       "trash": "Anda perlukan hak pentadbir untuk memasukkan {what} ke dalam tong sampah.",
       "restore": "Anda perlukan hak pentadbir untuk memulihkan {what}.",
-      "undo": "Anda perlukan hak pentadbir untuk membuat asal {what}."
+      "undo": "Anda perlukan hak pentadbir untuk membuat asal {what}.",
+      "rename": "Anda perlukan hak pentadbir untuk menamakan semula {what}.",
+      "create": "Anda perlukan hak pentadbir untuk mencipta {what} di sini."
     },
     "howWindows": "Dengan Teruskan, Windows meminta kebenaran anda, kemudian CannonCommander menyambung kerja.",
     "howLinux": "Dengan Teruskan, sistem meminta kata laluan anda, kemudian CannonCommander menyambung kerja.",

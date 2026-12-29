@@ -10,6 +10,7 @@ import { closeBtn, win } from '@/core/windows';
 import { inArchive, parent, split } from '@/files/paths';
 import { t, tl } from '@/i18n';
 import { deleteItems } from '@/features/trash/trash';
+import { renameAll } from '@/features/rename/all';
 import { undoAct } from '@/features/undo/act';
 import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
@@ -45,8 +46,9 @@ function cleanupWindow() {
         const dry = await tools.renameBatch({ ...req, dryRun: true });
         const ok = dry.rows.map((r, i) => [r, i] as const).filter(([r]) => !r.error).map(([, i]) => i);
         if (ok.length) {
-          const done = await tools.renameBatch({ paths: ok.map((i) => req.paths[i]!), names: ok.map((i) => req.names[i]!) });
-          toast(plural(ok.length, 'cleanup.fixed'), 'ok', done.undo ? undoAct(done.undo) : undefined);
+          const paths = ok.map((i) => req.paths[i]!);
+          const done = await renameAll(paths.map((p) => split(p).pop()!), { paths, names: ok.map((i) => req.names[i]!) });
+          if (done) toast(plural(ok.length, 'cleanup.fixed'), 'ok', done.undo ? undoAct(done.undo) : undefined);
         }
         if (ok.length < fixes.length) toast(plural(fixes.length - ok.length, 'cleanup.kept'), 'warn');
         new Set(req.paths.map(parent)).forEach((d) => useListing().changed(d));

@@ -42,6 +42,9 @@ type Changed struct {
 
 type pathRequest struct {
 	Path string `json:"path"`
+	// Elevate makes the change with administrator rights, which the desktop
+	// app asks for after the system refused it.
+	Elevate bool `json:"elevate"`
 }
 
 func (s *Service) mkdir(w http.ResponseWriter, r *http.Request) error {
@@ -54,6 +57,14 @@ func (s *Service) mkdir(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	out := Changed{Path: loc.Path, Created: true}
+	if req.Elevate {
+		if err := jobs.AsAdmin(r.Context(), jobs.AdminOp{Kind: jobs.AdminMkdir, To: loc.Real})[0]; err != nil {
+			return err
+		}
+		fschange.Created(loc.Path)
+		return v1.WriteJSON(w, r, http.StatusCreated, out)
+	}
 	if err := os.Mkdir(loc.Real, 0o777); err != nil {
 		if errors.Is(err, fs.ErrExist) {
 			return errExists
@@ -61,7 +72,6 @@ func (s *Service) mkdir(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	fschange.Created(loc.Path)
-	out := Changed{Path: loc.Path, Created: true}
 	out.Undo = s.record(u, undo.Step{Kind: StepMkdir, Name: path.Base(loc.Path), Count: 1, Path: path.Dir(loc.Path)}, entryData{Path: loc.Path})
 	return v1.WriteJSON(w, r, http.StatusCreated, out)
 }
@@ -69,6 +79,8 @@ func (s *Service) mkdir(w http.ResponseWriter, r *http.Request) error {
 type touchRequest struct {
 	Path  string     `json:"path"`
 	MTime *time.Time `json:"mtime"`
+	// Elevate is that of pathRequest.
+	Elevate bool `json:"elevate"`
 }
 
 func (s *Service) touch(w http.ResponseWriter, r *http.Request) error {
@@ -95,6 +107,9 @@ func (s *Service) touch(w http.ResponseWriter, r *http.Request) error {
 	loc, err := s.newEntry(u, req.Path)
 	if err != nil {
 		return err
+	}
+	if req.Elevate {
+		return placed(w, r, loc, func(file string) error { return os.WriteFile(file, nil, 0o666) })
 	}
 	f, err := os.OpenFile(loc.Real, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o666)
 	if err != nil {
@@ -125,6 +140,16 @@ func (s *Service) touch(w http.ResponseWriter, r *http.Request) error {
 	return v1.WriteJSON(w, r, http.StatusCreated, out)
 }
 
+// placed puts the file write makes at loc with administrator rights and
+// answers. Taking it back would need the rights again, so there is no undo.
+func placed(w http.ResponseWriter, r *http.Request, loc ccfs.Location, write func(file string) error) error {
+	if err := jobs.PlaceAsAdmin(r.Context(), loc.Real, write); err != nil {
+		return err
+	}
+	fschange.Created(loc.Path)
+	return v1.WriteJSON(w, r, http.StatusCreated, Changed{Path: loc.Path, Created: true})
+}
+
 // settle waits until the new file real has reached its place, and takes it away
 // again when it cannot get there.
 func (s *Service) settle(real string) error {
@@ -138,6 +163,8 @@ func (s *Service) settle(real string) error {
 type renameRequest struct {
 	Path string `json:"path"`
 	Name string `json:"name"`
+	// Elevate is that of pathRequest.
+	Elevate bool `json:"elevate"`
 }
 
 func (s *Service) rename(w http.ResponseWriter, r *http.Request) error {
@@ -166,12 +193,20 @@ func (s *Service) rename(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if err := renameNoReplace(from.Real, to.Real); err != nil {
+	if req.Elevate {
+		err = jobs.AsAdmin(r.Context(), jobs.AdminOp{Kind: jobs.AdminMove, From: from.Real, To: to.Real})[0]
+	} else {
+		err = renameNoReplace(from.Real, to.Real)
+	}
+	if err != nil {
 		return err
 	}
 	fschange.Moved(from.Path, to.Path)
 	s.moved(r.Context(), labels.Move{From: from.Path, To: to.Path})
 	out := Changed{Path: to.Path}
+	if req.Elevate {
+		return v1.WriteJSON(w, r, http.StatusOK, out)
+	}
 	out.Undo = s.record(u, undo.Step{Kind: StepRename, Name: path.Base(from.Path), Count: 1, Path: path.Dir(from.Path), To: req.Name},
 		renameData{From: from.Path, To: to.Path})
 	return v1.WriteJSON(w, r, http.StatusOK, out)

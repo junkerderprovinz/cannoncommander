@@ -83,7 +83,7 @@ func (o Op) check() error {
 			return ErrBadOp
 		}
 	}
-	if (o.Kind == Copy || o.Kind == Move) && within(o.To, o.From) {
+	if (o.Kind == Copy || o.Kind == Move) && within(o.To, o.From) && !o.changesCase() {
 		return ErrBadOp
 	}
 	if len(o.Skip) > 0 && o.Kind != Copy && o.Kind != Move || o.Parents && o.Kind != Copy && o.Kind != Move {
@@ -95,6 +95,13 @@ func (o Op) check() error {
 		}
 	}
 	return nil
+}
+
+// changesCase reports a move that gives a name other upper and lower case
+// letters and nothing else.
+func (o Op) changesCase() bool {
+	from, to := filepath.Base(o.From), filepath.Base(o.To)
+	return o.Kind == Move && filepath.Dir(o.From) == filepath.Dir(o.To) && from != to && strings.EqualFold(from, to)
 }
 
 // plain accepts an absolute, cleaned path below the root of a drive or of
@@ -181,6 +188,8 @@ func apply(o Op) error {
 	}
 	target, err := dst.Lstat(to)
 	switch {
+	case err == nil && o.changesCase() && os.SameFile(info, target):
+		return renameAt(src, from, dst, to)
 	case err == nil && !o.Replace:
 		return &fs.PathError{Op: o.Kind, Path: o.To, Err: fs.ErrExist}
 	case err == nil && !(info.IsDir() && target.IsDir()):

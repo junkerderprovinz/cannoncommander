@@ -1973,7 +1973,9 @@
       "delete": "Et {what} kustutada, on sul vaja administraatori õigusi.",
       "trash": "Et {what} prügikasti panna, on sul vaja administraatori õigusi.",
       "restore": "Et {what} taastada, on sul vaja administraatori õigusi.",
-      "undo": "Et {what} tagasi võtta, on sul vaja administraatori õigusi."
+      "undo": "Et {what} tagasi võtta, on sul vaja administraatori õigusi.",
+      "rename": "Et {what} ümber nimetada, on sul vaja administraatori õigusi.",
+      "create": "Et {what} siia luua, on sul vaja administraatori õigusi."
     },
     "howWindows": "Jätkamisel küsib Windows sinu luba ja siis jätkab CannonCommander.",
     "howLinux": "Jätkamisel küsib süsteem sinu parooli ja siis jätkab CannonCommander.",

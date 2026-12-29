@@ -7,6 +7,7 @@ import { addTo } from '@/core/extend';
 import { host } from '@/core/host';
 import { prefs, setPref } from '@/core/prefs';
 import { toast } from '@/core/toast';
+import { elevated, orElevated } from '@/features/elevate/ask';
 import { addListMenuItems, addRowMenuItems } from '@/files/menus';
 import { join } from '@/files/paths';
 import { plural, t, tl } from '@/i18n';
@@ -28,12 +29,17 @@ export function keepOnDevice(sel: Item[], folder: string, keep: boolean) {
 // Explorer's "Create shortcut" puts a .lnk next to each selected entry.
 export async function createShortcuts() {
   const F = usePanels(), folder = F.T().path, taken = namesIn(folder);
-  let last = '';
+  const where = folder.split('/').pop() || folder;
+  let last = '', rights = false;
   for (const k of F.sel()) {
     last = freeName(taken, t('filesystem.shortcutName', { name: k.name }) + '.lnk');
     taken.add(last);
+    const make = (elevate?: true) => {
+      rights = !!elevate;
+      return tools.shortcut(join(k.at || folder, k.name), join(folder, last), elevate);
+    };
     try {
-      await tools.shortcut(join(k.at || folder, k.name), join(folder, last));
+      if (!(await (rights ? elevated(where, make) : orElevated('create', last, where, make)))) return;
     } catch (e) {
       return toast((e as Error).message, 'warn');
     }

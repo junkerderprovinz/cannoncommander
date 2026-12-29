@@ -140,9 +140,10 @@ export const ops = {
   saveJobSettings: (s: JobSettings) => body<JobSettings>('/jobs/settings', json('PUT', s)),
 
   preflight: (kind: 'copy' | 'move', params: TransferParams) => body<Preflight>('/ops/preflight', json('POST', { kind, ...params })),
-  mkdir: (path: string) => body<FsChanged>('/fs/mkdir', json('POST', { path })),
-  touch: (path: string) => body<FsChanged>('/fs/touch', json('POST', { path })),
-  rename: (path: string, name: string) => body<FsChanged>('/fs/rename', json('POST', { path, name })),
+  // elevate makes a change with administrator rights in the desktop app, after the system refused it.
+  mkdir: (path: string, elevate?: boolean) => body<FsChanged>('/fs/mkdir', json('POST', { path, elevate })),
+  touch: (path: string, elevate?: boolean) => body<FsChanged>('/fs/touch', json('POST', { path, elevate })),
+  rename: (path: string, name: string, elevate?: boolean) => body<FsChanged>('/fs/rename', json('POST', { path, name, elevate })),
   // A hard link is a second name for the same data; target is the existing file, path the new name.
   link: (target: string, path: string) => body<FsChanged>('/fs/link', json('POST', { target, path, hard: true })),
 

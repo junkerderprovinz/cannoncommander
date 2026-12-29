@@ -1899,7 +1899,9 @@
       "delete": "Anda perlu hak administrator untuk menghapus {what}.",
       "trash": "Anda perlu hak administrator untuk memasukkan {what} ke Tempat Sampah.",
       "restore": "Anda perlu hak administrator untuk memulihkan {what}.",
-      "undo": "Anda perlu hak administrator untuk membatalkan {what}."
+      "undo": "Anda perlu hak administrator untuk membatalkan {what}.",
+      "rename": "Anda perlu hak administrator untuk mengganti nama {what}.",
+      "create": "Anda perlu hak administrator untuk membuat {what} di sini."
     },
     "howWindows": "Dengan Lanjutkan, Windows meminta izin Anda, lalu CannonCommander melanjutkan.",
     "howLinux": "Dengan Lanjutkan, sistem meminta kata sandi Anda, lalu CannonCommander melanjutkan.",

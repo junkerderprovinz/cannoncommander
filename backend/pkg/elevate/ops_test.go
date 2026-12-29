@@ -349,3 +349,15 @@ func TestARenameDoesNotReplaceUnlessTold(t *testing.T) {
 		t.Fatal("replaced")
 	}
 }
+
+func TestAMoveChangesOnlyTheCaseOfAName(t *testing.T) {
+	dir := t.TempDir()
+	file(t, filepath.Join(dir, "Brief.txt"), "x")
+	if err := apply(Op{Kind: Move, From: filepath.Join(dir, "Brief.txt"), To: filepath.Join(dir, "brief.TXT")}); err != nil {
+		t.Fatal(err)
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil || len(entries) != 1 || entries[0].Name() != "brief.TXT" {
+		t.Fatalf("%v, %v", entries, err)
+	}
+}

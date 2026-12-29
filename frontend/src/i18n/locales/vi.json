@@ -1899,7 +1899,9 @@
       "delete": "Bạn cần quyền quản trị để xóa {what}.",
       "trash": "Bạn cần quyền quản trị để đưa {what} vào thùng rác.",
       "restore": "Bạn cần quyền quản trị để khôi phục {what}.",
-      "undo": "Bạn cần quyền quản trị để hoàn tác {what}."
+      "undo": "Bạn cần quyền quản trị để hoàn tác {what}.",
+      "rename": "Bạn cần quyền quản trị để đổi tên {what}.",
+      "create": "Bạn cần quyền quản trị để tạo {what} ở đây."
     },
     "howWindows": "Khi bạn bấm Tiếp tục, Windows sẽ xin phép bạn, sau đó CannonCommander làm tiếp.",
     "howLinux": "Khi bạn bấm Tiếp tục, hệ thống sẽ hỏi mật khẩu của bạn, sau đó CannonCommander làm tiếp.",

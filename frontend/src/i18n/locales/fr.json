@@ -2047,7 +2047,9 @@
       "delete": "Pour supprimer {what}, il vous faut des droits d'administrateur.",
       "trash": "Pour mettre {what} à la corbeille, il vous faut des droits d'administrateur.",
       "restore": "Pour restaurer {what}, il vous faut des droits d'administrateur.",
-      "undo": "Pour annuler {what}, il vous faut des droits d'administrateur."
+      "undo": "Pour annuler {what}, il vous faut des droits d'administrateur.",
+      "rename": "Pour renommer {what}, il vous faut des droits d'administrateur.",
+      "create": "Pour créer {what} ici, il vous faut des droits d'administrateur."
     },
     "howWindows": "Avec Continuer, Windows vous demande votre autorisation, puis CannonCommander poursuit.",
     "howLinux": "Avec Continuer, le système vous demande votre mot de passe, puis CannonCommander poursuit.",

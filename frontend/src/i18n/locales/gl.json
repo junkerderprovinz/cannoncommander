@@ -1973,7 +1973,9 @@
       "delete": "Para borrar {what}, precisas permisos de administrador.",
       "trash": "Para levar {what} ao lixo, precisas permisos de administrador.",
       "restore": "Para restaurar {what}, precisas permisos de administrador.",
-      "undo": "Para desfacer {what}, precisas permisos de administrador."
+      "undo": "Para desfacer {what}, precisas permisos de administrador.",
+      "rename": "Para renomear {what}, precisas permisos de administrador.",
+      "create": "Para crear {what} aquí, precisas permisos de administrador."
     },
     "howWindows": "Con Continuar, Windows pídeche permiso e despois CannonCommander segue.",
     "howLinux": "Con Continuar, o sistema pídeche o contrasinal e despois CannonCommander segue.",

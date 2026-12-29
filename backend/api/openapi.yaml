@@ -944,7 +944,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PathBody"
+              type: object
+              required: [path]
+              properties:
+                path:
+                  type: string
+                elevate:
+                  type: boolean
+                  description: Make the change with administrator rights, after the system refused it. Only the desktop app does, and nothing done this way can be undone. Elsewhere the answer is 409 notElevatable.
       responses:
         "201":
           $ref: "#/components/responses/FsChanged"
@@ -974,6 +981,9 @@ paths:
               properties:
                 path:
                   type: string
+                elevate:
+                  type: boolean
+                  description: Make the change with administrator rights, after the system refused it. Only the desktop app does, and nothing done this way can be undone. Elsewhere the answer is 409 notElevatable.
                 mtime:
                   type: string
                   format: date-time
@@ -1046,6 +1056,9 @@ paths:
                 template:
                   type: string
                   description: The id from fs/templates.
+                elevate:
+                  type: boolean
+                  description: Make the change with administrator rights, after the system refused it. Only the desktop app does, and nothing done this way can be undone. Elsewhere the answer is 409 notElevatable.
       responses:
         "201":
           $ref: "#/components/responses/FsChanged"
@@ -1078,6 +1091,9 @@ paths:
                 name:
                   type: string
                   description: The new name, without a folder.
+                elevate:
+                  type: boolean
+                  description: Make the change with administrator rights, after the system refused it. Only the desktop app does, and nothing done this way can be undone. Elsewhere the answer is 409 notElevatable.
       responses:
         "200":
           $ref: "#/components/responses/FsChanged"
@@ -1160,6 +1176,9 @@ paths:
                 shortcut:
                   type: boolean
                   description: Write a .lnk file of Windows to an existing target. Elsewhere the answer is 400 windowsOnly.
+                elevate:
+                  type: boolean
+                  description: Make the change with administrator rights, after the system refused it. Only the desktop app does, and nothing done this way can be undone. Elsewhere the answer is 409 notElevatable.
       responses:
         "201":
           $ref: "#/components/responses/FsChanged"
@@ -9090,6 +9109,9 @@ components:
             type: string
         dryRun:
           type: boolean
+        elevate:
+          type: boolean
+          description: Make the change with administrator rights, after the system refused it. Only the desktop app does, and nothing done this way can be undone. Elsewhere the answer is 409 notElevatable.
     RenameBatchResult:
       type: object
       required: [rows, changed, errors, done]

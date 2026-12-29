@@ -504,6 +504,9 @@ components:
             type: string
         dryRun:
           type: boolean
+        elevate:
+          type: boolean
+          description: Make the change with administrator rights, after the system refused it. Only the desktop app does, and nothing done this way can be undone. Elsewhere the answer is 409 notElevatable.
     RenameBatchResult:
       type: object
       required: [rows, changed, errors, done]

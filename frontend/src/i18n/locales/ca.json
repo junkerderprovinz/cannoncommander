@@ -2047,7 +2047,9 @@
       "delete": "Per suprimir {what}, necessiteu permisos d'administrador.",
       "trash": "Per enviar {what} a la paperera, necessiteu permisos d'administrador.",
       "restore": "Per restaurar {what}, necessiteu permisos d'administrador.",
-      "undo": "Per desfer {what}, necessiteu permisos d'administrador."
+      "undo": "Per desfer {what}, necessiteu permisos d'administrador.",
+      "rename": "Per canviar el nom de {what}, necessiteu permisos d'administrador.",
+      "create": "Per crear {what} aquí, necessiteu permisos d'administrador."
     },
     "howWindows": "Amb Continua, el Windows us demana permís i després CannonCommander segueix.",
     "howLinux": "Amb Continua, el sistema us demana la contrasenya i després CannonCommander segueix.",

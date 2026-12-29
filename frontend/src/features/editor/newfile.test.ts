@@ -1,7 +1,9 @@
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { api, toItem } from '@/api/client';
+import { api, ApiError, toItem } from '@/api/client';
+import { ops } from '@/api/ops';
 import { run } from '@/core/actions';
+import { host } from '@/core/host';
 import { winStack } from '@/core/windows';
 import { addMessages } from '@/i18n';
 import { useListing } from '@/stores/listing';
@@ -20,7 +22,10 @@ beforeEach(async () => {
   setup();
   await useListing().load('/home/jdp');
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  Object.assign(host, { desktop: false, os: '' });
+  vi.restoreAllMocks();
+});
 
 describe('Neue Datei in the editor', () => {
   const verb = () => winStack.at(-1)!.foot.find((f) => f.primary)!;
@@ -39,5 +44,19 @@ describe('Neue Datei in the editor', () => {
     expect(winStack[0]!.props).toMatchObject({ st: { taken: true, why: 'Diesen Namen gibt es hier schon' } });
     typed('Notizen 2.txt');
     expect(verb().disabled).toBe(false);
+  });
+
+  it('asks for administrator rights where the system wants them', async () => {
+    Object.assign(host, { desktop: true, os: 'windows' });
+    const made = vi.spyOn(ops, 'touch').mockRejectedValue(new ApiError(403, { type: 'about:blank', title: 'Forbidden', status: 403, code: 'denied' }));
+    run('newFile');
+    typed('Notizen 2.txt');
+    verb().run!(document.body);
+    winStack[0]!.close();
+    await vi.waitFor(() => expect(winStack).toHaveLength(1));
+    expect(winStack[0]!.foot.at(-1)).toMatchObject({ g: 'IconShieldOn' });
+    winStack[0]!.close();
+    await Promise.resolve();
+    expect(made).toHaveBeenCalledTimes(1);
   });
 });

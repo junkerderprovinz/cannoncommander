@@ -76,7 +76,8 @@ describe('the row menu in the desktop app', () => {
   it('shows the short menu on a plain right click', () => {
     expect(rows('Brief.txt')).toEqual([
       'Ansehen', 'Bearbeiten', 'Öffnen mit', 'Öffnen', 'Ausschneiden', 'Kopieren in die Ablage', 'Umbenennen',
-      'Pfad kopieren', 'Freigeben', 'Verpacken', 'Farbe', 'Schlagworte', 'Löschen', 'Weitere Optionen anzeigen', 'Eigenschaften und Rechte',
+      'Pfad kopieren', 'Freigeben', 'Verpacken', 'Verknüpfung erstellen', 'Farbe', 'Schlagworte', 'Löschen',
+      'Weitere Optionen anzeigen', 'Eigenschaften und Rechte',
     ]);
   });
 

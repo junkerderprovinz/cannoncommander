@@ -148,7 +148,7 @@ export const tools = {
     path, hidden: String(!!opts.hidden), ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.largest != null ? { largest: String(opts.largest) } : {}),
   })),
 
-  renameBatch: (req: { paths: string[]; mask?: RenameMask; names?: string[]; dryRun?: boolean }, signal?: AbortSignal) =>
+  renameBatch: (req: { paths: string[]; mask?: RenameMask; names?: string[]; dryRun?: boolean; elevate?: boolean }, signal?: AbortSignal) =>
     body<RenameBatchResult>('/fs/rename/batch', { ...json('POST', req), signal }),
   presets: async () => (await body<{ items: RenamePreset[] }>('/me/rename-presets')).items,
   savePresets: (items: RenamePreset[]) => call('/me/rename-presets', json('PUT', { items })),
@@ -157,7 +157,7 @@ export const tools = {
   deleteProfile: (id: number) => call(`/me/profiles/${id}`, { method: 'DELETE' }),
 
   symlink: (target: string, path: string) => body<{ path: string; undo?: string }>('/fs/link', json('POST', { target, path })),
-  shortcut: (target: string, path: string) => body<{ path: string; undo?: string }>('/fs/link', json('POST', { target, path, shortcut: true })),
+  shortcut: (target: string, path: string, elevate?: boolean) => body<{ path: string; undo?: string }>('/fs/link', json('POST', { target, path, shortcut: true, elevate })),
   // Answers how many entries changed, or with recursive the job that changes them.
   attrs: (req: { paths: string[]; mode?: string; owner?: string; group?: string; flags?: Partial<Record<WinFlag, boolean>>; recursive?: boolean }) =>
     body<{ changed: number } | Job>('/fs/attrs', json('PATCH', req)),

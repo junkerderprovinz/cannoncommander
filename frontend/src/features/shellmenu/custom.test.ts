@@ -42,6 +42,7 @@ describe('when a row shows', () => {
   it('starts from the short menu with the rarer rows on Shift', () => {
     expect(whenOf('row', 'clipCut')).toBe('always');
     expect(whenOf('row', 'copyPath')).toBe('always');
+    expect(whenOf('row', 'createShortcut')).toBe('always');
     expect(whenOf('row', 'checksum')).toBe('shift');
     expect(whenOf('list', 'terminal')).toBe('shift');
     expect(whenOf('list', 'props')).toBe('always');

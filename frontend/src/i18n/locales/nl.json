@@ -1973,7 +1973,9 @@
       "delete": "Om {what} te verwijderen, heb je beheerdersrechten nodig.",
       "trash": "Om {what} naar de prullenbak te verplaatsen, heb je beheerdersrechten nodig.",
       "restore": "Om {what} terug te zetten, heb je beheerdersrechten nodig.",
-      "undo": "Om {what} ongedaan te maken, heb je beheerdersrechten nodig."
+      "undo": "Om {what} ongedaan te maken, heb je beheerdersrechten nodig.",
+      "rename": "Om {what} te hernoemen, heb je beheerdersrechten nodig.",
+      "create": "Om {what} hier aan te maken, heb je beheerdersrechten nodig."
     },
     "howWindows": "Met Doorgaan vraagt Windows om je toestemming, daarna gaat CannonCommander verder.",
     "howLinux": "Met Doorgaan vraagt het systeem om je wachtwoord, daarna gaat CannonCommander verder.",

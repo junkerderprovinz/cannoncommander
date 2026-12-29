@@ -303,6 +303,9 @@ type LinkRequest struct {
 	Path     string `json:"path"`
 	Hard     bool   `json:"hard,omitempty"`
 	Shortcut bool   `json:"shortcut,omitempty"`
+	// Elevate writes a .lnk with administrator rights, which the desktop app
+	// asks for after the system refused it.
+	Elevate bool `json:"elevate,omitempty"`
 }
 
 type linkData struct {
@@ -346,6 +349,9 @@ func (h handlers) link(w http.ResponseWriter, r *http.Request) error {
 	if req.Shortcut && runtime.GOOS != "windows" {
 		return v1.Coded(http.StatusBadRequest, "windowsOnly", "shortcut files belong to Windows")
 	}
+	if req.Elevate && !req.Shortcut {
+		return badRequest("only a shortcut is made with administrator rights")
+	}
 	if req.Hard {
 		// Writing to either name changes the one file, so the link takes the
 		// right to change it.
@@ -374,10 +380,18 @@ func (h handlers) link(w http.ResponseWriter, r *http.Request) error {
 		}
 		if req.Shortcut {
 			info, err := os.Stat(target.Real)
-			if err == nil {
-				err = shortcut.Write(at.Real, target.Real, info.IsDir())
-			}
 			if err != nil {
+				return err
+			}
+			write := func(file string) error { return shortcut.Write(file, target.Real, info.IsDir()) }
+			if req.Elevate {
+				if err := jobs.PlaceAsAdmin(r.Context(), at.Real, write); err != nil {
+					return err
+				}
+				fschange.Created(at.Path)
+				return v1.WriteJSON(w, r, http.StatusCreated, map[string]string{"path": at.Path})
+			}
+			if err := write(at.Real); err != nil {
 				return err
 			}
 		} else if err := os.Symlink(target.Real, at.Real); err != nil {

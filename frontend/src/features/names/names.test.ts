@@ -149,7 +149,7 @@ describe('Umbenennen', () => {
       winStack[0]!.foot.find((f) => f.primary)!.run!(document.body);
       winStack[0]!.close();
       await saved;
-      expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
+      expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt', undefined);
     });
   });
 
@@ -160,7 +160,20 @@ describe('Umbenennen', () => {
     run('rename');
     await saveInline('c.txt');
     expect(winStack).toHaveLength(0);
-    expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
+    expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt', undefined);
+  });
+
+  it('ends quietly at the row when administrator rights are not wanted', async () => {
+    Object.assign(host, { desktop: true, os: 'windows' });
+    const renamed = vi.spyOn(ops, 'rename').mockRejectedValue(new ApiError(403, { type: 'about:blank', title: 'Forbidden', status: 403, code: 'denied' }));
+    row(cursorOn('b.txt'));
+    run('rename');
+    const saved = saveInline('c.txt');
+    await vi.waitFor(() => expect(winStack).toHaveLength(1));
+    winStack[0]!.close();
+    await saved;
+    expect(renamed).toHaveBeenCalledTimes(1);
+    expect(inline).toMatchObject({ panel: -1, error: '' });
   });
 
   it('renames an entry nothing uses without asking', async () => {
@@ -169,7 +182,7 @@ describe('Umbenennen', () => {
     run('rename');
     await saveInline('c.txt');
     expect(winStack).toHaveLength(0);
-    expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt');
+    expect(renamed).toHaveBeenCalledWith('/home/jdp/b.txt', 'c.txt', undefined);
   });
 
   it('keeps a renamed entry selected where the sorting puts it', async () => {
@@ -226,7 +239,7 @@ describe('Umbenennen', () => {
     run('newFolder');
     typed('Sommer');
     verb().run!(document.body);
-    expect(made).toHaveBeenCalledWith('/home/jdp/Sommer');
+    expect(made).toHaveBeenCalledWith('/home/jdp/Sommer', undefined);
   });
 
   it('says how many entries go into a new folder with the selection', () => {

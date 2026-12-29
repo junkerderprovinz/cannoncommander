@@ -2121,7 +2121,9 @@
       "delete": "Aby usunąć {what}, potrzebujesz uprawnień administratora.",
       "trash": "Aby przenieść {what} do kosza, potrzebujesz uprawnień administratora.",
       "restore": "Aby przywrócić {what}, potrzebujesz uprawnień administratora.",
-      "undo": "Aby cofnąć {what}, potrzebujesz uprawnień administratora."
+      "undo": "Aby cofnąć {what}, potrzebujesz uprawnień administratora.",
+      "rename": "Aby zmienić nazwę {what}, potrzebujesz uprawnień administratora.",
+      "create": "Aby utworzyć tu {what}, potrzebujesz uprawnień administratora."
     },
     "howWindows": "Po kliknięciu Kontynuuj Windows poprosi o twoją zgodę, a potem CannonCommander będzie działać dalej.",
     "howLinux": "Po kliknięciu Kontynuuj system poprosi o twoje hasło, a potem CannonCommander będzie działać dalej.",

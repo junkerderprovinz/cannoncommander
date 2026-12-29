@@ -24,6 +24,8 @@ func (s *Service) templates(w http.ResponseWriter, r *http.Request) error {
 type templateRequest struct {
 	Path     string `json:"path"`
 	Template string `json:"template"`
+	// Elevate is that of pathRequest.
+	Elevate bool `json:"elevate"`
 }
 
 // fromTemplate makes a file from a template. Undo takes it back as long as
@@ -38,13 +40,20 @@ func (s *Service) fromTemplate(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if err := templates.Make(req.Template, loc.Real); err != nil {
+	write := func(file string) error {
+		err := templates.Make(req.Template, file)
 		switch {
 		case errors.Is(err, fs.ErrExist):
 			return errExists
 		case errors.Is(err, templates.ErrUnknown):
 			return v1.Coded(http.StatusNotFound, "noTemplate", "there is no such template")
 		}
+		return err
+	}
+	if req.Elevate {
+		return placed(w, r, loc, write)
+	}
+	if err := write(loc.Real); err != nil {
 		return err
 	}
 	if err := s.settle(loc.Real); err != nil {

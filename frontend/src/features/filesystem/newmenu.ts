@@ -9,6 +9,7 @@ import { glyphOf } from '@/core/glyphs';
 import { host, windowsPaths } from '@/core/host';
 import { menu, type MenuEntry } from '@/core/menu';
 import { toast } from '@/core/toast';
+import { making } from '@/features/elevate/ask';
 import { join, typedPath } from '@/files/paths';
 import { t, tl } from '@/i18n';
 import { usePanels } from '@/stores/panels';
@@ -21,7 +22,14 @@ import ShortcutName from './ShortcutName.vue';
 export interface Template { id: string; name: string; ext: string; file: string }
 
 export const listTemplates = async () => (await call<{ templates: Template[] }>('/fs/templates')).body?.templates ?? [];
-const fromTemplate = (path: string, template: string) => call<FsChanged>('/fs/new', json('POST', { path, template }));
+const fromTemplate = (path: string, template: string, elevate?: boolean) => call<FsChanged>('/fs/new', json('POST', { path, template, elevate }));
+
+// create makes the entry in the folder and shows it there.
+function create(folder: string, name: string, make: (path: string, elevate?: true) => Promise<unknown>) {
+  const path = join(folder, name);
+  return making(folder, name, (elevate) => make(path, elevate))
+    .then((made) => made && reveal(path), (e) => toast((e as Error).message, 'warn'));
+}
 
 export function newFrom(tpl: Template) {
   const folder = usePanels().T().path;
@@ -29,7 +37,7 @@ export function newFrom(tpl: Template) {
     head: t('filesystem.templateHead'), sub: t('filesystem.templateSub', { name: tpl.name }), value: freeName(namesIn(folder), tpl.file + tpl.ext), stem: true,
     verb: t('names.create'), g: 'IconAdd', art: (taken) => made('newfile', taken), takenText: t('names.taken'),
     taken: (name) => namesIn(folder).has(name),
-    run: (name) => fromTemplate(join(folder, name), tpl.id).then(() => reveal(join(folder, name)), (e) => toast((e as Error).message, 'warn')),
+    run: (name) => create(folder, name, (path, elevate) => fromTemplate(path, tpl.id, elevate)),
   });
 }
 
@@ -49,10 +57,7 @@ export function newShortcut() {
     verb: t('names.create'), g: 'IconLink', art: (bad) => made('shortcut', bad), tag: (typed) => (whole(target(typed)) ? file(typed) : ''),
     taken: (typed) => !whole(target(typed)) && t('filesystem.wholePath'),
     below: ShortcutName, extra: { own, auto, file, taken }, held: (typed) => whole(target(typed)) && taken(file(typed)),
-    run: (typed) => {
-      const path = join(folder, file(typed));
-      tools.shortcut(target(typed), path).then(() => reveal(path), (e) => toast((e as Error).message, 'warn'));
-    },
+    run: (typed) => create(folder, file(typed), (path, elevate) => tools.shortcut(target(typed), path, elevate)),
   });
 }
 

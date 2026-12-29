@@ -1899,7 +1899,9 @@
       "delete": "要删除 {what}，你需要管理员权限。",
       "trash": "要把 {what} 移到回收站，你需要管理员权限。",
       "restore": "要还原 {what}，你需要管理员权限。",
-      "undo": "要撤销 {what}，你需要管理员权限。"
+      "undo": "要撤销 {what}，你需要管理员权限。",
+      "rename": "要重命名 {what}，你需要管理员权限。",
+      "create": "要在这里新建 {what}，你需要管理员权限。"
     },
     "howWindows": "点击继续后，Windows 会请求你的许可，然后 CannonCommander 接着完成。",
     "howLinux": "点击继续后，系统会询问你的密码，然后 CannonCommander 接着完成。",

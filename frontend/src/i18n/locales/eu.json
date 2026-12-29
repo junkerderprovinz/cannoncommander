@@ -1973,7 +1973,9 @@
       "delete": "{what} ezabatzeko, administratzaile-baimenak behar dituzu.",
       "trash": "{what} zakarrontzira botatzeko, administratzaile-baimenak behar dituzu.",
       "restore": "{what} leheneratzeko, administratzaile-baimenak behar dituzu.",
-      "undo": "{what} desegiteko, administratzaile-baimenak behar dituzu."
+      "undo": "{what} desegiteko, administratzaile-baimenak behar dituzu.",
+      "rename": "{what} izenez aldatzeko, administratzaile-baimenak behar dituzu.",
+      "create": "{what} hemen sortzeko, administratzaile-baimenak behar dituzu."
     },
     "howWindows": "Jarraitu sakatuta, Windowsek zure baimena eskatuko du, eta gero CannonCommanderrek jarraituko du.",
     "howLinux": "Jarraitu sakatuta, sistemak zure pasahitza eskatuko du, eta gero CannonCommanderrek jarraituko du.",

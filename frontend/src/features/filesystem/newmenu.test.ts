@@ -75,7 +75,7 @@ describe('a name from the Neu menu', () => {
     typed('C:\\Users\\jdp\\Musik');
     expect(tag()).toBe('Musik - Verknüpfung.lnk');
     verb().run!(document.body);
-    expect(made).toHaveBeenCalledWith('/C/Users/jdp/Musik', '/home/jdp/Musik - Verknüpfung.lnk');
+    expect(made).toHaveBeenCalledWith('/C/Users/jdp/Musik', '/home/jdp/Musik - Verknüpfung.lnk', undefined);
   });
 
   it('takes the name typed under the target, with the ending added', () => {
@@ -85,7 +85,7 @@ describe('a name from the Neu menu', () => {
     own().name = 'Lieder';
     expect(tag()).toBe('Lieder.lnk');
     verb().run!(document.body);
-    expect(made).toHaveBeenCalledWith('/C/Users/jdp/Musik', '/home/jdp/Lieder.lnk');
+    expect(made).toHaveBeenCalledWith('/C/Users/jdp/Musik', '/home/jdp/Lieder.lnk', undefined);
   });
 
   it('holds a shortcut back until its target is a whole path', () => {

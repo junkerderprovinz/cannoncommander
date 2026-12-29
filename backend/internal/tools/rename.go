@@ -19,6 +19,7 @@ import (
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/ccfs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/users"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/fschange"
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/jobs"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/labels"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/undo"
 )
@@ -252,6 +253,9 @@ type BatchRequest struct {
 	Mask   *Mask    `json:"mask,omitempty"`
 	Names  []string `json:"names,omitempty"`
 	DryRun bool     `json:"dryRun,omitempty"`
+	// Elevate renames with administrator rights, which the desktop app asks
+	// for after the system refused it.
+	Elevate bool `json:"elevate,omitempty"`
 }
 
 // BatchResult is the answer of POST /fs/rename/batch.
@@ -339,10 +343,17 @@ func (h handlers) renameBatch(w http.ResponseWriter, r *http.Request) error {
 		e := entries[i]
 		pairs = append(pairs, renamePair{From: e.loc.Path, To: path.Join(path.Dir(e.loc.Path), out.Rows[i].New)})
 	}
-	if err := renamePairs(r.Context(), h.deps, pairs); err != nil {
+	rename := renamePairs
+	if req.Elevate {
+		rename = renameAsAdmin
+	}
+	if err := rename(r.Context(), h.deps, pairs); err != nil {
 		return err
 	}
 	out.Done = true
+	if req.Elevate {
+		return v1.WriteJSON(w, r, http.StatusOK, out)
+	}
 	if l := undo.For(h.deps); l != nil {
 		first := entries[todo[0]]
 		step := undo.Step{Kind: StepRenameBatch, Name: first.name, Count: len(pairs), Path: path.Dir(first.loc.Path)}
@@ -353,27 +364,38 @@ func (h handlers) renameBatch(w http.ResponseWriter, r *http.Request) error {
 	return v1.WriteJSON(w, r, http.StatusOK, out)
 }
 
-// renamePairs renames in two rounds, first to a temporary name and then to
-// the new one, so names can trade places and a change of case works on a
-// file system that ignores case. A failure puts back what was renamed.
-func renamePairs(ctx context.Context, d v1.Deps, pairs []renamePair) error {
-	type step struct{ from, tmp, to string }
-	steps := make([]step, 0, len(pairs))
+// renameStep takes a file to a temporary name and then to the new one, so
+// names can trade places and a change of case works on a file system that
+// ignores case.
+type renameStep struct{ from, tmp, to string }
+
+func renameSteps(d v1.Deps, pairs []renamePair) ([]renameStep, error) {
+	steps := make([]renameStep, 0, len(pairs))
 	tag := strings.ToLower(rand.Text()[:8])
 	for i, p := range pairs {
 		from, err := d.FS.Resolve(p.From)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		to, err := d.FS.Resolve(p.To)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		if err := ccfs.Contained(to); err != nil {
-			return err
+			return nil, err
 		}
 		tmp := filepath.Join(filepath.Dir(from.Real), ".cc-rename-"+tag+"-"+strconv.Itoa(i))
-		steps = append(steps, step{from.Real, tmp, to.Real})
+		steps = append(steps, renameStep{from.Real, tmp, to.Real})
+	}
+	return steps, nil
+}
+
+// renamePairs renames every step to its temporary name first and then all to
+// the new ones. A failure puts back what was renamed.
+func renamePairs(ctx context.Context, d v1.Deps, pairs []renamePair) error {
+	steps, err := renameSteps(d, pairs)
+	if err != nil {
+		return err
 	}
 	rollback := func(placed int) {
 		for _, s := range steps[:placed] {
@@ -401,6 +423,55 @@ func renamePairs(ctx context.Context, d v1.Deps, pairs []renamePair) error {
 			return err
 		}
 	}
+	renamed(ctx, d, pairs)
+	return nil
+}
+
+// renameAsAdmin is renamePairs with administrator rights. The helper goes on
+// after a failure, so whatever could be renamed is, and a file that is stuck
+// at its temporary name gets the old one back.
+func renameAsAdmin(ctx context.Context, d v1.Deps, pairs []renamePair) error {
+	steps, err := renameSteps(d, pairs)
+	if err != nil {
+		return err
+	}
+	n := len(steps)
+	ops := make([]jobs.AdminOp, 2*n)
+	for i, s := range steps {
+		ops[i] = jobs.AdminOp{Kind: jobs.AdminMove, From: s.from, To: s.tmp}
+		ops[n+i] = jobs.AdminOp{Kind: jobs.AdminMove, From: s.tmp, To: s.to}
+	}
+	errs := jobs.AsAdmin(ctx, ops...)
+	var done []renamePair
+	var back []jobs.AdminOp
+	var failed error
+	for i, s := range steps {
+		first, second := errs[i], errs[n+i]
+		switch {
+		case first == nil && second == nil:
+			done = append(done, pairs[i])
+			continue
+		case first == nil:
+			back = append(back, jobs.AdminOp{Kind: jobs.AdminMove, From: s.tmp, To: s.from})
+			first = second
+		}
+		if failed == nil {
+			failed = first
+		}
+	}
+	if len(back) > 0 {
+		for i, err := range jobs.AsAdmin(ctx, back...) {
+			if err != nil {
+				logger.Errorf("renaming %s back to %s: %v", back[i].From, back[i].To, err)
+			}
+		}
+	}
+	renamed(ctx, d, done)
+	return failed
+}
+
+// renamed tells the rest of the app about names that changed.
+func renamed(ctx context.Context, d v1.Deps, pairs []renamePair) {
 	moves := make([]labels.Move, len(pairs))
 	for i, p := range pairs {
 		fschange.Moved(p.From, p.To)
@@ -409,7 +480,6 @@ func renamePairs(ctx context.Context, d v1.Deps, pairs []renamePair) error {
 	if err := labels.Moved(ctx, d, moves...); err != nil {
 		logger.Errorf("labels: %v", err)
 	}
-	return nil
 }
 
 func undoRenameBatch(ctx context.Context, d v1.Deps, u *users.User, raw json.RawMessage) error {

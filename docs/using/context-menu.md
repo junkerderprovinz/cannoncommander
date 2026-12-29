@@ -8,7 +8,7 @@ For a file:
 
 - **View**, **Edit**, **Open with** and **Open**
 - **Cut**, **Copy to the clipboard**, **Rename** and **Copy path**
-- **Share** and **Pack**, and **Unpack** for an archive
+- **Share** and **Pack**, **Unpack** for an archive and, on Windows, **Create shortcut**
 - **Colour**, **Tags**, and **Rating** for songs and photos
 - **Delete**
 - **Show more options**
@@ -24,7 +24,7 @@ A right click in the empty space offers **New**, **New folder**, **Upload**, **P
 
 - **Copy** and **Move** to the other panel, and for a folder **Copy internal link**
 - **Into the collection**, **Download**, **Make checksums**, **Test archive** and **Compare files** for two files
-- **Symbolic link**, **Hard link** and, on Windows, **Create shortcut**
+- **Symbolic link** and **Hard link**
 - **Add as shortcut** for a folder, and **Rename drive** and **Eject** for a drive
 - **Run as administrator** for a program, and **Set permissions the Unraid way** on Unraid
 

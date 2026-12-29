@@ -1973,7 +1973,9 @@
       "delete": "{what} törléséhez rendszergazdai jogokra van szüksége.",
       "trash": "{what} kukába helyezéséhez rendszergazdai jogokra van szüksége.",
       "restore": "{what} visszaállításához rendszergazdai jogokra van szüksége.",
-      "undo": "{what} visszavonásához rendszergazdai jogokra van szüksége."
+      "undo": "{what} visszavonásához rendszergazdai jogokra van szüksége.",
+      "rename": "{what} átnevezéséhez rendszergazdai jogokra van szüksége.",
+      "create": "{what} itteni létrehozásához rendszergazdai jogokra van szüksége."
     },
     "howWindows": "Ha a Folytatásra kattint, a Windows az engedélyét kéri, aztán a CannonCommander folytatja.",
     "howLinux": "Ha a Folytatásra kattint, a rendszer a jelszavát kéri, aztán a CannonCommander folytatja.",

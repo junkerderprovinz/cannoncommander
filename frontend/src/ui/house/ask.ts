@@ -13,11 +13,13 @@ export interface Ask {
   sure?: string;
   layout?: 'scene' | 'warn';
   run: () => unknown;
+  onClose?: () => void;
 }
 
-export function houseAsk({ art, head, sub, verb, g, sure, layout = 'scene', run }: Ask) {
+export function houseAsk({ art, head, sub, verb, g, sure, layout = 'scene', run, onClose }: Ask) {
   return win({
     title: head, house: layout, body: HouseBody, props: { head, sub, art, layout },
     foot: [cancelBtn(), { label: verb, g, primary: true, sure, run: () => { run(); } }],
+    onClose,
   });
 }

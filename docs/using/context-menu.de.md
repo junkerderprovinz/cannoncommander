@@ -8,7 +8,7 @@ Für eine Datei:
 
 - **Ansehen**, **Bearbeiten**, **Öffnen mit** und **Öffnen**
 - **Ausschneiden**, **Kopieren in die Ablage**, **Umbenennen** und **Pfad kopieren**
-- **Freigeben** und **Verpacken**, bei einem Archiv auch **Entpacken**
+- **Freigeben** und **Verpacken**, bei einem Archiv auch **Entpacken** und unter Windows **Verknüpfung erstellen**
 - **Farbe**, **Schlagworte** und bei Liedern und Fotos **Bewertung**
 - **Löschen**
 - **Weitere Optionen anzeigen**
@@ -24,7 +24,7 @@ Mit ++shift++ und Rechtsklick siehst du jeden Eintrag, jeweils in seiner Gruppe:
 
 - **Kopieren** und **Verschieben** ins andere Fenster, bei einem Ordner auch **Internen Link kopieren**
 - **In die Sammelmappe**, **Herunterladen**, **Prüfsummen erstellen**, **Archiv testen** und bei zwei Dateien **Dateien vergleichen**
-- **Symbolische Verknüpfung**, **Hart verlinken** und unter Windows **Verknüpfung erstellen**
+- **Symbolische Verknüpfung** und **Hart verlinken**
 - **Als Verknüpfung anlegen** bei einem Ordner, **Laufwerk umbenennen** und **Auswerfen** bei einem Laufwerk
 - **Als Administrator ausführen** bei einem Programm und unter Unraid **Rechte wie Unraid setzen**
 

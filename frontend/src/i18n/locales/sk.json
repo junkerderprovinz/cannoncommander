@@ -2121,7 +2121,9 @@
       "delete": "Aby ste mohli zmazať {what}, potrebujete oprávnenia správcu.",
       "trash": "Aby ste mohli presunúť {what} do koša, potrebujete oprávnenia správcu.",
       "restore": "Aby ste mohli obnoviť {what}, potrebujete oprávnenia správcu.",
-      "undo": "Aby ste mohli vrátiť späť {what}, potrebujete oprávnenia správcu."
+      "undo": "Aby ste mohli vrátiť späť {what}, potrebujete oprávnenia správcu.",
+      "rename": "Aby ste mohli premenovať {what}, potrebujete oprávnenia správcu.",
+      "create": "Aby ste tu mohli vytvoriť {what}, potrebujete oprávnenia správcu."
     },
     "howWindows": "Po kliknutí na Pokračovať požiada Windows o vaše povolenie a potom CannonCommander pokračuje.",
     "howLinux": "Po kliknutí na Pokračovať požiada systém o vaše heslo a potom CannonCommander pokračuje.",

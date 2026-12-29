@@ -1973,7 +1973,9 @@
       "delete": "Þú þarft stjórnandaréttindi til að eyða {what}.",
       "trash": "Þú þarft stjórnandaréttindi til að setja {what} í ruslið.",
       "restore": "Þú þarft stjórnandaréttindi til að endurheimta {what}.",
-      "undo": "Þú þarft stjórnandaréttindi til að afturkalla {what}."
+      "undo": "Þú þarft stjórnandaréttindi til að afturkalla {what}.",
+      "rename": "Þú þarft stjórnandaréttindi til að endurnefna {what}.",
+      "create": "Þú þarft stjórnandaréttindi til að búa til {what} hér."
     },
     "howWindows": "Með Halda áfram biður Windows um leyfi þitt og svo heldur CannonCommander áfram.",
     "howLinux": "Með Halda áfram biður kerfið um lykilorðið þitt og svo heldur CannonCommander áfram.",

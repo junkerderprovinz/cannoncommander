@@ -85,8 +85,6 @@ export async function saveText(path: string, text: string, how: { encoding?: str
   return { ...r.body, etag: r.etag };
 }
 
-export const touch = (path: string) => call('/fs/touch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path }) });
-
 // Which office suite the server works with; "none" keeps the built-in previews.
 export type OfficeKind = 'none' | 'onlyoffice' | 'eurooffice' | 'collabora';
 export interface OfficeSetup { kind: OfficeKind; url?: string }

@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/junkerderprovinz/cannoncommander/backend/internal/fileops"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/jobs"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/elevate"
@@ -71,5 +72,69 @@ func TestAnElevatedCopyKeepsAFolderTheAppCannotListWhereARuleCouldHideSomething(
 	}
 	if !e.gone("/mnt/user/backups/album/privat/a.jpg") {
 		t.Fatal("copied what the rules could not see")
+	}
+}
+
+// asked is elevated with a count of how often the helper started.
+func asked(t *testing.T) *int {
+	t.Helper()
+	n := new(int)
+	elevated(t, func() { *n++ })
+	return n
+}
+
+func TestARenameGoesOnWithAdministratorRights(t *testing.T) {
+	e := newEnv(t)
+	n := asked(t)
+	e.write("/mnt/user/fotos/a.jpg", "a", time.Time{})
+	var out fileops.Changed
+	body := map[string]any{"path": "/mnt/user/fotos/a.jpg", "name": "b.jpg", "elevate": true}
+	if code := e.call("anna", "POST", "/fs/rename", body, &out); code != http.StatusOK || out.Path != "/mnt/user/fotos/b.jpg" || out.Undo != "" {
+		t.Fatalf("%d %+v", code, out)
+	}
+	if *n != 1 || e.read("/mnt/user/fotos/b.jpg") != "a" || !e.gone("/mnt/user/fotos/a.jpg") {
+		t.Fatalf("the helper ran %d times", *n)
+	}
+}
+
+func TestAnElevatedRenameKeepsWhatHasTheName(t *testing.T) {
+	e := newEnv(t)
+	n := asked(t)
+	e.write("/mnt/user/fotos/a.jpg", "a", time.Time{})
+	e.write("/mnt/user/fotos/b.jpg", "b", time.Time{})
+	body := map[string]any{"path": "/mnt/user/fotos/a.jpg", "name": "b.jpg", "elevate": true}
+	if code := e.call("anna", "POST", "/fs/rename", body, nil); code != http.StatusConflict || *n != 0 || e.read("/mnt/user/fotos/b.jpg") != "b" {
+		t.Fatalf("%d after %d runs of the helper", code, *n)
+	}
+}
+
+func TestAFolderAndAFileAreMadeWithAdministratorRights(t *testing.T) {
+	e := newEnv(t)
+	n := asked(t)
+	if code := e.call("anna", "POST", "/fs/mkdir", map[string]any{"path": "/mnt/user/fotos/neu", "elevate": true}, nil); code != http.StatusCreated {
+		t.Fatalf("mkdir %d", code)
+	}
+	if code := e.call("anna", "POST", "/fs/touch", map[string]any{"path": "/mnt/user/fotos/neu/leer.txt", "elevate": true}, nil); code != http.StatusCreated {
+		t.Fatalf("touch %d", code)
+	}
+	if *n != 2 || e.read("/mnt/user/fotos/neu/leer.txt") != "" {
+		t.Fatalf("the helper ran %d times", *n)
+	}
+}
+
+func TestTheServerAsksForNoAdministratorRights(t *testing.T) {
+	e := newEnv(t)
+	e.write("/mnt/user/fotos/a.jpg", "a", time.Time{})
+	for route, body := range map[string]map[string]any{
+		"/fs/rename": {"path": "/mnt/user/fotos/a.jpg", "name": "b.jpg", "elevate": true},
+		"/fs/mkdir":  {"path": "/mnt/user/fotos/neu", "elevate": true},
+		"/fs/touch":  {"path": "/mnt/user/fotos/neu.txt", "elevate": true},
+	} {
+		if code := e.call("anna", "POST", route, body, nil); code != http.StatusConflict {
+			t.Errorf("%s: %d", route, code)
+		}
+	}
+	if e.read("/mnt/user/fotos/a.jpg") != "a" || !e.gone("/mnt/user/fotos/neu") || !e.gone("/mnt/user/fotos/neu.txt") {
+		t.Fatal("changed all the same")
 	}
 }

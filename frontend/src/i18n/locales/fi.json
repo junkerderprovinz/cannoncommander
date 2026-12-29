@@ -1973,7 +1973,9 @@
       "delete": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit poistaa {what}.",
       "trash": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit siirtää {what} roskakoriin.",
       "restore": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit palauttaa {what}.",
-      "undo": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit kumota {what}."
+      "undo": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit kumota {what}.",
+      "rename": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit nimetä uudelleen: {what}.",
+      "create": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit luoda tänne: {what}."
     },
     "howWindows": "Kun jatkat, Windows pyytää lupaasi ja sitten CannonCommander jatkaa.",
     "howLinux": "Kun jatkat, järjestelmä kysyy salasanaasi ja sitten CannonCommander jatkaa.",

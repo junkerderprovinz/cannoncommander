@@ -36,7 +36,7 @@ export const CATALOGUE: Record<MenuKind, string[][]> = {
 const EXTENDED: Record<MenuKind, string[]> = {
   row: [
     'folderBookmark', 'driveRename', 'editBuiltIn', 'runAs', 'copy', 'move', 'folderLink', 'collect', 'download',
-    'testArchive', 'checksum', 'diff', 'symlink', 'hardlink', 'createShortcut', 'cloudKeep', 'cloudFree', 'eject', 'fixPerms',
+    'testArchive', 'checksum', 'diff', 'symlink', 'hardlink', 'cloudKeep', 'cloudFree', 'eject', 'fixPerms',
   ],
   list: ['newFile', 'selectPattern', 'fixPerms', 'terminal'],
 };

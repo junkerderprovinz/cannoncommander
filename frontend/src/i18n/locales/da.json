@@ -1973,7 +1973,9 @@
       "delete": "Du skal have administratorrettigheder for at slette {what}.",
       "trash": "Du skal have administratorrettigheder for at lægge {what} i papirkurven.",
       "restore": "Du skal have administratorrettigheder for at gendanne {what}.",
-      "undo": "Du skal have administratorrettigheder for at fortryde {what}."
+      "undo": "Du skal have administratorrettigheder for at fortryde {what}.",
+      "rename": "Du skal have administratorrettigheder for at omdøbe {what}.",
+      "create": "Du skal have administratorrettigheder for at oprette {what} her."
     },
     "howWindows": "Med Fortsæt beder Windows om din tilladelse, og derefter fortsætter CannonCommander.",
     "howLinux": "Med Fortsæt beder systemet om din adgangskode, og derefter fortsætter CannonCommander.",

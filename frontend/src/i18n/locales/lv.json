@@ -2047,7 +2047,9 @@
       "delete": "Lai izdzēstu {what}, tev vajag administratora tiesības.",
       "trash": "Lai ievietotu {what} atkritnē, tev vajag administratora tiesības.",
       "restore": "Lai atjaunotu {what}, tev vajag administratora tiesības.",
-      "undo": "Lai atsauktu {what}, tev vajag administratora tiesības."
+      "undo": "Lai atsauktu {what}, tev vajag administratora tiesības.",
+      "rename": "Lai pārdēvētu {what}, tev vajag administratora tiesības.",
+      "create": "Lai šeit izveidotu {what}, tev vajag administratora tiesības."
     },
     "howWindows": "Kad turpināsi, Windows lūgs tavu atļauju, un pēc tam CannonCommander turpinās darbu.",
     "howLinux": "Kad turpināsi, sistēma prasīs tavu paroli, un pēc tam CannonCommander turpinās darbu.",

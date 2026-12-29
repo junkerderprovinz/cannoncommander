@@ -6,7 +6,9 @@
     "delete": "You need administrator rights to delete {what}.",
     "trash": "You need administrator rights to put {what} in the trash.",
     "restore": "You need administrator rights to restore {what}.",
-    "undo": "You need administrator rights to take {what} back."
+    "undo": "You need administrator rights to take {what} back.",
+    "rename": "You need administrator rights to rename {what}.",
+    "create": "You need administrator rights to create {what} here."
   },
   "howWindows": "Continue asks Windows for your permission, and then CannonCommander carries on.",
   "howLinux": "Continue asks the system for your password, and then CannonCommander carries on.",

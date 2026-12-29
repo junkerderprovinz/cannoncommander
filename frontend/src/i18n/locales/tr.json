@@ -1973,7 +1973,9 @@
       "delete": "{what} ancak yönetici haklarıyla silinebilir.",
       "trash": "{what} ancak yönetici haklarıyla çöp kutusuna atılabilir.",
       "restore": "{what} ancak yönetici haklarıyla geri yüklenebilir.",
-      "undo": "{what} ancak yönetici haklarıyla geri alınabilir."
+      "undo": "{what} ancak yönetici haklarıyla geri alınabilir.",
+      "rename": "{what} ancak yönetici haklarıyla yeniden adlandırılabilir.",
+      "create": "{what} burada ancak yönetici haklarıyla oluşturulabilir."
     },
     "howWindows": "Devam'a bastığında Windows iznini ister, ardından CannonCommander devam eder.",
     "howLinux": "Devam'a bastığında sistem parolanı ister, ardından CannonCommander devam eder.",

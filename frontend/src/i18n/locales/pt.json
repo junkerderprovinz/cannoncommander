@@ -2047,7 +2047,9 @@
       "delete": "Para eliminar {what}, precisa de privilégios de administrador.",
       "trash": "Para enviar {what} para a reciclagem, precisa de privilégios de administrador.",
       "restore": "Para restaurar {what}, precisa de privilégios de administrador.",
-      "undo": "Para anular {what}, precisa de privilégios de administrador."
+      "undo": "Para anular {what}, precisa de privilégios de administrador.",
+      "rename": "Para mudar o nome de {what}, precisa de privilégios de administrador.",
+      "create": "Para criar {what} aqui, precisa de privilégios de administrador."
     },
     "howWindows": "Ao continuar, o Windows pede a sua autorização e depois o CannonCommander prossegue.",
     "howLinux": "Ao continuar, o sistema pede a sua palavra-passe e depois o CannonCommander prossegue.",

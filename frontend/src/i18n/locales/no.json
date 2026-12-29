@@ -1973,7 +1973,9 @@
       "delete": "Du trenger administratorrettigheter for å slette {what}.",
       "trash": "Du trenger administratorrettigheter for å legge {what} i papirkurven.",
       "restore": "Du trenger administratorrettigheter for å gjenopprette {what}.",
-      "undo": "Du trenger administratorrettigheter for å angre {what}."
+      "undo": "Du trenger administratorrettigheter for å angre {what}.",
+      "rename": "Du trenger administratorrettigheter for å gi {what} nytt navn.",
+      "create": "Du trenger administratorrettigheter for å opprette {what} her."
     },
     "howWindows": "Med Fortsett ber Windows om tillatelsen din, og så fortsetter CannonCommander.",
     "howLinux": "Med Fortsett ber systemet om passordet ditt, og så fortsetter CannonCommander.",

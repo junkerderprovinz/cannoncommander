@@ -17,6 +17,7 @@ import { usePanels } from '@/stores/panels';
 import { houseName } from '@/ui/house/name';
 import { made } from '@/ui/house/scenes';
 import { plural, setPrimary, setStart } from '@/ui/kit';
+import { renameAll } from './all';
 import EditBody, { type EditState } from './EditBody.vue';
 import PatternBody, { type PatternState } from './PatternBody.vue';
 import RenameBody, { type RenameState } from './RenameBody.vue';
@@ -45,7 +46,9 @@ function multiRename() {
 
   async function apply() {
     try {
-      const result = await tools.renameBatch({ paths, mask: { ...st.o } });
+      const changed = st.rows.filter((r) => r.new !== r.old).map((r) => r.old);
+      const result = await renameAll(changed, { paths, mask: { ...st.o } });
+      if (!result) return;
       lastMask = { ...st.o };
       renamed(result.rows, result, panel, dir);
     } catch (e) {
@@ -130,8 +133,8 @@ function renameEditor() {
       { label: t('rename.rename'), g: 'IconPencil', primary: true, disabled: true, run: () => {
         if (st.lines !== st.nodes.length || st.rows.some((r) => r.error)) return false;
         const rows = st.rows.map((r, i) => ({ path: join(st.nodes[i]!.at, r.old), old: r.old, new: r.new }));
-        tools.renameBatch({ paths: rows.map((r) => r.path), names: rows.map((r) => r.new) })
-          .then((result) => renamed(rows, result, panel, dir), failed);
+        renameAll(rows.filter((r) => r.new !== r.old).map((r) => r.old), { paths: rows.map((r) => r.path), names: rows.map((r) => r.new) })
+          .then((result) => { if (result) renamed(rows, result, panel, dir); }, failed);
         return true;
       } }],
   });

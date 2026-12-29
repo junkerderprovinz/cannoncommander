@@ -11,6 +11,7 @@ import (
 	"github.com/gtsteffaniak/go-logger/logger"
 
 	v1 "github.com/junkerderprovinz/cannoncommander/backend/internal/api/v1"
+	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/elevate"
 )
 
@@ -59,6 +60,31 @@ func (r *Run) Elevated(ctx context.Context, items []Item, ops []elevate.Op, afte
 		}
 	}
 	return nil
+}
+
+// AsAdmin makes ops with administrator rights after one prompt and returns
+// the error of each, nil for one that went through. An operation the helper
+// never got to has the reason for that.
+func AsAdmin(ctx context.Context, ops ...AdminOp) []error {
+	errs := make([]error, len(ops))
+	list := make([]elevate.Op, len(ops))
+	for i, op := range ops {
+		errs[i] = errNoHelper
+		list[i] = elevate.Op{Kind: op.Kind, From: op.From, To: op.To}
+	}
+	var err error = errNotElevatable
+	if desktop.Active() {
+		err = elevate.Run(ctx, list, func(i int, err error) { errs[i] = ElevationError(err) })
+	}
+	if err != nil {
+		logger.Warningf("jobs: administrator rights: %v", err)
+		for i := range errs {
+			if errs[i] == errNoHelper {
+				errs[i] = ElevationError(err)
+			}
+		}
+	}
+	return errs
 }
 
 // ElevationError says an error of elevate.Run, or of one of its operations,

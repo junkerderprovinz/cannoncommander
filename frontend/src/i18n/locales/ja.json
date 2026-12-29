@@ -1899,7 +1899,9 @@
       "delete": "{what} を削除するには管理者権限が必要です。",
       "trash": "{what} をごみ箱に移動するには管理者権限が必要です。",
       "restore": "{what} を復元するには管理者権限が必要です。",
-      "undo": "{what} を元に戻すには管理者権限が必要です。"
+      "undo": "{what} を元に戻すには管理者権限が必要です。",
+      "rename": "{what} の名前を変更するには管理者権限が必要です。",
+      "create": "{what} をここに作成するには管理者権限が必要です。"
     },
     "howWindows": "続行すると Windows が許可を求め、その後 CannonCommander が処理を続けます。",
     "howLinux": "続行するとシステムがパスワードを求め、その後 CannonCommander が処理を続けます。",

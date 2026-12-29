@@ -2121,7 +2121,9 @@
       "delete": "Kad ištrintum {what}, reikia administratoriaus teisių.",
       "trash": "Kad perkeltum {what} į šiukšlinę, reikia administratoriaus teisių.",
       "restore": "Kad atkurtum {what}, reikia administratoriaus teisių.",
-      "undo": "Kad atšauktum {what}, reikia administratoriaus teisių."
+      "undo": "Kad atšauktum {what}, reikia administratoriaus teisių.",
+      "rename": "Kad pervardytum {what}, reikia administratoriaus teisių.",
+      "create": "Kad sukurtum {what} čia, reikia administratoriaus teisių."
     },
     "howWindows": "Kai tęsi, Windows paprašys tavo leidimo, o tada CannonCommander tęs darbą.",
     "howLinux": "Kai tęsi, sistema paprašys tavo slaptažodžio, o tada CannonCommander tęs darbą.",

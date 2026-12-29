@@ -2,6 +2,7 @@
 // Notepad++'s line commands, find and replace with regular expressions and a markdown preview. In the desktop app
 // F4 may open another program instead, which desktop.ts hands in.
 import './editor.css';
+import { ops } from '@/api/ops';
 import { action } from '@/core/actions';
 import { lazyComponent, twice } from '@/core/lazy';
 import { bindKey, inScope } from '@/core/keymap';
@@ -9,8 +10,9 @@ import { prefs } from '@/core/prefs';
 import { toast } from '@/core/toast';
 import { go, view } from '@/core/views';
 import { type WinEntry, win } from '@/core/windows';
+import { making } from '@/features/elevate/ask';
 import { current, hooks, officeName, openInOffice } from '@/features/viewer';
-import { office, touch } from '@/features/viewer/content';
+import { office } from '@/features/viewer/content';
 import { editable, type FileNode, joinPath, unsure, viewKind } from '@/features/viewer/kinds';
 import { textInside } from '@/files/sniff';
 import { t, tl } from '@/i18n';
@@ -95,7 +97,8 @@ export default function setup() {
       head: t('editor.newFile'), value: t('editor.newName'), stem: true, verb: t('editor.create'), g: 'IconFileText',
       art: (taken) => made('newfile', taken), takenText: t('editor.exists'),
       taken: (name) => !!listing.lists.get(folder)?.items.some((k) => k.name === name),
-      run: (name) => touch(joinPath(folder, name)).then(async () => {
+      run: (name) => making(folder, name, (elevate) => ops.touch(joinPath(folder, name), elevate)).then(async (done) => {
+        if (!done) return;
         listing.invalidate(folder);
         await listing.load(folder).catch(() => null);
         const idx = F.entries().findIndex((k) => k.name === name);

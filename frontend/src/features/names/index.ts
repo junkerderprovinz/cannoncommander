@@ -11,6 +11,7 @@ import { useListing } from '@/stores/listing';
 import { usePanels } from '@/stores/panels';
 import { useJobs } from '@/stores/jobs';
 import { jobError } from '@/features/jobs/label';
+import { making, orElevated } from '@/features/elevate/ask';
 import { undoAct } from '@/features/undo/act';
 import { goOnAnyway } from '@/features/usedby/usedby';
 import { freeName, namesIn, reveal } from '@/ui/tools';
@@ -38,8 +39,7 @@ async function follow(folder: string, panel: number, name: string) {
 // A container or VM that uses the entry loses it under the old name. It answers whether the entry was renamed.
 async function renameUsed(folder: string, from: string, to: string) {
   const go = await goOnAnyway([join(folder, from)], t('names.rename'), t('names.renameAnyway', { name: from }), t('names.rename'), 'IconPencil');
-  if (go) await ops.rename(join(folder, from), to);
-  return go;
+  return go && !!(await orElevated('rename', from, from, (elevate) => ops.rename(join(folder, from), to, elevate)));
 }
 
 // A name the row cannot take throws, so the field stays open and says why. The mark goes along with the entry.
@@ -74,13 +74,13 @@ export default function setup() {
 
   action('newFolder', { label: tl('names.newFolder'), g: 'IconFolderAdd', key: 'F7', needs: 'writable', run: () => {
     const folder = here();
-    nameWindow('newfolder', t('names.newFolder'), t('names.newFolder'), t('names.create'), 'IconFolderAdd', false, (name) => ops.mkdir(join(folder, name)));
+    nameWindow('newfolder', t('names.newFolder'), t('names.newFolder'), t('names.create'), 'IconFolderAdd', false, (name) => making(folder, name, (elevate) => ops.mkdir(join(folder, name), elevate)));
   } });
   // The editor brings its own Neue Datei, which opens the file right away; this one only makes it.
   if (!actions.newFile) {
     action('newFile', { label: tl('names.newFile'), g: 'IconFileText', key: 'Shift+F4', needs: 'writable', run: () => {
       const folder = here();
-      nameWindow('newfile', t('names.newFile'), t('names.newFileName'), t('names.create'), 'IconFileText', true, (name) => ops.touch(join(folder, name)));
+      nameWindow('newfile', t('names.newFile'), t('names.newFileName'), t('names.create'), 'IconFileText', true, (name) => making(folder, name, (elevate) => ops.touch(join(folder, name), elevate)));
     } });
   }
   action('folderWithSel', { label: tl('names.folderWithSel'), g: 'IconFolderAdd', key: 'Shift+F7', needs: ['sel', 'writable'], run: () => {

@@ -2047,7 +2047,9 @@
       "delete": "Para eliminar {what}, necesitas permisos de administrador.",
       "trash": "Para llevar {what} a la papelera, necesitas permisos de administrador.",
       "restore": "Para restaurar {what}, necesitas permisos de administrador.",
-      "undo": "Para deshacer {what}, necesitas permisos de administrador."
+      "undo": "Para deshacer {what}, necesitas permisos de administrador.",
+      "rename": "Para cambiar el nombre de {what}, necesitas permisos de administrador.",
+      "create": "Para crear {what} aquí, necesitas permisos de administrador."
     },
     "howWindows": "Con Continuar, Windows te pide permiso y después CannonCommander sigue.",
     "howLinux": "Con Continuar, el sistema te pide tu contraseña y después CannonCommander sigue.",

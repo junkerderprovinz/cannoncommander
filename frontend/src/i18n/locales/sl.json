@@ -2121,7 +2121,9 @@
       "delete": "Da izbrišete {what}, potrebujete skrbniške pravice.",
       "trash": "Da premaknete {what} v koš, potrebujete skrbniške pravice.",
       "restore": "Da obnovite {what}, potrebujete skrbniške pravice.",
-      "undo": "Da razveljavite {what}, potrebujete skrbniške pravice."
+      "undo": "Da razveljavite {what}, potrebujete skrbniške pravice.",
+      "rename": "Da preimenujete {what}, potrebujete skrbniške pravice.",
+      "create": "Da tukaj ustvarite {what}, potrebujete skrbniške pravice."
     },
     "howWindows": "Ko nadaljujete, Windows vpraša za vaše dovoljenje, nato CannonCommander nadaljuje.",
     "howLinux": "Ko nadaljujete, sistem vpraša za vaše geslo, nato CannonCommander nadaljuje.",
