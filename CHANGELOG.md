@@ -4,9 +4,9 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/cannoncommander/releases).
 
-## v1.6.8 (2026-12-29)
+## v1.6.9 (2026-12-29)
 
-**TL;DR:** A search finds files that another program wrote while CannonCommander was reading the folder. A window you confirm goes away without flashing up once more.
+**TL;DR:** When a scan met a named pipe, CannonCommander stopped reading folders altogether, so a search like `*.mkv` missed everything that arrived later. Scans get past pipes now. After the update, new files turn up once the first scan has read their folder, which can take a while on a large server. A window you confirm also goes away without flashing up once more.
 
 ## ⚡ Improved
 
@@ -14,7 +14,9 @@ Every release is written by hand. The full notes for each release are in
 
 ## 🐛 Fixed
 
-- **A search finds what an unpacker wrote during a scan.** When a program such as a downloader kept writing into a folder during a long scan, CannonCommander treated that folder as already read, so a search like `*.mkv` missed the files in its subfolders. Each scan now counts from the moment it started, so the next one reads such a folder again.
+- **A named pipe no longer stops the scan.** Some containers leave named pipes in their folders, and opening one waits until another program writes to it. The scan waited forever and never reached the other folders. It now opens regular files only.
+- **A search finds what an unpacker wrote during a scan.** When a program such as a downloader kept writing into a folder during a long scan, CannonCommander treated that folder as already read, so a search missed the files in its subfolders. Each scan now counts from the moment it started, so the next one reads such a folder again.
+- **A folder with an old date is read again.** Some unpackers give a folder back its original date, so a scan could take it for unchanged and miss the files inside. CannonCommander now compares that date with the one it stored and reads the folder when they differ.
 - **A confirmed window closes without coming back.** After you confirmed a question, for example Really delete? or Replace in a name conflict, the window could show up again for a moment before it closed. It now fades out.
 
 ## v1.6.7 (2026-12-28)
