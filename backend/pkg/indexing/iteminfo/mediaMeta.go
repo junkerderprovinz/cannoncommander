@@ -299,6 +299,10 @@ func HasAlbumArt(filePath string, extension string) bool {
 
 // DetectTypeByHeader detects the MIME type of a file based on its header.
 func DetectTypeByHeader(realPath string) string {
+	// Opening a named pipe waits until something writes to it.
+	if info, err := os.Stat(realPath); err != nil || !info.Mode().IsRegular() {
+		return "blob"
+	}
 	file, err := os.Open(realPath)
 	if err != nil {
 		return "blob"
