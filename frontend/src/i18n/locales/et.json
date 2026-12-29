@@ -1259,8 +1259,6 @@
       "about1": "Sepistan CannonCommander täiesti üksi, oma vabast ajast, kirjutuslaua taga, mis on näinud paremaid losse. Olen lihtne rüütel ilma täis varakambrita ja mu äpid ei too mulle ühtki münti. Iga koodirida, iga tõlge ja iga parandatud viga sünnib mu vabadel tundidel.",
       "about2": "Kui CannonCommander teenib sind hästi, viska oma rüütlile münt. See aitab päriselt, hoiab sepikoja tule põlemas ja maksab kohvi või koola eest. Oleneb tujust.",
       "coffeeButton": "Osta mulle kohv",
-      "appeal": "Viska oma rüütlile münt. See aitab päriselt ja hoiab sepikoja tule põlemas. Kõik, mida ma teen, on tasuta ja reklaamideta.",
-      "coffeeIntro": "Makse toimub Buy Me a Coffee kaudu. Kontot pole vaja.",
       "crypto": "Krüpto",
       "cryptoTitle": "Anneta krüptoga",
       "networks": "Võrgud",
@@ -1270,7 +1268,6 @@
       "yearly": "Iga aasta",
       "amount": "Summa",
       "otherAmount": "Muu summa",
-      "paypalIntro": "Makse toimub PayPali kaudu, sinu PayPali kontoga või kaardiga ilma kontota.",
       "paypalLoading": "PayPali laaditakse…",
       "paypalThanks": "Aitäh, sinu annetus jõudis kohale.",
       "paypalFailed": "PayPal pole praegu kättesaadav. Proovi hiljem uuesti või vali mõni muu viis annetada.",
@@ -1975,7 +1972,8 @@
       "restore": "Et {what} taastada, on sul vaja administraatori õigusi.",
       "undo": "Et {what} tagasi võtta, on sul vaja administraatori õigusi.",
       "rename": "Et {what} ümber nimetada, on sul vaja administraatori õigusi.",
-      "create": "Et {what} siia luua, on sul vaja administraatori õigusi."
+      "create": "Et {what} siia luua, on sul vaja administraatori õigusi.",
+      "save": "Et {what} salvestada, on sul vaja administraatori õigusi."
     },
     "howWindows": "Jätkamisel küsib Windows sinu luba ja siis jätkab CannonCommander.",
     "howLinux": "Jätkamisel küsib süsteem sinu parooli ja siis jätkab CannonCommander.",
@@ -2203,7 +2201,7 @@
     "noteName": "Jagatud"
   },
   "install": {
-    "manifest": "Failihaldur sinu Unraidi serverile, kahe paneeliga nagu Krusader",
+    "manifest": "Failihaldur kahe paneeliga nagu Krusader",
     "title": "Paigalda rakendusena",
     "already": "CannonCommander töötab juba rakendusena",
     "installed": "CannonCommander on nüüd rakendusena paigaldatud",
@@ -3222,6 +3220,10 @@
     "tile": "Kontekstimenüü",
     "more": "Kuva rohkem suvandeid",
     "runAs": "Käivita administraatorina",
+    "startAdd": "Lisa menüüsse Start",
+    "startRemove": "Eemalda menüüst Start",
+    "startAdded": "{name} on nüüd menüüs Start. Windows näitab seda seal umbes minuti pärast, paremklõpsuga saad selle ka kinnitada.",
+    "startRemoved": "{name} ei ole enam menüüs Start.",
     "looking": "Otsin toiminguid …",
     "noActions": "Rohkem toiminguid pole",
     "rowTitle": "Failide ja kaustade menüü",

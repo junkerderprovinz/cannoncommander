@@ -1305,8 +1305,6 @@
       "about1": "Făuresc CannonCommander complet singur, în timpul liber, la un birou care a văzut și castele mai bune. Sunt un simplu cavaler fără o vistierie plină, iar aplicațiile mele nu-mi aduc nicio monedă. Fiecare linie de cod, fiecare traducere și fiecare eroare pe care o repar vine din orele mele libere.",
       "about2": "Dacă CannonCommander te servește bine, aruncă o monedă cavalerului tău. Chiar ajută, ține focul aprins în fierărie și plătește cafeaua sau cola. Depinde de dispoziție.",
       "coffeeButton": "Fă-mi cinste cu o cafea",
-      "appeal": "Aruncă o monedă cavalerului tău. Chiar ajută și ține focul aprins în fierărie. Tot ce construiesc e gratuit și nu afișează reclame.",
-      "coffeeIntro": "Plata se face prin Buy Me a Coffee. Nu ai nevoie de cont.",
       "crypto": "Cripto",
       "cryptoTitle": "Donează în cripto",
       "networks": "Rețele",
@@ -1316,7 +1314,6 @@
       "yearly": "Anual",
       "amount": "Sumă",
       "otherAmount": "Altă sumă",
-      "paypalIntro": "Plata se face prin PayPal, cu contul tău PayPal sau cu cardul, fără cont.",
       "paypalLoading": "Se încarcă PayPal…",
       "paypalThanks": "Mulțumesc, donația ta a ajuns.",
       "paypalFailed": "PayPal nu poate fi accesat acum. Încearcă mai târziu sau alege alt mod de a dona.",
@@ -2049,7 +2046,8 @@
       "restore": "Ca să restaurezi {what}, ai nevoie de drepturi de administrator.",
       "undo": "Ca să anulezi {what}, ai nevoie de drepturi de administrator.",
       "rename": "Ca să redenumești {what}, ai nevoie de drepturi de administrator.",
-      "create": "Ca să creezi {what} aici, ai nevoie de drepturi de administrator."
+      "create": "Ca să creezi {what} aici, ai nevoie de drepturi de administrator.",
+      "save": "Ca să salvezi {what}, ai nevoie de drepturi de administrator."
     },
     "howWindows": "Cu Continuă, Windows îți cere permisiunea, apoi CannonCommander merge mai departe.",
     "howLinux": "Cu Continuă, sistemul îți cere parola, apoi CannonCommander merge mai departe.",
@@ -2280,7 +2278,7 @@
     "noteName": "Partajat"
   },
   "install": {
-    "manifest": "Manager de fișiere pentru serverul tău Unraid, cu două panouri ca Krusader",
+    "manifest": "Manager de fișiere cu două panouri ca Krusader",
     "title": "Instalează ca aplicație",
     "already": "CannonCommander rulează deja ca aplicație",
     "installed": "CannonCommander este acum instalat ca aplicație",
@@ -3325,6 +3323,10 @@
     "tile": "Meniu contextual",
     "more": "Afișați mai multe opțiuni",
     "runAs": "Executare ca administrator",
+    "startAdd": "Adaugă în meniul Start",
+    "startRemove": "Scoate din meniul Start",
+    "startAdded": "{name} este acum în meniul Start. Windows îl afișează acolo după aproximativ un minut, iar cu un clic dreapta îl poți și fixa.",
+    "startRemoved": "{name} nu mai este în meniul Start.",
     "looking": "Se caută acțiuni …",
     "noActions": "Nu mai sunt alte acțiuni",
     "rowTitle": "Meniu pentru fișiere și dosare",

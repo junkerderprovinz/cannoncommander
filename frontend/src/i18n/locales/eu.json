@@ -1259,8 +1259,6 @@
       "about1": "CannonCommander bakarrik forjatzen dut, nire denbora librean, gaztelu hobeak ikusi dituen idazmahai batean. Zaldun xume bat naiz, altxortegi beterik gabe, eta nire aplikazioek ez didate txanpon bakar bat ere ematen. Kode lerro bakoitza, itzulpen bakoitza eta konpontzen dudan akats bakoitza nire ordu libreetatik dator.",
       "about2": "CannonCommander(e)k ondo zerbitzatzen bazaitu, bota txanpon bat zure zaldunari. Benetan laguntzen du, burdinolako sua piztuta mantentzen du eta kafea edo kola ordaintzen du. Aldartearen arabera.",
       "coffeeButton": "Erosi kafe bat",
-      "appeal": "Bota txanpon bat zure zaldunari. Benetan laguntzen du eta burdinolako sua piztuta mantentzen du. Egiten dudan guztia doakoa da eta ez du iragarkirik erakusten.",
-      "coffeeIntro": "Ordainketa Buy Me a Coffee bidez egiten da. Ez duzu konturik behar.",
       "crypto": "Kripto",
       "cryptoTitle": "Eman kriptoarekin",
       "networks": "Sareak",
@@ -1270,7 +1268,6 @@
       "yearly": "Urtero",
       "amount": "Zenbatekoa",
       "otherAmount": "Beste zenbateko bat",
-      "paypalIntro": "Ordainketa PayPal bidez egiten da, zure PayPal kontuarekin edo txartelarekin konturik gabe.",
       "paypalLoading": "PayPal kargatzen…",
       "paypalThanks": "Eskerrik asko, zure dohaintza iritsi da.",
       "paypalFailed": "Une honetan ezin da PayPal-era iritsi. Saiatu berriro geroago edo aukeratu emateko beste modu bat.",
@@ -1975,7 +1972,8 @@
       "restore": "{what} leheneratzeko, administratzaile-baimenak behar dituzu.",
       "undo": "{what} desegiteko, administratzaile-baimenak behar dituzu.",
       "rename": "{what} izenez aldatzeko, administratzaile-baimenak behar dituzu.",
-      "create": "{what} hemen sortzeko, administratzaile-baimenak behar dituzu."
+      "create": "{what} hemen sortzeko, administratzaile-baimenak behar dituzu.",
+      "save": "{what} gordetzeko, administratzaile-baimenak behar dituzu."
     },
     "howWindows": "Jarraitu sakatuta, Windowsek zure baimena eskatuko du, eta gero CannonCommanderrek jarraituko du.",
     "howLinux": "Jarraitu sakatuta, sistemak zure pasahitza eskatuko du, eta gero CannonCommanderrek jarraituko du.",
@@ -2203,7 +2201,7 @@
     "noteName": "Partekatua"
   },
   "install": {
-    "manifest": "Zure Unraid zerbitzarirako fitxategi-kudeatzailea, bi panelekin, Krusader bezala",
+    "manifest": "Bi panel dituen fitxategi-kudeatzailea, Krusader bezala",
     "title": "Instalatu aplikazio gisa",
     "already": "CannonCommander aplikazio gisa dabil jada",
     "installed": "CannonCommander aplikazio gisa instalatuta dago orain",
@@ -3222,6 +3220,10 @@
     "tile": "Laster-menua",
     "more": "Erakutsi aukera gehiago",
     "runAs": "Exekutatu administratzaile gisa",
+    "startAdd": "Gehitu Hasiera menura",
+    "startRemove": "Kendu Hasiera menutik",
+    "startAdded": "{name} Hasiera menuan dago orain. Windowsek minutu bat inguru barru erakutsiko du han, eta eskuineko klikarekin ainguratu ere egin dezakezu.",
+    "startRemoved": "{name} ez dago jada Hasiera menuan.",
     "looking": "Ekintzak bilatzen …",
     "noActions": "Ez dago ekintza gehiagorik",
     "rowTitle": "Fitxategi eta karpetetarako menua",

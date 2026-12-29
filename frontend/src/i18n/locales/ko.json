@@ -1213,8 +1213,6 @@
       "about1": "CannonCommander는 제가 여가 시간에, 더 좋은 성들을 보아 온 책상에서 혼자 벼려 냅니다. 저는 보물 창고가 가득 차지 않은 평범한 기사이고, 제 앱들은 동전 한 닢도 벌어다 주지 않습니다. 코드 한 줄, 번역 하나, 고친 버그 하나하나가 모두 제 자유 시간에서 나옵니다.",
       "about2": "CannonCommander가 잘 쓰이고 있다면 기사에게 동전 한 닢을 던져 주세요. 정말 도움이 되고, 대장간의 불을 계속 지피며, 커피나 콜라 값이 됩니다. 기분에 따라서요.",
       "coffeeButton": "커피 사주기",
-      "appeal": "기사에게 동전 한 닢을 던져 주세요. 정말 도움이 되고 대장간의 불을 계속 지펴 줍니다. 제가 만드는 것은 모두 무료이고 광고도 없습니다.",
-      "coffeeIntro": "결제는 Buy Me a Coffee에서 진행됩니다. 계정이 없어도 됩니다.",
       "crypto": "암호화폐",
       "cryptoTitle": "암호화폐로 후원",
       "networks": "네트워크",
@@ -1224,7 +1222,6 @@
       "yearly": "매년",
       "amount": "금액",
       "otherAmount": "다른 금액",
-      "paypalIntro": "결제는 PayPal에서 진행됩니다. PayPal 계정으로 하거나 계정 없이 카드로 할 수 있습니다.",
       "paypalLoading": "PayPal 불러오는 중…",
       "paypalThanks": "감사합니다. 후원이 도착했습니다.",
       "paypalFailed": "지금은 PayPal에 연결할 수 없습니다. 나중에 다시 시도하거나 다른 방법을 고르세요.",
@@ -1901,7 +1898,8 @@
       "restore": "{what}을(를) 복원하려면 관리자 권한이 필요합니다.",
       "undo": "{what}을(를) 되돌리려면 관리자 권한이 필요합니다.",
       "rename": "{what}의 이름을 바꾸려면 관리자 권한이 필요합니다.",
-      "create": "{what}을(를) 여기에 만들려면 관리자 권한이 필요합니다."
+      "create": "{what}을(를) 여기에 만들려면 관리자 권한이 필요합니다.",
+      "save": "{what}을(를) 저장하려면 관리자 권한이 필요합니다."
     },
     "howWindows": "계속을 누르면 Windows에서 허락을 요청하고, 그다음 CannonCommander가 이어서 작업합니다.",
     "howLinux": "계속을 누르면 시스템에서 비밀번호를 묻고, 그다음 CannonCommander가 이어서 작업합니다.",
@@ -2126,7 +2124,7 @@
     "noteName": "공유됨"
   },
   "install": {
-    "manifest": "Unraid 서버용 파일 관리자, Krusader처럼 패널이 두 개",
+    "manifest": "Krusader처럼 패널이 두 개인 파일 관리자",
     "title": "앱으로 설치",
     "already": "CannonCommander가 이미 앱으로 실행 중입니다",
     "installed": "CannonCommander가 앱으로 설치되었습니다",
@@ -3119,6 +3117,10 @@
     "tile": "오른쪽 클릭 메뉴",
     "more": "더 많은 옵션 표시",
     "runAs": "관리자 권한으로 실행",
+    "startAdd": "시작 메뉴에 추가",
+    "startRemove": "시작 메뉴에서 제거",
+    "startAdded": "이제 {name}이(가) 시작 메뉴에 있습니다. 약 1분 후 Windows가 거기에 표시하며, 마우스 오른쪽 버튼으로 고정할 수도 있습니다.",
+    "startRemoved": "{name}이(가) 더 이상 시작 메뉴에 없습니다.",
     "looking": "작업을 찾는 중 …",
     "noActions": "더 이상 작업이 없습니다",
     "rowTitle": "파일 및 폴더 메뉴",

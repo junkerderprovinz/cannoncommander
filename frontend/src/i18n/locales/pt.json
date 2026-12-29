@@ -1305,8 +1305,6 @@
       "about1": "Forjo CannonCommander sozinho, no meu tempo livre, numa secretária que já viu melhores castelos. Sou um simples cavaleiro sem o tesouro cheio, e as minhas apps não me rendem uma única moeda. Cada linha de código, cada tradução e cada erro que corrijo nasce das minhas horas livres.",
       "about2": "Se CannonCommander te serve bem, atira uma moeda ao teu cavaleiro. Ajuda mesmo, mantém aceso o fogo da forja e paga o café ou a cola. Depende do humor.",
       "coffeeButton": "Paga-me um café",
-      "appeal": "Atira uma moeda ao teu cavaleiro. Ajuda mesmo e mantém aceso o fogo da forja. Tudo o que construo é gratuito e não mostra anúncios.",
-      "coffeeIntro": "O pagamento é feito através do Buy Me a Coffee. Não precisas de conta.",
       "crypto": "Cripto",
       "cryptoTitle": "Doar com cripto",
       "networks": "Redes",
@@ -1316,7 +1314,6 @@
       "yearly": "Anual",
       "amount": "Valor",
       "otherAmount": "Outro montante",
-      "paypalIntro": "O pagamento é feito através do PayPal, com a tua conta PayPal ou com cartão sem conta.",
       "paypalLoading": "A carregar o PayPal…",
       "paypalThanks": "Obrigado, o teu donativo chegou.",
       "paypalFailed": "Não é possível contactar o PayPal neste momento. Tenta mais tarde ou escolhe outra forma de contribuir.",
@@ -2049,7 +2046,8 @@
       "restore": "Para restaurar {what}, precisa de privilégios de administrador.",
       "undo": "Para anular {what}, precisa de privilégios de administrador.",
       "rename": "Para mudar o nome de {what}, precisa de privilégios de administrador.",
-      "create": "Para criar {what} aqui, precisa de privilégios de administrador."
+      "create": "Para criar {what} aqui, precisa de privilégios de administrador.",
+      "save": "Para guardar {what}, precisa de privilégios de administrador."
     },
     "howWindows": "Ao continuar, o Windows pede a sua autorização e depois o CannonCommander prossegue.",
     "howLinux": "Ao continuar, o sistema pede a sua palavra-passe e depois o CannonCommander prossegue.",
@@ -2280,7 +2278,7 @@
     "noteName": "Partilhado"
   },
   "install": {
-    "manifest": "Gestor de ficheiros para o seu servidor Unraid, com dois painéis como o Krusader",
+    "manifest": "Gestor de ficheiros com dois painéis como o Krusader",
     "title": "Instalar como aplicação",
     "already": "O CannonCommander já está a correr como aplicação",
     "installed": "O CannonCommander está agora instalado como aplicação",
@@ -3325,6 +3323,10 @@
     "tile": "Menu de contexto",
     "more": "Mostrar mais opções",
     "runAs": "Executar como administrador",
+    "startAdd": "Adicionar ao menu Iniciar",
+    "startRemove": "Remover do menu Iniciar",
+    "startAdded": "{name} está agora no menu Iniciar. O Windows mostra-o lá ao fim de cerca de um minuto, com um clique direito também o pode afixar.",
+    "startRemoved": "{name} já não está no menu Iniciar.",
     "looking": "A procurar ações …",
     "noActions": "Não há mais ações",
     "rowTitle": "Menu de ficheiros e pastas",

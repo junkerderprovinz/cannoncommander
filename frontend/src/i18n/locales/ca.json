@@ -1305,8 +1305,6 @@
       "about1": "Forjo CannonCommander tot sol, en el meu temps lliure, en un escriptori que ha vist castells millors. Soc un simple cavaller sense el tresor ple, i les meves aplicacions no em fan guanyar ni una moneda. Cada línia de codi, cada traducció i cada error que corregeixo surt de les meves hores lliures.",
       "about2": "Si CannonCommander et fa un bon servei, llança una moneda al teu cavaller. Ajuda de debò, manté encès el foc de la farga i paga el cafè o la cola. Segons l'humor.",
       "coffeeButton": "Convida’m a un cafè",
-      "appeal": "Llança una moneda al teu cavaller. Ajuda de debò i manté encès el foc de la farga. Tot el que construeixo és gratuït i no mostra anuncis.",
-      "coffeeIntro": "El pagament es fa a través de Buy Me a Coffee. No et cal cap compte.",
       "crypto": "Cripto",
       "cryptoTitle": "Donar amb cripto",
       "networks": "Xarxes",
@@ -1316,7 +1314,6 @@
       "yearly": "Anual",
       "amount": "Import",
       "otherAmount": "Un altre import",
-      "paypalIntro": "El pagament es fa a través de PayPal, amb el teu compte de PayPal o amb targeta sense compte.",
       "paypalLoading": "S'està carregant PayPal…",
       "paypalThanks": "Gràcies, el teu donatiu ha arribat.",
       "paypalFailed": "Ara mateix no es pot accedir a PayPal. Torna-ho a provar més tard o tria una altra manera de fer un donatiu.",
@@ -2049,7 +2046,8 @@
       "restore": "Per restaurar {what}, necessiteu permisos d'administrador.",
       "undo": "Per desfer {what}, necessiteu permisos d'administrador.",
       "rename": "Per canviar el nom de {what}, necessiteu permisos d'administrador.",
-      "create": "Per crear {what} aquí, necessiteu permisos d'administrador."
+      "create": "Per crear {what} aquí, necessiteu permisos d'administrador.",
+      "save": "Per desar {what}, necessiteu permisos d'administrador."
     },
     "howWindows": "Amb Continua, el Windows us demana permís i després CannonCommander segueix.",
     "howLinux": "Amb Continua, el sistema us demana la contrasenya i després CannonCommander segueix.",
@@ -2280,7 +2278,7 @@
     "noteName": "Compartit"
   },
   "install": {
-    "manifest": "Gestor de fitxers per al vostre servidor Unraid, amb dos panells com el Krusader",
+    "manifest": "Gestor de fitxers amb dos panells com el Krusader",
     "title": "Instal·la com a aplicació",
     "already": "El CannonCommander ja s'executa com a aplicació",
     "installed": "El CannonCommander ja està instal·lat com a aplicació",
@@ -3325,6 +3323,10 @@
     "tile": "Menú contextual",
     "more": "Mostra més opcions",
     "runAs": "Executa com a administrador",
+    "startAdd": "Afegeix al menú Inici",
+    "startRemove": "Treu del menú Inici",
+    "startAdded": "{name} ja és al menú Inici. El Windows l’hi mostra al cap d’un minut més o menys, i amb un clic dret també el podeu ancorar.",
+    "startRemoved": "{name} ja no és al menú Inici.",
     "looking": "S'estan cercant accions …",
     "noActions": "No hi ha més accions",
     "rowTitle": "Menú per a fitxers i carpetes",

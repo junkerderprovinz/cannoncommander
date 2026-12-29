@@ -1351,8 +1351,6 @@
       "about1": "CannonCommander kalu visiškai vienas, laisvalaikiu, prie stalo, kuris yra matęs ir geresnių pilių. Esu paprastas riteris be pilnos iždinės, ir mano programėlės neuždirba man nė vienos monetos. Kiekviena kodo eilutė, kiekvienas vertimas ir kiekviena ištaisyta klaida gimsta mano laisvomis valandomis.",
       "about2": "Jei CannonCommander tau gerai tarnauja, mesk monetą savo riteriui. Tai tikrai padeda, palaiko ugnį kalvėje ir apmoka kavą ar kolą. Pagal nuotaiką.",
       "coffeeButton": "Pavaišinti kava",
-      "appeal": "Mesk monetą savo riteriui. Tai tikrai padeda ir palaiko ugnį kalvėje. Viskas, ką kuriu, yra nemokama ir be reklamų.",
-      "coffeeIntro": "Mokėjimas vyksta per Buy Me a Coffee. Paskyros nereikia.",
       "crypto": "Kriptovaliuta",
       "cryptoTitle": "Paremti kriptovaliuta",
       "networks": "Tinklai",
@@ -1362,7 +1360,6 @@
       "yearly": "Kas metus",
       "amount": "Suma",
       "otherAmount": "Kita suma",
-      "paypalIntro": "Mokėjimas vyksta per PayPal: su tavo PayPal paskyra arba kortele be paskyros.",
       "paypalLoading": "Įkeliamas PayPal…",
       "paypalThanks": "Ačiū, tavo parama gauta.",
       "paypalFailed": "PayPal šiuo metu nepasiekiamas. Bandyk vėliau arba pasirink kitą būdą paremti.",
@@ -2123,7 +2120,8 @@
       "restore": "Kad atkurtum {what}, reikia administratoriaus teisių.",
       "undo": "Kad atšauktum {what}, reikia administratoriaus teisių.",
       "rename": "Kad pervardytum {what}, reikia administratoriaus teisių.",
-      "create": "Kad sukurtum {what} čia, reikia administratoriaus teisių."
+      "create": "Kad sukurtum {what} čia, reikia administratoriaus teisių.",
+      "save": "Kad įrašytum {what}, reikia administratoriaus teisių."
     },
     "howWindows": "Kai tęsi, Windows paprašys tavo leidimo, o tada CannonCommander tęs darbą.",
     "howLinux": "Kai tęsi, sistema paprašys tavo slaptažodžio, o tada CannonCommander tęs darbą.",
@@ -2357,7 +2355,7 @@
     "noteName": "Bendrinta"
   },
   "install": {
-    "manifest": "Failų tvarkyklė tavo Unraid serveriui, su dviem skydeliais kaip Krusader",
+    "manifest": "Failų tvarkyklė su dviem skydeliais kaip Krusader",
     "title": "Įdiegti kaip programą",
     "already": "CannonCommander jau veikia kaip programa",
     "installed": "CannonCommander dabar įdiegtas kaip programa",
@@ -3428,6 +3426,10 @@
     "tile": "Kontekstinis meniu",
     "more": "Rodyti daugiau parinkčių",
     "runAs": "Vykdyti kaip administratoriui",
+    "startAdd": "Įtraukti į meniu Pradėti",
+    "startRemove": "Pašalinti iš meniu Pradėti",
+    "startAdded": "{name} dabar yra meniu Pradėti. „Windows“ jį ten parodo maždaug po minutės, o dešiniuoju klavišu gali ir prisegti.",
+    "startRemoved": "{name} nebėra meniu Pradėti.",
     "looking": "Ieškoma veiksmų …",
     "noActions": "Daugiau veiksmų nėra",
     "rowTitle": "Failų ir aplankų meniu",

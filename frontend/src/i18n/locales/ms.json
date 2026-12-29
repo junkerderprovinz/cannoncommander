@@ -1213,8 +1213,6 @@
       "about1": "Saya menempa CannonCommander seorang diri, pada masa lapang, di meja yang pernah melihat istana yang lebih baik. Saya hanya kesateria biasa tanpa perbendaharaan yang penuh, dan aplikasi saya tidak menghasilkan walau satu syiling pun. Setiap baris kod, setiap terjemahan dan setiap pepijat yang saya baiki lahir daripada waktu lapang saya.",
       "about2": "Kalau CannonCommander berkhidmat dengan baik untuk anda, lemparkan syiling kepada kesateria anda. Ia benar-benar membantu, memastikan api di bengkel tempa terus menyala dan membayar kopi atau kola. Bergantung pada mood.",
       "coffeeButton": "Belanja saya kopi",
-      "appeal": "Lemparkan syiling kepada kesateria anda. Ia benar-benar membantu dan memastikan api di bengkel tempa terus menyala. Semua yang saya bina adalah percuma dan tidak menunjukkan iklan.",
-      "coffeeIntro": "Pembayaran dibuat melalui Buy Me a Coffee. Anda tidak memerlukan akaun.",
       "crypto": "Kripto",
       "cryptoTitle": "Derma dengan kripto",
       "networks": "Rangkaian",
@@ -1224,7 +1222,6 @@
       "yearly": "Tahunan",
       "amount": "Jumlah",
       "otherAmount": "Jumlah lain",
-      "paypalIntro": "Pembayaran dibuat melalui PayPal, dengan akaun PayPal anda atau dengan kad tanpa akaun.",
       "paypalLoading": "Memuatkan PayPal…",
       "paypalThanks": "Terima kasih, derma anda telah diterima.",
       "paypalFailed": "PayPal tidak dapat dicapai sekarang. Cuba lagi nanti atau pilih cara lain untuk menderma.",
@@ -1901,7 +1898,8 @@
       "restore": "Anda perlukan hak pentadbir untuk memulihkan {what}.",
       "undo": "Anda perlukan hak pentadbir untuk membuat asal {what}.",
       "rename": "Anda perlukan hak pentadbir untuk menamakan semula {what}.",
-      "create": "Anda perlukan hak pentadbir untuk mencipta {what} di sini."
+      "create": "Anda perlukan hak pentadbir untuk mencipta {what} di sini.",
+      "save": "Anda perlukan hak pentadbir untuk menyimpan {what}."
     },
     "howWindows": "Dengan Teruskan, Windows meminta kebenaran anda, kemudian CannonCommander menyambung kerja.",
     "howLinux": "Dengan Teruskan, sistem meminta kata laluan anda, kemudian CannonCommander menyambung kerja.",
@@ -2126,7 +2124,7 @@
     "noteName": "Dikongsi"
   },
   "install": {
-    "manifest": "Pengurus fail untuk pelayan Unraid anda, dengan dua panel seperti Krusader",
+    "manifest": "Pengurus fail dengan dua panel seperti Krusader",
     "title": "Pasang sebagai aplikasi",
     "already": "CannonCommander sudah berjalan sebagai aplikasi",
     "installed": "CannonCommander kini dipasang sebagai aplikasi",
@@ -3119,6 +3117,10 @@
     "tile": "Menu konteks",
     "more": "Tunjukkan lebih banyak pilihan",
     "runAs": "Jalankan sebagai pentadbir",
+    "startAdd": "Tambah pada menu Mula",
+    "startRemove": "Alih keluar daripada menu Mula",
+    "startAdded": "{name} kini ada dalam menu Mula. Windows memaparkannya di sana selepas kira-kira seminit, dan dengan klik kanan anda juga boleh menyematkannya.",
+    "startRemoved": "{name} tiada lagi dalam menu Mula.",
     "looking": "Mencari tindakan …",
     "noActions": "Tiada tindakan lain",
     "rowTitle": "Menu untuk fail dan folder",

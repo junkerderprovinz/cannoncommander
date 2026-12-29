@@ -1351,8 +1351,6 @@
       "about1": "CannonCommander kujem čisto sam, v prostem času, za mizo, ki je videla že boljše gradove. Sem preprost vitez brez polne zakladnice in moje aplikacije mi ne prinesejo niti enega kovanca. Vsaka vrstica kode, vsak prevod in vsaka popravljena napaka nastane v mojih prostih urah.",
       "about2": "Če ti CannonCommander dobro služi, vrzi kovanec svojemu vitezu. Res pomaga, ohranja ogenj v kovačnici in plača kavo ali kolo. Odvisno od razpoloženja.",
       "coffeeButton": "Časti kavo",
-      "appeal": "Vrzi kovanec svojemu vitezu. Res pomaga in ohranja ogenj v kovačnici. Vse, kar gradim, je brezplačno in brez oglasov.",
-      "coffeeIntro": "Plačilo poteka prek Buy Me a Coffee. Računa ne potrebuješ.",
       "crypto": "Kripto",
       "cryptoTitle": "Podpri s kripto",
       "networks": "Omrežja",
@@ -1362,7 +1360,6 @@
       "yearly": "Letno",
       "amount": "Znesek",
       "otherAmount": "Drug znesek",
-      "paypalIntro": "Plačilo poteka prek PayPala, s tvojim računom PayPal ali s kartico brez računa.",
       "paypalLoading": "Nalaganje PayPala…",
       "paypalThanks": "Hvala, tvoj prispevek je prispel.",
       "paypalFailed": "PayPal trenutno ni dosegljiv. Poskusi pozneje ali izberi drug način podpore.",
@@ -2123,7 +2120,8 @@
       "restore": "Da obnovite {what}, potrebujete skrbniške pravice.",
       "undo": "Da razveljavite {what}, potrebujete skrbniške pravice.",
       "rename": "Da preimenujete {what}, potrebujete skrbniške pravice.",
-      "create": "Da tukaj ustvarite {what}, potrebujete skrbniške pravice."
+      "create": "Da tukaj ustvarite {what}, potrebujete skrbniške pravice.",
+      "save": "Da shranite {what}, potrebujete skrbniške pravice."
     },
     "howWindows": "Ko nadaljujete, Windows vpraša za vaše dovoljenje, nato CannonCommander nadaljuje.",
     "howLinux": "Ko nadaljujete, sistem vpraša za vaše geslo, nato CannonCommander nadaljuje.",
@@ -2357,7 +2355,7 @@
     "noteName": "Deljeno"
   },
   "install": {
-    "manifest": "Upravitelj datotek za vaš strežnik Unraid, z dvema oknoma kot Krusader",
+    "manifest": "Upravitelj datotek z dvema oknoma kot Krusader",
     "title": "Namesti kot aplikacijo",
     "already": "CannonCommander že teče kot aplikacija",
     "installed": "CannonCommander je zdaj nameščen kot aplikacija",
@@ -3428,6 +3426,10 @@
     "tile": "Priročni meni",
     "more": "Pokaži več možnosti",
     "runAs": "Zaženi kot skrbnik",
+    "startAdd": "Dodaj v meni Start",
+    "startRemove": "Odstrani iz menija Start",
+    "startAdded": "{name} je zdaj v meniju Start. Windows ga tam prikaže po približno eni minuti, z desnim klikom ga lahko tudi pripnete.",
+    "startRemoved": "{name} ni več v meniju Start.",
     "looking": "Iskanje dejanj …",
     "noActions": "Ni drugih dejanj",
     "rowTitle": "Meni za datoteke in mape",

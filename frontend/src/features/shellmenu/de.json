@@ -4,7 +4,7 @@
   "runAs": "Als Administrator ausführen",
   "startAdd": "Ins Startmenü aufnehmen",
   "startRemove": "Aus dem Startmenü nehmen",
-  "startAdded": "{name} ist jetzt im Startmenü. Such dort danach, mit einem Rechtsklick kannst du es auch anheften.",
+  "startAdded": "{name} ist jetzt im Startmenü. Windows zeigt es dort nach etwa einer Minute an, mit einem Rechtsklick kannst du es auch anheften.",
   "startRemoved": "{name} ist nicht mehr im Startmenü.",
   "looking": "Suche nach Aktionen …",
   "noActions": "Keine weiteren Aktionen",

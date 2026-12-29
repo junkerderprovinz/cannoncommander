@@ -1213,8 +1213,6 @@
       "about1": "Saya menempa CannonCommander sendirian, di waktu luang, di meja yang pernah melihat kastel yang lebih baik. Saya hanya ksatria biasa tanpa perbendaharaan yang penuh, dan aplikasi saya tidak menghasilkan satu koin pun. Setiap baris kode, setiap terjemahan, dan setiap bug yang saya perbaiki lahir dari jam-jam luang saya.",
       "about2": "Kalau CannonCommander melayani Anda dengan baik, lemparkan koin untuk ksatria Anda. Itu sangat membantu, menjaga api di bengkel tempa tetap menyala, dan membayar kopi atau colanya. Tergantung suasana hati.",
       "coffeeButton": "Traktir saya kopi",
-      "appeal": "Lemparkan koin untuk ksatria Anda. Itu sangat membantu dan menjaga api di bengkel tempa tetap menyala. Semua yang saya buat gratis dan tanpa iklan.",
-      "coffeeIntro": "Pembayaran dilakukan melalui Buy Me a Coffee. Anda tidak memerlukan akun.",
       "crypto": "Kripto",
       "cryptoTitle": "Donasi dengan kripto",
       "networks": "Jaringan",
@@ -1224,7 +1222,6 @@
       "yearly": "Tahunan",
       "amount": "Jumlah",
       "otherAmount": "Jumlah lain",
-      "paypalIntro": "Pembayaran dilakukan melalui PayPal, dengan akun PayPal Anda atau dengan kartu tanpa akun.",
       "paypalLoading": "Memuat PayPal…",
       "paypalThanks": "Terima kasih, donasi Anda sudah diterima.",
       "paypalFailed": "PayPal tidak dapat dijangkau saat ini. Coba lagi nanti atau pilih cara lain untuk berdonasi.",
@@ -1901,7 +1898,8 @@
       "restore": "Anda perlu hak administrator untuk memulihkan {what}.",
       "undo": "Anda perlu hak administrator untuk membatalkan {what}.",
       "rename": "Anda perlu hak administrator untuk mengganti nama {what}.",
-      "create": "Anda perlu hak administrator untuk membuat {what} di sini."
+      "create": "Anda perlu hak administrator untuk membuat {what} di sini.",
+      "save": "Anda perlu hak administrator untuk menyimpan {what}."
     },
     "howWindows": "Dengan Lanjutkan, Windows meminta izin Anda, lalu CannonCommander melanjutkan.",
     "howLinux": "Dengan Lanjutkan, sistem meminta kata sandi Anda, lalu CannonCommander melanjutkan.",
@@ -2126,7 +2124,7 @@
     "noteName": "Dibagikan"
   },
   "install": {
-    "manifest": "Pengelola berkas untuk server Unraid Anda, dengan dua panel seperti Krusader",
+    "manifest": "Pengelola berkas dengan dua panel seperti Krusader",
     "title": "Pasang sebagai aplikasi",
     "already": "CannonCommander sudah berjalan sebagai aplikasi",
     "installed": "CannonCommander kini terpasang sebagai aplikasi",
@@ -3119,6 +3117,10 @@
     "tile": "Menu konteks",
     "more": "Tampilkan opsi lainnya",
     "runAs": "Jalankan sebagai administrator",
+    "startAdd": "Tambahkan ke menu Mulai",
+    "startRemove": "Hapus dari menu Mulai",
+    "startAdded": "{name} sekarang ada di menu Mulai. Windows menampilkannya di sana setelah sekitar satu menit, dan dengan klik kanan Anda juga bisa menyematkannya.",
+    "startRemoved": "{name} tidak lagi ada di menu Mulai.",
     "looking": "Mencari tindakan …",
     "noActions": "Tidak ada tindakan lain",
     "rowTitle": "Menu untuk berkas dan folder",

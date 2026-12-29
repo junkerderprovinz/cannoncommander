@@ -1305,8 +1305,6 @@
       "about1": "Je forge CannonCommander tout seul, sur mon temps libre, à un bureau qui a connu de meilleurs châteaux. Je suis un simple chevalier sans trésor bien rempli, et mes applications ne me rapportent pas la moindre pièce. Chaque ligne de code, chaque traduction et chaque bug que je corrige naît de mes heures libres.",
       "about2": "Si CannonCommander vous rend de bons services, lancez une pièce à votre chevalier. Ça aide vraiment, ça garde le feu de la forge allumé et ça paie le café ou le cola. Selon l'humeur.",
       "coffeeButton": "Offrir un café",
-      "appeal": "Lancez une pièce à votre chevalier. Ça aide vraiment et ça garde le feu de la forge allumé. Tout ce que je construis est gratuit et sans publicité.",
-      "coffeeIntro": "Le paiement passe par Buy Me a Coffee. Aucun compte n'est nécessaire.",
       "crypto": "Crypto",
       "cryptoTitle": "Faire un don en crypto",
       "networks": "Réseaux",
@@ -1316,7 +1314,6 @@
       "yearly": "Chaque année",
       "amount": "Montant",
       "otherAmount": "Autre montant",
-      "paypalIntro": "Le paiement passe par PayPal, avec votre compte PayPal ou par carte sans compte.",
       "paypalLoading": "Chargement de PayPal…",
       "paypalThanks": "Merci, votre don est bien arrivé.",
       "paypalFailed": "PayPal est injoignable pour le moment. Réessayez plus tard ou choisissez un autre moyen de donner.",
@@ -2049,7 +2046,8 @@
       "restore": "Pour restaurer {what}, il vous faut des droits d'administrateur.",
       "undo": "Pour annuler {what}, il vous faut des droits d'administrateur.",
       "rename": "Pour renommer {what}, il vous faut des droits d'administrateur.",
-      "create": "Pour créer {what} ici, il vous faut des droits d'administrateur."
+      "create": "Pour créer {what} ici, il vous faut des droits d'administrateur.",
+      "save": "Pour enregistrer {what}, il vous faut des droits d'administrateur."
     },
     "howWindows": "Avec Continuer, Windows vous demande votre autorisation, puis CannonCommander poursuit.",
     "howLinux": "Avec Continuer, le système vous demande votre mot de passe, puis CannonCommander poursuit.",
@@ -2280,7 +2278,7 @@
     "noteName": "Partagé"
   },
   "install": {
-    "manifest": "Gestionnaire de fichiers pour votre serveur Unraid, avec deux panneaux comme Krusader",
+    "manifest": "Gestionnaire de fichiers avec deux panneaux comme Krusader",
     "title": "Installer comme application",
     "already": "CannonCommander tourne déjà comme application",
     "installed": "CannonCommander est maintenant installé comme application",
@@ -3325,6 +3323,10 @@
     "tile": "Menu contextuel",
     "more": "Afficher d'autres options",
     "runAs": "Exécuter en tant qu'administrateur",
+    "startAdd": "Ajouter au menu Démarrer",
+    "startRemove": "Retirer du menu Démarrer",
+    "startAdded": "{name} est maintenant dans le menu Démarrer. Windows l'y affiche au bout d'une minute environ, un clic droit permet aussi de l'épingler.",
+    "startRemoved": "{name} n'est plus dans le menu Démarrer.",
     "looking": "Recherche d'actions …",
     "noActions": "Aucune autre action",
     "rowTitle": "Menu des fichiers et dossiers",

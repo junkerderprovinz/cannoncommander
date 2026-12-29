@@ -1259,8 +1259,6 @@
       "about1": "Ég smíða CannonCommander alveg einn, í frítímanum mínum, við skrifborð sem hefur séð betri kastala. Ég er einfaldur riddari án fullrar fjárhirslu og forritin mín skila mér ekki einum einasta peningi. Hver kóðalína, hver þýðing og hver villa sem ég laga verður til í frístundum mínum.",
       "about2": "Ef CannonCommander þjónar þér vel, kastaðu þá mynt til riddarans þíns. Það hjálpar í alvöru, heldur eldinum logandi í smiðjunni og borgar kaffið eða kókið. Fer eftir skapinu.",
       "coffeeButton": "Bjóddu mér kaffi",
-      "appeal": "Kastaðu mynt til riddarans þíns. Það hjálpar í alvöru og heldur eldinum logandi í smiðjunni. Allt sem ég smíða er ókeypis og sýnir engar auglýsingar.",
-      "coffeeIntro": "Greiðslan fer í gegnum Buy Me a Coffee. Þú þarft engan aðgang.",
       "crypto": "Rafmynt",
       "cryptoTitle": "Styrkja með rafmynt",
       "networks": "Netkerfi",
@@ -1270,7 +1268,6 @@
       "yearly": "Árlega",
       "amount": "Upphæð",
       "otherAmount": "Önnur upphæð",
-      "paypalIntro": "Greiðslan fer í gegnum PayPal, með PayPal-aðganginum þínum eða með korti án aðgangs.",
       "paypalLoading": "Hleð PayPal…",
       "paypalThanks": "Takk, framlagið þitt barst.",
       "paypalFailed": "Ekki næst í PayPal eins og er. Reyndu aftur síðar eða veldu aðra leið til að gefa.",
@@ -1975,7 +1972,8 @@
       "restore": "Þú þarft stjórnandaréttindi til að endurheimta {what}.",
       "undo": "Þú þarft stjórnandaréttindi til að afturkalla {what}.",
       "rename": "Þú þarft stjórnandaréttindi til að endurnefna {what}.",
-      "create": "Þú þarft stjórnandaréttindi til að búa til {what} hér."
+      "create": "Þú þarft stjórnandaréttindi til að búa til {what} hér.",
+      "save": "Þú þarft stjórnandaréttindi til að vista {what}."
     },
     "howWindows": "Með Halda áfram biður Windows um leyfi þitt og svo heldur CannonCommander áfram.",
     "howLinux": "Með Halda áfram biður kerfið um lykilorðið þitt og svo heldur CannonCommander áfram.",
@@ -2203,7 +2201,7 @@
     "noteName": "Deilt"
   },
   "install": {
-    "manifest": "Skráastjóri fyrir Unraid-þjóninn þinn, með tveimur gluggum eins og Krusader",
+    "manifest": "Skráastjóri með tveimur gluggum eins og Krusader",
     "title": "Setja upp sem forrit",
     "already": "CannonCommander keyrir þegar sem forrit",
     "installed": "CannonCommander er nú uppsett sem forrit",
@@ -3222,6 +3220,10 @@
     "tile": "Samhengisvalmynd",
     "more": "Sýna fleiri valkosti",
     "runAs": "Keyra sem stjórnandi",
+    "startAdd": "Bæta við upphafsvalmynd",
+    "startRemove": "Fjarlægja úr upphafsvalmynd",
+    "startAdded": "{name} er nú í upphafsvalmyndinni. Windows sýnir það þar eftir um það bil mínútu, og með hægrismelli geturðu líka fest það.",
+    "startRemoved": "{name} er ekki lengur í upphafsvalmyndinni.",
     "looking": "Leita að aðgerðum …",
     "noActions": "Engar fleiri aðgerðir",
     "rowTitle": "Valmynd fyrir skrár og möppur",

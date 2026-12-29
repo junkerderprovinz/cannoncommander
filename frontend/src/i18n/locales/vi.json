@@ -1213,8 +1213,6 @@
       "about1": "Tôi tự mình rèn CannonCommander, trong thời gian rảnh, bên một chiếc bàn từng thấy những tòa lâu đài tốt hơn. Tôi là một hiệp sĩ bình thường không có kho báu đầy, và các ứng dụng của tôi không mang lại cho tôi lấy một đồng xu. Mỗi dòng mã, mỗi bản dịch và mỗi lỗi tôi sửa đều đến từ những giờ rảnh của tôi.",
       "about2": "Nếu CannonCommander phục vụ bạn tốt, hãy tung một đồng xu cho hiệp sĩ của bạn. Điều đó thật sự giúp ích, giữ cho lửa trong lò rèn luôn cháy và trả tiền cà phê hoặc cola. Tùy tâm trạng.",
       "coffeeButton": "Mời tôi ly cà phê",
-      "appeal": "Hãy tung một đồng xu cho hiệp sĩ của bạn. Điều đó thật sự giúp ích và giữ cho lửa trong lò rèn luôn cháy. Mọi thứ tôi làm đều miễn phí và không có quảng cáo.",
-      "coffeeIntro": "Thanh toán diễn ra qua Buy Me a Coffee. Bạn không cần tài khoản.",
       "crypto": "Tiền mã hóa",
       "cryptoTitle": "Ủng hộ bằng tiền mã hoá",
       "networks": "Mạng",
@@ -1224,7 +1222,6 @@
       "yearly": "Hằng năm",
       "amount": "Số tiền",
       "otherAmount": "Số tiền khác",
-      "paypalIntro": "Thanh toán diễn ra qua PayPal, bằng tài khoản PayPal của bạn hoặc bằng thẻ mà không cần tài khoản.",
       "paypalLoading": "Đang tải PayPal…",
       "paypalThanks": "Cảm ơn bạn, khoản ủng hộ đã đến nơi.",
       "paypalFailed": "Hiện không kết nối được với PayPal. Hãy thử lại sau hoặc chọn một cách ủng hộ khác.",
@@ -1901,7 +1898,8 @@
       "restore": "Bạn cần quyền quản trị để khôi phục {what}.",
       "undo": "Bạn cần quyền quản trị để hoàn tác {what}.",
       "rename": "Bạn cần quyền quản trị để đổi tên {what}.",
-      "create": "Bạn cần quyền quản trị để tạo {what} ở đây."
+      "create": "Bạn cần quyền quản trị để tạo {what} ở đây.",
+      "save": "Bạn cần quyền quản trị để lưu {what}."
     },
     "howWindows": "Khi bạn bấm Tiếp tục, Windows sẽ xin phép bạn, sau đó CannonCommander làm tiếp.",
     "howLinux": "Khi bạn bấm Tiếp tục, hệ thống sẽ hỏi mật khẩu của bạn, sau đó CannonCommander làm tiếp.",
@@ -2126,7 +2124,7 @@
     "noteName": "Được chia sẻ"
   },
   "install": {
-    "manifest": "Trình quản lý tệp cho máy chủ Unraid của bạn, hai khung như Krusader",
+    "manifest": "Trình quản lý tệp hai khung như Krusader",
     "title": "Cài như ứng dụng",
     "already": "CannonCommander đã chạy như ứng dụng",
     "installed": "CannonCommander giờ đã được cài như ứng dụng",
@@ -3119,6 +3117,10 @@
     "tile": "Menu ngữ cảnh",
     "more": "Hiển thị thêm tùy chọn",
     "runAs": "Chạy với tư cách quản trị viên",
+    "startAdd": "Thêm vào menu Bắt đầu",
+    "startRemove": "Xóa khỏi menu Bắt đầu",
+    "startAdded": "{name} hiện đã có trong menu Bắt đầu. Windows sẽ hiển thị ở đó sau khoảng một phút, nhấp chuột phải để ghim nếu bạn muốn.",
+    "startRemoved": "{name} không còn trong menu Bắt đầu.",
     "looking": "Đang tìm hành động …",
     "noActions": "Không còn hành động nào",
     "rowTitle": "Menu cho tệp và thư mục",

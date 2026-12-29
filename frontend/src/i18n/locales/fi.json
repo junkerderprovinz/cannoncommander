@@ -1259,8 +1259,6 @@
       "about1": "CannonCommander syntyy pajassani täysin yksin, vapaa-ajallani, työpöydän ääressä, joka on nähnyt parempiakin linnoja. Olen tavallinen ritari ilman täyttä aarrekammiota, eivätkä sovellukseni tuo minulle ainuttakaan kolikkoa. Jokainen koodirivi, jokainen käännös ja jokainen korjaamani virhe syntyy vapaatunneillani.",
       "about2": "Jos CannonCommander palvelee sinua hyvin, heitä ritarillesi kolikko. Se auttaa oikeasti, pitää ahjon tulen palamassa ja maksaa kahvin tai kolan. Fiiliksen mukaan.",
       "coffeeButton": "Tarjoa kahvi",
-      "appeal": "Heitä ritarillesi kolikko. Se auttaa oikeasti ja pitää ahjon tulen palamassa. Kaikki, mitä teen, on ilmaista eikä näytä mainoksia.",
-      "coffeeIntro": "Maksu hoidetaan Buy Me a Coffeen kautta. Et tarvitse tiliä.",
       "crypto": "Krypto",
       "cryptoTitle": "Lahjoita kryptolla",
       "networks": "Verkot",
@@ -1270,7 +1268,6 @@
       "yearly": "Vuosittain",
       "amount": "Summa",
       "otherAmount": "Muu summa",
-      "paypalIntro": "Maksu hoidetaan PayPalin kautta, PayPal-tililläsi tai kortilla ilman tiliä.",
       "paypalLoading": "Ladataan PayPalia…",
       "paypalThanks": "Kiitos, lahjoituksesi meni perille.",
       "paypalFailed": "PayPaliin ei juuri nyt saada yhteyttä. Yritä myöhemmin uudelleen tai valitse toinen tapa lahjoittaa.",
@@ -1975,7 +1972,8 @@
       "restore": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit palauttaa {what}.",
       "undo": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit kumota {what}.",
       "rename": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit nimetä uudelleen: {what}.",
-      "create": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit luoda tänne: {what}."
+      "create": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit luoda tänne: {what}.",
+      "save": "Tarvitset järjestelmänvalvojan oikeudet, jotta voit tallentaa: {what}."
     },
     "howWindows": "Kun jatkat, Windows pyytää lupaasi ja sitten CannonCommander jatkaa.",
     "howLinux": "Kun jatkat, järjestelmä kysyy salasanaasi ja sitten CannonCommander jatkaa.",
@@ -2203,7 +2201,7 @@
     "noteName": "Jaettu"
   },
   "install": {
-    "manifest": "Tiedostonhallinta Unraid-palvelimellesi, kahdella paneelilla kuten Krusader",
+    "manifest": "Tiedostonhallinta kahdella paneelilla kuten Krusader",
     "title": "Asenna sovelluksena",
     "already": "CannonCommander toimii jo sovelluksena",
     "installed": "CannonCommander on nyt asennettu sovelluksena",
@@ -3222,6 +3220,10 @@
     "tile": "Pikavalikko",
     "more": "Näytä lisää vaihtoehtoja",
     "runAs": "Suorita järjestelmänvalvojana",
+    "startAdd": "Lisää Käynnistä-valikkoon",
+    "startRemove": "Poista Käynnistä-valikosta",
+    "startAdded": "{name} on nyt Käynnistä-valikossa. Windows näyttää sen siellä noin minuutin kuluttua, ja hiiren oikealla painikkeella voit myös kiinnittää sen.",
+    "startRemoved": "{name} ei ole enää Käynnistä-valikossa.",
     "looking": "Etsitään toimintoja …",
     "noActions": "Ei muita toimintoja",
     "rowTitle": "Tiedostojen ja kansioiden valikko",

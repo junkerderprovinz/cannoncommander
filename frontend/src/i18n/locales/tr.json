@@ -1259,8 +1259,6 @@
       "about1": "CannonCommander'ı tamamen tek başıma, boş zamanlarımda, daha iyi kaleler görmüş bir masada dövüyorum. Dolu bir hazinesi olmayan sıradan bir şövalyeyim ve uygulamalarım bana tek bir sikke bile kazandırmıyor. Her kod satırı, her çeviri ve düzelttiğim her hata boş saatlerimden çıkıyor.",
       "about2": "CannonCommander sana iyi hizmet ediyorsa şövalyene bir sikke at. Gerçekten işe yarıyor, demirhanedeki ateşi yanık tutuyor ve kahvenin ya da kolanın parasını ödüyor. Keyfime göre.",
       "coffeeButton": "Bana bir kahve ısmarla",
-      "appeal": "Şövalyene bir sikke at. Gerçekten işe yarıyor ve demirhanedeki ateşi yanık tutuyor. Yaptığım her şey ücretsiz ve reklam göstermiyor.",
-      "coffeeIntro": "Ödeme Buy Me a Coffee üzerinden yapılır. Hesaba ihtiyacın yok.",
       "crypto": "Kripto",
       "cryptoTitle": "Kripto ile bağış",
       "networks": "Ağlar",
@@ -1270,7 +1268,6 @@
       "yearly": "Yıllık",
       "amount": "Tutar",
       "otherAmount": "Başka tutar",
-      "paypalIntro": "Ödeme PayPal üzerinden yapılır: PayPal hesabınla ya da hesap olmadan kartla.",
       "paypalLoading": "PayPal yükleniyor…",
       "paypalThanks": "Teşekkürler, bağışın ulaştı.",
       "paypalFailed": "PayPal'a şu anda ulaşılamıyor. Daha sonra tekrar dene ya da başka bir bağış yolu seç.",
@@ -1975,7 +1972,8 @@
       "restore": "{what} ancak yönetici haklarıyla geri yüklenebilir.",
       "undo": "{what} ancak yönetici haklarıyla geri alınabilir.",
       "rename": "{what} ancak yönetici haklarıyla yeniden adlandırılabilir.",
-      "create": "{what} burada ancak yönetici haklarıyla oluşturulabilir."
+      "create": "{what} burada ancak yönetici haklarıyla oluşturulabilir.",
+      "save": "{what} ancak yönetici haklarıyla kaydedilebilir."
     },
     "howWindows": "Devam'a bastığında Windows iznini ister, ardından CannonCommander devam eder.",
     "howLinux": "Devam'a bastığında sistem parolanı ister, ardından CannonCommander devam eder.",
@@ -2203,7 +2201,7 @@
     "noteName": "Paylaşıldı"
   },
   "install": {
-    "manifest": "Unraid sunucun için Krusader gibi iki panelli dosya yöneticisi",
+    "manifest": "Krusader gibi iki panelli dosya yöneticisi",
     "title": "Uygulama olarak yükle",
     "already": "CannonCommander zaten uygulama olarak çalışıyor",
     "installed": "CannonCommander artık uygulama olarak yüklü",
@@ -3222,6 +3220,10 @@
     "tile": "Bağlam menüsü",
     "more": "Daha fazla seçenek göster",
     "runAs": "Yönetici olarak çalıştır",
+    "startAdd": "Başlat menüsüne ekle",
+    "startRemove": "Başlat menüsünden kaldır",
+    "startAdded": "{name} artık Başlat menüsünde. Windows onu orada yaklaşık bir dakika sonra gösterir, sağ tıklayarak sabitleyebilirsin de.",
+    "startRemoved": "{name} artık Başlat menüsünde değil.",
     "looking": "Eylemler aranıyor …",
     "noActions": "Başka eylem yok",
     "rowTitle": "Dosya ve klasör menüsü",

@@ -4,7 +4,7 @@
   "runAs": "Run as administrator",
   "startAdd": "Add to the Start menu",
   "startRemove": "Remove from the Start menu",
-  "startAdded": "{name} is now in the Start menu. Search for it there, and a right click lets you pin it.",
+  "startAdded": "{name} is now in the Start menu. Windows shows it there after about a minute, and a right click lets you pin it.",
   "startRemoved": "{name} is no longer in the Start menu.",
   "looking": "Looking for actions …",
   "noActions": "No more actions",

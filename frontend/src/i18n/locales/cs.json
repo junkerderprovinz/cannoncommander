@@ -1351,8 +1351,6 @@
       "about1": "CannonCommander kovám úplně sám, ve volném čase, u stolu, který už viděl lepší hrady. Jsem prostý rytíř bez plné pokladnice a moje aplikace mi nevydělají ani groš. Každý řádek kódu, každý překlad a každá opravená chyba vzniká v mých volných hodinách.",
       "about2": "Jestli ti CannonCommander dobře slouží, hoď svému rytíři groš. Opravdu to pomáhá, udržuje oheň v kovárně a platí kafe nebo kolu. Podle nálady.",
       "coffeeButton": "Kup mi kávu",
-      "appeal": "Hoď svému rytíři groš. Opravdu to pomáhá a udržuje oheň v kovárně. Všechno, co stavím, je zdarma a bez reklam.",
-      "coffeeIntro": "Platba probíhá přes Buy Me a Coffee. Účet nepotřebuješ.",
       "crypto": "Krypto",
       "cryptoTitle": "Přispět kryptem",
       "networks": "Sítě",
@@ -1362,7 +1360,6 @@
       "yearly": "Ročně",
       "amount": "Částka",
       "otherAmount": "Jiná částka",
-      "paypalIntro": "Platba probíhá přes PayPal, s tvým účtem PayPal nebo kartou bez účtu.",
       "paypalLoading": "Načítání PayPalu…",
       "paypalThanks": "Díky, tvůj dar dorazil.",
       "paypalFailed": "PayPal teď není dostupný. Zkus to později nebo zvol jiný způsob, jak přispět.",
@@ -2123,7 +2120,8 @@
       "restore": "Abyste mohli obnovit {what}, potřebujete oprávnění správce.",
       "undo": "Abyste mohli vrátit zpět {what}, potřebujete oprávnění správce.",
       "rename": "Abyste mohli přejmenovat {what}, potřebujete oprávnění správce.",
-      "create": "Abyste tu mohli vytvořit {what}, potřebujete oprávnění správce."
+      "create": "Abyste tu mohli vytvořit {what}, potřebujete oprávnění správce.",
+      "save": "Abyste mohli uložit {what}, potřebujete oprávnění správce."
     },
     "howWindows": "Po kliknutí na Pokračovat požádá Windows o vaše svolení a pak CannonCommander pokračuje.",
     "howLinux": "Po kliknutí na Pokračovat požádá systém o vaše heslo a pak CannonCommander pokračuje.",
@@ -2357,7 +2355,7 @@
     "noteName": "Sdíleno"
   },
   "install": {
-    "manifest": "Správce souborů pro váš server Unraid, se dvěma okny jako Krusader",
+    "manifest": "Správce souborů se dvěma okny jako Krusader",
     "title": "Nainstalovat jako aplikaci",
     "already": "CannonCommander už běží jako aplikace",
     "installed": "CannonCommander je teď nainstalovaný jako aplikace",
@@ -3428,6 +3426,10 @@
     "tile": "Místní nabídka",
     "more": "Zobrazit další možnosti",
     "runAs": "Spustit jako správce",
+    "startAdd": "Přidat do nabídky Start",
+    "startRemove": "Odebrat z nabídky Start",
+    "startAdded": "{name} je teď v nabídce Start. Windows ho tam zobrazí asi za minutu, pravým tlačítkem ho můžete i připnout.",
+    "startRemoved": "{name} už není v nabídce Start.",
     "looking": "Hledání akcí …",
     "noActions": "Žádné další akce",
     "rowTitle": "Nabídka pro soubory a složky",

@@ -1351,8 +1351,6 @@
       "about1": "CannonCommander wykuwam zupełnie sam, w wolnym czasie, przy biurku, które widziało lepsze zamki. Jestem zwykłym rycerzem bez pełnego skarbca, a moje aplikacje nie przynoszą mi ani grosza. Każda linijka kodu, każde tłumaczenie i każdy poprawiony błąd powstaje w moich wolnych godzinach.",
       "about2": "Jeśli CannonCommander dobrze ci służy, rzuć monetę swojemu rycerzowi. To naprawdę pomaga, podtrzymuje ogień w kuźni i płaci za kawę albo colę. Zależnie od nastroju.",
       "coffeeButton": "Postaw mi kawę",
-      "appeal": "Rzuć monetę swojemu rycerzowi. To naprawdę pomaga i podtrzymuje ogień w kuźni. Wszystko, co tworzę, jest darmowe i nie wyświetla reklam.",
-      "coffeeIntro": "Płatność odbywa się przez Buy Me a Coffee. Nie potrzebujesz konta.",
       "crypto": "Krypto",
       "cryptoTitle": "Wesprzyj kryptowalutą",
       "networks": "Sieci",
@@ -1362,7 +1360,6 @@
       "yearly": "Co rok",
       "amount": "Kwota",
       "otherAmount": "Inna kwota",
-      "paypalIntro": "Płatność odbywa się przez PayPal, twoim kontem PayPal albo kartą bez konta.",
       "paypalLoading": "Ładowanie PayPal…",
       "paypalThanks": "Dzięki, twoja darowizna dotarła.",
       "paypalFailed": "PayPal jest teraz niedostępny. Spróbuj później albo wybierz inny sposób wsparcia.",
@@ -2123,7 +2120,8 @@
       "restore": "Aby przywrócić {what}, potrzebujesz uprawnień administratora.",
       "undo": "Aby cofnąć {what}, potrzebujesz uprawnień administratora.",
       "rename": "Aby zmienić nazwę {what}, potrzebujesz uprawnień administratora.",
-      "create": "Aby utworzyć tu {what}, potrzebujesz uprawnień administratora."
+      "create": "Aby utworzyć tu {what}, potrzebujesz uprawnień administratora.",
+      "save": "Aby zapisać {what}, potrzebujesz uprawnień administratora."
     },
     "howWindows": "Po kliknięciu Kontynuuj Windows poprosi o twoją zgodę, a potem CannonCommander będzie działać dalej.",
     "howLinux": "Po kliknięciu Kontynuuj system poprosi o twoje hasło, a potem CannonCommander będzie działać dalej.",
@@ -2357,7 +2355,7 @@
     "noteName": "Udostępnione"
   },
   "install": {
-    "manifest": "Menedżer plików dla twojego serwera Unraid, z dwoma oknami jak w Krusaderze",
+    "manifest": "Menedżer plików z dwoma oknami jak w Krusaderze",
     "title": "Zainstaluj jako aplikację",
     "already": "CannonCommander działa już jako aplikacja",
     "installed": "CannonCommander jest teraz zainstalowany jako aplikacja",
@@ -3428,6 +3426,10 @@
     "tile": "Menu kontekstowe",
     "more": "Pokaż więcej opcji",
     "runAs": "Uruchom jako administrator",
+    "startAdd": "Dodaj do menu Start",
+    "startRemove": "Usuń z menu Start",
+    "startAdded": "{name} jest teraz w menu Start. Windows pokaże tam ten program po około minucie, a prawym przyciskiem możesz go też przypiąć.",
+    "startRemoved": "{name} nie jest już w menu Start.",
     "looking": "Szukanie akcji …",
     "noActions": "Brak innych akcji",
     "rowTitle": "Menu plików i folderów",

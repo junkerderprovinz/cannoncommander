@@ -1259,8 +1259,6 @@
       "about1": "Ik smeed CannonCommander helemaal alleen, in mijn vrije tijd, aan een bureau dat betere kastelen heeft gezien. Ik ben een eenvoudige ridder zonder volle schatkist, en mijn apps leveren me geen enkele munt op. Elke regel code, elke vertaling en elke bug die ik oplos komt uit mijn vrije uren.",
       "about2": "Als CannonCommander je goed van dienst is, gooi dan een munt naar je ridder. Het helpt echt, houdt het vuur in de smidse brandend en betaalt de koffie of de cola. Afhankelijk van mijn humeur.",
       "coffeeButton": "Trakteer op koffie",
-      "appeal": "Gooi een munt naar je ridder. Het helpt echt en houdt het vuur in de smidse brandend. Alles wat ik bouw is gratis en toont geen advertenties.",
-      "coffeeIntro": "De betaling loopt via Buy Me a Coffee. Je hebt geen account nodig.",
       "crypto": "Crypto",
       "cryptoTitle": "Doneren met crypto",
       "networks": "Netwerken",
@@ -1270,7 +1268,6 @@
       "yearly": "Jaarlijks",
       "amount": "Bedrag",
       "otherAmount": "Ander bedrag",
-      "paypalIntro": "De betaling loopt via PayPal, met je PayPal-account of met een kaart zonder account.",
       "paypalLoading": "PayPal wordt geladen…",
       "paypalThanks": "Bedankt, je donatie is aangekomen.",
       "paypalFailed": "PayPal is nu niet bereikbaar. Probeer het later opnieuw of kies een andere manier om te geven.",
@@ -1975,7 +1972,8 @@
       "restore": "Om {what} terug te zetten, heb je beheerdersrechten nodig.",
       "undo": "Om {what} ongedaan te maken, heb je beheerdersrechten nodig.",
       "rename": "Om {what} te hernoemen, heb je beheerdersrechten nodig.",
-      "create": "Om {what} hier aan te maken, heb je beheerdersrechten nodig."
+      "create": "Om {what} hier aan te maken, heb je beheerdersrechten nodig.",
+      "save": "Om {what} op te slaan, heb je beheerdersrechten nodig."
     },
     "howWindows": "Met Doorgaan vraagt Windows om je toestemming, daarna gaat CannonCommander verder.",
     "howLinux": "Met Doorgaan vraagt het systeem om je wachtwoord, daarna gaat CannonCommander verder.",
@@ -2203,7 +2201,7 @@
     "noteName": "Gedeeld"
   },
   "install": {
-    "manifest": "Bestandsbeheerder voor je Unraid-server, met twee panelen zoals Krusader",
+    "manifest": "Bestandsbeheerder met twee panelen zoals Krusader",
     "title": "Als app installeren",
     "already": "CannonCommander draait al als app",
     "installed": "CannonCommander is nu als app geïnstalleerd",
@@ -3222,6 +3220,10 @@
     "tile": "Contextmenu",
     "more": "Meer opties weergeven",
     "runAs": "Als administrator uitvoeren",
+    "startAdd": "Aan het menu Start toevoegen",
+    "startRemove": "Uit het menu Start halen",
+    "startAdded": "{name} staat nu in het menu Start. Windows toont het daar na ongeveer een minuut, met een rechtermuisklik kun je het ook vastmaken.",
+    "startRemoved": "{name} staat niet meer in het menu Start.",
     "looking": "Acties zoeken …",
     "noActions": "Geen andere acties",
     "rowTitle": "Menu voor bestanden en mappen",

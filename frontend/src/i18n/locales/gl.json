@@ -1259,8 +1259,6 @@
       "about1": "Forxo CannonCommander eu só, no meu tempo libre, nun escritorio que xa viu castelos mellores. Son un simple cabaleiro sen o tesouro cheo, e as miñas apps non me dan nin unha moeda. Cada liña de código, cada tradución e cada erro que arranxo sae das miñas horas libres.",
       "about2": "Se CannonCommander che serve ben, bótalle unha moeda ao teu cabaleiro. Axuda de verdade, mantén aceso o lume da forxa e paga o café ou a cola. Segundo o humor.",
       "coffeeButton": "Convídame a un café",
-      "appeal": "Bótalle unha moeda ao teu cabaleiro. Axuda de verdade e mantén aceso o lume da forxa. Todo o que constrúo é gratuíto e non mostra anuncios.",
-      "coffeeIntro": "O pagamento faise a través de Buy Me a Coffee. Non precisas ningunha conta.",
       "crypto": "Cripto",
       "cryptoTitle": "Doar con cripto",
       "networks": "Redes",
@@ -1270,7 +1268,6 @@
       "yearly": "Cada ano",
       "amount": "Importe",
       "otherAmount": "Outro importe",
-      "paypalIntro": "O pagamento faise a través de PayPal, coa túa conta de PayPal ou con tarxeta sen conta.",
       "paypalLoading": "Cargando PayPal…",
       "paypalThanks": "Grazas, a túa doazón chegou.",
       "paypalFailed": "Agora mesmo non se pode acceder a PayPal. Téntao máis tarde ou escolle outra forma de doar.",
@@ -1975,7 +1972,8 @@
       "restore": "Para restaurar {what}, precisas permisos de administrador.",
       "undo": "Para desfacer {what}, precisas permisos de administrador.",
       "rename": "Para renomear {what}, precisas permisos de administrador.",
-      "create": "Para crear {what} aquí, precisas permisos de administrador."
+      "create": "Para crear {what} aquí, precisas permisos de administrador.",
+      "save": "Para gardar {what}, precisas permisos de administrador."
     },
     "howWindows": "Con Continuar, Windows pídeche permiso e despois CannonCommander segue.",
     "howLinux": "Con Continuar, o sistema pídeche o contrasinal e despois CannonCommander segue.",
@@ -2203,7 +2201,7 @@
     "noteName": "Compartido"
   },
   "install": {
-    "manifest": "Xestor de ficheiros para o teu servidor Unraid, con dous paneis como Krusader",
+    "manifest": "Xestor de ficheiros con dous paneis como Krusader",
     "title": "Instalar como aplicación",
     "already": "CannonCommander xa funciona como aplicación",
     "installed": "CannonCommander xa está instalado como aplicación",
@@ -3222,6 +3220,10 @@
     "tile": "Menú contextual",
     "more": "Amosar máis opcións",
     "runAs": "Executar como administrador",
+    "startAdd": "Engadir ao menú Inicio",
+    "startRemove": "Quitar do menú Inicio",
+    "startAdded": "{name} xa está no menú Inicio. Windows amósao alí ao cabo dun minuto máis ou menos, e cun clic dereito tamén o podes ancorar.",
+    "startRemoved": "{name} xa non está no menú Inicio.",
     "looking": "Buscando accións …",
     "noActions": "Non hai máis accións",
     "rowTitle": "Menú para ficheiros e cartafoles",

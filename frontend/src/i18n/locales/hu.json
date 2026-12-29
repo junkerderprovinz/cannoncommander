@@ -1259,8 +1259,6 @@
       "about1": "A CannonCommander-t teljesen egyedül kovácsolom, a szabadidőmben, egy íróasztalnál, amely látott már szebb várakat is. Egyszerű lovag vagyok tele kincstár nélkül, és az alkalmazásaim egyetlen garast sem hoznak nekem. Minden kódsor, minden fordítás és minden kijavított hiba a szabad óráimban születik.",
       "about2": "Ha a CannonCommander jól szolgál, dobj egy érmét a lovagodnak. Tényleg segít, égve tartja a tüzet a kovácsműhelyben, és kifizeti a kávét vagy a kólát. Hangulattól függ.",
       "coffeeButton": "Hívj meg egy kávéra",
-      "appeal": "Dobj egy érmét a lovagodnak. Tényleg segít, és égve tartja a tüzet a kovácsműhelyben. Minden, amit építek, ingyenes, és nem mutat reklámot.",
-      "coffeeIntro": "A fizetés a Buy Me a Coffee-n keresztül történik. Nem kell hozzá fiók.",
       "crypto": "Kripto",
       "cryptoTitle": "Támogatás kriptóval",
       "networks": "Hálózatok",
@@ -1270,7 +1268,6 @@
       "yearly": "Évente",
       "amount": "Összeg",
       "otherAmount": "Más összeg",
-      "paypalIntro": "A fizetés a PayPalon keresztül történik, a PayPal-fiókoddal vagy fiók nélkül, kártyával.",
       "paypalLoading": "PayPal betöltése…",
       "paypalThanks": "Köszönöm, az adományod megérkezett.",
       "paypalFailed": "A PayPal most nem érhető el. Próbáld újra később, vagy válassz más módot a támogatásra.",
@@ -1975,7 +1972,8 @@
       "restore": "{what} visszaállításához rendszergazdai jogokra van szüksége.",
       "undo": "{what} visszavonásához rendszergazdai jogokra van szüksége.",
       "rename": "{what} átnevezéséhez rendszergazdai jogokra van szüksége.",
-      "create": "{what} itteni létrehozásához rendszergazdai jogokra van szüksége."
+      "create": "{what} itteni létrehozásához rendszergazdai jogokra van szüksége.",
+      "save": "{what} mentéséhez rendszergazdai jogokra van szüksége."
     },
     "howWindows": "Ha a Folytatásra kattint, a Windows az engedélyét kéri, aztán a CannonCommander folytatja.",
     "howLinux": "Ha a Folytatásra kattint, a rendszer a jelszavát kéri, aztán a CannonCommander folytatja.",
@@ -2203,7 +2201,7 @@
     "noteName": "Megosztva"
   },
   "install": {
-    "manifest": "Fájlkezelő az Unraid-szerveréhez, két ablakkal, mint a Krusader",
+    "manifest": "Fájlkezelő két ablakkal, mint a Krusader",
     "title": "Telepítés alkalmazásként",
     "already": "A CannonCommander már alkalmazásként fut",
     "installed": "A CannonCommander most már alkalmazásként telepítve van",
@@ -3222,6 +3220,10 @@
     "tile": "Helyi menü",
     "more": "További lehetőségek megjelenítése",
     "runAs": "Futtatás rendszergazdaként",
+    "startAdd": "Felvétel a Start menübe",
+    "startRemove": "Eltávolítás a Start menüből",
+    "startAdded": "{name} mostantól a Start menüben van. A Windows körülbelül egy perc múlva jeleníti meg ott, jobb kattintással ki is tűzheti.",
+    "startRemoved": "{name} már nincs a Start menüben.",
     "looking": "Műveletek keresése …",
     "noActions": "Nincs több művelet",
     "rowTitle": "Fájlok és mappák menüje",

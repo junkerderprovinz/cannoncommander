@@ -1259,8 +1259,6 @@
       "about1": "Jeg smeder CannonCommander helt alene, i min fritid, ved et skrivebord, der har set bedre borge. Jeg er en simpel ridder uden et fyldt skatkammer, og mine apps tjener mig ikke en eneste mønt. Hver linje kode, hver oversættelse og hver fejl, jeg retter, kommer fra mine fritimer.",
       "about2": "Hvis CannonCommander tjener dig godt, så kast en mønt til din ridder. Det hjælper virkelig, holder ilden i smedjen brændende og betaler for kaffen eller colaen. Alt efter humøret.",
       "coffeeButton": "Køb mig en kaffe",
-      "appeal": "Kast en mønt til din ridder. Det hjælper virkelig og holder ilden i smedjen brændende. Alt, hvad jeg bygger, er gratis og viser ingen reklamer.",
-      "coffeeIntro": "Betalingen går gennem Buy Me a Coffee. Du behøver ingen konto.",
       "crypto": "Krypto",
       "cryptoTitle": "Doner med krypto",
       "networks": "Netværk",
@@ -1270,7 +1268,6 @@
       "yearly": "Årligt",
       "amount": "Beløb",
       "otherAmount": "Andet beløb",
-      "paypalIntro": "Betalingen går gennem PayPal, med din PayPal-konto eller med kort uden konto.",
       "paypalLoading": "Indlæser PayPal…",
       "paypalThanks": "Tak, din donation er kommet frem.",
       "paypalFailed": "PayPal kan ikke nås lige nu. Prøv igen senere, eller vælg en anden måde at give på.",
@@ -1975,7 +1972,8 @@
       "restore": "Du skal have administratorrettigheder for at gendanne {what}.",
       "undo": "Du skal have administratorrettigheder for at fortryde {what}.",
       "rename": "Du skal have administratorrettigheder for at omdøbe {what}.",
-      "create": "Du skal have administratorrettigheder for at oprette {what} her."
+      "create": "Du skal have administratorrettigheder for at oprette {what} her.",
+      "save": "Du skal have administratorrettigheder for at gemme {what}."
     },
     "howWindows": "Med Fortsæt beder Windows om din tilladelse, og derefter fortsætter CannonCommander.",
     "howLinux": "Med Fortsæt beder systemet om din adgangskode, og derefter fortsætter CannonCommander.",
@@ -2203,7 +2201,7 @@
     "noteName": "Delt"
   },
   "install": {
-    "manifest": "Filhåndtering til din Unraid-server, med to paneler som Krusader",
+    "manifest": "Filhåndtering med to paneler som Krusader",
     "title": "Installér som app",
     "already": "CannonCommander kører allerede som app",
     "installed": "CannonCommander er nu installeret som app",
@@ -3222,6 +3220,10 @@
     "tile": "Genvejsmenu",
     "more": "Vis flere indstillinger",
     "runAs": "Kør som administrator",
+    "startAdd": "Føj til menuen Start",
+    "startRemove": "Fjern fra menuen Start",
+    "startAdded": "{name} er nu i menuen Start. Windows viser det der efter cirka et minut, og med et højreklik kan du også fastgøre det.",
+    "startRemoved": "{name} er ikke længere i menuen Start.",
     "looking": "Leder efter handlinger …",
     "noActions": "Ingen flere handlinger",
     "rowTitle": "Menu for filer og mapper",

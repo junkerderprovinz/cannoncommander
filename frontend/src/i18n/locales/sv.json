@@ -1259,8 +1259,6 @@
       "about1": "Jag smider CannonCommander helt på egen hand, på min fritid, vid ett skrivbord som har sett bättre slott. Jag är en enkel riddare utan fylld skattkammare, och mina appar ger mig inte ett enda mynt. Varje kodrad, varje översättning och varje bugg jag rättar kommer ur mina lediga timmar.",
       "about2": "Om CannonCommander tjänar dig väl, kasta ett mynt till din riddare. Det hjälper verkligen, håller elden i smedjan brinnande och betalar kaffet eller colan. Beror på humöret.",
       "coffeeButton": "Bjud på en kaffe",
-      "appeal": "Kasta ett mynt till din riddare. Det hjälper verkligen och håller elden i smedjan brinnande. Allt jag bygger är gratis och visar ingen reklam.",
-      "coffeeIntro": "Betalningen går via Buy Me a Coffee. Du behöver inget konto.",
       "crypto": "Krypto",
       "cryptoTitle": "Donera med krypto",
       "networks": "Nätverk",
@@ -1270,7 +1268,6 @@
       "yearly": "Varje år",
       "amount": "Belopp",
       "otherAmount": "Annat belopp",
-      "paypalIntro": "Betalningen går via PayPal, med ditt PayPal-konto eller med kort utan konto.",
       "paypalLoading": "Läser in PayPal…",
       "paypalThanks": "Tack, din donation har kommit fram.",
       "paypalFailed": "PayPal går inte att nå just nu. Försök igen senare eller välj ett annat sätt att ge.",
@@ -1975,7 +1972,8 @@
       "restore": "Du behöver administratörsbehörighet för att återställa {what}.",
       "undo": "Du behöver administratörsbehörighet för att ångra {what}.",
       "rename": "Du behöver administratörsbehörighet för att byta namn på {what}.",
-      "create": "Du behöver administratörsbehörighet för att skapa {what} här."
+      "create": "Du behöver administratörsbehörighet för att skapa {what} här.",
+      "save": "Du behöver administratörsbehörighet för att spara {what}."
     },
     "howWindows": "Med Fortsätt ber Windows om ditt tillstånd, och sedan fortsätter CannonCommander.",
     "howLinux": "Med Fortsätt ber systemet om ditt lösenord, och sedan fortsätter CannonCommander.",
@@ -2203,7 +2201,7 @@
     "noteName": "Delat"
   },
   "install": {
-    "manifest": "Filhanterare för din Unraid-server, med två paneler som Krusader",
+    "manifest": "Filhanterare med två paneler som Krusader",
     "title": "Installera som app",
     "already": "CannonCommander körs redan som app",
     "installed": "CannonCommander är nu installerat som app",
@@ -3222,6 +3220,10 @@
     "tile": "Snabbmeny",
     "more": "Visa fler alternativ",
     "runAs": "Kör som administratör",
+    "startAdd": "Lägg till i Startmenyn",
+    "startRemove": "Ta bort från Startmenyn",
+    "startAdded": "{name} finns nu i Startmenyn. Windows visar det där efter ungefär en minut, och med ett högerklick kan du också fästa det.",
+    "startRemoved": "{name} finns inte längre i Startmenyn.",
     "looking": "Letar efter åtgärder …",
     "noActions": "Inga fler åtgärder",
     "rowTitle": "Meny för filer och mappar",

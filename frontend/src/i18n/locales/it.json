@@ -1305,8 +1305,6 @@
       "about1": "Forgio CannonCommander tutto da solo, nel tempo libero, a una scrivania che ha visto castelli migliori. Sono un semplice cavaliere senza un tesoro pieno, e le mie app non mi fanno guadagnare nemmeno una moneta. Ogni riga di codice, ogni traduzione e ogni bug che correggo nasce dalle mie ore libere.",
       "about2": "Se CannonCommander ti serve bene, getta una moneta al tuo cavaliere. Aiuta davvero, tiene acceso il fuoco della fucina e paga il caffè o la cola. Dipende dall'umore.",
       "coffeeButton": "Offrimi un caffè",
-      "appeal": "Getta una moneta al tuo cavaliere. Aiuta davvero e tiene acceso il fuoco della fucina. Tutto ciò che costruisco è gratuito e non mostra pubblicità.",
-      "coffeeIntro": "Il pagamento avviene tramite Buy Me a Coffee. Non serve un account.",
       "crypto": "Cripto",
       "cryptoTitle": "Donare in cripto",
       "networks": "Reti",
@@ -1316,7 +1314,6 @@
       "yearly": "Ogni anno",
       "amount": "Importo",
       "otherAmount": "Altro importo",
-      "paypalIntro": "Il pagamento avviene tramite PayPal, con il tuo account PayPal o con carta senza account.",
       "paypalLoading": "Caricamento di PayPal…",
       "paypalThanks": "Grazie, la tua donazione è arrivata.",
       "paypalFailed": "Al momento PayPal non è raggiungibile. Riprova più tardi o scegli un altro modo per donare.",
@@ -2049,7 +2046,8 @@
       "restore": "Per ripristinare {what}, ti servono i diritti di amministratore.",
       "undo": "Per annullare {what}, ti servono i diritti di amministratore.",
       "rename": "Per rinominare {what}, ti servono i diritti di amministratore.",
-      "create": "Per creare {what} qui, ti servono i diritti di amministratore."
+      "create": "Per creare {what} qui, ti servono i diritti di amministratore.",
+      "save": "Per salvare {what}, ti servono i diritti di amministratore."
     },
     "howWindows": "Con Continua, Windows ti chiede il permesso e poi CannonCommander va avanti.",
     "howLinux": "Con Continua, il sistema ti chiede la password e poi CannonCommander va avanti.",
@@ -2280,7 +2278,7 @@
     "noteName": "Condiviso"
   },
   "install": {
-    "manifest": "File manager per il tuo server Unraid, a due pannelli come Krusader",
+    "manifest": "File manager a due pannelli come Krusader",
     "title": "Installa come app",
     "already": "CannonCommander è già in esecuzione come app",
     "installed": "CannonCommander è ora installato come app",
@@ -3325,6 +3323,10 @@
     "tile": "Menu contestuale",
     "more": "Mostra altre opzioni",
     "runAs": "Esegui come amministratore",
+    "startAdd": "Aggiungi al menu Start",
+    "startRemove": "Rimuovi dal menu Start",
+    "startAdded": "{name} ora è nel menu Start. Windows lo mostra lì dopo circa un minuto, con un clic destro puoi anche aggiungerlo a Start.",
+    "startRemoved": "{name} non è più nel menu Start.",
     "looking": "Ricerca delle azioni …",
     "noActions": "Nessun'altra azione",
     "rowTitle": "Menu per file e cartelle",
