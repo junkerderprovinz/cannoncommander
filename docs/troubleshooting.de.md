@@ -6,7 +6,7 @@ Die meisten Probleme liegen an einer Einbindung, an den Rechten oder an einer Ei
 
 **Einstellungen > Info** zeigt die Version, ob ein Update da ist und ob die Hilfsprogramme vorhanden sind.
 
-![Einstellungen, Info: die Version, Updates, die Hilfsprogramme rclone, ffmpeg, 7-Zip, MuPDF und Ghostscript und die Karte Hilfe mit GitHub, Discord, Handbuch und Fehlerbericht.](assets/screenshots/info.png)
+![Einstellungen, Info: die Version, Updates, die Komponenten von 7-Zip bis GlimStone und die Karte Hilfe mit GitHub, Discord, Handbuch und Fehlerbericht.](assets/screenshots/info.png)
 
 ## Häufige Probleme {#common}
 

@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} er overtaget. Genstart CannonCommander, så det hele gælder"
     },
     "info": {
-      "glimstoneTip": "Det designsprog, CannonCommander er bygget i.",
-      "rcloneTip": "Broen til fjernmålene.",
-      "ffmpegTip": "Miniaturer, video og mediedetaljer.",
+      "parleyportTip": "Tager sig af login.",
+      "rcloneTip": "Forbinder fjernmålene.",
+      "ffmpegTip": "Laver miniaturer, konverterer video og læser mediedetaljer.",
       "sevenZipTip": "Pakker 7z-arkiver.",
+      "rarTip": "Pakker RAR-arkiver.",
       "mupdfTip": "Viser PDF-sider og deres detaljer.",
       "ghostscriptTip": "Viser EPS-, PostScript- og gamle Illustrator-filer.",
       "fetching": "{n} % hentet",

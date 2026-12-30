@@ -472,8 +472,10 @@ export function settingsFixtureMiddleware() {
       tools: {
         ffmpeg: { available: true, path: '/usr/bin/ffmpeg', version: '7.1.1' }, ffprobe: { available: true, path: '/usr/bin/ffprobe', version: '7.1.1' },
         mutool: { available: true, path: '/usr/bin/mutool', version: '1.26.3' }, '7zz': { available: true, path: '/usr/bin/7zz', version: '24.09' },
+        gs: { available: true, path: '/usr/bin/gs', version: '10.08.0' }, rar: { available: true, path: '/usr/local/bin/rar', version: '7.23' },
         rclone: { available: true, path: '/usr/bin/rclone', version: '1.71.2' },
       },
+      parleyport: 'v1.6.7',
       unraid: { available: true, socket: false },
       features: { office: S.app.office.kind === 'none' ? { kind: 'none' } : { kind: S.app.office.kind, url: S.app.office.url }, thumbs: S.app.previews.thumbs, videoPreview: S.app.previews.video, webdav: S.app.webdav, mupdf: true, terminal: S.app.terminal },
     })],

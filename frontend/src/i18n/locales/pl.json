@@ -1329,10 +1329,11 @@
       "importedRestart": "Przejęto {name}. Uruchom CannonCommander ponownie, żeby wszystko zaczęło obowiązywać"
     },
     "info": {
-      "glimstoneTip": "Język projektowania, w którym zbudowano CannonCommander.",
-      "rcloneTip": "Most do zdalnych celów.",
-      "ffmpegTip": "Miniatury, filmy i szczegóły multimediów.",
+      "parleyportTip": "Zajmuje się logowaniem.",
+      "rcloneTip": "Łączy zdalne cele.",
+      "ffmpegTip": "Tworzy miniatury, konwertuje filmy i odczytuje szczegóły multimediów.",
       "sevenZipTip": "Pakuje archiwa 7z.",
+      "rarTip": "Pakuje archiwa RAR.",
       "mupdfTip": "Pokazuje strony PDF i ich szczegóły.",
       "ghostscriptTip": "Pokazuje pliki EPS, PostScript i stare pliki Illustratora.",
       "fetching": "Pobrano {n}%",

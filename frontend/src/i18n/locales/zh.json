@@ -1191,10 +1191,11 @@
       "importedRestart": "已导入 {name}。重启 CannonCommander 让全部设置生效"
     },
     "info": {
-      "glimstoneTip": "CannonCommander 采用的设计语言。",
-      "rcloneTip": "通往远程存储的桥梁。",
-      "ffmpegTip": "预览图、视频和媒体详情。",
+      "parleyportTip": "负责登录。",
+      "rcloneTip": "连接远程存储。",
+      "ffmpegTip": "生成预览图、转换视频并读取媒体详情。",
       "sevenZipTip": "打包 7z 压缩包。",
+      "rarTip": "打包 RAR 压缩包。",
       "mupdfTip": "显示 PDF 页面及其详情。",
       "ghostscriptTip": "显示 EPS、PostScript 和旧版 Illustrator 文件。",
       "fetching": "已下载 {n}%",

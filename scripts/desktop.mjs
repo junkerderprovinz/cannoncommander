@@ -27,7 +27,7 @@
 // theirs from the release instead; desktop.yml makes those zips.
 
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -69,9 +69,13 @@ const plainVersion = /^\d+\.\d+\.\d+$/.test(tag) ? tag : '0.0.0'
 const count = Math.min(parseInt(git('rev-list', '--count', 'HEAD'), 10) || 0, 65535)
 const numericVersion = `${plainVersion}.${count}`
 
+// The program names the installer it comes in among its components.
+const pommelPorter = /pommelporter (v\S+)/.exec(readFileSync(join(desktop, 'installer', 'go.mod'), 'utf8'))[1]
+
 const versionFlags = [
   `-X github.com/junkerderprovinz/cannoncommander/backend/internal/version.Version=${stamp}`,
   commit ? `-X github.com/junkerderprovinz/cannoncommander/backend/internal/version.CommitSHA=${commit}` : '',
+  installer ? `-X github.com/junkerderprovinz/cannoncommander/backend/internal/version.Installer=${pommelPorter}` : '',
 ].filter(Boolean).join(' ')
 
 function run(command, commandArgs, { cwd = desktop, env = {} } = {}) {

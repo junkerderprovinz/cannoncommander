@@ -17,6 +17,9 @@ import (
 var (
 	Version   string
 	CommitSHA string
+	// Installer is the PommelPorter release of the installer a desktop build
+	// comes in, or "" for a build without one.
+	Installer string
 )
 
 // archive is filled in by git archive through export-subst, so source handed
@@ -46,6 +49,20 @@ func settle(version, commit, vcs, archive string) (string, string) {
 		}
 	}
 	return version, commit
+}
+
+// Module returns the version of the module at path this build links, or "".
+func Module(path string) string {
+	info, ok := debug.ReadBuildInfo()
+	if !ok {
+		return ""
+	}
+	for _, d := range info.Deps {
+		if d.Path == path {
+			return d.Version
+		}
+	}
+	return ""
 }
 
 func vcsRevision() string {

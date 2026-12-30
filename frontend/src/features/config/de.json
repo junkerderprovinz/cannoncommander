@@ -254,9 +254,9 @@
     "importedRestart": "{name} ist übernommen. Starte CannonCommander neu, damit alles gilt"
   },
   "info": {
-    "glimstoneTip": "Die Designsprache, in der CannonCommander gebaut ist.",
-    "rcloneTip": "Die Brücke zu den Fernzielen.",
-    "ffmpegTip": "Vorschaubilder, Videos und Mediendetails.", "sevenZipTip": "Packt 7z-Archive.", "mupdfTip": "Zeigt PDF-Seiten und ihre Details.", "ghostscriptTip": "Zeigt EPS-, PostScript- und alte Illustrator-Dateien.", "fetching": "{n} % geladen", "fetched": "Zum Nutzen neu starten", "fetchFailed": "Die Hilfsprogramme ließen sich nicht laden. Versuch es bitte später noch einmal",
+    "parleyportTip": "Kümmert sich um die Anmeldung.",
+    "rcloneTip": "Bindet die Fernziele ein.",
+    "ffmpegTip": "Erstellt Vorschaubilder, wandelt Videos um und liest Mediendetails.", "sevenZipTip": "Packt 7z-Archive.", "rarTip": "Packt RAR-Archive.", "mupdfTip": "Zeigt PDF-Seiten und ihre Details.", "ghostscriptTip": "Zeigt EPS-, PostScript- und alte Illustrator-Dateien.", "fetching": "{n} % geladen", "fetched": "Zum Nutzen neu starten", "fetchFailed": "Die Hilfsprogramme ließen sich nicht laden. Versuch es bitte später noch einmal",
     "help": "Hilfe", "helpHint": "Der Fehlerbericht ist eine ZIP-Datei mit dem System, einem CPU-Profil, den Einstellungen und dem letzten Log, ohne Passwörter, Schlüssel und Zugangsdaten. Häng ihn an ein Issue auf GitHub.",
     "helpText": "Probleme, Wünsche oder Verbesserungsvorschläge? Mach gern ein Issue auf GitHub auf, oder schau auf Discord vorbei.",
     "docs": "Handbuch", "open": "Öffnen", "bug": "Fehlerbericht", "download": "Herunterladen",

@@ -1283,10 +1283,11 @@
       "importedRestart": "{name} a fost preluat. Repornește CannonCommander ca totul să se aplice"
     },
     "info": {
-      "glimstoneTip": "Limbajul de design în care este construit CannonCommander.",
-      "rcloneTip": "Puntea către destinațiile remote.",
-      "ffmpegTip": "Miniaturi, videoclipuri și detalii media.",
+      "parleyportTip": "Se ocupă de autentificare.",
+      "rcloneTip": "Conectează destinațiile remote.",
+      "ffmpegTip": "Creează miniaturi, convertește videoclipuri și citește detaliile media.",
       "sevenZipTip": "Creează arhive 7z.",
+      "rarTip": "Creează arhive RAR.",
       "mupdfTip": "Arată paginile PDF și detaliile lor.",
       "ghostscriptTip": "Arată fișiere EPS, PostScript și fișiere Illustrator vechi.",
       "fetching": "{n}% descărcat",

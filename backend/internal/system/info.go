@@ -40,6 +40,10 @@ type Info struct {
 	// Flatpak says the desktop app runs in a Flatpak, which the software
 	// centre updates and whose sandbox holds no terminal of the computer.
 	Flatpak bool `json:"flatpak,omitempty"`
+	// ParleyPort is the version of the module that signs people in.
+	ParleyPort string `json:"parleyport"`
+	// Installer is the PommelPorter version of the desktop app's installer.
+	Installer string `json:"installer,omitempty"`
 }
 
 // Tool is a helper program the server runs.
@@ -95,12 +99,19 @@ var probes = []probe{
 	{"mutool", []string{"-v"}, nil, false},
 	{"gs", []string{"--version"}, meta.Ghostscript, false},
 	{"7zz", nil, sevenZip, false},
+	{"rar", []string{"-iver"}, rar, false},
 	{"rclone", []string{"version"}, RcloneBinary, false},
 }
 
 // sevenZip is the 7-Zip that packs 7z archives, CC_7ZZ first, or "".
 func sevenZip() string {
 	p, _ := exec.LookPath(archives.SevenZip())
+	return p
+}
+
+// rar is the program that packs rar archives, CC_RAR first, or "".
+func rar() string {
+	p, _ := exec.LookPath(archives.RarProgram)
 	return p
 }
 
@@ -198,6 +209,8 @@ func (s *service) info(ctx context.Context) (Info, error) {
 		Started:    started.UTC().Truncate(time.Second),
 		Uptime:     int64(time.Since(started) / time.Second),
 		Tools:      s.tools.get(),
+		ParleyPort: version.Module("github.com/junkerderprovinz/parleyport"),
+		Installer:  version.Installer,
 		Unraid:     UnraidInfo{Socket: unraid.ConfigFromEnv().Write},
 		Feature: Features{
 			Office:      OfficeInfo{Kind: app.Office.Kind, URL: app.Office.URL},

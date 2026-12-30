@@ -1329,10 +1329,11 @@
       "importedRestart": "{name} perimtas. Paleisk CannonCommander iš naujo, kad viskas galiotų"
     },
     "info": {
-      "glimstoneTip": "Dizaino kalba, kuria sukurtas CannonCommander.",
-      "rcloneTip": "Tiltas į nuotolines vietas.",
-      "ffmpegTip": "Peržiūros paveikslėliai, vaizdo įrašai ir medijos informacija.",
+      "parleyportTip": "Rūpinasi prisijungimu.",
+      "rcloneTip": "Prijungia nuotolines vietas.",
+      "ffmpegTip": "Kuria peržiūros paveikslėlius, konvertuoja vaizdo įrašus ir skaito medijos informaciją.",
       "sevenZipTip": "Pakuoja 7z archyvus.",
+      "rarTip": "Pakuoja RAR archyvus.",
       "mupdfTip": "Rodo PDF puslapius ir jų informaciją.",
       "ghostscriptTip": "Rodo EPS, PostScript ir senus Illustrator failus.",
       "fetching": "Atsisiųsta {n} %",

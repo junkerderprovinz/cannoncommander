@@ -296,7 +296,7 @@ paths:
     get:
       operationId: toolsArchiveFormats
       summary: Archive formats this server reads and writes
-      description: 7z needs 7zz and rar needs the rar program, which is not part of the image.
+      description: 7z needs 7zz and rar needs the rar program, which the image has on x86-64 only.
       responses:
         "200":
           description: The formats.

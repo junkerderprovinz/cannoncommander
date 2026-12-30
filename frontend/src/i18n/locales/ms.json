@@ -1191,10 +1191,11 @@
       "importedRestart": "{name} diambil alih. Mulakan semula CannonCommander supaya semuanya berkuat kuasa"
     },
     "info": {
-      "glimstoneTip": "Bahasa reka bentuk yang digunakan untuk membina CannonCommander.",
-      "rcloneTip": "Jambatan ke storan jauh.",
-      "ffmpegTip": "Gambar pratonton, video dan butiran media.",
+      "parleyportTip": "Mengendalikan log masuk.",
+      "rcloneTip": "Menyambungkan storan jauh.",
+      "ffmpegTip": "Membuat gambar pratonton, menukar video dan membaca butiran media.",
       "sevenZipTip": "Membungkus arkib 7z.",
+      "rarTip": "Membungkus arkib RAR.",
       "mupdfTip": "Menunjukkan halaman PDF dan butirannya.",
       "ghostscriptTip": "Menunjukkan fail EPS, PostScript dan fail Illustrator lama.",
       "fetching": "{n}% dimuat turun",

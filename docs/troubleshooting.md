@@ -6,7 +6,7 @@ Most problems come down to a mapping, a permission or a proxy setting.
 
 **Settings > Info** shows the version, whether an update is out, and whether the helper programs are there.
 
-![Settings, Info: the version, updates, the helper programs rclone, ffmpeg, 7-Zip, MuPDF and Ghostscript, and the help card with GitHub, Discord, handbook and bug report.](assets/screenshots/info.png)
+![Settings, Info: the version, updates, the components from 7-Zip to GlimStone, and the help card with GitHub, Discord, handbook and bug report.](assets/screenshots/info.png)
 
 ## Common problems {#common}
 

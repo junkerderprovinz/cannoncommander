@@ -1191,10 +1191,11 @@
       "importedRestart": "รับ {name} แล้ว รีสตาร์ต CannonCommander เพื่อให้ทุกอย่างมีผล"
     },
     "info": {
-      "glimstoneTip": "ภาษาการออกแบบที่ใช้สร้าง CannonCommander",
-      "rcloneTip": "สะพานเชื่อมไปยังปลายทางระยะไกล",
-      "ffmpegTip": "ภาพตัวอย่าง วิดีโอ และรายละเอียดสื่อ",
+      "parleyportTip": "ดูแลการลงชื่อเข้าใช้",
+      "rcloneTip": "เชื่อมต่อปลายทางระยะไกล",
+      "ffmpegTip": "สร้างภาพตัวอย่าง แปลงวิดีโอ และอ่านรายละเอียดสื่อ",
       "sevenZipTip": "บีบอัดเป็นไฟล์ 7z",
+      "rarTip": "บีบอัดเป็นไฟล์ RAR",
       "mupdfTip": "แสดงหน้า PDF และรายละเอียด",
       "ghostscriptTip": "แสดงไฟล์ EPS, PostScript และไฟล์ Illustrator รุ่นเก่า",
       "fetching": "ดาวน์โหลดแล้ว {n}%",

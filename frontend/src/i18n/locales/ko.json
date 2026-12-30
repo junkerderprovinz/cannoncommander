@@ -1191,10 +1191,11 @@
       "importedRestart": "{name} 파일을 가져왔습니다. 모두 적용하려면 CannonCommander를 다시 시작하세요"
     },
     "info": {
-      "glimstoneTip": "CannonCommander의 바탕이 된 디자인 언어.",
-      "rcloneTip": "원격 저장소로 가는 다리.",
-      "ffmpegTip": "미리보기 이미지, 동영상, 미디어 정보.",
+      "parleyportTip": "로그인을 처리합니다.",
+      "rcloneTip": "원격 저장소를 연결합니다.",
+      "ffmpegTip": "미리보기 이미지를 만들고 동영상을 변환하고 미디어 정보를 읽습니다.",
       "sevenZipTip": "7z 압축 파일을 만듭니다.",
+      "rarTip": "RAR 압축 파일을 만듭니다.",
       "mupdfTip": "PDF 페이지와 정보를 보여 줍니다.",
       "ghostscriptTip": "EPS, PostScript, 예전 Illustrator 파일을 보여 줍니다.",
       "fetching": "{n}% 다운로드됨",

@@ -2450,7 +2450,7 @@ paths:
     get:
       operationId: toolsArchiveFormats
       summary: Archive formats this server reads and writes
-      description: 7z needs 7zz and rar needs the rar program, which is not part of the image.
+      description: 7z needs 7zz and rar needs the rar program, which the image has on x86-64 only.
       responses:
         "200":
           description: The formats.
@@ -11640,6 +11640,14 @@ components:
         flatpak:
           type: boolean
           description: Set when the desktop app runs in a Flatpak, which the software centre updates and which has no terminal of the computer to open.
+        parleyport:
+          type: string
+          description: The version of ParleyPort, which signs people in.
+          example: v1.6.7
+        installer:
+          type: string
+          description: The version of PommelPorter, the installer the desktop app comes in. Missing in every other build.
+          example: v1.3.5
         go:
           type: string
           example: go1.27.0
@@ -11658,7 +11666,7 @@ components:
           description: Seconds since the start.
         tools:
           type: object
-          description: ffmpeg, ffprobe, mutool, gs, 7zz and rclone.
+          description: ffmpeg, ffprobe, mutool, gs, 7zz, rar and rclone.
           additionalProperties:
             $ref: "#/components/schemas/SystemTool"
         unraid:

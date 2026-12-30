@@ -1283,10 +1283,11 @@
       "importedRestart": "{name} נטען. כדאי להפעיל מחדש את CannonCommander כדי שהכול ייכנס לתוקף"
     },
     "info": {
-      "glimstoneTip": "שפת העיצוב ש־CannonCommander בנוי בה.",
-      "rcloneTip": "הגשר אל היעדים המרוחקים.",
-      "ffmpegTip": "תמונות תצוגה מקדימה, סרטונים ופרטי מדיה.",
+      "parleyportTip": "מטפל בכניסה למערכת.",
+      "rcloneTip": "מחבר את היעדים המרוחקים.",
+      "ffmpegTip": "יוצר תמונות תצוגה מקדימה, ממיר סרטונים וקורא פרטי מדיה.",
       "sevenZipTip": "אורזת ארכיוני 7z.",
+      "rarTip": "אורזת ארכיוני RAR.",
       "mupdfTip": "מציגה עמודי PDF ואת פרטיהם.",
       "ghostscriptTip": "מציגה קובצי EPS ו־PostScript וקובצי Illustrator ישנים.",
       "fetching": "{n}% הורדו",

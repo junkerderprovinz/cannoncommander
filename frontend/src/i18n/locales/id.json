@@ -1191,10 +1191,11 @@
       "importedRestart": "{name} diambil alih. Mulai ulang CannonCommander agar semuanya berlaku"
     },
     "info": {
-      "glimstoneTip": "Bahasa desain yang dipakai untuk membangun CannonCommander.",
-      "rcloneTip": "Jembatan ke remote.",
-      "ffmpegTip": "Gambar pratinjau, video, dan detail media.",
+      "parleyportTip": "Menangani proses masuk.",
+      "rcloneTip": "Menghubungkan remote.",
+      "ffmpegTip": "Membuat gambar pratinjau, mengonversi video, dan membaca detail media.",
       "sevenZipTip": "Mengemas arsip 7z.",
+      "rarTip": "Mengemas arsip RAR.",
       "mupdfTip": "Menampilkan halaman PDF dan detailnya.",
       "ghostscriptTip": "Menampilkan file EPS, PostScript, dan file Illustrator lama.",
       "fetching": "{n}% terunduh",

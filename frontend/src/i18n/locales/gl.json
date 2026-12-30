@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} importado. Reinicia CannonCommander para que valla todo"
     },
     "info": {
-      "glimstoneTip": "A linguaxe de deseño coa que está feito CannonCommander.",
-      "rcloneTip": "A ponte cara aos remotos.",
-      "ffmpegTip": "Miniaturas, vídeos e detalles multimedia.",
+      "parleyportTip": "Encárgase do inicio de sesión.",
+      "rcloneTip": "Conecta os remotos.",
+      "ffmpegTip": "Crea miniaturas, converte vídeos e le os detalles multimedia.",
       "sevenZipTip": "Empaqueta arquivos 7z.",
+      "rarTip": "Empaqueta arquivos RAR.",
       "mupdfTip": "Mostra páxinas PDF e os seus detalles.",
       "ghostscriptTip": "Mostra ficheiros EPS, PostScript e ficheiros antigos de Illustrator.",
       "fetching": "{n} % descargado",

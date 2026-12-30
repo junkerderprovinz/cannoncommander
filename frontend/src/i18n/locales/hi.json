@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} ले लिया गया। सब लागू करने के लिए CannonCommander रीस्टार्ट करें"
     },
     "info": {
-      "glimstoneTip": "वह डिज़ाइन भाषा जिसमें CannonCommander बना है।",
-      "rcloneTip": "रिमोट गंतव्यों तक का पुल।",
-      "ffmpegTip": "पूर्वावलोकन चित्र, वीडियो और मीडिया विवरण।",
+      "parleyportTip": "साइन-इन सँभालता है।",
+      "rcloneTip": "रिमोट गंतव्यों को जोड़ता है।",
+      "ffmpegTip": "पूर्वावलोकन चित्र बनाता है, वीडियो बदलता है और मीडिया विवरण पढ़ता है।",
       "sevenZipTip": "7z आर्काइव पैक करता है।",
+      "rarTip": "RAR आर्काइव पैक करता है।",
       "mupdfTip": "PDF पेज और उनका विवरण दिखाता है।",
       "ghostscriptTip": "EPS, PostScript और पुरानी Illustrator फ़ाइलें दिखाता है।",
       "fetching": "{n}% डाउनलोड हुआ",

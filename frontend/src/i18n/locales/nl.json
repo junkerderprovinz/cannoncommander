@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} is overgenomen. Herstart CannonCommander zodat alles geldt"
     },
     "info": {
-      "glimstoneTip": "De ontwerptaal waarin CannonCommander is gebouwd.",
-      "rcloneTip": "De brug naar de externe doelen.",
-      "ffmpegTip": "Voorbeeldafbeeldingen, video's en mediagegevens.",
+      "parleyportTip": "Regelt het aanmelden.",
+      "rcloneTip": "Verbindt de externe doelen.",
+      "ffmpegTip": "Maakt voorbeeldafbeeldingen, zet video's om en leest mediagegevens.",
       "sevenZipTip": "Pakt 7z-archieven in.",
+      "rarTip": "Pakt RAR-archieven in.",
       "mupdfTip": "Toont pdf-pagina's en hun gegevens.",
       "ghostscriptTip": "Toont EPS-, PostScript- en oude Illustrator-bestanden.",
       "fetching": "{n}% gedownload",

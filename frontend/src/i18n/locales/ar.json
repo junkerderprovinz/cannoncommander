@@ -1421,10 +1421,11 @@
       "importedRestart": "استُورد {name}. أعد تشغيل CannonCommander ليسري كل شيء"
     },
     "info": {
-      "glimstoneTip": "لغة التصميم التي بُني بها CannonCommander.",
-      "rcloneTip": "الجسر إلى المواقع البعيدة.",
-      "ffmpegTip": "صور المعاينة والفيديو وتفاصيل الوسائط.",
+      "parleyportTip": "يتولى تسجيل الدخول.",
+      "rcloneTip": "يربط المواقع البعيدة.",
+      "ffmpegTip": "ينشئ صور المعاينة ويحوّل الفيديو ويقرأ تفاصيل الوسائط.",
       "sevenZipTip": "يحزم أرشيفات 7z.",
+      "rarTip": "يحزم أرشيفات RAR.",
       "mupdfTip": "يعرض صفحات PDF وتفاصيلها.",
       "ghostscriptTip": "يعرض ملفات EPS وPostScript وملفات Illustrator القديمة.",
       "fetching": "تم تنزيل {n}%",

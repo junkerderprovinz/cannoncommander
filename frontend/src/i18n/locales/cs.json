@@ -1329,10 +1329,11 @@
       "importedRestart": "{name} je převzato. Restartujte CannonCommander, aby vše platilo"
     },
     "info": {
-      "glimstoneTip": "Designový jazyk, ve kterém je CannonCommander postavený.",
-      "rcloneTip": "Most ke vzdáleným cílům.",
-      "ffmpegTip": "Náhledy, videa a podrobnosti o médiích.",
+      "parleyportTip": "Stará se o přihlášení.",
+      "rcloneTip": "Připojuje vzdálené cíle.",
+      "ffmpegTip": "Vytváří náhledy, převádí videa a čte podrobnosti o médiích.",
       "sevenZipTip": "Balí archivy 7z.",
+      "rarTip": "Balí archivy RAR.",
       "mupdfTip": "Zobrazuje stránky PDF a jejich podrobnosti.",
       "ghostscriptTip": "Zobrazuje soubory EPS, PostScript a starší soubory Illustratoru.",
       "fetching": "Staženo {n} %",

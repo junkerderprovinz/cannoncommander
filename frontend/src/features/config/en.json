@@ -252,9 +252,9 @@
     "importedRestart": "{name} is taken over. Restart CannonCommander so all of it counts"
   },
   "info": {
-    "glimstoneTip": "The design language CannonCommander is built in.",
-    "rcloneTip": "The bridge to the remotes.",
-    "ffmpegTip": "Preview pictures, videos and media details.", "sevenZipTip": "Packs 7z archives.", "mupdfTip": "Shows PDF pages and their details.", "ghostscriptTip": "Shows EPS, PostScript and old Illustrator files.", "fetching": "{n}% downloaded", "fetched": "Restart to use them", "fetchFailed": "The helper programs did not download. Please try again later",
+    "parleyportTip": "Handles the sign-in.",
+    "rcloneTip": "Connects the remotes.",
+    "ffmpegTip": "Makes thumbnails, converts videos and reads media details.", "sevenZipTip": "Packs 7z archives.", "rarTip": "Packs RAR archives.", "mupdfTip": "Shows PDF pages and their details.", "ghostscriptTip": "Shows EPS, PostScript and old Illustrator files.", "fetching": "{n}% downloaded", "fetched": "Restart to use them", "fetchFailed": "The helper programs did not download. Please try again later",
     "help": "Help", "helpHint": "The bug report is a ZIP file with the system, a CPU profile, the settings and the recent log, without passwords, keys or credentials. Attach it to an issue on GitHub.",
     "helpText": "Problems, wishes or suggestions? You're welcome to open an issue on GitHub, or come say hi on Discord.",
     "docs": "Handbook", "open": "Open", "bug": "Bug report", "download": "Download",

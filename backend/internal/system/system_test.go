@@ -22,6 +22,9 @@ import (
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/database/users"
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/version"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/settings"
+
+	// The server links it through the accounts, which this package leaves out.
+	_ "github.com/junkerderprovinz/parleyport/kit/signin"
 )
 
 type fixture struct {
@@ -443,7 +446,7 @@ func TestSystemReportsVersionToolsAndOffice(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &in); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"ffmpeg", "ffprobe", "mutool", "7zz", "rclone"} {
+	for _, name := range []string{"ffmpeg", "ffprobe", "mutool", "7zz", "rar", "rclone"} {
 		if _, ok := in.Tools[name]; !ok {
 			t.Errorf("tool %s missing", name)
 		}
@@ -460,6 +463,20 @@ func TestSystemReportsVersionToolsAndOffice(t *testing.T) {
 	f.h.ServeHTTP(rec2, again)
 	if rec2.Code != http.StatusNotModified {
 		t.Fatalf("second get: %d", rec2.Code)
+	}
+}
+
+func TestSystemNamesParleyPortAndTheInstaller(t *testing.T) {
+	saved := version.Installer
+	t.Cleanup(func() { version.Installer = saved })
+	version.Installer = "v1.3.5"
+	f := newFixture(t)
+	var in Info
+	if code := f.call("anna", "GET", "/system", "", &in); code != 200 {
+		t.Fatalf("get: %d", code)
+	}
+	if !strings.HasPrefix(in.ParleyPort, "v1.") || in.Installer != "v1.3.5" {
+		t.Errorf("parleyport %q, installer %q", in.ParleyPort, in.Installer)
 	}
 }
 

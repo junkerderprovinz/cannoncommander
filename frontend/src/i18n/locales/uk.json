@@ -1329,10 +1329,11 @@
       "importedRestart": "{name} перенесено. Перезапустіть CannonCommander, щоб усе набуло чинності"
     },
     "info": {
-      "glimstoneTip": "Мова дизайну, на якій побудовано CannonCommander.",
-      "rcloneTip": "Міст до віддалених сховищ.",
-      "ffmpegTip": "Мініатюри, відео та відомості про медіа.",
+      "parleyportTip": "Відповідає за вхід.",
+      "rcloneTip": "Підключає віддалені сховища.",
+      "ffmpegTip": "Створює мініатюри, перетворює відео та читає відомості про медіа.",
       "sevenZipTip": "Пакує архіви 7z.",
+      "rarTip": "Пакує архіви RAR.",
       "mupdfTip": "Показує сторінки PDF і відомості про них.",
       "ghostscriptTip": "Показує файли EPS, PostScript і старі файли Illustrator.",
       "fetching": "Завантажено {n}%",

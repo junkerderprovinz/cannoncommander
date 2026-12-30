@@ -1283,10 +1283,11 @@
       "importedRestart": "{name} ir pārņemts. Restartē CannonCommander, lai viss stātos spēkā"
     },
     "info": {
-      "glimstoneTip": "Dizaina valoda, kurā veidots CannonCommander.",
-      "rcloneTip": "Tilts uz attālajām vietām.",
-      "ffmpegTip": "Priekšskatījumi, video un multivides informācija.",
+      "parleyportTip": "Rūpējas par pierakstīšanos.",
+      "rcloneTip": "Savieno attālās vietas.",
+      "ffmpegTip": "Veido priekšskatījumus, pārveido video un nolasa multivides informāciju.",
       "sevenZipTip": "Pako 7z arhīvus.",
+      "rarTip": "Pako RAR arhīvus.",
       "mupdfTip": "Rāda PDF lapas un to informāciju.",
       "ghostscriptTip": "Rāda EPS, PostScript un vecus Illustrator failus.",
       "fetching": "Lejupielādēti {n}%",

@@ -131,22 +131,26 @@ function helper(name: string, tool: Tool | undefined, hint: string, where: Pick<
   return { ...row, action: { label: c('info.download'), labelKey: 'IconDownload', onClick: () => void fetchModules() } };
 }
 const rows = computed<ComponentRow[]>(() => {
-  const tools = sys.value?.tools;
-  if (!tools) return [];
-  // The desktop app mounts no remotes, so its modules bring no rclone to fetch.
-  const remotes = sys.value?.deployment === 'desktop' ? [] : [helper('rclone', tools.rclone, c('info.rcloneTip'), { repoUrl: 'https://github.com/rclone/rclone' })];
-  return [
-    ...remotes,
+  if (!sys.value) return [];
+  const { tools, deployment, parleyport, installer } = sys.value;
+  const list = [
     helper('ffmpeg', tools.ffmpeg, c('info.ffmpegTip'), { releasePage: 'https://ffmpeg.org/download.html#releases' }),
     helper('7-Zip', tools['7zz'], c('info.sevenZipTip'), { repoUrl: 'https://github.com/ip7z/7zip' }),
     helper('MuPDF', tools.mutool, c('info.mupdfTip'), { releasePage: 'https://mupdf.com/releases' }),
     helper('Ghostscript', tools.gs, c('info.ghostscriptTip'), { repoUrl: 'https://github.com/ArtifexSoftware/ghostpdl-downloads' }),
   ];
+  // The desktop app mounts no remotes, so its modules bring no rclone to fetch, and a RAR it finds is the computer's own.
+  if (deployment !== 'desktop') {
+    list.push(helper('rclone', tools.rclone, c('info.rcloneTip'), { repoUrl: 'https://github.com/rclone/rclone' }));
+    // RARLAB builds it for x86-64 Linux alone, so the ARM image comes without it.
+    if (tools.rar?.available) list.push(helper('RAR', tools.rar, c('info.rarTip'), { releasePage: 'https://www.rarlab.com/download.htm' }));
+  }
+  if (installer) list.push({ name: 'PommelPorter', kind: 'installer', hint: words.value.componentsCard.installer, version: plain(installer), repoUrl: 'https://github.com/junkerderprovinz/pommelporter' });
+  list.push({ name: 'ParleyPort', hint: c('info.parleyportTip'), version: plain(parleyport), repoUrl: 'https://github.com/junkerderprovinz/parleyport' });
+  return list;
 });
 // The card says which version waits, so its button needs no number.
 const versionText = computed(() => ({ ...words.value.versionCard, restart: () => c('app.restartNow') }));
-// GlimStone's own words for its row end without a full stop, which every (i) here has.
-const componentsText = computed(() => ({ ...words.value.componentsCard, design: c('info.glimstoneTip') }));
 
 // The handbook opens in its window inside the app, every other link in the browser.
 const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
@@ -170,7 +174,7 @@ const reach = (url: string) => (url === DOCS ? run('docs') : open(url));
     :unseen="unseen(sys?.version ?? '')"
     :open-url="open"
   />
-  <InfoComponentsCard :text="componentsText" name="CannonCommander" :rows="rows" :open-url="open" />
+  <InfoComponentsCard :text="words.componentsCard" name="CannonCommander" :rows="rows" :open-url="open" />
   <InfoHelpCard
     :text="{
       title: c('info.help'), hint: c('info.helpHint'), report: c('info.helpText'), repoButton: 'GitHub', discordButton: 'Discord',

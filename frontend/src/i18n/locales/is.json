@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} hefur verið tekið yfir. Endurræstu CannonCommander svo allt taki gildi"
     },
     "info": {
-      "glimstoneTip": "Hönnunarmálið sem CannonCommander er byggt á.",
-      "rcloneTip": "Brúin að fjartengingunum.",
-      "ffmpegTip": "Forskoðunarmyndir, myndskeið og upplýsingar um miðla.",
+      "parleyportTip": "Sér um innskráninguna.",
+      "rcloneTip": "Tengir fjartengingarnar.",
+      "ffmpegTip": "Býr til forskoðunarmyndir, umbreytir myndskeiðum og les upplýsingar um miðla.",
       "sevenZipTip": "Pakkar 7z-söfnum.",
+      "rarTip": "Pakkar RAR-söfnum.",
       "mupdfTip": "Sýnir PDF-síður og upplýsingar um þær.",
       "ghostscriptTip": "Sýnir EPS- og PostScript-skrár og gamlar Illustrator-skrár.",
       "fetching": "{n}% sótt",

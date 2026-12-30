@@ -17,7 +17,7 @@ vi.mock('@/api/admin', async (original) => {
 const system = (deployment: 'container' | 'desktop') => ({
   version: '1.4.0', release: true, deployment, go: '', os: 'windows', arch: 'amd64', started: 0, uptime: 0,
   tools: { ffmpeg: { available: true, version: '9.0.2', path: 'ffmpeg' }, '7zz': { available: false }, mutool: { available: false }, gs: { available: true, version: '10.08.0', path: 'gswin64c' } },
-  unraid: { available: false, socket: false }, features: {},
+  unraid: { available: false, socket: false }, features: {}, parleyport: 'v1.6.7',
 });
 const idle = { offered: true, running: false, fraction: 0, ready: false, failed: false };
 
@@ -50,13 +50,16 @@ const nameOf = (r: Element) => r.querySelector('.glim-version-part')?.textConten
 const row = (label: string) => rows().find((r) => nameOf(r) === label);
 
 describe('the components card', () => {
-  it('lists the bundled programs by name, then GlimStone, each number a plain link', async () => {
-    api.system.mockResolvedValue(system('container'));
+  it('lists the bundled programs by name, then ParleyPort and GlimStone, each number a plain link', async () => {
+    const container = system('container');
+    api.system.mockResolvedValue({ ...container, tools: { ...container.tools, rar: { available: true, version: '7.23', path: 'rar' } } });
     api.modules.mockRejectedValue(new Error('desktopOnly'));
     await mount();
-    expect(rows().map(nameOf)).toEqual(['7-Zip', 'ffmpeg', 'Ghostscript', 'MuPDF', 'rclone', 'GlimStone']);
+    expect(rows().map(nameOf)).toEqual(['7-Zip', 'ffmpeg', 'Ghostscript', 'MuPDF', 'RAR', 'rclone', 'ParleyPort', 'GlimStone']);
     const ffmpeg = row('ffmpeg')!.querySelector('.glim-version-number')!;
     expect([ffmpeg.tagName, ffmpeg.textContent, ffmpeg.getAttribute('href')]).toEqual(['A', '9.0.2', 'https://ffmpeg.org/download.html#releases']);
+    expect(row('RAR')!.querySelector('.glim-version-number')?.getAttribute('href')).toBe('https://www.rarlab.com/download.htm');
+    expect(row('ParleyPort')!.querySelector('.glim-version-number')?.textContent).toBe('1.6.7');
     expect(row('GlimStone')!.querySelector('.glim-version-number')?.getAttribute('href')).toBe('https://github.com/junkerderprovinz/glimstone/releases/latest');
   });
 
@@ -82,11 +85,27 @@ describe('the components card', () => {
     expect(row('Ghostscript')?.textContent).toContain('10.08.0');
   });
 
-  it('leaves rclone out of the desktop app, which mounts no remotes', async () => {
-    api.system.mockResolvedValue(system('desktop'));
+  it('leaves rclone and the computer\'s own RAR out of the desktop app', async () => {
+    const desktop = system('desktop');
+    api.system.mockResolvedValue({ ...desktop, tools: { ...desktop.tools, rar: { available: true, version: '7.23', path: 'Rar.exe' } } });
     api.modules.mockResolvedValue(idle);
     await mount();
-    expect(rows().map(nameOf)).toEqual(['7-Zip', 'ffmpeg', 'Ghostscript', 'MuPDF', 'GlimStone']);
+    expect(rows().map(nameOf)).toEqual(['7-Zip', 'ffmpeg', 'Ghostscript', 'MuPDF', 'ParleyPort', 'GlimStone']);
+  });
+
+  it('names PommelPorter in an app that comes in an installer', async () => {
+    api.system.mockResolvedValue({ ...system('desktop'), installer: 'v1.3.5' });
+    api.modules.mockResolvedValue(idle);
+    await mount();
+    expect(rows().map(nameOf)).toEqual(['7-Zip', 'ffmpeg', 'Ghostscript', 'MuPDF', 'PommelPorter', 'ParleyPort', 'GlimStone']);
+    expect(row('PommelPorter')!.querySelector('.glim-version-number')?.textContent).toBe('1.3.5');
+  });
+
+  it('leaves RAR out of an image without it', async () => {
+    api.system.mockResolvedValue(system('container'));
+    api.modules.mockRejectedValue(new Error('desktopOnly'));
+    await mount();
+    expect(row('RAR')).toBeUndefined();
   });
 
   it('offers no download in the container, whose image brings the programs', async () => {

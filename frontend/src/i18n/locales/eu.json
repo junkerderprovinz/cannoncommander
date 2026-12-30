@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} hartuta. Berrabiarazi CannonCommander dena aplikatzeko"
     },
     "info": {
-      "glimstoneTip": "CannonCommander eraikitzeko erabili den diseinu-hizkuntza.",
-      "rcloneTip": "Urrunekoetarako zubia.",
-      "ffmpegTip": "Aurrebistak, bideoak eta multimedia xehetasunak.",
+      "parleyportTip": "Saio-hasieraz arduratzen da.",
+      "rcloneTip": "Urrunekoak konektatzen ditu.",
+      "ffmpegTip": "Aurrebistak sortzen ditu, bideoak bihurtzen ditu eta multimedia xehetasunak irakurtzen ditu.",
       "sevenZipTip": "7z artxiboak paketatzen ditu.",
+      "rarTip": "RAR artxiboak paketatzen ditu.",
       "mupdfTip": "PDF orriak eta haien xehetasunak erakusten ditu.",
       "ghostscriptTip": "EPS, PostScript eta Illustrator-en fitxategi zaharrak erakusten ditu.",
       "fetching": "% {n} deskargatuta",

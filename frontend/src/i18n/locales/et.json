@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} on üle võetud. Taaskäivita CannonCommander, et kõik kehtima hakkaks"
     },
     "info": {
-      "glimstoneTip": "Disainikeel, milles CannonCommander on ehitatud.",
-      "rcloneTip": "Sild kaugsihtkohtadeni.",
-      "ffmpegTip": "Eelvaated, videod ja meedia üksikasjad.",
+      "parleyportTip": "Hoolitseb sisselogimise eest.",
+      "rcloneTip": "Ühendab kaugsihtkohad.",
+      "ffmpegTip": "Teeb eelvaateid, teisendab videoid ja loeb meedia üksikasju.",
       "sevenZipTip": "Pakib 7z-arhiive.",
+      "rarTip": "Pakib RAR-arhiive.",
       "mupdfTip": "Näitab PDF-lehti ja nende üksikasju.",
       "ghostscriptTip": "Näitab EPS-, PostScript- ja vanu Illustratori faile.",
       "fetching": "{n}% alla laaditud",

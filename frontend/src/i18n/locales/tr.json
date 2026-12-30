@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} alındı. Hepsinin geçerli olması için CannonCommander'ı yeniden başlat"
     },
     "info": {
-      "glimstoneTip": "CannonCommander'ın üzerine kurulduğu tasarım dili.",
-      "rcloneTip": "Uzak konumlara açılan köprü.",
-      "ffmpegTip": "Önizleme resimleri, videolar ve medya ayrıntıları.",
+      "parleyportTip": "Oturum açmayı yönetir.",
+      "rcloneTip": "Uzak konumları bağlar.",
+      "ffmpegTip": "Önizleme resimleri oluşturur, videoları dönüştürür ve medya ayrıntılarını okur.",
       "sevenZipTip": "7z arşivleri paketler.",
+      "rarTip": "RAR arşivleri paketler.",
       "mupdfTip": "PDF sayfalarını ve ayrıntılarını gösterir.",
       "ghostscriptTip": "EPS, PostScript ve eski Illustrator dosyalarını gösterir.",
       "fetching": "%{n} indirildi",

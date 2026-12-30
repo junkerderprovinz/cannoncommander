@@ -1283,10 +1283,11 @@
       "importedRestart": "{name} è stato ripreso. Riavvia CannonCommander perché tutto abbia effetto"
     },
     "info": {
-      "glimstoneTip": "Il linguaggio di design con cui è costruito CannonCommander.",
-      "rcloneTip": "Il ponte verso i remoti.",
-      "ffmpegTip": "Anteprime, video e dettagli dei media.",
+      "parleyportTip": "Gestisce l'accesso.",
+      "rcloneTip": "Collega i remoti.",
+      "ffmpegTip": "Crea le anteprime, converte i video e legge i dettagli dei media.",
       "sevenZipTip": "Crea archivi 7z.",
+      "rarTip": "Crea archivi RAR.",
       "mupdfTip": "Mostra le pagine PDF e i loro dettagli.",
       "ghostscriptTip": "Mostra file EPS, PostScript e vecchi file di Illustrator.",
       "fetching": "{n}% scaricato",

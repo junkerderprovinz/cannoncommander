@@ -1191,10 +1191,11 @@
       "importedRestart": "{name} を読み込みました。すべてを有効にするには CannonCommander を再起動してください"
     },
     "info": {
-      "glimstoneTip": "CannonCommander の土台になっているデザイン言語。",
-      "rcloneTip": "リモートへの架け橋。",
-      "ffmpegTip": "プレビュー画像、動画、メディアの詳細。",
+      "parleyportTip": "サインインを担当します。",
+      "rcloneTip": "リモートを接続します。",
+      "ffmpegTip": "プレビュー画像の作成、動画の変換、メディアの詳細の読み取りを行います。",
       "sevenZipTip": "7z アーカイブを作成します。",
+      "rarTip": "RAR アーカイブを作成します。",
       "mupdfTip": "PDF のページと詳細を表示します。",
       "ghostscriptTip": "EPS、PostScript、古い Illustrator ファイルを表示します。",
       "fetching": "{n}% ダウンロード済み",

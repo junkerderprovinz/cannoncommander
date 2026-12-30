@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} átvéve. Indítsa újra a CannonCommandert, hogy minden érvénybe lépjen"
     },
     "info": {
-      "glimstoneTip": "A formanyelv, amelyben a CannonCommander készült.",
-      "rcloneTip": "A híd a távoli célokhoz.",
-      "ffmpegTip": "Előnézeti képek, videók és médiaadatok.",
+      "parleyportTip": "A bejelentkezésről gondoskodik.",
+      "rcloneTip": "Csatlakoztatja a távoli célokat.",
+      "ffmpegTip": "Előnézeti képeket készít, videókat alakít át és médiaadatokat olvas.",
       "sevenZipTip": "7z-archívumokat csomagol.",
+      "rarTip": "RAR-archívumokat csomagol.",
       "mupdfTip": "PDF-oldalakat és adataikat mutatja.",
       "ghostscriptTip": "EPS-, PostScript- és régi Illustrator-fájlokat mutat.",
       "fetching": "{n}% letöltve",

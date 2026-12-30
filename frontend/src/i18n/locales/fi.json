@@ -1237,10 +1237,11 @@
       "importedRestart": "{name} on otettu käyttöön. Käynnistä CannonCommander uudelleen, jotta kaikki tulee voimaan"
     },
     "info": {
-      "glimstoneTip": "Suunnittelukieli, jolla CannonCommander on rakennettu.",
-      "rcloneTip": "Silta etäkohteisiin.",
-      "ffmpegTip": "Esikatselukuvat, videot ja mediatiedot.",
+      "parleyportTip": "Huolehtii kirjautumisesta.",
+      "rcloneTip": "Yhdistää etäkohteet.",
+      "ffmpegTip": "Luo esikatselukuvat, muuntaa videot ja lukee mediatiedot.",
       "sevenZipTip": "Pakkaa 7z-arkistoja.",
+      "rarTip": "Pakkaa RAR-arkistoja.",
       "mupdfTip": "Näyttää PDF-sivut ja niiden tiedot.",
       "ghostscriptTip": "Näyttää EPS- ja PostScript-tiedostot sekä vanhat Illustrator-tiedostot.",
       "fetching": "{n} % ladattu",

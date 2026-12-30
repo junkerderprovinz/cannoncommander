@@ -1283,10 +1283,11 @@
       "importedRestart": "{name} je preuzet. Ponovno pokrenite CannonCommander da bi sve vrijedilo"
     },
     "info": {
-      "glimstoneTip": "Dizajnerski jezik u kojem je CannonCommander izgrađen.",
-      "rcloneTip": "Most do udaljenih pohrana.",
-      "ffmpegTip": "Sličice, videozapisi i pojedinosti o medijima.",
+      "parleyportTip": "Brine se za prijavu.",
+      "rcloneTip": "Povezuje udaljene pohrane.",
+      "ffmpegTip": "Izrađuje sličice, pretvara videozapise i čita pojedinosti o medijima.",
       "sevenZipTip": "Pakira 7z arhive.",
+      "rarTip": "Pakira RAR arhive.",
       "mupdfTip": "Prikazuje PDF stranice i njihove pojedinosti.",
       "ghostscriptTip": "Prikazuje EPS i PostScript datoteke te stare datoteke Illustratora.",
       "fetching": "Preuzeto {n} %",
