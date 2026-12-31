@@ -24,6 +24,9 @@ func TestAFlatpakGoesByItsID(t *testing.T) {
 	if opts.ApplicationID != flatpakID || opts.ProgramName != flatpakID {
 		t.Errorf("application ID %q, program name %q, want both %q", opts.ApplicationID, opts.ProgramName, flatpakID)
 	}
+	if got := desktopID(); got != flatpakID {
+		t.Errorf("desktop file %q, want %q", got, flatpakID)
+	}
 	if got := instanceID("/home/jane/.var/app/" + flatpakID + "/config/CannonCommander"); got != flatpakID {
 		t.Errorf("single-instance lock %q, want %q", got, flatpakID)
 	}
@@ -39,6 +42,9 @@ func TestOutsideAFlatpakTheNamesStay(t *testing.T) {
 	opts := linuxOptions()
 	if opts.ApplicationID != "" || opts.ProgramName != "CannonCommander" {
 		t.Errorf("application ID %q, program name %q", opts.ApplicationID, opts.ProgramName)
+	}
+	if got := desktopID(); got != appID {
+		t.Errorf("desktop file %q, want the one the installer writes", got)
 	}
 	if got := instanceID("x"); got != appID {
 		t.Errorf("single-instance lock %q", got)

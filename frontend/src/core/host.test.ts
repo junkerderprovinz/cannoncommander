@@ -7,7 +7,7 @@ beforeAll(() => {
   addMessages('files', { de: { server: 'Server', thisPc: 'Dieser PC', computer: 'Computer' } });
 });
 afterEach(() => {
-  Object.assign(host, { desktop: false, os: '' });
+  Object.assign(host, { desktop: false, os: '', systemFrame: false });
   vi.unstubAllGlobals();
 });
 
@@ -29,6 +29,12 @@ describe('the top of the path', () => {
   it('learns where it runs from the server', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ deployment: 'desktop', os: 'windows', started: '2026-01-01T00:00:00Z' })));
     await loadHost();
-    expect(host).toEqual({ desktop: true, os: 'windows' });
+    expect(host).toEqual({ desktop: true, os: 'windows', systemFrame: false });
+  });
+
+  it('learns that the window manager draws the title bar', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ deployment: 'desktop', os: 'linux', systemFrame: true, started: '2026-01-01T00:00:00Z' })));
+    await loadHost();
+    expect(host.systemFrame).toBe(true);
   });
 });

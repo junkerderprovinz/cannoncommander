@@ -535,6 +535,9 @@ components:
         flatpak:
           type: boolean
           description: Set when the desktop app runs in a Flatpak, which the software centre updates and which has no terminal of the computer to open.
+        systemFrame:
+          type: boolean
+          description: Set when the window manager draws the desktop app's title bar, as KDE Plasma does on Wayland, so the page leaves its own out.
         parleyport:
           type: string
           description: The version of ParleyPort, which signs people in.

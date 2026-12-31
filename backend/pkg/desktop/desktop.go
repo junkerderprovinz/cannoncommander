@@ -24,6 +24,9 @@ type Options struct {
 	// Home is the folder the panels open when nobody picked one, a path on
 	// disk.
 	Home string
+	// SystemFrame says the window manager draws the main window's title bar,
+	// so the page leaves its own out.
+	SystemFrame bool
 }
 
 var (
@@ -54,6 +57,14 @@ func Home() string {
 	mu.RLock()
 	defer mu.RUnlock()
 	return opts.Home
+}
+
+// SystemFrame reports whether the window manager draws the main window's
+// title bar.
+func SystemFrame() bool {
+	mu.RLock()
+	defer mu.RUnlock()
+	return opts.SystemFrame
 }
 
 // CookieName holds the key in the window.

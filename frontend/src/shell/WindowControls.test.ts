@@ -12,13 +12,18 @@ beforeAll(() => {
 });
 
 describe('the window frame', () => {
-  afterEach(() => { Object.assign(host, { desktop: false, os: '' }); });
+  afterEach(() => { Object.assign(host, { desktop: false, os: '', systemFrame: false }); });
 
   it('is drawn by the page only in the desktop app on Windows and Linux', () => {
     for (const [desktop, os, drawn] of [[false, 'windows', false], [true, 'windows', true], [true, 'linux', true], [true, 'darwin', false]] as const) {
       Object.assign(host, { desktop, os });
       expect(drawsOwnFrame(), `${desktop} ${os}`).toBe(drawn);
     }
+  });
+
+  it('is left to the window manager that draws one of its own', () => {
+    Object.assign(host, { desktop: true, os: 'linux', systemFrame: true });
+    expect(drawsOwnFrame()).toBe(false);
   });
 
   it('grabs the side or the corner under the pointer and nothing inside', () => {

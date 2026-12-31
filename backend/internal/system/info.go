@@ -40,6 +40,8 @@ type Info struct {
 	// Flatpak says the desktop app runs in a Flatpak, which the software
 	// centre updates and whose sandbox holds no terminal of the computer.
 	Flatpak bool `json:"flatpak,omitempty"`
+	// SystemFrame says the window manager draws the desktop app's title bar.
+	SystemFrame bool `json:"systemFrame,omitempty"`
 	// ParleyPort is the version of the module that signs people in.
 	ParleyPort string `json:"parleyport"`
 	// Installer is the PommelPorter version of the desktop app's installer.
@@ -225,6 +227,7 @@ func (s *service) info(ctx context.Context) (Info, error) {
 	if desktop.Active() {
 		in.Deployment = "desktop"
 		in.Flatpak = flatpak.ID() != ""
+		in.SystemFrame = desktop.SystemFrame()
 		in.Feature.Terminal = !in.Flatpak
 	}
 	if app.Office.Kind == OfficeNone {

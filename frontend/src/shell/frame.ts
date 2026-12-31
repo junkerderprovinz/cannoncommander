@@ -1,11 +1,11 @@
-// The desktop app's window has no frame on Windows and Linux, so the page draws the title bar and the window is moved
-// and resized from the page; see openWindow in desktop/main.go. Moving and resizing go to the window over the web
-// view's message channel, as Wails' own runtime would send them, and the buttons go through the server. The channel is
-// used directly because Wails hands the page its postMessage unbound as `_wails.invoke` on Windows.
+// The desktop app's window has no frame on Windows and on most Linux desktops, so the page draws the title bar and the
+// window is moved and resized from the page; see openWindow in desktop/main.go. Moving and resizing go to the window
+// over the web view's message channel, as Wails' own runtime would send them, and the buttons go through the server. The
+// channel is used directly because Wails hands the page its postMessage unbound as `_wails.invoke` on Windows.
 import { call, json } from '@/api/client';
 import { host } from '@/core/host';
 
-export const drawsOwnFrame = () => host.desktop && host.os !== 'darwin';
+export const drawsOwnFrame = () => host.desktop && host.os !== 'darwin' && !host.systemFrame;
 
 type Channel = { postMessage(message: string): void };
 type WebView = { chrome?: { webview?: Channel }; webkit?: { messageHandlers?: { external?: Channel } } };

@@ -13,6 +13,9 @@ func Active() bool { return false }
 // Home returns "", the panels open where the server's sources say.
 func Home() string { return "" }
 
+// SystemFrame reports false, since the container has no window.
+func SystemFrame() bool { return false }
+
 // Guard returns next, since the container has no window to keep apart.
 func Guard(next http.Handler) http.Handler { return next }
 

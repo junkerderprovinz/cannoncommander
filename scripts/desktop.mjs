@@ -123,7 +123,9 @@ function buildAppImage(exe) {
   mkdirSync(dir, { recursive: true })
   const icon = join(dir, 'CannonCommander.png')
   cpSync(join(desktop, 'build', 'appicon.png'), icon)
-  const entry = join(dir, 'CannonCommander.desktop')
+  // Named like the window's app id, desktopID in desktop/main.go, so a Wayland
+  // desktop finds the icon.
+  const entry = join(dir, 'com.junkerderprovinz.cannoncommander.desktop')
   writeFileSync(entry, [
     '[Desktop Entry]',
     'Type=Application',
@@ -136,6 +138,7 @@ function buildAppImage(exe) {
     'Categories=System;FileTools;FileManager;',
     'Keywords=files;folders;file manager;commander;two panes;krusader;total commander;',
     'StartupNotify=true',
+    'StartupWMClass=CannonCommander',
     '',
   ].join('\n'))
   run('wails3', [

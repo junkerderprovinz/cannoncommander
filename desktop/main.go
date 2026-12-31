@@ -119,6 +119,8 @@ func run() error {
 		RawMessageHandler: sh.lookMessage,
 	})
 	sh.app = app
+	systemFrame := runtime.GOOS == "linux" && systemDecorates()
+	prepareWindows(desktopID())
 	passOn(places)
 
 	port, err := pickPort(state.get().Port)
@@ -156,7 +158,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	desktop.Use(sh, desktop.Options{Key: key, Port: port, Home: home})
+	desktop.Use(sh, desktop.Options{Key: key, Port: port, Home: home, SystemFrame: systemFrame})
 
 	ctx, stop := context.WithCancel(context.Background())
 	defer stop()
@@ -178,7 +180,7 @@ func run() error {
 	go shellKnows(filepath.Join(dir, "shell-version"))
 	go sh.catchUp(ctx)
 
-	window = openWindow(app, state)
+	window = openWindow(app, state, systemFrame)
 	base := "http://127.0.0.1:" + strconv.Itoa(port)
 	sh.followQuickLook(window, lookURL(base, key))
 	sh.followWindow(window)
@@ -270,8 +272,9 @@ func startAgain() error {
 }
 
 // openWindow opens the main window where it was when it last closed, as long
-// as that place is still on a screen.
-func openWindow(app *application.App, state *stateStore) *application.WebviewWindow {
+// as that place is still on a screen. systemFrame says the window manager
+// draws its title bar.
+func openWindow(app *application.App, state *stateStore, systemFrame bool) *application.WebviewWindow {
 	b := state.get().Window
 	opts := application.WebviewWindowOptions{
 		Name:             "main",
@@ -285,11 +288,12 @@ func openWindow(app *application.App, state *stateStore) *application.WebviewWin
 		// Files dropped from other programs reach the page with their paths.
 		EnableFileDrop: true,
 		// On Windows and Linux the page draws the title bar in the house style
-		// (frontend/src/shell/WindowBar.vue) and does the dragging and the edge
-		// resizing. Windows keeps the frame's shadow, rounded corners and
+		// (frontend/src/shell/WindowControls.vue) and does the dragging and the
+		// edge resizing. Windows keeps the frame's shadow, rounded corners and
 		// snapping. macOS keeps its own title bar and the traffic lights people
-		// expect.
-		Frameless: runtime.GOOS != "darwin",
+		// expect, and so does a Linux desktop whose window manager draws one
+		// regardless.
+		Frameless: runtime.GOOS != "darwin" && !systemFrame,
 	}
 	if b.Width > 0 && b.Height > 0 {
 		opts.Width, opts.Height = b.Width, b.Height
@@ -416,15 +420,21 @@ func dataDir() (string, error) {
 	return filepath.Join(base, product), nil
 }
 
+// desktopID is the name of the app's desktop file without its ending, as the
+// installer and the AppImage write it.
+func desktopID() string {
+	if id := flatpak.ID(); id != "" {
+		return id
+	}
+	return appID
+}
+
 // instanceID is the single-instance lock for dir. A copy on its own CC_DATA
 // folder gets a lock of its own, so it runs beside the usual one. On Linux the
 // lock is a D-Bus name, whose elements may not start with a digit, and a
 // Flatpak may own names under its own ID alone.
 func instanceID(dir string) string {
-	base := appID
-	if id := flatpak.ID(); id != "" {
-		base = id
-	}
+	base := desktopID()
 	if os.Getenv("CC_DATA") == "" {
 		return base
 	}
