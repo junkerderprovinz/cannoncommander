@@ -1279,6 +1279,7 @@
       "updateDenied": "Windows nie pozwala jeszcze temu kontu uruchomić zadania aktualizacji. Nowości otwierają zamiast tego stronę wydań.",
       "updateNothingNewer": "Nie ma nowszej wersji do zainstalowania.",
       "updateFailed": "Aktualizacja się nie udała. Nowości otwierają zamiast tego stronę wydań.",
+      "updateUnsigned": "Nowej wersji brakuje podpisu CannonCommandera. Może nie być prawdziwa, dlatego nie została zainstalowana. Nie instaluj jej też ręcznie.",
       "backup": "Kopia ustawień",
       "toFile": "Zapisz do pliku",
       "toFileTip": "Wszystkie ustawienia jako plik JSON na serwerze, bez haseł.",

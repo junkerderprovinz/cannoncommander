@@ -1234,6 +1234,7 @@
       "updateDenied": "Windows nu permite încă acestui cont să pornească sarcina de actualizare. Noutăți deschide în schimb pagina de lansări.",
       "updateNothingNewer": "Nu există o versiune mai nouă de instalat.",
       "updateFailed": "Actualizarea nu a reușit. Noutăți deschide în schimb pagina de lansări.",
+      "updateUnsigned": "Versiunii noi îi lipsește semnătura CannonCommander. S-ar putea să nu fie autentică, de aceea nu a fost instalată. Te rog să nu o instalezi nici manual.",
       "backup": "Copie de rezervă a setărilor",
       "toFile": "Scrie într-un fișier",
       "toFileTip": "Toate setările ca fișier JSON pe server, fără parole.",

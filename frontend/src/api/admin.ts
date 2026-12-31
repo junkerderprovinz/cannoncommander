@@ -126,7 +126,7 @@ export interface Imported { sections: string[]; notes: string[]; restartNeeded: 
 export interface Modules { offered: boolean; running: boolean; fraction: number; ready: boolean; failed: boolean }
 // How the desktop app's Update now goes. fraction is -1 while the scheduled task updates the copy installed for all users,
 // which the app cannot watch. ready is the version waiting for the next start.
-export interface UpdateNow { running: boolean; fraction: number; ready?: string; failed?: 'noTask' | 'denied' | 'nothingNewer' | 'failed' }
+export interface UpdateNow { running: boolean; fraction: number; ready?: string; failed?: 'noTask' | 'denied' | 'nothingNewer' | 'unsigned' | 'failed' }
 
 type Wire<T, K extends keyof T> = Omit<T, K> & { [P in K]: string | null };
 type WireUser = Wire<User, 'last' | 'pwChanged'>;

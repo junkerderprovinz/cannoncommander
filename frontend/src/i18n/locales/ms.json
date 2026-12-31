@@ -1144,6 +1144,7 @@
       "updateDenied": "Windows belum membenarkan akaun ini memulakan tugas kemas kini. Apa yang baharu membuka halaman keluaran sebagai gantinya.",
       "updateNothingNewer": "Tiada versi lebih baharu untuk dipasang.",
       "updateFailed": "Kemas kini tidak berjaya. Apa yang baharu membuka halaman keluaran sebagai gantinya.",
+      "updateUnsigned": "Versi baharu ini tiada tandatangan CannonCommander. Versi ini mungkin tidak tulen, jadi ia tidak dipasang. Tolong jangan pasang secara manual juga.",
       "backup": "Sandarkan tetapan",
       "toFile": "Tulis ke fail",
       "toFileTip": "Semua tetapan sebagai fail JSON pada pelayan, tanpa kata laluan.",

@@ -1234,6 +1234,7 @@
       "updateDenied": "Windows ne laisse pas encore ce compte lancer la tâche de mise à jour. Nouveautés ouvre plutôt la page des versions.",
       "updateNothingNewer": "Il n'y a pas de version plus récente à installer.",
       "updateFailed": "La mise à jour n'a pas abouti. Nouveautés ouvre plutôt la page des versions.",
+      "updateUnsigned": "Il manque à la nouvelle version la signature de CannonCommander. Elle n'est peut-être pas authentique, elle n'a donc pas été installée. Merci de ne pas l'installer à la main non plus.",
       "backup": "Sauvegarder les réglages",
       "toFile": "Écrire dans un fichier",
       "toFileTip": "Tous les réglages dans un fichier JSON sur le serveur, sans les mots de passe.",

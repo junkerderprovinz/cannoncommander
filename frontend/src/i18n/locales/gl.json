@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows aínda non deixa que esta conta inicie a tarefa de actualización. Novidades abre a páxina de versións.",
       "updateNothingNewer": "Non hai ningunha versión máis nova para instalar.",
       "updateFailed": "A actualización non saíu ben. Novidades abre a páxina de versións.",
+      "updateUnsigned": "Á versión nova fáltalle a sinatura de CannonCommander. Pode que non sexa auténtica, por iso non se instalou. Por favor, tampouco a instales a man.",
       "backup": "Copia dos axustes",
       "toFile": "Gardar nun ficheiro",
       "toFileTip": "Todos os axustes como ficheiro JSON no servidor, sen contrasinais.",

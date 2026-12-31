@@ -1279,6 +1279,7 @@
       "updateDenied": "Windows zatiaľ nedovolí tomuto účtu spustiť úlohu na aktualizácie. Novinky namiesto toho otvoria stránku vydaní.",
       "updateNothingNewer": "Nie je k dispozícii žiadna novšia verzia.",
       "updateFailed": "Aktualizácia sa nepodarila. Novinky namiesto toho otvoria stránku vydaní.",
+      "updateUnsigned": "Novej verzii chýba podpis CannonCommandera. Možno nie je pravá, preto sa nenainštalovala. Neinštalujte ju, prosím, ani ručne.",
       "backup": "Zálohovať nastavenia",
       "toFile": "Zapísať do súboru",
       "toFileTip": "Všetky nastavenia ako súbor JSON na serveri, bez hesiel.",

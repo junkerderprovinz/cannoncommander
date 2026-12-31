@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows bu hesabın güncelleme görevini başlatmasına henüz izin vermiyor. Yenilikler bunun yerine sürüm sayfasını açar.",
       "updateNothingNewer": "Kurulacak daha yeni bir sürüm yok.",
       "updateFailed": "Güncelleme tamamlanamadı. Yenilikler bunun yerine sürüm sayfasını açar.",
+      "updateUnsigned": "Yeni sürümde CannonCommander'ın imzası eksik. Gerçek olmayabilir, bu yüzden kurulmadı. Lütfen elle de kurma.",
       "backup": "Ayarları yedekle",
       "toFile": "Dosyaya yaz",
       "toFileTip": "Tüm ayarlar sunucuda bir JSON dosyası olarak, parolalar hariç.",

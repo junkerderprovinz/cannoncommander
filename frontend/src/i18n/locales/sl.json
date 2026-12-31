@@ -1279,6 +1279,7 @@
       "updateDenied": "Windows temu računu še ne dovoli zagnati opravila za posodobitve. Novosti namesto tega odprejo stran izdaj.",
       "updateNothingNewer": "Novejše različice za namestitev ni.",
       "updateFailed": "Posodobitev ni uspela. Novosti namesto tega odprejo stran izdaj.",
+      "updateUnsigned": "Novi različici manjka podpis CannonCommanderja. Morda ni pristna, zato ni bila nameščena. Prosim, ne nameščajte je niti ročno.",
       "backup": "Varnostna kopija nastavitev",
       "toFile": "Zapiši v datoteko",
       "toFileTip": "Vse nastavitve kot datoteka JSON na strežniku, brez gesel.",

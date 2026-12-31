@@ -54,7 +54,7 @@ Zu jeder Wahl gehören passende Tasten, die du unter **Einstellungen > Tastenkü
 
 ## Updates {#updates}
 
-Einmal am Tag sucht die App nach einem neuen Release, prüft den Download gegen die Prüfsummen des Releases und installiert ihn für den nächsten Start. **Einstellungen > Info** bietet dann einen Neustart an. Ein AppImage ersetzt seine eigene Datei. Unter Windows aktualisiert eine geplante Aufgabe eine Kopie, die für alle Benutzer installiert ist, deshalb kommt keine Abfrage nach Administratorrechten.
+Einmal am Tag sucht die App nach einem neuen Release und installiert es für den nächsten Start. Sie nimmt nur ein Release mit der Signatur von CannonCommander und prüft den Download gegen die signierten Prüfsummen. **Einstellungen > Info** bietet dann einen Neustart an. Ein AppImage ersetzt seine eigene Datei. Unter Windows aktualisiert eine geplante Aufgabe eine Kopie, die für alle Benutzer installiert ist, deshalb kommt keine Abfrage nach Administratorrechten.
 
 **Automatisch aktualisieren** unter **Einstellungen > Info** schaltet das ab, und **Nach Updates suchen** daneben geht trotzdem. Das Flatpak aktualisiert sich über `flatpak update` oder dein Software-Center.
 

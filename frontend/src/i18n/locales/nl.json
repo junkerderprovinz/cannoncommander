@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows laat dit account de updatetaak nog niet starten. Nieuw opent in plaats daarvan de releasepagina.",
       "updateNothingNewer": "Er is geen nieuwere versie om te installeren.",
       "updateFailed": "De update is niet gelukt. Nieuw opent in plaats daarvan de releasepagina.",
+      "updateUnsigned": "In de nieuwe versie ontbreekt de handtekening van CannonCommander. Misschien is hij niet echt, daarom is hij niet geïnstalleerd. Installeer hem ook niet met de hand.",
       "backup": "Instellingen back-uppen",
       "toFile": "Naar een bestand schrijven",
       "toFileTip": "Alle instellingen als JSON-bestand op de server, zonder wachtwoorden.",

@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows-ek oraindik ez dio kontu honi eguneratze-ataza abiarazten uzten. Berritasunak botoiak argitalpenen orria irekitzen du.",
       "updateNothingNewer": "Ez dago instalatzeko bertsio berriagorik.",
       "updateFailed": "Eguneratzeak ez du aurrera egin. Berritasunak botoiak argitalpenen orria irekitzen du.",
+      "updateUnsigned": "Bertsio berriari CannonCommanderren sinadura falta zaio. Baliteke benetakoa ez izatea, horregatik ez da instalatu. Mesedez, ez instalatu eskuz ere.",
       "backup": "Ezarpenen babeskopia",
       "toFile": "Idatzi fitxategi batean",
       "toFileTip": "Ezarpen guztiak JSON fitxategi gisa zerbitzarian, pasahitzik gabe.",

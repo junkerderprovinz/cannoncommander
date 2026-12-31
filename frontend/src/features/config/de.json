@@ -237,6 +237,7 @@
     "updateDenied": "Windows lässt dieses Konto die Update-Aufgabe noch nicht starten. Neuigkeiten öffnet stattdessen die Release-Seite.",
     "updateNothingNewer": "Es gibt keine neuere Version zum Installieren.",
     "updateFailed": "Das Update hat nicht geklappt. Neuigkeiten öffnet stattdessen die Release-Seite.",
+    "updateUnsigned": "Der neuen Version fehlt die Signatur von CannonCommander. Vielleicht ist sie nicht echt, deshalb wurde sie nicht installiert. Installier sie bitte auch nicht von Hand.",
     "backup": "Einstellungen sichern", "toFile": "In eine Datei schreiben", "toFileTip": "Alle Einstellungen als JSON-Datei auf dem Server, ohne Passwörter.", "export": "Exportieren",
     "fromFile": "Aus einer Datei holen", "fromFileTip": "Ersetzt die Einstellungen hier durch die aus der Datei.", "import": "Importieren",
     "service": "Dienst", "log": "Protokoll", "logTip": "Wie viel CannonCommander ins Container-Log schreibt. Auf Unraid: Docker-Tab, CannonCommander, Logs.",

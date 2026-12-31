@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows leyfir þessum aðgangi ekki enn að ræsa uppfærsluverkið. Nýjungar opnar útgáfusíðuna í staðinn.",
       "updateNothingNewer": "Engin nýrri útgáfa er til að setja upp.",
       "updateFailed": "Uppfærslan tókst ekki. Nýjungar opnar útgáfusíðuna í staðinn.",
+      "updateUnsigned": "Nýju útgáfuna vantar undirskrift CannonCommander. Hún er kannski ekki ósvikin og var því ekki sett upp. Settu hana ekki heldur upp handvirkt.",
       "backup": "Taka afrit af stillingunum",
       "toFile": "Skrifa í skrá",
       "toFileTip": "Allar stillingar sem JSON-skrá á þjóninum, án lykilorða.",

@@ -4,7 +4,9 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"crypto/ed25519"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -58,6 +60,9 @@ func release(t *testing.T, tag string, files map[string][]byte, sums map[string]
 		fmt.Fprintf(&list, "%s  %s\n", s, name)
 	}
 	files[update.ChecksumsFile] = []byte(list.String())
+	key := ed25519.NewKeyFromSeed(bytes.Repeat([]byte{1}, ed25519.SeedSize))
+	message := update.SignedMessage("owner/prog", strings.TrimPrefix(tag, "v"), files[update.ChecksumsFile])
+	files[update.SignatureFile] = []byte(base64.StdEncoding.EncodeToString(ed25519.Sign(key, message)))
 	var srv *httptest.Server
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /repos/owner/prog/releases/tags/"+tag, func(w http.ResponseWriter, r *http.Request) {
@@ -82,7 +87,13 @@ func release(t *testing.T, tag string, files map[string][]byte, sums map[string]
 	})
 	srv = httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
-	return &update.Updater{Repo: "owner/prog", Version: "v1.3.0", API: srv.URL, Client: srv.Client()}
+	return &update.Updater{
+		Repo:    "owner/prog",
+		Version: "v1.3.0",
+		Keys:    []string{base64.StdEncoding.EncodeToString(key.Public().(ed25519.PublicKey))},
+		API:     srv.URL,
+		Client:  srv.Client(),
+	}
 }
 
 // oldModules puts an earlier release's modules where the program keeps them.

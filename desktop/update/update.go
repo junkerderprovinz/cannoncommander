@@ -1,7 +1,8 @@
 // Package update keeps the desktop app current from CannonCommander's GitHub
 // releases. It finds a newer published release, downloads this platform's zip,
-// checks it against the release's checksums.txt and puts the program inside it
-// where the next start picks it up, leaving the running program alone.
+// checks it against the release's signed checksums.txt and puts the program
+// inside it where the next start picks it up, leaving the running program
+// alone.
 package update
 
 import (
@@ -75,6 +76,9 @@ type Updater struct {
 	// Uninstaller names the release file that takes the place of
 	// uninstall.exe beside the program, where an installer left one.
 	Uninstaller string
+	// Keys are the public keys a release may be signed with, in base64.
+	// Without one no release is taken.
+	Keys []string
 
 	API    string
 	Client *http.Client
@@ -106,6 +110,7 @@ type Release struct {
 	asset   string
 	url     string
 	sumsURL string
+	sigURL  string
 }
 
 type githubRelease struct {
@@ -115,6 +120,22 @@ type githubRelease struct {
 		Name string `json:"name"`
 		URL  string `json:"browser_download_url"`
 	} `json:"assets"`
+}
+
+// release picks the file name, the checksums and their signature out of gr.
+func (gr githubRelease) release(name string) *Release {
+	rel := &Release{Version: strings.TrimPrefix(gr.TagName, "v"), asset: name}
+	for _, a := range gr.Assets {
+		switch a.Name {
+		case name:
+			rel.url = a.URL
+		case ChecksumsFile:
+			rel.sumsURL = a.URL
+		case SignatureFile:
+			rel.sigURL = a.URL
+		}
+	}
+	return rel
 }
 
 // IsRelease reports whether version names a release an update can start from.
@@ -159,15 +180,7 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 		return nil, nil
 	}
 
-	rel := &Release{Version: strings.TrimPrefix(gr.TagName, "v"), asset: name}
-	for _, a := range gr.Assets {
-		switch a.Name {
-		case name:
-			rel.url = a.URL
-		case ChecksumsFile:
-			rel.sumsURL = a.URL
-		}
-	}
+	rel := gr.release(name)
 	if rel.url == "" {
 		return nil, fmt.Errorf("release %s has no %s", gr.TagName, name)
 	}
@@ -175,7 +188,7 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 }
 
 // Fetch downloads the release's file into the folder the program sits in, so
-// Swap can move the program with a rename, and verifies it against
+// Swap can move the program with a rename, and verifies it against the signed
 // checksums.txt. A folder the user cannot write to, as under Program Files or
 // on a read-only mount, fails here before anything is downloaded.
 func (u *Updater) Fetch(ctx context.Context, rel *Release) (string, error) {
@@ -196,10 +209,7 @@ func (u *Updater) Fetch(ctx context.Context, rel *Release) (string, error) {
 		}
 	}()
 
-	if rel.sumsURL == "" {
-		return "", fmt.Errorf("release %s has no %s", rel.Version, ChecksumsFile)
-	}
-	sums, err := u.get(ctx, rel.sumsURL, 1<<20)
+	sums, err := u.signedSums(ctx, rel)
 	if err != nil {
 		return "", err
 	}
@@ -218,8 +228,33 @@ func (u *Updater) Fetch(ctx context.Context, rel *Release) (string, error) {
 	return f.Name(), nil
 }
 
+// Vouch checks the signature of rel and downloads nothing else of it.
+func (u *Updater) Vouch(ctx context.Context, rel *Release) error {
+	_, err := u.signedSums(ctx, rel)
+	return err
+}
+
+// signedSums is the release's checksums.txt, once one of Keys vouches for it.
+func (u *Updater) signedSums(ctx context.Context, rel *Release) ([]byte, error) {
+	if rel.sumsURL == "" {
+		return nil, fmt.Errorf("release %s has no %s", rel.Version, ChecksumsFile)
+	}
+	if rel.sigURL == "" {
+		return nil, fmt.Errorf("release %s has no %s: %w", rel.Version, SignatureFile, ErrSignature)
+	}
+	sums, err := u.get(ctx, rel.sumsURL, 1<<20)
+	if err != nil {
+		return nil, err
+	}
+	sig, err := u.get(ctx, rel.sigURL, 1<<16)
+	if err != nil {
+		return nil, err
+	}
+	return sums, VerifySignature(u.Keys, u.Repo, rel.Version, sums, sig)
+}
+
 // FetchFile downloads the file name of the release tagged tag into a
-// temporary file in dir and verifies it against that release's
+// temporary file in dir and verifies it against that release's signed
 // checksums.txt. progress, when set, hears how many bytes have come of how
 // many, total being -1 while unknown.
 func (u *Updater) FetchFile(ctx context.Context, tag, name, dir string, progress func(done, total int64)) (string, error) {
@@ -235,19 +270,11 @@ func (u *Updater) FetchFile(ctx context.Context, tag, name, dir string, progress
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&gr); err != nil {
 		return "", fmt.Errorf("reading release %s: %w", tag, err)
 	}
-	var fileURL, sumsURL string
-	for _, a := range gr.Assets {
-		switch a.Name {
-		case name:
-			fileURL = a.URL
-		case ChecksumsFile:
-			sumsURL = a.URL
-		}
+	rel := gr.release(name)
+	if rel.url == "" {
+		return "", fmt.Errorf("release %s has no %s", tag, name)
 	}
-	if fileURL == "" || sumsURL == "" {
-		return "", fmt.Errorf("release %s lacks %s or %s", tag, name, ChecksumsFile)
-	}
-	sums, err := u.get(ctx, sumsURL, 1<<20)
+	sums, err := u.signedSums(ctx, rel)
 	if err != nil {
 		return "", err
 	}
@@ -260,7 +287,7 @@ func (u *Updater) FetchFile(ctx context.Context, tag, name, dir string, progress
 	if err != nil {
 		return "", fmt.Errorf("cannot write to %s: %w", dir, err)
 	}
-	err = u.download(ctx, f, fileURL, name, want, progress)
+	err = u.download(ctx, f, rel.url, name, want, progress)
 	if cerr := f.Close(); err == nil {
 		err = cerr
 	}

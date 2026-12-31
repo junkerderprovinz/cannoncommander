@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows ei luba sellel kontol veel uuendamise ülesannet käivitada. Uudised avab selle asemel väljalasete lehe.",
       "updateNothingNewer": "Uuemat versiooni pole.",
       "updateFailed": "Uuendamine ei õnnestunud. Uudised avab selle asemel väljalasete lehe.",
+      "updateUnsigned": "Uuel versioonil puudub CannonCommanderi allkiri. See ei pruugi olla ehtne, seepärast seda ei paigaldatud. Palun ära paigalda seda ka käsitsi.",
       "backup": "Varunda seaded",
       "toFile": "Kirjuta faili",
       "toFileTip": "Kõik seaded JSON-failina serveris, ilma paroolideta.",

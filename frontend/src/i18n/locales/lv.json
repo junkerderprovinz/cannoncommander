@@ -1234,6 +1234,7 @@
       "updateDenied": "Windows vēl neļauj šim kontam palaist atjaunināšanas uzdevumu. Jaunumi tā vietā atver laidienu lapu.",
       "updateNothingNewer": "Jaunākas versijas instalēšanai nav.",
       "updateFailed": "Atjaunināšana neizdevās. Jaunumi tā vietā atver laidienu lapu.",
+      "updateUnsigned": "Jaunajai versijai trūkst CannonCommander paraksta. Tā, iespējams, nav īsta, tāpēc netika instalēta. Lūdzu, neinstalē to arī manuāli.",
       "backup": "Dublēt iestatījumus",
       "toFile": "Ierakstīt failā",
       "toFileTip": "Visi iestatījumi kā JSON fails serverī, bez parolēm.",

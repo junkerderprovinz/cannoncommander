@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows ei vielä anna tämän tilin käynnistää päivitystehtävää. Uutta avaa sen sijaan julkaisusivun.",
       "updateNothingNewer": "Uudempaa versiota ei ole asennettavaksi.",
       "updateFailed": "Päivitys ei onnistunut. Uutta avaa sen sijaan julkaisusivun.",
+      "updateUnsigned": "Uudesta versiosta puuttuu CannonCommanderin allekirjoitus. Se ei ehkä ole aito, joten sitä ei asennettu. Älä asenna sitä käsinkään.",
       "backup": "Varmuuskopioi asetukset",
       "toFile": "Kirjoita tiedostoon",
       "toFileTip": "Kaikki asetukset JSON-tiedostona palvelimella, ilman salasanoja.",

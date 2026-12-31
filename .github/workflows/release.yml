@@ -68,9 +68,11 @@ jobs:
   publish:
     needs: [container, desktop, flatpak]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Two hours of it are for the signature.
+    timeout-minutes: 140
     permissions:
       contents: write
+      statuses: read
     outputs:
       # Decided once, by publish-release.sh.
       latest: ${{ steps.publish.outputs.latest }}
@@ -118,16 +120,38 @@ jobs:
           (cd dist && sha256sum *.zip *.exe cannoncommander-linux-*-installer *.flatpak *.AppImage > checksums.txt)
           cat dist/checksums.txt
 
+      # What the maintainer's machine signs. A second attempt packs anew, so its
+      # list takes the place of the first one.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: update-checksums
+          path: dist/checksums.txt
+          if-no-files-found: error
+          overwrite: true
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: desktop/go.mod
+          cache: false
+
+      # The desktop app refuses a release without it, so nothing is published
+      # before it is there.
+      - name: Wait for the signature
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/await-signature.sh dist
+
       # Only from a pushed tag; a dispatched run stops after packaging. The
       # checks before publishing, and the rule for "Latest", are in the script.
-      # checksums.txt is named on its own, since the globs before it do not
-      # take it.
+      # checksums.txt and its signature are named on their own, since the globs
+      # before them do not take them.
       - name: Publish
         id: publish
         if: github.event_name == 'push' && github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/publish-release.sh dist/*.zip dist/*.exe dist/cannoncommander-linux-*-installer dist/*.flatpak dist/*.AppImage dist/checksums.txt
+        run: bash .github/scripts/publish-release.sh dist/*.zip dist/*.exe dist/cannoncommander-linux-*-installer dist/*.flatpak dist/*.AppImage dist/checksums.txt dist/checksums.txt.sig
 
   # `latest` on the image means the newest released version. It follows the
   # answer publish-release.sh gave for the release's "Latest" badge, so a

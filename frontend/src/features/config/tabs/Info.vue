@@ -63,7 +63,7 @@ watch(refused, (why, before) => { if (why && !before) void check(true); });
 // other copy is updated the way it came, which its release page explains.
 const installs = computed(() => sys.value?.deployment === 'desktop' && !sys.value.flatpak);
 const route = computed<UpdateRoute>(() => (installs.value ? 'install' : 'guide'));
-const failures = { noTask: 'app.updateNoTask', denied: 'app.updateDenied', nothingNewer: 'app.updateNothingNewer', failed: 'app.updateFailed' };
+const failures = { noTask: 'app.updateNoTask', denied: 'app.updateDenied', nothingNewer: 'app.updateNothingNewer', unsigned: 'app.updateUnsigned', failed: 'app.updateFailed' };
 const state = computed<UpdateState>(() => {
   const ready = asked.value?.ready || latest.value?.ready;
   if (ready) return { kind: 'ready', version: plain(ready) };

@@ -54,7 +54,7 @@ Each comes with matching keys, which you can change under **Settings > Keyboard 
 
 ## Updates {#updates}
 
-Once a day the app looks for a new release, checks the download against the release's checksums and installs it for the next start. **Settings > Info** then offers a restart. An AppImage replaces its own file. On Windows, a copy installed for all users is updated by a scheduled task, so no administrator prompt comes up.
+Once a day the app looks for a new release and installs it for the next start. It only takes a release that carries CannonCommander's signature, and it checks the download against the signed checksums. **Settings > Info** then offers a restart. An AppImage replaces its own file. On Windows, a copy installed for all users is updated by a scheduled task, so no administrator prompt comes up.
 
 **Update automatically** under **Settings > Info** turns this off, and **Check for updates** next to it still works. The Flatpak updates through `flatpak update` or your software centre.
 

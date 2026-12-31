@@ -192,6 +192,16 @@ describe('the version card', () => {
     expect(button(words.check)).toBeDefined();
   });
 
+  it('warns against a new release that is not signed instead of sending people to it', async () => {
+    api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
+    api.app.mockResolvedValue(settings(true));
+    api.updateNow.mockResolvedValue({ running: false, fraction: 0, failed: 'unsigned' });
+    await mount(Info);
+    button(words.update)!.click();
+    for (let i = 0; i < 4; i++) await nextTick();
+    expect(card().querySelector('.glim-version-note')?.textContent).toMatch(/Signatur.*nicht von Hand/);
+  });
+
   it('follows an update that was under way before the page opened', async () => {
     api.system.mockResolvedValue(system({ deployment: 'desktop', os: 'windows' }));
     api.app.mockResolvedValue(settings(false));

@@ -1234,6 +1234,7 @@
       "updateDenied": "O Windows ainda não deixa esta conta iniciar a tarefa de atualização. Novidades abre antes a página de lançamentos.",
       "updateNothingNewer": "Não há nenhuma versão mais recente para instalar.",
       "updateFailed": "A atualização não foi concluída. Novidades abre antes a página de lançamentos.",
+      "updateUnsigned": "Falta à versão nova a assinatura do CannonCommander. Pode não ser autêntica, por isso não foi instalada. Por favor, também não a instale à mão.",
       "backup": "Cópia de segurança das definições",
       "toFile": "Escrever num ficheiro",
       "toFileTip": "Todas as definições como ficheiro JSON no servidor, sem palavras-passe.",

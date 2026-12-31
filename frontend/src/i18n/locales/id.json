@@ -1144,6 +1144,7 @@
       "updateDenied": "Windows belum mengizinkan akun ini menjalankan tugas pembaruan. Yang baru membuka halaman rilis sebagai gantinya.",
       "updateNothingNewer": "Tidak ada versi lebih baru untuk dipasang.",
       "updateFailed": "Pembaruan tidak berhasil. Yang baru membuka halaman rilis sebagai gantinya.",
+      "updateUnsigned": "Versi baru ini tidak memiliki tanda tangan CannonCommander. Mungkin versi ini tidak asli, jadi tidak dipasang. Mohon jangan memasangnya secara manual juga.",
       "backup": "Cadangkan pengaturan",
       "toFile": "Tulis ke berkas",
       "toFileTip": "Semua pengaturan sebagai berkas JSON di server, tanpa kata sandi.",

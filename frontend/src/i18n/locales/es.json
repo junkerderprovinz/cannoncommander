@@ -1234,6 +1234,7 @@
       "updateDenied": "Windows todavía no deja que esta cuenta inicie la tarea de actualización. Novedades abre la página de versiones.",
       "updateNothingNewer": "No hay ninguna versión más nueva que instalar.",
       "updateFailed": "La actualización no salió bien. Novedades abre la página de versiones.",
+      "updateUnsigned": "A la versión nueva le falta la firma de CannonCommander. Puede que no sea auténtica, por eso no se instaló. Por favor, tampoco la instales a mano.",
       "backup": "Copia de seguridad de los ajustes",
       "toFile": "Escribir en un archivo",
       "toFileTip": "Todos los ajustes como archivo JSON en el servidor, sin contraseñas.",

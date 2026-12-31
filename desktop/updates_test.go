@@ -9,12 +9,15 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
+	"slices"
 	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
 	"github.com/junkerderprovinz/cannoncommander/desktop/schedtask"
+	"github.com/junkerderprovinz/cannoncommander/desktop/update"
 )
 
 // fakeTask stands in for the scheduled task: it runs for a few looks and may
@@ -63,7 +66,24 @@ func testUpdater(t *testing.T) *updater {
 	t.Helper()
 	up := newUpdater(log.New(io.Discard, "", 0))
 	up.u.Version = "v1.6.5"
+	up.u.API = releases(t, "")
 	return up
+}
+
+// releases stands in for GitHub with the release tagged tag, which carries no
+// signature, or with none where tag is "".
+func releases(t *testing.T, tag string) string {
+	t.Helper()
+	mux := http.NewServeMux()
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+	if tag != "" {
+		mux.HandleFunc("GET /repos/"+update.Repo+"/releases/latest", func(w http.ResponseWriter, r *http.Request) {
+			fmt.Fprintf(w, `{"tag_name":%q,"assets":[{"name":%q,"browser_download_url":"%[3]s/zip"},{"name":%q,"browser_download_url":"%[3]s/sums"}]}`,
+				tag, update.Assets[runtime.GOOS+"/"+runtime.GOARCH], srv.URL, update.ChecksumsFile)
+		})
+	}
+	return srv.URL
 }
 
 // outcome waits for the request to end and returns how it went.
@@ -137,6 +157,33 @@ func TestATaskThatPutsNoNewVersionInPlaceFails(t *testing.T) {
 	}
 	if got := outcome(t, up); got.Failed != "failed" || got.Ready != "" {
 		t.Errorf("the card hears %+v", got)
+	}
+}
+
+func TestUpdateNowSaysThatANewReleaseIsNotSigned(t *testing.T) {
+	t.Setenv("FLATPAK_ID", "")
+	for name, switchFile := range map[string]string{
+		"portable copy":  "",
+		"installed copy": filepath.Join(t.TempDir(), machineSettingsFile),
+	} {
+		t.Run(name, func(t *testing.T) {
+			useTask(t, &fakeTask{}, switchFile)
+			up := testUpdater(t)
+			up.u.Path = filepath.Join(t.TempDir(), "prog")
+			up.u.API = releases(t, "v1.7.0")
+			if err := up.request(switchFile); err != nil {
+				t.Fatal(err)
+			}
+			if got := outcome(t, up); got.Failed != "unsigned" || got.Ready != "" {
+				t.Errorf("the card hears %+v", got)
+			}
+		})
+	}
+}
+
+func TestTheUpdaterKnowsTheReleaseKeys(t *testing.T) {
+	if got := testUpdater(t).u.Keys; len(got) == 0 || !slices.Equal(got, update.ReleaseKeys) {
+		t.Errorf("the updater takes the keys %v, want %v", got, update.ReleaseKeys)
 	}
 }
 

@@ -1234,6 +1234,7 @@
       "updateDenied": "Windows ovom računu još ne dopušta pokretanje zadatka za ažuriranje. Novosti umjesto toga otvaraju stranicu izdanja.",
       "updateNothingNewer": "Nema novije verzije za instalaciju.",
       "updateFailed": "Ažuriranje nije uspjelo. Novosti umjesto toga otvaraju stranicu izdanja.",
+      "updateUnsigned": "Novoj verziji nedostaje potpis CannonCommandera. Možda nije prava, pa nije instalirana. Molimo, nemojte je instalirati ni ručno.",
       "backup": "Sigurnosna kopija postavki",
       "toFile": "Zapiši u datoteku",
       "toFileTip": "Sve postavke kao JSON datoteka na poslužitelju, bez lozinki.",

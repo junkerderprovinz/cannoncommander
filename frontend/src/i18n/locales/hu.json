@@ -1189,6 +1189,7 @@
       "updateDenied": "A Windows még nem engedi, hogy ez a fiók elindítsa a frissítési feladatot. Az Újdonságok helyette a kiadások oldalát nyitja meg.",
       "updateNothingNewer": "Nincs újabb telepíthető verzió.",
       "updateFailed": "A frissítés nem sikerült. Az Újdonságok helyette a kiadások oldalát nyitja meg.",
+      "updateUnsigned": "Az új verzióról hiányzik a CannonCommander aláírása. Lehet, hogy nem eredeti, ezért nem lett telepítve. Kérjük, kézzel se telepítse.",
       "backup": "Beállítások mentése",
       "toFile": "Írás fájlba",
       "toFileTip": "Minden beállítás JSON-fájlként a szerveren, jelszavak nélkül.",

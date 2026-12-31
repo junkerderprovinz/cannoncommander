@@ -1234,6 +1234,7 @@
       "updateDenied": "Windows encara no deixa que aquest compte iniciï la tasca d'actualització. Novetats obre la pàgina de llançaments.",
       "updateNothingNewer": "No hi ha cap versió més nova per instal·lar.",
       "updateFailed": "L'actualització no s'ha pogut fer. Novetats obre la pàgina de llançaments.",
+      "updateUnsigned": "A la versió nova li falta la signatura del CannonCommander. Potser no és autèntica, per això no s'ha instal·lat. Si us plau, tampoc no la instal·leu a mà.",
       "backup": "Còpia de seguretat de la configuració",
       "toFile": "Escriu en un fitxer",
       "toFileTip": "Tota la configuració com a fitxer JSON al servidor, sense contrasenyes.",

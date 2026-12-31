@@ -1189,6 +1189,7 @@
       "updateDenied": "Windows lader endnu ikke denne konto starte opdateringsopgaven. Nyheder åbner udgivelsessiden i stedet.",
       "updateNothingNewer": "Der er ingen nyere version at installere.",
       "updateFailed": "Opdateringen gik ikke igennem. Nyheder åbner udgivelsessiden i stedet.",
+      "updateUnsigned": "Den nye version mangler CannonCommanders signatur. Den er måske ikke ægte, så den blev ikke installeret. Installer den heller ikke selv i hånden.",
       "backup": "Sikkerhedskopiér indstillingerne",
       "toFile": "Skriv til en fil",
       "toFileTip": "Alle indstillinger som JSON-fil på serveren, uden adgangskoder.",

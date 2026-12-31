@@ -76,6 +76,7 @@ func newUpdater(logger *log.Logger) *updater {
 		Repo:    update.Repo,
 		Version: cmd.Version(),
 		Assets:  update.Assets,
+		Keys:    update.ReleaseKeys,
 		API:     updateAPI,
 		// Long enough for the zip on a slow line, short enough that a
 		// connection that stalls does not hold up every later check.
@@ -267,6 +268,13 @@ func (up *updater) throughTask(ctx context.Context, switchFile string) (string, 
 	if v := up.installedNewer(); v != "" {
 		return v, nil
 	}
+	// Why the task gave up is only in its log, but a release nobody signed
+	// can be told from here.
+	if rel, err := up.u.Check(ctx); err == nil && rel != nil {
+		if err := up.u.Vouch(ctx, rel); errors.Is(err, update.ErrSignature) {
+			return "", err
+		}
+	}
 	return "", errTaskEnded
 }
 
@@ -290,6 +298,8 @@ func failure(err error) string {
 		return "denied"
 	case errors.Is(err, errNothingNewer):
 		return "nothingNewer"
+	case errors.Is(err, update.ErrSignature):
+		return "unsigned"
 	}
 	return "failed"
 }

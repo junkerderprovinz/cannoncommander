@@ -37,6 +37,7 @@ type UpdateState struct {
 	Ready string `json:"ready,omitempty"`
 	// Failed says why the last request put no new version in place: noTask
 	// or denied where the scheduled task could not be started, nothingNewer,
-	// or failed for anything else.
+	// unsigned where nobody vouched for the new release, or failed for
+	// anything else.
 	Failed string `json:"failed,omitempty"`
 }

@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -27,8 +28,8 @@ type fakeRelease struct {
 	files      map[string][]byte
 }
 
-// withSums adds a checksums.txt holding the real hash of every file, then
-// applies edit to it.
+// withSums adds a checksums.txt holding the real hash of every file, applies
+// edit to it and signs the result.
 func (r fakeRelease) withSums(edit func(string) string) fakeRelease {
 	var b strings.Builder
 	for name, data := range r.files {
@@ -36,7 +37,7 @@ func (r fakeRelease) withSums(edit func(string) string) fakeRelease {
 		fmt.Fprintf(&b, "%s  %s\n", hex.EncodeToString(sum[:]), name)
 	}
 	r.files[ChecksumsFile] = []byte(edit(b.String()))
-	return r
+	return r.signedAs(r.tag, testKey)
 }
 
 func keep(s string) string { return s }
@@ -97,6 +98,7 @@ func newUpdater(t *testing.T, srv *httptest.Server, version string) *Updater {
 		Repo:    "owner/prog",
 		Version: version,
 		Assets:  map[string]string{runtime.GOOS + "/" + runtime.GOARCH: assetName},
+		Keys:    []string{publicKey(testKey)},
 		API:     srv.URL,
 		Client:  srv.Client(),
 		Path:    prog,
@@ -549,6 +551,48 @@ func TestFetchFileRefusesAFileThatDoesNotMatchItsChecksum(t *testing.T) {
 	}
 	if left, _ := os.ReadDir(dir); len(left) != 0 {
 		t.Errorf("left %d files behind", len(left))
+	}
+}
+
+func TestFetchFileTakesOnlyASignedRelease(t *testing.T) {
+	signed := func() fakeRelease {
+		return fakeRelease{tag: "v1.4.0", files: map[string][]byte{"extra.zip": []byte("the extra file")}}.withSums(keep)
+	}
+	for name, rel := range map[string]fakeRelease{
+		"no signature":               signed().without(SignatureFile),
+		"signed with an unknown key": signed().signedAs("v1.4.0", otherKey),
+		"signed for another version": signed().signedAs("v1.3.5", testKey),
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			u := newUpdater(t, serve(t, rel), "v1.3.0")
+			if _, err := u.FetchFile(t.Context(), "v1.4.0", "extra.zip", dir, nil); !errors.Is(err, ErrSignature) {
+				t.Errorf("got %v, want ErrSignature", err)
+			}
+			if got := dirEntries(t, dir); len(got) != 0 {
+				t.Errorf("left %v behind", got)
+			}
+		})
+	}
+}
+
+func TestVouchLooksAtTheSignatureAlone(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		rel  fakeRelease
+		want error
+	}{
+		{"signed", release(t, "v1.4.0").withSums(keep), nil},
+		{"not signed", release(t, "v1.4.0").withSums(keep).without(SignatureFile), ErrSignature},
+	} {
+		u := newUpdater(t, serve(t, c.rel), "v1.3.0")
+		rel, err := u.Check(t.Context())
+		if err != nil || rel == nil {
+			t.Fatalf("check: %+v, %v", rel, err)
+		}
+		if err := u.Vouch(t.Context(), rel); !errors.Is(err, c.want) {
+			t.Errorf("%s: got %v, want %v", c.name, err, c.want)
+		}
 	}
 }
 
