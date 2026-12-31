@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { connect, disconnect, on } from './sse';
+import { connect, disconnect, on, reconnect } from './sse';
 
 class Stream extends EventTarget {
+  static OPEN = 1;
   static CLOSED = 2;
   static all: Stream[] = [];
   readyState = 0;
@@ -90,6 +91,16 @@ describe('reconnecting the event stream', () => {
     vi.advanceTimersByTime(3000);
     last().open();
     expect(resync).toHaveBeenCalledOnce();
+  });
+
+  it('replaces an open stream on demand and leaves one that is still being opened', () => {
+    connect();
+    reconnect();
+    expect(Stream.all).toHaveLength(1);
+    last().open();
+    reconnect();
+    expect(Stream.all).toHaveLength(2);
+    expect(Stream.all[0]!.readyState).toBe(Stream.CLOSED);
   });
 
   it('stays closed after a sign out', () => {

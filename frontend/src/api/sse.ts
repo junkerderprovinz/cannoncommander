@@ -79,6 +79,11 @@ function renew() {
   connect();
 }
 
+// For a caller that knows the stream has let something slip. One that is still being opened gets its time.
+export function reconnect() {
+  if (source && source.readyState === EventSource.OPEN) renew();
+}
+
 export function connect() {
   if (source) return;
   const stream = source = new EventSource(BASE + '/events?' + new URLSearchParams({ clientId }));

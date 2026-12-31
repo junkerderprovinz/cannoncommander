@@ -3,7 +3,7 @@
 import { defineStore } from 'pinia';
 import { computed, reactive, ref, watch } from 'vue';
 import { type Job, type JobConflict, type JobCreate, type JobProgress, type JobSettings, ops } from '@/api/ops';
-import { on } from '@/api/sse';
+import { on, reconnect } from '@/api/sse';
 import { shell } from '@/shell/state';
 
 export const OPEN: Job['state'][] = ['queued', 'running', 'paused', 'asking'];
@@ -66,12 +66,38 @@ export const useJobs = defineStore('jobs', () => {
     return known && !isOpen(known) ? known : upsert(got);
   }
 
+  // The server reports every job over the event stream as soon as it takes it. A job without a word for this long has a
+  // dead stream, so it is read from the server until it has ended or a new stream is open.
+  const WORD = 3000;
+  const silent = new Set<string>();
+  function chase(id: string) {
+    setTimeout(async () => {
+      const job = find(id);
+      if (!silent.has(id) || !job || !isOpen(job)) {
+        silent.delete(id);
+        return;
+      }
+      reconnect();
+      await load().catch(() => {});
+      chase(id);
+    }, WORD);
+  }
+  function hear(job: Job) {
+    silent.delete(job.id);
+    upsert(job);
+  }
+
   // Jobs asked for that the server has not answered yet, so a queue read right after a click is not empty.
   const starting = ref(0);
   async function start(req: JobCreate) {
     starting.value++;
     try {
-      const job = adopt(await ops.startJob(req));
+      const got = await ops.startJob(req);
+      if (!find(got.id)) {
+        silent.add(got.id);
+        chase(got.id);
+      }
+      const job = adopt(got);
       startedHooks.forEach((fn) => fn(job, req));
       return job;
     } finally {
@@ -144,9 +170,9 @@ export const useJobs = defineStore('jobs', () => {
     return settings.value;
   }
 
-  on('job.created', (e) => upsert(e.data as Job));
-  on('job.state', (e) => upsert(e.data as Job));
-  on('job.done', (e) => upsert(e.data as Job));
+  on('job.created', (e) => hear(e.data as Job));
+  on('job.state', (e) => hear(e.data as Job));
+  on('job.done', (e) => hear(e.data as Job));
   on('job.progress', (e) => {
     const p = e.data as JobProgress, j = server.value.find((x) => x.id === p.id);
     if (j) Object.assign(j, p);
@@ -158,7 +184,10 @@ export const useJobs = defineStore('jobs', () => {
     Object.assign(j, { state: 'asking', conflict });
     askedHooks.forEach((fn) => fn(j, conflict));
   });
-  on('resync', () => { load().catch(() => {}); });
+  on('resync', () => {
+    silent.clear();
+    load().catch(() => {});
+  });
 
   return {
     list, running, starting, settings, load, start, whenDone, onEnded, onAsked, onStarted, find, pause, cancel, retry, move, setCap, decide, clear,

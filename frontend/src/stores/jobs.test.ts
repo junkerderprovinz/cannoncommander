@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Job, ops } from '@/api/ops';
 import { emit } from '@/api/sse';
 import { shell } from '@/shell/state';
@@ -109,5 +109,54 @@ describe('job list', () => {
     vi.spyOn(ops, 'jobStep').mockResolvedValue(job('r', { state: 'queued' }));
     await J.retry(J.find('r')!);
     expect(J.find('r')!.state).toBe('queued');
+  });
+});
+
+describe('a job whose events never arrive', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('is read from the server until it has ended', async () => {
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'running' }));
+    const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'running', doneBytes: 40 })]);
+    const J = useJobs(), done = vi.fn();
+    J.whenDone(await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never), done);
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(J.find('x')).toMatchObject({ state: 'running', doneBytes: 40 });
+    jobs.mockResolvedValue([job('x', { state: 'done' })]);
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(done).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(jobs).toHaveBeenCalledTimes(2);
+  });
+
+  it('is asked for again after a failed read', async () => {
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'running' }));
+    vi.spyOn(ops, 'jobs').mockRejectedValueOnce(new Error('offline')).mockResolvedValue([job('x', { state: 'done' })]);
+    const J = useJobs();
+    await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
+    await vi.advanceTimersByTimeAsync(6000);
+    expect(J.find('x')!.state).toBe('done');
+  });
+
+  it('is left to the events once one has arrived', async () => {
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'running' }));
+    const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([]);
+    const J = useJobs();
+    await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
+    emit({ type: 'job.created', data: job('x', { state: 'running' }) });
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(jobs).not.toHaveBeenCalled();
+  });
+
+  it('is left to the events again once a new stream is open', async () => {
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'paused' }));
+    const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'paused' })]);
+    const J = useJobs();
+    await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
+    emit({ type: 'resync' });
+    jobs.mockClear();
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(jobs).not.toHaveBeenCalled();
   });
 });
