@@ -18,6 +18,7 @@ import { installTips } from '@/core/tips';
 import { toast } from '@/core/toast';
 import ToastHost from '@/core/ToastHost.vue';
 import { loadHost } from '@/core/host';
+import { followBuild } from '@/core/newBuild';
 import { registerView } from '@/core/views';
 import { loadFeatures } from '@/features';
 import { registerFileActions } from '@/files/actions';
@@ -28,6 +29,8 @@ import { setLanguage, setRegion, useLocales } from '@/i18n';
 import { onQuickLookPage } from '@/features/quicklook/bridge';
 import { keepConsentQuery, onConsentPage } from '@/pages/consent';
 import SettingsPage from '@/pages/SettingsPage.vue';
+import { useClipboard } from '@/stores/clipboard';
+import { useJobs } from '@/stores/jobs';
 import { usePanels } from '@/stores/panels';
 import { watchWidth } from '@/shell/state';
 import { installSignOut, session, takeNote } from '@/signin';
@@ -78,6 +81,7 @@ function startApp(me?: Me) {
   });
   connect();
   watch(() => session.out, (out) => (out ? disconnect() : connect()));
+  followBuild(() => session.out || !!useClipboard().clip || useJobs().running.length > 0);
 
   app.mount('#root');
   const note = takeNote();
