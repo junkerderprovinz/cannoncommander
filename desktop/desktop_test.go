@@ -155,16 +155,6 @@ func TestThePortOfTheLastStartIsKeptWhileItIsFree(t *testing.T) {
 	}
 }
 
-func TestAWindowOffEveryScreenOpensInTheMiddle(t *testing.T) {
-	screens := []*application.Screen{{WorkArea: application.Rect{X: 0, Y: 0, Width: 1920, Height: 1040}}}
-	if !onScreen(screens, Bounds{X: 100, Y: 80, Width: 1280, Height: 820}) {
-		t.Error("a window on the screen was moved")
-	}
-	if onScreen(screens, Bounds{X: 2400, Y: 80, Width: 1280, Height: 820}) {
-		t.Error("a window on a screen since unplugged kept its place")
-	}
-}
-
 func TestACopyOnItsOwnDataFolderHasALockOfItsOwn(t *testing.T) {
 	t.Setenv("CC_DATA", "")
 	if instanceID("x") != appID {

@@ -27,7 +27,6 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
-	"github.com/wailsapp/wails/v3/pkg/events"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/cmd"
 	"github.com/junkerderprovinz/cannoncommander/backend/pkg/desktop"
@@ -271,73 +270,6 @@ func startAgain() error {
 	return c.Start()
 }
 
-// openWindow opens the main window where it was when it last closed, as long
-// as that place is still on a screen. systemFrame says the window manager
-// draws its title bar.
-func openWindow(app *application.App, state *stateStore, systemFrame bool) *application.WebviewWindow {
-	b := state.get().Window
-	opts := application.WebviewWindowOptions{
-		Name:             "main",
-		Title:            "CannonCommander",
-		Width:            1280,
-		Height:           820,
-		MinWidth:         800,
-		MinHeight:        520,
-		BackgroundColour: application.NewRGB(0x16, 0x16, 0x16),
-		URL:              "/",
-		// Files dropped from other programs reach the page with their paths.
-		EnableFileDrop: true,
-		// On Windows and Linux the page draws the title bar in the house style
-		// (frontend/src/shell/WindowControls.vue) and does the dragging and the
-		// edge resizing. Windows keeps the frame's shadow, rounded corners and
-		// snapping. macOS keeps its own title bar and the traffic lights people
-		// expect, and so does a Linux desktop whose window manager draws one
-		// regardless.
-		Frameless: runtime.GOOS != "darwin" && !systemFrame,
-	}
-	if b.Width > 0 && b.Height > 0 {
-		opts.Width, opts.Height = b.Width, b.Height
-	}
-	if b.Maximised {
-		opts.StartState = application.WindowStateMaximised
-	}
-	w := app.Window.NewWithOptions(opts)
-	dropPlaceholdersOnLoad(w)
-	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
-		if b.Width > 0 && !b.Maximised && onScreen(app.Screen.GetAll(), b) {
-			w.SetBounds(application.Rect{X: b.X, Y: b.Y, Width: b.Width, Height: b.Height})
-		}
-	})
-	// The place is kept as the window moves, since a restart or a shutdown of
-	// the computer ends the program without closing the window first.
-	var later *time.Timer
-	keep := func(*application.WindowEvent) {
-		if later != nil {
-			later.Stop()
-		}
-		later = time.AfterFunc(500*time.Millisecond, func() { keepPlace(w, state) })
-	}
-	w.OnWindowEvent(events.Common.WindowDidMove, keep)
-	w.OnWindowEvent(events.Common.WindowDidResize, keep)
-	w.RegisterHook(events.Common.WindowClosing, func(*application.WindowEvent) { keepPlace(w, state) })
-	return w
-}
-
-// keepPlace saves where the window is. A maximised window keeps the place it
-// goes back to.
-func keepPlace(w *application.WebviewWindow, state *stateStore) {
-	maximised, r := w.IsMaximised(), w.Bounds()
-	err := state.update(func(s *State) {
-		s.Window.Maximised = maximised
-		if !maximised && !w.IsMinimised() {
-			s.Window.X, s.Window.Y, s.Window.Width, s.Window.Height = r.X, r.Y, r.Width, r.Height
-		}
-	})
-	if err != nil {
-		log.Printf("could not keep the window's place: %v", err)
-	}
-}
-
 var _ desktop.Window = (*shell)(nil)
 
 func (s *shell) WindowMaximised() bool { return s.window.Load().IsMaximised() }
@@ -357,19 +289,6 @@ func (s *shell) CloseWindow() { s.window.Load().Close() }
 var _ desktop.Accent = (*shell)(nil)
 
 func (s *shell) SystemAccent() string { return accent.Read() }
-
-// onScreen reports whether the title bar of a window at b would show on one
-// of the screens, so a window last seen on a screen since unplugged opens in
-// the middle instead.
-func onScreen(screens []*application.Screen, b Bounds) bool {
-	for _, s := range screens {
-		a := s.WorkArea
-		if b.X+100 > a.X && b.X+100 < a.X+a.Width && b.Y >= a.Y && b.Y+30 < a.Y+a.Height {
-			return true
-		}
-	}
-	return false
-}
 
 // waitServing waits for the server to answer at base. Any answer counts: the
 // guard turns away a request without the key, and so says it listens.
