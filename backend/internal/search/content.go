@@ -118,6 +118,7 @@ func runContent(ctx context.Context, run *jobs.Run) error {
 		f.tags = taggedPaths(ctx, d.DB, tags)
 	}
 	f.readUntil = time.Now().Add(time.Hour)
+	look := &reader{needle: needle}
 	f.extra = func(ctx context.Context, r *row) (bool, error) {
 		if r.Dir {
 			return false, nil
@@ -126,7 +127,7 @@ func runContent(ctx context.Context, run *jobs.Run) error {
 		if err := run.Wait(ctx); err != nil {
 			return false, err
 		}
-		line, found, err := findIn(ctx, r.Real, needle)
+		line, found, err := look.findIn(ctx, r.Real)
 		if err != nil && ctx.Err() != nil {
 			return false, ctx.Err()
 		}
@@ -177,9 +178,16 @@ func nameOnly(line string) string {
 // in it marks a binary file, which a text search passes over.
 const sniff = 8 << 10
 
-// findIn looks for needle, in lower case, in the file and returns the line
-// of the first match.
-func findIn(ctx context.Context, real string, needle []byte) (line int, found bool, err error) {
+// reader looks for a text in one file after the other. It keeps its buffers,
+// which are far larger than most files.
+type reader struct {
+	// needle is in lower case.
+	needle     []byte
+	buf, lower []byte
+}
+
+// findIn returns the line of the first match in the file.
+func (r *reader) findIn(ctx context.Context, real string) (line int, found bool, err error) {
 	if ccfs.InCloud(real) {
 		return 0, false, ccfs.ErrInCloud
 	}
@@ -188,45 +196,60 @@ func findIn(ctx context.Context, real string, needle []byte) (line int, found bo
 		return 0, false, err
 	}
 	defer fh.Close()
-	buf := make([]byte, 1<<20)
-	var carry, tail []byte
-	lines := 0
-	first := true
-	for {
+	if r.buf == nil {
+		r.buf = make([]byte, 1<<20)
+	}
+	// The start of buf holds a character cut off at the end of the last
+	// read, so lower casing sees it whole, and the start of lower the end of
+	// the last window, where a match may begin.
+	cut, lines := 0, 0
+	r.lower = r.lower[:0]
+	for first := true; ; first = false {
 		if err := ctx.Err(); err != nil {
 			return 0, false, err
 		}
-		n, rerr := fh.Read(buf)
-		chunk := append(carry, buf[:n]...)
-		if first && n > 0 {
-			first = false
-			if bytes.IndexByte(chunk[:min(len(chunk), sniff)], 0) >= 0 {
-				return 0, false, nil
-			}
+		n, rerr := fh.Read(r.buf[cut:])
+		chunk := r.buf[:cut+n]
+		if first && bytes.IndexByte(chunk[:min(len(chunk), sniff)], 0) >= 0 {
+			return 0, false, nil
 		}
-		carry = nil
+		var rest []byte
 		if rerr == nil {
-			// Keep a character cut off at the end for the next round, so
-			// lower casing sees it whole.
 			if i := lastRuneStart(chunk); i < len(chunk) && !utf8.FullRune(chunk[i:]) {
-				carry = append([]byte(nil), chunk[i:]...)
-				chunk = chunk[:i]
+				chunk, rest = chunk[:i], chunk[i:]
 			}
 		}
-		window := append(tail, bytes.ToLower(chunk)...)
-		if i := bytes.Index(window, needle); i >= 0 {
-			return lines + bytes.Count(window[:i], []byte{'\n'}) + 1, true, nil
+		r.lower = appendLower(r.lower, chunk)
+		if i := bytes.Index(r.lower, r.needle); i >= 0 {
+			return lines + bytes.Count(r.lower[:i], []byte{'\n'}) + 1, true, nil
 		}
-		keep := min(len(window), len(needle)-1)
-		lines += bytes.Count(window[:len(window)-keep], []byte{'\n'})
-		tail = append([]byte(nil), window[len(window)-keep:]...)
 		if rerr == io.EOF {
 			return 0, false, nil
 		}
 		if rerr != nil {
 			return 0, false, rerr
 		}
+		keep := min(len(r.lower), len(r.needle)-1)
+		lines += bytes.Count(r.lower[:len(r.lower)-keep], []byte{'\n'})
+		r.lower = append(r.lower[:0], r.lower[len(r.lower)-keep:]...)
+		cut = copy(r.buf, rest)
 	}
+}
+
+// appendLower is bytes.ToLower into a buffer that is there already, as long
+// as the text is ASCII.
+func appendLower(dst, src []byte) []byte {
+	at := len(dst)
+	dst = append(dst, src...)
+	for i, c := range dst[at:] {
+		if c >= utf8.RuneSelf {
+			return append(dst[:at], bytes.ToLower(src)...)
+		}
+		if 'A' <= c && c <= 'Z' {
+			dst[at+i] = c + 'a' - 'A'
+		}
+	}
+	return dst
 }
 
 func lastRuneStart(b []byte) int {

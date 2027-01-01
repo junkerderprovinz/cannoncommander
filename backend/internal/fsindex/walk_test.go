@@ -2,6 +2,7 @@ package fsindex_test
 
 import (
 	"context"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -64,6 +65,31 @@ func TestWalkReadsTheDiskWithoutAnIndex(t *testing.T) {
 	want := []string{"/mnt/user/filme/A", "/mnt/user/filme/A/a.mkv", "/mnt/user/filme/A b", "/mnt/user/filme/A b/b.mkv", "/mnt/user/filme/z.txt"}
 	if indexed || !slices.Equal(got, want) {
 		t.Errorf("got %v (indexed %v), want %v", got, indexed, want)
+	}
+}
+
+func TestWalkKeepsTheOrderAcrossManyFolders(t *testing.T) {
+	root, r := tree(t)
+	for i := range 30 {
+		dir := filepath.Join(root, "serien", fmt.Sprintf("s%02d", i), "extras")
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		for _, p := range []string{filepath.Join(dir, "x.txt"), filepath.Join(filepath.Dir(dir), "zz.txt")} {
+			if err := os.WriteFile(p, []byte("1234"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	got, _ := walk(t, r, "/mnt/user/serien", false)
+	var want []string
+	err := filepath.WalkDir(filepath.Join(root, "serien"), func(p string, _ fs.DirEntry, err error) error {
+		rel, _ := filepath.Rel(root, p)
+		want = append(want, "/mnt/user/"+filepath.ToSlash(rel))
+		return err
+	})
+	if err != nil || !slices.Equal(got, want[1:]) {
+		t.Errorf("got %v, want %v, err %v", got, want[1:], err)
 	}
 }
 

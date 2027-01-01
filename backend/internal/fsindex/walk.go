@@ -233,27 +233,93 @@ func nextPrefix(p string) string {
 
 // walkDisk reads the folders itself. A subfolder that cannot be read is
 // passed over, the walk goes on with the rest.
+// readAhead is how many folders a walk reads before it gets to them.
+const readAhead = 8
+
+// found is one entry of a folder on disk.
+type found struct {
+	Entry
+	link bool
+}
+
+type listing struct {
+	entries []found
+	err     error
+}
+
 func walkDisk(ctx context.Context, real, api string, fn func(Entry) error) error {
-	dirents, err := os.ReadDir(real)
-	if err != nil {
-		return err
+	return walkListing(ctx, readFolder(ctx, real, api), fn)
+}
+
+func walkListing(ctx context.Context, l listing, fn func(Entry) error) error {
+	if l.err != nil {
+		return l.err
 	}
-	slices.SortFunc(dirents, func(a, b fs.DirEntry) int { return strings.Compare(a.Name(), b.Name()) })
-	for _, d := range dirents {
+	var folders []int
+	for i, e := range l.entries {
+		// A link to a folder is listed but not entered, so a walk cannot
+		// run in circles or out of its source.
+		if e.Dir && !e.link {
+			folders = append(folders, i)
+		}
+	}
+	ahead := make(map[int]chan listing, readAhead)
+	for i, e := range l.entries {
 		if err := ctx.Err(); err != nil {
 			return err
+		}
+		folder := len(folders) > 0 && folders[0] == i
+		if folder {
+			for _, k := range folders[:min(len(folders), readAhead)] {
+				if ahead[k] == nil {
+					ch := make(chan listing, 1)
+					ahead[k] = ch
+					go func() { ch <- readFolder(ctx, l.entries[k].Real, l.entries[k].Path) }()
+				}
+			}
+			folders = folders[1:]
+		}
+		err := fn(e.Entry)
+		if errors.Is(err, fs.SkipDir) {
+			delete(ahead, i)
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		if !folder {
+			continue
+		}
+		inside := <-ahead[i]
+		delete(ahead, i)
+		if err := walkListing(ctx, inside, fn); err != nil && !isReadError(err) {
+			return err
+		}
+	}
+	return nil
+}
+
+// readFolder lists a folder by name, with what a walk says about each entry.
+func readFolder(ctx context.Context, real, api string) listing {
+	dirents, err := os.ReadDir(real)
+	if err != nil {
+		return listing{err: err}
+	}
+	out := make([]found, 0, len(dirents))
+	for _, d := range dirents {
+		if err := ctx.Err(); err != nil {
+			return listing{err: err}
 		}
 		p := filepath.Join(real, d.Name())
 		info, err := d.Info()
 		if err != nil {
 			continue
 		}
-		e := Entry{
+		e := found{link: info.Mode()&fs.ModeSymlink != 0, Entry: Entry{
 			Path: path.Join(api, d.Name()), Real: p, Name: d.Name(), Dir: info.IsDir(),
 			MTime: info.ModTime(), Hidden: ccfs.HiddenEntry(d), Mode: modeBits(info.Mode()),
-		}
-		link := info.Mode()&fs.ModeSymlink != 0
-		if link {
+		}}
+		if e.link {
 			if t, err := os.Stat(p); err == nil {
 				e.Dir, info = t.IsDir(), t
 			}
@@ -261,23 +327,9 @@ func walkDisk(ctx context.Context, real, api string, fn func(Entry) error) error
 		if !e.Dir {
 			e.Size = info.Size()
 		}
-		err = fn(e)
-		if errors.Is(err, fs.SkipDir) {
-			continue
-		}
-		if err != nil {
-			return err
-		}
-		// A link to a folder is listed but not entered, so a walk cannot
-		// run in circles or out of its source.
-		if !e.Dir || link {
-			continue
-		}
-		if err := walkDisk(ctx, p, e.Path, fn); err != nil && !isReadError(err) {
-			return err
-		}
+		out = append(out, e)
 	}
-	return nil
+	return listing{entries: out}
 }
 
 func isReadError(err error) bool {

@@ -17,7 +17,7 @@ func TestTheTextSearchLeavesAFileInTheCloudUnread(t *testing.T) {
 	if err := windows.SetFileAttributes(name, windows.FILE_ATTRIBUTE_OFFLINE); err != nil {
 		t.Fatal(err)
 	}
-	if _, found, err := findIn(context.Background(), p, []byte("router")); found || !errors.Is(err, ccfs.ErrInCloud) {
+	if _, found, err := (&reader{needle: []byte("router")}).findIn(context.Background(), p); found || !errors.Is(err, ccfs.ErrInCloud) {
 		t.Errorf("found %v, err %v", found, err)
 	}
 }

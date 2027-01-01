@@ -364,9 +364,49 @@ func TestContentSearchNeedsText(t *testing.T) {
 func TestFindInSeesTextAcrossChunks(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "a.txt")
 	put(t, p, strings.Repeat("ü\n", 1<<19)+"Größe", 0)
-	line, ok, err := findIn(context.Background(), p, []byte("größe"))
+	line, ok, err := (&reader{needle: []byte("größe")}).findIn(context.Background(), p)
 	if err != nil || !ok || line != 1<<19+1 {
 		t.Errorf("line %d, found %v, err %v", line, ok, err)
+	}
+}
+
+func TestFindInTellsTheLineInEveryFile(t *testing.T) {
+	r := &reader{needle: []byte("ende")}
+	dir := t.TempDir()
+	for name, c := range map[string]struct {
+		body string
+		line int
+	}{
+		"a.txt": {strings.Repeat("x\n", 1<<20) + "Ende", 1<<20 + 1},
+		"b.txt": {"kurz\nENDE", 2},
+		"c.txt": {"en", 0},
+		"d.txt": {strings.Repeat("y", 1<<20-2) + "enDE", 1},
+		"e.txt": {"Ärger\n\nende", 3},
+		"f.txt": {"", 0},
+	} {
+		p := filepath.Join(dir, name)
+		put(t, p, c.body, 0)
+		line, ok, err := r.findIn(context.Background(), p)
+		if err != nil || ok != (c.line > 0) || line != c.line {
+			t.Errorf("%s: line %d, found %v, err %v, want line %d", name, line, ok, err, c.line)
+		}
+	}
+}
+
+func TestManySmallFilesShareTheBuffersOfASearch(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "klein.txt")
+	put(t, p, "nichts", 0)
+	r := &reader{needle: []byte("ende")}
+	var before, after runtime.MemStats
+	runtime.ReadMemStats(&before)
+	for range 100 {
+		if _, _, err := r.findIn(context.Background(), p); err != nil {
+			t.Fatal(err)
+		}
+	}
+	runtime.ReadMemStats(&after)
+	if got := after.TotalAlloc - before.TotalAlloc; got > 8<<20 {
+		t.Errorf("100 small files took %d MB of memory", got>>20)
 	}
 }
 
