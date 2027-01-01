@@ -43,6 +43,29 @@ func TestSourcesJSONPinsTheFourModulesForEveryPlatformTheAppUpdatesOn(t *testing
 	}
 }
 
+func TestTheImageTakesTheSevenZipTheModulesPin(t *testing.T) {
+	data, err := os.ReadFile("sources.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src, err := ParseSources(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dockerfile, err := os.ReadFile("../../_docker/Dockerfile")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for arch, arg := range map[string]string{"amd64": "SEVENZIP_SHA256_AMD64=", "arm64": "SEVENZIP_SHA256_ARM64="} {
+		mod := src["linux/"+arch]["7zip"]
+		for _, want := range []string{"SEVENZIP_VERSION=" + mod.Version, arg + mod.Sources[0].SHA256} {
+			if !strings.Contains(string(dockerfile), want) {
+				t.Errorf("linux/%s: the Dockerfile has no %s", arch, want)
+			}
+		}
+	}
+}
+
 func TestCCGSPointsAtTheGhostscriptProgramTheModuleKeeps(t *testing.T) {
 	data, err := os.ReadFile("sources.json")
 	if err != nil {
