@@ -60,6 +60,7 @@ func TestACopyDoesNotFinishWhenItsDiskGoesAwayOnTheWay(t *testing.T) {
 }
 
 func TestAPausedCopyFromADiskThatWentAwayLeavesNoHalfFile(t *testing.T) {
+	t.Cleanup(fileops.CopyInChunks())
 	e, a, fsys := arrayEnv(t)
 	a.write(a.path("disk1", "filme/gross.mkv"), strings.Repeat("x", 4<<20))
 	j := startAsAdmin(e, fileops.KindCopy, fileops.TransferParams{Sources: []string{"/mnt/disk1/filme/gross.mkv"}, Dest: "/mnt/user/backups"}, 1<<20)

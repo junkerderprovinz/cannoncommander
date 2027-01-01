@@ -13,6 +13,8 @@ Kopieren, Verschieben und Löschen laufen als Aufgaben auf dem Server. Du arbeit
 
 **Danach prüfen** liest die Kopie noch einmal und vergleicht die Prüfsummen. Besitzer, Rechte und Änderungszeit kommen immer mit.
 
+Auf derselben Platte oder im selben Pool ist auch ein großer Film sofort kopiert. Beide Kopien teilen sich die Daten und brauchen erst mehr Platz, wenn du eine davon änderst. Das klappt mit Btrfs, APFS (Mac), den meisten XFS-Platten und mit ZFS-Pools, die Block Cloning können. Überall sonst wird die Kopie ganz geschrieben.
+
 Du kannst Dateien auch von einem Fenster ins andere ziehen oder ++ctrl+c++, ++ctrl+x++ und **Bearbeiten > Einfügen** nehmen. Beim Ziehen kopiert ++ctrl++, ++shift++ verschiebt und ++alt++ legt eine symbolische Verknüpfung an (auf dem Mac: Option, Command oder beide). Ein kleines Schild am Mauszeiger zeigt, was beim Loslassen passiert. Ohne Taste kopiert das Ziehen.
 
 Für einen zweiten Namen derselben Datei, der keinen Platz belegt, nimm **Hart verlinken** aus dem [Kontextmenü](context-menu.md#shift). Das klappt auf derselben Platte oder im selben Pool.

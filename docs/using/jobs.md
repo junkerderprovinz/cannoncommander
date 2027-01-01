@@ -13,6 +13,8 @@ Copies, moves and deletes run as jobs on the server. You keep working, and a job
 
 **Check afterwards** reads the copy again and compares the checksums. Owner, permissions and modification time always come along.
 
+Within one disk or pool even a large film is copied at once. Both copies share their data and only take more space when you change one of them. This works on Btrfs, APFS (Mac), most XFS disks and ZFS pools with block cloning. Elsewhere the copy is written in full.
+
 You can also drag files from one panel to the other, or use ++ctrl+c++, ++ctrl+x++ and **Edit > Paste**. While you drag, ++ctrl++ copies, ++shift++ moves and ++alt++ makes a symbolic link (on a Mac: Option, Command, or both). A badge at the pointer says what the drop will do. Without a key a drag copies.
 
 For a second name of the same file that takes no space, use **Hard link** from the [context menu](context-menu.md#shift). It works on the same disk or pool.

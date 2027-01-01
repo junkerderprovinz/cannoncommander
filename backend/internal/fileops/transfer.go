@@ -681,8 +681,12 @@ func (t *transfer) file(ctx context.Context, src, dst node, info fs.FileInfo, re
 	return t.run.Advance(ctx, 0, 1)
 }
 
-// copyData writes src into part in chunks, each one a pause point. A part
-// file left by an earlier run of this item is continued.
+// clone is a variable so that tests of half-written copies can switch it off.
+var clone = cloneFile
+
+// copyData fills part from src, as a clone where the file system can share the
+// blocks and in chunks elsewhere, each one a pause point. A part file left by
+// an earlier run of this item is continued.
 func (t *transfer) copyData(ctx context.Context, src, part string, info fs.FileInfo) error {
 	in, err := os.Open(src)
 	if err != nil {
@@ -694,6 +698,13 @@ func (t *transfer) copyData(ctx context.Context, src, part string, info fs.FileI
 		if pi, err := os.Stat(part); err == nil && pi.Size() <= info.Size() {
 			offset = pi.Size()
 		}
+	}
+	if t.buf == nil {
+		t.buf = make([]byte, jobs.Chunk)
+	}
+	// Up to one chunk a plain copy is as fast.
+	if offset == 0 && info.Size() > jobs.Chunk && clone(in, part) == nil {
+		return t.run.Advance(ctx, info.Size(), 0)
 	}
 	flags := os.O_WRONLY | os.O_CREATE
 	if offset == 0 {
@@ -714,9 +725,6 @@ func (t *transfer) copyData(ctx context.Context, src, part string, info fs.FileI
 		if err := t.run.Advance(ctx, offset, 0); err != nil {
 			return err
 		}
-	}
-	if t.buf == nil {
-		t.buf = make([]byte, jobs.Chunk)
 	}
 	for {
 		n, rerr := in.Read(t.buf)

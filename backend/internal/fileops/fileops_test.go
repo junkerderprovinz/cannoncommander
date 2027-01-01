@@ -548,6 +548,7 @@ func TestCopyIntoItselfOrOntoItselfIsRefused(t *testing.T) {
 }
 
 func TestACopyCutOffByARestartGoesOnFromItsPartFile(t *testing.T) {
+	t.Cleanup(fileops.CopyInChunks())
 	e := newEnv(t)
 	content := strings.Repeat("0123456789abcdef", 4*jobs.Chunk/16)
 	e.write("/mnt/user/fotos/film.mkv", content, old)
@@ -591,6 +592,7 @@ func TestACopyCutOffByARestartGoesOnFromItsPartFile(t *testing.T) {
 }
 
 func TestCancelRemovesTheHalfWrittenFile(t *testing.T) {
+	t.Cleanup(fileops.CopyInChunks())
 	e := newEnv(t)
 	e.write("/mnt/user/fotos/film.mkv", strings.Repeat("x", 4*jobs.Chunk), old)
 	var j jobs.Job
@@ -618,6 +620,7 @@ func TestCancelRemovesTheHalfWrittenFile(t *testing.T) {
 }
 
 func TestTheSameCopyAfterACancelGoesOnWhereItStopped(t *testing.T) {
+	t.Cleanup(fileops.CopyInChunks())
 	e := newEnv(t)
 	big := strings.Repeat("x", 4*jobs.Chunk)
 	e.write("/mnt/user/fotos/album/a.jpg", "sonne", old)

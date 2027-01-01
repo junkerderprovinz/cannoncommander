@@ -31,6 +31,7 @@ func slowCopy(e *env, from string) jobs.Job {
 }
 
 func TestAPausedCopyAsksForTheRightsAgain(t *testing.T) {
+	t.Cleanup(fileops.CopyInChunks())
 	e := newEnv(t)
 	e.write("/mnt/user/fotos/gross.bin", strings.Repeat("x", 4<<20), time.Now())
 	j := slowCopy(e, "/mnt/user/fotos/gross.bin")
