@@ -310,8 +310,13 @@ func runUnpack(ctx context.Context, run *jobs.Run) error {
 			continue
 		}
 		real := st.Real[it.Seq]
-		if ix, err := archives.Load(real, opts); err == nil {
-			run.Measure(it.Seq, unpackedSize(ix, st.Inner[it.Seq]), int64(ix.Len()))
+		// Listing a compressed tar means unpacking it once, so its size is
+		// worked out on the way.
+		whole := st.Inner[it.Seq] == "" && len(st.Items) == 0
+		if !whole || !archives.IsTar(real) {
+			if ix, err := archives.Load(real, opts); err == nil {
+				run.Measure(it.Seq, unpackedSize(ix, st.Inner[it.Seq]), int64(ix.Len()))
+			}
 		}
 		run.Begin(it.Seq)
 		target, into := dest.Real, dest.Path
@@ -344,7 +349,8 @@ func runUnpack(ctx context.Context, run *jobs.Run) error {
 		if fsys.LeadsBack(target) {
 			x.Settle = func(part string) error { return fsys.Settle(filepath.Join(target, filepath.FromSlash(part))) }
 		}
-		res, err := unpackOne(ctx, run, real, target, opts, x)
+		opts.All = whole
+		res, err := unpackOne(ctx, run, it.Seq, real, target, opts, x)
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
@@ -362,15 +368,42 @@ func runUnpack(ctx context.Context, run *jobs.Run) error {
 	return nil
 }
 
-func unpackOne(ctx context.Context, run *jobs.Run, real, target string, o archives.Options, x archives.ExtractOptions) (archives.ExtractResult, error) {
+func unpackOne(ctx context.Context, run *jobs.Run, seq int, real, target string, o archives.Options, x archives.ExtractOptions) (archives.ExtractResult, error) {
 	a, err := archives.Open(real, o)
 	if err != nil {
 		return archives.ExtractResult{}, err
 	}
 	defer a.Close()
 	x.Wrote = progress(ctx, run)
+	if at, ok := a.(archives.Positioned); ok && o.All {
+		size := growing{at: at}
+		x.Wrote = func(n int) error {
+			if total, changed := size.wrote(n); changed {
+				run.Measure(seq, total, 1)
+			}
+			return run.Transfer(ctx, n)
+		}
+	}
 	x.Next = func(name string) error { run.Current(name); return run.Wait(ctx) }
 	return archives.Extract(a, target, x)
+}
+
+// growing estimates how large an archive is unpacked from how much has come
+// out of the part read so far. The estimate moves with every hundredth.
+type growing struct {
+	at       archives.Positioned
+	done     int64
+	reported int64
+}
+
+func (g *growing) wrote(n int) (total int64, changed bool) {
+	g.done += int64(n)
+	read, size := g.at.Position()
+	if read == g.reported || read < size && g.reported > 0 && read-g.reported < size/100 {
+		return 0, false
+	}
+	g.reported = read
+	return int64(float64(g.done) * float64(size) / float64(read)), true
 }
 
 func unpackedSize(ix *archives.Index, prefix string) int64 {
@@ -463,7 +496,7 @@ func runTestArchive(ctx context.Context, run *jobs.Run) error {
 		})
 		run.Begin(it.Seq)
 		run.Current(it.Name)
-		n, err := archives.Test(loc.Real, archives.Options{Password: secret(st.Secret)}, progress(ctx, run))
+		n, err := archives.Test(loc.Real, archives.Options{Password: secret(st.Secret), All: true}, progress(ctx, run))
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}

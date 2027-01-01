@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"os/exec"
 
 	"github.com/nwaples/rardecode/v2"
 )
@@ -23,11 +24,12 @@ type rarArchive struct {
 }
 
 func openRar(file string, o Options) (Archive, error) {
-	var opts []rardecode.Option
-	if o.Password != "" {
-		opts = append(opts, rardecode.Password(o.Password))
+	if o.All {
+		if a := rarThrough(file, o); a != nil {
+			return a, nil
+		}
 	}
-	r, err := rardecode.OpenReader(file, opts...)
+	r, err := rardecode.OpenReader(file, rarOptions(o)...)
 	if err != nil {
 		if rarError(err) == ErrPassword {
 			return nil, ErrPassword
@@ -35,6 +37,13 @@ func openRar(file string, o Options) (Archive, error) {
 		return nil, fmt.Errorf("%w: %v", ErrUnsupported, err)
 	}
 	return &rarArchive{r: r}, nil
+}
+
+func rarOptions(o Options) []rardecode.Option {
+	if o.Password == "" {
+		return nil
+	}
+	return []rardecode.Option{rardecode.Password(o.Password)}
 }
 
 func (a *rarArchive) Close() error { return a.r.Close() }
@@ -48,32 +57,107 @@ func (a *rarArchive) Walk(fn func(Entry, Opener) error) error {
 		if err != nil {
 			return rarError(err)
 		}
-		mode := h.Mode()
-		link := ""
-		switch h.LinkType {
-		case rarUnixLink, rarWindowsLink:
-			mode, link = fs.ModeSymlink|0o777, h.LinkTarget
-		case rarJunction:
+		if h.LinkType == rarJunction {
 			// A junction always points at an absolute path on the machine
 			// that made the archive.
 			continue
 		}
-		e, err := entryFor(h.Name, mode, h.UnPackedSize, h.ModificationTime, link)
+		e, err := rarEntry(h)
 		if err != nil {
 			return err
 		}
-		if h.LinkType == rarHardLink || h.LinkType == rarFileCopy {
-			if e.HardLink, err = CleanName(h.LinkTarget); err != nil {
-				return err
-			}
-			e.Size = 0
-		}
-		e.Encrypted = h.Encrypted
 		open := func() (io.ReadCloser, error) { return io.NopCloser(rarReader{a.r}), nil }
 		if err := fn(e, open); err != nil {
 			return err
 		}
 	}
+}
+
+func rarEntry(h *rardecode.FileHeader) (Entry, error) {
+	mode, link := h.Mode(), ""
+	if h.LinkType == rarUnixLink || h.LinkType == rarWindowsLink {
+		mode, link = fs.ModeSymlink|0o777, h.LinkTarget
+	}
+	e, err := entryFor(h.Name, mode, h.UnPackedSize, h.ModificationTime, link)
+	if err != nil {
+		return Entry{}, err
+	}
+	if h.LinkType == rarHardLink || h.LinkType == rarFileCopy {
+		if e.HardLink, err = CleanName(h.LinkTarget); err != nil {
+			return Entry{}, err
+		}
+		e.Size = 0
+	}
+	e.Encrypted = h.Encrypted
+	return e, nil
+}
+
+// rarOutput is an archive whose content the program rar unpacks.
+type rarOutput struct {
+	file  string
+	o     Options
+	files []*rardecode.File
+	out   *output
+}
+
+// rarThrough returns nil when rar is missing or the archive holds more than
+// files and folders of a known size. What rar prints for a link depends on
+// the version of the format.
+func rarThrough(file string, o Options) Archive {
+	program, err := exec.LookPath(RarProgram)
+	if err != nil {
+		return nil
+	}
+	files, err := rardecode.List(file, rarOptions(o)...)
+	if err != nil {
+		return nil
+	}
+	for _, f := range files {
+		if f.LinkType != 0 || f.UnKnownSize || f.Mode()&fs.ModeSymlink != 0 {
+			return nil
+		}
+	}
+	password := "-p-"
+	if o.Password != "" {
+		password = "-p" + o.Password
+	}
+	out, err := startOutput(nil, program, "p", "-inul", "-c-", password, "--", file)
+	if err != nil {
+		return nil
+	}
+	return &rarOutput{file: file, o: o, files: files, out: out}
+}
+
+func (a *rarOutput) Close() error {
+	a.out.Close()
+	return nil
+}
+
+func (a *rarOutput) Walk(fn func(Entry, Opener) error) error {
+	for _, f := range a.files {
+		e, err := rarEntry(&f.FileHeader)
+		if err != nil {
+			return err
+		}
+		if err := a.out.member(e.Size, func(r io.Reader) error {
+			return fn(e, func() (io.ReadCloser, error) { return io.NopCloser(r), nil })
+		}); err != nil {
+			return a.verdict(err)
+		}
+	}
+	return a.verdict(a.out.rest())
+}
+
+// verdict names the damaged member. rar goes on after one and reports it
+// only at the end, without a name, so the archive is read once more.
+func (a *rarOutput) verdict(err error) error {
+	if err == nil || a.out.end == nil || errors.Is(a.out.end, io.EOF) || errors.Is(a.out.end, ErrPassword) {
+		return err
+	}
+	if _, damage := Test(a.file, Options{Password: a.o.Password}, nil); damage != nil {
+		return damage
+	}
+	return err
 }
 
 type rarReader struct{ r io.Reader }

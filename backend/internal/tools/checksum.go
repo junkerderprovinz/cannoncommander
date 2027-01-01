@@ -305,23 +305,28 @@ func runChecksum(ctx context.Context, run *jobs.Run) error {
 		}
 		run.Measure(it.Seq, size, int64(len(files)))
 		run.Begin(it.Seq)
-		var ierr error
-		for _, f := range files {
+		h := newHashing(run, a)
+		names, got := make([]string, len(files)), make([]*hashed, len(files))
+		for i, f := range files {
 			rel, _ := filepath.Rel(st.Base, f)
-			rel = filepath.ToSlash(rel)
-			run.Current(rel)
-			sum, err := hashFile(ctx, run, a, f)
-			if ctx.Err() != nil {
-				return ctx.Err()
+			names[i] = filepath.ToSlash(rel)
+			run.Current(names[i])
+			got[i] = h.add(ctx, f)
+			if err = run.Advance(ctx, 0, 1); err != nil {
+				break
 			}
-			if err != nil {
-				ierr = err
+		}
+		h.wait()
+		if err != nil {
+			return err
+		}
+		var ierr error
+		for i, g := range got {
+			if g.err != nil {
+				ierr = g.err
 				continue
 			}
-			if err := run.Advance(ctx, 0, 1); err != nil {
-				return err
-			}
-			sums = append(sums, FileSum{Path: path.Join(st.BasePath, rel), Name: rel, Hash: sum})
+			sums = append(sums, FileSum{Path: path.Join(st.BasePath, names[i]), Name: names[i], Hash: g.sum})
 		}
 		run.Finish(it.Seq, jobs.ItemDone, ierr)
 	}
@@ -337,19 +342,10 @@ func runChecksum(ctx context.Context, run *jobs.Run) error {
 }
 
 func hashFile(ctx context.Context, run *jobs.Run, a Algo, p string) (string, error) {
-	if ccfs.InCloud(p) {
-		return "", ccfs.ErrInCloud
-	}
-	f, err := os.Open(p)
-	if err != nil {
-		return "", err
-	}
-	defer f.Close()
-	h := a.Maker()
-	if _, err := copyCounted(ctx, run, h, f); err != nil {
-		return "", err
-	}
-	return hex.EncodeToString(h.Sum(nil)), nil
+	h := newHashing(run, a)
+	got := h.add(ctx, p)
+	h.wait()
+	return got.sum, got.err
 }
 
 // writeSums writes the list beside its files. Names are relative to the

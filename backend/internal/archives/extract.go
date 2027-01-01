@@ -70,6 +70,7 @@ type extractor struct {
 	tops  map[string]topChoice
 	dirs  []dirTime
 	links map[string]string
+	buf   []byte
 }
 
 type dirTime struct {
@@ -90,8 +91,12 @@ func Extract(a Archive, dest string, o ExtractOptions) (ExtractResult, error) {
 		return ExtractResult{}, err
 	}
 	defer root.Close()
-	x := &extractor{a: a, root: root, dest: dest, o: o, tops: map[string]topChoice{}, links: map[string]string{}}
+	x := &extractor{a: a, root: root, dest: dest, o: o, tops: map[string]topChoice{}, links: map[string]string{}, buf: make([]byte, 1<<20)}
 	err = a.Walk(x.entry)
+	var d *Damage
+	if errors.As(err, &d) && x.links[d.Entry] != "" {
+		_ = root.Remove(x.links[d.Entry])
+	}
 	for _, d := range slices.Backward(x.dirs) {
 		if !d.t.IsZero() {
 			_ = root.Chtimes(d.name, d.t, d.t)
@@ -281,11 +286,10 @@ func (x *extractor) write(p string, e Entry, r io.Reader) error {
 	if err != nil {
 		return err
 	}
-	buf := make([]byte, 1<<20)
 	for {
-		n, rerr := r.Read(buf)
+		n, rerr := r.Read(x.buf)
 		if n > 0 {
-			if _, err := f.Write(buf[:n]); err != nil {
+			if _, err := f.Write(x.buf[:n]); err != nil {
 				f.Close()
 				return err
 			}

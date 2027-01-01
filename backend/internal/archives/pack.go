@@ -4,7 +4,6 @@ import (
 	"archive/tar"
 	"archive/zip"
 	"bufio"
-	"compress/flate"
 	"context"
 	"errors"
 	"fmt"
@@ -17,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/klauspost/compress/flate"
 	"github.com/klauspost/compress/gzip"
 	"github.com/klauspost/compress/zstd"
 	yzip "github.com/yeka/zip"
@@ -184,7 +184,7 @@ func packZip(ctx context.Context, w io.Writer, base string, names []string, o Pa
 	}
 	zw := zip.NewWriter(w)
 	zw.RegisterCompressor(zip.Deflate, func(out io.Writer) (io.WriteCloser, error) {
-		return flate.NewWriter(out, o.Level)
+		return flate.NewWriter(out, deflateLevel(o.Level))
 	})
 	err := walk(ctx, base, names, o.Skip, func(rel, full string, d fs.DirEntry) error {
 		if err := o.next(rel); err != nil {
@@ -236,6 +236,16 @@ func packZip(ctx context.Context, w io.Writer, base string, names []string, o Pa
 	return zw.Close()
 }
 
+// deflateLevel maps the levels people know from zip to those of the Go
+// packer. Up to 6 that one leaves text without repetitions, such as base64,
+// almost as large as it was, and only from 7 on packs like zlib does.
+func deflateLevel(level int) int {
+	if level < 6 {
+		return level
+	}
+	return min(level+1, 9)
+}
+
 // packZipAES writes a zip with every file encrypted with AES-256, which
 // 7-Zip, WinRAR and the macOS and Windows archive tools open. Links go in
 // as the files they point to, since an encrypted link would be unreadable
@@ -284,11 +294,7 @@ func packTar(ctx context.Context, w io.Writer, base string, names []string, o Pa
 	var cw io.WriteCloser
 	var err error
 	if o.Format == TarGz {
-		level := o.Level
-		if level == 0 {
-			level = gzip.NoCompression
-		}
-		cw, err = gzip.NewWriterLevel(w, level)
+		cw, err = gzip.NewWriterLevel(w, deflateLevel(o.Level))
 	} else {
 		cw, err = zstd.NewWriter(w, zstd.WithEncoderLevel(zstd.EncoderLevelFromZstd(max(1, o.Level*2))))
 	}
@@ -340,6 +346,11 @@ func packTar(ctx context.Context, w io.Writer, base string, names []string, o Pa
 
 func sevenArgs(out string, names []string, o PackOptions) []string {
 	args := []string{"a", "-t7z", "-mx=" + strconv.Itoa(o.Level), "-snl", "-bsp1", "-bso0", "-y"}
+	if o.Level == 6 {
+		// The 64 MB dictionary of this level makes the blocks so large that
+		// few cores get one. Half of it packs as small in half the time.
+		args = append(args, "-m0=lzma2:d=32m")
+	}
 	if o.Password != "" {
 		// The password shows in the process list of the container, which
 		// only its own processes can read.

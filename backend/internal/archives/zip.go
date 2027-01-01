@@ -7,7 +7,9 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"sync"
 
+	"github.com/klauspost/compress/flate"
 	yzip "github.com/yeka/zip"
 
 	"github.com/junkerderprovinz/cannoncommander/backend/internal/archiveencoding"
@@ -21,6 +23,7 @@ type zipArchive struct {
 	r        *zip.Reader
 	names    []string
 	password string
+	all      bool
 	// crypt reads the encrypted entries. The standard library cannot, and
 	// both readers list the central directory in the same order.
 	crypt *yzip.Reader
@@ -41,6 +44,7 @@ func openZip(file string, o Options) (Archive, error) {
 		f.Close()
 		return nil, fmt.Errorf("%w: %v", ErrUnsupported, err)
 	}
+	r.RegisterDecompressor(zip.Deflate, newInflater)
 	names, err := archiveencoding.DecodeNames(r.File, o.Charset)
 	if errors.Is(err, archiveencoding.ErrEncoding) && o.Charset == "" {
 		names, err = archiveencoding.DecodeNames(r.File, "cp437")
@@ -49,12 +53,45 @@ func openZip(file string, o Options) (Archive, error) {
 		f.Close()
 		return nil, err
 	}
-	return &zipArchive{f: f, r: r, names: names, password: o.Password}, nil
+	return &zipArchive{f: f, r: r, names: names, password: o.Password, all: o.All}, nil
+}
+
+var inflaters sync.Pool
+
+// inflater gives its tables back for the next entry. A zip of small files
+// would spend more time allocating them than unpacking.
+type inflater struct{ io.ReadCloser }
+
+func newInflater(r io.Reader) io.ReadCloser {
+	rc, ok := inflaters.Get().(io.ReadCloser)
+	if !ok {
+		return &inflater{flate.NewReader(r)}
+	}
+	// Reset fails only for a dictionary, and a zip has none.
+	_ = rc.(flate.Resetter).Reset(r, nil)
+	return &inflater{rc}
+}
+
+func (f *inflater) Close() error {
+	if f.ReadCloser == nil {
+		return nil
+	}
+	err := f.ReadCloser.Close()
+	inflaters.Put(f.ReadCloser)
+	f.ReadCloser = nil
+	return err
 }
 
 func (z *zipArchive) Close() error { return z.f.Close() }
 
 func (z *zipArchive) Walk(fn func(Entry, Opener) error) error {
+	if z.all {
+		return z.walkAhead(fn)
+	}
+	return z.walk(func(_ int, e Entry, open Opener) error { return fn(e, open) })
+}
+
+func (z *zipArchive) walk(fn func(int, Entry, Opener) error) error {
 	for i, zf := range z.r.File {
 		encrypted := zf.Flags&1 != 0
 		open := func() (io.ReadCloser, error) { return z.open(i, zf, encrypted) }
@@ -71,7 +108,7 @@ func (z *zipArchive) Walk(fn func(Entry, Opener) error) error {
 			return err
 		}
 		e.Encrypted = encrypted
-		if err := fn(e, open); err != nil {
+		if err := fn(i, e, open); err != nil {
 			return err
 		}
 	}

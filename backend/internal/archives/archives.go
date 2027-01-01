@@ -70,6 +70,15 @@ func FormatOf(name string) Format {
 	return ""
 }
 
+// IsTar reports whether the name says a tar, compressed or not.
+func IsTar(name string) bool {
+	switch FormatOf(name) {
+	case Tar, TarGz, TarZst, TarXz, TarBz2:
+		return true
+	}
+	return false
+}
+
 // StripExt removes the archive ending from a name, so fotos.tar.zst
 // unpacks into fotos.
 func StripExt(name string) string {
@@ -119,6 +128,16 @@ type Options struct {
 	// Charset is the encoding of zip names that carry no UTF-8 flag. Empty
 	// means a guess, which falls back to the zip default CP437.
 	Charset string
+	// All says that every entry is going to be read, in order. 7z, rar,
+	// tar.xz and tar.bz2 then go through 7-Zip and RAR where they are
+	// installed, which use all cores and take a fraction of the time, and
+	// the next files of a zip unpack while one is written.
+	All bool
+}
+
+// Positioned is an archive that knows how much of its file has been read.
+type Positioned interface {
+	Position() (read, size int64)
 }
 
 // Open opens the archive at file, choosing the reader by its name.
@@ -127,7 +146,7 @@ func Open(file string, o Options) (Archive, error) {
 	case Zip:
 		return openZip(file, o)
 	case Tar, TarGz, TarZst, TarXz, TarBz2:
-		return openTar(file, FormatOf(file))
+		return openTar(file, FormatOf(file), o.All)
 	case SevenZ:
 		return open7z(file, o)
 	case Rar:

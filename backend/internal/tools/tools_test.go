@@ -3,8 +3,10 @@ package tools
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"flag"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -302,6 +304,50 @@ func TestChecksumFilesMatchTheGoldenOnes(t *testing.T) {
 			}
 			golden(t, name, e.read("/mnt/user/fotos/"+name))
 		}
+	}
+}
+
+func TestChecksumsKeepTheOrderOfTheFiles(t *testing.T) {
+	e := newEnv(t)
+	want := map[string]string{}
+	for i := range 120 {
+		name, body := fmt.Sprintf("viele/f%03d.bin", i), strings.Repeat(string(rune('a'+i%26)), i*3000)
+		e.write("/mnt/user/fotos/"+name, body)
+		want[name] = fmt.Sprintf("%x", sha256.Sum256([]byte(body)))
+	}
+	j := e.run(KindChecksum, ChecksumParams{Sources: []string{"/mnt/user/fotos/viele"}})
+	files := result[struct{ Files []FileSum }](t, j).Files
+	if len(files) != len(want) || j.DoneBytes != j.TotalBytes {
+		t.Fatalf("%d files, %d of %d bytes", len(files), j.DoneBytes, j.TotalBytes)
+	}
+	for i, f := range files {
+		if f.Name != fmt.Sprintf("viele/f%03d.bin", i) || f.Hash != want[f.Name] {
+			t.Fatalf("line %d is %s with %s", i, f.Name, f.Hash)
+		}
+	}
+}
+
+type part struct{ read, size int64 }
+
+func (p *part) Position() (read, size int64) { return p.read, p.size }
+
+func TestAnArchiveOfUnknownSizeShowsHowFarItWasRead(t *testing.T) {
+	at := &part{size: 1000}
+	g := growing{at: at}
+	if _, changed := g.wrote(10); changed {
+		t.Error("an estimate came before anything was read")
+	}
+	at.read = 100
+	if total, changed := g.wrote(190); !changed || total != 2000 {
+		t.Errorf("after a tenth the total is %d, %v", total, changed)
+	}
+	at.read = 105
+	if _, changed := g.wrote(1); changed {
+		t.Error("the estimate moved for less than a hundredth")
+	}
+	at.read = 1000
+	if total, changed := g.wrote(299); !changed || total != 500 {
+		t.Errorf("at the end the total is %d, %v", total, changed)
 	}
 }
 
