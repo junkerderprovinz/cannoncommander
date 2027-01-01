@@ -140,21 +140,67 @@ describe('a job whose events never arrive', () => {
   });
 
   it('is left to the events once one has arrived', async () => {
-    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'running' }));
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x'));
     const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([]);
     const J = useJobs();
     await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
-    emit({ type: 'job.created', data: job('x', { state: 'running' }) });
+    emit({ type: 'job.created', data: job('x') });
     await vi.advanceTimersByTimeAsync(30_000);
     expect(jobs).not.toHaveBeenCalled();
   });
 
-  it('is left to the events again once a new stream is open', async () => {
+  it('is read on when a new stream opens but brings nothing either', async () => {
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'running' }));
+    const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'running' })]);
+    const J = useJobs();
+    await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
+    await vi.advanceTimersByTimeAsync(3000);
+    emit({ type: 'resync' });
+    jobs.mockResolvedValue([job('x', { state: 'done' })]);
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(J.find('x')!.state).toBe('done');
+  });
+
+  it('is read when its events stop while it runs', async () => {
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'running' }));
+    vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'done' })]);
+    const J = useJobs();
+    await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
+    emit({ type: 'job.created', data: job('x', { state: 'running' }) });
+    emit({ type: 'job.progress', data: { id: 'x', totalBytes: 100, doneBytes: 40, totalFiles: 1, doneFiles: 0, rate: 10, left: 6 } });
+    await vi.advanceTimersByTimeAsync(6000);
+    expect(J.find('x')!.state).toBe('done');
+  });
+
+  it('is read after a retry that no event reports', async () => {
+    const J = useJobs();
+    emit({ type: 'job.done', data: job('x', { state: 'failed' }) });
+    vi.spyOn(ops, 'jobStep').mockResolvedValue(job('x'));
+    vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'done' })]);
+    await J.retry(J.find('x')!);
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(J.find('x')!.state).toBe('done');
+  });
+
+  it('is not read while its progress keeps arriving', async () => {
+    vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'running' }));
+    const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([]);
+    const J = useJobs();
+    await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
+    for (let n = 1; n <= 20; n++) {
+      emit({ type: 'job.progress', data: { id: 'x', totalBytes: 100, doneBytes: n, totalFiles: 1, doneFiles: 0, rate: 10, left: 6 } });
+      await vi.advanceTimersByTimeAsync(1000);
+    }
+    expect(jobs).not.toHaveBeenCalled();
+  });
+
+  it('is left to the events again once the new stream has spoken', async () => {
     vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'paused' }));
     const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'paused' })]);
     const J = useJobs();
     await J.start({ kind: 'move', sources: ['/a/a.txt'], dest: '/b' } as never);
     emit({ type: 'resync' });
+    emit({ type: 'heartbeat' });
     jobs.mockClear();
     await vi.advanceTimersByTimeAsync(30_000);
     expect(jobs).not.toHaveBeenCalled();

@@ -66,24 +66,37 @@ export const useJobs = defineStore('jobs', () => {
     return known && !isOpen(known) ? known : upsert(got);
   }
 
-  // The server reports every job over the event stream as soon as it takes it. A job without a word for this long has a
-  // dead stream, so it is read from the server until it has ended or a new stream is open.
+  // The server reports a job over the event stream as soon as it takes it, and a running one four times a second. After
+  // this long without a word the stream is dead, or a proxy holds it back, so the job is read from the server instead.
   const WORD = 3000;
-  const silent = new Set<string>();
-  function chase(id: string) {
+  const heard = new Map<string, number>();
+  // Whether the stream has brought anything since it opened or since the last job was asked for.
+  let spoke = false;
+  function chase(id: string, renewed = false) {
     setTimeout(async () => {
       const job = find(id);
-      if (!silent.has(id) || !job || !isOpen(job)) {
-        silent.delete(id);
+      if (!job || !isOpen(job)) {
+        heard.delete(id);
         return;
       }
-      reconnect();
-      await load().catch(() => {});
-      chase(id);
+      const quiet = Date.now() - (heard.get(id) ?? 0) >= WORD;
+      // Only a running job has something to report all the time.
+      if (quiet && (job.state === 'running' || !spoke)) {
+        if (!renewed && !heard.has(id)) {
+          renewed = true;
+          reconnect();
+        }
+        await load().catch(() => {});
+      }
+      chase(id, renewed);
     }, WORD);
   }
+  function told(id: string) {
+    spoke = true;
+    heard.set(id, Date.now());
+  }
   function hear(job: Job) {
-    silent.delete(job.id);
+    told(job.id);
     upsert(job);
   }
 
@@ -93,10 +106,8 @@ export const useJobs = defineStore('jobs', () => {
     starting.value++;
     try {
       const got = await ops.startJob(req);
-      if (!find(got.id)) {
-        silent.add(got.id);
-        chase(got.id);
-      }
+      if (!find(got.id)) spoke = false;
+      chase(got.id);
       const job = adopt(got);
       startedHooks.forEach((fn) => fn(job, req));
       return job;
@@ -122,8 +133,14 @@ export const useJobs = defineStore('jobs', () => {
     if (own) return own[what]?.();
     const got = await ops.jobStep(j.id, what);
     // Only a retry opens an ended job again.
-    if (what === 'retry') upsert(got);
-    else adopt(got);
+    if (what === 'retry') {
+      if (!isOpen(find(j.id) ?? j)) {
+        spoke = false;
+        heard.delete(j.id);
+      }
+      upsert(got);
+      chase(j.id);
+    } else adopt(got);
   }
   const pause = (j: Job) => step(j, j.state === 'paused' ? 'resume' : 'pause');
   const cancel = (j: Job) => step(j, 'cancel');
@@ -175,17 +192,20 @@ export const useJobs = defineStore('jobs', () => {
   on('job.done', (e) => hear(e.data as Job));
   on('job.progress', (e) => {
     const p = e.data as JobProgress, j = server.value.find((x) => x.id === p.id);
+    told(p.id);
     if (j) Object.assign(j, p);
   });
   on('job.conflict', (e) => {
     const { id, conflict } = e.data as { id: string; conflict: JobConflict };
+    told(id);
     const j = server.value.find((x) => x.id === id);
     if (!j) return;
     Object.assign(j, { state: 'asking', conflict });
     askedHooks.forEach((fn) => fn(j, conflict));
   });
+  on('heartbeat', () => { spoke = true; });
   on('resync', () => {
-    silent.clear();
+    spoke = false;
     load().catch(() => {});
   });
 
