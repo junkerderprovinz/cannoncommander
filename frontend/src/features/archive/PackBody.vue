@@ -41,7 +41,7 @@ watchEffect(() => { props.st.file = ok.value && props.st.name.trim() ? freeName(
     <div v-if="st.more" class="house-opts">
       <FieldRow :label="t('archive.format')" :hint="t('archive.formatTip')"><Selector id="k-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" button-height /></FieldRow>
       <FieldRow :label="t('archive.level')" :hint="t('archive.levelTip')"><Selector id="k-level" v-model="st.level" :items="segItems(levels)" size="sm" activation="manual" button-height /></FieldRow>
-      <FieldRow :label="t('archive.password')" :hint="t('archive.passwordTip')"><PasswordField id="k-pw" v-model="st.password" confirm optional width="grow" :placeholder="t('archive.noPassword')" :disabled="tar" :text="eyeWords()" @confirmed-change="st.agreed = $event" /></FieldRow>
+      <FieldRow :label="t('archive.password')" :hint="t('archive.passwordTip')"><PasswordField id="k-pw" v-model="st.password" confirm optional width="medium" :placeholder="t('archive.noPassword')" :disabled="tar" :text="eyeWords()" @confirmed-change="st.agreed = $event" /></FieldRow>
     </div>
   </HouseBody>
 </template>
