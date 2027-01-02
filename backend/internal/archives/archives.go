@@ -128,10 +128,10 @@ type Options struct {
 	// Charset is the encoding of zip names that carry no UTF-8 flag. Empty
 	// means a guess, which falls back to the zip default CP437.
 	Charset string
-	// All says that every entry is going to be read, in order. 7z, rar,
-	// tar.xz and tar.bz2 then go through 7-Zip and RAR where they are
-	// installed, which use all cores and take a fraction of the time, and
-	// the next files of a zip unpack while one is written.
+	// All says that every entry is going to be read, in order. The next
+	// files then unpack while one is written, and what cannot be split goes
+	// through 7-Zip or RAR where they are installed, which are several
+	// times as fast.
 	All bool
 }
 

@@ -10,6 +10,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/nwaples/rardecode/v2"
 )
 
 // manyFiles packs files of very different sizes, half of them compressible.
@@ -109,6 +111,49 @@ func TestADamagedFileInAZipReadAheadIsNotKept(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dest, "viele", "07-1.bin")); err != nil {
 		t.Errorf("the file before it is missing: %v", err)
+	}
+}
+
+func TestARarReadAheadUnpacksTheSameTree(t *testing.T) {
+	file := filepath.Join("testdata", "fixtures", "set.rar")
+	files, err := rardecode.List(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !rarSplits(files, true) {
+		t.Skip("the fixture is solid")
+	}
+	one, err := Open(file, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer one.Close()
+	want, got := t.TempDir(), t.TempDir()
+	first, err := Extract(one, want, ExtractOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	second, err := Extract(&rarFiles{files}, got, ExtractOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first.Files != second.Files || first.Dirs != second.Dirs || first.Bytes != second.Bytes {
+		t.Errorf("%+v is not %+v", second, first)
+	}
+	for _, top := range first.Top {
+		sameTree(t, filepath.Join(want, top), filepath.Join(got, top))
+	}
+}
+
+func TestASolidRarIsNotSplit(t *testing.T) {
+	file := func(size int64, solid bool) *rardecode.File {
+		return &rardecode.File{FileHeader: rardecode.FileHeader{UnPackedSize: size, Solid: solid}}
+	}
+	if rarSplits([]*rardecode.File{file(1, false), file(1, true)}, true) {
+		t.Error("a solid archive was split")
+	}
+	if rarSplits([]*rardecode.File{file(100, false), file(1, false)}, false) {
+		t.Error("rar was passed over for an archive that is one large file")
 	}
 }
 

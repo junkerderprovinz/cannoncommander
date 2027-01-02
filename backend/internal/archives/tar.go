@@ -47,6 +47,10 @@ func openTar(file string, f Format, all bool) (Archive, error) {
 			return nil, fmt.Errorf("%w: %v", ErrUnsupported, err)
 		}
 		a.r = zr
+		if all {
+			r := startAhead(func() (io.ReadCloser, error) { return zr, nil })
+			a.r, a.close = r, func() { r.Close() }
+		}
 	case TarZst:
 		zr, err := zstd.NewReader(src, zstd.WithDecoderMaxWindow(1<<31))
 		if err != nil {

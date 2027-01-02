@@ -6,6 +6,8 @@ import (
 	"io"
 	"io/fs"
 	"os/exec"
+	"runtime"
+	"slices"
 
 	"github.com/nwaples/rardecode/v2"
 )
@@ -14,9 +16,11 @@ import (
 const (
 	rarUnixLink    = 1
 	rarWindowsLink = 2
-	rarJunction    = 3
-	rarHardLink    = 4
-	rarFileCopy    = 5
+	// A junction always points at an absolute path on the machine that made
+	// the archive, so it is left out.
+	rarJunction = 3
+	rarHardLink = 4
+	rarFileCopy = 5
 )
 
 type rarArchive struct {
@@ -25,8 +29,14 @@ type rarArchive struct {
 
 func openRar(file string, o Options) (Archive, error) {
 	if o.All {
-		if a := rarThrough(file, o); a != nil {
-			return a, nil
+		if files, err := rardecode.List(file, rarOptions(o)...); err == nil {
+			program, err := exec.LookPath(RarProgram)
+			if rarSplits(files, err != nil) {
+				return &rarFiles{files}, nil
+			}
+			if err == nil && rarPlain(files) {
+				return rarThrough(program, file, files, o)
+			}
 		}
 	}
 	r, err := rardecode.OpenReader(file, rarOptions(o)...)
@@ -58,8 +68,6 @@ func (a *rarArchive) Walk(fn func(Entry, Opener) error) error {
 			return rarError(err)
 		}
 		if h.LinkType == rarJunction {
-			// A junction always points at an absolute path on the machine
-			// that made the archive.
 			continue
 		}
 		e, err := rarEntry(h)
@@ -92,6 +100,63 @@ func rarEntry(h *rardecode.FileHeader) (Entry, error) {
 	return e, nil
 }
 
+// rarFiles is an archive whose files unpack side by side.
+type rarFiles struct{ files []*rardecode.File }
+
+// rarSplits says whether that is the fastest way. In a solid archive every
+// file needs the ones before it, and the Go reader takes more than three times
+// as long as rar for a single file.
+func rarSplits(files []*rardecode.File, alone bool) bool {
+	var largest, total int64
+	for _, f := range files {
+		if f.Solid {
+			return false
+		}
+		largest = max(largest, f.UnPackedSize)
+		total += f.UnPackedSize
+	}
+	return alone || runtime.GOMAXPROCS(0) >= aheadMax && largest <= total/aheadMax
+}
+
+func (a *rarFiles) Close() error { return nil }
+
+func (a *rarFiles) Walk(fn func(Entry, Opener) error) error {
+	open := func(i int) Opener {
+		return func() (io.ReadCloser, error) {
+			rc, err := a.files[i].Open()
+			if err != nil {
+				return nil, rarError(err)
+			}
+			return rarCloser{rarReader{rc}, rc}, nil
+		}
+	}
+	return walkAhead(len(a.files), func(i int) Opener {
+		if f := a.files[i]; f.IsDir || f.LinkType != 0 || f.UnPackedSize == 0 {
+			return nil
+		}
+		return open(i)
+	}, func(fn func(int, Entry, Opener) error) error {
+		for i, f := range a.files {
+			if f.LinkType == rarJunction {
+				continue
+			}
+			e, err := rarEntry(&f.FileHeader)
+			if err != nil {
+				return err
+			}
+			if err := fn(i, e, open(i)); err != nil {
+				return err
+			}
+		}
+		return nil
+	}, fn)
+}
+
+type rarCloser struct {
+	io.Reader
+	io.Closer
+}
+
 // rarOutput is an archive whose content the program rar unpacks.
 type rarOutput struct {
 	file  string
@@ -100,32 +165,24 @@ type rarOutput struct {
 	out   *output
 }
 
-// rarThrough returns nil when rar is missing or the archive holds more than
-// files and folders of a known size. What rar prints for a link depends on
-// the version of the format.
-func rarThrough(file string, o Options) Archive {
-	program, err := exec.LookPath(RarProgram)
-	if err != nil {
-		return nil
-	}
-	files, err := rardecode.List(file, rarOptions(o)...)
-	if err != nil {
-		return nil
-	}
-	for _, f := range files {
-		if f.LinkType != 0 || f.UnKnownSize || f.Mode()&fs.ModeSymlink != 0 {
-			return nil
-		}
-	}
+// rarPlain reports an archive of nothing but files and folders of a known
+// size. What rar prints for a link depends on the version of the format.
+func rarPlain(files []*rardecode.File) bool {
+	return !slices.ContainsFunc(files, func(f *rardecode.File) bool {
+		return f.LinkType != 0 || f.UnKnownSize || f.Mode()&fs.ModeSymlink != 0
+	})
+}
+
+func rarThrough(program, file string, files []*rardecode.File, o Options) (Archive, error) {
 	password := "-p-"
 	if o.Password != "" {
 		password = "-p" + o.Password
 	}
 	out, err := startOutput(nil, program, "p", "-inul", "-c-", password, "--", file)
 	if err != nil {
-		return nil
+		return nil, err
 	}
-	return &rarOutput{file: file, o: o, files: files, out: out}
+	return &rarOutput{file: file, o: o, files: files, out: out}, nil
 }
 
 func (a *rarOutput) Close() error {

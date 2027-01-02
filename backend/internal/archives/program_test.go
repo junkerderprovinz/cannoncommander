@@ -44,3 +44,18 @@ func TestSevenZipFollowsCC7ZZSetWhileRunning(t *testing.T) {
 		t.Errorf("SevenZip = %q, want %q from CC_7ZZ", got, want)
 	}
 }
+
+func TestMemoryLimitReadsTheLimitOfTheContainer(t *testing.T) {
+	for content, want := range map[string]int64{"3221225472\n": 3221225472, "max\n": 0} {
+		file := filepath.Join(t.TempDir(), "memory.max")
+		if err := os.WriteFile(file, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if got := memoryLimit(file); got != want {
+			t.Errorf("%q reads as %d", content, got)
+		}
+	}
+	if got := memoryLimit(filepath.Join(t.TempDir(), "missing")); got != 0 {
+		t.Errorf("without the file the limit is %d", got)
+	}
+}

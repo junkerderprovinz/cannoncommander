@@ -1,7 +1,6 @@
 package archives
 
 import (
-	"bufio"
 	"errors"
 	"fmt"
 	"io"
@@ -18,7 +17,7 @@ const rarWrongPassword = 11
 // io.EOF only when the program was content with the archive.
 type output struct {
 	cmd    *exec.Cmd
-	r      *bufio.Reader
+	r      *ahead
 	stderr strings.Builder
 	end    error
 }
@@ -37,7 +36,7 @@ func startOutput(stdin *os.File, program string, args ...string) (*output, error
 	if err := o.cmd.Start(); err != nil {
 		return nil, err
 	}
-	o.r = bufio.NewReaderSize(pipe, 1<<20)
+	o.r = startAhead(func() (io.ReadCloser, error) { return pipe, nil })
 	return o, nil
 }
 
@@ -78,6 +77,7 @@ func (o *output) rest() error {
 func (o *output) Close() {
 	if o.end == nil {
 		_ = o.cmd.Process.Kill()
+		o.r.Close()
 		_ = o.cmd.Wait()
 		o.end = os.ErrClosed
 	}

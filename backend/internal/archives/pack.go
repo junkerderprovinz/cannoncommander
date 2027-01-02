@@ -344,12 +344,33 @@ func packTar(ctx context.Context, w io.Writer, base string, names []string, o Pa
 	return cw.Close()
 }
 
+const cgroupLimit = "/sys/fs/cgroup/memory.max"
+
+// memoryLimit is the limit of the container in bytes, or 0 for none.
+func memoryLimit(file string) int64 {
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return 0
+	}
+	n, err := strconv.ParseInt(strings.TrimSpace(string(b)), 10, 64)
+	if err != nil {
+		return 0
+	}
+	return n
+}
+
 func sevenArgs(out string, names []string, o PackOptions) []string {
 	args := []string{"a", "-t7z", "-mx=" + strconv.Itoa(o.Level), "-snl", "-bsp1", "-bso0", "-y"}
 	if o.Level == 6 {
 		// The 64 MB dictionary of this level makes the blocks so large that
-		// few cores get one. Half of it packs as small in half the time.
-		args = append(args, "-m0=lzma2:d=32m")
+		// few cores get one. A quarter of it takes half as long as the default of
+		// 7-Zip and packs programs 2 % larger.
+		args = append(args, "-m0=lzma2:d=16m")
+	}
+	// 7-Zip sizes itself by the memory of the machine. In a container with a
+	// limit of its own that ends in the kernel killing the server with it.
+	if limit := memoryLimit(cgroupLimit); limit > 0 {
+		args = append(args, fmt.Sprintf("-mmemuse=%dm", limit/4*3>>20))
 	}
 	if o.Password != "" {
 		// The password shows in the process list of the container, which

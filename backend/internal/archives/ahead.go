@@ -2,12 +2,11 @@ package archives
 
 import (
 	"io"
-	"io/fs"
 	"runtime"
 	"sync"
 )
 
-// aheadMax is how many entries of a zip unpack side by side. Each of them
+// aheadMax is how many files of an archive unpack side by side. Each of them
 // holds at most aheadParts parts in memory.
 const (
 	aheadMax   = 8
@@ -17,7 +16,7 @@ const (
 
 var aheadBufs = sync.Pool{New: func() any { return new([aheadPart]byte) }}
 
-// ahead reads an entry in the background while earlier ones are written.
+// ahead reads in the background what is written later.
 type ahead struct {
 	parts chan aheadRead
 	stop  chan struct{}
@@ -87,9 +86,10 @@ func (a *ahead) Close() error {
 	return nil
 }
 
-// walkAhead calls fn for every entry of the archive, in order, with the next
-// few plain files already being unpacked.
-func (z *zipArchive) walkAhead(fn func(Entry, Opener) error) error {
+// walkAhead calls fn for the n entries that walk goes through, in order, with
+// the next few files already being unpacked. ready opens entry i for that, or
+// is nil for one that has to wait for its turn.
+func walkAhead(n int, ready func(i int) Opener, walk func(func(int, Entry, Opener) error) error, fn func(Entry, Opener) error) error {
 	window := make([]*ahead, min(aheadMax, runtime.GOMAXPROCS(0)))
 	defer func() {
 		for _, a := range window {
@@ -99,11 +99,10 @@ func (z *zipArchive) walkAhead(fn func(Entry, Opener) error) error {
 		}
 	}()
 	next := 0
-	return z.walk(func(i int, e Entry, open Opener) error {
-		for next = max(next, i); next < min(i+len(window), len(z.r.File)); next++ {
-			zf := z.r.File[next]
-			if zf.Mode()&fs.ModeType == 0 && zf.Flags&1 == 0 {
-				window[next%len(window)] = startAhead(func() (io.ReadCloser, error) { return zf.Open() })
+	return walk(func(i int, e Entry, open Opener) error {
+		for next = max(next, i); next < min(i+len(window), n); next++ {
+			if o := ready(next); o != nil {
+				window[next%len(window)] = startAhead(o)
 			}
 		}
 		a := window[i%len(window)]

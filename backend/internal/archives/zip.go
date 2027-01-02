@@ -86,7 +86,13 @@ func (z *zipArchive) Close() error { return z.f.Close() }
 
 func (z *zipArchive) Walk(fn func(Entry, Opener) error) error {
 	if z.all {
-		return z.walkAhead(fn)
+		return walkAhead(len(z.r.File), func(i int) Opener {
+			zf := z.r.File[i]
+			if zf.Mode()&fs.ModeType != 0 || zf.Flags&1 != 0 {
+				return nil
+			}
+			return zf.Open
+		}, z.walk, fn)
 	}
 	return z.walk(func(_ int, e Entry, open Opener) error { return fn(e, open) })
 }
