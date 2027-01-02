@@ -26,7 +26,7 @@ watchEffect(() => {
 <template>
   <HouseBody :head="t('checksum.splitAsk', { name: st.k.name })" :sub="st.count > 1 ? t('checksum.splitSub', { size, parts: plural(st.count, 'checksum.partsCount') }) : size" :route="route" :close="close">
     <FieldRow :label="t('checksum.partSize')" :hint="t('checksum.partSizeTip')"><Selector id="t-size" v-model="st.size" :items="segItems(sizes)" size="sm" activation="manual" button-height /></FieldRow>
-    <FieldRow v-if="st.size === 'custom'" :label="t('checksum.ownSize')"><span class="bk-range"><TextField id="t-custom" v-model="st.custom" class="glim-num" inputmode="numeric" width="short" /><span class="muted">MB</span></span></FieldRow>
+    <FieldRow v-if="st.size === 'custom'" :label="t('checksum.ownSize')" short><span class="bk-range"><TextField id="t-custom" v-model="st.custom" class="glim-num" inputmode="numeric" width="short" /><span class="muted">MB</span></span></FieldRow>
     <FieldRow :label="t('checksum.folder')" class="house-field"><PathField v-model="st.dest" v-bind="pathField('t-dest')" /></FieldRow>
     <p v-if="ok === false" class="house-err">{{ t('ui.noFolder') }}</p>
     <p v-else-if="st.count < 2" class="house-hint">{{ t('checksum.smaller') }}</p>

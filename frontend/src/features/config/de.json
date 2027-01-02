@@ -31,6 +31,7 @@
   },
   "look": {
     "display": "Darstellung", "language": "Sprache", "theme": "Design", "themeTip": "System folgt der Einstellung deines Geräts.", "dark": "Dunkel", "light": "Hell", "system": "System", "oled": "OLED", "oledTip": "Setzt das dunkle Design auf echtes Schwarz, für OLED- und AMOLED-Bildschirme.", "oledLight": "Nur mit {dark} oder {system}. Oben ist {light} gewählt.",
+    "signInTip": "Die Seite, die dich nach dem Passwort fragt. Jeder Browser merkt sich seine eigene Auswahl.",
     "corners": "Ecken", "cornersTip": "Wie rund Karten, Knöpfe und Fenster sind.", "round": "Rund", "soft": "Abgerundet", "square": "Eckig", "leaf": "Blatt",
     "motion": "Animation", "motionTip": "Wie lebhaft Fenster und Seiten hereinkommen. Wenn dein System weniger Bewegung wünscht, gilt das immer.",
     "off": "Aus", "subtle": "Dezent", "wild": "Wild", "storm": "Sturm",
@@ -139,11 +140,10 @@
     "loginName": "Anmeldename", "loginNameTip": "Kleinbuchstaben, damit meldet sich die Person an.", "loginNamePh": "etwa anna", "displayName": "Anzeigename", "displayNamePh": "etwa Anna Huber",
     "role": "Rolle", "roleTip": "Admins dürfen alles, auch hier in den Einstellungen. Nutzer arbeiten mit den Dateien in ihrem Bereich. Nur lesen kann ansehen und herunterladen.",
     "scope": "Bereich", "scopeTip": "Die Person sieht nur diesen Ordner und alles darin.",
-    "password": "Passwort", "repeat": "Wiederholen", "pwSet": "Gesetzt", "pwNew": "Neu setzen",
+    "password": "Passwort", "pwSet": "Gesetzt", "pwNew": "Neu setzen",
     "ownPwTip": "Dein eigenes Passwort änderst du unter Konto und Sicherheit.", "newPwTip": "Ein neues Passwort meldet den Benutzer überall ab.",
     "nameRule": "Der Anmeldename braucht Kleinbuchstaben, mindestens zwei Zeichen", "needName": "Der Anmeldename fehlt noch", "nameTaken": "Diesen Anmeldenamen gibt es schon",
     "ownAdmin": "Deine eigene Admin-Rolle kann dir nur ein anderer Admin nehmen", "needAdmin": "Es braucht mindestens einen Admin",
-    "pwDiffer": "Die beiden Passwörter sind nicht gleich",
     "groupName": "Name", "groupNamePh": "etwa familie", "note": "Beschreibung", "notePh": "Wofür die Gruppe da ist", "needGroupName": "Gib der Gruppe einen Namen", "groupTaken": "Diese Gruppe gibt es schon",
     "owner": "Eigentümer", "blocked": "Gesperrt",
     "blockedTip": "Ein gesperrtes Konto meldet sich nirgends an, bis du es wieder freigibst, und seine Sitzungen und API-Tokens enden."

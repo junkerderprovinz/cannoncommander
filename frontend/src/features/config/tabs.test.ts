@@ -51,7 +51,7 @@ async function cardsOf(id: string) {
   app = createApp(tile(id)!.component);
   app.mount(document.body.appendChild(document.createElement('div')));
   for (let i = 0; i < 5; i++) await nextTick();
-  return [...document.querySelectorAll('.glim-notch-card > h2')].map((h) => h.textContent?.trim() ?? '');
+  return [...document.querySelectorAll('.glim-notch-card > .glim-panel-heading h2')].map((h) => h.textContent?.trim() ?? '');
 }
 
 describe('the settings', () => {

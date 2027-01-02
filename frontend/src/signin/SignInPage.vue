@@ -12,6 +12,7 @@ import { t } from '@/i18n';
 import { leaveNote, session, takeNote } from '.';
 import { signIn } from './kit';
 import { leaveFor, reload } from './leave';
+import { SIGN_IN_MARK, storedScene } from './picture';
 import { arrivedWords, cardText, errorWords, resetNote } from './words';
 
 // overlay is set when a session ran out while the app was open, so the app stays as it is behind the card.
@@ -89,6 +90,8 @@ function toService() {
     class="cl"
     :class="{ over: overlay }"
     :logo="logo"
+    :mark="SIGN_IN_MARK"
+    :scene="storedScene()"
     app-name="CannonCommander"
     :text="text"
     reset

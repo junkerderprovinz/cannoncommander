@@ -2,7 +2,7 @@
 // In the test build this names GlimStone's markup the way the step files expect, so production carries only the real one.
 const CLASSES: [selector: string, name: string][] = [
   ['.glim-modal-backdrop', 'scrim'],
-  ['.glim-window-title .glim-badge, .glim-notch-card > h2 .glim-badge', 'notch'],
+  ['.glim-window-title .glim-badge, .glim-notch-card > .glim-panel-heading .glim-badge', 'notch'],
   ['.glim-notch-card', 'card'],
   ['.glim-window-body', 'win-body'],
   ['.glim-window .glim-modal-foot', 'win-foot'],

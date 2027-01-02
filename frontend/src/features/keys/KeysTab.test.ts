@@ -64,7 +64,7 @@ const button = (text: string) => [...document.querySelectorAll<HTMLButtonElement
 
 describe('the shortcuts tile', () => {
   it('starts with the layout and lists the actions under their menus', () => {
-    expect([...document.querySelectorAll('.glim-notch-card > h2')].map((h) => h.textContent?.trim())[0]).toBe('Bedienung');
+    expect([...document.querySelectorAll('.glim-notch-card > .glim-panel-heading h2')].map((h) => h.textContent?.trim())[0]).toBe('Bedienung');
     expect(rows()).toContain('Kopieren');
     expect(keyOf('copy')).toBe('F5');
   });

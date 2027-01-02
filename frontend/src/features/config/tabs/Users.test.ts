@@ -126,12 +126,25 @@ describe('the users tab', () => {
     await settle();
     await type('#a-uname', 'carla');
     await type('#a-upw', 'kurz');
-    await type('#a-upw2', 'kurz');
+    await type('#a-upw-confirm', 'kurz');
     expect(document.querySelector('.glim-field-note')?.textContent).toContain('12');
     primary().click();
     await settle();
     expect(sent.at(-1)).toMatchObject({ method: 'POST', path: '/admin/users', body: { name: 'carla', password: 'kurz' } });
     expect(winStack).toHaveLength(0);
+  });
+
+  it('creates no account while the password and its repetition differ', async () => {
+    await mount();
+    q<HTMLButtonElement>('[data-uadd]')!.click();
+    await settle();
+    await type('#a-uname', 'carla');
+    await type('#a-upw', 'ein-langes-passwort');
+    await type('#a-upw-confirm', 'ein-anderes-passwort');
+    primary().click();
+    await settle();
+    expect(sent).toEqual([]);
+    expect(winStack).toHaveLength(1);
   });
 
   it('asks for the own password before a new account gets its password, and sends it again', async () => {
@@ -140,7 +153,7 @@ describe('the users tab', () => {
     await settle();
     await type('#a-uname', 'carla');
     await type('#a-upw', 'ein-langes-passwort');
-    await type('#a-upw2', 'ein-langes-passwort');
+    await type('#a-upw-confirm', 'ein-langes-passwort');
     primary().click();
     await settle();
     await type('#reauth-password', 'geheim');

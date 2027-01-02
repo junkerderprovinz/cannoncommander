@@ -29,7 +29,7 @@ async function press(label: string) {
 describe('the About card', () => {
   it('is titled About and offers coffee, PayPal and crypto in one row of README buttons', async () => {
     await mount();
-    expect(document.querySelector('.glim-notch-card > h2')?.textContent?.trim()).toBe('Über');
+    expect(document.querySelector('.glim-notch-card > .glim-panel-heading h2')?.textContent?.trim()).toBe('Über');
     expect(give().map((b) => b.getAttribute('aria-label'))).toEqual([de.info.coffeeButton, 'PayPal', de.info.crypto]);
     expect([...document.querySelectorAll('.glim-about-give > .glim-readme-btn-unit')].map((u) => [...u.classList].find((c) => c.startsWith('glim-tile-'))))
       .toEqual(['glim-tile-coffee', 'glim-tile-paypal', 'glim-tile-bitcoin']);

@@ -63,7 +63,7 @@ onMounted(async () => {
     <SubCard>
       <FieldRowGroup>
         <FieldRow :label="c('rules.pathOrPattern')" :hint="c('rules.pathTip')"><PathField v-model="d.path" :placeholder="c('rules.pathPh')" v-bind="pathField('a-rpath')" /></FieldRow>
-        <FieldRow :label="c('rules.rule')" :hint="c('rules.ruleTip')"><Selector v-model="d.rule" :items="segItems(RULES.map(([r, g]) => [r, ruleName(r), g]))" size="sm" activation="manual" inline button-height /></FieldRow>
+        <FieldRow :label="c('rules.rule')" :hint="c('rules.ruleTip')"><Selector v-model="d.rule" :items="segItems(RULES.map(([r, g]) => [r, ruleName(r), g]))" size="sm" activation="manual" button-height /></FieldRow>
       </FieldRowGroup>
     </SubCard>
   </HouseBody>

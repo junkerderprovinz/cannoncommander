@@ -2,6 +2,7 @@ import { componentText, DEFAULT_ACCENT, dismissedNoticeCount, restoreNotices, se
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
+import { host } from '@/core/host';
 import { prefs, setPref } from '@/core/prefs';
 import { followShellAccent } from '@/features/accent/desktop';
 import { addMessages, languages, locale, setLanguage, setRegion } from '@/i18n';
@@ -40,6 +41,28 @@ async function pick(name: string, label: string) {
   option(name, label)!.click();
   await nextTick();
 }
+
+describe('the sign-in screen', () => {
+  const row = () => field('SignInSceneChoice');
+  afterEach(() => localStorage.removeItem('cannoncommander-signin-scene'));
+
+  it('keeps the picked screen in this browser', async () => {
+    expect(row().textContent).toContain(componentText('en').signInScene.grains);
+    row().querySelector('button')!.click();
+    await nextTick();
+    const words = componentText('en').signInScene;
+    document.querySelector<HTMLElement>(`.glim-scene-pick button[aria-label="${words.glass}"]`)!.click();
+    await nextTick();
+    expect(localStorage.getItem('cannoncommander-signin-scene')).toBe('glass');
+  });
+
+  it('has no row in the desktop app, which signs nobody in', async () => {
+    host.desktop = true;
+    await nextTick();
+    expect(row()).toBeNull();
+    host.desktop = false;
+  });
+});
 
 describe('the language row', () => {
   it('shows the stored language by its own name and flag', () => {

@@ -8,6 +8,9 @@ if (typeof Element !== 'undefined') {
   Element.prototype.scrollTo ??= () => {};
   // GlimStone waits for a closing window's leave animations, which jsdom never runs.
   Element.prototype.getAnimations ??= () => [];
+  // Its panels open in the browser's top layer, which jsdom does not have.
+  HTMLElement.prototype.showPopover ??= () => {};
+  HTMLElement.prototype.hidePopover ??= () => {};
 }
 
 // GlimStone's selectors, README buttons and path fields measure themselves

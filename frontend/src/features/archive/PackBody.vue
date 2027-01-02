@@ -15,6 +15,8 @@ export interface PackState {
   items: Entry[]; name: string; format: string; level: string; password: string; dest: string; formats: string[]; file: string;
   // What the archive would weigh, guessed from how well each kind of file packs.
   size: number; more: boolean;
+  // Whether the password was typed twice the same, or not at all.
+  agreed: boolean;
 }
 const props = defineProps<{ st: PackState; route: Route; close?: () => void }>();
 
@@ -39,7 +41,7 @@ watchEffect(() => { props.st.file = ok.value && props.st.name.trim() ? freeName(
     <div v-if="st.more" class="house-opts">
       <FieldRow :label="t('archive.format')" :hint="t('archive.formatTip')"><Selector id="k-fmt" v-model="st.format" :items="segItems(formats)" size="sm" activation="manual" button-height /></FieldRow>
       <FieldRow :label="t('archive.level')" :hint="t('archive.levelTip')"><Selector id="k-level" v-model="st.level" :items="segItems(levels)" size="sm" activation="manual" button-height /></FieldRow>
-      <FieldRow :label="t('archive.password')" :hint="t('archive.passwordTip')"><PasswordField id="k-pw" v-model="st.password" width="grow" :placeholder="t('archive.noPassword')" :disabled="tar" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
+      <FieldRow :label="t('archive.password')" :hint="t('archive.passwordTip')"><PasswordField id="k-pw" v-model="st.password" confirm optional width="grow" :placeholder="t('archive.noPassword')" :disabled="tar" :text="eyeWords()" @confirmed-change="st.agreed = $event" /></FieldRow>
     </div>
   </HouseBody>
 </template>

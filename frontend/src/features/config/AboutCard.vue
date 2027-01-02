@@ -96,7 +96,7 @@ function pick(next: CryptoCoin, on: CryptoNetwork) {
       @close="close"
     >
       <template #selector="{ labelledBy, options, value, onChange }">
-        <Selector :aria-labelledby="labelledBy" :model-value="value" :items="options.map((o) => ({ id: o.value, label: o.label }))" activation="manual" inline button-height @update:model-value="onChange" />
+        <Selector :aria-labelledby="labelledBy" :model-value="value" :items="options.map((o) => ({ id: o.value, label: o.label }))" activation="manual" button-height @update:model-value="onChange" />
       </template>
     </PaypalDialog>
     <CryptoDonateDialog

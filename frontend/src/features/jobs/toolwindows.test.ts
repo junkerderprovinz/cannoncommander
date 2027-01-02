@@ -167,6 +167,28 @@ describe('the pack and unpack windows', () => {
     expect(el.querySelector('#k-fmt')).not.toBeNull();
     expect(el.querySelector('#k-pw')).not.toBeNull();
   });
+
+  it('Verpacken waits until the password is typed twice, and packs without one', async () => {
+    pick('Urlaub.jpg');
+    run('pack');
+    const el = await body();
+    st<{ more: boolean; file: string }>().more = true;
+    st<{ file: string }>().file = 'Urlaub.zip';
+    await nextTick();
+    const primary = () => top().foot!.find((b) => b.primary)!;
+    const type = async (sel: string, value: string) => {
+      const input = el.querySelector<HTMLInputElement>(sel)!;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      await nextTick();
+      await nextTick();
+    };
+    expect(primary().disabled).toBe(false);
+    await type('#k-pw', 'geheim');
+    expect(primary().disabled).toBe(true);
+    await type('#k-pw-confirm', 'geheim');
+    expect(primary().disabled).toBe(false);
+  });
 });
 
 describe('the split and combine windows', () => {

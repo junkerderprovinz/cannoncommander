@@ -22,7 +22,7 @@ const u = props.user, isNew = !u;
 const self = !!u && u.name === useUser().me.name;
 const d = reactive({ name: u?.name ?? '', full: u?.full ?? '', role: (u?.role ?? 'user') as Role, scope: u?.scope ?? '/mnt/user' });
 const inGroup = reactive(Object.fromEntries(props.groups.map((g) => [g.name, !!u?.groups.includes(g.name)])));
-const pwOpen = ref(isNew), pw1 = ref(''), pw2 = ref(''), revoke = ref(false), blocked = ref(!!u?.blocked);
+const pwOpen = ref(isNew), password = ref(''), agreed = ref(false), revoke = ref(false), blocked = ref(!!u?.blocked);
 // How many sessions, tokens and passkeys the person has, null until the server answered.
 const ways = ref<number | null>(null);
 const at = (sel: string) => props.win.el?.querySelector(sel) ?? null;
@@ -42,16 +42,14 @@ async function save() {
   if (self && d.role !== 'admin') return fail(c('users.ownAdmin'), at('#a-urole'));
   if (u?.owner && d.role !== 'admin') return fail(t('signin.errors.accountOwner'), at('#a-urole'));
   if (u && u.role === 'admin' && d.role !== 'admin' && admins().length === 1) return fail(c('users.needAdmin'), at('#a-urole'));
-  if (pwOpen.value) {
-    if (pw1.value !== pw2.value) return fail(c('users.pwDiffer'), at('#a-upw2'));
-  }
+  if (pwOpen.value && password.value && !agreed.value) return fail(eyeWords().mismatch, at('#a-upw-confirm'));
   const groups = props.groups.filter((g) => inGroup[g.name]).map((g) => g.name);
   const body = { name, full: d.full.trim() || name, role: d.role, scope, groups };
   const change = {
-    ...(pwOpen.value ? { password: pw1.value, ...(revoke.value ? { revoke: true } : {}) } : {}),
+    ...(pwOpen.value ? { password: password.value, ...(revoke.value ? { revoke: true } : {}) } : {}),
     ...(u && blocked.value !== u.blocked ? { blocked: blocked.value } : {}),
   };
-  const done = await attempt(withPassword(() => (u ? admin.updateUser(u.name, { ...body, ...change }) : admin.createUser({ ...body, password: pw1.value }))), at('#a-uname'));
+  const done = await attempt(withPassword(() => (u ? admin.updateUser(u.name, { ...body, ...change }) : admin.createUser({ ...body, password: password.value }))), at('#a-uname'));
   if (!done) return;
   props.win.close();
   toast((isNew ? c('users.created', { name: body.full }) : pwOpen.value ? c(revoke.value ? 'access.savedPwEnded' : 'users.savedPw') : c('saved')) + shortSaved(done.value));
@@ -79,7 +77,7 @@ onMounted(() => {
     </SubCard>
     <SubCard>
       <FieldRowGroup>
-        <FieldRow :label="c('users.role')" :hint="c('users.roleTip')"><Selector id="a-urole" v-model="d.role" :items="segItems(ROLES.map((r) => [r, roleName(r)]))" size="sm" activation="manual" inline button-height /></FieldRow>
+        <FieldRow :label="c('users.role')" :hint="c('users.roleTip')"><Selector id="a-urole" v-model="d.role" :items="segItems(ROLES.map((r) => [r, roleName(r)]))" size="sm" activation="manual" button-height /></FieldRow>
         <FieldRow :label="c('users.scope')" :hint="c('users.scopeTip')"><PathField v-model="d.scope" v-bind="pathField('a-uscope')" /></FieldRow>
       </FieldRowGroup>
     </SubCard>
@@ -89,8 +87,7 @@ onMounted(() => {
     </SubCard>
     <SubCard v-if="!self">
       <template v-if="pwOpen">
-        <FieldRow :label="c('users.password')"><PasswordField id="a-upw" v-model="pw1" width="medium" autocomplete="new-password" :text="eyeWords()" :note="shortNote(pw1)" /></FieldRow>
-        <FieldRow :label="c('users.repeat')"><PasswordField id="a-upw2" v-model="pw2" width="medium" autocomplete="new-password" :text="eyeWords()" /></FieldRow>
+        <FieldRow :label="c('users.password')"><PasswordField id="a-upw" v-model="password" confirm width="medium" :text="eyeWords()" :note="shortNote(password)" @confirmed-change="agreed = $event" /></FieldRow>
         <FieldRow v-if="!isNew" :label="c('access.revoke')" :hint="c('access.revokeTip')"><Toggle id="a-urevoke" v-model="revoke" /></FieldRow>
       </template>
       <FieldRow v-else :label="c('users.password')" :hint="self ? c('users.ownPwTip') : c('users.newPwTip')">

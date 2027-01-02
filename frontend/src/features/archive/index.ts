@@ -53,7 +53,7 @@ function packWindow() {
   const name = one ? (one.dir ? one.name : stripArchive(one.name.replace(/\.[^.]+$/, '')) || one.name) : (split(src).pop() || 'Archiv').replace('::', '');
   const st: PackState = reactive({
     items: sel, name, format: 'zip', level: '6', password: '', dest: inArchive(other) ? parent(src) : other, formats: ['zip', 'tar.zst', '7z', 'rar'], file: '',
-    size: 0, more: false,
+    size: 0, more: false, agreed: true,
   });
   packFormats().then((can) => { if (can.length) st.formats = st.formats.filter((f) => can.includes(f)); });
   const ends = { from: pile(sel), to: end('zip') };
@@ -61,7 +61,7 @@ function packWindow() {
   const w = win({
     title: t('archive.pack'), house: 'route', body: PackBody, props: reactive({ st, route }), startBody: MoreToggle,
     foot: [cancelBtn(), { label: t('archive.pack'), g: 'IconArchive', primary: true, disabled: true, run: () => {
-      if (!st.file) return false;
+      if (!st.file || !st.agreed) return false;
       const dest = clean(st.dest);
       void startJob(w, 'pack', {
         sources: sel.map((k) => join(k.at || src, k.name)), dest, name: st.name.trim(), format: st.format,
@@ -74,9 +74,9 @@ function packWindow() {
       return false;
     } }],
   });
-  watch(() => [st.file, st.format, st.level], () => {
+  watch(() => [st.file, st.format, st.level, st.agreed], () => {
     st.size = estimate(sel, st.format, Number(st.level));
-    setPrimary(w, { disabled: !st.file });
+    setPrimary(w, { disabled: !st.file || !st.agreed });
   }, { immediate: true });
 }
 

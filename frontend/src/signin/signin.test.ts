@@ -62,6 +62,13 @@ describe('the sign in page', () => {
     expect(document.body.textContent).not.toContain('Version');
   });
 
+  it('stands in the picture picked in this browser', async () => {
+    localStorage.setItem('cannoncommander-signin-scene', 'paper');
+    await mount();
+    localStorage.removeItem('cannoncommander-signin-scene');
+    expect(document.querySelector('.glim-signin')?.getAttribute('data-scene')).toBe('paper');
+  });
+
   it('starts in the name field and keeps Sign in off until a password is typed', async () => {
     await mount();
     expect(document.activeElement).toBe($('#cl-user'));

@@ -116,7 +116,7 @@ async function confirmPassword(password: string) {
   await type('#reauth-password', password);
   await click(passwordWin()!.querySelector('.glim-btn--accent'));
 }
-const cardTitles = () => [...document.querySelectorAll('.glim-notch-card > h2')].map((x) => x.textContent?.trim());
+const cardTitles = () => [...document.querySelectorAll('.glim-notch-card > .glim-panel-heading h2')].map((x) => x.textContent?.trim());
 
 describe('the MCP server card', () => {
   it('is an empty card with the client choice under it while the account has no key', async () => {

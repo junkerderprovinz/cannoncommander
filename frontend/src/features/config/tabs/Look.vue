@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { AccentChoice, Button, Card, ColorPicker, FieldRow, LanguagePicker, RegionPicker, Selector, Toggle, ToneChoice } from '@glimstone/vue';
-import { applyOled, COLOR_NAMES_DE, componentText, DEFAULT_ACCENT, dismissedNoticeCount, oledRefusal, RAINBOW, restoreNotices, settingsNavReordered, storedOled, subscribeNotices } from '@glimstone/core';
+import { AccentChoice, Button, Card, ColorPicker, FieldRow, LanguagePicker, RegionPicker, Selector, SignInSceneChoice, Toggle, ToneChoice } from '@glimstone/vue';
+import { applyOled, COLOR_NAMES_DE, componentText, DEFAULT_ACCENT, dismissedNoticeCount, oledRefusal, RAINBOW, restoreNotices, settingsNavReordered, storedOled, subscribeNotices, type SignInScene } from '@glimstone/core';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { lazyComponent, twice } from '@/core/lazy';
 import { G } from '@/core/glyphs';
@@ -10,6 +10,7 @@ import { host } from '@/core/host';
 import { language as current, languages, ownLocale, setRegion, t } from '@/i18n';
 import { found, lightPressed, motionPressed, rainbowSwitched, shapePressed } from '../eggs';
 import { c, P } from '@/features/config/shared';
+import { SIGN_IN_MARK, storedScene, storeScene } from '@/signin/picture';
 import { pickerWords, segItems } from '@/ui/kit';
 import ListCard from './ListCard.vue';
 import { settingsGroups } from '@/pages/settingsGroups';
@@ -48,6 +49,13 @@ const rotate = computed({ get: () => prefs.rotate, set: (on: boolean) => { prefs
 const oled = ref(storedOled());
 const setOled = (on: boolean) => { oled.value = on; applyOled(on); };
 const oledRefused = computed(() => oledRefusal(prefs.theme, { sentence: c('look.oledLight'), dark: c('look.dark'), system: c('look.system'), light: c('look.light') }));
+
+const signInPicture = ref(storedScene());
+function setSignInPicture(scene: SignInScene | undefined) {
+  if (!scene) return;
+  signInPicture.value = scene;
+  storeScene(scene);
+}
 
 const ordered = computed(() => settingsNavReordered(settingsGroups(), prefs.tabOrder));
 
@@ -96,6 +104,8 @@ function resetOrder() {
     <FieldRow :label="c('look.lighting')" :hint="c('look.lightingTip')"><Selector id="a-light" :model-value="prefs.light" :items="segItems(lights)" size="sm" activation="manual" button-height @press="(v) => setPref('light', lightPressed(v, prefs.light))" /></FieldRow>
     <FieldRow :label="c('look.icons')" :hint="c('look.iconsTip')"><Selector id="a-glyphs" v-model="P.glyphs" :items="segItems(glyphStyles)" size="sm" activation="manual" button-height /></FieldRow>
     <FieldRow :label="c('look.layout')" :hint="c('look.layoutTip')"><Selector id="a-layout" v-model="P.layout" :items="segItems(layouts)" size="sm" activation="manual" button-height /></FieldRow>
+    <!-- The desktop app signs nobody in. -->
+    <FieldRow v-if="!host.desktop" :label="words.signInScene.label" :hint="c('look.signInTip')"><SignInSceneChoice :model-value="signInPicture" :mark="SIGN_IN_MARK" :text="words.signInScene" @update:model-value="setSignInPicture" /></FieldRow>
     <FieldRow :label="c('look.quiet')" :hint="c('look.quietTip')"><Toggle v-model="P.quietToasts" /></FieldRow>
     <FieldRow v-if="host.desktop" :label="t('shellmenu.icons')" :hint="t(host.os === 'linux' ? 'shellmenu.iconsTipLinux' : 'shellmenu.iconsTip')"><Toggle :model-value="prefs.systemIcons === true" data-pref="systemIcons" @update:model-value="(on: boolean) => setPref('systemIcons', on)" /></FieldRow>
     <SandboxRow v-if="SandboxRow && host.desktop && host.os === 'linux'" />

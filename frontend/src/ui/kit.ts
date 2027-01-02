@@ -38,7 +38,7 @@ export async function copyText(text: string, done = t('ui.copied')) {
   if (await writeClipboard(text)) toast(done);
 }
 export const copyWords = () => ({ copy: t('ui.copy'), copied: t('ui.copied') });
-export const eyeWords = () => ({ show: t('ui.show'), hide: t('ui.hide') });
+export const eyeWords = () => componentText(language()).passwordField;
 export const confirmWords = () => componentText(language()).confirmButton;
 export const pickerWords = () => ({ apply: t('ui.take'), hue: t('ui.hue'), area: t('ui.shade'), hex: t('ui.colourValue') });
 
