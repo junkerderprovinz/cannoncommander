@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/alecthomas/kong v1.17.0
-	github.com/bodgit/sevenzip v1.6.5
+	github.com/bodgit/sevenzip v1.6.7
 	github.com/boombuler/barcode v1.2.0
 	github.com/coder/websocket v1.8.17
 	github.com/coreos/go-systemd/v22 v22.8.0
@@ -25,10 +25,10 @@ require (
 	github.com/gtsteffaniak/go-logger v1.1.0
 	github.com/junkerderprovinz/parleyport v1.6.7
 	github.com/klauspost/compress v1.21.0
-	github.com/kovidgoyal/imaging v1.11.0
+	github.com/kovidgoyal/imaging v1.11.1
 	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/modelcontextprotocol/go-sdk v1.9.1
-	github.com/nwaples/rardecode/v2 v2.4.6
+	github.com/nwaples/rardecode/v2 v2.4.7
 	github.com/pquerna/otp v1.5.0
 	github.com/spf13/afero v1.16.1
 	github.com/stretchr/testify v1.12.1
@@ -49,7 +49,7 @@ require (
 )
 
 require (
-	github.com/andybalholm/brotli v1.2.8 // indirect
+	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/bodgit/plumbing v1.3.0 // indirect
 	github.com/bodgit/windows v1.0.1 // indirect
 	github.com/coreos/go-oidc/v3 v3.22.0 // indirect
@@ -74,13 +74,13 @@ require (
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/kovidgoyal/go-parallel v1.1.1 // indirect
 	github.com/kovidgoyal/go-shm v1.0.0 // indirect
-	github.com/kovidgoyal/jxl v0.0.0-20261221082836-493582abae12 // indirect
+	github.com/kovidgoyal/jxl v0.0.0-20261228081138-fa6bb7183c4a // indirect
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/leodido/go-urn v1.5.0 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/ncruces/go-strftime v1.1.0 // indirect
+	github.com/ncruces/go-strftime v1.3.0 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
-	github.com/pierrec/lz4/v4 v4.1.33 // indirect
+	github.com/pierrec/lz4/v4 v4.2.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect

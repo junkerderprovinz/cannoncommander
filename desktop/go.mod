@@ -9,7 +9,7 @@ toolchain go1.27.5
 replace github.com/junkerderprovinz/cannoncommander/backend => ../backend
 
 require (
-	github.com/bodgit/sevenzip v1.6.5
+	github.com/bodgit/sevenzip v1.6.7
 	github.com/go-ole/go-ole v1.3.0
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/junkerderprovinz/cannoncommander/backend v0.0.0
@@ -61,15 +61,15 @@ require (
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/kovidgoyal/go-parallel v1.1.1 // indirect
 	github.com/kovidgoyal/go-shm v1.0.0 // indirect
-	github.com/kovidgoyal/imaging v1.11.0 // indirect
-	github.com/kovidgoyal/jxl v0.0.0-20261221082836-493582abae12 // indirect
+	github.com/kovidgoyal/imaging v1.11.1 // indirect
+	github.com/kovidgoyal/jxl v0.0.0-20261228081138-fa6bb7183c4a // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/leodido/go-urn v1.5.0 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/mattn/go-sqlite3 v1.14.55 // indirect
 	github.com/modelcontextprotocol/go-sdk v1.9.1 // indirect
-	github.com/ncruces/go-strftime v1.2.2 // indirect
-	github.com/nwaples/rardecode/v2 v2.4.6 // indirect
+	github.com/ncruces/go-strftime v1.3.0 // indirect
+	github.com/nwaples/rardecode/v2 v2.4.7 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
 	github.com/pierrec/lz4/v4 v4.2.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
