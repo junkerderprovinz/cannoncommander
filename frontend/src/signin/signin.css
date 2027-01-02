@@ -1,1 +1,7 @@
 .cl.over { position: fixed; inset: 0; z-index: 65; overflow: auto; }
+
+/* The name is nine times as wide as its letters are high and has no space to wrap at, so its size follows the column. */
+.cl.glim-signin[data-scene] .glim-signin-name { font-size: min(3.9rem, calc((clamp(272px, 28cqw, 368px) + 7cqw) / 9.1)); }
+@container (max-width: 699px) {
+  .cl.glim-signin[data-scene] .glim-signin-name { font-size: min(2.7rem, calc((100cqw - 48px) / 9.1)); }
+}

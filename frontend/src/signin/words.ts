@@ -25,11 +25,11 @@ export const arrivedWords = (): Record<string, string> => Object.fromEntries(ARR
 export function cardText(): SignInText {
   const field = componentText(language()).passwordField;
   return {
-    name: s('name'), password: s('password'), signIn: s('signIn'), signingIn: s('signingIn'), passkey: '', forgot: s('forgot'),
+    ...eyeWords(), name: s('name'), password: s('password'), signIn: s('signIn'), signingIn: s('signingIn'), passkey: '', forgot: s('forgot'),
     code: s('codeLabel'), codeHint: s('codeTip'), codeInvalid: s('badCode'), back: s('back'),
     resetCode: s('logCode'), resetCodeTip: s('logCodeTip'), newPassword: s('newPassword'), confirmPassword: field.confirm,
     setPassword: s('setPassword'), saving: s('saving'), mismatch: field.mismatch, shortHint: s('shortHint'),
-    resetRejected: s('resetRejected'), failed: s('failed'), ...eyeWords(),
+    resetRejected: s('resetRejected'), failed: s('failed'),
   };
 }
 
@@ -62,8 +62,8 @@ export const shortSaved = (answer: unknown) => ((answer as { short?: boolean } |
 
 export function reauthText(): SignInReauthText {
   return {
-    title: s('reauth.head'), text: s('reauth.sub'), password: s('password'), confirm: s('reauth.confirm'),
-    cancel: t('core.cancel'), close: t('core.close'), ...eyeWords(),
+    ...eyeWords(), title: s('reauth.head'), text: s('reauth.sub'), password: s('password'), confirm: s('reauth.confirm'),
+    cancel: t('core.cancel'), close: t('core.close'),
     wrong: s('errors.wrongPassword'), off: s('errors.confirmOff'), failed: s('failed'), throttled: s('arrived.throttled'),
   };
 }
@@ -72,8 +72,8 @@ export function tileText(): SignInTileText {
   const field = componentText(language()).passwordField;
   const days = (n: number) => plural(n, 'signin.tile.tokens.days');
   return {
-    cancel: t('core.cancel'), close: t('core.close'), confirm: tile('confirm'), ...copyWords(), back: s('back'),
-    save: t('config.save'), remove: t('config.remove'), ...eyeWords(), confirmPassword: field.confirm, again: field.again, mismatch: field.mismatch,
+    ...eyeWords(), cancel: t('core.cancel'), close: t('core.close'), confirm: tile('confirm'), ...copyWords(), back: s('back'),
+    save: t('config.save'), remove: t('config.remove'), confirmPassword: field.confirm, again: field.again, mismatch: field.mismatch,
     failed: s('failed'),
     needsPassword: { title: tile('needsPassword.title') },
     notLocal: { title: tile('notLocal.title') },

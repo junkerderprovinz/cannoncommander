@@ -1,7 +1,7 @@
 import { SIGN_IN_ERRORS, SIGN_IN_REDIRECTS, signInErrorText } from '@glimstone/core';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ApiError } from '@/api/client';
-import { addMessages, setLanguage } from '@/i18n';
+import { addMessages, setLanguage, t } from '@/i18n';
 import configDe from '@/features/config/de.json';
 import configEn from '@/features/config/en.json';
 import { ARRIVED_CODES, arrivedWords, cardText, ERROR_CODES, errorWords, reauthText, resetNote, tileText } from './words';
@@ -39,6 +39,12 @@ describe('the sign-in words', () => {
       expect(unsaid(reauthText())).toEqual([]);
     });
   }
+
+  it('ask for the password with a button of its own', async () => {
+    await setLanguage('de');
+    expect(reauthText().confirm).toBe(t('signin.reauth.confirm'));
+    expect(tileText().confirm).toBe(t('signin.tile.confirm'));
+  });
 
   it('list each code once', () => {
     expect(new Set(ERROR_CODES).size).toBe(ERROR_CODES.length);
