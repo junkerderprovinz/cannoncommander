@@ -54,17 +54,19 @@ RUN apk --no-cache add rclone fuse3 && mkdir /remotes && chown 99:100 /remotes
 RUN apk --no-cache add bash ncurses-terminfo-base
 # 7-Zip comes from its own release, pinned as in desktop/modules/sources.json.
 # Alpine builds it without the assembler code and unpacks 7z at half the speed.
+# The archive needs the real xz, busybox lacks its filter for programs.
 ARG TARGETARCH
 ARG SEVENZIP_VERSION=26.06
 ARG SEVENZIP_SHA256_AMD64=2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e
 ARG SEVENZIP_SHA256_ARM64=edcc408aacce77da5223728f2eceb5e9f6dc713b8a9df934ad21e2a7f7560627
-RUN case "$TARGETARCH" in \
+RUN apk --no-cache add --virtual .unpack xz && case "$TARGETARCH" in \
       arm64) arch=arm64 sum="$SEVENZIP_SHA256_ARM64" ;; \
       *) arch=x64 sum="$SEVENZIP_SHA256_AMD64" ;; \
     esac \
     && curl -fsSLo /tmp/7z.tar.xz "https://github.com/ip7z/7zip/releases/download/${SEVENZIP_VERSION}/7z$(echo "$SEVENZIP_VERSION" | tr -d .)-linux-${arch}.tar.xz" \
     && echo "${sum}  /tmp/7z.tar.xz" | sha256sum -c - \
-    && mkdir /opt/7zip && tar xJf /tmp/7z.tar.xz -C /opt/7zip 7zzs License.txt && rm /tmp/7z.tar.xz \
+    && mkdir /opt/7zip && xz -dc /tmp/7z.tar.xz | tar x -C /opt/7zip 7zzs License.txt && rm /tmp/7z.tar.xz \
+    && apk del .unpack \
     && ln -s /opt/7zip/7zzs /usr/local/bin/7zz
 # RAR packs .rar archives. RARLAB builds it for x86-64 Linux alone, against
 # glibc, and asks that the package travel unchanged, licence included.
