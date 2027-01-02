@@ -43,17 +43,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/bodgit/sevenzip/@v/v1.6.5.mod",
-        "sha256": "9ee7fc34113ae01d113cc2389a0f5fcb0d7a2ec8043314a5f94f7e6399f2445f",
+        "url": "https://proxy.golang.org/github.com/bodgit/sevenzip/@v/v1.6.7.mod",
+        "sha256": "cb6e32b80416acafba8e1f6572a9002698f493efade6f44b683c33a650f71554",
         "dest": "gomod/github.com/bodgit/sevenzip/@v",
-        "dest-filename": "v1.6.5.mod"
+        "dest-filename": "v1.6.7.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/bodgit/sevenzip/@v/v1.6.5.zip",
-        "sha256": "9dbad89992338ff0c408a351e9135221715d309acf4234f52fe69d23da7ace7c",
+        "url": "https://proxy.golang.org/github.com/bodgit/sevenzip/@v/v1.6.7.zip",
+        "sha256": "72efdcba9af081d3c490607097809e456eacca1aedc52202317b5b5b18329487",
         "dest": "gomod/github.com/bodgit/sevenzip/@v",
-        "dest-filename": "v1.6.5.zip"
+        "dest-filename": "v1.6.7.zip"
     },
     {
         "type": "file",
@@ -603,31 +603,31 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.11.0.mod",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.11.1.mod",
         "sha256": "9b786c7e264e17deef24205c01cc5dd0be32edaf7206ff3d2c1304d2d5709e10",
         "dest": "gomod/github.com/kovidgoyal/imaging/@v",
-        "dest-filename": "v1.11.0.mod"
+        "dest-filename": "v1.11.1.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.11.0.zip",
-        "sha256": "4800b23924cf53e181a2e3ee9f20b7e73d8edf0f1c72b6ef415bd854fc1a8b43",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/imaging/@v/v1.11.1.zip",
+        "sha256": "5617d62dae82f960e4b8607bc84505259949a792389ebd9e2c911c15795ab6ad",
         "dest": "gomod/github.com/kovidgoyal/imaging/@v",
-        "dest-filename": "v1.11.0.zip"
+        "dest-filename": "v1.11.1.zip"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/kovidgoyal/jxl/@v/v0.0.0-20261221082836-493582abae12.mod",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/jxl/@v/v0.0.0-20261228081138-fa6bb7183c4a.mod",
         "sha256": "36522530476bdf2beb530543df6d70caccec7f7319365ca70d968d008e38ec8e",
         "dest": "gomod/github.com/kovidgoyal/jxl/@v",
-        "dest-filename": "v0.0.0-20261221082836-493582abae12.mod"
+        "dest-filename": "v0.0.0-20261228081138-fa6bb7183c4a.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/kovidgoyal/jxl/@v/v0.0.0-20261221082836-493582abae12.zip",
-        "sha256": "4411fb7c19ed10e901be7604bf2549bf642c4cbb6acc222742e78d432f8cf6c9",
+        "url": "https://proxy.golang.org/github.com/kovidgoyal/jxl/@v/v0.0.0-20261228081138-fa6bb7183c4a.zip",
+        "sha256": "e01f61f2162f8fd70565e04ca2883de4b8fffcaec2ae25639bd385148db501af",
         "dest": "gomod/github.com/kovidgoyal/jxl/@v",
-        "dest-filename": "v0.0.0-20261221082836-493582abae12.zip"
+        "dest-filename": "v0.0.0-20261228081138-fa6bb7183c4a.zip"
     },
     {
         "type": "file",
@@ -659,17 +659,17 @@
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/nwaples/rardecode/v2/@v/v2.4.6.mod",
-        "sha256": "2025852256195ee47898f50d558724951fc4c951e1760ee8ddf1a229ef9b5a58",
+        "url": "https://proxy.golang.org/github.com/nwaples/rardecode/v2/@v/v2.4.7.mod",
+        "sha256": "d9ebbe96753b08bc00f648ed037577f70a7303a6e8221d8d473c44c61a952f4f",
         "dest": "gomod/github.com/nwaples/rardecode/v2/@v",
-        "dest-filename": "v2.4.6.mod"
+        "dest-filename": "v2.4.7.mod"
     },
     {
         "type": "file",
-        "url": "https://proxy.golang.org/github.com/nwaples/rardecode/v2/@v/v2.4.6.zip",
-        "sha256": "898b8d480569923cf052ffaa597a57cff6d7fa5ea638e50195f74808c0414a0d",
+        "url": "https://proxy.golang.org/github.com/nwaples/rardecode/v2/@v/v2.4.7.zip",
+        "sha256": "af10d2a9ed1d150032e5f07eb77f1b2315edd4a61711dd0f984f55c3c66e1e6b",
         "dest": "gomod/github.com/nwaples/rardecode/v2/@v",
-        "dest-filename": "v2.4.6.zip"
+        "dest-filename": "v2.4.7.zip"
     },
     {
         "type": "file",
