@@ -194,6 +194,25 @@ describe('a job whose events never arrive', () => {
     expect(jobs).not.toHaveBeenCalled();
   });
 
+  it('is read until it ends when it ran before the page opened', async () => {
+    const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'running' })]);
+    const J = useJobs();
+    await J.load();
+    jobs.mockResolvedValue([job('x', { state: 'done' })]);
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(J.find('x')!.state).toBe('done');
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(jobs).toHaveBeenCalledTimes(2);
+  });
+
+  it('is read when another tab started it and its events stop', async () => {
+    vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'done' })]);
+    const J = useJobs();
+    emit({ type: 'job.created', data: job('x', { state: 'running' }) });
+    await vi.advanceTimersByTimeAsync(6000);
+    expect(J.find('x')!.state).toBe('done');
+  });
+
   it('is left to the events again once the new stream has spoken', async () => {
     vi.spyOn(ops, 'startJob').mockResolvedValue(job('x', { state: 'paused' }));
     const jobs = vi.spyOn(ops, 'jobs').mockResolvedValue([job('x', { state: 'paused' })]);

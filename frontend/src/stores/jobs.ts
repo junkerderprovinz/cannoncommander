@@ -47,7 +47,8 @@ export const useJobs = defineStore('jobs', () => {
     const was = i >= 0 ? server.value[i]! : null;
     if (i >= 0) server.value.splice(i, 1, { ...was, ...job });
     else server.value.push(job);
-    if (!isOpen(job) && (!was || isOpen(was))) ended(job);
+    if (isOpen(job)) chase(job.id);
+    else if (!was || isOpen(was)) ended(job);
     return job;
   }
   const find = (id: string) => list.value.find((j) => j.id === id);
@@ -56,7 +57,10 @@ export const useJobs = defineStore('jobs', () => {
     const got = await ops.jobs();
     const known = new Map(server.value.map((j) => [j.id, j]));
     server.value = got;
-    for (const j of got) if (!isOpen(j) && known.get(j.id) && isOpen(known.get(j.id)!)) ended(j);
+    for (const j of got) {
+      if (isOpen(j)) chase(j.id);
+      else if (known.get(j.id) && isOpen(known.get(j.id)!)) ended(j);
+    }
   }
 
   // A job can end, and say so over the event stream, before the answer to the call that started or changed it
@@ -70,13 +74,20 @@ export const useJobs = defineStore('jobs', () => {
   // this long without a word the stream is dead, or a proxy holds it back, so the job is read from the server instead.
   const WORD = 3000;
   const heard = new Map<string, number>();
+  const chased = new Set<string>();
   // Whether the stream has brought anything since it opened or since the last job was asked for.
   let spoke = false;
-  function chase(id: string, renewed = false) {
+  function chase(id: string) {
+    if (chased.has(id)) return;
+    chased.add(id);
+    follow(id, false);
+  }
+  function follow(id: string, renewed: boolean) {
     setTimeout(async () => {
       const job = find(id);
       if (!job || !isOpen(job)) {
         heard.delete(id);
+        chased.delete(id);
         return;
       }
       const quiet = Date.now() - (heard.get(id) ?? 0) >= WORD;
@@ -88,7 +99,7 @@ export const useJobs = defineStore('jobs', () => {
         }
         await load().catch(() => {});
       }
-      chase(id, renewed);
+      follow(id, renewed);
     }, WORD);
   }
   function told(id: string) {
@@ -107,7 +118,6 @@ export const useJobs = defineStore('jobs', () => {
     try {
       const got = await ops.startJob(req);
       if (!find(got.id)) spoke = false;
-      chase(got.id);
       const job = adopt(got);
       startedHooks.forEach((fn) => fn(job, req));
       return job;
@@ -139,7 +149,6 @@ export const useJobs = defineStore('jobs', () => {
         heard.delete(j.id);
       }
       upsert(got);
-      chase(j.id);
     } else adopt(got);
   }
   const pause = (j: Job) => step(j, j.state === 'paused' ? 'resume' : 'pause');
